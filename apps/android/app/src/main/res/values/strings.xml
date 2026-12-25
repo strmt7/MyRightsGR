@@ -1,0 +1,15 @@
+<resources>
+    <!-- Default language: Greek -->
+    <string name="app_name">Δικαιώματα</string>
+    <string name="nav_check">Έλεγχος</string>
+    <string name="nav_cases">Φάκελοι</string>
+    <string name="nav_authorities">Αρχές</string>
+    <string name="nav_settings">Ρυθμίσεις</string>
+    <string name="emergency_banner">Άμεσος κίνδυνος; Καλέστε αμέσως 112</string>
+    <string name="emergency_cta">Γραμμές 112</string>
+    <string name="disclaimer_short">Ιδιωτική εφαρμογή ενημέρωσης — δεν υποκαθιστά δικηγόρο ούτε αποτελεί κρατική υπηρεσία.</string>
+    <string name="ai_act_notice">Διαφάνεια AI (Κανονισμός (ΕΕ) 2024/1689, Άρθρο 50): Η έκδοση αυτή λειτουργεί με προκαθορισμένους κανόνες (deterministic engine), χωρίς cloud AI.</string>
+    <string name="free_limit_reached">Το δωρεάν πλάνο υποστηρίζει έως 2 ενεργούς φακέλους. Αναβαθμίστε εφάπαξ σε Pro για απεριόριστους φακέλους.</string>
+    <string name="pro_title">Δικαιώματα Pro (Εφάπαξ αγορά)</string>
+    <string name="pro_badge">PRO</string>
+</resources>

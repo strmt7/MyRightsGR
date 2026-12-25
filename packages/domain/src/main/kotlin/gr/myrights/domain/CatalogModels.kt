@@ -1,0 +1,150 @@
+package gr.myrights.domain
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
+
+@Serializable
+data class SourceRecord(
+    val id: String,
+    @SerialName("title_el") val titleEl: String,
+    @SerialName("title_en") val titleEn: String,
+    val url: String,
+    @SerialName("legal_reference") val legalReference: String,
+    @SerialName("retrieved_at") val retrievedAt: String,
+    @SerialName("effective_from") val effectiveFrom: String,
+    @SerialName("effective_to") val effectiveTo: String? = null,
+    @SerialName("next_review") val nextReview: String? = null,
+    @SerialName("reuse_status") val reuseStatus: String,
+    @SerialName("review_status") val reviewStatus: String,
+    @SerialName("content_hash") val contentHash: String
+)
+
+@Serializable
+data class AuthorityRecord(
+    val id: String,
+    @SerialName("name_el") val nameEl: String,
+    @SerialName("name_en") val nameEn: String,
+    val jurisdiction: String,
+    val sector: String,
+    @SerialName("official_domain") val officialDomain: String,
+    @SerialName("official_url") val officialUrl: String,
+    @SerialName("official_email") val officialEmail: String? = null,
+    val hotline: String? = null,
+    @SerialName("requires_taxisnet") val requiresTaxisnet: Boolean = false,
+    @SerialName("allows_anonymous") val allowsAnonymous: Boolean = false,
+    @SerialName("verified_at") val verifiedAt: String
+)
+
+@Serializable
+data class PredicateRule(
+    @SerialName("fact_key") val factKey: String,
+    val op: String,
+    val value: JsonElement,
+    val critical: Boolean = true
+)
+
+@Serializable
+data class DeadlineRule(
+    @SerialName("trigger_event") val triggerEvent: String,
+    val amount: Int? = null,
+    val unit: String = "calendar_days",
+    @SerialName("is_verified") val isVerified: Boolean = false,
+    @SerialName("suspends_other_deadlines") val suspendsOtherDeadlines: Boolean = false,
+    @SerialName("note_el") val noteEl: String,
+    @SerialName("note_en") val noteEn: String,
+    @SerialName("source_ids") val sourceIds: List<String> = emptyList()
+)
+
+@Serializable
+data class ChannelCapability(
+    @SerialName("channel_type") val channelType: String,
+    @SerialName("official_url") val officialUrl: String,
+    @SerialName("official_email") val officialEmail: String? = null,
+    val phone: String? = null,
+    @SerialName("requires_taxisnet") val requiresTaxisnet: Boolean = false,
+    @SerialName("allows_anonymous") val allowsAnonymous: Boolean = false,
+    @SerialName("auto_submit_supported") val autoSubmitSupported: Boolean = false,
+    @SerialName("verified_at") val verifiedAt: String
+)
+
+@Serializable
+data class ProcedureRecord(
+    val id: String,
+    @SerialName("authority_id") val authorityId: String,
+    val category: String,
+    @SerialName("remedy_type") val remedyType: String,
+    @SerialName("territorial_scope") val territorialScope: String,
+    @SerialName("title_el") val titleEl: String,
+    @SerialName("title_en") val titleEn: String,
+    @SerialName("summary_el") val summaryEl: String,
+    @SerialName("summary_en") val summaryEn: String,
+    val keywords: List<String> = emptyList(),
+    val predicates: List<PredicateRule> = emptyList(),
+    @SerialName("exclusions_el") val exclusionsEl: List<String> = emptyList(),
+    @SerialName("exclusions_en") val exclusionsEn: List<String> = emptyList(),
+    @SerialName("warnings_el") val warningsEl: List<String> = emptyList(),
+    @SerialName("warnings_en") val warningsEn: List<String> = emptyList(),
+    @SerialName("evidence_checklist_el") val evidenceChecklistEl: List<String> = emptyList(),
+    @SerialName("evidence_checklist_en") val evidenceChecklistEn: List<String> = emptyList(),
+    @SerialName("deadline_rule") val deadlineRule: DeadlineRule? = null,
+    val channel: ChannelCapability,
+    @SerialName("lawyer_recommended") val lawyerRecommended: Boolean = false,
+    @SerialName("template_id") val templateId: String? = null,
+    @SerialName("source_ids") val sourceIds: List<String> = emptyList(),
+    val version: String,
+    val status: String,
+    @SerialName("review_status") val reviewStatus: String,
+    @SerialName("next_review") val nextReview: String? = null
+)
+
+@Serializable
+data class GraphEdge(
+    val from: String,
+    val to: String,
+    val relation: EdgeRelation,
+    val note: String = ""
+)
+
+@Serializable
+data class LetterTemplate(
+    val id: String,
+    @SerialName("title_el") val titleEl: String,
+    @SerialName("title_en") val titleEn: String,
+    @SerialName("required_facts") val requiredFacts: List<String> = emptyList(),
+    @SerialName("body_el") val bodyEl: String,
+    @SerialName("body_en") val bodyEn: String,
+    @SerialName("source_ids") val sourceIds: List<String> = emptyList()
+)
+
+@Serializable
+data class CatalogPackage(
+    @SerialName("schema_version") val schemaVersion: String,
+    @SerialName("catalog_version") val catalogVersion: String,
+    @SerialName("created_at") val createdAt: String,
+    @SerialName("expires_at") val expiresAt: String,
+    val status: CatalogStatus,
+    val sources: List<SourceRecord>,
+    val authorities: List<AuthorityRecord>,
+    val procedures: List<ProcedureRecord>,
+    val edges: List<GraphEdge>,
+    val templates: List<LetterTemplate>
+) {
+    fun authorityById(id: String): AuthorityRecord? = authorities.firstOrNull { it.id == id }
+    fun sourceById(id: String): SourceRecord? = sources.firstOrNull { it.id == id }
+    fun procedureById(id: String): ProcedureRecord? = procedures.firstOrNull { it.id == id }
+    fun templateById(id: String): LetterTemplate? = templates.firstOrNull { it.id == id }
+}
+
+@Serializable
+data class CatalogManifest(
+    @SerialName("schema_version") val schemaVersion: String,
+    @SerialName("catalog_version") val catalogVersion: String,
+    @SerialName("created_at") val createdAt: String,
+    @SerialName("expires_at") val expiresAt: String,
+    @SerialName("min_app_version") val minAppVersion: Int,
+    val sha256: String,
+    val size: Long,
+    val signature: String,
+    @SerialName("key_id") val keyId: String
+)

@@ -1,0 +1,53 @@
+# Πολιτική Απορρήτου / Privacy Policy — «Δικαιώματα» (MyRightsGR)
+
+> **ΣΧΕΔΙΟ ΠΡΟΣ ΝΟΜΙΚΟ ΕΛΕΓΧΟ / DRAFT FOR LEGAL REVIEW**
+> **Υπεύθυνος Επεξεργασίας / Controller:** `[LEGAL_ENTITY_OR_OWNER_NAME]` • **Έδρα / Address:** `[REGISTERED_ADDRESS]` • **Επικοινωνία / Contact:** `[LEGAL_CONTACT_EMAIL]`
+> **Ημερομηνία / Effective:** `[EFFECTIVE_DATE]`
+
+---
+
+## Ελληνικά (Greek)
+
+### 1. Αρχή Μηδενικής Συλλογής Δεδομένων
+Η εφαρμογή **«Δικαιώματα» (MyRightsGR)** λειτουργεί **100% τοπικά στη συσκευή σας**.
+- **Δεν** διαθέτει διακομιστή (backend) του δημιουργού.
+- **Δεν** ζητά δημιουργία λογαριασμού.
+- **Δεν** χρησιμοποιεί analytics, telemetry, trackers, crash reporters ή διαφημίσεις.
+- **Δεν** ζητά καν το δικαίωμα `INTERNET` από το λειτουργικό σύστημα Android.
+
+### 2. Πού αποθηκεύονται τα δεδομένα σας
+Όλα τα στοιχεία υποθέσεων, τα συνημμένα και τα προσχέδια αποθηκεύονται **αποκλειστικά κρυπτογραφημένα (AES-256-GCM)** στη συσκευή σας με κλειδιά προστατευμένα από το **Android Keystore**. Τα αντίγραφα ασφαλείας cloud του λειτουργικού συστήματος (`allowBackup="false"`) είναι απενεργοποιημένα.
+
+### 3. Εξωτερικές Αλληλεπιδράσεις (Μόνο με δική σας ενέργεια)
+- **Google Play Billing:** Η εφάπαξ αγορά Pro (`myrights_pro_lifetime`) διεκπεραιώνεται απευθείας από την Google (Google Play Store) βάσει των δικών της όρων απορρήτου. Ο δημιουργός δεν λαμβάνει στοιχεία κάρτας ή πληρωμής.
+- **Επίσημες Πύλες / Email:** Όταν επιλέξετε να ανοίξετε μια επίσημη ιστοσελίδα αρχής ή το email client σας μετά από ρητή επιβεβαίωση, τα δεδομένα αποστέλλονται απευθείας από τη συσκευή σας στον φορέα που επιλέξατε.
+
+### 4. Τα Δικαιώματά σας (GDPR)
+Δεδομένου ότι δεν τηρούμε δεδομένα σε δικούς μας διακομιστές, έχετε πλήρη άμεσο έλεγχο μέσα από τις **Ρυθμίσεις**:
+- **Εξαγωγή:** Δημιουργία κρυπτογραφημένου αντιγράφου ασφαλείας (Pro).
+- **Διαγραφή (Άρθρο 17):** Κουμπί «Διαγραφή Όλων των Τοπικών Δεδομένων» που καταστρέφει άμεσα φακέλους και συνημμένα.
+- **Δικαίωμα καταγγελίας:** Μπορείτε να απευθυνθείτε στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (`https://www.dpa.gr/`).
+
+---
+
+## English
+
+### 1. Zero Developer Data Collection
+**MyRightsGR (Δικαιώματα)** operates **100% locally on your Android device**:
+- **No** developer backend server.
+- **No** user accounts.
+- **No** analytics, telemetry, ad SDKs, trackers, or cloud crash reporting.
+- **No** Android `INTERNET` permission requested.
+
+### 2. Local Encrypted Storage
+All case records, drafts, and evidence files are encrypted on-device with **AES-256-GCM** using keys protected by **Android Keystore**. OS cloud backups are explicitly disabled (`android:allowBackup="false"` and `dataExtractionRules`).
+
+### 3. External Interactions (User-Initiated Only)
+- **Google Play Billing:** The optional one-time Pro purchase (`myrights_pro_lifetime`) is processed directly by Google Play under Google's privacy policy. The developer never receives payment card details.
+- **Official Portals / Email:** When you explicitly confirm and launch an official authority website or your email app, data leaves your device strictly to the recipient you chose.
+
+### 4. Your GDPR Rights
+Because we store zero personal data on remote servers, you exercise rights directly in **Settings**:
+- **Export:** Create an encrypted local backup (Pro).
+- **Erasure (Art. 17):** Tap *Delete All Local Data* to permanently destroy local cases and attachments.
+- **Supervisory authority:** Hellenic Data Protection Authority — `https://www.dpa.gr/`.

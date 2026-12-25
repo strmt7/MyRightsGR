@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""Local catalog builder, integrity validator, and Ed25519 manifest signer.
+
+NOT a production server. Runs exclusively on developer workstations or CI.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import sys
+from collections import defaultdict, deque
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = ROOT / "data"
+ANDROID_ASSETS = ROOT / "apps" / "android" / "app" / "src" / "main" / "assets"
+SCHEMA_PATH = DATA_DIR / "schemas" / "catalog.schema.json"
+MANIFEST_SCHEMA_PATH = DATA_DIR / "schemas" / "manifest.schema.json"
+
+
+def load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_canonical_json(path: Path, data: Any) -> bytes:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    path.write_bytes(payload)
+    return payload
+
+
+def detect_requires_cycles(edges: list[dict[str, Any]]) -> list[str]:
+    adj: dict[str, list[str]] = defaultdict(list)
+    indeg: dict[str, int] = defaultdict(int)
+    nodes: set[str] = set()
+
+    for edge in edges:
+        if edge.get("relation") != "requires":
+            continue
+        u = edge["from"]
+        v = edge["to"]
+        adj[u].append(v)
+        indeg[v] += 1
+        nodes.add(u)
+        nodes.add(v)
+
+    queue = deque(n for n in nodes if indeg[n] == 0)
+    visited = 0
+    while queue:
+        n = queue.popleft()
+        visited += 1
+        for nxt in adj[n]:
+            indeg[nxt] -= 1
+            if indeg[nxt] == 0:
+                queue.append(nxt)
+
+    if visited != len(nodes):
+        return sorted(n for n in nodes if indeg[n] > 0)
+    return []
+
+
+def validate_catalog(catalog: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+
+    try:
+        import jsonschema  # type: ignore
+
+        schema = load_json(SCHEMA_PATH)
+        jsonschema.validate(instance=catalog, schema=schema)
+    except ImportError:
+        errors.append("Missing dependency: jsonschema")
+    except Exception as exc:
+        errors.append(f"Catalog schema error: {exc}")
+
+    source_ids = {s["id"] for s in catalog["sources"]}
+    authority_ids = {a["id"] for a in catalog["authorities"]}
+    procedure_ids = {p["id"] for p in catalog["procedures"]}
+    template_ids = {t["id"] for t in catalog["templates"]}
+
+    # Duplicate checks
+    for label, items in [
+        ("source", catalog["sources"]),
+        ("authority", catalog["authorities"]),
+        ("procedure", catalog["procedures"]),
+        ("template", catalog["templates"]),
+    ]:
+        seen: set[str] = set()
+        for item in items:
+            iid = item["id"]
+            if iid in seen:
+                errors.append(f"Duplicate {label} id: {iid}")
+            seen.add(iid)
+
+    # Cross-reference checks
+    for src in catalog["sources"]:
+        url = src.get("url", "")
+        if not url.startswith("https://"):
+            errors.append(f"Source {src['id']} URL must use HTTPS: {url}")
+        if src.get("reuse_status") == "cc_by_sa_verbatim":
+            errors.append(f"Source {src['id']} has blocked reuse_status=cc_by_sa_verbatim")
+
+    for auth in catalog["authorities"]:
+        if not auth["official_url"].startswith("https://"):
+            errors.append(f"Authority {auth['id']} official_url must use HTTPS")
+        domain = auth["official_domain"]
+        if domain not in auth["official_url"]:
+            errors.append(
+                f"Authority {auth['id']} domain '{domain}' not found in official_url '{auth['official_url']}'"
+            )
+
+    for proc in catalog["procedures"]:
+        pid = proc["id"]
+        if proc["authority_id"] not in authority_ids:
+            errors.append(f"Procedure {pid} references unknown authority_id: {proc['authority_id']}")
+        if not proc.get("source_ids"):
+            errors.append(f"Procedure {pid} must cite at least one source_id")
+        for sid in proc.get("source_ids", []):
+            if sid not in source_ids:
+                errors.append(f"Procedure {pid} references unknown source_id: {sid}")
+        tid = proc.get("template_id")
+        if tid is not None and tid not in template_ids:
+            errors.append(f"Procedure {pid} references unknown template_id: {tid}")
+        dr = proc.get("deadline_rule")
+        if dr:
+            for sid in dr.get("source_ids", []):
+                if sid not in source_ids:
+                    errors.append(f"Procedure {pid} deadline references unknown source_id: {sid}")
+            if dr.get("is_verified") and dr.get("amount") is None:
+                errors.append(f"Procedure {pid} verified deadline_rule must specify numeric amount")
+        ch = proc.get("channel", {})
+        if ch.get("auto_submit_supported"):
+            errors.append(f"Procedure {pid} sets auto_submit_supported=true (blocked without verified API approval)")
+        if not ch.get("official_url", "").startswith("https://"):
+            errors.append(f"Procedure {pid} channel official_url must use HTTPS")
+
+    for edge in catalog["edges"]:
+        if edge["from"] not in procedure_ids:
+            errors.append(f"Edge references unknown 'from' procedure: {edge['from']}")
+        if edge["to"] not in procedure_ids:
+            errors.append(f"Edge references unknown 'to' procedure: {edge['to']}")
+        if edge["relation"] not in {"requires", "alternative_to", "escalates_to", "supersedes", "conflicts_with"}:
+            errors.append(f"Edge has invalid relation: {edge['relation']}")
+
+    cycles = detect_requires_cycles(catalog["edges"])
+    if cycles:
+        errors.append(f"Cycle detected in 'requires' edges: {cycles}")
+
+    for tpl in catalog["templates"]:
+        for sid in tpl.get("source_ids", []):
+            if sid not in source_ids:
+                errors.append(f"Template {tpl['id']} references unknown source_id: {sid}")
+
+    return errors
+
+
+def assemble_catalog(version: str) -> dict[str, Any]:
+    now = datetime(2026, 12, 24, 0, 0, 0, tzinfo=timezone.utc)
+    expires = now + timedelta(days=90)
+    return {
+        "schema_version": "1.0.0",
+        "catalog_version": version,
+        "created_at": now.isoformat().replace("+00:00", "Z"),
+        "expires_at": expires.isoformat().replace("+00:00", "Z"),
+        "status": "draft",
+        "sources": load_json(DATA_DIR / "sources" / "sources.json"),
+        "authorities": load_json(DATA_DIR / "authorities" / "authorities.json"),
+        "procedures": load_json(DATA_DIR / "procedures" / "procedures.json"),
+        "edges": load_json(DATA_DIR / "procedures" / "edges.json"),
+        "templates": load_json(DATA_DIR / "templates" / "templates.json"),
+    }
+
+
+def make_manifest(
+    catalog: dict[str, Any],
+    catalog_bytes: bytes,
+    private_key_path: Path | None,
+    key_id: str,
+) -> dict[str, Any]:
+    digest = hashlib.sha256(catalog_bytes).hexdigest()
+    sig_b64 = "UNSIGNED_DRAFT_BUILD"
+    if private_key_path is not None:
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+        priv = serialization.load_pem_private_key(private_key_path.read_bytes(), password=None)
+        if not isinstance(priv, Ed25519PrivateKey):
+            raise ValueError("Signing key must be Ed25519")
+        signing_input = f"{catalog['schema_version']}|{catalog['catalog_version']}|{digest}|{len(catalog_bytes)}".encode(
+            "utf-8"
+        )
+        sig_b64 = base64.b64encode(priv.sign(signing_input)).decode("ascii")
+
+    return {
+        "schema_version": catalog["schema_version"],
+        "catalog_version": catalog["catalog_version"],
+        "created_at": catalog["created_at"],
+        "expires_at": catalog["expires_at"],
+        "min_app_version": 1,
+        "sha256": digest,
+        "size": len(catalog_bytes),
+        "signature": sig_b64,
+        "key_id": key_id,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Build & validate MyRightsGR catalog.")
+    parser.add_argument("--version", default="2026.12.24.1")
+    parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--sign-key", type=Path, default=None, help="Offline Ed25519 PEM private key path")
+    parser.add_argument("--key-id", default="unsigned-draft")
+    parser.add_argument("--out-dir", type=Path, default=ANDROID_ASSETS)
+    args = parser.parse_args()
+
+    catalog = assemble_catalog(args.version)
+    errors = validate_catalog(catalog)
+    if errors:
+        print("CATALOG VALIDATION FAILED:")
+        for e in errors:
+            print(f"  - {e}")
+        return 1
+
+    print(
+        f"Catalog valid: {len(catalog['sources'])} sources, "
+        f"{len(catalog['authorities'])} authorities, "
+        f"{len(catalog['procedures'])} procedures, "
+        f"{len(catalog['edges'])} edges, "
+        f"{len(catalog['templates'])} templates."
+    )
+
+    if args.verify_only:
+        return 0
+
+    catalog_bytes = write_canonical_json(args.out_dir / "catalog.json", catalog)
+    manifest = make_manifest(catalog, catalog_bytes, args.sign_key, args.key_id)
+
+    try:
+        import jsonschema  # type: ignore
+
+        jsonschema.validate(instance=manifest, schema=load_json(MANIFEST_SCHEMA_PATH))
+    except Exception as exc:
+        print(f"Manifest schema error: {exc}")
+        return 1
+
+    write_canonical_json(args.out_dir / "catalog_manifest.json", manifest)
+    print(f"Wrote {args.out_dir / 'catalog.json'} ({len(catalog_bytes)} bytes, sha256={manifest['sha256'][:16]}...)")
+    print(f"Wrote {args.out_dir / 'catalog_manifest.json'} (key_id={manifest['key_id']})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,49 @@
+# Build & IDE artifacts
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
+*.iml
+.idea/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.jks
+*.keystore
+*.pk8
+*.pem
+*.key
+!tools/catalog_build/test_keys/README.md
+
+# Private catalog signing keys (NEVER commit!)
+secrets/
+keys/
+*.ed25519.priv
+catalog-signing-private.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Generated local outputs & sensitive fixtures
+out/
+dist/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+cases_vault*
+*.enc
+private_fixtures/
+
+# Environment / tokens
+.env
+.env.*
+google-services.json
+service-account*.json

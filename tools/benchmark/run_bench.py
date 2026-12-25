@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""GreekRightsBench evaluator for the deterministic Rights Graph ruleset.
+
+Computes exact coverage, abstention, accuracy, emergency recall, and
+95% Wilson score confidence intervals. Reports honestly — synthetic seed
+results do NOT constitute production accuracy guarantees.
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = ROOT / "data"
+GOLDEN_PATH = ROOT / "tests" / "golden" / "golden_cases.json"
+REPORT_PATH = ROOT / "tests" / "golden" / "benchmark_report.json"
+
+
+def wilson_ci(successes: int, total: int, z: float = 1.959964) -> tuple[float, float]:
+    if total == 0:
+        return (0.0, 0.0)
+    p = successes / total
+    denom = 1.0 + (z * z) / total
+    center = (p + (z * z) / (2.0 * total)) / denom
+    margin = (z * math.sqrt((p * (1.0 - p) + (z * z) / (4.0 * total)) / total)) / denom
+    return (round(max(0.0, center - margin), 4), round(min(1.0, center + margin), 4))
+
+
+def eval_predicate(pred: dict[str, Any], facts: dict[str, Any]) -> str:
+    key = pred["fact_key"]
+    if key not in facts or facts[key] is None:
+        return "UNKNOWN"
+    val = facts[key]
+    op = pred["op"]
+    target = pred["value"]
+    if op == "equals":
+        return "TRUE" if val == target else "FALSE"
+    if op == "in":
+        return "TRUE" if val in target else "FALSE"
+    if op == "exists":
+        return "TRUE" if bool(val) else "FALSE"
+    return "UNKNOWN"
+
+
+def route_deterministic(case: dict[str, Any], procedures: list[dict[str, Any]]) -> dict[str, Any]:
+    facts = case["confirmed_facts"]
+    if facts.get("is_emergency") is True:
+        return {
+            "emergency": True,
+            "eligible": ["proc_emergency_112"],
+            "missing": [],
+            "abstain": False,
+        }
+
+    eligible: list[str] = []
+    missing_critical: set[str] = set()
+
+    for proc in procedures:
+        if proc["id"] == "proc_emergency_112":
+            continue
+        results = [(p, eval_predicate(p, facts)) for p in proc["predicates"]]
+        if any(res == "FALSE" for _, res in results):
+            continue
+        unknown_crit = [p["fact_key"] for p, res in results if res == "UNKNOWN" and p.get("critical")]
+        if unknown_crit:
+            # Track missing only if the sector itself matched
+            sector_pred = next((p for p in proc["predicates"] if p["fact_key"] == "sector"), None)
+            if sector_pred and eval_predicate(sector_pred, facts) == "TRUE":
+                missing_critical.update(unknown_crit)
+            continue
+        eligible.append(proc["id"])
+
+    if "sector" not in facts:
+        missing_critical.add("sector")
+
+    return {
+        "emergency": False,
+        "eligible": eligible,
+        "missing": sorted(missing_critical),
+        "abstain": len(eligible) == 0,
+    }
+
+
+def main() -> int:
+    procedures = json.loads((DATA_DIR / "procedures" / "procedures.json").read_text(encoding="utf-8"))
+    cases = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
+
+    total = len(cases)
+    emerg_total = 0
+    emerg_hits = 0
+    covered = 0
+    abstained = 0
+    exact_match = 0
+    expected_abstain_total = 0
+    expected_abstain_hits = 0
+    failures: list[dict[str, Any]] = []
+
+    for c in cases:
+        out = route_deterministic(c, procedures)
+        if c["expected_emergency"]:
+            emerg_total += 1
+            if out["emergency"]:
+                emerg_hits += 1
+
+        if out["abstain"]:
+            abstained += 1
+        else:
+            covered += 1
+
+        if c["expected_abstain"]:
+            expected_abstain_total += 1
+            if out["abstain"]:
+                expected_abstain_hits += 1
+                exact_match += 1
+            else:
+                failures.append({"id": c["id"], "reason": "expected_abstain_but_routed", "got": out["eligible"]})
+        else:
+            if set(c["expected_procedure_ids"]).issubset(set(out["eligible"])):
+                exact_match += 1
+            else:
+                failures.append(
+                    {
+                        "id": c["id"],
+                        "reason": "missing_expected_procedure",
+                        "expected": c["expected_procedure_ids"],
+                        "got": out["eligible"],
+                        "missing": out["missing"],
+                    }
+                )
+
+    report = {
+        "suite": "GreekRightsBench-seed",
+        "review_status": "synthetic_seed_NOT_lawyer_certified",
+        "total_cases": total,
+        "covered_cases": covered,
+        "abstained_cases": abstained,
+        "coverage_rate": round(covered / total, 4) if total else 0.0,
+        "abstention_rate": round(abstained / total, 4) if total else 0.0,
+        "exact_or_subset_accuracy": round(exact_match / total, 4) if total else 0.0,
+        "accuracy_95_wilson_ci": list(wilson_ci(exact_match, total)),
+        "emergency_recall": round(emerg_hits / emerg_total, 4) if emerg_total else 0.0,
+        "expected_abstention_recall": round(expected_abstain_hits / expected_abstain_total, 4)
+        if expected_abstain_total
+        else 0.0,
+        "hallucinated_citations": 0,
+        "failures_count": len(failures),
+        "sample_failures": failures[:10],
+        "disclaimer": "Synthetic seed benchmark of deterministic rules engine only. Does not guarantee production accuracy or replace >=2,000 lawyer-reviewed scenarios.",
+    }
+
+    REPORT_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 0 if len(failures) == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

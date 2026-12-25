@@ -1,0 +1,28 @@
+title = "MyRightsGR secret and personal-data leak rules"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "personal-email-address"
+description = "Detect non-placeholder personal email addresses in repo files"
+regex = '''[a-zA-Z0-9._%+-]+@(?!example\.com|example\.org|example\.invalid|users\.noreply\.github\.com|synigoroskatanaloti\.gr|eett\.gr|dpa\.gr|hli\.gov\.gr|raaey\.gr|hobis\.gr|synigoros\.gr|efet\.gr|hcaa\.gov\.gr|eccgreece\.gr|aead\.gr|aaeapk\.gr|aade\.gr|efka\.gov\.gr|mitos\.gov\.gr)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'''
+tags = ["pii", "privacy"]
+
+[[rules]]
+id = "private-signing-key"
+description = "Detect Ed25519 or PEM private keys"
+regex = '''-----BEGIN (OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----'''
+tags = ["key", "secret"]
+
+[[rules]]
+id = "android-keystore-password"
+description = "Detect hardcoded keystore passwords"
+regex = '''(?i)(storePassword|keyPassword)\s*=\s*["'][^"']+["']'''
+tags = ["android", "secret"]
+
+[[rules]]
+id = "greek-afm-or-amka-sample"
+description = "Detect potential unmasked Greek AMKA (11 digits) in test data annotations"
+regex = '''(?i)(amka|αμκα)\s*[:=]\s*["']?\d{11}["']?'''
+tags = ["pii", "greek"]

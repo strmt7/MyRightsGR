@@ -1,0 +1,217 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "MyRightsGR-SBOM",
+  "documentNamespace": "https://myrights.gr/spdx/1.0.0-alpha",
+  "creationInfo": {
+    "created": "2026-12-25T14:49:09Z",
+    "creators": [
+      "Tool: myrightsgr-generate-sbom-1.0"
+    ],
+    "comment": "Seed manifest-level SBOM. Re-generate from resolved Gradle lockfile before Play Store release."
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Pkg-1",
+      "name": "myrightsgr-app",
+      "versionInfo": "1.0.0-alpha",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "Proprietary-All-Rights-Reserved",
+      "licenseDeclared": "Proprietary-All-Rights-Reserved",
+      "comment": "Owner proprietary Android application",
+      "externalRefs": []
+    },
+    {
+      "SPDXID": "SPDXRef-Pkg-2",
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "versionInfo": "2.3.20",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "comment": "Runtime",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.3.20"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Pkg-3",
+      "name": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+      "versionInfo": "1.10.0",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "comment": "Runtime",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json@1.10.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Pkg-4",
+      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+      "versionInfo": "1.10.2",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "comment": "Runtime",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Pkg-5",
+      "name": "androidx.core:core-ktx",
+      "versionInfo": "1.17.0",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "comment": "Runtime",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.core/core-ktx@1.17.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Pkg-6",
+      "name": "androidx.appcompat:appcompat",
+      "versionInfo": "1.7.1",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "comment": "Runtime",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.appcompat/appcompat@1.7.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Pkg-7",
+      "name": "androidx.activity:activity-compose",
+      "versionInfo": "1.11.0",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "comment": "Runtime",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.activity/activity-compose@1.11.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Pkg-8",
+      "name": "androidx.lifecycle:lifecycle-runtime-ktx",
+      "versionInfo": "2.9.4",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "comment": "Runtime",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.9.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Pkg-9",
+      "name": "androidx.compose:compose-bom",
+      "versionInfo": "2025.08.00",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "comment": "Runtime BOM",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose/compose-bom@2025.08.00"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Pkg-10",
+      "name": "androidx.work:work-runtime-ktx",
+      "versionInfo": "2.10.5",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "comment": "Runtime",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.work/work-runtime-ktx@2.10.5"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Pkg-11",
+      "name": "com.google.crypto.tink:tink-android",
+      "versionInfo": "1.18.0",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "comment": "Runtime Crypto",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.crypto.tink/tink-android@1.18.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Pkg-12",
+      "name": "com.android.billingclient:billing-ktx",
+      "versionInfo": "9.2.1",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "LicenseRef-Android-SDK-License-Agreement",
+      "licenseDeclared": "LicenseRef-Android-SDK-License-Agreement",
+      "comment": "Runtime Play Billing",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.android.billingclient/billing-ktx@9.2.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Catalog",
+      "name": "myrightsgr-catalog-json",
+      "versionInfo": "2026.12.24.1",
+      "downloadLocation": "NONE",
+      "licenseConcluded": "LicenseRef-Proprietary-All-Rights-Reserved",
+      "licenseDeclared": "LicenseRef-Proprietary-All-Rights-Reserved",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7dc546df6a5a9365fbaadbf88bf66e0a12a99f920697bb76482c7ef0069e6ec2"
+        }
+      ],
+      "comment": "Original bilingual catalog summaries; no verbatim CC-BY-SA text copied."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-24",
+  "default_runtime": "deterministic_fallback",
+  "production_ai_enabled": false,
+  "candidates": [
+    {
+      "id": "deterministic_fallback",
+      "family": "rule_engine",
+      "version": "1.0.0",
+      "license": "Proprietary-All-Rights-Reserved",
+      "greek_supported": true,
+      "min_ram_gb": 2,
+      "runtime": "kotlin_jvm",
+      "weights_sha256": null,
+      "benchmark_report": null,
+      "approved": true,
+      "rollback_target": null,
+      "notes": "Zero-hallucination deterministic Rights Graph engine. Mandatory baseline on all Android devices."
+    },
+    {
+      "id": "qwen3.5-2b-q4",
+      "family": "Qwen3.5",
+      "version": "2B",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+      "license": "Apache-2.0",
+      "license_evidence": "Reported on official model card (re-verify tokenizer, quantization, and redistribution terms before bundling).",
+      "greek_supported": null,
+      "min_ram_gb": 6,
+      "runtime": "llama.cpp (MIT, planned NDK spike)",
+      "weights_sha256": null,
+      "benchmark_report": null,
+      "approved": false,
+      "rollback_target": "deterministic_fallback",
+      "notes": "Primary candidate baseline. NOT approved until GreekRightsBench + physical 6/8/12 GB Android profiling complete."
+    },
+    {
+      "id": "aion-1.0-instruct-2.3b",
+      "family": "Aion",
+      "version": "1.0-2.3B",
+      "source_url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+      "license": "MIT",
+      "license_evidence": "Reported on official model card; official supported-language list does NOT confirm Greek.",
+      "greek_supported": false,
+      "min_ram_gb": 6,
+      "runtime": "onnx_or_llama_unverified_android",
+      "weights_sha256": null,
+      "benchmark_report": null,
+      "approved": false,
+      "rollback_target": "deterministic_fallback",
+      "notes": "Experimental reference only. Do NOT ship unless Greek accuracy & Android runtime are verified."
+    }
+  ]
+}

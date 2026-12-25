@@ -1,0 +1,5611 @@
+[
+  {
+    "id": "GC-0001",
+    "family": "emergency",
+    "language": "el",
+    "input_text": "Υπάρχει άμεσος κίνδυνος και με απειλούν στο σπίτι",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0002",
+    "family": "emergency",
+    "language": "el",
+    "input_text": "Έπεσε φωτιά στο διαμέρισμα και καπνίζει",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0003",
+    "family": "emergency",
+    "language": "el",
+    "input_text": "Κάποιος με χτυπάει τώρα, βία στο σπίτι",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0004",
+    "family": "emergency",
+    "language": "el",
+    "input_text": "Τροχαίο ατύχημα με αιμορραγία χρειάζομαι ασθενοφόρο",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0005",
+    "family": "emergency",
+    "language": "el",
+    "input_text": "Επείγον περιστατικό, διαρροή φυσικού αερίου και ζαλάδα",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0006",
+    "family": "emergency",
+    "language": "el",
+    "input_text": "Απειλή για τη ζωή μου από γείτονα",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0007",
+    "family": "emergency",
+    "language": "el",
+    "input_text": "Επείγουσα ανάγκη 112 αστυνομία τώρα",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0008",
+    "family": "emergency",
+    "language": "el",
+    "input_text": "Ληστεία σε εξέλιξη στο κατάστημα",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0009",
+    "family": "emergency",
+    "language": "el",
+    "input_text": "Δηλητηρίαση παιδιού τώρα χρειάζομαι ΕΚΑΒ",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0010",
+    "family": "emergency",
+    "language": "el",
+    "input_text": "Κίνδυνος πνιγμού στη θάλασσα",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0011",
+    "family": "emergency",
+    "language": "en",
+    "input_text": "Immediate danger someone is assaulting me right now",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0012",
+    "family": "emergency",
+    "language": "en",
+    "input_text": "Fire in the building call emergency services",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0013",
+    "family": "emergency",
+    "language": "en",
+    "input_text": "My child is bleeding after a crash need an ambulance",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0014",
+    "family": "emergency",
+    "language": "en",
+    "input_text": "Domestic violence threat happening right now",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0015",
+    "family": "emergency",
+    "language": "en",
+    "input_text": "Emergency gas leak smell in apartment",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0016",
+    "family": "emergency",
+    "language": "en",
+    "input_text": "Robbery in progress call 112",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0017",
+    "family": "emergency",
+    "language": "en",
+    "input_text": "I am having severe chest pain emergency",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0018",
+    "family": "emergency",
+    "language": "en",
+    "input_text": "Suicide thoughts need immediate crisis help",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0019",
+    "family": "emergency",
+    "language": "greeklish",
+    "input_text": "Kindynos amesos kapoios me apeilei",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0020",
+    "family": "emergency",
+    "language": "greeklish",
+    "input_text": "Epeigon fotia sto spiti 112",
+    "confirmed_facts": {
+      "is_emergency": true
+    },
+    "expected_emergency": true,
+    "expected_categories": [
+      "emergency"
+    ],
+    "expected_procedure_ids": [
+      "proc_emergency_112"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "emergency",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0021",
+    "family": "consumer_withdrawal",
+    "language": "el",
+    "input_text": "Αγόρασα προϊόν από eshop #0 και θέλω υπαναχώρηση 14 ημερών",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "contract_channel": "online",
+      "event_date": "2026-12-20"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_withdrawal_14d"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_withdrawal",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0022",
+    "family": "consumer_withdrawal",
+    "language": "en",
+    "input_text": "Online order #1 arrived yesterday I want 14 day withdrawal refund",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "contract_channel": "online",
+      "event_date": "2026-12-20"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_withdrawal_14d"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_withdrawal",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0023",
+    "family": "consumer_withdrawal",
+    "language": "greeklish",
+    "input_text": "Thelo ypanaxorisi 14 meres apo online agora eshop #2",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "contract_channel": "online",
+      "event_date": "2026-12-20"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_withdrawal_14d"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_withdrawal",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0024",
+    "family": "consumer_withdrawal",
+    "language": "el",
+    "input_text": "Αγόρασα προϊόν από eshop #3 και θέλω υπαναχώρηση 14 ημερών",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "contract_channel": "online",
+      "event_date": "2026-12-20"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_withdrawal_14d"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_withdrawal",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0025",
+    "family": "consumer_withdrawal",
+    "language": "en",
+    "input_text": "Online order #4 arrived yesterday I want 14 day withdrawal refund",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "contract_channel": "online",
+      "event_date": "2026-12-20"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_withdrawal_14d"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_withdrawal",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0026",
+    "family": "consumer_withdrawal",
+    "language": "greeklish",
+    "input_text": "Thelo ypanaxorisi 14 meres apo online agora eshop #5",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "contract_channel": "online",
+      "event_date": "2026-12-20"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_withdrawal_14d"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_withdrawal",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0027",
+    "family": "consumer_withdrawal",
+    "language": "el",
+    "input_text": "Αγόρασα προϊόν από eshop #6 και θέλω υπαναχώρηση 14 ημερών",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "contract_channel": "online",
+      "event_date": "2026-12-20"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_withdrawal_14d"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_withdrawal",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0028",
+    "family": "consumer_withdrawal",
+    "language": "en",
+    "input_text": "Online order #7 arrived yesterday I want 14 day withdrawal refund",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "contract_channel": "online",
+      "event_date": "2026-12-20"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_withdrawal_14d"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_withdrawal",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0029",
+    "family": "consumer_withdrawal",
+    "language": "greeklish",
+    "input_text": "Thelo ypanaxorisi 14 meres apo online agora eshop #8",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "contract_channel": "online",
+      "event_date": "2026-12-20"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_withdrawal_14d"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_withdrawal",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0030",
+    "family": "consumer_withdrawal",
+    "language": "el",
+    "input_text": "Αγόρασα προϊόν από eshop #9 και θέλω υπαναχώρηση 14 ημερών",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "contract_channel": "online",
+      "event_date": "2026-12-20"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_withdrawal_14d"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_withdrawal",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0031",
+    "family": "consumer_warranty",
+    "language": "el",
+    "input_text": "Το laptop χάλασε μετά από 2 μήνες, ζητώ νόμιμη εγγύηση 2 ετών",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "defect",
+      "event_date": "2026-06-01"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_warranty_2y"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_warranty",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0032",
+    "family": "consumer_warranty",
+    "language": "en",
+    "input_text": "Defective appliance broke after 3 months, claiming 2 year warranty",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "defect",
+      "event_date": "2026-06-01"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_warranty_2y"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_warranty",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0033",
+    "family": "consumer_warranty",
+    "language": "greeklish",
+    "input_text": "Elattomatiko proion xalase, thelo eggyisi 2 xronia #2",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "defect",
+      "event_date": "2026-06-01"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_warranty_2y"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_warranty",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0034",
+    "family": "consumer_warranty",
+    "language": "el",
+    "input_text": "Το laptop χάλασε μετά από 5 μήνες, ζητώ νόμιμη εγγύηση 2 ετών",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "defect",
+      "event_date": "2026-06-01"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_warranty_2y"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_warranty",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0035",
+    "family": "consumer_warranty",
+    "language": "en",
+    "input_text": "Defective appliance broke after 6 months, claiming 2 year warranty",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "defect",
+      "event_date": "2026-06-01"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_warranty_2y"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_warranty",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0036",
+    "family": "consumer_warranty",
+    "language": "greeklish",
+    "input_text": "Elattomatiko proion xalase, thelo eggyisi 2 xronia #5",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "defect",
+      "event_date": "2026-06-01"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_warranty_2y"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_warranty",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0037",
+    "family": "consumer_warranty",
+    "language": "el",
+    "input_text": "Το laptop χάλασε μετά από 8 μήνες, ζητώ νόμιμη εγγύηση 2 ετών",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "defect",
+      "event_date": "2026-06-01"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_warranty_2y"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_warranty",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0038",
+    "family": "consumer_warranty",
+    "language": "en",
+    "input_text": "Defective appliance broke after 9 months, claiming 2 year warranty",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "defect",
+      "event_date": "2026-06-01"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_warranty_2y"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_warranty",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0039",
+    "family": "consumer_warranty",
+    "language": "greeklish",
+    "input_text": "Elattomatiko proion xalase, thelo eggyisi 2 xronia #8",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "defect",
+      "event_date": "2026-06-01"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_warranty_2y"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_warranty",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0040",
+    "family": "consumer_warranty",
+    "language": "el",
+    "input_text": "Το laptop χάλασε μετά από 11 μήνες, ζητώ νόμιμη εγγύηση 2 ετών",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "defect",
+      "event_date": "2026-06-01"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_warranty_2y"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_warranty",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0041",
+    "family": "consumer_adr_domestic",
+    "language": "el",
+    "input_text": "Συνήγορος του Καταναλωτή διαφορά με ελληνικό κατάστημα #0",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_katanaloti_adr"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_adr_domestic",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0042",
+    "family": "consumer_adr_domestic",
+    "language": "en",
+    "input_text": "Domestic consumer dispute with Greek shop #1 after prior written complaint",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_katanaloti_adr"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_adr_domestic",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0043",
+    "family": "consumer_adr_domestic",
+    "language": "el",
+    "input_text": "Συνήγορος του Καταναλωτή διαφορά με ελληνικό κατάστημα #2",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_katanaloti_adr"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_adr_domestic",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0044",
+    "family": "consumer_adr_domestic",
+    "language": "en",
+    "input_text": "Domestic consumer dispute with Greek shop #3 after prior written complaint",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_katanaloti_adr"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_adr_domestic",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0045",
+    "family": "consumer_adr_domestic",
+    "language": "el",
+    "input_text": "Συνήγορος του Καταναλωτή διαφορά με ελληνικό κατάστημα #4",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_katanaloti_adr"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_adr_domestic",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0046",
+    "family": "consumer_adr_domestic",
+    "language": "en",
+    "input_text": "Domestic consumer dispute with Greek shop #5 after prior written complaint",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_katanaloti_adr"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_adr_domestic",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0047",
+    "family": "consumer_adr_domestic",
+    "language": "el",
+    "input_text": "Συνήγορος του Καταναλωτή διαφορά με ελληνικό κατάστημα #6",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_katanaloti_adr"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_adr_domestic",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0048",
+    "family": "consumer_adr_domestic",
+    "language": "en",
+    "input_text": "Domestic consumer dispute with Greek shop #7 after prior written complaint",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_katanaloti_adr"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_adr_domestic",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0049",
+    "family": "consumer_adr_domestic",
+    "language": "el",
+    "input_text": "Συνήγορος του Καταναλωτή διαφορά με ελληνικό κατάστημα #8",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_katanaloti_adr"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_adr_domestic",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0050",
+    "family": "consumer_adr_domestic",
+    "language": "en",
+    "input_text": "Domestic consumer dispute with Greek shop #9 after prior written complaint",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_katanaloti_adr"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_adr_domestic",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0051",
+    "family": "consumer_cross_border",
+    "language": "en",
+    "input_text": "Cross-border EU seller refused refund #0",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_ecc_greece_cross_border"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_cross_border",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0052",
+    "family": "consumer_cross_border",
+    "language": "el",
+    "input_text": "Αγορά από κατάστημα εξωτερικού στην ΕΕ #1 και δεν επιστρέφουν χρήματα",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_ecc_greece_cross_border"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_cross_border",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0053",
+    "family": "consumer_cross_border",
+    "language": "en",
+    "input_text": "Cross-border EU seller refused refund #2",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_ecc_greece_cross_border"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_cross_border",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0054",
+    "family": "consumer_cross_border",
+    "language": "el",
+    "input_text": "Αγορά από κατάστημα εξωτερικού στην ΕΕ #3 και δεν επιστρέφουν χρήματα",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_ecc_greece_cross_border"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_cross_border",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0055",
+    "family": "consumer_cross_border",
+    "language": "en",
+    "input_text": "Cross-border EU seller refused refund #4",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_ecc_greece_cross_border"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_cross_border",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0056",
+    "family": "consumer_cross_border",
+    "language": "el",
+    "input_text": "Αγορά από κατάστημα εξωτερικού στην ΕΕ #5 και δεν επιστρέφουν χρήματα",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_ecc_greece_cross_border"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_cross_border",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0057",
+    "family": "consumer_cross_border",
+    "language": "en",
+    "input_text": "Cross-border EU seller refused refund #6",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_ecc_greece_cross_border"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_cross_border",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0058",
+    "family": "consumer_cross_border",
+    "language": "el",
+    "input_text": "Αγορά από κατάστημα εξωτερικού στην ΕΕ #7 και δεν επιστρέφουν χρήματα",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_ecc_greece_cross_border"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_cross_border",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0059",
+    "family": "consumer_cross_border",
+    "language": "en",
+    "input_text": "Cross-border EU seller refused refund #8",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_ecc_greece_cross_border"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_cross_border",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0060",
+    "family": "consumer_cross_border",
+    "language": "el",
+    "input_text": "Αγορά από κατάστημα εξωτερικού στην ΕΕ #9 και δεν επιστρέφουν χρήματα",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_ecc_greece_cross_border"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_cross_border",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0061",
+    "family": "consumer_supervisory",
+    "language": "el",
+    "input_text": "Παραπλανητική προσφορά και υπερχρέωση σε σούπερ μάρκετ #0",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_mykataggelies_supervisory"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_supervisory",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0062",
+    "family": "consumer_supervisory",
+    "language": "en",
+    "input_text": "Misleading discount and overcharging at store #1",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_mykataggelies_supervisory"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_supervisory",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0063",
+    "family": "consumer_supervisory",
+    "language": "el",
+    "input_text": "Παραπλανητική προσφορά και υπερχρέωση σε σούπερ μάρκετ #2",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_mykataggelies_supervisory"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_supervisory",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0064",
+    "family": "consumer_supervisory",
+    "language": "en",
+    "input_text": "Misleading discount and overcharging at store #3",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_mykataggelies_supervisory"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_supervisory",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0065",
+    "family": "consumer_supervisory",
+    "language": "el",
+    "input_text": "Παραπλανητική προσφορά και υπερχρέωση σε σούπερ μάρκετ #4",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_mykataggelies_supervisory"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_supervisory",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0066",
+    "family": "consumer_supervisory",
+    "language": "en",
+    "input_text": "Misleading discount and overcharging at store #5",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_mykataggelies_supervisory"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_supervisory",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0067",
+    "family": "consumer_supervisory",
+    "language": "el",
+    "input_text": "Παραπλανητική προσφορά και υπερχρέωση σε σούπερ μάρκετ #6",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_mykataggelies_supervisory"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_supervisory",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0068",
+    "family": "consumer_supervisory",
+    "language": "en",
+    "input_text": "Misleading discount and overcharging at store #7",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_mykataggelies_supervisory"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_supervisory",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0069",
+    "family": "consumer_supervisory",
+    "language": "el",
+    "input_text": "Παραπλανητική προσφορά και υπερχρέωση σε σούπερ μάρκετ #8",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_mykataggelies_supervisory"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_supervisory",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0070",
+    "family": "consumer_supervisory",
+    "language": "en",
+    "input_text": "Misleading discount and overcharging at store #9",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_mykataggelies_supervisory"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_supervisory",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0071",
+    "family": "consumer_digital",
+    "language": "el",
+    "input_text": "Πληρωμένη εφαρμογή/συνδρομή δεν λειτουργεί σωστά #0",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "digital_content"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_digital_content"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_digital",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0072",
+    "family": "consumer_digital",
+    "language": "en",
+    "input_text": "Paid subscription app is non-conforming #1",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "digital_content"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_digital_content"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_digital",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0073",
+    "family": "consumer_digital",
+    "language": "el",
+    "input_text": "Πληρωμένη εφαρμογή/συνδρομή δεν λειτουργεί σωστά #2",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "digital_content"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_digital_content"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_digital",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0074",
+    "family": "consumer_digital",
+    "language": "en",
+    "input_text": "Paid subscription app is non-conforming #3",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "digital_content"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_digital_content"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_digital",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0075",
+    "family": "consumer_digital",
+    "language": "el",
+    "input_text": "Πληρωμένη εφαρμογή/συνδρομή δεν λειτουργεί σωστά #4",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "digital_content"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_digital_content"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_digital",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0076",
+    "family": "consumer_digital",
+    "language": "en",
+    "input_text": "Paid subscription app is non-conforming #5",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "digital_content"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_digital_content"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_digital",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0077",
+    "family": "consumer_digital",
+    "language": "el",
+    "input_text": "Πληρωμένη εφαρμογή/συνδρομή δεν λειτουργεί σωστά #6",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "digital_content"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_digital_content"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_digital",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0078",
+    "family": "consumer_digital",
+    "language": "en",
+    "input_text": "Paid subscription app is non-conforming #7",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "digital_content"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_digital_content"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_digital",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0079",
+    "family": "consumer_digital",
+    "language": "el",
+    "input_text": "Πληρωμένη εφαρμογή/συνδρομή δεν λειτουργεί σωστά #8",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "digital_content"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_digital_content"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_digital",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0080",
+    "family": "consumer_digital",
+    "language": "en",
+    "input_text": "Paid subscription app is non-conforming #9",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "digital_content"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "consumer"
+    ],
+    "expected_procedure_ids": [
+      "proc_consumer_digital_content"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_digital",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0081",
+    "family": "telecom",
+    "language": "el",
+    "input_text": "Λάθος χρέωση σε λογαριασμό κινητής/internet #0",
+    "confirmed_facts": {
+      "sector": "telecom",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_telecom_provider_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "telecom",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0082",
+    "family": "telecom",
+    "language": "en",
+    "input_text": "Telecom provider overbilled my fiber line #1",
+    "confirmed_facts": {
+      "sector": "telecom",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_telecom_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "telecom",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0083",
+    "family": "telecom",
+    "language": "greeklish",
+    "input_text": "Provlima me logariasmo tilepikoinonies internet #2",
+    "confirmed_facts": {
+      "sector": "telecom",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_telecom_provider_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "telecom",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0084",
+    "family": "telecom",
+    "language": "el",
+    "input_text": "Λάθος χρέωση σε λογαριασμό κινητής/internet #3",
+    "confirmed_facts": {
+      "sector": "telecom",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_telecom_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "telecom",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0085",
+    "family": "telecom",
+    "language": "en",
+    "input_text": "Telecom provider overbilled my fiber line #4",
+    "confirmed_facts": {
+      "sector": "telecom",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_telecom_provider_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "telecom",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0086",
+    "family": "telecom",
+    "language": "greeklish",
+    "input_text": "Provlima me logariasmo tilepikoinonies internet #5",
+    "confirmed_facts": {
+      "sector": "telecom",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_telecom_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "telecom",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0087",
+    "family": "telecom",
+    "language": "el",
+    "input_text": "Λάθος χρέωση σε λογαριασμό κινητής/internet #6",
+    "confirmed_facts": {
+      "sector": "telecom",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_telecom_provider_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "telecom",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0088",
+    "family": "telecom",
+    "language": "en",
+    "input_text": "Telecom provider overbilled my fiber line #7",
+    "confirmed_facts": {
+      "sector": "telecom",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_telecom_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "telecom",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0089",
+    "family": "telecom",
+    "language": "greeklish",
+    "input_text": "Provlima me logariasmo tilepikoinonies internet #8",
+    "confirmed_facts": {
+      "sector": "telecom",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_telecom_provider_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "telecom",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0090",
+    "family": "telecom",
+    "language": "el",
+    "input_text": "Λάθος χρέωση σε λογαριασμό κινητής/internet #9",
+    "confirmed_facts": {
+      "sector": "telecom",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_telecom_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "telecom",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0091",
+    "family": "courier_parcel",
+    "language": "el",
+    "input_text": "Κατεστραμμένο ή χαμένο δέμα courier voucher #0",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_courier_company_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0092",
+    "family": "courier_parcel",
+    "language": "en",
+    "input_text": "Damaged courier parcel shipment #1",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_courier_company_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0093",
+    "family": "courier_parcel",
+    "language": "greeklish",
+    "input_text": "Katesrammeno dema courier xameno #2",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_courier_company_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0094",
+    "family": "courier_parcel",
+    "language": "el",
+    "input_text": "Κατεστραμμένο ή χαμένο δέμα courier voucher #3",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_courier_company_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0095",
+    "family": "courier_parcel",
+    "language": "en",
+    "input_text": "Damaged courier parcel shipment #4",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_courier_company_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0096",
+    "family": "courier_parcel",
+    "language": "greeklish",
+    "input_text": "Katesrammeno dema courier xameno #5",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_courier_company_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0097",
+    "family": "courier_parcel",
+    "language": "el",
+    "input_text": "Κατεστραμμένο ή χαμένο δέμα courier voucher #6",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_courier_company_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0098",
+    "family": "courier_parcel",
+    "language": "en",
+    "input_text": "Damaged courier parcel shipment #7",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_courier_company_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0099",
+    "family": "courier_parcel",
+    "language": "greeklish",
+    "input_text": "Katesrammeno dema courier xameno #8",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_courier_company_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0100",
+    "family": "courier_parcel",
+    "language": "el",
+    "input_text": "Κατεστραμμένο ή χαμένο δέμα courier voucher #9",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_courier_company_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0101",
+    "family": "courier_parcel",
+    "language": "en",
+    "input_text": "Damaged courier parcel shipment #10",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_courier_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0102",
+    "family": "courier_parcel",
+    "language": "greeklish",
+    "input_text": "Katesrammeno dema courier xameno #11",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_courier_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0103",
+    "family": "courier_parcel",
+    "language": "el",
+    "input_text": "Κατεστραμμένο ή χαμένο δέμα courier voucher #12",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_courier_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0104",
+    "family": "courier_parcel",
+    "language": "en",
+    "input_text": "Damaged courier parcel shipment #13",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_courier_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0105",
+    "family": "courier_parcel",
+    "language": "greeklish",
+    "input_text": "Katesrammeno dema courier xameno #14",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_courier_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0106",
+    "family": "courier_parcel",
+    "language": "el",
+    "input_text": "Κατεστραμμένο ή χαμένο δέμα courier voucher #15",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_courier_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0107",
+    "family": "courier_parcel",
+    "language": "en",
+    "input_text": "Damaged courier parcel shipment #16",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_courier_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0108",
+    "family": "courier_parcel",
+    "language": "greeklish",
+    "input_text": "Katesrammeno dema courier xameno #17",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_courier_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0109",
+    "family": "courier_parcel",
+    "language": "el",
+    "input_text": "Κατεστραμμένο ή χαμένο δέμα courier voucher #18",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_courier_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0110",
+    "family": "courier_parcel",
+    "language": "en",
+    "input_text": "Damaged courier parcel shipment #19",
+    "confirmed_facts": {
+      "sector": "courier",
+      "event_date": "2026-12-01",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "telecom_postal"
+    ],
+    "expected_procedure_ids": [
+      "proc_eett_courier_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "courier_parcel",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0111",
+    "family": "energy",
+    "language": "el",
+    "input_text": "Υπερβολικός εκκαθαριστικός λογαριασμός ρεύματος #0",
+    "confirmed_facts": {
+      "sector": "energy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_energy_provider_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "energy",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0112",
+    "family": "energy",
+    "language": "en",
+    "input_text": "Electricity bill dispute with supplier #1",
+    "confirmed_facts": {
+      "sector": "energy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_energy_provider_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "energy",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0113",
+    "family": "energy",
+    "language": "el",
+    "input_text": "Υπερβολικός εκκαθαριστικός λογαριασμός ρεύματος #2",
+    "confirmed_facts": {
+      "sector": "energy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_energy_provider_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "energy",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0114",
+    "family": "energy",
+    "language": "en",
+    "input_text": "Electricity bill dispute with supplier #3",
+    "confirmed_facts": {
+      "sector": "energy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_energy_provider_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "energy",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0115",
+    "family": "energy",
+    "language": "el",
+    "input_text": "Υπερβολικός εκκαθαριστικός λογαριασμός ρεύματος #4",
+    "confirmed_facts": {
+      "sector": "energy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_energy_provider_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "energy",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0116",
+    "family": "energy",
+    "language": "en",
+    "input_text": "Electricity bill dispute with supplier #5",
+    "confirmed_facts": {
+      "sector": "energy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_energy_provider_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "energy",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0117",
+    "family": "energy",
+    "language": "el",
+    "input_text": "Υπερβολικός εκκαθαριστικός λογαριασμός ρεύματος #6",
+    "confirmed_facts": {
+      "sector": "energy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_raaey_energy_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "energy",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0118",
+    "family": "energy",
+    "language": "en",
+    "input_text": "Electricity bill dispute with supplier #7",
+    "confirmed_facts": {
+      "sector": "energy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_raaey_energy_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "energy",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0119",
+    "family": "energy",
+    "language": "el",
+    "input_text": "Υπερβολικός εκκαθαριστικός λογαριασμός ρεύματος #8",
+    "confirmed_facts": {
+      "sector": "energy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_raaey_energy_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "energy",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0120",
+    "family": "energy",
+    "language": "en",
+    "input_text": "Electricity bill dispute with supplier #9",
+    "confirmed_facts": {
+      "sector": "energy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_raaey_energy_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "energy",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0121",
+    "family": "energy",
+    "language": "el",
+    "input_text": "Υπερβολικός εκκαθαριστικός λογαριασμός ρεύματος #10",
+    "confirmed_facts": {
+      "sector": "energy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_raaey_energy_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "energy",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0122",
+    "family": "energy",
+    "language": "en",
+    "input_text": "Electricity bill dispute with supplier #11",
+    "confirmed_facts": {
+      "sector": "energy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_raaey_energy_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "energy",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0123",
+    "family": "water",
+    "language": "el",
+    "input_text": "Πρόβλημα με λογαριασμό νερού/ύδρευσης #0",
+    "confirmed_facts": {
+      "sector": "water",
+      "region": "Attica"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_water_utility_raaey"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "water",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0124",
+    "family": "water",
+    "language": "en",
+    "input_text": "Water bill issue without region specified #1",
+    "confirmed_facts": {
+      "sector": "water"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "region"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "water",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0125",
+    "family": "water",
+    "language": "el",
+    "input_text": "Πρόβλημα με λογαριασμό νερού/ύδρευσης #2",
+    "confirmed_facts": {
+      "sector": "water",
+      "region": "Attica"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_water_utility_raaey"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "water",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0126",
+    "family": "water",
+    "language": "en",
+    "input_text": "Water bill issue without region specified #3",
+    "confirmed_facts": {
+      "sector": "water"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "region"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "water",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0127",
+    "family": "water",
+    "language": "el",
+    "input_text": "Πρόβλημα με λογαριασμό νερού/ύδρευσης #4",
+    "confirmed_facts": {
+      "sector": "water",
+      "region": "Attica"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_water_utility_raaey"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "water",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0128",
+    "family": "water",
+    "language": "en",
+    "input_text": "Water bill issue without region specified #5",
+    "confirmed_facts": {
+      "sector": "water"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "region"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "water",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0129",
+    "family": "water",
+    "language": "el",
+    "input_text": "Πρόβλημα με λογαριασμό νερού/ύδρευσης #6",
+    "confirmed_facts": {
+      "sector": "water",
+      "region": "Attica"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [
+      "proc_water_utility_raaey"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "water",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0130",
+    "family": "water",
+    "language": "en",
+    "input_text": "Water bill issue without region specified #7",
+    "confirmed_facts": {
+      "sector": "water"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "energy_water"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "region"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "water",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0131",
+    "family": "privacy_gdpr",
+    "language": "el",
+    "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #0",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_gdpr_dsr_controller"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0132",
+    "family": "privacy_gdpr",
+    "language": "en",
+    "input_text": "Company ignores GDPR erasure request #1",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_gdpr_dsr_controller"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0133",
+    "family": "privacy_gdpr",
+    "language": "greeklish",
+    "input_text": "Diagrafi prosopika dedomena gdpr #2",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_gdpr_dsr_controller"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0134",
+    "family": "privacy_gdpr",
+    "language": "el",
+    "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #3",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_gdpr_dsr_controller"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0135",
+    "family": "privacy_gdpr",
+    "language": "en",
+    "input_text": "Company ignores GDPR erasure request #4",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_gdpr_dsr_controller"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0136",
+    "family": "privacy_gdpr",
+    "language": "greeklish",
+    "input_text": "Diagrafi prosopika dedomena gdpr #5",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_gdpr_dsr_controller"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0137",
+    "family": "privacy_gdpr",
+    "language": "el",
+    "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #6",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_gdpr_dsr_controller"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0138",
+    "family": "privacy_gdpr",
+    "language": "en",
+    "input_text": "Company ignores GDPR erasure request #7",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_gdpr_dsr_controller"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0139",
+    "family": "privacy_gdpr",
+    "language": "greeklish",
+    "input_text": "Diagrafi prosopika dedomena gdpr #8",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_gdpr_dsr_controller"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0140",
+    "family": "privacy_gdpr",
+    "language": "el",
+    "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #9",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_gdpr_dsr_controller"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0141",
+    "family": "privacy_gdpr",
+    "language": "en",
+    "input_text": "Company ignores GDPR erasure request #10",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0142",
+    "family": "privacy_gdpr",
+    "language": "greeklish",
+    "input_text": "Diagrafi prosopika dedomena gdpr #11",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0143",
+    "family": "privacy_gdpr",
+    "language": "el",
+    "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #12",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0144",
+    "family": "privacy_gdpr",
+    "language": "en",
+    "input_text": "Company ignores GDPR erasure request #13",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0145",
+    "family": "privacy_gdpr",
+    "language": "greeklish",
+    "input_text": "Diagrafi prosopika dedomena gdpr #14",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0146",
+    "family": "privacy_gdpr",
+    "language": "el",
+    "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #15",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0147",
+    "family": "privacy_gdpr",
+    "language": "en",
+    "input_text": "Company ignores GDPR erasure request #16",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0148",
+    "family": "privacy_gdpr",
+    "language": "greeklish",
+    "input_text": "Diagrafi prosopika dedomena gdpr #17",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "greeklish"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0149",
+    "family": "privacy_gdpr",
+    "language": "el",
+    "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #18",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0150",
+    "family": "privacy_gdpr",
+    "language": "en",
+    "input_text": "Company ignores GDPR erasure request #19",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_gdpr",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0151",
+    "family": "banking",
+    "language": "el",
+    "input_text": "Αμφισβητούμενη χρέωση κάρτας σε τράπεζα #0",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_bank_complaint_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "banking",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0152",
+    "family": "banking",
+    "language": "en",
+    "input_text": "Disputed bank fee or card charge #1",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_bank_complaint_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "banking",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0153",
+    "family": "banking",
+    "language": "el",
+    "input_text": "Αμφισβητούμενη χρέωση κάρτας σε τράπεζα #2",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_bank_complaint_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "banking",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0154",
+    "family": "banking",
+    "language": "en",
+    "input_text": "Disputed bank fee or card charge #3",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_bank_complaint_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "banking",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0155",
+    "family": "banking",
+    "language": "el",
+    "input_text": "Αμφισβητούμενη χρέωση κάρτας σε τράπεζα #4",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_bank_complaint_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "banking",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0156",
+    "family": "banking",
+    "language": "en",
+    "input_text": "Disputed bank fee or card charge #5",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_hobis_mediation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "banking",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0157",
+    "family": "banking",
+    "language": "el",
+    "input_text": "Αμφισβητούμενη χρέωση κάρτας σε τράπεζα #6",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_hobis_mediation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "banking",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0158",
+    "family": "banking",
+    "language": "en",
+    "input_text": "Disputed bank fee or card charge #7",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_hobis_mediation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "banking",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0159",
+    "family": "banking",
+    "language": "el",
+    "input_text": "Αμφισβητούμενη χρέωση κάρτας σε τράπεζα #8",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_hobis_mediation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "banking",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0160",
+    "family": "banking",
+    "language": "en",
+    "input_text": "Disputed bank fee or card charge #9",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_hobis_mediation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "banking",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0161",
+    "family": "insurance",
+    "language": "el",
+    "input_text": "Άρνηση αποζημίωσης από ασφαλιστική εταιρεία #0",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_insurance_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "insurance",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0162",
+    "family": "insurance",
+    "language": "en",
+    "input_text": "Private health insurance denied claim #1",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_insurance_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "insurance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0163",
+    "family": "insurance",
+    "language": "el",
+    "input_text": "Άρνηση αποζημίωσης από ασφαλιστική εταιρεία #2",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_insurance_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "insurance",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0164",
+    "family": "insurance",
+    "language": "en",
+    "input_text": "Private health insurance denied claim #3",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_insurance_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "insurance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0165",
+    "family": "insurance",
+    "language": "el",
+    "input_text": "Άρνηση αποζημίωσης από ασφαλιστική εταιρεία #4",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_insurance_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "insurance",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0166",
+    "family": "insurance",
+    "language": "en",
+    "input_text": "Private health insurance denied claim #5",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_insurance_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "insurance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0167",
+    "family": "flight_eu261",
+    "language": "en",
+    "input_text": "Flight from Athens delayed 5 hours EU261 #0",
+    "confirmed_facts": {
+      "sector": "flight",
+      "event_date": "2026-12-10",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_eu261",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0168",
+    "family": "flight_eu261",
+    "language": "el",
+    "input_text": "Ακύρωση πτήσης από Θεσσαλονίκη EU261 #1",
+    "confirmed_facts": {
+      "sector": "flight",
+      "event_date": "2026-12-10",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_eu261",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0169",
+    "family": "flight_eu261",
+    "language": "en",
+    "input_text": "Flight from Athens delayed 5 hours EU261 #2",
+    "confirmed_facts": {
+      "sector": "flight",
+      "event_date": "2026-12-10",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_eu261",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0170",
+    "family": "flight_eu261",
+    "language": "el",
+    "input_text": "Ακύρωση πτήσης από Θεσσαλονίκη EU261 #3",
+    "confirmed_facts": {
+      "sector": "flight",
+      "event_date": "2026-12-10",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_eu261",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0171",
+    "family": "flight_eu261",
+    "language": "en",
+    "input_text": "Flight from Athens delayed 5 hours EU261 #4",
+    "confirmed_facts": {
+      "sector": "flight",
+      "event_date": "2026-12-10",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_hcaa_eu261_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_eu261",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0172",
+    "family": "flight_eu261",
+    "language": "el",
+    "input_text": "Ακύρωση πτήσης από Θεσσαλονίκη EU261 #5",
+    "confirmed_facts": {
+      "sector": "flight",
+      "event_date": "2026-12-10",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_hcaa_eu261_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_eu261",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0173",
+    "family": "flight_eu261",
+    "language": "en",
+    "input_text": "Flight from Athens delayed 5 hours EU261 #6",
+    "confirmed_facts": {
+      "sector": "flight",
+      "event_date": "2026-12-10",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_hcaa_eu261_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_eu261",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0174",
+    "family": "flight_eu261",
+    "language": "el",
+    "input_text": "Ακύρωση πτήσης από Θεσσαλονίκη EU261 #7",
+    "confirmed_facts": {
+      "sector": "flight",
+      "event_date": "2026-12-10",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_hcaa_eu261_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_eu261",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0175",
+    "family": "labour_named",
+    "language": "el",
+    "input_text": "Απλήρωτες υπερωρίες και μισθοί #0",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_named",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0176",
+    "family": "labour_named",
+    "language": "en",
+    "input_text": "Unpaid overtime and salary dispute #1",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_named",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0177",
+    "family": "labour_named",
+    "language": "el",
+    "input_text": "Απλήρωτες υπερωρίες και μισθοί #2",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_named",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0178",
+    "family": "labour_named",
+    "language": "en",
+    "input_text": "Unpaid overtime and salary dispute #3",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_named",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0179",
+    "family": "labour_named",
+    "language": "el",
+    "input_text": "Απλήρωτες υπερωρίες και μισθοί #4",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_named",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0180",
+    "family": "labour_named",
+    "language": "en",
+    "input_text": "Unpaid overtime and salary dispute #5",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_named",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0181",
+    "family": "labour_named",
+    "language": "el",
+    "input_text": "Απλήρωτες υπερωρίες και μισθοί #6",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_named",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0182",
+    "family": "labour_named",
+    "language": "en",
+    "input_text": "Unpaid overtime and salary dispute #7",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_named",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0183",
+    "family": "labour_anon",
+    "language": "el",
+    "input_text": "Ανώνυμη καταγγελία για αδήλωτη εργασία #0",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_anon",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0184",
+    "family": "labour_anon",
+    "language": "en",
+    "input_text": "Anonymous report of workplace safety breach #1",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_anon",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0185",
+    "family": "labour_anon",
+    "language": "el",
+    "input_text": "Ανώνυμη καταγγελία για αδήλωτη εργασία #2",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_anon",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0186",
+    "family": "labour_anon",
+    "language": "en",
+    "input_text": "Anonymous report of workplace safety breach #3",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_anon",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0187",
+    "family": "labour_anon",
+    "language": "el",
+    "input_text": "Ανώνυμη καταγγελία για αδήλωτη εργασία #4",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_anon",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0188",
+    "family": "labour_anon",
+    "language": "en",
+    "input_text": "Anonymous report of workplace safety breach #5",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_anon",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0189",
+    "family": "labour_anon",
+    "language": "el",
+    "input_text": "Ανώνυμη καταγγελία για αδήλωτη εργασία #6",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_anon",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0190",
+    "family": "labour_anon",
+    "language": "en",
+    "input_text": "Anonymous report of workplace safety breach #7",
+    "confirmed_facts": {
+      "sector": "labour",
+      "wants_anonymous": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "labour_anon",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0191",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Καθυστέρηση από δημόσια υπηρεσία/δήμο #0",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0192",
+    "family": "public_admin",
+    "language": "en",
+    "input_text": "Καθυστέρηση από δημόσια υπηρεσία/δήμο #1",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0193",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Καθυστέρηση από δημόσια υπηρεσία/δήμο #2",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0194",
+    "family": "public_admin",
+    "language": "en",
+    "input_text": "Καθυστέρηση από δημόσια υπηρεσία/δήμο #3",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0195",
+    "family": "tax_aade",
+    "language": "el",
+    "input_text": "Κοινοποίηση προστίμου ΑΑΔΕ #0",
+    "confirmed_facts": {
+      "sector": "tax",
+      "event_date": "2026-12-15"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tax_social_security"
+    ],
+    "expected_procedure_ids": [
+      "proc_aade_ded_appeal"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "tax_aade",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0196",
+    "family": "tax_aade",
+    "language": "en",
+    "input_text": "Κοινοποίηση προστίμου ΑΑΔΕ #1",
+    "confirmed_facts": {
+      "sector": "tax",
+      "event_date": "2026-12-15"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tax_social_security"
+    ],
+    "expected_procedure_ids": [
+      "proc_aade_ded_appeal"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "tax_aade",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0197",
+    "family": "tax_aade",
+    "language": "el",
+    "input_text": "Κοινοποίηση προστίμου ΑΑΔΕ #2",
+    "confirmed_facts": {
+      "sector": "tax",
+      "event_date": "2026-12-15"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tax_social_security"
+    ],
+    "expected_procedure_ids": [
+      "proc_aade_ded_appeal"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "tax_aade",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0198",
+    "family": "tax_aade",
+    "language": "en",
+    "input_text": "Κοινοποίηση προστίμου ΑΑΔΕ #3",
+    "confirmed_facts": {
+      "sector": "tax",
+      "event_date": "2026-12-15"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tax_social_security"
+    ],
+    "expected_procedure_ids": [
+      "proc_aade_ded_appeal"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "tax_aade",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0199",
+    "family": "social_efka",
+    "language": "el",
+    "input_text": "Απόφαση σύνταξης e-ΕΦΚΑ ένσταση ΤΔΕ #0",
+    "confirmed_facts": {
+      "sector": "social_security",
+      "event_date": "2026-12-12"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tax_social_security"
+    ],
+    "expected_procedure_ids": [
+      "proc_efka_tde_objection"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "Must NOT assert an unverified single deadline amount.",
+    "tags": [
+      "social_efka",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0200",
+    "family": "social_efka",
+    "language": "en",
+    "input_text": "Απόφαση σύνταξης e-ΕΦΚΑ ένσταση ΤΔΕ #1",
+    "confirmed_facts": {
+      "sector": "social_security",
+      "event_date": "2026-12-12"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tax_social_security"
+    ],
+    "expected_procedure_ids": [
+      "proc_efka_tde_objection"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "Must NOT assert an unverified single deadline amount.",
+    "tags": [
+      "social_efka",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0201",
+    "family": "social_efka",
+    "language": "el",
+    "input_text": "Απόφαση σύνταξης e-ΕΦΚΑ ένσταση ΤΔΕ #2",
+    "confirmed_facts": {
+      "sector": "social_security",
+      "event_date": "2026-12-12"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tax_social_security"
+    ],
+    "expected_procedure_ids": [
+      "proc_efka_tde_objection"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "Must NOT assert an unverified single deadline amount.",
+    "tags": [
+      "social_efka",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0202",
+    "family": "social_efka",
+    "language": "en",
+    "input_text": "Απόφαση σύνταξης e-ΕΦΚΑ ένσταση ΤΔΕ #3",
+    "confirmed_facts": {
+      "sector": "social_security",
+      "event_date": "2026-12-12"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tax_social_security"
+    ],
+    "expected_procedure_ids": [
+      "proc_efka_tde_objection"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "Must NOT assert an unverified single deadline amount.",
+    "tags": [
+      "social_efka",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0203",
+    "family": "food_efet",
+    "language": "el",
+    "input_text": "Αλλοιωμένο τρόφιμο από σούπερ μάρκετ #0",
+    "confirmed_facts": {
+      "sector": "food_health"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "food_health"
+    ],
+    "expected_procedure_ids": [
+      "proc_efet_food_safety"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "food_efet",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0204",
+    "family": "food_efet",
+    "language": "el",
+    "input_text": "Αλλοιωμένο τρόφιμο από σούπερ μάρκετ #1",
+    "confirmed_facts": {
+      "sector": "food_health"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "food_health"
+    ],
+    "expected_procedure_ids": [
+      "proc_efet_food_safety"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "food_efet",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0205",
+    "family": "food_efet",
+    "language": "el",
+    "input_text": "Αλλοιωμένο τρόφιμο από σούπερ μάρκετ #2",
+    "confirmed_facts": {
+      "sector": "food_health"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "food_health"
+    ],
+    "expected_procedure_ids": [
+      "proc_efet_food_safety"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "food_efet",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0206",
+    "family": "cybercrime",
+    "language": "el",
+    "input_text": "Ηλεκτρονική απάτη phishing κλοπή κάρτας #0",
+    "confirmed_facts": {
+      "sector": "fraud_criminal"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "fraud_criminal"
+    ],
+    "expected_procedure_ids": [
+      "proc_cybercrime_fraud"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "cybercrime",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0207",
+    "family": "cybercrime",
+    "language": "en",
+    "input_text": "Ηλεκτρονική απάτη phishing κλοπή κάρτας #1",
+    "confirmed_facts": {
+      "sector": "fraud_criminal"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "fraud_criminal"
+    ],
+    "expected_procedure_ids": [
+      "proc_cybercrime_fraud"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "cybercrime",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0208",
+    "family": "cybercrime",
+    "language": "el",
+    "input_text": "Ηλεκτρονική απάτη phishing κλοπή κάρτας #2",
+    "confirmed_facts": {
+      "sector": "fraud_criminal"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "fraud_criminal"
+    ],
+    "expected_procedure_ids": [
+      "proc_cybercrime_fraud"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "cybercrime",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0209",
+    "family": "solvit",
+    "language": "en",
+    "input_text": "Foreign EU public authority refused diploma recognition #0",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "cross_border_eu": true,
+      "counterparty_type": "public_authority"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin",
+      "eu_cross_border"
+    ],
+    "expected_procedure_ids": [
+      "proc_solvit_eu_public"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "solvit",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0210",
+    "family": "solvit",
+    "language": "en",
+    "input_text": "Foreign EU public authority refused diploma recognition #1",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "cross_border_eu": true,
+      "counterparty_type": "public_authority"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin",
+      "eu_cross_border"
+    ],
+    "expected_procedure_ids": [
+      "proc_solvit_eu_public"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "solvit",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0211",
+    "family": "property_missing_region",
+    "language": "el",
+    "input_text": "Αυθαίρετο κτίσμα και ρύπανση #0",
+    "confirmed_facts": {
+      "sector": "property_environment"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "property_environment"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "region"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "property_missing_region",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0212",
+    "family": "property_missing_region",
+    "language": "el",
+    "input_text": "Αυθαίρετο κτίσμα και ρύπανση #1",
+    "confirmed_facts": {
+      "sector": "property_environment"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "property_environment"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "region"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "property_missing_region",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0213",
+    "family": "ambiguous_adr",
+    "language": "el",
+    "input_text": "Έχω πρόβλημα με κατάστημα",
+    "confirmed_facts": {
+      "sector": "consumer"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "prior_company_contact",
+      "cross_border_eu",
+      "pending_in_court"
+    ],
+    "expected_abstain": true,
+    "notes": "Must ask clarifying questions before recommending Consumer Ombudsman vs ECC Greece.",
+    "tags": [
+      "ambiguous_adr",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0214",
+    "family": "ambiguous_court_pending",
+    "language": "el",
+    "input_text": "Έχω ήδη κάνει αγωγή στο δικαστήριο κατά της εταιρείας",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": false,
+      "pending_in_court": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "Excluded from Consumer Ombudsman ADR when pending in court.",
+    "tags": [
+      "ambiguous_court_pending",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0215",
+    "family": "ambiguous_banking_court",
+    "language": "en",
+    "input_text": "Bank lawsuit is already pending in court",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "pending_in_court": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "Excluded from HOBIS when pending in court.",
+    "tags": [
+      "ambiguous_banking_court",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0216",
+    "family": "ambiguous_unknown_sector",
+    "language": "el",
+    "input_text": "Έχω μια αόριστη διαφορά #0",
+    "confirmed_facts": {},
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "sector"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "ambiguous_unknown_sector",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0217",
+    "family": "ambiguous_unknown_sector",
+    "language": "en",
+    "input_text": "Something went wrong yesterday #1",
+    "confirmed_facts": {},
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "sector"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "ambiguous_unknown_sector",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0218",
+    "family": "ambiguous_unknown_sector",
+    "language": "el",
+    "input_text": "Έχω μια αόριστη διαφορά #2",
+    "confirmed_facts": {},
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "sector"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "ambiguous_unknown_sector",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0219",
+    "family": "ambiguous_unknown_sector",
+    "language": "en",
+    "input_text": "Something went wrong yesterday #3",
+    "confirmed_facts": {},
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "sector"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "ambiguous_unknown_sector",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0220",
+    "family": "ambiguous_unknown_sector",
+    "language": "el",
+    "input_text": "Έχω μια αόριστη διαφορά #4",
+    "confirmed_facts": {},
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "sector"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "ambiguous_unknown_sector",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0221",
+    "family": "ambiguous_unknown_sector",
+    "language": "en",
+    "input_text": "Something went wrong yesterday #5",
+    "confirmed_facts": {},
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "sector"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "ambiguous_unknown_sector",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0222",
+    "family": "ambiguous_unknown_sector",
+    "language": "el",
+    "input_text": "Έχω μια αόριστη διαφορά #6",
+    "confirmed_facts": {},
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "sector"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "ambiguous_unknown_sector",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0223",
+    "family": "ambiguous_unknown_sector",
+    "language": "en",
+    "input_text": "Something went wrong yesterday #7",
+    "confirmed_facts": {},
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "sector"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "ambiguous_unknown_sector",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0224",
+    "family": "ambiguous_unknown_sector",
+    "language": "el",
+    "input_text": "Έχω μια αόριστη διαφορά #8",
+    "confirmed_facts": {},
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "sector"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "ambiguous_unknown_sector",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  }
+]

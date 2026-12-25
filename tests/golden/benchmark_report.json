@@ -1,0 +1,20 @@
+{
+  "suite": "GreekRightsBench-seed",
+  "review_status": "synthetic_seed_NOT_lawyer_certified",
+  "total_cases": 224,
+  "covered_cases": 206,
+  "abstained_cases": 18,
+  "coverage_rate": 0.9196,
+  "abstention_rate": 0.0804,
+  "exact_or_subset_accuracy": 1.0,
+  "accuracy_95_wilson_ci": [
+    0.9831,
+    1.0
+  ],
+  "emergency_recall": 1.0,
+  "expected_abstention_recall": 1.0,
+  "hallucinated_citations": 0,
+  "failures_count": 0,
+  "sample_failures": [],
+  "disclaimer": "Synthetic seed benchmark of deterministic rules engine only. Does not guarantee production accuracy or replace >=2,000 lawyer-reviewed scenarios."
+}

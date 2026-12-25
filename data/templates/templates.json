@@ -1,0 +1,101 @@
+[
+  {
+    "id": "tpl_consumer_withdrawal_14d",
+    "title_el": "Δήλωση Υπαναχώρησης 14 Ημερών (Εξ Αποστάσεως Σύμβαση)",
+    "title_en": "14-Day Withdrawal Notice (Distance Contract)",
+    "required_facts": ["sender_name", "recipient_name", "order_ref", "event_date"],
+    "body_el": "Προς: {{recipient_name}}\nΘέμα: Δήλωση Υπαναχώρησης από Εξ Αποστάσεως Σύμβαση (Αρ. Παραγγελίας: {{order_ref}})\n\nΑξιότιμοι κύριοι,\n\nΜε την παρούσα, βάσει του Ν. 2251/1994 και της Οδηγίας 2011/83/ΕΕ, δηλώνω εγγράφως την υπαναχώρησή μου από τη σύμβαση πώλησης/παροχής με αριθμό παραγγελίας {{order_ref}}, ημερομηνίας παραλαβής/σύναψης {{event_date}}.\n\nΠεριγραφή αγαθού/υπηρεσίας: {{summary}}\n\nΠαρακαλώ για την επιβεβαίωση παραλαβής της παρούσας δήλωσης και την επιστροφή του καταβληθέντος ποσού εντός της νόμιμης προθεσμίας.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΣτοιχεία επικοινωνίας: {{sender_contact}}",
+    "body_en": "To: {{recipient_name}}\nSubject: Notice of 14-Day Withdrawal from Distance Contract (Order Ref: {{order_ref}})\n\nDear Sir/Madam,\n\nPursuant to Greek Law 2251/1994 and Directive 2011/83/EU, I hereby give written notice that I withdraw from the contract for order {{order_ref}}, delivered/concluded on {{event_date}}.\n\nItem/service description: {{summary}}\n\nPlease confirm receipt of this notice in writing and arrange a refund within the statutory timeframe.\n\nSincerely,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_law_2251_1994", "src_eu_2011_83"]
+  },
+  {
+    "id": "tpl_consumer_defect_warranty",
+    "title_el": "Έγγραφο Αίτημα Νόμιμης Εγγύησης / Ελαττωματικού Προϊόντος",
+    "title_en": "Written Legal Guarantee / Defective Product Claim",
+    "required_facts": ["sender_name", "recipient_name", "order_ref", "event_date", "summary"],
+    "body_el": "Προς: {{recipient_name}}\nΘέμα: Αίτημα Αποκατάστασης Ελαττώματος — Νόμιμη Εγγύηση (Αρ.: {{order_ref}})\n\nΑξιότιμοι κύριοι,\n\nΑναφέρομαι στην αγορά με αριθμό παραστατικού/παραγγελίας {{order_ref}} (ημερομηνία παράδοσης/αγοράς: {{event_date}}). Το προϊόν παρουσιάζει την ακόλουθη έλλειψη ανταπόκρισης/ελάττωμα:\n\n{{summary}}\n\nΒάσει του Ν. 4967/2022 και του Ν. 2251/1994 (2ετής νόμιμη εγγύηση), παρακαλώ για την έγγραφη ανταπόκρισή σας με αριθμό αναφοράς/πρωτοκόλλου και την προσήκουσα αποκατάσταση (επισκευή, αντικατάσταση, μείωση τιμής ή επιστροφή χρημάτων).\n\nΕπισυνάπτω αντίγραφα σχετικών δικαιολογητικών.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
+    "body_en": "To: {{recipient_name}}\nSubject: Legal Guarantee Claim — Non-Conformity (Ref: {{order_ref}})\n\nDear Sir/Madam,\n\nI refer to purchase/order {{order_ref}} (delivered/purchased on {{event_date}}). The item presents the following defect/non-conformity:\n\n{{summary}}\n\nPursuant to Greek Law 4967/2022 and Law 2251/1994 (2-year legal guarantee), please acknowledge this claim in writing with a reference number and propose the appropriate remedy (repair, replacement, price reduction, or refund).\n\nCopies of supporting documents are attached.\n\nSincerely,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_law_4967_2022", "src_law_2251_1994"]
+  },
+  {
+    "id": "tpl_consumer_ombudsman_adr",
+    "title_el": "Σύνοψη Αναφοράς προς Συνήγορο του Καταναλωτή",
+    "title_en": "Consumer Ombudsman (ADR) Submission Summary",
+    "required_facts": ["sender_name", "recipient_name", "event_date", "summary"],
+    "body_el": "Προς: Συνήγορος του Καταναλωτή / Φορέας ΕΕΔ\nΚατά επιχείρησης: {{recipient_name}}\nΗμερομηνία περιστατικού: {{event_date}}\nΑριθμός προηγούμενου παραπόνου: {{order_ref}}\n\nΣύνοψη διαφοράς:\n{{summary}}\n\nΔηλώνω ότι έχει προηγηθεί γραπτή επικοινωνία με την επιχείρηση και η διαφορά δεν εκκρεμεί ενώπιον δικαστηρίου (Ν. 3297/2004). Επιδιωκόμενη διευθέτηση: {{desired_remedy}}\n\nΑιτών/ούσα: {{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
+    "body_en": "To: Hellenic Consumer Ombudsman / ADR Body\nAgainst trader: {{recipient_name}}\nEvent date: {{event_date}}\nPrior complaint reference: {{order_ref}}\n\nSummary of dispute:\n{{summary}}\n\nI state that I contacted the trader in writing prior to this submission and that this dispute is not pending before a court. Requested resolution: {{desired_remedy}}\n\nApplicant: {{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_synigoros_katanaloti"]
+  },
+  {
+    "id": "tpl_telecom_dispute",
+    "title_el": "Έγγραφο Παράπονο σε Πάροχο Τηλεπικοινωνιών",
+    "title_en": "Written Telecom Provider Dispute",
+    "required_facts": ["sender_name", "recipient_name", "order_ref", "event_date", "summary"],
+    "body_el": "Προς: {{recipient_name}}\nΘέμα: Έγγραφο Παράπονο — Αίτημα Μοναδικού Αριθμού Αναφοράς (Σύνδεση/Λογ.: {{order_ref}})\n\nΑξιότιμοι κύριοι,\n\nΣχετικά με τη σύνδεση/σύμβαση {{order_ref}} και το πρόβλημα που ανέκυψε στις {{event_date}}:\n\n{{summary}}\n\nΠαρακαλώ να μου χορηγήσετε γραπτώς τον μοναδικό αριθμό αναφοράς του παρόντος παραπόνου και να απαντήσετε εγγράφως εντός της προβλεπόμενης προθεσμίας 20 ημερολογιακών ημερών (ΕΕΤΤ).\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
+    "body_en": "To: {{recipient_name}}\nSubject: Written Telecom Complaint — Request for Unique Reference Number (Account/Line: {{order_ref}})\n\nDear Sir/Madam,\n\nRegarding account/line {{order_ref}} and the issue arising on {{event_date}}:\n\n{{summary}}\n\nPlease issue a unique written reference number for this complaint and respond in writing within the statutory 20-calendar-day period (EETT regulations).\n\nSincerely,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_eett_telecom"]
+  },
+  {
+    "id": "tpl_courier_damaged_parcel",
+    "title_el": "Έγγραφο Παράπονο για Χαμένο / Κατεστραμμένο Δέμα Courier",
+    "title_en": "Written Complaint for Damaged / Lost Courier Parcel",
+    "required_facts": ["sender_name", "recipient_name", "order_ref", "event_date", "summary"],
+    "body_el": "Προς: {{recipient_name}}\nΘέμα: Έγγραφο Παράπονο Ταχυδρομικής Αποστολής (Voucher: {{order_ref}})\n\nΑξιότιμοι κύριοι,\n\nΥποβάλλω εγγράφως παράπονο σχετικά με την αποστολή με αριθμό {{order_ref}} (ημερομηνία αποστολής/παράδοσης: {{event_date}}).\n\nΠεριγραφή προβλήματος:\n{{summary}}\n\nΠαρακαλώ για την παροχή αριθμού αναφοράς/πρωτοκόλλου και την εξέταση του αιτήματός μου εντός των προβλεπόμενων προθεσμιών ΕΕΤΤ (15 εργάσιμες ημέρες, ή έως 40 αν απαιτηθούν πρόσθετα στοιχεία). Επισυνάπτονται διαθέσιμα αποδεικτικά στοιχεία.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
+    "body_en": "To: {{recipient_name}}\nSubject: Written Postal/Courier Complaint (Tracking/Voucher: {{order_ref}})\n\nDear Sir/Madam,\n\nI hereby submit a written complaint regarding shipment {{order_ref}} (dispatch/delivery date: {{event_date}}).\n\nIssue description:\n{{summary}}\n\nPlease provide a reference number and examine this complaint within the applicable EETT timeframe (15 working days, or up to 40 if additional information is needed). Supporting evidence is attached.\n\nSincerely,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_eett_postal"]
+  },
+  {
+    "id": "tpl_energy_billing_dispute",
+    "title_el": "Έγγραφο Παράπονο Λογαριασμού / Υπηρεσίας Ενέργειας ή Ύδρευσης",
+    "title_en": "Written Energy / Water Billing or Service Dispute",
+    "required_facts": ["sender_name", "recipient_name", "order_ref", "event_date", "summary"],
+    "body_el": "Προς: {{recipient_name}}\nΘέμα: Αμφισβήτηση / Παράπονο Παροχής {{order_ref}}\n\nΑξιότιμοι κύριοι,\n\nΓια την παροχή με αριθμό {{order_ref}} (ημερομηνία γεγονότος/λογαριασμού: {{event_date}}), αναφέρω τα εξής:\n\n{{summary}}\n\nΠαρακαλώ για γραπτή επιβεβαίωση παραλαβής με αριθμό πρωτοκόλλου και αναλυτική απάντηση.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
+    "body_en": "To: {{recipient_name}}\nSubject: Billing / Service Dispute — Supply {{order_ref}}\n\nDear Sir/Madam,\n\nRegarding supply account {{order_ref}} (bill/event date: {{event_date}}), I raise the following dispute:\n\n{{summary}}\n\nPlease provide written acknowledgement with a protocol number and a detailed response.\n\nSincerely,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_raaey"]
+  },
+  {
+    "id": "tpl_gdpr_request",
+    "title_el": "Αίτημα Άσκησης Δικαιωμάτων GDPR (Άρθρα 15–17)",
+    "title_en": "GDPR Data Subject Rights Request (Articles 15–17)",
+    "required_facts": ["sender_name", "recipient_name", "summary"],
+    "body_el": "Προς: Υπεύθυνο Επεξεργασίας / DPO — {{recipient_name}}\nΘέμα: Αίτημα Άσκησης Δικαιωμάτων GDPR (Κανονισμός (ΕΕ) 2016/679)\n\nΑξιότιμοι κύριοι,\n\nΒάσει των άρθρων 12 και 15–17 του ΓΚΠΔ (GDPR), υποβάλλω το ακόλουθο αίτημα:\n\n{{summary}}\n\nΠαρακαλώ για γραπτή απάντηση χωρίς καθυστέρηση και σε κάθε περίπτωση εντός ενός (1) μηνός από την παραλαβή, σύμφωνα με το άρθρο 12 παρ. 3 GDPR.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
+    "body_en": "To: Data Controller / DPO — {{recipient_name}}\nSubject: GDPR Data Subject Request (Regulation (EU) 2016/679)\n\nDear Sir/Madam,\n\nPursuant to Articles 12 and 15–17 of the GDPR, I submit the following request:\n\n{{summary}}\n\nPlease respond in writing without undue delay and in any event within one (1) month of receipt, per GDPR Article 12(3).\n\nSincerely,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_gdpr_2016_679", "src_dpa_gr"]
+  },
+  {
+    "id": "tpl_bank_written_complaint",
+    "title_el": "Έγγραφο Παράπονο προς Τράπεζα / Χρηματοπιστωτικό Φορέα",
+    "title_en": "Written Complaint to Bank / Financial Provider",
+    "required_facts": ["sender_name", "recipient_name", "order_ref", "event_date", "summary"],
+    "body_el": "Προς: Υπηρεσία Παραπόνων — {{recipient_name}}\nΘέμα: Έγγραφο Παράπονο (Λογ./Κάρτα/Σύμβαση: {{order_ref}})\n\nΑξιότιμοι κύριοι,\n\nΑναφορικά με τη σύμβαση/λογαριασμό {{order_ref}} και το συμβάν της {{event_date}}:\n\n{{summary}}\n\nΠαρακαλώ να μου χορηγήσετε γραπτό αριθμό πρωτοκόλλου παραλαβής και αιτιολογημένη απάντηση. Επιφυλάσσομαι παντός νόμιμου δικαιώματός μου, συμπεριλαμβανομένης προσφυγής στον Ελληνικό Χρηματοοικονομικό Μεσολαβητή (hobis.gr) εντός ενός έτους.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
+    "body_en": "To: Complaints Department — {{recipient_name}}\nSubject: Formal Written Complaint (Account/Card/Contract: {{order_ref}})\n\nDear Sir/Madam,\n\nRegarding contract/account {{order_ref}} and the incident dated {{event_date}}:\n\n{{summary}}\n\nPlease provide a written protocol number and reasoned reply. I reserve all legal rights, including escalation to the Hellenic Financial Ombudsman (hobis.gr) within one year.\n\nSincerely,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_hobis"]
+  },
+  {
+    "id": "tpl_flight_eu261",
+    "title_el": "Αίτημα Αποζημίωσης / Επιστροφής Πτήσης (EU261)",
+    "title_en": "EU261 Flight Compensation / Refund Claim",
+    "required_facts": ["sender_name", "recipient_name", "order_ref", "event_date", "summary"],
+    "body_el": "Προς: {{recipient_name}}\nΘέμα: Αίτημα βάσει Κανονισμού (ΕΚ) 261/2004 (Κράτηση/PNR: {{order_ref}})\n\nΑξιότιμοι κύριοι,\n\nΑναφέρομαι στην πτήση της {{event_date}} με κωδικό κράτησης {{order_ref}}. Περιγραφή περιστατικού:\n\n{{summary}}\n\nΒάσει του Κανονισμού (ΕΚ) 261/2004, παρακαλώ για γραπτή επιβεβαίωση και εξέταση της προβλεπόμενης αποζημίωσης / επιστροφής εξόδων. Επισυνάπτονται εισιτήριο και αποδεικτικά.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
+    "body_en": "To: {{recipient_name}}\nSubject: Claim under Regulation (EC) No 261/2004 (Booking/PNR: {{order_ref}})\n\nDear Sir/Madam,\n\nI refer to my flight on {{event_date}} under booking reference {{order_ref}}. Incident details:\n\n{{summary}}\n\nPursuant to Regulation (EC) No 261/2004, please confirm receipt in writing and process the applicable compensation and/or expense reimbursement. Ticket and receipts are attached.\n\nSincerely,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_eu261_hcaa"]
+  },
+  {
+    "id": "tpl_labour_dispute_summary",
+    "title_el": "Σύνοψη Στοιχείων Εργατικής Διαφοράς (Προσχέδιο)",
+    "title_en": "Labour Dispute Facts Summary (Draft)",
+    "required_facts": ["sender_name", "recipient_name", "event_date", "summary"],
+    "body_el": "Προς: Αρμόδια Υπηρεσία Επιθεώρησης Εργασίας / Νομικό Σύμβουλο\nΕργοδότης: {{recipient_name}}\nΗμερομηνία αναφοράς: {{event_date}}\n\nΠεριγραφή εργατικής διαφοράς:\n{{summary}}\n\nΔιαθέσιμα τεκμήρια: {{desired_remedy}}\n\nΣΗΜΕΙΩΣΗ: Προσχέδιο οργάνωσης — για απόλυση ή διεκδίκηση μισθών ελέγξτε τις δικαστικές προθεσμίες με δικηγόρο.\n\nΕργαζόμενος/η: {{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
+    "body_en": "To: Hellenic Labour Inspectorate / Legal Counsel\nEmployer: {{recipient_name}}\nReference date: {{event_date}}\n\nDescription of labour dispute:\n{{summary}}\n\nAvailable evidence / requested action: {{desired_remedy}}\n\nNOTE: Organizational draft — consult a Greek labour lawyer regarding strict dismissal/wage court deadlines.\n\nEmployee: {{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_hli"]
+  },
+  {
+    "id": "tpl_public_authority_petition",
+    "title_el": "Έγγραφο Αίτημα / Αναφορά προς Δημόσια Αρχή",
+    "title_en": "Written Petition / Submission to Public Authority",
+    "required_facts": ["sender_name", "recipient_name", "summary"],
+    "body_el": "Προς: {{recipient_name}}\nΘέμα: Αίτημα / Αναφορά Πολίτη (Σχετ.: {{order_ref}})\n\nΑξιότιμοι κύριοι,\n\nΥποβάλλω το κάτωθι αίτημα/αναφορά (ημερομηνία περιστατικού: {{event_date}}):\n\n{{summary}}\n\nΠαρακαλώ για την πρωτοκόλληση του παρόντος και τη γραπτή ενημέρωσή μου.\n\nΣΗΜΕΙΩΣΗ: Η παρούσα αναφορά δεν υποκαθιστά αποκλειστικές ενδικοφανείς ή δικαστικές προθεσμίες.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
+    "body_en": "To: {{recipient_name}}\nSubject: Citizen Petition / Submission (Ref: {{order_ref}})\n\nDear Sir/Madam,\n\nI submit the following petition/report (event date: {{event_date}}):\n\n{{summary}}\n\nPlease register this submission with a protocol number and respond in writing.\n\nNOTE: An informal petition does NOT substitute for strict administrative or judicial appeal deadlines.\n\nSincerely,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_synigoros_politi", "src_gov_gr"]
+  }
+]

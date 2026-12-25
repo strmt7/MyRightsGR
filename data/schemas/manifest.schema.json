@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://myrights.gr/schemas/manifest.schema.json",
+  "title": "MyRightsGR Signed Catalog Manifest Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "created_at",
+    "expires_at",
+    "min_app_version",
+    "sha256",
+    "size",
+    "signature",
+    "key_id"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "catalog_version": { "type": "string" },
+    "created_at": { "type": "string" },
+    "expires_at": { "type": "string" },
+    "min_app_version": { "type": "integer", "minimum": 1 },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "size": { "type": "integer", "minimum": 1 },
+    "signature": { "type": "string" },
+    "key_id": { "type": "string" }
+  }
+}
