@@ -31,7 +31,8 @@ data class BillingState(
     val isProUnlocked: Boolean = false,
     val formattedPrice: String? = null,
     val isConnected: Boolean = false,
-    val statusMessage: StoreMessage? = null
+    val statusMessage: StoreMessage? = null,
+    val checkingOffer: Boolean = false
 )
 
 /** One application-scoped client. All calls and Play callbacks run on the main thread. */
@@ -81,7 +82,7 @@ class PlayBillingManager(
     private fun refresh(manual: Boolean = false, allowAckRecheck: Boolean = true) {
         if (closed) return
         restoreRequested = restoreRequested || manual
-        _state.value = state.value.copy(formattedPrice = null, isConnected = billingClient.isReady)
+        _state.value = state.value.startOfferCheck(billingClient.isReady)
         if (connecting) return
         if (setupComplete) {
             // Even when disconnected, making an API call lets Play reconnect automatically.
@@ -99,7 +100,7 @@ class PlayBillingManager(
 
             override fun onBillingServiceDisconnected() {
                 if (closed) return
-                _state.value = state.value.copy(isConnected = false, formattedPrice = null)
+                _state.value = state.value.finishOfferCheck(false, null)
             }
         })
     }
@@ -162,7 +163,7 @@ class PlayBillingManager(
                 pro == null || offer == null || offer.formattedPrice.isBlank() || offer.priceCurrencyCode.isBlank() ||
                 offer.rentalDetails != null || offer.preorderDetails != null
             ) {
-                _state.value = state.value.copy(isConnected = billingClient.isReady, formattedPrice = null)
+                _state.value = state.value.finishOfferCheck(billingClient.isReady, null)
                 return@queryProductDetailsAsync
             }
             val quote = OfferQuote(offer.formattedPrice, offer.priceCurrencyCode, offer.priceAmountMicros,
@@ -176,14 +177,14 @@ class PlayBillingManager(
             } else {
                 // A price change requires a new user action.
                 displayedOffer = quote
-                _state.value = state.value.copy(isConnected = true, formattedPrice = offer.formattedPrice)
+                _state.value = state.value.finishOfferCheck(true, offer.formattedPrice)
             }
         }
     }
 
     fun launchPurchaseFlow(activity: Activity) {
         if (closed || state.value.isProUnlocked || !state.value.isConnected || state.value.formattedPrice == null) return
-        _state.value = state.value.copy(formattedPrice = null, statusMessage = null)
+        _state.value = state.value.startOfferCheck(connected = true, forCheckout = true)
         queryOffer(++revision, WeakReference(activity))
     }
 
@@ -242,7 +243,7 @@ class PlayBillingManager(
         app.unregisterActivityLifecycleCallbacks(lifecycle)
         handler.removeCallbacksAndMessages(null)
         acknowledgements.clear()
-        _state.value = state.value.copy(isConnected = false, formattedPrice = null)
+        _state.value = state.value.finishOfferCheck(false, null)
         billingClient.endConnection()
     }
 }

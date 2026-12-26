@@ -39,7 +39,8 @@ internal fun BillingState.reconcile(
     return BillingState(
         isProUnlocked = if (ownership == Ownership.Unknown) isProUnlocked else ownership is Ownership.Owned,
         isConnected = connected,
-        statusMessage = message
+        statusMessage = message,
+        checkingOffer = ownership == Ownership.Absent
     )
 }
 
@@ -48,10 +49,30 @@ internal fun checkoutErrorMessage(response: Int): StoreMessage? = when (response
     else -> StoreMessage.FAILED
 }
 
-internal data class PaywallPresentation(val price: String?, val message: StoreMessage?)
+internal fun BillingState.startOfferCheck(connected: Boolean, forCheckout: Boolean = false) = copy(
+    isConnected = connected,
+    formattedPrice = null,
+    checkingOffer = true,
+    statusMessage = if (forCheckout || statusMessage == StoreMessage.UNAVAILABLE) null else statusMessage,
+)
+
+internal fun BillingState.finishOfferCheck(connected: Boolean, price: String?) = copy(
+    isConnected = connected,
+    checkingOffer = false,
+    formattedPrice = price?.takeIf { connected && it.isNotBlank() },
+)
+
+internal data class PaywallPresentation(
+    val price: String?,
+    val message: StoreMessage?,
+    val checking: Boolean = false,
+)
 
 /** A missing price is a fallback, never a second explanation for the same payment. */
 internal fun BillingState.paywall(): PaywallPresentation {
+    if (checkingOffer && !isProUnlocked) {
+        return PaywallPresentation(null, statusMessage, checking = statusMessage == null)
+    }
     val price = when (statusMessage) {
         StoreMessage.PENDING, StoreMessage.RESTORE_OFFLINE, StoreMessage.UNAVAILABLE -> null
         StoreMessage.FAILED, StoreMessage.NOT_FOUND, null ->

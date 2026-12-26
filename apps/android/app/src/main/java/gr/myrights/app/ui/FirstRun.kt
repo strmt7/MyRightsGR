@@ -112,7 +112,9 @@ internal fun ProPage(greek: Boolean, billing: BillingState, close: () -> Unit, r
                 StoreMessage.FAILED -> if (greek) "Η αγορά δεν ολοκληρώθηκε." else "The purchase didn’t go through."
                 StoreMessage.UNAVAILABLE -> if (greek) "Η αγορά του Pro δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο."
                     else "You can’t buy Pro right now. Please try again later."
-                null -> null
+                null -> if (offer.checking) {
+                    if (greek) "Έλεγχος τιμής στο Google Play…" else "Checking the price on Google Play…"
+                } else null
             }
             if (status != null) Text(status, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 color = colors.onSurfaceVariant, style = fonts.bodyMedium)

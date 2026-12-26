@@ -51,6 +51,21 @@ class BillingPolicyTest {
     }
 
     @Test
+    fun recheckingThePriceDoesNotImplyAFailureOrAllowASecondTap() {
+        val offer = BillingState(formattedPrice = "€1", isConnected = true)
+        val waiting = PaywallPresentation(null, null, checking = true)
+        val checkout = offer.startOfferCheck(connected = true, forCheckout = true)
+        assertNull(checkout.formattedPrice)
+        assertEquals(waiting, checkout.paywall())
+        assertEquals(waiting, offer.reconcile(Ownership.Absent, false, true).paywall())
+        assertEquals(PaywallPresentation(null, StoreMessage.UNAVAILABLE), checkout.finishOfferCheck(true, null).paywall())
+        assertEquals(PaywallPresentation(null, StoreMessage.UNAVAILABLE), checkout.finishOfferCheck(false, "€1").paywall())
+        assertEquals(PaywallPresentation("€2", null), checkout.finishOfferCheck(true, "€2").paywall())
+        val pending = offer.reconcile(Ownership.Pending, false, true)
+        assertEquals(PaywallPresentation(null, StoreMessage.PENDING), pending.startOfferCheck(true).paywall())
+    }
+
+    @Test
     fun paywallShowsOneSpecificExplanationInsteadOfTheMissingPriceFallback() {
         val pending = BillingState().reconcile(Ownership.Pending, manualRestore = false, connected = true)
         val waiting = PaywallPresentation(null, StoreMessage.PENDING)
