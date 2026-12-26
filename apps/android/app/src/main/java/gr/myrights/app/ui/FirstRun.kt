@@ -20,13 +20,13 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import gr.myrights.app.ui.theme.Glass
 import gr.myrights.app.ui.theme.Pine
 import gr.myrights.app.billing.BillingState
 import gr.myrights.app.billing.StoreMessage
+import gr.myrights.app.billing.paywall
 
 @Composable
 internal fun Welcome(greek: Boolean, accept: () -> Unit) {
@@ -99,24 +99,26 @@ internal fun ProPage(greek: Boolean, billing: BillingState, close: () -> Unit, r
                 else "Save your draft as a PDF or choose which redacted copies to include in a ZIP. You can also make an encrypted backup.")
             Text(if (greek) "Η αναζήτηση, ο κατάλογος φορέων και οι αριθμοί έκτακτης ανάγκης είναι δωρεάν. Μπορείτε να έχετε έως δύο ενεργούς φακέλους."
                 else "Search, the directory and emergency numbers are free. You can keep up to two cases active at a time.", style = fonts.bodyMedium)
-            if (!billing.isProUnlocked) {
-                val price = billing.formattedPrice?.takeIf { billing.isConnected }
-                if (price == null) Text(if (greek) "Η αγορά δεν είναι διαθέσιμη αυτή τη στιγμή." else "Purchases are unavailable right now.",
-                    Modifier.fillMaxWidth(), color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
-                else Primary(if (greek) "Αγορά Pro · $price" else "Buy Pro · $price", onClick = purchase)
+            val offer = billing.paywall()
+            offer.price?.let { price ->
+                Primary(if (greek) "Αγορά Pro · $price" else "Buy Pro · $price", onClick = purchase)
             }
-            TextButton(restore, Modifier.fillMaxWidth()) {
-                Text(if (greek) "Επαναφορά αγοράς από το Google Play" else "Restore purchase from Google Play")
-            }
-            val status = when (billing.statusMessage) {
-                StoreMessage.RESTORE_OFFLINE -> if (greek) "Συνδεθείτε στο Google Play για να επαναφέρετε την αγορά σας." else "Connect to Google Play to restore your purchase."
+            val status = when (offer.message) {
+                StoreMessage.RESTORE_OFFLINE -> if (greek) "Δεν μπορέσαμε να ελέγξουμε την αγορά σας. Συνδεθείτε στο Google Play και δοκιμάστε ξανά."
+                    else "We couldn’t check your purchase. Connect to Google Play and try again."
                 StoreMessage.NOT_FOUND -> if (greek) "Δεν βρέθηκε αγορά του Pro σε αυτόν τον λογαριασμό." else "We couldn’t find a Pro purchase for this account."
-                StoreMessage.PENDING -> if (greek) "Το Google Play δεν έχει επιβεβαιώσει ακόμη την αγορά." else "Google Play hasn’t confirmed your purchase yet."
+                StoreMessage.PENDING -> if (greek) "Η πληρωμή σας εκκρεμεί. Δείτε στο Google Play αν χρειάζεται να κάνετε κάτι ακόμη."
+                    else "Your payment is pending. Check Google Play to see if you need to do anything else."
                 StoreMessage.FAILED -> if (greek) "Η αγορά δεν ολοκληρώθηκε." else "The purchase didn’t go through."
-                StoreMessage.UNAVAILABLE, null -> null
+                StoreMessage.UNAVAILABLE -> if (greek) "Η αγορά του Pro δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο."
+                    else "You can’t buy Pro right now. Please try again later."
+                null -> null
             }
             if (status != null) Text(status, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 color = colors.onSurfaceVariant, style = fonts.bodyMedium)
+            TextButton(restore, Modifier.fillMaxWidth()) {
+                Text(if (greek) "Επαναφορά αγοράς από το Google Play" else "Restore purchase from Google Play")
+            }
         }
     }
 }

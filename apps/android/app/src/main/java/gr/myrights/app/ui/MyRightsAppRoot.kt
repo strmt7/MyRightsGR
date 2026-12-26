@@ -35,8 +35,20 @@ internal class Session : ViewModel() {
     var caseSearch by mutableStateOf("")
     var caseFilter by mutableStateOf(CaseFilter.All)
     var preparation by mutableStateOf<PreparationDraft?>(null)
-    var caseId by mutableStateOf<String?>(null)
     var editing by mutableStateOf<String?>(null)
+    val redaction = RedactionSession()
+    private var selectedCase by mutableStateOf<String?>(null)
+
+    // All three drafts belong to one case. A configuration change keeps the same owner.
+    var caseId: String?
+        get() = selectedCase
+        set(value) {
+            if (value == selectedCase) return
+            editing = null
+            preparation = null
+            redaction.clear()
+            selectedCase = value
+        }
 }
 
 @Composable
@@ -81,8 +93,6 @@ fun MyRightsAppRoot(
         // Keep unsaved input for review, unless its owning case has been deleted.
         if (caseId != null && changed.latest.none { it.id == caseId }) {
             caseId = null
-            session.editing = null
-            session.preparation = null
         }
         Toast.makeText(context, if (isGreek) "Ο φάκελος άλλαξε. Ελέγξτε την τελευταία έκδοση και δοκιμάστε ξανά."
             else "The case has changed. Check the latest version and try again.", Toast.LENGTH_LONG).show()
@@ -162,7 +172,7 @@ fun MyRightsAppRoot(
                 catalog = catalog,
                 isGreek = isGreek,
                 isPro = billingState.isProUnlocked,
-                onSelectCase = { session.editing = null; caseId = it.id },
+                onSelectCase = { caseId = it.id },
                 onStart = { selectedTab = 0 },
                 onUpgrade = { showProSheet = true }
             )
@@ -221,7 +231,7 @@ fun MyRightsAppRoot(
             isGreek = isGreek,
             isPro = billingState.isProUnlocked,
             session = session,
-            onDismiss = { session.editing = null; session.preparation = null; caseId = null },
+            onDismiss = { caseId = null },
             onUpdateCase = { updated ->
                 // A failed launch can follow a recorded handoff in the same click before
                 // recomposition. Only this exact transition may advance the editor's base.
@@ -234,8 +244,6 @@ fun MyRightsAppRoot(
             onDeleteCase = { id ->
                 if (id == openCase.id && persistCases { app.vaultStore.replaceCase(openCase, null) }) {
                     gr.myrights.app.reminders.DeadlineReminderWorker.cancel(context, id)
-                    session.editing = null
-                    session.preparation = null
                     caseId = null
                 }
             },

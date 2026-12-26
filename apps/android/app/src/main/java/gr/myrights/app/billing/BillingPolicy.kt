@@ -48,6 +48,22 @@ internal fun checkoutErrorMessage(response: Int): StoreMessage? = when (response
     else -> StoreMessage.FAILED
 }
 
+internal data class PaywallPresentation(val price: String?, val message: StoreMessage?)
+
+/** A missing price is a fallback, never a second explanation for the same payment. */
+internal fun BillingState.paywall(): PaywallPresentation {
+    val price = when (statusMessage) {
+        StoreMessage.PENDING, StoreMessage.RESTORE_OFFLINE, StoreMessage.UNAVAILABLE -> null
+        StoreMessage.FAILED, StoreMessage.NOT_FOUND, null ->
+            formattedPrice?.takeIf { !isProUnlocked && isConnected && it.isNotBlank() }
+    }
+    val message = when (statusMessage) {
+        StoreMessage.UNAVAILABLE, null -> StoreMessage.UNAVAILABLE.takeIf { !isProUnlocked && price == null }
+        else -> statusMessage
+    }
+    return PaywallPresentation(price, message)
+}
+
 /** Match the actual terms even if two currencies share a symbol. Never cache ProductDetails. */
 internal data class OfferQuote(
     val formattedPrice: String,

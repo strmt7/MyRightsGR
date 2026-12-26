@@ -131,7 +131,7 @@ internal fun CaseDetailDialog(
     var consentChecked by remember(caseRecord) { mutableStateOf(false) }
     var protocolInput by remember { mutableStateOf("") }
     var showConsentPreview by remember(caseRecord) { mutableStateOf(false) }
-    var redactTarget by remember { mutableStateOf<EvidenceItem?>(null) }
+    val redaction = session.redaction
 
     // Whenever draft or recipient changes, invalidate consent checkbox per PDF B/26!
     LaunchedEffect(draftText, recipientInput, caseRecord.evidence, catalog.catalogVersion, showConsentPreview) {
@@ -142,15 +142,20 @@ internal fun CaseDetailDialog(
     var processing by remember { mutableStateOf(false) }
     val currentRecord by rememberUpdatedState(caseRecord)
     val entitled by rememberUpdatedState(isPro)
-    fun attach(copy: Boolean, prepare: () -> Result<EvidenceItem>) {
+    fun attach(edit: RedactionSelection? = null, prepare: () -> Result<EvidenceItem>) {
         if (processing || !entitled) return
+        val copy = edit != null
+        if (edit != null && (redaction.active !== edit || edit.source(currentRecord, entitled) == null)) return
         processing = true
         scope.launch {
             try {
                 val saved = app.vaultStore.attach(prepare) commit@{ item ->
                     val record = currentRecord
-                    if (!entitled || record.id != caseRecord.id || record.state == CaseState.CLOSED ||
-                        (copy && record.evidence.none { it.id == item.originalEvidenceId })) return@commit false
+                    if (!entitled || record.id != caseRecord.id || record.state == CaseState.CLOSED) return@commit false
+                    if (edit != null) {
+                        val source = edit.source(record, entitled) ?: return@commit false
+                        if (redaction.active !== edit || source.id != item.originalEvidenceId) return@commit false
+                    }
                     val now = Instant.now().toString()
                     val title = if (copy) (if (isGreek) "Αποθηκεύτηκε αντίγραφο με απόκρυψη στοιχείων" else "Saved a copy with details hidden")
                         else if (isGreek) "Προστέθηκε αποδεικτικό" else "Evidence added"
@@ -161,7 +166,7 @@ internal fun CaseDetailDialog(
                         updatedAtIso = now
                     ))
                 }
-                if (saved && copy) redactTarget = null
+                if (saved && edit != null) redaction.clear(edit)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -174,7 +179,7 @@ internal fun CaseDetailDialog(
     }
 
     val evidencePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null && isPro) attach(copy = false) {
+        if (uri != null && isPro) attach {
             val mime = context.contentResolver.getType(uri) ?: "application/octet-stream"
             val name = uri.lastPathSegment?.substringAfterLast('/')?.take(160) ?: "evidence_file"
             app.vaultStore.importEvidence(uri, name, mime)
@@ -253,7 +258,7 @@ internal fun CaseDetailDialog(
                                     )
                                 }
                                 if (ev.mimeType.startsWith("image/") && isPro && caseRecord.state != CaseState.CLOSED) {
-                                    TextButton(onClick = { redactTarget = ev }) {
+                                    TextButton(onClick = { redaction.open(caseRecord.id, ev) }) {
                                         Text(if (isGreek) "Απόκρυψη στοιχείων" else "Hide details")
                                     }
                                 }
@@ -610,8 +615,10 @@ internal fun CaseDetailDialog(
     }
 
     // Copy-safe Redaction Dialog
-    val target = redactTarget
-    if (target != null) {
+    val edit = redaction.active
+    val target = edit?.source(caseRecord, isPro)
+    if (edit != null && target == null) SideEffect { redaction.clear(edit) }
+    if (edit != null && target != null) key(edit) {
         val decoded by produceState<Result<Bitmap>?>(null, target.id) {
             value = withContext(Dispatchers.IO) {
                 runCatching {
@@ -626,11 +633,11 @@ internal fun CaseDetailDialog(
         }
         val bmp = decoded?.getOrNull()
         if (decoded == null) {
-            AlertDialog(onDismissRequest = { redactTarget = null }, text = { LinearProgressIndicator(Modifier.fillMaxWidth()) },
-                confirmButton = { TextButton({ redactTarget = null }) { Text(if (isGreek) "Άκυρο" else "Cancel") } })
+            AlertDialog(onDismissRequest = { redaction.clear(edit) }, text = { LinearProgressIndicator(Modifier.fillMaxWidth()) },
+                confirmButton = { TextButton({ redaction.clear(edit) }) { Text(if (isGreek) "Άκυρο" else "Cancel") } })
         }
         if (decoded?.isFailure == true) LaunchedEffect(target.id) {
-            redactTarget = null
+            redaction.clear(edit)
             Toast.makeText(context, if (isGreek) "Η εικόνα δεν ανοίγει ή ξεπερνά τα 12 MP."
                 else "The image couldn’t be opened or is larger than 12 MP.", Toast.LENGTH_LONG).show()
         }
@@ -639,9 +646,10 @@ internal fun CaseDetailDialog(
             RedactionDialog(
                 bitmap = bmp,
                 isGreek = isGreek,
-                onDismiss = { if (!processing) redactTarget = null },
+                selection = edit,
+                onDismiss = { if (!processing) redaction.clear(edit) },
                 onSaveCopy = { boxes ->
-                    attach(copy = true) { app.vaultStore.saveRedactedCopy(target, bmp, boxes) }
+                    attach(edit) { app.vaultStore.saveRedactedCopy(target, bmp, boxes) }
                 }
             )
         }

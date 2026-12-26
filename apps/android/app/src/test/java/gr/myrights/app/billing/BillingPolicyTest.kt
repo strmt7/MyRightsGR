@@ -51,6 +51,34 @@ class BillingPolicyTest {
     }
 
     @Test
+    fun paywallShowsOneSpecificExplanationInsteadOfTheMissingPriceFallback() {
+        val pending = BillingState().reconcile(Ownership.Pending, manualRestore = false, connected = true)
+        val waiting = PaywallPresentation(null, StoreMessage.PENDING)
+        assertEquals(waiting, pending.paywall())
+        assertEquals(waiting, pending.copy(formattedPrice = "€1").paywall())
+        assertEquals(waiting, pending.reconcile(Ownership.Unknown, false, false).paywall())
+        for (message in listOf(StoreMessage.FAILED, StoreMessage.NOT_FOUND, StoreMessage.RESTORE_OFFLINE)) {
+            assertEquals(PaywallPresentation(null, message), BillingState(statusMessage = message).paywall())
+        }
+    }
+
+    @Test
+    fun paywallOffersOnlyUsablePricesAndKeepsRestoreFeedbackForCachedOwners() {
+        val offer = BillingState(formattedPrice = "€1", isConnected = true)
+        val unavailable = PaywallPresentation(null, StoreMessage.UNAVAILABLE)
+        assertEquals(unavailable, offer.copy(isConnected = false).paywall())
+        assertEquals(unavailable, offer.copy(formattedPrice = " ").paywall())
+        assertEquals(unavailable, offer.copy(statusMessage = StoreMessage.UNAVAILABLE).paywall())
+        for (message in listOf(null, StoreMessage.FAILED, StoreMessage.NOT_FOUND)) {
+            assertEquals(PaywallPresentation("€1", message), offer.copy(statusMessage = message).paywall())
+        }
+        val cached = offer.copy(isProUnlocked = true)
+        assertEquals(PaywallPresentation(null, null), cached.reconcile(Ownership.Unknown, false, false).paywall())
+        assertEquals(PaywallPresentation(null, StoreMessage.RESTORE_OFFLINE),
+            cached.reconcile(Ownership.Unknown, true, false).paywall())
+    }
+
+    @Test
     fun foregroundCanPromotePendingToOwnedAndClearThePendingMessage() {
         val result = resolveOwnership(app, listOf(receipt()), fullInventory = true)
         assertEquals(setOf("test-a"), (result as Ownership.Owned).toAcknowledge)

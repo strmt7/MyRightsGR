@@ -62,6 +62,9 @@ These checks span design iterations. They are separate from physical accessibili
 | 50 | Switching languages after a restart | On the optimized APK, created a Greek energy case, entered a synthetic name, marked two of three items, saved and stopped the process. Reopened in English and checked the same name, progress and two selections with English labels. |
 | 51 | Back with the keyboard open | On API 26, the first system Back dismissed the keyboard. The next Back offered to discard changes. The repeatable test uses the toolbar arrow and checks the selection before leaving and again after choosing Keep editing. |
 | 52 | Temporary screen capture | After an abrupt emulator shutdown, a saved preference disagreed with the last observed window flag. Removed persistent opt-out. Check the switch and window before, during and after pausing the activity. |
+| 53 | Payment in progress | Show one pending-payment message when no price can be offered. Verified the presentation policy on the JVM. A real Google Play test is still required. |
+| 54 | Rotating during image editing | Recreate the activity with two completed masks, decode a fresh image, undo the last mask and compare the remaining coordinates with the original selection. |
+| 55 | Switching cases and images | Checked that starting another edit, changing case or replacing an image cannot carry the previous masks across. A late dismissal cannot clear the new selection. |
 
 ## How to repeat
 
@@ -74,7 +77,7 @@ adb -s $qaSerial install -r apps/android/app/build/outputs/apk/androidTest/debug
 adb -s $qaSerial shell am instrument -w -e disposableVault true gr.myrights.app.debug.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-A successful run reports twelve tests. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, both languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
+A successful run reports thirteen tests, including activity recreation during redaction. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, both languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
 
 ## Motion measurements
 

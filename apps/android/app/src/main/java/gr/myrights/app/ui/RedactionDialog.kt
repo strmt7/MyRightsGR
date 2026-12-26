@@ -28,9 +28,8 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 
-// The session holds only geometry. Never save a bitmap or the editing session in a Bundle.
-private class MaskEditor(val width: Int, val height: Int) {
-    val areas = mutableStateListOf<RedactionArea>()
+// A drag belongs to this preview. Only completed source-pixel bounds survive recreation.
+private class MaskEditor(val width: Int, val height: Int, val areas: MutableList<RedactionArea>) {
     var dragging by mutableStateOf(false)
     val fullyCovered by derivedStateOf { areas.lastOrNull()?.coversAll == true }
 
@@ -47,7 +46,20 @@ fun RedactionDialog(
     onDismiss: () -> Unit,
     onSaveCopy: (List<RectF>) -> Unit
 ) {
-    val editor = remember(bitmap) { MaskEditor(bitmap.width, bitmap.height) }
+    RedactionDialog(bitmap, isGreek, null, onDismiss, onSaveCopy)
+}
+
+@Composable
+internal fun RedactionDialog(
+    bitmap: Bitmap,
+    isGreek: Boolean,
+    selection: RedactionSelection?,
+    onDismiss: () -> Unit,
+    onSaveCopy: (List<RectF>) -> Unit
+) {
+    val editor = remember(bitmap, selection) {
+        MaskEditor(bitmap.width, bitmap.height, selection?.areas ?: mutableStateListOf())
+    }
     PageDialog(if (isGreek) "Απόκρυψη στοιχείων" else "Hide details in a copy", isGreek, onDismiss) {
         BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp)) {
             // Keep the image still and visible while scrolling through the edge controls.

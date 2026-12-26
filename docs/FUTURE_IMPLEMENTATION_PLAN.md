@@ -52,6 +52,10 @@ In 35 examples the full procedure set includes an earlier contact step. Only a c
 
 ### Files and recovery
 
+A completed mask stays in activity memory across configuration changes. It belongs to one case, image and digest. A new selection starts empty. A drag in progress and an interrupted save can be cancelled on rotation. Verify that a saved copy exists before relying on it. Unsaved masks do not survive process termination. See [Android state guidance](https://developer.android.com/develop/ui/compose/state-saving).
+
+For [pending Play payments](https://developer.android.com/google/play/billing/integrate#pending), the screen shows a single status without a purchase offer. Exercise resolution, restore, acknowledgement and refund on a real Play test track.
+
 Case edits compare the original record with the latest vault contents under the same lock as the write. A stale snapshot cannot recreate a deleted case or silently discard newer evidence. A failed attachment commit removes only the rejected staging file. Changes to other records survive.
 
 The preview shows the draft and allows per-copy selection. The app checks each selected copy before writing, verifies it again while streaming and checks the length and digest of the saved file on readback. A write-only provider can leave an unverified result. Cleanup is limited to a newly created, initially empty document whose provider supports deletion. Keep originals until a restore succeeds. Backup and restore use [separate activity result launchers](https://developer.android.com/training/basics/intents/result) to preserve direction across recreation. A backup includes originals and encrypted case data.

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -113,6 +114,62 @@ class VisualControlsTest {
             assertEquals(RectF(.25f, .25f, .75f, .75f), saved.get().single())
         }
         source.recycle()
+    }
+
+    @Test fun recreationPreservesOnlyTheCurrentImagesCompletedMasks() {
+        fixtureOnly()
+        val image = EvidenceItem("image", "sample.png", "image/png", "sample", "hash", addedAtIso = "")
+        val record = CaseRecord("sample", "Sample", "", "procedure", "authority", "test",
+            evidence = listOf(image), createdAtIso = "", updatedAtIso = "")
+        val saved = AtomicReference<List<RectF>>()
+        val finished = CountDownLatch(1)
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            fun show(first: Boolean) {
+                scenario.onActivity { activity ->
+                    val session = ViewModelProvider(activity)[Session::class.java]
+                    if (first) {
+                        session.caseId = record.id
+                        session.redaction.open(record.id, image)
+                    }
+                    val edit = requireNotNull(session.redaction.active)
+                    assertEquals(image, edit.source(record, true))
+                    // A recreated screen decodes a fresh bitmap for the same source.
+                    val bitmap = Bitmap.createBitmap(480, 240, Bitmap.Config.ARGB_8888)
+                    activity.setContent {
+                        MyRightsTheme {
+                            RedactionDialog(bitmap, false, edit, { session.redaction.clear(edit) }) {
+                                saved.set(it)
+                                finished.countDown()
+                            }
+                        }
+                    }
+                }
+            }
+            show(first = true)
+            tapText("Add area")
+            tapText("Cover all")
+            assertTrue(device.wait(Until.hasObject(By.text("Entire image covered")), 8_000))
+            scenario.recreate()
+            show(first = false)
+            assertTrue(device.wait(Until.hasObject(By.text("Entire image covered")), 8_000))
+            tapText("Undo")
+            assertTrue(device.wait(Until.hasObject(By.text("Areas · 1")), 8_000))
+            tapText("Save edited copy")
+            assertTrue(finished.await(8, TimeUnit.SECONDS))
+            assertEquals(RectF(.25f, .25f, .75f, .75f), saved.get().single())
+            scenario.onActivity { activity ->
+                val session = ViewModelProvider(activity)[Session::class.java]
+                val old = requireNotNull(session.redaction.active)
+                assertNull(old.source(record, false))
+                assertNull(old.source(record.copy(id = "other"), true))
+                assertNull(old.source(record.copy(evidence = listOf(image.copy(sha256 = "changed"))), true))
+                session.redaction.open(record.id, image)
+                session.redaction.clear(old)
+                assertTrue(requireNotNull(session.redaction.active).areas.isEmpty())
+                session.caseId = null
+                assertNull(session.redaction.active)
+            }
+        }
     }
 
     @Test fun reviewStartsEmptyAndSendsOnlySelectedCopyToPicker() {
