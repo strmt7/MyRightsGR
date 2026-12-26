@@ -101,7 +101,34 @@ internal class Intake {
     }
 
     fun isRelevant(key: String): Boolean {
-        if (sector?.key != "public_admin" || key == "counterparty_type") return true
+        if (key == "counterparty_type") return true
+        when (sector?.key) {
+            "consumer" -> {
+                if (answers["counterparty_type"] != "private_business") return false
+                if (key == "personal_purchase") return true
+                if (answers["personal_purchase"] != "true") return false
+                val contacted = answers["prior_company_contact"] == "true"
+                val mediation = contacted && answers["unresolved"] == "true"
+                val seller = answers["seller_location"]
+                return when (key) {
+                    "event_date" -> answers["contract_channel"] in setOf("online", "distance", "off_premises") ||
+                        answers["issue_type"] in setOf("defect", "non_conformity", "warranty")
+                    "unresolved" -> contacted
+                    "seller_location" -> mediation
+                    "lawful_receipt", "court_filed" -> mediation && seller == "gr"
+                    "resident_gr", "purchase_proof", "pending_in_court" ->
+                        mediation && seller in setOf("other_eu", "norway", "iceland", "uk")
+                    else -> true
+                }
+            }
+            "banking" -> return when (key) {
+                "participating_provider", "policy_or_restructuring" ->
+                    answers["prior_company_contact"] == "true" && answers["financial_proceedings"] == "false"
+                else -> true
+            }
+            "public_admin" -> Unit
+            else -> return true
+        }
         if (answers["counterparty_type"] != "public_authority") return false
         return when (key) {
             "court_filed" -> answers["public_scope"] == "eu_right"
@@ -112,9 +139,7 @@ internal class Intake {
 
     fun answer(key: String, value: String?) {
         if (value.isNullOrBlank()) answers.remove(key) else answers[key] = value
-        if (sector?.key == "public_admin") {
-            answers.keys.filterNot(::isRelevant).forEach(answers::remove)
-        }
+        answers.keys.filterNot(::isRelevant).forEach(answers::remove)
     }
 
     fun facts(): Map<String, String> = buildMap {

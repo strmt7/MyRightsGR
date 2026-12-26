@@ -4,6 +4,7 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -245,11 +246,15 @@ internal fun SettingsTab(
                 TextButton({ onLanguageChanged(if (isGreek) "en" else "el") }) { Text(if (isGreek) "English" else "Ελληνικά") }
             }
             HorizontalDivider()
-            Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically,
+            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .toggleable(value = flagSecure, role = Role.Switch) {
+                    flagSecure = it
+                    onFlagSecureChanged(it)
+                }, verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Token(Icons.Outlined.VisibilityOff)
                 Text(if (isGreek) "Φραγή στιγμιότυπων" else "Block screenshots", Modifier.weight(1f), style = fonts.titleSmall)
-                Switch(flagSecure, { flagSecure = it; onFlagSecureChanged(it) })
+                Switch(flagSecure, onCheckedChange = null)
             }
         }
         Panel {
@@ -279,7 +284,8 @@ internal fun SettingsTab(
         onDismissRequest = { confirmErase = false },
         title = { Text(if (isGreek) "Οριστική διαγραφή;" else "Delete permanently?") },
         text = { Text(if (isGreek) "Όλοι οι φάκελοι και τα αποδεικτικά θα χαθούν από τη συσκευή. Δεν υπάρχει αντίγραφο στο cloud."
-            else "All cases and evidence will be erased from this device. There is no cloud backup.") },
+            else "All cases and evidence will be erased from this device. There is no cloud backup.",
+            modifier = Modifier.verticalScroll(rememberScrollState())) },
         confirmButton = {
             Button({ confirmErase = false; onDeleteAllData() }, colors = ButtonDefaults.buttonColors(containerColor = colors.error)) {
                 Text(if (isGreek) "Διαγραφή" else "Delete")

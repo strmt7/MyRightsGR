@@ -81,6 +81,8 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
     procedure_ids = {p["id"] for p in catalog["procedures"]}
     template_ids = {t["id"] for t in catalog["templates"]}
 
+    reviewed_ids = {s["id"] for s in catalog["sources"] if s.get("review_status") == "reviewed"}
+
     # Duplicate checks
     for label, items in [
         ("source", catalog["sources"]),
@@ -129,8 +131,14 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
             for sid in dr.get("source_ids", []):
                 if sid not in source_ids:
                     errors.append(f"Procedure {pid} deadline references unknown source_id: {sid}")
-            if dr.get("is_verified") and dr.get("amount") is None:
-                errors.append(f"Procedure {pid} verified deadline_rule must specify numeric amount")
+            if dr.get("is_verified"):
+                if not (type(dr.get("amount")) is int and dr["amount"] > 0 and dr.get("unit") == "calendar_days"):
+                    errors.append(f"Procedure {pid} needs a supported positive calendar interval")
+                if (proc.get("review_status") != "reviewed" or not dr.get("source_ids")
+                        or not set(proc["source_ids"] + dr["source_ids"]).issubset(reviewed_ids)):
+                    errors.append(f"Procedure {pid} cannot mark a deadline verified without reviewed sources and procedure")
+        if len(proc.get("evidence_checklist_el", [])) != len(proc.get("evidence_checklist_en", [])):
+            errors.append(f"Procedure {pid} needs matching checklist rows in both languages")
         ch = proc.get("channel", {})
         if ch.get("auto_submit_supported"):
             errors.append(f"Procedure {pid} sets auto_submit_supported=true (blocked without verified API approval)")
@@ -138,6 +146,8 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
             errors.append(f"Procedure {pid} channel official_url must use HTTPS")
 
     for edge in catalog["edges"]:
+        if edge.get("initial_contact") and edge["relation"] != "escalates_to":
+            errors.append("Initial contact must be connected to an escalation")
         if edge["from"] not in procedure_ids:
             errors.append(f"Edge references unknown 'from' procedure: {edge['from']}")
         if edge["to"] not in procedure_ids:
@@ -212,7 +222,7 @@ def make_manifest(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build & validate MyRightsGR catalog.")
-    parser.add_argument("--version", default="2026.12.26.2")
+    parser.add_argument("--version", default="2026.12.26.3")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--sign-key", type=Path, default=None, help="Offline Ed25519 PEM private key path")
     parser.add_argument("--key-id", default="unsigned-draft")

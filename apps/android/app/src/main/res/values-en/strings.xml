@@ -3,4 +3,6 @@
     <string name="disclaimer_short">Private informational app — not a lawyer and not a government service.</string>
     <string name="ai_act_notice">AI Transparency (Regulation (EU) 2024/1689, Art. 50): This release runs a deterministic rule engine with zero cloud AI.</string>
     <string name="free_limit_reached">The free plan includes up to 2 active cases. Unlock Pro once for unlimited cases.</string>
+    <string name="reminder_channel">Deadline reminders</string>
+    <string name="reminder_body">Open your saved cases to check an upcoming date.</string>
 </resources>

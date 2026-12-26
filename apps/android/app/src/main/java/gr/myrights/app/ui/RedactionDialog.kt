@@ -2,33 +2,44 @@ package gr.myrights.app.ui
 
 import android.graphics.Bitmap
 import android.graphics.RectF
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 
-/**
- * Copy-safe redaction dialog (Pro feature).
- * User drags opaque black rectangles over sensitive fields (e.g., AFM, AMKA, third-party faces/names).
- * Original encrypted evidence file is NEVER modified.
- */
+// The session holds only geometry. Never save a bitmap or the editing session in a Bundle.
+private class MaskEditor(val width: Int, val height: Int) {
+    val areas = mutableStateListOf<RedactionArea>()
+    var dragging by mutableStateOf(false)
+    val fullyCovered by derivedStateOf { areas.lastOrNull()?.coversAll == true }
+
+    fun rectangles() = areas.map {
+        RectF(it.x.startFraction, it.y.startFraction, it.x.endFraction, it.y.endFraction)
+    }
+}
+
+/** The preview and the encrypted copy share the same source-pixel bounds. */
 @Composable
 fun RedactionDialog(
     bitmap: Bitmap,
@@ -36,93 +47,238 @@ fun RedactionDialog(
     onDismiss: () -> Unit,
     onSaveCopy: (List<RectF>) -> Unit
 ) {
-    val boxes = remember(bitmap) { mutableStateListOf<RectF>() }
-    var dragStart by remember { mutableStateOf<Offset?>(null) }
-    var dragEnd by remember { mutableStateOf<Offset?>(null) }
-    var canvasSize by remember { mutableStateOf(IntSize(1, 1)) }
-
+    val editor = remember(bitmap) { MaskEditor(bitmap.width, bitmap.height) }
     PageDialog(if (isGreek) "Απόκρυψη σε αντίγραφο" else "Redact a copy", isGreek, onDismiss) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
-            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(
-                if (isGreek) "Σύρετε πάνω στην εικόνα για να καλύψετε ευαίσθητα στοιχεία. Το πρωτότυπο παραμένει ανέπαφο."
-                else "Drag over the image to black out sensitive info. Your original encrypted file stays untouched.",
-                style = MaterialTheme.typography.bodySmall
-            )
-            Box(
-                modifier = Modifier
-                    .heightIn(max = 480.dp)
-                    .aspectRatio(bitmap.width.toFloat() / bitmap.height)
-                    .clipToBounds()
-                    .background(Color.Black)
-                    .onSizeChanged { canvasSize = it }
-                    .pointerInput(Unit) {
+        BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp)) {
+            // Keep the image still and visible while scrolling through the edge controls.
+            if (maxWidth >= 500.dp && maxWidth > maxHeight) {
+                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    MaskPreview(bitmap, editor, isGreek, Modifier.weight(1f).fillMaxHeight())
+                    MaskTools(editor, isGreek, onSaveCopy, Modifier.weight(1f).fillMaxHeight())
+                }
+            } else {
+                val limit = minOf(maxHeight * 0.46f, 480.dp)
+                Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    MaskPreview(bitmap, editor, isGreek, Modifier.fillMaxWidth().heightIn(max = limit))
+                    MaskTools(editor, isGreek, onSaveCopy, Modifier.fillMaxWidth().weight(1f))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MaskPreview(bitmap: Bitmap, editor: MaskEditor, greek: Boolean, modifier: Modifier) {
+    BoxWithConstraints(
+        modifier.background(colors.secondaryContainer, MaterialTheme.shapes.large).padding(10.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        // Fit first, then draw the bitmap, gestures and overlay in exactly the same bounds.
+        // An independent Fit inside this box could leave unselectable half-pixel margins.
+        val ratio = bitmap.width.toFloat() / bitmap.height
+        val w = minOf(maxWidth, maxHeight * ratio).coerceAtLeast(1.dp)
+        val h = minOf(maxHeight, maxWidth / ratio).coerceAtLeast(1.dp)
+        var pending by remember(editor, w, h) { mutableStateOf<RedactionArea?>(null) }
+        Image(
+            bitmap = remember(bitmap) { bitmap.asImageBitmap() },
+            contentDescription = if (greek) "Εικόνα προς απόκρυψη" else "Image to redact",
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.size(w, h).background(Color.White)
+                .drawWithContent {
+                    drawContent()
+                    editor.areas.forEach { drawMask(it) }
+                    pending?.let { drawMask(it) }
+                }
+                .pointerInput(editor, w, h, editor.fullyCovered) {
+                    if (editor.fullyCovered) return@pointerInput
+                    var anchor = Offset.Zero
+                    fun selection(end: Offset): RedactionArea? {
+                        val x = RedactionSpan.fromDrag(anchor.x, end.x, size.width, editor.width) ?: return null
+                        val y = RedactionSpan.fromDrag(anchor.y, end.y, size.height, editor.height) ?: return null
+                        return RedactionArea(x, y)
+                    }
+                    fun reset() {
+                        pending = null
+                        editor.dragging = false
+                    }
+                    try {
                         detectDragGestures(
-                            onDragStart = { pos ->
-                                dragStart = pos
-                                dragEnd = pos
+                            orientationLock = null,
+                            onDragStart = { down, _, _ ->
+                                // Use the initial touch even when a slow drag crosses touch slop later.
+                                anchor = down.position
+                                editor.dragging = true
                             },
-                            onDrag = { change, _ ->
-                                change.consume()
-                                dragEnd = change.position
+                            onDrag = { change, _ -> pending = selection(change.position) },
+                            onDragEnd = { up ->
+                                selection(up.position)?.let { editor.areas.add(it) }
+                                reset()
                             },
-                            onDragCancel = {
-                                dragStart = null
-                                dragEnd = null
-                            },
-                            onDragEnd = {
-                                val s = dragStart
-                                val e = dragEnd
-                                if (s != null && e != null && canvasSize.width > 0 && canvasSize.height > 0) {
-                                    val left = (minOf(s.x, e.x) / canvasSize.width).coerceIn(0f, 1f)
-                                    val top = (minOf(s.y, e.y) / canvasSize.height).coerceIn(0f, 1f)
-                                    val right = (maxOf(s.x, e.x) / canvasSize.width).coerceIn(0f, 1f)
-                                    val bottom = (maxOf(s.y, e.y) / canvasSize.height).coerceIn(0f, 1f)
-                                    if (right - left > 0.01f && bottom - top > 0.01f) {
-                                        boxes.add(RectF(left, top, right, bottom))
-                                    }
-                                }
-                                dragStart = null
-                                dragEnd = null
-                            }
+                            onDragCancel = { reset() }
                         )
+                    } finally {
+                        reset()
                     }
+                }
+        )
+    }
+}
+
+private fun DrawScope.drawMask(area: RedactionArea) {
+    drawRect(
+        color = Color.Black,
+        topLeft = Offset(area.x.startFraction * size.width, area.y.startFraction * size.height),
+        size = Size(
+            (area.x.endFraction - area.x.startFraction) * size.width,
+            (area.y.endFraction - area.y.startFraction) * size.height
+        )
+    )
+}
+
+@Composable
+private fun MaskTools(editor: MaskEditor, greek: Boolean, save: (List<RectF>) -> Unit, modifier: Modifier) {
+    val areas = editor.areas
+    val enabled = !editor.dragging
+    val canAdd = enabled && !editor.fullyCovered
+    var confirmClear by remember(editor) { mutableStateOf(false) }
+    val saveButton: @Composable () -> Unit = {
+        Primary(if (greek) "Αποθήκευση αντιγράφου" else "Save redacted copy",
+            enabled = enabled && areas.isNotEmpty()) {
+            if (!editor.dragging && areas.isNotEmpty()) save(editor.rectangles())
+        }
+    }
+    BoxWithConstraints(modifier) {
+        // At large font sizes or in very short windows the footer must scroll too.
+        val pinSave = maxHeight >= 176.dp * LocalDensity.current.fontScale
+        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Image(
-                    bitmap = bitmap.asImageBitmap(),
-                    contentDescription = if (isGreek) "Εικόνα προς απόκρυψη" else "Image to redact",
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Fit
+                Text(
+                    if (greek) "Σύρετε πάνω στην εικόνα ή προσθέστε μια περιοχή και ρυθμίστε τα όριά της. Το πρωτότυπο μένει ανέπαφο."
+                    else "Drag on the image or add an area and adjust its edges. The original stays unchanged.",
+                    style = fonts.bodyMedium, color = colors.onSurfaceVariant
                 )
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    boxes.forEach { r ->
-                        drawRect(
-                            color = Color.Black,
-                            topLeft = Offset(r.left * size.width, r.top * size.height),
-                            size = Size((r.right - r.left) * size.width, (r.bottom - r.top) * size.height)
-                        )
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    FilledTonalButton(
+                        onClick = { areas.add(RedactionArea.centered(editor.width, editor.height)) },
+                        enabled = canAdd,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
+                    ) {
+                        Icon(Icons.Outlined.Add, null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(if (greek) "Νέα περιοχή" else "Add area")
                     }
-                    val s = dragStart
-                    val e = dragEnd
-                    if (s != null && e != null) {
-                        drawRect(
-                            color = Color.Black.copy(alpha = 0.65f),
-                            topLeft = Offset(minOf(s.x, e.x), minOf(s.y, e.y)),
-                            size = Size(kotlin.math.abs(e.x - s.x), kotlin.math.abs(e.y - s.y))
-                        )
+                    OutlinedButton(
+                        onClick = { areas.add(RedactionArea.full(editor.width, editor.height)) },
+                        enabled = canAdd,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
+                    ) { Text(if (greek) "Πλήρης κάλυψη" else "Cover all") }
+                }
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        if (editor.fullyCovered) {
+                            if (greek) "Πλήρης κάλυψη εικόνας" else "Entire image covered"
+                        } else {
+                            if (greek) "Περιοχές · ${areas.size}" else "Areas · ${areas.size}"
+                        },
+                        style = fonts.titleSmall, color = colors.primary,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                    )
+                    TextButton(onClick = { areas.removeLastOrNull() }, enabled = enabled && areas.isNotEmpty()) {
+                        Text(if (greek) "Αναίρεση" else "Undo")
+                    }
+                    TextButton(onClick = { confirmClear = true }, enabled = enabled && areas.isNotEmpty()) {
+                        Text(if (greek) "Καθαρισμός" else "Clear")
                     }
                 }
-            }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = { if (boxes.isNotEmpty()) boxes.removeAt(boxes.lastIndex) }) {
-                    Text(if (isGreek) "Αναίρεση" else "Undo")
+                val last = areas.lastOrNull()
+                if (last != null) {
+                    Panel {
+                        Text(if (greek) "Όρια τελευταίας περιοχής" else "Adjust the last area",
+                            style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
+                        Text(
+                            if (greek) "Αποστάσεις από την πάνω αριστερή γωνία. Πατήστε − ή + για αλλαγή κατά ένα pixel."
+                            else "Measured from the top left. Tap − or + to adjust by one pixel.",
+                            style = fonts.bodySmall, color = colors.onSurfaceVariant
+                        )
+                        val index = areas.lastIndex
+                        fun update(transform: (RedactionArea) -> RedactionArea) {
+                            if (!editor.dragging && areas.lastIndex == index) areas[index] = transform(areas[index])
+                        }
+                        EdgeControl(if (greek) "Αριστερό όριο" else "Left edge", greek,
+                            last.x.start, last.x.startRange, enabled) { px -> update { it.copy(x = it.x.withStart(px)) } }
+                        EdgeControl(if (greek) "Δεξί όριο" else "Right edge", greek,
+                            last.x.end, last.x.endRange, enabled) { px -> update { it.copy(x = it.x.withEnd(px)) } }
+                        EdgeControl(if (greek) "Πάνω όριο" else "Top edge", greek,
+                            last.y.start, last.y.startRange, enabled) { px -> update { it.copy(y = it.y.withStart(px)) } }
+                        EdgeControl(if (greek) "Κάτω όριο" else "Bottom edge", greek,
+                            last.y.end, last.y.endRange, enabled) { px -> update { it.copy(y = it.y.withEnd(px)) } }
+                    }
                 }
-                TextButton(onClick = { boxes.clear() }) {
-                    Text(if (isGreek) "Καθαρισμός" else "Clear")
-                }
+                if (!pinSave) saveButton()
             }
-            Primary(if (isGreek) "Αποθήκευση αντιγράφου" else "Save redacted copy",
-                enabled = boxes.isNotEmpty()) { onSaveCopy(boxes.toList()) }
+            if (pinSave) saveButton()
+        }
+    }
+    if (confirmClear) {
+        AlertDialog(
+            onDismissRequest = { confirmClear = false },
+            title = { Text(if (greek) "Να αφαιρεθούν όλες οι περιοχές;" else "Remove all areas?") },
+            confirmButton = {
+                TextButton(onClick = { areas.clear(); confirmClear = false }) {
+                    Text(if (greek) "Αφαίρεση όλων" else "Remove all")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmClear = false }) { Text(if (greek) "Άκυρο" else "Cancel") }
+            }
+        )
+    }
+}
+
+@Composable
+private fun EdgeControl(
+    label: String,
+    greek: Boolean,
+    position: Int,
+    range: IntRange,
+    enabled: Boolean,
+    change: (Int) -> Unit
+) {
+    Column {
+        Text("$label · $position px", style = fonts.labelLarge)
+        // Keep the row in place if the opposite edge moves to within one pixel of the border.
+        // Use in-memory slider state so changing areas, undo and the step buttons share one value.
+        val slider = remember(range) {
+            SliderState(
+                value = position.toFloat(),
+                trackRange = range.first.toFloat()..maxOf(range.first + 1, range.last).toFloat()
+            )
+        }
+        SideEffect { slider.value = position.toFloat() }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = { change(position - 1) }, enabled = enabled && position > range.first,
+                modifier = Modifier.semantics { stateDescription = "$position px" }) {
+                Icon(Icons.Outlined.Remove, if (greek) "$label, μείωση κατά ένα pixel" else "$label, decrease by one pixel")
+            }
+            Slider(
+                state = slider,
+                onValueChange = { if (it.isFinite()) change(it.roundToInt()) },
+                enabled = enabled && range.first < range.last,
+                modifier = Modifier.weight(1f).semantics {
+                    contentDescription = label
+                    stateDescription = "$position px"
+                }
+            )
+            IconButton(onClick = { change(position + 1) }, enabled = enabled && position < range.last,
+                modifier = Modifier.semantics { stateDescription = "$position px" }) {
+                Icon(Icons.Outlined.Add, if (greek) "$label, αύξηση κατά ένα pixel" else "$label, increase by one pixel")
+            }
         }
     }
 }

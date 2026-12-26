@@ -17,17 +17,24 @@ import gr.myrights.domain.ProcedureRecord
 
 @Composable
 internal fun References(procedure: ProcedureRecord, catalog: CatalogPackage, greek: Boolean) {
-    val context = LocalContext.current
-    val repository = (context.applicationContext as MyRightsApplication).catalogRepository
     Text(if (greek) "Πηγές" else "Sources", style = fonts.titleSmall)
     Text(procedure.id + " · v" + catalog.catalogVersion, style = fonts.labelSmall, color = colors.onSurfaceVariant)
     for (id in procedure.sourceIds) catalog.sourceById(id)?.let { source ->
-        val url = remember(repository, source) { repository.readingLink(source) }
         HorizontalDivider()
         Text(if (greek) source.titleEl else source.titleEn, style = fonts.titleSmall)
         Text(source.legalReference, style = fonts.bodySmall, color = colors.onSurfaceVariant)
         Text(id + " · " + (if (greek) "Ανάκτηση " else "Retrieved ") + source.retrievedAt,
             style = fonts.labelSmall, color = colors.onSurfaceVariant)
+        ReferenceLink(id, catalog, greek)
+    }
+}
+
+@Composable
+internal fun ReferenceLink(id: String, catalog: CatalogPackage, greek: Boolean) {
+    val context = LocalContext.current
+    val repository = (context.applicationContext as MyRightsApplication).catalogRepository
+    catalog.sourceById(id)?.let { source ->
+        val url = remember(repository, source) { repository.readingLink(source) }
         if (url != null) {
             FilledTonalButton(onClick = {
                 // A fixed reference link only. No case, query, attachment or recipient.

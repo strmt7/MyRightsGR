@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +31,14 @@ def wilson_ci(successes: int, total: int, z: float = 1.959964) -> tuple[float, f
 
 
 def eval_predicate(pred: dict[str, Any], facts: dict[str, Any]) -> str:
+    """Keep unknown inputs consistent with Android intake and Kotlin routing.
+
+    >>> event = {"fact_key": "event_date", "op": "exists", "value": True}
+    >>> [eval_predicate(event, {"event_date": v}) for v in ("2024-02-29", "2026-02-29", "20240229", "0000-01-01")]
+    ['TRUE', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN']
+    >>> eval_predicate(dict(event, fact_key="region"), {"region": "   "})
+    'UNKNOWN'
+    """
     key = pred["fact_key"]
     if key not in facts or facts[key] is None:
         return "UNKNOWN"
@@ -41,7 +50,16 @@ def eval_predicate(pred: dict[str, Any], facts: dict[str, Any]) -> str:
     if op == "in":
         return "TRUE" if val in target else "FALSE"
     if op == "exists":
-        return "TRUE" if bool(val) else "FALSE"
+        if not isinstance(val, str) or not val.strip():
+            return "UNKNOWN"
+        if key == "event_date":
+            # fromisoformat also accepts compact and ISO week dates.
+            try:
+                if date.fromisoformat(val).isoformat() != val:
+                    return "UNKNOWN"
+            except ValueError:
+                return "UNKNOWN"
+        return "TRUE"
     return "UNKNOWN"
 
 

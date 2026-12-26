@@ -1,11 +1,11 @@
 [
   { "from": "proc_consumer_merchant_step1", "to": "proc_synigoros_katanaloti_adr", "relation": "escalates_to", "initial_contact": true, "note": "Escalate to Consumer Ombudsman for domestic GR disputes after written complaint." },
-  { "from": "proc_consumer_merchant_step1", "to": "proc_ecc_greece_cross_border", "relation": "escalates_to", "initial_contact": true, "note": "Escalate to ECC Greece for cross-border EU/EEA traders." },
+  { "from": "proc_consumer_merchant_step1", "to": "proc_ecc_greece_cross_border", "relation": "escalates_to", "initial_contact": true, "note": "Check ECC Greece scope, trader location, residence and prior correspondence." },
   { "from": "proc_consumer_withdrawal_14d", "to": "proc_synigoros_katanaloti_adr", "relation": "escalates_to", "note": "Escalate if merchant refuses valid 14-day withdrawal." },
   { "from": "proc_consumer_warranty_2y", "to": "proc_synigoros_katanaloti_adr", "relation": "escalates_to", "note": "Escalate if seller refuses 2-year legal guarantee remedy." },
   { "from": "proc_consumer_digital_content", "to": "proc_synigoros_katanaloti_adr", "relation": "escalates_to", "note": "Escalate digital content non-conformity disputes." },
   { "from": "proc_synigoros_katanaloti_adr", "to": "proc_mykataggelies_supervisory", "relation": "alternative_to", "note": "Individual redress (Ombudsman) vs supervisory market inspection (MyKataggelies)." },
-  { "from": "proc_synigoros_katanaloti_adr", "to": "proc_ecc_greece_cross_border", "relation": "conflicts_with", "note": "Domestic vs cross-border EU trader jurisdiction." },
+  { "from": "proc_synigoros_katanaloti_adr", "to": "proc_ecc_greece_cross_border", "relation": "conflicts_with", "note": "Domestic and cross-border seller locations are mutually exclusive." },
   { "from": "proc_telecom_provider_step1", "to": "proc_eett_telecom_escalation", "relation": "escalates_to", "initial_contact": true, "note": "Mandatory prior provider reference before EETT." },
   { "from": "proc_eett_telecom_escalation", "to": "proc_synigoros_katanaloti_adr", "relation": "alternative_to", "note": "EETT supervisory vs Ombudsman individual ADR mediation." },
   { "from": "proc_courier_company_step1", "to": "proc_eett_courier_escalation", "relation": "escalates_to", "initial_contact": true, "note": "Review the postal complaint procedure and the provider response." },

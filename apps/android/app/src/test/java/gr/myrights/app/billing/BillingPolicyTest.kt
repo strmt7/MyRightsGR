@@ -1,0 +1,135 @@
+package gr.myrights.app.billing
+
+import com.android.billingclient.api.BillingClient.BillingResponseCode
+import com.android.billingclient.api.Purchase.PurchaseState
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class BillingPolicyTest {
+    private val app = "example.app"
+    private val pro = PlayBillingManager.PRO_SKU_ID
+
+    private fun receipt(
+        token: String = "test-a",
+        state: Int = PurchaseState.PURCHASED,
+        acknowledged: Boolean = false,
+        products: List<String> = listOf(pro),
+        packageName: String = app
+    ) = Receipt(packageName, products, state, token, acknowledged)
+
+    @Test
+    fun onlyACompleteInventoryCanRemoveAnAbsentEntitlement() {
+        val cached = BillingState(isProUnlocked = true)
+        for (receipts in listOf(emptyList(), listOf(receipt(products = listOf("other"))))) {
+            val update = resolveOwnership(app, receipts, fullInventory = false)
+            assertEquals(Ownership.Unknown, update)
+            assertTrue(cached.reconcile(update, manualRestore = false, connected = true).isProUnlocked)
+            val snapshot = resolveOwnership(app, receipts, fullInventory = true)
+            assertEquals(Ownership.Absent, snapshot)
+            val refreshed = cached.reconcile(snapshot, manualRestore = false, connected = true)
+            assertFalse(refreshed.isProUnlocked)
+            assertNull(refreshed.statusMessage)
+            assertEquals(StoreMessage.NOT_FOUND, cached.reconcile(snapshot, true, true).statusMessage)
+        }
+    }
+
+    @Test
+    fun pendingDoesNotUnlockAcknowledgeOrOfferAnotherCheckout() {
+        val pending = receipt(state = PurchaseState.PENDING)
+        for (snapshot in listOf(false, true)) {
+            val result = resolveOwnership(app, listOf(pending), snapshot)
+            assertEquals(Ownership.Pending, result)
+            val state = BillingState(formattedPrice = "€1").reconcile(result, true, true)
+            assertFalse(state.isProUnlocked)
+            assertNull(state.formattedPrice)
+            assertEquals(StoreMessage.PENDING, state.statusMessage)
+        }
+    }
+
+    @Test
+    fun foregroundCanPromotePendingToOwnedAndClearThePendingMessage() {
+        val result = resolveOwnership(app, listOf(receipt()), fullInventory = true)
+        assertEquals(setOf("test-a"), (result as Ownership.Owned).toAcknowledge)
+        val state = BillingState(statusMessage = StoreMessage.PENDING).reconcile(result, false, true)
+        assertTrue(state.isProUnlocked)
+        assertNull(state.statusMessage)
+    }
+
+    @Test
+    fun purchasedWinsOverPendingAndOnlyOutstandingProTokensAreAcknowledgedOnce() {
+        val receipts = listOf(
+            receipt(), receipt(), receipt("test-b", products = listOf("other", pro)),
+            receipt("test-c", acknowledged = true), receipt("test-c"),
+            receipt("test-d", PurchaseState.PENDING), receipt("test-e", products = listOf("other"))
+        )
+        for (order in listOf(receipts, receipts.reversed())) {
+            val result = resolveOwnership(app, order, fullInventory = true)
+            assertEquals(setOf("test-a", "test-b"), (result as Ownership.Owned).toAcknowledge)
+        }
+    }
+
+    @Test
+    fun alreadyAcknowledgedPurchaseStillRestoresAccess() {
+        val result = resolveOwnership(app, listOf(receipt(acknowledged = true)), fullInventory = true)
+        assertTrue((result as Ownership.Owned).toAcknowledge.isEmpty())
+        assertTrue(BillingState().reconcile(result, true, true).isProUnlocked)
+    }
+
+    @Test
+    fun malformedOrForeignPurchaseCannotChangeCachedAccess() {
+        val invalid = listOf(
+            receipt(token = " "), receipt(packageName = "another.app"),
+            receipt(state = PurchaseState.UNSPECIFIED_STATE)
+        )
+        for (purchase in invalid) {
+            val result = resolveOwnership(app, listOf(purchase), fullInventory = true)
+            assertEquals(Ownership.Unknown, result)
+            assertFalse(BillingState().reconcile(result, true, true).isProUnlocked)
+            assertTrue(BillingState(isProUnlocked = true).reconcile(result, true, true).isProUnlocked)
+        }
+    }
+
+    @Test
+    fun restoreFailureKeepsTheCacheButDiscardsStalePricing() {
+        val prior = BillingState(isProUnlocked = true, formattedPrice = "€1", isConnected = true)
+        val result = prior.reconcile(Ownership.Unknown, manualRestore = true, connected = false)
+        assertTrue(result.isProUnlocked)
+        assertFalse(result.isConnected)
+        assertNull(result.formattedPrice)
+        assertEquals(StoreMessage.RESTORE_OFFLINE, result.statusMessage)
+    }
+
+    @Test
+    fun cancellationAndAlreadyOwnedAreNotFailedPayments() {
+        assertNull(checkoutErrorMessage(BillingResponseCode.USER_CANCELED))
+        assertNull(checkoutErrorMessage(BillingResponseCode.ITEM_ALREADY_OWNED))
+        val error = checkoutErrorMessage(BillingResponseCode.ERROR)
+        assertEquals(StoreMessage.FAILED, error)
+        assertEquals(error, BillingState(statusMessage = error).reconcile(Ownership.Absent, false, true).statusMessage)
+    }
+
+    @Test
+    fun quoteDistinguishesCurrencyAmountAndOfferEvenWhenLabelsMatch() {
+        val quote = OfferQuote("1.00", "EUR", 1_000_000, "lifetime", null)
+        assertNotEquals(quote, quote.copy(currency = "USD"))
+        assertNotEquals(quote, quote.copy(amountMicros = 1_000_001))
+        assertNotEquals(quote, quote.copy(purchaseOptionId = "other"))
+        assertNotEquals(quote, quote.copy(offerId = "discount"))
+    }
+
+    @Test
+    fun onlyTransientAcknowledgementFailuresReceiveBoundedBackoff() {
+        for (code in listOf(BillingResponseCode.ERROR, BillingResponseCode.NETWORK_ERROR,
+            BillingResponseCode.SERVICE_DISCONNECTED, BillingResponseCode.SERVICE_UNAVAILABLE)) {
+            assertEquals(listOf(2_000L, 4_000L, 8_000L, null), (0..3).map { acknowledgementRetryMillis(code, it) })
+        }
+        for (code in listOf(BillingResponseCode.OK, BillingResponseCode.ITEM_NOT_OWNED,
+            BillingResponseCode.DEVELOPER_ERROR, BillingResponseCode.USER_CANCELED)) {
+            assertNull(acknowledgementRetryMillis(code, 0))
+        }
+    }
+}

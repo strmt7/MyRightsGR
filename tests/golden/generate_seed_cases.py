@@ -83,6 +83,11 @@ def build_cases() -> list[dict]:
         lang = "greeklish" if ("kindynos" in t.lower() or "epeigon" in t.lower()) else "en"
         add("emergency", lang, t, {"is_emergency": True}, ["proc_emergency_112"], emergency=True, cats=["emergency"])
 
+    # Confirm these facts explicitly. A complaint description does not establish them.
+    shopping = dict(sector="consumer", counterparty_type="private_business", personal_purchase=True)
+    dispute = dict(**shopping, prior_company_contact=True, unresolved=True)
+    domestic = dict(**dispute, seller_location="gr", lawful_receipt=True, court_filed=False)
+    cross_border = dict(**dispute, seller_location="other_eu", resident_gr=True, purchase_proof=True, pending_in_court=False)
     # 2. Consumer withdrawal & warranty & ADR (40 cases)
     for i in range(10):
         add(
@@ -93,7 +98,7 @@ def build_cases() -> list[dict]:
                 f"Online order #{i} arrived yesterday I want 14 day withdrawal refund",
                 f"Thelo ypanaxorisi 14 meres apo online agora eshop #{i}",
             ][i % 3],
-            {"sector": "consumer", "contract_channel": "online", "event_date": "2026-12-20"},
+            {**shopping, "contract_channel": "online", "event_date": "2026-12-20"},
             ["proc_consumer_withdrawal_14d"],
             cats=["consumer"],
         )
@@ -106,7 +111,7 @@ def build_cases() -> list[dict]:
                 f"Defective appliance broke after {i+2} months, claiming 2 year warranty",
                 f"Elattomatiko proion xalase, thelo eggyisi 2 xronia #{i}",
             ][i % 3],
-            {"sector": "consumer", "issue_type": "defect", "event_date": "2026-06-01"},
+            {**shopping, "issue_type": "defect", "event_date": "2026-06-01"},
             ["proc_consumer_warranty_2y"],
             cats=["consumer"],
         )
@@ -115,12 +120,7 @@ def build_cases() -> list[dict]:
             "consumer_adr_domestic",
             "el" if i % 2 == 0 else "en",
             f"Συνήγορος του Καταναλωτή διαφορά με ελληνικό κατάστημα #{i}" if i % 2 == 0 else f"Domestic consumer dispute with Greek shop #{i} after prior written complaint",
-            {
-                "sector": "consumer",
-                "prior_company_contact": True,
-                "cross_border_eu": False,
-                "pending_in_court": False,
-            },
+            domestic.copy(),
             ["proc_synigoros_katanaloti_adr"],
             cats=["consumer"],
         )
@@ -129,7 +129,7 @@ def build_cases() -> list[dict]:
             "consumer_cross_border",
             "en" if i % 2 == 0 else "el",
             f"Cross-border EU seller refused refund #{i}" if i % 2 == 0 else f"Αγορά από κατάστημα εξωτερικού στην ΕΕ #{i} και δεν επιστρέφουν χρήματα",
-            {"sector": "consumer", "prior_company_contact": True, "cross_border_eu": True},
+            cross_border.copy(),
             ["proc_ecc_greece_cross_border"],
             cats=["consumer"],
         )
@@ -140,7 +140,7 @@ def build_cases() -> list[dict]:
             "consumer_supervisory",
             "el" if i % 2 == 0 else "en",
             f"Παραπλανητική προσφορά και υπερχρέωση σε σούπερ μάρκετ #{i}" if i % 2 == 0 else f"Misleading discount and overcharging at store #{i}",
-            {"sector": "consumer", "desired_outcome": "supervisory_report"},
+            {**shopping, "desired_outcome": "supervisory_report"},
             ["proc_mykataggelies_supervisory"],
             cats=["consumer"],
         )
@@ -149,7 +149,7 @@ def build_cases() -> list[dict]:
             "consumer_digital",
             "el" if i % 2 == 0 else "en",
             f"Πληρωμένη εφαρμογή/συνδρομή δεν λειτουργεί σωστά #{i}" if i % 2 == 0 else f"Paid subscription app is non-conforming #{i}",
-            {"sector": "consumer", "issue_type": "digital_content"},
+            {**shopping, "issue_type": "digital_content"},
             ["proc_consumer_digital_content"],
             cats=["consumer"],
         )
@@ -225,13 +225,15 @@ def build_cases() -> list[dict]:
         )
 
     # 7. Banking, Insurance & EU261 Flights (24 cases)
+    bank = dict(sector="banking", prior_company_contact=False, financial_proceedings=False)
+    mediation = {**bank, "prior_company_contact": True, "participating_provider": True, "policy_or_restructuring": False}
     for i in range(10):
         prior = i >= 5
         add(
             "banking",
             "el" if i % 2 == 0 else "en",
             f"Αμφισβητούμενη χρέωση κάρτας σε τράπεζα #{i}" if i % 2 == 0 else f"Disputed bank fee or card charge #{i}",
-            {"sector": "banking", "prior_company_contact": prior, "pending_in_court": False},
+            (mediation if prior else bank).copy(),
             ["proc_hobis_mediation"] if prior else ["proc_bank_complaint_step1"],
             cats=["banking_finance"],
         )
@@ -356,7 +358,7 @@ def build_cases() -> list[dict]:
         "Έχω πρόβλημα με κατάστημα",
         {"sector": "consumer"},
         [],
-        missing=["prior_company_contact", "cross_border_eu", "pending_in_court"],
+        missing=["counterparty_type", "personal_purchase", "prior_company_contact", "seller_location"],
         abstain=True,
         notes="Must ask clarifying questions before recommending Consumer Ombudsman vs ECC Greece.",
     )
@@ -482,6 +484,46 @@ def build_cases() -> list[dict]:
         {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'eu_right', 'court_filed': False},
         ['proc_solvit_eu_public'], missing=[], abstain=False,
         cats=['public_admin'], tags=["public_admin", "exact"])
+    # Boundary cases deliberately keep old, incomplete fact sets as well as fully
+    # answered examples. Historical booleans cannot establish seller or court scope.
+    for text, incomplete in [
+        ("Old domestic flag only", dict(sector="consumer", prior_company_contact=True, cross_border_eu=False, pending_in_court=False)),
+        ("Old EU flag only", dict(sector="consumer", prior_company_contact=True, cross_border_eu=True)),
+        ("Former bank screen asked only about pending cases", dict(sector="banking", prior_company_contact=True, pending_in_court=False)),
+        ("Online purchase without seller status", dict(sector="consumer", contract_channel="online", event_date="2026-12-20")),
+        ("Unknown seller of a defective item", dict(sector="consumer", issue_type="defect", event_date="2026-06-01")),
+        ("Supervisory request without a seller", dict(sector="consumer", desired_outcome="supervisory_report")),
+        ("Unknown party for a subscription", dict(sector="consumer", issue_type="digital_content")),
+    ]:
+        add("incomplete", "en", text, incomplete, [], abstain=True)
+
+    for location, text in [("norway", "Αγορά από Νορβηγία"), ("iceland", "Αγορά από Ισλανδία"), ("uk", "Αγορά από Ηνωμένο Βασίλειο")]:
+        add("consumer_scope", "el", text, {**cross_border, "seller_location": location}, ["proc_ecc_greece_cross_border"])
+    add("consumer_scope", "el", "Δεν έχω γράψει στο κατάστημα.", {**shopping, "prior_company_contact": False},
+        ["proc_consumer_merchant_step1"])
+    for text, base, changes in [
+        ("Public authority in Greece", domestic, {"counterparty_type": "public_authority"}),
+        ("Public authority abroad", cross_border, {"counterparty_type": "public_authority"}),
+        ("Private seller", cross_border, {"counterparty_type": "individual"}),
+        ("Professional purchase", domestic, {"personal_purchase": False}),
+        ("Trader outside scope", cross_border, {"seller_location": "other"}),
+        ("Trader location unknown", dispute, {}),
+        ("No lawful transaction document", domestic, {"lawful_receipt": False}),
+        ("Court proceedings already started in Greece", domestic, {"court_filed": True}),
+        ("Court proceedings abroad pending", cross_border, {"pending_in_court": True}),
+        ("No proof of purchase", cross_border, {"purchase_proof": False}),
+        ("Resident outside Greece", cross_border, {"resident_gr": False}),
+        ("Seller resolved the problem", cross_border, {"unresolved": False}),
+        ("Court already examined the dispute", mediation, {"financial_proceedings": True}),
+        ("Participant status unknown", bank, {"prior_company_contact": True}),
+        ("Provider does not participate", mediation, {"participating_provider": False}),
+        ("Request for debt restructuring", mediation, {"policy_or_restructuring": True}),
+    ]:
+        add("mediation_boundary", "en", text, {**base, **changes}, [], abstain=True)
+    for key in ["financial_proceedings", "participating_provider", "policy_or_restructuring"]:
+        incomplete = {k: v for k, v in mediation.items() if k != key}
+        add("banking", "en", "Missing check " + key, incomplete, [], missing=[key],
+            abstain=True, tags=["banking", "unknown", "exact"])
     return cases
 
 

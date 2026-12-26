@@ -67,4 +67,36 @@ class LocalRetrievalTest {
         assertTrue(GreekTextNormalizer.matchesDirectory(entry, listOf("trapeza", "ελλαδοσ")))
         assertFalse(GreekTextNormalizer.matchesDirectory(entry, listOf("trapeza", "νερο")))
     }
+
+    @Test fun equivalentInputsDoNotMultiplyEvidence() {
+        val retriever = LocalBm25Retriever(loadRealCatalog())
+        val expected = retriever.search("νερό")
+        assertTrue(expected.containsKey("proc_water_utility_raaey"))
+        for (text in listOf("ΝΕΡΟΎ", "νερο\u0301", "nerou", "nero νερό nerou νερού")) {
+            assertEquals(text, expected, retriever.search(text))
+        }
+        for (text in listOf("generous", "neroufoo", "cardinal", "my personal database", "It doesn't work")) {
+            assertTrue(text, retriever.search(text).isEmpty())
+        }
+    }
+
+    @Test fun contextSeparatesAmbiguousTermsWithoutCreatingRules() {
+        val catalog = loadRealCatalog()
+        val retriever = LocalBm25Retriever(catalog)
+        assertTrue(retriever.search("package").isEmpty())
+        assertTrue(retriever.search("package lost").keys.all { it.contains("courier") })
+        assertTrue(retriever.search("package lost").containsKey("proc_courier_company_step1"))
+        assertTrue(retriever.search("holiday package").containsKey("proc_tour_info"))
+        assertTrue(retriever.search("διακοπές ρεύματος").containsKey("proc_energy_provider_step1"))
+        assertFalse(retriever.search("διακοπές ρεύματος").containsKey("proc_tour_info"))
+        assertTrue(retriever.search("personal data").containsKey("proc_gdpr_dsr_controller"))
+        assertTrue(retriever.search("data").isEmpty())
+        assertTrue(retriever.search("data breach").containsKey("proc_dpa_complaint"))
+        assertTrue(retriever.search("Έγινε αυτόματη ανανέωση χωρίς να το ζητήσω").containsKey("proc_terms_renew"))
+        val pricing = retriever.search("Παραπλανητική προσφορά και υπερχρέωση σε σούπερ μάρκετ")
+        assertTrue(pricing.containsKey("proc_mykataggelies_supervisory"))
+        assertFalse(pricing.containsKey("proc_efet_food_safety"))
+        val withoutWater = catalog.copy(procedures = catalog.procedures.filterNot { it.id == "proc_water_utility_raaey" })
+        assertTrue(LocalBm25Retriever(withoutWater).search("nerou").isEmpty())
+    }
 }

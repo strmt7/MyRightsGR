@@ -486,6 +486,8 @@
     "input_text": "Αγόρασα προϊόν από eshop #0 και θέλω υπαναχώρηση 14 ημερών",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "contract_channel": "online",
       "event_date": "2026-12-20"
     },
@@ -512,6 +514,8 @@
     "input_text": "Online order #1 arrived yesterday I want 14 day withdrawal refund",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "contract_channel": "online",
       "event_date": "2026-12-20"
     },
@@ -538,6 +542,8 @@
     "input_text": "Thelo ypanaxorisi 14 meres apo online agora eshop #2",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "contract_channel": "online",
       "event_date": "2026-12-20"
     },
@@ -564,6 +570,8 @@
     "input_text": "Αγόρασα προϊόν από eshop #3 και θέλω υπαναχώρηση 14 ημερών",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "contract_channel": "online",
       "event_date": "2026-12-20"
     },
@@ -590,6 +598,8 @@
     "input_text": "Online order #4 arrived yesterday I want 14 day withdrawal refund",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "contract_channel": "online",
       "event_date": "2026-12-20"
     },
@@ -616,6 +626,8 @@
     "input_text": "Thelo ypanaxorisi 14 meres apo online agora eshop #5",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "contract_channel": "online",
       "event_date": "2026-12-20"
     },
@@ -642,6 +654,8 @@
     "input_text": "Αγόρασα προϊόν από eshop #6 και θέλω υπαναχώρηση 14 ημερών",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "contract_channel": "online",
       "event_date": "2026-12-20"
     },
@@ -668,6 +682,8 @@
     "input_text": "Online order #7 arrived yesterday I want 14 day withdrawal refund",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "contract_channel": "online",
       "event_date": "2026-12-20"
     },
@@ -694,6 +710,8 @@
     "input_text": "Thelo ypanaxorisi 14 meres apo online agora eshop #8",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "contract_channel": "online",
       "event_date": "2026-12-20"
     },
@@ -720,6 +738,8 @@
     "input_text": "Αγόρασα προϊόν από eshop #9 και θέλω υπαναχώρηση 14 ημερών",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "contract_channel": "online",
       "event_date": "2026-12-20"
     },
@@ -746,6 +766,8 @@
     "input_text": "Το laptop χάλασε μετά από 2 μήνες, ζητώ νόμιμη εγγύηση 2 ετών",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "defect",
       "event_date": "2026-06-01"
     },
@@ -772,6 +794,8 @@
     "input_text": "Defective appliance broke after 3 months, claiming 2 year warranty",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "defect",
       "event_date": "2026-06-01"
     },
@@ -798,6 +822,8 @@
     "input_text": "Elattomatiko proion xalase, thelo eggyisi 2 xronia #2",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "defect",
       "event_date": "2026-06-01"
     },
@@ -824,6 +850,8 @@
     "input_text": "Το laptop χάλασε μετά από 5 μήνες, ζητώ νόμιμη εγγύηση 2 ετών",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "defect",
       "event_date": "2026-06-01"
     },
@@ -850,6 +878,8 @@
     "input_text": "Defective appliance broke after 6 months, claiming 2 year warranty",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "defect",
       "event_date": "2026-06-01"
     },
@@ -876,6 +906,8 @@
     "input_text": "Elattomatiko proion xalase, thelo eggyisi 2 xronia #5",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "defect",
       "event_date": "2026-06-01"
     },
@@ -902,6 +934,8 @@
     "input_text": "Το laptop χάλασε μετά από 8 μήνες, ζητώ νόμιμη εγγύηση 2 ετών",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "defect",
       "event_date": "2026-06-01"
     },
@@ -928,6 +962,8 @@
     "input_text": "Defective appliance broke after 9 months, claiming 2 year warranty",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "defect",
       "event_date": "2026-06-01"
     },
@@ -954,6 +990,8 @@
     "input_text": "Elattomatiko proion xalase, thelo eggyisi 2 xronia #8",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "defect",
       "event_date": "2026-06-01"
     },
@@ -980,6 +1018,8 @@
     "input_text": "Το laptop χάλασε μετά από 11 μήνες, ζητώ νόμιμη εγγύηση 2 ετών",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "defect",
       "event_date": "2026-06-01"
     },
@@ -1006,9 +1046,13 @@
     "input_text": "Συνήγορος του Καταναλωτή διαφορά με ελληνικό κατάστημα #0",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": false,
-      "pending_in_court": false
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1033,9 +1077,13 @@
     "input_text": "Domestic consumer dispute with Greek shop #1 after prior written complaint",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": false,
-      "pending_in_court": false
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1060,9 +1108,13 @@
     "input_text": "Συνήγορος του Καταναλωτή διαφορά με ελληνικό κατάστημα #2",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": false,
-      "pending_in_court": false
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1087,9 +1139,13 @@
     "input_text": "Domestic consumer dispute with Greek shop #3 after prior written complaint",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": false,
-      "pending_in_court": false
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1114,9 +1170,13 @@
     "input_text": "Συνήγορος του Καταναλωτή διαφορά με ελληνικό κατάστημα #4",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": false,
-      "pending_in_court": false
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1141,9 +1201,13 @@
     "input_text": "Domestic consumer dispute with Greek shop #5 after prior written complaint",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": false,
-      "pending_in_court": false
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1168,9 +1232,13 @@
     "input_text": "Συνήγορος του Καταναλωτή διαφορά με ελληνικό κατάστημα #6",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": false,
-      "pending_in_court": false
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1195,9 +1263,13 @@
     "input_text": "Domestic consumer dispute with Greek shop #7 after prior written complaint",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": false,
-      "pending_in_court": false
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1222,9 +1294,13 @@
     "input_text": "Συνήγορος του Καταναλωτή διαφορά με ελληνικό κατάστημα #8",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": false,
-      "pending_in_court": false
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1249,9 +1325,13 @@
     "input_text": "Domestic consumer dispute with Greek shop #9 after prior written complaint",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": false,
-      "pending_in_court": false
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1276,8 +1356,14 @@
     "input_text": "Cross-border EU seller refused refund #0",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": true
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1302,8 +1388,14 @@
     "input_text": "Αγορά από κατάστημα εξωτερικού στην ΕΕ #1 και δεν επιστρέφουν χρήματα",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": true
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1328,8 +1420,14 @@
     "input_text": "Cross-border EU seller refused refund #2",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": true
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1354,8 +1452,14 @@
     "input_text": "Αγορά από κατάστημα εξωτερικού στην ΕΕ #3 και δεν επιστρέφουν χρήματα",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": true
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1380,8 +1484,14 @@
     "input_text": "Cross-border EU seller refused refund #4",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": true
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1406,8 +1516,14 @@
     "input_text": "Αγορά από κατάστημα εξωτερικού στην ΕΕ #5 και δεν επιστρέφουν χρήματα",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": true
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1432,8 +1548,14 @@
     "input_text": "Cross-border EU seller refused refund #6",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": true
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1458,8 +1580,14 @@
     "input_text": "Αγορά από κατάστημα εξωτερικού στην ΕΕ #7 και δεν επιστρέφουν χρήματα",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": true
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1484,8 +1612,14 @@
     "input_text": "Cross-border EU seller refused refund #8",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": true
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1510,8 +1644,14 @@
     "input_text": "Αγορά από κατάστημα εξωτερικού στην ΕΕ #9 και δεν επιστρέφουν χρήματα",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "prior_company_contact": true,
-      "cross_border_eu": true
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1536,6 +1676,8 @@
     "input_text": "Παραπλανητική προσφορά και υπερχρέωση σε σούπερ μάρκετ #0",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
@@ -1561,6 +1703,8 @@
     "input_text": "Misleading discount and overcharging at store #1",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
@@ -1586,6 +1730,8 @@
     "input_text": "Παραπλανητική προσφορά και υπερχρέωση σε σούπερ μάρκετ #2",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
@@ -1611,6 +1757,8 @@
     "input_text": "Misleading discount and overcharging at store #3",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
@@ -1636,6 +1784,8 @@
     "input_text": "Παραπλανητική προσφορά και υπερχρέωση σε σούπερ μάρκετ #4",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
@@ -1661,6 +1811,8 @@
     "input_text": "Misleading discount and overcharging at store #5",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
@@ -1686,6 +1838,8 @@
     "input_text": "Παραπλανητική προσφορά και υπερχρέωση σε σούπερ μάρκετ #6",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
@@ -1711,6 +1865,8 @@
     "input_text": "Misleading discount and overcharging at store #7",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
@@ -1736,6 +1892,8 @@
     "input_text": "Παραπλανητική προσφορά και υπερχρέωση σε σούπερ μάρκετ #8",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
@@ -1761,6 +1919,8 @@
     "input_text": "Misleading discount and overcharging at store #9",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
@@ -1786,6 +1946,8 @@
     "input_text": "Πληρωμένη εφαρμογή/συνδρομή δεν λειτουργεί σωστά #0",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "digital_content"
     },
     "expected_emergency": false,
@@ -1811,6 +1973,8 @@
     "input_text": "Paid subscription app is non-conforming #1",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "digital_content"
     },
     "expected_emergency": false,
@@ -1836,6 +2000,8 @@
     "input_text": "Πληρωμένη εφαρμογή/συνδρομή δεν λειτουργεί σωστά #2",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "digital_content"
     },
     "expected_emergency": false,
@@ -1861,6 +2027,8 @@
     "input_text": "Paid subscription app is non-conforming #3",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "digital_content"
     },
     "expected_emergency": false,
@@ -1886,6 +2054,8 @@
     "input_text": "Πληρωμένη εφαρμογή/συνδρομή δεν λειτουργεί σωστά #4",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "digital_content"
     },
     "expected_emergency": false,
@@ -1911,6 +2081,8 @@
     "input_text": "Paid subscription app is non-conforming #5",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "digital_content"
     },
     "expected_emergency": false,
@@ -1936,6 +2108,8 @@
     "input_text": "Πληρωμένη εφαρμογή/συνδρομή δεν λειτουργεί σωστά #6",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "digital_content"
     },
     "expected_emergency": false,
@@ -1961,6 +2135,8 @@
     "input_text": "Paid subscription app is non-conforming #7",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "digital_content"
     },
     "expected_emergency": false,
@@ -1986,6 +2162,8 @@
     "input_text": "Πληρωμένη εφαρμογή/συνδρομή δεν λειτουργεί σωστά #8",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "digital_content"
     },
     "expected_emergency": false,
@@ -2011,6 +2189,8 @@
     "input_text": "Paid subscription app is non-conforming #9",
     "confirmed_facts": {
       "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
       "issue_type": "digital_content"
     },
     "expected_emergency": false,
@@ -3803,7 +3983,7 @@
     "confirmed_facts": {
       "sector": "banking",
       "prior_company_contact": false,
-      "pending_in_court": false
+      "financial_proceedings": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3829,7 +4009,7 @@
     "confirmed_facts": {
       "sector": "banking",
       "prior_company_contact": false,
-      "pending_in_court": false
+      "financial_proceedings": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3855,7 +4035,7 @@
     "confirmed_facts": {
       "sector": "banking",
       "prior_company_contact": false,
-      "pending_in_court": false
+      "financial_proceedings": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3881,7 +4061,7 @@
     "confirmed_facts": {
       "sector": "banking",
       "prior_company_contact": false,
-      "pending_in_court": false
+      "financial_proceedings": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3907,7 +4087,7 @@
     "confirmed_facts": {
       "sector": "banking",
       "prior_company_contact": false,
-      "pending_in_court": false
+      "financial_proceedings": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3933,7 +4113,9 @@
     "confirmed_facts": {
       "sector": "banking",
       "prior_company_contact": true,
-      "pending_in_court": false
+      "financial_proceedings": false,
+      "participating_provider": true,
+      "policy_or_restructuring": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3959,7 +4141,9 @@
     "confirmed_facts": {
       "sector": "banking",
       "prior_company_contact": true,
-      "pending_in_court": false
+      "financial_proceedings": false,
+      "participating_provider": true,
+      "policy_or_restructuring": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3985,7 +4169,9 @@
     "confirmed_facts": {
       "sector": "banking",
       "prior_company_contact": true,
-      "pending_in_court": false
+      "financial_proceedings": false,
+      "participating_provider": true,
+      "policy_or_restructuring": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4011,7 +4197,9 @@
     "confirmed_facts": {
       "sector": "banking",
       "prior_company_contact": true,
-      "pending_in_court": false
+      "financial_proceedings": false,
+      "participating_provider": true,
+      "policy_or_restructuring": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4037,7 +4225,9 @@
     "confirmed_facts": {
       "sector": "banking",
       "prior_company_contact": true,
-      "pending_in_court": false
+      "financial_proceedings": false,
+      "participating_provider": true,
+      "policy_or_restructuring": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -5383,9 +5573,10 @@
     "expected_categories": [],
     "expected_procedure_ids": [],
     "expected_missing_facts": [
+      "counterparty_type",
+      "personal_purchase",
       "prior_company_contact",
-      "cross_border_eu",
-      "pending_in_court"
+      "seller_location"
     ],
     "expected_abstain": true,
     "notes": "Must ask clarifying questions before recommending Consumer Ombudsman vs ECC Greece.",
@@ -7606,6 +7797,774 @@
     "notes": "",
     "tags": [
       "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0303",
+    "family": "incomplete",
+    "language": "en",
+    "input_text": "Old domestic flag only",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "incomplete",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0304",
+    "family": "incomplete",
+    "language": "en",
+    "input_text": "Old EU flag only",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "prior_company_contact": true,
+      "cross_border_eu": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "incomplete",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0305",
+    "family": "incomplete",
+    "language": "en",
+    "input_text": "Former bank screen asked only about pending cases",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "incomplete",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0306",
+    "family": "incomplete",
+    "language": "en",
+    "input_text": "Online purchase without seller status",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "contract_channel": "online",
+      "event_date": "2026-12-20"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "incomplete",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0307",
+    "family": "incomplete",
+    "language": "en",
+    "input_text": "Unknown seller of a defective item",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "defect",
+      "event_date": "2026-06-01"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "incomplete",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0308",
+    "family": "incomplete",
+    "language": "en",
+    "input_text": "Supervisory request without a seller",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "incomplete",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0309",
+    "family": "incomplete",
+    "language": "en",
+    "input_text": "Unknown party for a subscription",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "issue_type": "digital_content"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "incomplete",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0310",
+    "family": "consumer_scope",
+    "language": "el",
+    "input_text": "Αγορά από Νορβηγία",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "norway",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [
+      "proc_ecc_greece_cross_border"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_scope",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0311",
+    "family": "consumer_scope",
+    "language": "el",
+    "input_text": "Αγορά από Ισλανδία",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "iceland",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [
+      "proc_ecc_greece_cross_border"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_scope",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0312",
+    "family": "consumer_scope",
+    "language": "el",
+    "input_text": "Αγορά από Ηνωμένο Βασίλειο",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "uk",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [
+      "proc_ecc_greece_cross_border"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_scope",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0313",
+    "family": "consumer_scope",
+    "language": "el",
+    "input_text": "Δεν έχω γράψει στο κατάστημα.",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [
+      "proc_consumer_merchant_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "consumer_scope",
+      "el"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0314",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Public authority in Greece",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "public_authority",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0315",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Public authority abroad",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "public_authority",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0316",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Private seller",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "individual",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0317",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Professional purchase",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": false,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0318",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Trader outside scope",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "other",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0319",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Trader location unknown",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0320",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "No lawful transaction document",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": false,
+      "court_filed": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0321",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Court proceedings already started in Greece",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0322",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Court proceedings abroad pending",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0323",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "No proof of purchase",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": false,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0324",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Resident outside Greece",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": false,
+      "purchase_proof": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0325",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Seller resolved the problem",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": false,
+      "seller_location": "other_eu",
+      "resident_gr": true,
+      "purchase_proof": true,
+      "pending_in_court": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0326",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Court already examined the dispute",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "financial_proceedings": true,
+      "participating_provider": true,
+      "policy_or_restructuring": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0327",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Participant status unknown",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "financial_proceedings": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0328",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Provider does not participate",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "financial_proceedings": false,
+      "participating_provider": false,
+      "policy_or_restructuring": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0329",
+    "family": "mediation_boundary",
+    "language": "en",
+    "input_text": "Request for debt restructuring",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "financial_proceedings": false,
+      "participating_provider": true,
+      "policy_or_restructuring": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "mediation_boundary",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0330",
+    "family": "banking",
+    "language": "en",
+    "input_text": "Missing check financial_proceedings",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "participating_provider": true,
+      "policy_or_restructuring": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "financial_proceedings"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "banking",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0331",
+    "family": "banking",
+    "language": "en",
+    "input_text": "Missing check participating_provider",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "financial_proceedings": false,
+      "policy_or_restructuring": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "participating_provider"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "banking",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0332",
+    "family": "banking",
+    "language": "en",
+    "input_text": "Missing check policy_or_restructuring",
+    "confirmed_facts": {
+      "sector": "banking",
+      "prior_company_contact": true,
+      "financial_proceedings": false,
+      "participating_provider": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "policy_or_restructuring"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "banking",
+      "unknown",
       "exact"
     ],
     "review_status": "synthetic_seed"

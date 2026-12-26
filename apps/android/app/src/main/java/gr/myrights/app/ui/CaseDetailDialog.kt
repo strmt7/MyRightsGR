@@ -7,6 +7,8 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 import android.net.Uri
 import androidx.core.net.toUri
@@ -15,6 +17,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -23,6 +26,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import gr.myrights.adapters.DomainAllowlistValidator
@@ -33,11 +40,34 @@ import gr.myrights.app.MyRightsApplication
 import gr.myrights.app.reminders.DeadlineReminderWorker
 import gr.myrights.domain.*
 import gr.myrights.inference.DeterministicFallbackEngine
-import gr.myrights.rules.DeadlineCalculator
-import gr.myrights.rules.CatalogFreshnessGuard
+import gr.myrights.rules.ReviewPolicy
 import java.time.Instant
 import java.time.LocalDate
 import java.util.UUID
+
+private fun handoffProblem(code: String, greek: Boolean): String = when (code) {
+    "CATALOG_EXPIRED", "REVIEW_REQUIRED" ->
+        if (greek) "Η διαδικασία χρειάζεται νέο έλεγχο. Η μετάβαση δεν είναι διαθέσιμη."
+        else "This procedure needs review. The handoff is unavailable."
+    "PREVIOUS_STATE_UNKNOWN" ->
+        if (greek) "Ελέγξτε πρώτα αν η προηγούμενη υποβολή ολοκληρώθηκε."
+        else "Check whether your previous submission went through first."
+    "CASE_NOT_APPROVED", "MISSING_CONSENT", "CONSENT_HASH_MISMATCH" ->
+        if (greek) "Ελέγξτε ξανά τον παραλήπτη και το κείμενο και επιβεβαιώστε την επιλογή σας."
+        else "Review the recipient and text again, then confirm your choice."
+    "CATALOG_MISMATCH" ->
+        if (greek) "Ελέγξτε τη διαδικασία και τον φορέα στον τρέχοντα κατάλογο."
+        else "Check the procedure and authority in the current catalog."
+    "DOMAIN_NOT_ALLOWLISTED" ->
+        if (greek) "Η διεύθυνση δεν έγινε δεκτή. Ελέγξτε τον επίσημο σύνδεσμο του φορέα."
+        else "This address was rejected. Check the authority’s official website link."
+    "EMAIL_NOT_ALLOWLISTED" ->
+        if (greek) "Ελέγξτε τη διεύθυνση email και δηλώστε έναν μόνο παραλήπτη."
+        else "Check the email address and enter a single recipient."
+    "AUTO_SUBMIT_FORBIDDEN" ->
+        if (greek) "Η αυτόματη υποβολή δεν επιτρέπεται." else "Automatic submission is disabled."
+    else -> if (greek) "Αυτός ο τρόπος επικοινωνίας δεν είναι διαθέσιμος." else "This contact method is unavailable."
+}
 
 @Composable
 internal fun CaseDetailDialog(
@@ -56,26 +86,26 @@ internal fun CaseDetailDialog(
     val sameVersion = caseRecord.catalogVersion == catalog.catalogVersion
     val procedure = catalog.procedureById(caseRecord.procedureId)?.takeIf { sameVersion && it.authorityId == caseRecord.authorityId }
     val authority = catalog.authorityById(caseRecord.authorityId)?.takeIf { procedure != null }
-    val reviewed = sameVersion && catalog.status in setOf(CatalogStatus.reviewed, CatalogStatus.published) &&
-        procedure != null && procedure.reviewStatus == "reviewed" && procedure.sourceIds.isNotEmpty() &&
-        procedure.sourceIds.all { catalog.sourceById(it)?.reviewStatus == "reviewed" } &&
-        authority != null && procedure.authorityId == authority.id && CatalogFreshnessGuard.isFresh(catalog)
-    val canHandOff = reviewed && procedure.channel.channelType != "information_only"
+    val reviewed = procedure != null && authority != null && ReviewPolicy.procedure(catalog, procedure)
+    val canHandOff = reviewed && ReviewPolicy.handoff(catalog, procedure)
     val template = procedure?.templateId?.takeIf { canHandOff }?.let { catalog.templateById(it) }
-    var confirmDelete by remember { mutableStateOf(false) }
+    var confirmDelete by remember(caseRecord) { mutableStateOf(false) }
     val engine = remember { DeterministicFallbackEngine() }
 
-    val original = remember(caseRecord.id, caseRecord.savedDraft, isGreek) {
+    val original = remember(caseRecord.id, caseRecord.savedDraft, isGreek, template) {
+        fun confirmed(key: String) = caseRecord.facts[key]?.takeIf {
+            it.key == key && it.provenance == FactProvenance.USER_CONFIRMED
+        }?.value
         val base = if (template != null) {
             engine.draftFromTemplate(
                 if (isGreek) template.bodyEl else template.bodyEn,
                 mapOf(
-                    "sender_name" to (caseRecord.facts["sender_name"]?.value ?: "[ΟΝΟΜΑ / NAME]"),
-                    "sender_contact" to (caseRecord.facts["sender_contact"]?.value ?: "[EMAIL / ΤΗΛ]"),
+                    "sender_name" to (confirmed("sender_name") ?: "[ΟΝΟΜΑ / NAME]"),
+                    "sender_contact" to (confirmed("sender_contact") ?: "[EMAIL / ΤΗΛ]"),
                     "recipient_name" to (if (isGreek) authority?.nameEl ?: "" else authority?.nameEn ?: ""),
-                    "order_ref" to (caseRecord.facts["order_ref"]?.value ?: "[ΑΡ. ΑΝΑΦΟΡΑΣ]"),
-                    "event_date" to (caseRecord.facts["event_date"]?.takeIf { it.provenance == FactProvenance.USER_CONFIRMED }?.value ?: "[ΗΜΕΡΟΜΗΝΙΑ]"),
-                    "desired_remedy" to (caseRecord.facts["desired_remedy"]?.value ?: "[ΑΙΤΗΜΑ]"),
+                    "order_ref" to (confirmed("order_ref") ?: "[ΑΡ. ΑΝΑΦΟΡΑΣ]"),
+                    "event_date" to (confirmed("event_date") ?: "[ΗΜΕΡΟΜΗΝΙΑ]"),
+                    "desired_remedy" to (confirmed("desired_remedy") ?: "[ΑΙΤΗΜΑ]"),
                     "summary" to caseRecord.description,
                     "today" to LocalDate.now().toString()
                 )
@@ -87,7 +117,7 @@ internal fun CaseDetailDialog(
     }
     val draftText = session.editing ?: original
     var confirmLeave by remember { mutableStateOf(false) }
-    var confirmClose by remember { mutableStateOf(false) }
+    var confirmClose by remember(caseRecord) { mutableStateOf(false) }
     val leave = { if (draftText != original) confirmLeave = true else onDismiss() }
 
     var recipientInput by remember(caseRecord.id) {
@@ -98,9 +128,9 @@ internal fun CaseDetailDialog(
         mutableStateOf(defaultRec)
     }
 
-    var consentChecked by remember { mutableStateOf(false) }
+    var consentChecked by remember(caseRecord) { mutableStateOf(false) }
     var protocolInput by remember { mutableStateOf("") }
-    var showConsentPreview by remember { mutableStateOf(false) }
+    var showConsentPreview by remember(caseRecord) { mutableStateOf(false) }
     var redactTarget by remember { mutableStateOf<EvidenceItem?>(null) }
 
     // Whenever draft or recipient changes, invalidate consent checkbox per PDF B/26!
@@ -108,25 +138,45 @@ internal fun CaseDetailDialog(
         consentChecked = false
     }
 
-    val evidencePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) {
-            val mime = context.contentResolver.getType(uri) ?: "application/octet-stream"
-            val name = uri.lastPathSegment?.substringAfterLast('/') ?: "evidence_file"
-            app.vaultStore.importEvidence(uri, name, mime).onSuccess { item ->
-                val updated = caseRecord.copy(
-                    evidence = caseRecord.evidence + item,
-                    timeline = caseRecord.timeline + TimelineEntry(
-                        id = UUID.randomUUID().toString(),
-                        timestampIso = Instant.now().toString(),
-                        title = if (isGreek) "Προσθήκη αποδεικτικού" else "Evidence added",
-                        note = item.displayName
-                    ),
-                    updatedAtIso = Instant.now().toString()
-                )
-                if (!onUpdateCase(updated)) return@onSuccess
-            }.onFailure {
-                Toast.makeText(context, it.message ?: "Import failed", Toast.LENGTH_SHORT).show()
+    val scope = rememberCoroutineScope()
+    var processing by remember { mutableStateOf(false) }
+    val currentRecord by rememberUpdatedState(caseRecord)
+    val entitled by rememberUpdatedState(isPro)
+    fun attach(copy: Boolean, prepare: () -> Result<EvidenceItem>) {
+        if (processing || !entitled) return
+        processing = true
+        scope.launch {
+            try {
+                val saved = app.vaultStore.attach(prepare) commit@{ item ->
+                    val record = currentRecord
+                    if (!entitled || record.id != caseRecord.id || record.state == CaseState.CLOSED ||
+                        (copy && record.evidence.none { it.id == item.originalEvidenceId })) return@commit false
+                    val now = Instant.now().toString()
+                    val title = if (copy) (if (isGreek) "Αντίγραφο με απόκρυψη" else "Redacted copy")
+                        else if (isGreek) "Προσθήκη αποδεικτικού" else "Evidence added"
+                    onUpdateCase(record.copy(
+                        evidence = record.evidence + item,
+                        timeline = record.timeline + TimelineEntry(UUID.randomUUID().toString(), now, title, item.displayName),
+                        updatedAtIso = now
+                    ))
+                }
+                if (saved && copy) redactTarget = null
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                Toast.makeText(context, if (isGreek) "Το αρχείο δεν αποθηκεύτηκε. Ελέγξτε την πρόσβαση και τον χώρο."
+                    else "Could not save this file. Check access and storage.", Toast.LENGTH_LONG).show()
+            } finally {
+                processing = false
             }
+        }
+    }
+
+    val evidencePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null && isPro) attach(copy = false) {
+            val mime = context.contentResolver.getType(uri) ?: "application/octet-stream"
+            val name = uri.lastPathSegment?.substringAfterLast('/')?.take(160) ?: "evidence_file"
+            app.vaultStore.importEvidence(uri, name, mime)
         }
     }
 
@@ -171,9 +221,14 @@ internal fun CaseDetailDialog(
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )
-                    TextButton(onClick = {
-                        if (isPro) evidencePicker.launch(arrayOf("image/*", "application/pdf"))
-                        else onOpenProUpgrade()
+                    TextButton(enabled = !processing && caseRecord.state != CaseState.CLOSED, onClick = {
+                        if (!isPro) onOpenProUpgrade()
+                        else try {
+                            evidencePicker.launch(arrayOf("image/*", "application/pdf"))
+                        } catch (_: android.content.ActivityNotFoundException) {
+                            Toast.makeText(context, if (isGreek) "Δεν βρέθηκε εφαρμογή αρχείων"
+                                else "File picker unavailable", Toast.LENGTH_SHORT).show()
+                        }
                     }) {
                         Icon(if (isPro) Icons.Default.AttachFile else Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(4.dp))
@@ -183,14 +238,12 @@ internal fun CaseDetailDialog(
                 if (caseRecord.evidence.isNotEmpty()) {
                     caseRecord.evidence.forEach { ev ->
                         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(8.dp),
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth().padding(12.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                                itemVerticalAlignment = Alignment.CenterVertically
                             ) {
-                                Column(modifier = Modifier.weight(1f)) {
+                                Column(Modifier.widthIn(min = 132.dp)) {
                                     Text(ev.displayName, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
                                     Text(
                                         (if (ev.isRedactedCopy) (if (isGreek) "Αντίγραφο με απόκρυψη" else "Redacted copy")
@@ -198,7 +251,7 @@ internal fun CaseDetailDialog(
                                         style = MaterialTheme.typography.labelSmall
                                     )
                                 }
-                                if (ev.mimeType.startsWith("image/") && isPro) {
+                                if (ev.mimeType.startsWith("image/") && isPro && caseRecord.state != CaseState.CLOSED) {
                                     TextButton(onClick = { redactTarget = ev }) {
                                         Text(if (isGreek) "Απόκρυψη" else "Redact")
                                     }
@@ -211,8 +264,8 @@ internal fun CaseDetailDialog(
             }
             Panel {
                 CaseJournal(caseRecord, catalog, isGreek, isPro, onUpdateCase, onOpenProUpgrade)
-                if (!reviewed) Notice(if (isGreek) "Οι σημειώσεις μένουν εδώ. Αποστολή και υπολογισμός προθεσμιών παραμένουν ανενεργά μέχρι την επαλήθευση."
-                    else "You can keep notes here. Handoff and deadline calculations are unavailable pending review.")
+                if (!canHandOff) Notice(if (isGreek) "Το προσχέδιο αποθηκεύεται στη συσκευή. Η διαβίβαση και οι προθεσμίες χρειάζονται χωριστή επαλήθευση."
+                    else "The draft is saved on this device. Handoff and deadlines require separate verification.")
                 if (procedure == null) Text(caseRecord.procedureId + " · v" + caseRecord.catalogVersion, style = fonts.labelSmall)
                 if (procedure != null) {
                     var sources by remember { mutableStateOf(false) }
@@ -226,19 +279,21 @@ internal fun CaseDetailDialog(
             Panel {
                 // Draft editor
                 Text(
-                    if (isGreek) "Προσχέδιο και σημειώσεις" else "Draft and notes",
+                    if (isGreek) "Προσχέδιο" else "Draft",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
                 OutlinedTextField(
                     value = draftText,
                     onValueChange = { session.editing = it.take(100_000) },
-                    label = { Text(if (isGreek) "Ιδιωτικές σημειώσεις" else "Private notes") },
+                    label = { Text(if (isGreek) "Κείμενο προσχεδίου" else "Draft text") },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 4,
                     maxLines = 8,
                     textStyle = MaterialTheme.typography.bodySmall
                 )
+                Text(if (isGreek) "Αν κάνετε εξαγωγή PDF ή ZIP, το αρχείο θα περιέχει αυτό το κείμενο."
+                    else "PDF and ZIP exports include this text.", style = fonts.bodySmall)
 
                 // Copy / PDF export / Reminder actions
                 FlowRow(
@@ -269,55 +324,31 @@ internal fun CaseDetailDialog(
                     ExportControls(app.vaultStore, caseRecord, procedure, authority, draftText, isGreek, isPro, onOpenProUpgrade)
                 }
 
-                // Local deadline reminder (Pro + ONLY verified deadline)
-                if (reviewed && caseRecord.state != CaseState.CLOSED && procedure.deadlineRule != null) {
-                    val trigger = caseRecord.facts["event_date"]?.takeIf { it.provenance == FactProvenance.USER_CONFIRMED }?.value?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
-                    val calc = DeadlineCalculator.calculate(procedure.deadlineRule, trigger, catalogFresh = CatalogFreshnessGuard.isFresh(catalog))
-                    if (calc.dueDate != null && calc.isVerified) {
-                        OutlinedButton(
-                            onClick = {
-                                if (!isPro) {
-                                    onOpenProUpgrade()
-                                } else {
-                                    val scheduled = DeadlineReminderWorker.scheduleIfVerified(
-                                        context, caseRecord.id, caseRecord.title, calc.dueDate!!, true
-                                    )
-                                    Toast.makeText(
-                                        context,
-                                        if (scheduled) (if (isGreek) "Υπενθύμιση προγραμματίστηκε (${calc.dueDate})" else "Reminder scheduled (${calc.dueDate})")
-                                        else (if (isGreek) "Η προθεσμία είναι σε ≤3 ημέρες ή παρήλθε" else "Deadline is within 3 days or passed"),
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                }
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Icon(if (isPro) Icons.Default.Alarm else Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text(if (isGreek) "Υπενθύμιση (${calc.dueDate})" else "Remind (${calc.dueDate})")
-                        }
-                    } else {
-                        Text(
-                            if (isGreek) "Δεν επιβεβαιώθηκε προθεσμία." else "No verified deadline.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                if (caseRecord.state != CaseState.CLOSED) {
+                    ReminderControls(caseRecord, catalog, isGreek, isPro, onUpdateCase, onOpenProUpgrade)
                 }
 
                 if (canHandOff && caseRecord.state != CaseState.CLOSED) {
                     HorizontalDivider()
 
                     // Explicit Handoff Consent Gate
+                    val email = procedure.channel.channelType == "email_handoff"
                     Text(
-                        if (isGreek) "Ασφαλής Μετάβαση (Ρητή Συγκατάθεση)" else "Safe Handoff (Explicit Consent Gate)",
+                        if (isGreek) "Έλεγχος πριν από τη μετάβαση" else "Review before continuing",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )
+                    Text(if (email) {
+                        if (isGreek) "Μετά την επιβεβαίωση, το προσχέδιο θα ανοίξει στην εφαρμογή email. Εσείς επιλέγετε αν θα το στείλετε."
+                        else "After confirmation, the draft opens in your email app. You decide whether to send it."
+                    } else if (isGreek) "Θα ανοίξει ο ιστότοπος. Το κείμενο δεν μεταφέρεται αυτόματα."
+                        else "The website opens without automatically transferring your draft.", style = fonts.bodySmall)
                     OutlinedTextField(
                         value = recipientInput,
                         onValueChange = { recipientInput = it },
-                        label = { Text(if (isGreek) "Επίσημος παραλήπτης / URL" else "Official recipient / URL") },
+                        label = { Text(if (email) {
+                            if (isGreek) "Email παραλήπτη" else "Recipient email"
+                        } else if (isGreek) "Επίσημος ιστότοπος" else "Official website") },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true
                     )
@@ -327,7 +358,7 @@ internal fun CaseDetailDialog(
                         enabled = canHandOff && recipientInput.isNotBlank() && !caseRecord.awaitingReconciliation &&
                             caseRecord.state in setOf(CaseState.DRAFT, CaseState.READY, CaseState.FAILED, CaseState.APPROVED)
                     ) {
-                        Text(if (isGreek) "Προεπισκόπηση & Επιβεβαίωση Μετάβασης" else "Preview & Confirm Handoff")
+                        Text(if (isGreek) "Έλεγχος στοιχείων" else "Review details")
                     }
                 }
 
@@ -358,7 +389,8 @@ internal fun CaseDetailDialog(
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         OutlinedButton(
                             onClick = {
                                 val updated = caseRecord.reconcile(CaseState.CONFIRMED, protocolInput).copy(
@@ -366,7 +398,7 @@ internal fun CaseDetailDialog(
                                         id = UUID.randomUUID().toString(),
                                         timestampIso = Instant.now().toString(),
                                         title = if (isGreek) "Επιβεβαιώθηκε υποβολή" else "Submission confirmed",
-                                        note = "Protocol: ${protocolInput.ifBlank { "-" }} (user_entered)",
+                                        note = (if (isGreek) "Αριθμός που καταχωρίσατε · " else "Reference you entered · ") + protocolInput,
                                         provenance = "user_entered"
                                     ),
                                     updatedAtIso = Instant.now().toString()
@@ -422,14 +454,15 @@ internal fun CaseDetailDialog(
     if (confirmClose) AlertDialog(
         onDismissRequest = { confirmClose = false },
         title = { Text(if (isGreek) "Κλείσιμο φακέλου;" else "Close this case?") },
-        text = { Text(if (isGreek) "Οι σημειώσεις θα αποθηκευτούν και οι υπενθυμίσεις θα σταματήσουν. Το κλείσιμο είναι οριστικό."
-            else "Notes will be saved and reminders stopped. This case cannot be reopened.") },
+        text = { Text(if (isGreek) "Το προσχέδιο θα αποθηκευτεί και οι υπενθυμίσεις θα σταματήσουν. Το κλείσιμο είναι οριστικό."
+            else "Your draft will be saved and reminders stopped. This case cannot be reopened.",
+            modifier = Modifier.verticalScroll(rememberScrollState())) },
         confirmButton = {
             TextButton(onClick = {
                 if (!caseRecord.awaitingReconciliation && caseRecord.state.canTransitionTo(CaseState.CLOSED) &&
                     onUpdateCase(caseRecord.copy(state = CaseState.CLOSED, savedDraft = draftText,
                         reminderEnabled = false, updatedAtIso = Instant.now().toString()))) {
-                    androidx.work.WorkManager.getInstance(context).cancelUniqueWork("deadline_${caseRecord.id}")
+                    DeadlineReminderWorker.cancel(context, caseRecord.id)
                     onDismiss()
                 }
             }) { Text(if (isGreek) "Κλείσιμο" else "Close case") }
@@ -448,29 +481,53 @@ internal fun CaseDetailDialog(
         // Browser and mail handoff launchers do not transmit files.
         val hashes = emptyList<String>()
         val previewHash = ConsentToken.computePayloadHash(recipientInput, draftText, hashes, catalog.catalogVersion)
+        val email = procedure.channel.channelType == "email_handoff"
+        var blocked by remember(previewHash) { mutableStateOf<String?>(null) }
         AlertDialog(
             onDismissRequest = { showConsentPreview = false },
-            title = { Text(if (isGreek) "Επιβεβαίωση Παραλήπτη & Περιεχομένου" else "Confirm Recipient & Payload") },
+            title = { Text(if (isGreek) "Επιβεβαίωση" else "Confirm details") },
             text = {
-                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text((if (isGreek) "Παραλήπτης • " else "Recipient • ") + recipientInput, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
-                    Text((if (isGreek) "Κανάλι • " else "Channel • ") + procedure.channel.channelType, style = MaterialTheme.typography.bodySmall)
+                val scroll = rememberScrollState()
+                LaunchedEffect(blocked) {
+                    if (blocked != null) scroll.scrollTo(scroll.maxValue)
+                }
+                Column(Modifier.verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    val destination = if (email) {
+                        if (isGreek) "Email παραλήπτη" else "Recipient email"
+                    } else if (isGreek) "Ιστότοπος" else "Website"
+                    Text("$destination · $recipientInput", style = fonts.bodySmall, fontWeight = FontWeight.Bold)
+                    if (email) {
+                        Text((if (isGreek) "Θέμα · " else "Subject · ") + caseRecord.title, style = fonts.bodySmall)
+                    } else {
+                        Text(if (isGreek) "Το προσχέδιο δεν μεταφέρεται στον ιστότοπο."
+                            else "Your draft stays in this app when the website opens.", style = fonts.bodySmall)
+                    }
                     Text(if (isGreek) "Δεν αποστέλλονται συνημμένα." else "No evidence files will be attached.")
                     Text(draftText, style = MaterialTheme.typography.bodySmall)
-                    Text("SHA-256 Consent Hash: ${previewHash.take(20)}…", style = MaterialTheme.typography.labelSmall)
+                    Text((if (isGreek) "Αποτύπωμα συγκατάθεσης" else "Consent hash") + " · SHA-256 ${previewHash.take(20)}…",
+                        style = fonts.labelSmall)
                     Text(
-                        if (isGreek) "Σημείωση: Το άνοιγμα του browser ή email client ΔΕΝ αποτελεί υποβολή. Θα καταγραφεί ως HANDOFF."
-                        else "Note: Opening browser or mail client does NOT prove submission. Case will move to HANDOFF.",
+                        if (isGreek) "Το άνοιγμα της εφαρμογής δεν επιβεβαιώνει υποβολή. Ελέγξτε το αποτέλεσμα και καταγράψτε το στον φάκελο."
+                        else "Opening another app does not confirm submission. Check the outcome and record it in your case.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error
                     )
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(checked = consentChecked, onCheckedChange = { consentChecked = it })
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                        .toggleable(value = consentChecked, role = Role.Checkbox) { consentChecked = it },
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Checkbox(checked = consentChecked, onCheckedChange = null)
                         Text(
-                            if (isGreek) "Έλεγξα παραλήπτη, περιεχόμενο και συνημμένα."
-                            else "I verified recipient, content, and attachments.",
+                            if (email) {
+                                if (isGreek) "Έλεγξα τον παραλήπτη και το προσχέδιο και συμφωνώ να ανοίξει το email."
+                                else "I checked the recipient and draft and agree to open my email app."
+                            } else if (isGreek) "Έλεγξα τη διεύθυνση και το προσχέδιο και συμφωνώ να ανοίξει ο ιστότοπος."
+                                else "I checked the address and draft and agree to open the website.",
                             style = MaterialTheme.typography.bodySmall
                         )
+                    }
+                    blocked?.let { code ->
+                        Text(handoffProblem(code, isGreek), modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                            style = fonts.bodySmall, color = colors.error)
                     }
                 }
             },
@@ -531,13 +588,13 @@ internal fun CaseDetailDialog(
                                 }
                                 showConsentPreview = false
                             }
-                            is HandoffDecision.Blocked -> {
-                                Toast.makeText(context, "${decision.reasonCode}: ${decision.message}", Toast.LENGTH_LONG).show()
-                            }
+                            is HandoffDecision.Blocked -> blocked = decision.reasonCode
                         }
                     }
                 ) {
-                    Text(if (isGreek) "Άνοιγμα Επίσημου Καναλιού" else "Launch Official Channel")
+                    Text(if (email) {
+                        if (isGreek) "Άνοιγμα email" else "Open email app"
+                    } else if (isGreek) "Άνοιγμα ιστοτόπου" else "Open website")
                 }
             },
             dismissButton = {
@@ -572,37 +629,34 @@ internal fun CaseDetailDialog(
                 else "Image unavailable or larger than 12 MP", Toast.LENGTH_LONG).show()
         }
         if (bmp != null) {
-            DisposableEffect(bmp) { onDispose { bmp.recycle() } }
+            // The background encoder keeps the bitmap alive even if rotation disposes the UI.
             RedactionDialog(
                 bitmap = bmp,
                 isGreek = isGreek,
-                onDismiss = { redactTarget = null },
+                onDismiss = { if (!processing) redactTarget = null },
                 onSaveCopy = { boxes ->
-                    app.vaultStore.saveRedactedCopy(target, bmp, boxes).onSuccess { redacted ->
-                        val saved = onUpdateCase(
-                            caseRecord.copy(
-                                evidence = caseRecord.evidence + redacted,
-                                updatedAtIso = Instant.now().toString()
-                            )
-                        )
-                        if (saved) redactTarget = null
-                    }.onFailure {
-                        Toast.makeText(context, it.message ?: "Redaction failed", Toast.LENGTH_SHORT).show()
-                    }
+                    attach(copy = true) { app.vaultStore.saveRedactedCopy(target, bmp, boxes) }
                 }
             )
         }
     }
+    if (processing) AlertDialog(
+        onDismissRequest = {},
+        title = { Text(if (isGreek) "Αποθήκευση αρχείου" else "Saving file") },
+        text = { LinearProgressIndicator(Modifier.fillMaxWidth()) },
+        confirmButton = {}
+    )
 }
 
 fun openVerifiedUrl(context: Context, url: String, authority: AuthorityRecord) {
+    val greek = context.resources.configuration.locales[0]?.language != "en"
     if (!DomainAllowlistValidator.isAllowedUrl(url, authority)) {
-        Toast.makeText(context, "Blocked unverified URL: $url", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, if (greek) "Μη επαληθευμένος σύνδεσμος" else "Unverified link blocked", Toast.LENGTH_LONG).show()
         return
     }
     runCatching {
         context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
     }.onFailure {
-        Toast.makeText(context, "Could not open browser", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, if (greek) "Ο ιστότοπος δεν άνοιξε" else "Could not open website", Toast.LENGTH_SHORT).show()
     }
 }

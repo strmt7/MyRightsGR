@@ -8,6 +8,8 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -18,6 +20,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import gr.myrights.app.MainActivity
 import gr.myrights.app.MyRightsApplication
 import gr.myrights.app.billing.PlayBillingManager
+import gr.myrights.app.security.VaultChanged
 import gr.myrights.domain.*
 import gr.myrights.retrieval.LocalBm25Retriever
 import gr.myrights.rules.RightsGraphEngine
@@ -50,16 +53,17 @@ fun MyRightsAppRoot(
 
     var catalog by remember { mutableStateOf(app.catalogRepository.loadActiveCatalog()) }
     var attempt by remember { mutableIntStateOf(0) }
-    val loaded = remember(attempt) { runCatching { app.vaultStore.loadCases() } }
-    if (loaded.isFailure) {
-        Column(Modifier.safeDrawingPadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    var vault by remember(attempt) { mutableStateOf(runCatching { app.vaultStore.loadCases() }) }
+    val cases = vault.getOrNull()
+    if (cases == null) {
+        Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(if (isGreek) "Ο φάκελος δεν διαβάζεται. Τα δεδομένα δεν αντικαταστάθηκαν." else "Cannot read the vault. Stored data has been preserved.")
             Text(if (isGreek) "Σε άμεσο κίνδυνο καλέστε 112." else "In immediate danger call 112.")
             Button(onClick = { attempt++ }) { Text(if (isGreek) "Νέα προσπάθεια" else "Retry") }
         }
         return
     }
-    var cases by remember { mutableStateOf(loaded.getOrThrow()) }
     val billingState by app.billingManager.state.collectAsState()
     val session = viewModel<Session>()
     var selectedTab by session::tab
@@ -71,11 +75,25 @@ fun MyRightsAppRoot(
     val engine = remember(catalog) { RightsGraphEngine(catalog) }
     val retriever = remember(catalog) { LocalBm25Retriever(catalog) }
 
-    fun persistCases(updated: List<CaseRecord>): Boolean {
+    fun refreshAfterConflict(changed: VaultChanged) {
+        vault = Result.success(changed.latest)
+        // Keep unsaved input for review, unless its owning case has been deleted.
+        if (caseId != null && changed.latest.none { it.id == caseId }) {
+            caseId = null
+            session.editing = null
+            session.preparation = null
+        }
+        Toast.makeText(context, if (isGreek) "Τα δεδομένα άλλαξαν. Ελέγξτε τα και δοκιμάστε ξανά."
+            else "Data changed. Review the latest version and try again.", Toast.LENGTH_LONG).show()
+    }
+
+    fun persistCases(commit: () -> List<CaseRecord>): Boolean {
         return try {
-            app.vaultStore.saveCases(updated)
-            cases = updated
+            vault = Result.success(commit())
             true
+        } catch (changed: VaultChanged) {
+            refreshAfterConflict(changed)
+            false
         } catch (_: Exception) {
             Toast.makeText(context, if (isGreek) "Αποτυχία αποθήκευσης" else "Could not save changes", Toast.LENGTH_LONG).show()
             false
@@ -128,7 +146,7 @@ fun MyRightsAppRoot(
                         createdAtIso = now,
                         updatedAtIso = now
                     )
-                    if (!persistCases(listOf(newCase) + cases)) return@IntakeTab
+                    if (!persistCases { app.vaultStore.addCase(cases, newCase) }) return@IntakeTab
                     session.caseSearch = ""
                     session.caseFilter = CaseFilter.All
                     selectedTab = 1
@@ -156,9 +174,15 @@ fun MyRightsAppRoot(
                 onLanguageChanged = onLanguageChanged,
                 onOpenPro = { showProSheet = true },
                 onCatalogUpdated = { catalog = it },
-                onRestore = { cases = it; selectedTab = 1 },
+                // Another window can commit between restore and this UI callback.
+                onRestore = { attempt++; selectedTab = 1 },
                 onDeleteAllData = {
-                    if (runCatching { app.vaultStore.deleteAllLocalData() }.isFailure) {
+                    try {
+                        app.vaultStore.deleteAllLocalData(cases)
+                    } catch (changed: VaultChanged) {
+                        refreshAfterConflict(changed)
+                        return@SettingsTab
+                    } catch (_: Exception) {
                         Toast.makeText(context, if (isGreek) "Ατελής διαγραφή" else "Deletion incomplete", Toast.LENGTH_LONG).show()
                         activity.recreate()
                         return@SettingsTab
@@ -171,7 +195,8 @@ fun MyRightsAppRoot(
                     session.preparation = null
                     session.caseSearch = ""
                     session.caseFilter = CaseFilter.All
-                    cases = emptyList()
+                    caseId = null
+                    vault = Result.success(emptyList())
                     showOnboarding = true
                     Toast.makeText(
                         context,
@@ -195,12 +220,19 @@ fun MyRightsAppRoot(
             session = session,
             onDismiss = { session.editing = null; session.preparation = null; caseId = null },
             onUpdateCase = { updated ->
-                persistCases(cases.map { if (it.id == updated.id) updated else it })
+                // A failed launch can follow a recorded handoff in the same click before
+                // recomposition. Only this exact transition may advance the editor's base.
+                val latest = vault.getOrNull()?.singleOrNull { it.id == openCase.id }
+                val expected = if (latest?.state == CaseState.HANDOFF && updated.state == CaseState.FAILED &&
+                    latest.reconcile(CaseState.FAILED).copy(updatedAtIso = updated.updatedAtIso) == updated
+                ) latest else openCase
+                persistCases { app.vaultStore.replaceCase(expected, updated) }
             },
             onDeleteCase = { id ->
-                if (persistCases(cases.filterNot { it.id == id })) {
-                    androidx.work.WorkManager.getInstance(context).cancelUniqueWork("deadline_$id")
+                if (id == openCase.id && persistCases { app.vaultStore.replaceCase(openCase, null) }) {
+                    gr.myrights.app.reminders.DeadlineReminderWorker.cancel(context, id)
                     session.editing = null
+                    session.preparation = null
                     caseId = null
                 }
             },

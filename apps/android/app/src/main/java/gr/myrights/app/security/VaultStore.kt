@@ -15,6 +15,9 @@ import com.google.crypto.tink.aead.AeadConfig
 import com.google.crypto.tink.integration.android.AndroidKeysetManager
 import gr.myrights.domain.CaseRecord
 import gr.myrights.domain.EvidenceItem
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.ByteArrayOutputStream
@@ -27,6 +30,8 @@ import java.security.KeyStore
 import java.security.MessageDigest
 import java.time.Instant
 import java.util.UUID
+
+internal class VaultChanged(val latest: List<CaseRecord>) : IllegalStateException("Vault changed")
 
 /**
  * Hardware-backed Android Keystore AES-256-GCM vault (Google Tink, Apache-2.0).
@@ -57,16 +62,40 @@ class VaultStore(private val context: Context) {
         keysetHandle.getPrimitive(RegistryConfiguration.get(), Aead::class.java)
     }
 
-    @Synchronized
-    fun loadCases(): List<CaseRecord> {
-        if (!vaultFile.exists()) return emptyList()
+    fun loadCases(): List<CaseRecord> = synchronized(vaultLock) {
+        if (!vaultFile.exists()) return@synchronized emptyList()
         val plaintext = aead.decrypt(vaultFile.readBytes(), associatedData)
-        return json.decodeFromString<List<CaseRecord>>(plaintext.decodeToString())
+        json.decodeFromString<List<CaseRecord>>(plaintext.decodeToString())
     }
 
-    @Synchronized
-    fun saveCases(cases: List<CaseRecord>) {
+    // Creation uses the displayed active-case count. Erasure covers the whole vault.
+    // Both must be confirmed against the complete snapshot used to make the decision.
+    private fun requireCurrent(expected: List<CaseRecord>): List<CaseRecord> {
+        val current = loadCases()
+        if (current != expected) throw VaultChanged(current)
+        return current
+    }
+
+    internal fun addCase(expected: List<CaseRecord>, added: CaseRecord): List<CaseRecord> = synchronized(vaultLock) {
+        val previous = requireCurrent(expected)
+        require(previous.none { it.id == added.id })
+        writeCases(previous, listOf(added) + previous)
+    }
+
+    /** Compare the complete case the editor saw. A null replacement removes this case only. */
+    internal fun replaceCase(expected: CaseRecord, replacement: CaseRecord?): List<CaseRecord> = synchronized(vaultLock) {
+        require(replacement == null || replacement.id == expected.id)
         val previous = loadCases()
+        if (previous.singleOrNull { it.id == expected.id } != expected) throw VaultChanged(previous)
+        val updated = previous.mapNotNull { if (it.id == expected.id) replacement else it }
+        writeCases(previous, updated)
+    }
+
+    private fun writeCases(previous: List<CaseRecord>, cases: List<CaseRecord>): List<CaseRecord> {
+        val prior = previous.flatMap { it.evidence }.mapTo(mutableSetOf()) { it.encryptedFileName }
+        val kept = cases.flatMap { it.evidence }.mapTo(mutableSetOf()) { it.encryptedFileName }
+        // An intervening erase may have removed a pending attachment before its commit.
+        for (name in kept - prior) check(isLocalName(name) && File(evidenceDir, name).isFile)
         val encrypted = aead.encrypt(json.encodeToString(cases).encodeToByteArray(), associatedData)
         val tmp = File.createTempFile("cases_", ".tmp", context.filesDir)
         try {
@@ -75,10 +104,8 @@ class VaultStore(private val context: Context) {
         } finally {
             tmp.delete()
         }
-        val kept = cases.flatMap { it.evidence }.mapTo(mutableSetOf()) { it.encryptedFileName }
-        previous.flatMap { it.evidence }.filter { it.encryptedFileName !in kept }.forEach {
-            if (isLocalName(it.encryptedFileName)) File(evidenceDir, it.encryptedFileName).delete()
-        }
+        for (name in prior - kept) if (isLocalName(name)) File(evidenceDir, name).delete()
+        return cases
     }
 
     private fun isLocalName(name: String) = name.matches(Regex("[a-f0-9-]{36}[.]enc"))
@@ -96,14 +123,49 @@ class VaultStore(private val context: Context) {
         return output.toByteArray()
     }
 
-    @Synchronized
+    private fun writeEvidence(bytes: ByteArray, sha: String): String = synchronized(vaultLock) {
+        val encrypted = aead.encrypt(bytes, sha.encodeToByteArray())
+        val file = File(evidenceDir, "${UUID.randomUUID()}.enc")
+        try {
+            file.outputStream().use { out -> out.write(encrypted); out.fd.sync() }
+            file.name
+        } catch (failure: Exception) {
+            file.delete()
+            throw failure
+        }
+    }
+
+    private fun discardUnreferenced(item: EvidenceItem) = synchronized(vaultLock) {
+        if (!isLocalName(item.encryptedFileName)) return@synchronized
+        if (loadCases().any { row -> row.evidence.any { it.encryptedFileName == item.encryptedFileName } }) return@synchronized
+        val file = File(evidenceDir, item.encryptedFileName)
+        check(!file.exists() || file.delete())
+    }
+
+    /** Stage on I/O, commit through the owning case, clean up after rejection or cancellation. */
+    internal suspend fun attach(
+        prepare: () -> Result<EvidenceItem>,
+        commit: (EvidenceItem) -> Boolean
+    ): Boolean {
+        var staged: EvidenceItem? = null
+        var accepted = false
+        try {
+            // Assign before returning to the UI dispatcher, even if it is cancelled meanwhile.
+            withContext(Dispatchers.IO) { staged = prepare().getOrThrow() }
+            accepted = commit(requireNotNull(staged))
+            return accepted
+        } finally {
+            if (!accepted) staged?.let { item ->
+                withContext(NonCancellable + Dispatchers.IO) { discardUnreferenced(item) }
+            }
+        }
+    }
+
     fun importEvidence(uri: Uri, displayName: String, mimeType: String): Result<EvidenceItem> = runCatching {
         val bytes = context.contentResolver.openInputStream(uri)?.use { it.readItem() }
             ?: error("Could not read selected file.")
         val sha = sha256Hex(bytes)
-        val fileName = "${UUID.randomUUID()}.enc"
-        val out = File(evidenceDir, fileName)
-        out.writeBytes(aead.encrypt(bytes, sha.toByteArray(Charsets.UTF_8)))
+        val fileName = writeEvidence(bytes, sha)
         EvidenceItem(
             id = UUID.randomUUID().toString(),
             displayName = displayName,
@@ -143,11 +205,12 @@ class VaultStore(private val context: Context) {
                 isAntiAlias = false
             }
             normalizedBoxes.forEach { norm ->
+                // Cover every pixel touched by the selection, including subpixel edges.
                 val rect = RectF(
-                    norm.left * copy.width,
-                    norm.top * copy.height,
-                    norm.right * copy.width,
-                    norm.bottom * copy.height
+                    kotlin.math.floor(norm.left * copy.width),
+                    kotlin.math.floor(norm.top * copy.height),
+                    kotlin.math.ceil(norm.right * copy.width),
+                    kotlin.math.ceil(norm.bottom * copy.height)
                 )
                 canvas.drawRect(rect, paint)
             }
@@ -159,8 +222,7 @@ class VaultStore(private val context: Context) {
             copy.recycle()
         }
         val sha = sha256Hex(bytes)
-        val fileName = "${UUID.randomUUID()}.enc"
-        File(evidenceDir, fileName).writeBytes(aead.encrypt(bytes, sha.toByteArray(Charsets.UTF_8)))
+        val fileName = writeEvidence(bytes, sha)
 
         EvidenceItem(
             id = UUID.randomUUID().toString(),
@@ -174,13 +236,11 @@ class VaultStore(private val context: Context) {
         )
     }
 
-    @Synchronized
-    fun exportBackup(output: OutputStream, password: CharArray) {
+    fun exportBackup(output: OutputStream, password: CharArray) = synchronized(vaultLock) {
         PortableBackup.write(output, password, loadCases()) { requireNotNull(readEvidenceBytes(it)) }
     }
 
-    @Synchronized
-    fun restoreBackup(input: InputStream, password: CharArray): List<CaseRecord> {
+    fun restoreBackup(input: InputStream, password: CharArray): List<CaseRecord> = synchronized(vaultLock) {
         val current = loadCases()
         val staged = mutableListOf<File>()
         try {
@@ -195,9 +255,9 @@ class VaultStore(private val context: Context) {
             val existingEvidence = current.flatMap { it.evidence }.mapTo(mutableSetOf()) { it.id }
             require(restored.none { it.id in existing || it.evidence.any { e -> e.id in existingEvidence } })
             val merged = restored + current
-            saveCases(merged)
+            writeCases(current, merged)
             staged.clear()
-            return merged
+            merged
         } finally {
             staged.forEach { it.delete() }
         }
@@ -205,8 +265,8 @@ class VaultStore(private val context: Context) {
 
     // The Boolean result of a synchronous preference commit matters during erasure.
     @Suppress("UseKtx")
-    @Synchronized
-    fun deleteAllLocalData() {
+    internal fun deleteAllLocalData(expected: List<CaseRecord>) = synchronized(vaultLock) {
+        requireCurrent(expected)
         check(!vaultFile.exists() || vaultFile.delete())
         evidenceDir.listFiles()?.forEach { check(it.delete()) }
         context.filesDir.listFiles()?.filter { it.name.startsWith("cases_") && it.name.endsWith(".tmp") }
@@ -230,6 +290,9 @@ class VaultStore(private val context: Context) {
     fun setProCached(unlocked: Boolean) = prefs.edit { putBoolean("pro_unlocked_cache", unlocked) }
 
     companion object {
+        // All stores in this app process point at the same files, including across activities.
+        private val vaultLock = Any()
+
         fun sha256Hex(bytes: ByteArray): String =
             MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
     }

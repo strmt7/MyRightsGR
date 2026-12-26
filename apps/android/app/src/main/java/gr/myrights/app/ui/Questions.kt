@@ -4,27 +4,18 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.*
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import gr.myrights.app.ui.theme.Glass
-import gr.myrights.app.ui.theme.Pine
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
@@ -33,6 +24,7 @@ import androidx.compose.ui.platform.LocalContext
 import gr.myrights.domain.*
 import gr.myrights.retrieval.LocalBm25Retriever
 import gr.myrights.rules.*
+import androidx.compose.ui.window.Dialog
 
 internal data class Choice(val id: String, val el: String, val en: String)
 internal data class Question(val key: String, val el: String, val en: String, val options: List<Choice> = emptyList())
@@ -89,7 +81,8 @@ internal val questions = listOf(
     )),
     Question("counterparty_type", "Με ποιον έχετε διαφορά;", "Who is the dispute with?", listOf(
         Choice("private_business", "Επιχείρηση", "Business"),
-        Choice("public_authority", "Δημόσια αρχή", "Public authority")
+        Choice("public_authority", "Δημόσια αρχή", "Public authority"),
+        Choice("individual", "Ιδιώτη", "Private individual")
     )),
     Question("public_scope", "Ποια δημόσια αρχή αφορά η υπόθεση;", "Which public authority is involved?", listOf(
         Choice("gr", "Ελληνική δημόσια αρχή", "A Greek public authority"),
@@ -97,7 +90,7 @@ internal val questions = listOf(
             "An authority in another EU or EEA country and a possible breach of EU rights"),
         Choice("other", "Άλλη περίπτωση", "Another situation")
     )),
-    Question("court_filed", "Έχετε προσφύγει σε δικαστήριο για την υπόθεση;", "Have you taken this matter to court?"),
+    Question("personal_purchase", "Η αγορά αφορά προσωπική χρήση εκτός επαγγελματικής δραστηριότητας;", "Is this a personal purchase outside your business or profession?"),
     Question("contract_channel", "Πού έγινε η αγορά;", "Where did you make the purchase?", listOf(
         Choice("online", "Διαδίκτυο", "Online"), Choice("distance", "Άλλη εξ αποστάσεως αγορά", "Other distance sale"),
         Choice("off_premises", "Εκτός καταστήματος", "Off premises"), Choice("store", "Κατάστημα", "In store")
@@ -107,7 +100,19 @@ internal val questions = listOf(
         Choice("warranty", "Εγγύηση", "Warranty"), Choice("digital_content", "Ψηφιακό περιεχόμενο", "Digital content")
     )),
     Question("prior_company_contact", "Στείλατε ήδη γραπτό παράπονο στην εταιρεία;", "Have you complained to the company in writing?"),
-    Question("cross_border_eu", "Η άλλη πλευρά βρίσκεται σε άλλη χώρα της ΕΕ;", "Is the other party in another EU country?"),
+    Question("unresolved", "Προσπαθήσατε να λύσετε τη διαφορά γραπτώς χωρίς αποτέλεσμα;", "Have your written attempts to resolve this with the seller failed?"),
+    Question("seller_location", "Πού έχει την έδρα του ο πωλητής;", "Where is the seller established?", listOf(
+        Choice("gr", "Ελλάδα", "Greece"), Choice("other_eu", "Άλλη χώρα της ΕΕ", "Another EU country"),
+        Choice("norway", "Νορβηγία", "Norway"), Choice("iceland", "Ισλανδία", "Iceland"),
+        Choice("uk", "Ηνωμένο Βασίλειο", "United Kingdom"), Choice("other", "Αλλού", "Elsewhere")
+    )),
+    Question("lawful_receipt", "Εκδόθηκε νόμιμο παραστατικό για τη συναλλαγή;", "Was a lawful receipt or equivalent document issued?"),
+    Question("resident_gr", "Διαμένετε στην Ελλάδα;", "Do you live in Greece?"),
+    Question("purchase_proof", "Έχετε αποδεικτικό αγοράς, όπως απόδειξη ή επιβεβαίωση παραγγελίας;", "Do you have proof of purchase such as a receipt or order confirmation?"),
+    Question("court_filed", "Έχει αρχίσει ποτέ δικαστική διαδικασία για την υπόθεση;", "Have court proceedings ever started in this matter?"),
+    Question("financial_proceedings", "Εξετάζει ή έχει εξετάσει τη διαφορά δικαστήριο ή άλλος φορέας εξωδικαστικής επίλυσης;", "Is a court or another dispute resolution body examining this dispute, or has one already examined it?"),
+    Question("participating_provider", "Συμμετέχει ο πάροχος στην Ελλάδα στη διαδικασία του Ελληνικού Χρηματοοικονομικού Μεσολαβητή;", "Does the provider in Greece participate in the Hellenic Financial Ombudsman procedure?"),
+    Question("policy_or_restructuring", "Αφορά το αίτημα εμπορική πολιτική του παρόχου ή ρύθμιση οφειλών;", "Does this request concern the provider’s business policy or debt restructuring?"),
     Question("pending_in_court", "Εκκρεμεί η υπόθεση σε δικαστήριο;", "Is the case already in court?"),
     Question("wants_anonymous", "Θέλετε ανώνυμη καταγγελία;", "Do you want to report anonymously?"),
     Question("desired_outcome", "Τι επιδιώκετε;", "What outcome are you seeking?", listOf(
@@ -165,31 +170,88 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                         } else null
                     )
                 }
-                else -> Panel {
+                else -> Panel(Modifier.animateItem()) {
                     Text(title, style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
-                    val choices = field.options.ifEmpty { listOf(Choice("true", "Ναι", "Yes"), Choice("false", "Όχι", "No")) }
-                    FlowRow(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        for (choice in choices + Choice("", "Δεν ξέρω", "Unsure")) {
-                            val selected = choice.id == value.orEmpty()
-                            val fill by animateColorAsState(if (selected) colors.primaryContainer else colors.surfaceVariant,
-                                animationSpec = tween(130), label = "choice")
-                            Row(Modifier.then(if (field.options.isNotEmpty() || LocalDensity.current.fontScale > 1.24f)
-                                Modifier.fillMaxWidth() else Modifier).heightIn(min = 48.dp).clip(MaterialTheme.shapes.small).background(fill)
-                                .selectable(selected, role = Role.RadioButton) { state.answer(field.key, choice.id) }
-                                .padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Icon(if (selected) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
-                                    null, Modifier.size(17.dp), tint = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant)
-                                Spacer(Modifier.width(6.dp))
-                                Text(if (greek) choice.el else choice.en, style = fonts.labelMedium,
-                                    color = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant)
-                            }
-                        }
+                    if (field.key == "participating_provider") {
+                        Text(if (greek) "Ελέγξτε τους όρους και τους συμμετέχοντες παρόχους στην επίσημη σελίδα."
+                            else "Check the criteria and participating providers on the official site.", style = fonts.bodySmall)
+                        ReferenceLink("src_hobis_scope", catalog, greek)
                     }
+                    AnswerChoices(field, value, greek) { state.answer(field.key, it) }
                 }
             }
         }
         item { Primary(if (greek) "Προβολή επιλογών" else "View options", !badDate, next) }
+    }
+}
+
+private fun Choice.label(greek: Boolean) = if (greek) el else en
+
+@Composable
+internal fun AnswerChoices(field: Question, value: String?, greek: Boolean, answer: (String) -> Unit) {
+    val choices = remember(field) {
+        field.options.ifEmpty { listOf(Choice("true", "Ναι", "Yes"), Choice("false", "Όχι", "No")) } +
+            Choice("", "Δεν ξέρω", "Unsure")
+    }
+    if (field.options.size < 4) {
+        RadioChoices(choices, value, greek, field.options.isNotEmpty(), answer)
+        return
+    }
+
+    // Longer lists should not push the remaining questions several screens away.
+    val title = if (greek) field.el else field.en
+    val current = choices.firstOrNull { it.id == value }
+    var picking by remember(field) { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(MaterialTheme.shapes.small)
+        .background(if (current == null) colors.surfaceVariant else colors.primaryContainer)
+        .clickable(role = Role.Button, onClickLabel = title) { picking = true }
+        .padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        val color = if (current == null) colors.onSurfaceVariant else colors.onPrimaryContainer
+        Text(current?.label(greek) ?: if (greek) "Επιλέξτε αν γνωρίζετε" else "Choose if known",
+            Modifier.weight(1f), color = color, style = fonts.labelLarge)
+        Icon(Icons.Outlined.ExpandMore, null, tint = color)
+    }
+    if (picking) {
+        Dialog(onDismissRequest = { picking = false }) {
+            Surface(shape = MaterialTheme.shapes.extraLarge, color = colors.surface) {
+                Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp)
+                    .semantics { paneTitle = title }, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Text(title, Modifier.semantics { heading() }, style = fonts.titleLarge)
+                    RadioChoices(choices, value, greek, true) { selected ->
+                        answer(selected)
+                        picking = false
+                    }
+                    TextButton(onClick = { picking = false }, modifier = Modifier.align(Alignment.End)) {
+                        Text(if (greek) "Άκυρο" else "Cancel")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RadioChoices(
+    choices: List<Choice>, value: String?, greek: Boolean, stacked: Boolean, answer: (String) -> Unit
+) {
+    val fullWidth = stacked || LocalDensity.current.fontScale > 1.24f
+    FlowRow(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        for (choice in choices) {
+            val selected = choice.id == value.orEmpty()
+            val fill by animateColorAsState(if (selected) colors.primaryContainer else colors.surfaceVariant,
+                animationSpec = tween(130), label = "choice")
+            Row(Modifier.then(if (fullWidth) Modifier.fillMaxWidth() else Modifier)
+                .heightIn(min = 48.dp).clip(MaterialTheme.shapes.small).background(fill)
+                .selectable(selected, role = Role.RadioButton) { answer(choice.id) }
+                .padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                val color = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant
+                Icon(if (selected) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
+                    null, Modifier.size(17.dp), tint = color)
+                Spacer(Modifier.width(6.dp))
+                Text(choice.label(greek), style = fonts.labelLarge, color = color)
+            }
+        }
     }
 }
 
@@ -256,9 +318,7 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                     }
                     if (p.reviewStatus != "reviewed" && catalog.status != CatalogStatus.draft) Text(if (greek) "Υπό νομικό έλεγχο" else "Awaiting legal review",
                         color = colors.tertiary, style = fonts.labelMedium)
-                    p.deadlineRule?.takeIf { it.isVerified && result.catalogFresh && p.reviewStatus == "reviewed" &&
-                        it.sourceIds.isNotEmpty() && (it.sourceIds + p.sourceIds).all { id -> catalog.sourceById(id)?.reviewStatus == "reviewed" } &&
-                        catalog.status in setOf(CatalogStatus.reviewed, CatalogStatus.published) }?.let {
+                    ReviewPolicy.deadline(catalog, p)?.let {
                         Text(if (greek) it.noteEl else it.noteEn, style = fonts.labelLarge)
                     }
                     match.warnings.filterNot { it == result.freshnessWarning }.forEach { Notice(it) }

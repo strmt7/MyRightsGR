@@ -4,4 +4,6 @@
     <string name="disclaimer_short">Ιδιωτική εφαρμογή ενημέρωσης — δεν υποκαθιστά δικηγόρο ούτε αποτελεί κρατική υπηρεσία.</string>
     <string name="ai_act_notice">Διαφάνεια AI (Κανονισμός (ΕΕ) 2024/1689, Άρθρο 50): Η έκδοση αυτή λειτουργεί με προκαθορισμένους κανόνες (deterministic engine), χωρίς cloud AI.</string>
     <string name="free_limit_reached">Το δωρεάν πλάνο υποστηρίζει έως 2 ενεργούς φακέλους. Αναβαθμίστε εφάπαξ σε Pro για απεριόριστους φακέλους.</string>
+    <string name="reminder_channel">Υπενθυμίσεις προθεσμιών</string>
+    <string name="reminder_body">Ανοίξτε τους φακέλους σας για να ελέγξετε μια προθεσμία που πλησιάζει.</string>
 </resources>

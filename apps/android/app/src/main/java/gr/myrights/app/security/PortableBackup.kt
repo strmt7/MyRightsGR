@@ -101,7 +101,7 @@ internal object PortableBackup {
                     require(VaultStore.sha256Hex(bytes) == item.sha256)
                     item.copy(encryptedFileName = stage(item, bytes))
                 }
-                record.copy(evidence = evidence, reminderEnabled = false, deadlineVerified = false, deadlineIso = null)
+                record.copy(evidence = evidence, reminderEnabled = false, reminderWorkId = null, deadlineVerified = false, deadlineIso = null)
             }
             require(stream.read() == -1)
             restored

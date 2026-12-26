@@ -115,6 +115,7 @@ data class LetterTemplate(
     @SerialName("required_facts") val requiredFacts: List<String> = emptyList(),
     @SerialName("body_el") val bodyEl: String,
     @SerialName("body_en") val bodyEn: String,
+    @SerialName("review_status") val reviewStatus: String = "draft_needs_legal_review",
     @SerialName("source_ids") val sourceIds: List<String> = emptyList()
 )
 

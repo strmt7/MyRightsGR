@@ -5,9 +5,9 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
-import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
+import java.time.format.DateTimeParseException
 
 data class RouteMatch(
     val procedure: ProcedureRecord,
@@ -104,24 +104,13 @@ object DeadlineCalculator {
             return DeadlineCalculation(null, true, rule.suspendsOtherDeadlines, "Trigger date is unknown.")
         }
 
-        val due = when (rule.unit) {
-            "calendar_days" -> triggerDate.plusDays(amount.toLong())
-            "working_days" -> addWorkingDays(triggerDate, amount)
-            else -> return DeadlineCalculation(null, false, rule.suspendsOtherDeadlines, "Unsupported deadline unit: ${rule.unit}")
+        // A weekend-only calendar cannot establish statutory working days.
+        if (rule.unit != "calendar_days" || amount <= 0) {
+            return DeadlineCalculation(null, false, false, "Unsupported interval.")
         }
-        return DeadlineCalculation(due, true, rule.suspendsOtherDeadlines, null)
-    }
-
-    private fun addWorkingDays(start: LocalDate, days: Int): LocalDate {
-        var cur = start
-        var added = 0
-        while (added < days) {
-            cur = cur.plusDays(1)
-            if (cur.dayOfWeek != DayOfWeek.SATURDAY && cur.dayOfWeek != DayOfWeek.SUNDAY) {
-                added++
-            }
-        }
-        return cur
+        val due = runCatching { triggerDate.plusDays(amount.toLong()) }.getOrNull()
+            ?: return DeadlineCalculation(null, false, false, "Date outside supported range.")
+        return DeadlineCalculation(due, true, rule.suspendsOtherDeadlines)
     }
 }
 
@@ -132,7 +121,7 @@ object CatalogFreshnessGuard {
         }
         return try {
             val expires = Instant.parse(catalog.expiresAt)
-            !now.isAfter(expires)
+            !now.isBefore(Instant.parse(catalog.createdAt)) && now.isBefore(expires)
         } catch (_: Exception) {
             false
         }
@@ -154,7 +143,18 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
                 if (raw.lowercase() in targets) TriState.TRUE else TriState.FALSE
             }
             "exists" -> {
-                if (raw.isNotBlank()) TriState.TRUE else TriState.FALSE
+                // Intake omits blank answers and malformed dates. Direct callers
+                // must get the same request for the missing fact.
+                if (raw.isBlank()) return TriState.UNKNOWN
+                if (predicate.factKey == "event_date") {
+                    if (raw.length != 10) return TriState.UNKNOWN
+                    try {
+                        if (LocalDate.parse(raw).year !in 1..9999) return TriState.UNKNOWN
+                    } catch (_: DateTimeParseException) {
+                        return TriState.UNKNOWN
+                    }
+                }
+                TriState.TRUE
             }
             else -> TriState.UNKNOWN
         }
@@ -186,7 +186,8 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
         if (confirmedFacts["is_emergency"]?.equals("true", ignoreCase = true) == true) {
             val emerProc = catalog.procedureById("proc_emergency_112")
             val emerAuth = emerProc?.let { catalog.authorityById(it.authorityId) }
-            if (emerProc != null && emerAuth != null) {
+            if (emerProc != null && emerAuth != null && emerProc.sourceIds.isNotEmpty() &&
+                emerProc.sourceIds.all { catalog.sourceById(it) != null }) {
                 return RoutingResult(
                     emergencyTriggered = true,
                     eligible = listOf(
@@ -209,6 +210,9 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
                     freshnessWarning = freshnessWarning
                 )
             }
+            // Never fall through to routine options in a confirmed emergency.
+            return RoutingResult(true, emptyList(), emptyList(), emptyMap(), true, fresh,
+                catalog.catalogVersion, freshnessWarning)
         }
 
         val eligible = mutableListOf<RouteMatch>()
@@ -217,6 +221,10 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
 
         for (proc in catalog.procedures) {
             if (proc.id == "proc_emergency_112") continue
+            if (proc.sourceIds.isEmpty() || proc.sourceIds.any { catalog.sourceById(it) == null }) {
+                excluded[proc.id] = "missing_source"
+                continue
+            }
             val auth = catalog.authorityById(proc.authorityId) ?: continue
 
             var anyFalse = false

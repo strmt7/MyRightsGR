@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "catalog_version": "2026.12.26.2",
+  "catalog_version": "2026.12.26.3",
   "created_at": "2026-12-26T00:00:00Z",
   "expires_at": "2027-03-26T00:00:00Z",
   "status": "draft",
@@ -79,8 +79,8 @@
       "id": "src_ecc_greece",
       "title_el": "Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας (ECC Greece)",
       "title_en": "European Consumer Centre Greece (ECC Greece)",
-      "url": "https://www.eccgreece.gr/el/poies-einai-oi-elahistes-proypotheseis-gia-na-einai-egkyri-i-ypoboli-mias-anaforas",
-      "legal_reference": "ECC-Net διασυνοριακές καταναλωτικές διαφορές ΕΕ/ΕΟΧ",
+      "url": "https://www.eccgreece.gr/about-us/complaint-submission",
+      "legal_reference": "ΕΚΚ Ελλάδας · Δικαιολογητικά και προϋποθέσεις αναφοράς",
       "retrieved_at": "2026-12-26",
       "effective_from": "2005-01-01",
       "effective_to": null,
@@ -541,7 +541,7 @@
       "id": "src_hobis_scope",
       "title_el": "Χρηματοοικονομική διαμεσολάβηση",
       "title_en": "Financial dispute resolution",
-      "url": "https://hobis.gr/ombudsman/",
+      "url": "https://hobis.gr/i-armodiotita-mas/",
       "legal_reference": "ΕΧΜ · Εναλλακτική επίλυση διαφορών",
       "retrieved_at": "2026-12-26",
       "effective_from": null,
@@ -578,6 +578,20 @@
       "reuse_status": "original_summary_link_only",
       "review_status": "draft_needs_legal_review",
       "content_hash": "ref_only_hli_anonymous"
+    },
+    {
+      "id": "src_ecc_scope",
+      "title_el": "ΕΚΚ Ελλάδας · Διασυνοριακές αγορές",
+      "title_en": "ECC Greece · Cross-border purchases",
+      "url": "https://www.eccgreece.gr/el/syhnes-erotiseis",
+      "legal_reference": "ΕΚΚ Ελλάδας · Τόπος κατοικίας, έδρα πωλητή και εξαιρέσεις",
+      "retrieved_at": "2026-12-26",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_ecc_scope"
     }
   ],
   "authorities": [
@@ -1098,6 +1112,18 @@
           "op": "equals",
           "value": "private_business",
           "critical": true
+        },
+        {
+          "fact_key": "personal_purchase",
+          "op": "equals",
+          "value": true,
+          "critical": true
+        },
+        {
+          "fact_key": "prior_company_contact",
+          "op": "equals",
+          "value": false,
+          "critical": true
         }
       ],
       "exclusions_el": [
@@ -1181,6 +1207,18 @@
           "critical": true
         },
         {
+          "fact_key": "counterparty_type",
+          "op": "equals",
+          "value": "private_business",
+          "critical": true
+        },
+        {
+          "fact_key": "personal_purchase",
+          "op": "equals",
+          "value": true,
+          "critical": true
+        },
+        {
           "fact_key": "contract_channel",
           "op": "in",
           "value": [
@@ -1227,7 +1265,7 @@
         "trigger_event": "delivery_date",
         "amount": 14,
         "unit": "calendar_days",
-        "is_verified": true,
+        "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "14 ημερολογιακές ημέρες από την παραλαβή του αγαθού (ή τη σύναψη για υπηρεσίες).",
         "note_en": "14 calendar days from delivery of goods (or contract conclusion for services).",
@@ -1292,6 +1330,18 @@
           "critical": true
         },
         {
+          "fact_key": "counterparty_type",
+          "op": "equals",
+          "value": "private_business",
+          "critical": true
+        },
+        {
+          "fact_key": "personal_purchase",
+          "op": "equals",
+          "value": true,
+          "critical": true
+        },
+        {
           "fact_key": "issue_type",
           "op": "in",
           "value": [
@@ -1338,7 +1388,7 @@
         "trigger_event": "delivery_date",
         "amount": 730,
         "unit": "calendar_days",
-        "is_verified": true,
+        "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "Τουλάχιστον 2 έτη νόμιμη εγγύηση από την παράδοση (Ν. 4967/2022 / Οδηγία 2019/771).",
         "note_en": "Minimum 2-year legal guarantee from delivery (Law 4967/2022 / Directive 2019/771).",
@@ -1396,6 +1446,18 @@
           "fact_key": "sector",
           "op": "equals",
           "value": "consumer",
+          "critical": true
+        },
+        {
+          "fact_key": "counterparty_type",
+          "op": "equals",
+          "value": "private_business",
+          "critical": true
+        },
+        {
+          "fact_key": "personal_purchase",
+          "op": "equals",
+          "value": true,
           "critical": true
         },
         {
@@ -1478,31 +1540,53 @@
           "critical": true
         },
         {
+          "fact_key": "counterparty_type",
+          "op": "equals",
+          "value": "private_business",
+          "critical": true
+        },
+        {
+          "fact_key": "personal_purchase",
+          "op": "equals",
+          "value": true,
+          "critical": true
+        },
+        {
           "fact_key": "prior_company_contact",
           "op": "equals",
           "value": true,
           "critical": true
         },
         {
-          "fact_key": "cross_border_eu",
+          "fact_key": "unresolved",
           "op": "equals",
-          "value": false,
+          "value": true,
           "critical": true
         },
         {
-          "fact_key": "pending_in_court",
+          "fact_key": "seller_location",
+          "op": "equals",
+          "value": "gr",
+          "critical": true
+        },
+        {
+          "fact_key": "lawful_receipt",
+          "op": "equals",
+          "value": true,
+          "critical": true
+        },
+        {
+          "fact_key": "court_filed",
           "op": "equals",
           "value": false,
           "critical": true
         }
       ],
       "exclusions_el": [
-        "Δεν εξετάζει υποθέσεις που εκκρεμούν ήδη σε δικαστήριο.",
-        "Για διασυνοριακές αγορές εντός ΕΕ/ΕΟΧ απευθυνθείτε στο ECC Greece."
+        "Η διαμεσολάβηση αφορά ιδιωτικές αγορές από επιχείρηση στην Ελλάδα με νόμιμο παραστατικό. Ελέγξτε αν έχει ήδη αρχίσει δικαστική διαδικασία."
       ],
       "exclusions_en": [
-        "Does not handle disputes already pending before courts.",
-        "For cross-border EU/EEA traders, route to ECC Greece."
+        "Mediation concerns private purchases from businesses in Greece with a lawful transaction document. Check whether court proceedings have already begun."
       ],
       "warnings_el": [
         "Ελέγξτε την προθεσμία και τον τρόπο υποβολής στην επίσημη σελίδα."
@@ -1526,7 +1610,7 @@
         "trigger_event": "knowledge_date",
         "amount": 365,
         "unit": "calendar_days",
-        "is_verified": true,
+        "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "Εντός 1 έτους από την πλήρη γνώση της βλαπτικής πράξης ή παράλειψης.",
         "note_en": "Within 1 year of full knowledge of the harmful act or omission.",
@@ -1585,6 +1669,18 @@
           "fact_key": "sector",
           "op": "equals",
           "value": "consumer",
+          "critical": true
+        },
+        {
+          "fact_key": "counterparty_type",
+          "op": "equals",
+          "value": "private_business",
+          "critical": true
+        },
+        {
+          "fact_key": "personal_purchase",
+          "op": "equals",
+          "value": true,
           "critical": true
         },
         {
@@ -1647,10 +1743,10 @@
       "category": "consumer",
       "remedy_type": "mediation_adr",
       "territorial_scope": "EU_CROSS_BORDER",
-      "title_el": "Διασυνοριακή Διαφορά ΕΕ — ECC Greece",
-      "title_en": "Cross-Border EU Consumer Dispute — ECC Greece",
-      "summary_el": "Δωρεάν συνδρομή για καταναλωτικές διαφορές με επιχειρήσεις εγκατεστημένες σε άλλο κράτος-μέλος ΕΕ, Νορβηγία ή Ισλανδία.",
-      "summary_en": "Free assistance for consumer disputes with traders established in another EU Member State, Norway, or Iceland.",
+      "title_el": "Διασυνοριακή διαφορά · ΕΚΚ Ελλάδας",
+      "title_en": "Cross-border purchase · ECC Greece",
+      "summary_el": "Αν διαμένετε στην Ελλάδα, το ΕΚΚ Ελλάδας μπορεί να βοηθήσει δωρεάν σε αγορές από επιχείρηση σε άλλη χώρα της ΕΕ, στη Νορβηγία, στην Ισλανδία ή στο Ηνωμένο Βασίλειο.",
+      "summary_en": "ECC Greece offers free assistance to people living in Greece with purchases from traders in another EU country, Norway, Iceland or the United Kingdom.",
       "keywords": [
         "διασυνοριακη",
         "ευρωπη",
@@ -1672,7 +1768,13 @@
           "critical": true
         },
         {
-          "fact_key": "cross_border_eu",
+          "fact_key": "counterparty_type",
+          "op": "equals",
+          "value": "private_business",
+          "critical": true
+        },
+        {
+          "fact_key": "personal_purchase",
           "op": "equals",
           "value": true,
           "critical": true
@@ -1682,19 +1784,54 @@
           "op": "equals",
           "value": true,
           "critical": true
+        },
+        {
+          "fact_key": "unresolved",
+          "op": "equals",
+          "value": true,
+          "critical": true
+        },
+        {
+          "fact_key": "seller_location",
+          "op": "in",
+          "value": [
+            "other_eu",
+            "norway",
+            "iceland",
+            "uk"
+          ],
+          "critical": true
+        },
+        {
+          "fact_key": "resident_gr",
+          "op": "equals",
+          "value": true,
+          "critical": true
+        },
+        {
+          "fact_key": "purchase_proof",
+          "op": "equals",
+          "value": true,
+          "critical": true
+        },
+        {
+          "fact_key": "pending_in_court",
+          "op": "equals",
+          "value": false,
+          "critical": true
         }
       ],
       "exclusions_el": [
-        "Δεν καλύπτει διαφορές με ελληνικές επιχειρήσεις ή εμπόρους εκτός ΕΕ/ΕΟΧ."
+        "Εκκρεμοδικία, ιδιωτικές πωλήσεις και χρηματοοικονομικά προϊόντα δεν καλύπτονται. Το ΕΚΚ δεν αναλαμβάνει δικαστική εκπροσώπηση ή αξιώσεις λόγω ηθικής βλάβης."
       ],
       "exclusions_en": [
-        "Does not cover Greek-based traders or non-EU/EEA merchants."
+        "Pending court cases, private sales and financial products are outside this service. ECC does not provide legal representation or pursue claims for moral damages."
       ],
       "warnings_el": [
-        "Επικοινωνήστε πρώτα γραπτώς με τον πωλητή."
+        "Κρατήστε αποδεικτικό αγοράς και αντίγραφα της ανεπιτυχούς γραπτής επικοινωνίας με τον πωλητή."
       ],
       "warnings_en": [
-        "Contact the trader in writing first."
+        "Keep proof of purchase and copies of your unsuccessful written attempts to resolve the issue with the seller."
       ],
       "evidence_checklist_el": [
         "Επιβεβαίωση παραγγελίας & απόδειξη",
@@ -1718,9 +1855,10 @@
         "verified_at": "2026-12-24"
       },
       "lawyer_recommended": false,
-      "template_id": "tpl_consumer_ombudsman_adr",
+      "template_id": "tpl_ecc_request",
       "source_ids": [
-        "src_ecc_greece"
+        "src_ecc_greece",
+        "src_ecc_scope"
       ],
       "version": "1.0.0",
       "status": "candidate",
@@ -1791,7 +1929,7 @@
         "trigger_event": "complaint_submitted_date",
         "amount": 20,
         "unit": "calendar_days",
-        "is_verified": true,
+        "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "20 ημερολογιακές ημέρες προθεσμία έγγραφης απάντησης από τον πάροχο τηλεπικοινωνιών.",
         "note_en": "20 calendar days for the telecom provider's written response.",
@@ -1968,7 +2106,7 @@
         "trigger_event": "dispatch_or_delivery_date",
         "amount": 180,
         "unit": "calendar_days",
-        "is_verified": true,
+        "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "Έγγραφο παράπονο στην εταιρεία εντός 6 μηνών. Επίλυση εντός 15 εργάσιμων (ή έως 40 με επιπλέον στοιχεία).",
         "note_en": "Written complaint to operator within 6 months. Resolution within 15 working days (or up to 40 with extra info).",
@@ -2371,7 +2509,7 @@
         "trigger_event": "request_received_date",
         "amount": 30,
         "unit": "calendar_days",
-        "is_verified": true,
+        "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "Άρθρο 12(3) GDPR: 1 μήνας από την παραλαβή (παρατάσιμος κατά 2 μήνες με ενημέρωση εντός του 1ου μήνα).",
         "note_en": "GDPR Art. 12(3): 1 month from receipt (extendable by up to 2 more months with notice within month 1).",
@@ -2514,10 +2652,16 @@
           "critical": true
         },
         {
-          "fact_key": "pending_in_court",
+          "fact_key": "financial_proceedings",
           "op": "equals",
           "value": false,
-          "critical": false
+          "critical": true
+        },
+        {
+          "fact_key": "prior_company_contact",
+          "op": "equals",
+          "value": false,
+          "critical": true
         }
       ],
       "exclusions_el": [
@@ -2590,25 +2734,37 @@
           "critical": true
         },
         {
+          "fact_key": "financial_proceedings",
+          "op": "equals",
+          "value": false,
+          "critical": true
+        },
+        {
           "fact_key": "prior_company_contact",
           "op": "equals",
           "value": true,
           "critical": true
         },
         {
-          "fact_key": "pending_in_court",
+          "fact_key": "participating_provider",
+          "op": "equals",
+          "value": true,
+          "critical": true
+        },
+        {
+          "fact_key": "policy_or_restructuring",
           "op": "equals",
           "value": false,
           "critical": true
         }
       ],
       "exclusions_el": [
-        "Δεν εξετάζει γενική εμπορική πολιτική (π.χ. άρνηση χορήγησης νέου δανείου) ή συνολική ρύθμιση χρεών.",
-        "Δεν αφορά υποθέσεις που εκκρεμούν ή έχουν κριθεί από δικαστήριο."
+        "Ελέγξτε ότι ο πάροχος συμμετέχει στη διαδικασία. Εξαιρούνται θέματα εμπορικής πολιτικής και ρύθμισης οφειλών.",
+        "Δεν εξετάζονται διαφορές που εξετάζει ή έχει εξετάσει δικαστήριο ή άλλος φορέας εναλλακτικής επίλυσης διαφορών."
       ],
       "exclusions_en": [
-        "Does not review general credit policy (e.g., refusal to grant a new loan) or global debt restructuring.",
-        "Excludes disputes pending before or decided by courts."
+        "Check that the provider participates. General business policy and debt restructuring are excluded.",
+        "Disputes under review or previously examined by a court or another alternative dispute resolution body are excluded."
       ],
       "warnings_el": [
         "Η ηλεκτρονική υποβολή απαιτεί Taxisnet μέσω του επίσημου portal hobis.gr."
@@ -2630,12 +2786,13 @@
         "trigger_event": "complaint_submitted_date",
         "amount": 365,
         "unit": "calendar_days",
-        "is_verified": true,
+        "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "Εντός 1 έτους από την ημερομηνία υποβολής του έγγραφου παραπόνου στον χρηματοπιστωτικό πάροχο.",
         "note_en": "Within 1 year of submitting the written complaint to the financial provider.",
         "source_ids": [
-          "src_hobis"
+          "src_hobis",
+          "src_hobis_scope"
         ]
       },
       "channel": {
@@ -2649,7 +2806,7 @@
         "verified_at": "2026-12-24"
       },
       "lawyer_recommended": false,
-      "template_id": "tpl_bank_written_complaint",
+      "template_id": "tpl_hobis_request",
       "source_ids": [
         "src_hobis"
       ],
@@ -2722,7 +2879,7 @@
         "trigger_event": "knowledge_date",
         "amount": 365,
         "unit": "calendar_days",
-        "is_verified": true,
+        "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "1 έτος για αναφορά στον Συνήγορο του Καταναλωτή (ελέγξτε ξεχωριστά τυχόν παραγραφές ασφαλιστικής σύμβασης με δικηγόρο).",
         "note_en": "1 year for Consumer Ombudsman filing (check policy limitation periods separately with a lawyer).",
@@ -3153,7 +3310,7 @@
         "trigger_event": "knowledge_date",
         "amount": 180,
         "unit": "calendar_days",
-        "is_verified": true,
+        "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "6 μήνες από την πλήρη γνώση (δεν αναστέλλει ένδικα μέσα!).",
         "note_en": "6 months from full knowledge (does NOT suspend judicial deadlines!).",
@@ -3336,7 +3493,7 @@
         "trigger_event": "notification_date",
         "amount": 30,
         "unit": "calendar_days",
-        "is_verified": true,
+        "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "30 ημέρες από την κοινοποίηση (κάτοικοι εσωτερικού). Επαληθεύστε την ακριβή ημερομηνία κοινοποίησης με ειδικό.",
         "note_en": "30 days from notification (domestic residents). Confirm exact date and non-resident rules with a specialist.",
@@ -5892,7 +6049,7 @@
       "to": "proc_ecc_greece_cross_border",
       "relation": "escalates_to",
       "initial_contact": true,
-      "note": "Escalate to ECC Greece for cross-border EU/EEA traders."
+      "note": "Check ECC Greece scope, trader location, residence and prior correspondence."
     },
     {
       "from": "proc_consumer_withdrawal_14d",
@@ -5922,7 +6079,7 @@
       "from": "proc_synigoros_katanaloti_adr",
       "to": "proc_ecc_greece_cross_border",
       "relation": "conflicts_with",
-      "note": "Domestic vs cross-border EU trader jurisdiction."
+      "note": "Domestic and cross-border seller locations are mutually exclusive."
     },
     {
       "from": "proc_telecom_provider_step1",
@@ -6620,6 +6777,40 @@
       "source_ids": [
         "src_bank",
         "src_hobis_scope"
+      ]
+    },
+    {
+      "id": "tpl_ecc_request",
+      "title_el": "Αίτημα συνδρομής για διασυνοριακή αγορά",
+      "title_en": "Cross-border purchase assistance request",
+      "required_facts": [
+        "sender_name",
+        "sender_contact",
+        "summary",
+        "desired_remedy"
+      ],
+      "body_el": "Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας\nΑίτημα συνδρομής για διασυνοριακή αγορά\n\nΠαρακαλώ ενημερώστε με αν μπορείτε να εξετάσετε την παρακάτω υπόθεση.\n\n{{summary}}\n\nΣτοιχεία προηγούμενης επικοινωνίας: {{order_ref}}\nΖητώ: {{desired_remedy}}\n\n{{sender_name}}\n{{sender_contact}}\n{{today}}",
+      "body_en": "European Consumer Centre Greece\nCross-border purchase assistance request\n\nPlease let me know whether you can examine this matter.\n\n{{summary}}\n\nPrior correspondence: {{order_ref}}\nRequested resolution: {{desired_remedy}}\n\n{{sender_name}}\n{{sender_contact}}\n{{today}}",
+      "source_ids": [
+        "src_ecc_scope",
+        "src_ecc_greece"
+      ]
+    },
+    {
+      "id": "tpl_hobis_request",
+      "title_el": "Αίτημα εξέτασης χρηματοοικονομικής διαφοράς",
+      "title_en": "Request to examine a financial dispute",
+      "required_facts": [
+        "sender_name",
+        "sender_contact",
+        "summary",
+        "desired_remedy"
+      ],
+      "body_el": "Ελληνικός Χρηματοοικονομικός Μεσολαβητής\nΑίτημα εξέτασης χρηματοοικονομικής διαφοράς\n\nΠαρακαλώ ενημερώστε με αν μπορείτε να εξετάσετε την παρακάτω υπόθεση.\n\n{{summary}}\n\nΣτοιχεία προηγούμενης επικοινωνίας: {{order_ref}}\nΖητώ: {{desired_remedy}}\n\n{{sender_name}}\n{{sender_contact}}\n{{today}}",
+      "body_en": "Hellenic Financial Ombudsman\nRequest to examine a financial dispute\n\nPlease let me know whether you can examine this matter.\n\n{{summary}}\n\nPrior correspondence: {{order_ref}}\nRequested resolution: {{desired_remedy}}\n\n{{sender_name}}\n{{sender_contact}}\n{{today}}",
+      "source_ids": [
+        "src_hobis_scope",
+        "src_hobis"
       ]
     }
   ]

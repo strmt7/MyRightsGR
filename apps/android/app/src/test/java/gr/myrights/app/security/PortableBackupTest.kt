@@ -13,7 +13,8 @@ class PortableBackupTest {
     private val item = EvidenceItem("test", "example", "image/png", "old.enc", VaultStore.sha256Hex(bytes), addedAtIso = "")
     private val record = CaseRecord(
         "case", "synthetic", "private fixture", "p", "a", "1", state = CaseState.UNKNOWN,
-        evidence = listOf(item), reminderEnabled = true, deadlineVerified = true, createdAtIso = "", updatedAtIso = ""
+        evidence = listOf(item), reminderEnabled = true, reminderWorkId = "old", deadlineVerified = true,
+        createdAtIso = "", updatedAtIso = ""
     )
 
     private fun export(): ByteArray {
@@ -32,7 +33,7 @@ class PortableBackupTest {
             "new.enc"
         }
         assertEquals(record.copy(evidence = listOf(item.copy(encryptedFileName = "new.enc")),
-            reminderEnabled = false, deadlineVerified = false), restored.single())
+            reminderEnabled = false, reminderWorkId = null, deadlineVerified = false), restored.single())
     }
 
     @Test fun rejectsWrongSecretTruncationCorruptionAndExtraBytes() {

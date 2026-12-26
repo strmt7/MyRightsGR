@@ -3,10 +3,13 @@ package gr.myrights.app.export
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
+import gr.myrights.app.security.PortableBackup
 import gr.myrights.app.security.VaultStore
 import gr.myrights.domain.*
 import kotlinx.serialization.json.*
+import java.io.InputStream
 import java.io.OutputStream
+import java.security.MessageDigest
 import java.time.Instant
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
@@ -18,9 +21,14 @@ object PdfExporter {
     fun writePdf(
         out: OutputStream, record: CaseRecord, procedure: ProcedureRecord?, authority: AuthorityRecord?,
         draft: String, greek: Boolean
+    ) = renderPdf(out, record, procedure, authority, draft, greek, emptyList())
+
+    private fun renderPdf(
+        out: OutputStream, record: CaseRecord, procedure: ProcedureRecord?, authority: AuthorityRecord?,
+        draft: String, greek: Boolean, redacted: List<EvidenceItem>
     ) {
         val body = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 11f; color = Color.BLACK }
-        val heading = Paint(body).apply { textSize = 14f; color = Color.rgb(13, 43, 78); isFakeBoldText = true }
+        val heading = Paint(body).apply { textSize = 14f; color = Color.rgb(5, 76, 72); isFakeBoldText = true }
         val small = Paint(body).apply { textSize = 8f; color = Color.DKGRAY }
         val document = PdfDocument()
         try {
@@ -58,13 +66,12 @@ object PdfExporter {
                     } while (offset < paragraph.length)
                 }
             }
-            line(record.title, heading)
+            line(procedure?.let { if (greek) it.titleEl else it.titleEn } ?: record.title, heading)
             line(if (greek) authority?.nameEl ?: record.authorityId else authority?.nameEn ?: record.authorityId)
             line(record.procedureId + " • " + record.state.name)
             procedure?.let { line(it.reviewStatus + " • " + it.sourceIds.joinToString()) }
             line(if (greek) "Προσχέδιο" else "Draft", heading)
             line(draft)
-            val redacted = record.evidence.filter { it.isRedactedCopy }
             if (redacted.isNotEmpty()) line(if (greek) "Αντίγραφα με απόκρυψη" else "Redacted copies", heading)
             redacted.forEachIndexed { index, item -> line("copy-${index + 1}.png   SHA-256 ${item.sha256}", small) }
             document.finishPage(page)
@@ -74,12 +81,35 @@ object PdfExporter {
         }
     }
 
+    internal fun selectedCopies(record: CaseRecord, selection: Set<String>): List<EvidenceItem> {
+        val unique = record.evidence.associateBy { it.id }
+        require(unique.size == record.evidence.size)
+        val copies = record.evidence.filter { it.id in selection }
+        require(copies.size == selection.size)
+        for (item in copies) {
+            require(item.isRedactedCopy && item.mimeType == "image/png")
+            val parent = requireNotNull(unique[item.originalEvidenceId])
+            require(parent.id != item.id && parent.mimeType.startsWith("image/"))
+        }
+        return copies
+    }
+
+    private fun checkedCopy(item: EvidenceItem, read: (EvidenceItem) -> ByteArray): ByteArray =
+        read(item).also { bytes ->
+            require(bytes.size in 1..PortableBackup.MAX_ITEM)
+            require(VaultStore.sha256Hex(bytes) == item.sha256)
+        }
+
+    /** The reader must be repeatable. Only one selected image is needed at a time. */
     fun writePacket(
         out: OutputStream, record: CaseRecord, procedure: ProcedureRecord, authority: AuthorityRecord,
-        draft: String, greek: Boolean, read: (EvidenceItem) -> ByteArray
+        draft: String, greek: Boolean, selection: Set<String>, read: (EvidenceItem) -> ByteArray
     ) {
         require(procedure.id == record.procedureId && procedure.authorityId == authority.id && record.authorityId == authority.id)
-        val copies = record.evidence.filter { it.isRedactedCopy }
+        val copies = selectedCopies(record, selection)
+        // Check every selected copy before writing even the draft. Recheck at point of use
+        // because a case can be changed or deleted while the export is running.
+        for (item in copies) checkedCopy(item, read)
         val origin = OriginMetadata(origin = record.origin, catalogVersion = record.catalogVersion,
             sourceIds = procedure.sourceIds, generatedAtIso = Instant.now().toString())
         ZipOutputStream(out).use { zip ->
@@ -88,7 +118,7 @@ object PdfExporter {
                 write()
                 zip.closeEntry()
             }
-            entry("case.pdf") { writePdf(zip, record, procedure, authority, draft, greek) }
+            entry("case.pdf") { renderPdf(zip, record, procedure, authority, draft, greek, copies) }
             entry("summary.json") {
                 val summary = buildJsonObject {
                     put("procedure_id", procedure.id)
@@ -106,11 +136,70 @@ object PdfExporter {
                 zip.write(checklist.encodeToByteArray())
             }
             copies.forEachIndexed { index, item ->
-                require(item.mimeType == "image/png" && item.originalEvidenceId != null)
-                val bytes = read(item)
-                require(VaultStore.sha256Hex(bytes) == item.sha256)
+                val bytes = checkedCopy(item, read)
                 entry("copies/copy-${index + 1}.png") { zip.write(bytes) }
             }
         }
+    }
+}
+
+internal enum class ExportOutcome { VERIFIED, UNVERIFIED, FAILED_REMOVED, FAILED }
+
+/** Verify the provider's final bytes after close, with bounded memory and no plaintext temp file. */
+internal fun writeAndCheckExport(
+    open: () -> OutputStream,
+    reopen: () -> InputStream,
+    removeNewDocument: () -> Boolean,
+    write: (OutputStream) -> Unit
+): ExportOutcome {
+    val expected = MessageDigest.getInstance("SHA-256")
+    var length = 0L
+    try {
+        // Defer opening the provider (and any truncation) until the first byte, after
+        // preflight. ZIP can close its wrapper without closing the provider twice.
+        val destination = lazy(LazyThreadSafetyMode.NONE, open)
+        try {
+            val tracked = object : OutputStream() {
+                override fun write(value: Int) {
+                    destination.value.write(value)
+                    expected.update(value.toByte())
+                    length++
+                }
+
+                override fun write(bytes: ByteArray, offset: Int, count: Int) {
+                    destination.value.write(bytes, offset, count)
+                    expected.update(bytes, offset, count)
+                    length += count
+                }
+            }
+            write(tracked)
+            check(length > 0)
+            destination.value.flush()
+        } finally {
+            if (destination.isInitialized()) destination.value.close()
+        }
+        val matches = try {
+            reopen().use { input ->
+                val actual = MessageDigest.getInstance("SHA-256")
+                val buffer = ByteArray(32 * 1024)
+                var remaining = length
+                while (remaining > 0) {
+                    val count = input.read(buffer, 0, minOf(remaining, buffer.size.toLong()).toInt())
+                    if (count <= 0) return@use false
+                    actual.update(buffer, 0, count)
+                    remaining -= count
+                }
+                input.read() == -1 && MessageDigest.isEqual(expected.digest(), actual.digest())
+            }
+        } catch (_: Exception) {
+            // A write-only provider may hold a complete file. Never claim success or delete
+            // a possibly good copy merely because readback is unavailable.
+            return ExportOutcome.UNVERIFIED
+        }
+        check(matches)
+        return ExportOutcome.VERIFIED
+    } catch (_: Exception) {
+        return if (runCatching(removeNewDocument).getOrDefault(false)) ExportOutcome.FAILED_REMOVED
+        else ExportOutcome.FAILED
     }
 }

@@ -1,0 +1,64 @@
+package gr.myrights.rules
+
+import gr.myrights.domain.*
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+
+/** Use the same evidence checks at display, handoff and delayed execution. */
+object ReviewPolicy {
+    val zone: ZoneId = ZoneId.of("Europe/Athens")
+
+    private fun current(next: String?, today: LocalDate): Boolean =
+        next != null && runCatching { today.isBefore(LocalDate.parse(next)) }.getOrDefault(false)
+
+    private fun sources(catalog: CatalogPackage, ids: List<String>, today: LocalDate): Boolean =
+        ids.isNotEmpty() && ids.all { id ->
+            val source = catalog.sources.singleOrNull { it.id == id } ?: return@all false
+            source.reviewStatus == "reviewed" && current(source.nextReview, today) && runCatching {
+                val begins = source.effectiveFrom?.let(LocalDate::parse)
+                val ends = source.effectiveTo?.let(LocalDate::parse)
+                (begins == null || !begins.isAfter(today)) && (ends == null || today.isBefore(ends))
+            }.getOrDefault(false)
+        }
+
+    fun procedure(catalog: CatalogPackage, p: ProcedureRecord, now: Instant = Instant.now()): Boolean {
+        val today = now.atZone(zone).toLocalDate()
+        return catalog.status in setOf(CatalogStatus.reviewed, CatalogStatus.published) &&
+            CatalogFreshnessGuard.isFresh(catalog, now) &&
+            catalog.procedures.singleOrNull { it.id == p.id } == p &&
+            catalog.authorities.singleOrNull { it.id == p.authorityId } != null &&
+            p.reviewStatus == "reviewed" && current(p.nextReview, today) &&
+            sources(catalog, p.sourceIds, today)
+    }
+
+    fun handoff(catalog: CatalogPackage, p: ProcedureRecord, now: Instant = Instant.now()): Boolean {
+        if (!procedure(catalog, p, now) || p.channel.autoSubmitSupported ||
+            p.channel.channelType !in setOf("web_handoff", "email_handoff", "manual_fallback")) return false
+        val id = p.templateId ?: return true
+        val template = catalog.templates.singleOrNull { it.id == id } ?: return false
+        return template.reviewStatus == "reviewed" && sources(catalog, template.sourceIds, now.atZone(zone).toLocalDate())
+    }
+
+    fun deadline(catalog: CatalogPackage, p: ProcedureRecord, now: Instant = Instant.now()): DeadlineRule? =
+        p.deadlineRule?.takeIf {
+            it.isVerified && it.unit == "calendar_days" && (it.amount ?: 0) > 0 &&
+                it.triggerEvent.isNotBlank() && procedure(catalog, p, now) &&
+                sources(catalog, it.sourceIds, now.atZone(zone).toLocalDate())
+        }
+
+    fun dueDate(catalog: CatalogPackage, record: CaseRecord, now: Instant = Instant.now()): LocalDate? {
+        if (record.catalogVersion != catalog.catalogVersion || record.state == CaseState.CLOSED) return null
+        val p = catalog.procedureById(record.procedureId) ?: return null
+        if (p.authorityId != record.authorityId) return null
+        val rule = deadline(catalog, p, now) ?: return null
+        val facts = record.facts.filter { (key, fact) ->
+            fact.key == key && fact.provenance == FactProvenance.USER_CONFIRMED
+        }.mapValues { it.value.value }
+        val date = facts[rule.triggerEvent] ?: return null
+        val trigger = runCatching { LocalDate.parse(date) }.getOrNull() ?: return null
+        if (trigger.year !in 1..9999 || trigger.isAfter(now.atZone(zone).toLocalDate())) return null
+        if (RightsGraphEngine(catalog).route(facts, now = now).eligible.none { it.procedure.id == p.id }) return null
+        return DeadlineCalculator.calculate(rule, trigger, true).dueDate?.takeIf { it.year in 1..9999 }
+    }
+}

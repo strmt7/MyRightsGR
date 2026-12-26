@@ -26,10 +26,7 @@ data class CitationCheckResult(
     val invalidUrls: List<String>
 )
 
-/**
- * Prevents hallucinated legal citations or invented URLs from ever reaching the user.
- * Any failure forces safe fallback to deterministic templates.
- */
+/** Checks the catalog relationships of a proposed citation, not the truth of a claim. */
 object CitationValidator {
     fun validate(
         catalog: CatalogPackage,
@@ -37,20 +34,25 @@ object CitationValidator {
         procedureIds: List<String>,
         urls: List<String>
     ): CitationCheckResult {
-        val validSources = catalog.sources.map { it.id }.toSet()
-        val validProcs = catalog.procedures.map { it.id }.toSet()
-        val validUrls = buildSet {
-            catalog.sources.forEach { add(it.url.trimEnd('/')) }
-            catalog.authorities.forEach { add(it.officialUrl.trimEnd('/')) }
-            catalog.procedures.forEach { add(it.channel.officialUrl.trimEnd('/')) }
+        val procedures = procedureIds.associateWith { id -> catalog.procedures.singleOrNull { it.id == id } }
+        val allowedSources = procedures.values.filterNotNull().flatMapTo(hashSetOf()) { it.sourceIds }
+        val sources = sourceIds.associateWith { id -> catalog.sources.singleOrNull { it.id == id } }
+        val badSources = sourceIds.filter { sources[it] == null || it !in allowedSources }
+        val badProcs = procedureIds.filter { id ->
+            val p = procedures[id]
+            p == null || p.sourceIds.none { sources[it] != null }
         }
-
-        val badSources = sourceIds.filter { it !in validSources }
-        val badProcs = procedureIds.filter { it !in validProcs }
-        val badUrls = urls.filter { it.trimEnd('/') !in validUrls }
-
+        val validUrls = buildSet {
+            sources.values.filterNotNull().forEach { add(it.url) }
+            procedures.values.filterNotNull().forEach { p ->
+                add(p.channel.officialUrl)
+                catalog.authorityById(p.authorityId)?.let { add(it.officialUrl) }
+            }
+        }
+        val badUrls = urls.filter { it !in validUrls || !it.startsWith("https://") }
         return CitationCheckResult(
-            valid = badSources.isEmpty() && badProcs.isEmpty() && badUrls.isEmpty(),
+            valid = sourceIds.isNotEmpty() && procedureIds.isNotEmpty() &&
+                badSources.isEmpty() && badProcs.isEmpty() && badUrls.isEmpty(),
             invalidSourceIds = badSources,
             invalidProcedureIds = badProcs,
             invalidUrls = badUrls
@@ -68,9 +70,7 @@ interface LocalInferenceEngine {
     ): String
 }
 
-/**
- * Default zero-hallucination, zero-network, zero-cost production engine.
- */
+/** Offline substitution of template fields without running a language model. */
 class DeterministicFallbackEngine : LocalInferenceEngine {
     override val engineId: String = "deterministic_fallback"
     override val origin: OutputOrigin = OutputOrigin.DETERMINISTIC_TEMPLATE
@@ -80,10 +80,10 @@ class DeterministicFallbackEngine : LocalInferenceEngine {
         templateBody: String,
         values: Map<String, String>
     ): String {
-        var result = templateBody
-        values.forEach { (k, v) ->
-            result = result.replace("{{$k}}", v.ifBlank { "[$k]" })
+        // Interpret placeholders only in the template. User text is literal.
+        return Regex("""\{\{([a-zA-Z0-9_]+)}}""").replace(templateBody) { token ->
+            val key = token.groupValues[1]
+            values[key]?.ifBlank { "[$key]" } ?: token.value
         }
-        return result
     }
 }

@@ -47,6 +47,12 @@ These checks span design iterations. They are separate from physical accessibili
 | 35 | Closed-case filter | Selected the closed filter with only an active case. Verified the empty result and returned to all cases. |
 | 36 | English at 200% | Switched to English, reopened the list and resized to 320 dp. Both checks survived and the save action remained reachable by scrolling. Shortened the version label after spotting an awkward wrap. |
 | 37 | Failed checklist save | Kept editing after Back, simulated a failed write and retried. The callback received the selection and no attachments. |
+| 38 | Non-drag masking | Added a mask with buttons, covered the image, undid the action, cancelled clearing and saved the original selection. |
+| 39 | Copy selection | Opened the ZIP review with an original and a masked copy. Verified zero preselected images and one selected ID passed to the file picker callback. |
+| 40 | Staged attachments | Rejected a staged attachment and retried. Checked that failed edits did not delete an existing encrypted copy. |
+| 41 | Competing edits | Saved an edit from another snapshot, rejected stale changes, then checked deletion and restoration for unintended overwrites. |
+| 42 | Seller selection | Replaced the longest lists with scrollable selection dialogs. Dismissed the picker without answering, chose Norway and cleared it again with the Greek “Δεν ξέρω” action. |
+| 43 | Fractional mask boundaries | Checked synthetic pixels where a mask touches part of a pixel. Every intersecting pixel was black and the adjacent untouched pixel retained its colour. |
 
 ## How to repeat
 
@@ -59,7 +65,7 @@ adb -s $qaSerial install -r apps/android/app/build/outputs/apk/androidTest/debug
 adb -s $qaSerial shell am instrument -w -e disposableVault true gr.myrights.app.debug.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-A successful run reports six tests. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, both languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
+A successful run reports twelve tests. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, both languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
 
 ## Motion measurements
 

@@ -483,5 +483,39 @@
       "src_bank",
       "src_hobis_scope"
     ]
+  },
+  {
+    "id": "tpl_ecc_request",
+    "title_el": "Αίτημα συνδρομής για διασυνοριακή αγορά",
+    "title_en": "Cross-border purchase assistance request",
+    "required_facts": [
+      "sender_name",
+      "sender_contact",
+      "summary",
+      "desired_remedy"
+    ],
+    "body_el": "Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας\nΑίτημα συνδρομής για διασυνοριακή αγορά\n\nΠαρακαλώ ενημερώστε με αν μπορείτε να εξετάσετε την παρακάτω υπόθεση.\n\n{{summary}}\n\nΣτοιχεία προηγούμενης επικοινωνίας: {{order_ref}}\nΖητώ: {{desired_remedy}}\n\n{{sender_name}}\n{{sender_contact}}\n{{today}}",
+    "body_en": "European Consumer Centre Greece\nCross-border purchase assistance request\n\nPlease let me know whether you can examine this matter.\n\n{{summary}}\n\nPrior correspondence: {{order_ref}}\nRequested resolution: {{desired_remedy}}\n\n{{sender_name}}\n{{sender_contact}}\n{{today}}",
+    "source_ids": [
+      "src_ecc_scope",
+      "src_ecc_greece"
+    ]
+  },
+  {
+    "id": "tpl_hobis_request",
+    "title_el": "Αίτημα εξέτασης χρηματοοικονομικής διαφοράς",
+    "title_en": "Request to examine a financial dispute",
+    "required_facts": [
+      "sender_name",
+      "sender_contact",
+      "summary",
+      "desired_remedy"
+    ],
+    "body_el": "Ελληνικός Χρηματοοικονομικός Μεσολαβητής\nΑίτημα εξέτασης χρηματοοικονομικής διαφοράς\n\nΠαρακαλώ ενημερώστε με αν μπορείτε να εξετάσετε την παρακάτω υπόθεση.\n\n{{summary}}\n\nΣτοιχεία προηγούμενης επικοινωνίας: {{order_ref}}\nΖητώ: {{desired_remedy}}\n\n{{sender_name}}\n{{sender_contact}}\n{{today}}",
+    "body_en": "Hellenic Financial Ombudsman\nRequest to examine a financial dispute\n\nPlease let me know whether you can examine this matter.\n\n{{summary}}\n\nPrior correspondence: {{order_ref}}\nRequested resolution: {{desired_remedy}}\n\n{{sender_name}}\n{{sender_contact}}\n{{today}}",
+    "source_ids": [
+      "src_hobis_scope",
+      "src_hobis"
+    ]
   }
 ]

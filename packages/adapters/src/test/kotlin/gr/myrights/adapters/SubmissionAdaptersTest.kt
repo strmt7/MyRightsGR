@@ -31,35 +31,51 @@ class SubmissionAdaptersTest {
 
     @Test
     fun safetyGateEnforcesConsentUnknownRetryAndFreshness() {
-        val catalog = loadRealCatalog()
-        val proc = catalog.procedureById("proc_hcaa_eu261_escalation")!!
-        val auth = catalog.authorityById("hcaa")!!
-        val consent = ConsentToken.issue("apr@hcaa.gov.gr", "EU261 body", listOf("h1"), catalog.catalogVersion, "2026-12-24T12:00:00Z")
-        val now = Instant.parse("2026-12-24T12:05:00Z")
+        val draft = loadRealCatalog()
+        val p = draft.procedures.first { it.channel.channelType == "web_handoff" }
+        val a = requireNotNull(draft.authorityById(p.authorityId))
+        val now = Instant.parse("2026-12-26T12:00:00Z")
+        val token = ConsentToken.issue(a.officialUrl, "Example", emptyList(), draft.catalogVersion, now.toString())
+        val blocked = SubmissionSafetyGate.evaluate(
+            HandoffRequest(p, a, a.officialUrl, "Sample", "Example", emptyList(), token, CaseState.APPROVED),
+            draft, now)
+        assertEquals("REVIEW_REQUIRED", (blocked as HandoffDecision.Blocked).reasonCode)
+
+        // Synthetic fixture only. No real procedure, address or source is approved.
+        val auth = AuthorityRecord("sample", "Δοκιμή", "Sample", "TEST", "test", "example.invalid",
+            "https://example.invalid/", verifiedAt = "2026-12-26")
+        val proc = ProcedureRecord("test", auth.id, "test", "test", "TEST", "Δοκιμή", "Test", "", "",
+            channel = ChannelCapability("email_handoff", auth.officialUrl, "test@example.invalid", verifiedAt = "2026-12-26"),
+            version = "1", status = "test", sourceIds = listOf("fixture"), reviewStatus = "reviewed", nextReview = "2027-01-15")
+        val source = SourceRecord("fixture", "", "", auth.officialUrl, "Test", "2026-12-26", null,
+            nextReview = "2027-01-15", reuseStatus = "fixture", reviewStatus = "reviewed", contentHash = "fixture")
+        val catalog = CatalogPackage("1", "fixture", "2026-12-26T00:00:00Z", "2027-03-26T00:00:00Z",
+            CatalogStatus.reviewed, listOf(source), listOf(auth), listOf(proc), emptyList(), emptyList())
+        val consent = ConsentToken.issue("test@example.invalid", "Sample body", listOf("h1"), catalog.catalogVersion, now.toString())
 
         val ok = SubmissionSafetyGate.evaluate(
-            HandoffRequest(proc, auth, "apr@hcaa.gov.gr", "Subject", "EU261 body", listOf("h1"), consent, CaseState.APPROVED),
+            HandoffRequest(proc, auth, "test@example.invalid", "Subject", "Sample body", listOf("h1"), consent, CaseState.APPROVED),
             catalog,
             now
         )
         assertTrue(ok is HandoffDecision.Approved)
 
         val unknownRetry = SubmissionSafetyGate.evaluate(
-            HandoffRequest(proc, auth, "apr@hcaa.gov.gr", "Subject", "EU261 body", listOf("h1"), consent, CaseState.APPROVED, CaseState.UNKNOWN),
+            HandoffRequest(proc, auth, "test@example.invalid", "Subject", "Sample body", listOf("h1"), consent, CaseState.APPROVED, CaseState.UNKNOWN),
             catalog,
             now
         )
         assertEquals("PREVIOUS_STATE_UNKNOWN", (unknownRetry as HandoffDecision.Blocked).reasonCode)
 
         val tampered = SubmissionSafetyGate.evaluate(
-            HandoffRequest(proc, auth, "apr@hcaa.gov.gr", "Subject", "TAMPERED", listOf("h1"), consent, CaseState.APPROVED),
+            HandoffRequest(proc, auth, "test@example.invalid", "Subject", "TAMPERED", listOf("h1"), consent, CaseState.APPROVED),
             catalog,
             now
         )
         assertEquals("CONSENT_HASH_MISMATCH", (tampered as HandoffDecision.Blocked).reasonCode)
 
         val expired = SubmissionSafetyGate.evaluate(
-            HandoffRequest(proc, auth, "apr@hcaa.gov.gr", "Subject", "EU261 body", listOf("h1"), consent, CaseState.APPROVED),
+            HandoffRequest(proc, auth, "test@example.invalid", "Subject", "Sample body", listOf("h1"), consent, CaseState.APPROVED),
             catalog,
             Instant.parse("2028-01-01T00:00:00Z")
         )

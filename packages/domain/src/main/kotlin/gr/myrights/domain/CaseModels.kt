@@ -136,7 +136,8 @@ data class CaseRecord(
     val updatedAtIso: String,
     val savedDraft: String? = null,
     val preparation: List<PreparationItem> = emptyList(),
-    val privateLabel: String = ""
+    val privateLabel: String = "",
+    val reminderWorkId: String? = null
 ) {
     // Older cases have no snapshot. Never join their progress to new catalog rows by index.
     fun checklist(catalog: CatalogPackage): List<PreparationItem> {

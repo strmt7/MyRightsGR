@@ -1,79 +1,112 @@
 package gr.myrights.app.reminders
 
+import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.core.app.NotificationCompat
-import androidx.work.Data
-import androidx.work.ExistingWorkPolicy
-import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.WorkManager
-import androidx.work.Worker
-import androidx.work.WorkerParameters
+import androidx.work.*
+import gr.myrights.app.MyRightsApplication
+import gr.myrights.app.R
+import gr.myrights.domain.CaseRecord
+import gr.myrights.domain.CatalogPackage
+import gr.myrights.rules.ReviewPolicy
 import java.time.Duration
+import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
 import java.util.concurrent.TimeUnit
 
-/**
- * 100% on-device deadline reminder using Android WorkManager.
- * Zero push server, zero remote tokens.
- */
-class DeadlineReminderWorker(
-    appContext: Context,
-    params: WorkerParameters
-) : Worker(appContext, params) {
-
+/** WorkManager receives only the opaque case ID. Recheck the vault at execution. */
+class DeadlineReminderWorker(context: Context, params: WorkerParameters) : Worker(context, params) {
     override fun doWork(): Result {
-        val title = inputData.getString("title") ?: "MyRightsGR / Δικαιώματα"
-        val message = inputData.getString("message") ?: return Result.failure()
-        val channelId = "myrights_deadlines"
-
-        val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val channel = NotificationChannel(
-            channelId,
-            "Deadline Reminders",
-            NotificationManager.IMPORTANCE_HIGH
-        )
-        manager.createNotificationChannel(channel)
-
-        val notification = NotificationCompat.Builder(applicationContext, channelId)
+        val caseId = inputData.getString(CASE_ID) ?: return Result.failure()
+        val app = applicationContext as MyRightsApplication
+        val allowed = runCatching {
+            val record = app.vaultStore.loadCases().singleOrNull { it.id == caseId } ?: return Result.success()
+            shouldNotify(app.catalogRepository.loadActiveCatalog(), record, id.toString(), Instant.now())
+        }.getOrElse { return Result.failure() }
+        if (!allowed || isStopped) return Result.success()
+        if (!notificationsAllowed(app)) return Result.failure()
+        val notification = NotificationCompat.Builder(app, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle(title)
-            .setContentText(message)
+            .setContentTitle(app.getString(R.string.app_name))
+            .setContentText(app.getString(R.string.reminder_body))
+            .setVisibility(NotificationCompat.VISIBILITY_SECRET)
             .setAutoCancel(true)
             .build()
-
-        manager.notify(title.hashCode(), notification)
-        return Result.success()
+        return try {
+            app.getSystemService(NotificationManager::class.java).notify(caseId, 1, notification)
+            Result.success()
+        } catch (_: SecurityException) {
+            Result.failure()
+        }
     }
 
     companion object {
-        fun scheduleIfVerified(
-            context: Context,
-            caseId: String,
-            caseTitle: String,
-            dueDate: LocalDate,
-            isVerified: Boolean
-        ): Boolean {
-            if (!isVerified) return false
-            val remindAt = dueDate.minusDays(3).atStartOfDay(ZoneId.systemDefault()).toInstant()
-            val delay = Duration.between(java.time.Instant.now(), remindAt).toMillis()
-            if (delay <= 0L) return false
+        private const val CHANNEL = "myrights_deadlines"
+        private const val CASE_ID = "case_id"
 
-            val req = OneTimeWorkRequestBuilder<DeadlineReminderWorker>()
-                .setInitialDelay(delay, TimeUnit.MILLISECONDS)
-                .setInputData(
-                    Data.Builder()
-                        .putString("title", caseTitle)
-                        .putString("message", "Upcoming verified deadline: $dueDate")
-                        .build()
-                )
-                .build()
+        internal fun notificationsAllowed(context: Context, createChannel: Boolean = false): Boolean {
+            if (Build.VERSION.SDK_INT >= 33 && context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) return false
+            val manager = context.getSystemService(NotificationManager::class.java)
+            if (createChannel) manager.createNotificationChannel(NotificationChannel(
+                CHANNEL, context.getString(R.string.reminder_channel), NotificationManager.IMPORTANCE_DEFAULT))
+            val channel = manager.getNotificationChannel(CHANNEL) ?: return false
+            return manager.areNotificationsEnabled() && channel.importance != NotificationManager.IMPORTANCE_NONE
+        }
 
-            WorkManager.getInstance(context)
-                .enqueueUniqueWork("deadline_$caseId", ExistingWorkPolicy.REPLACE, req)
-            return true
+        private fun target(due: LocalDate) = due.minusDays(3).atTime(9, 0).atZone(ReviewPolicy.zone).toInstant()
+
+        internal fun currentWork(savedId: String?, workId: String, state: WorkInfo.State): Boolean =
+            !savedId.isNullOrBlank() && savedId == workId && !state.isFinished
+
+        /** The UI supplies only the matching unfinished WorkManager ID. Recheck all stored claims. */
+        internal fun pendingDueDate(
+            catalog: CatalogPackage, record: CaseRecord, workId: String?, now: Instant
+        ): LocalDate? {
+            if (workId.isNullOrBlank() || !record.reminderEnabled ||
+                record.reminderWorkId != workId || !record.deadlineVerified) return null
+            val due = ReviewPolicy.dueDate(catalog, record, now) ?: return null
+            if (record.deadlineIso != due.toString() || !now.atZone(ReviewPolicy.zone).toLocalDate().isBefore(due)) {
+                return null
+            }
+            val at = target(due)
+            if (now.isBefore(at) && ReviewPolicy.dueDate(catalog, record, at) != due) return null
+            return due
+        }
+
+        internal fun shouldNotify(catalog: CatalogPackage, record: CaseRecord, workId: String, now: Instant): Boolean {
+            val due = pendingDueDate(catalog, record, workId, now) ?: return false
+            return !now.isBefore(target(due))
+        }
+
+        internal fun scheduleTime(
+            catalog: CatalogPackage, record: CaseRecord, due: LocalDate, now: Instant
+        ): Instant? {
+            val at = target(due)
+            return at.takeIf {
+                it.isAfter(now) && ReviewPolicy.dueDate(catalog, record, now) == due &&
+                    ReviewPolicy.dueDate(catalog, record, it) == due
+            }
+        }
+
+        internal fun request(
+            catalog: CatalogPackage, record: CaseRecord, now: Instant,
+            expectedDue: LocalDate? = ReviewPolicy.dueDate(catalog, record, now)
+        ): OneTimeWorkRequest? {
+            val at = scheduleTime(catalog, record, expectedDue ?: return null, now) ?: return null
+            return OneTimeWorkRequestBuilder<DeadlineReminderWorker>()
+                // Rounding down a fractional millisecond could run before the delivery window.
+                .setInitialDelay(Duration.between(now, at).toMillis() + 1L, TimeUnit.MILLISECONDS)
+                .setInputData(workDataOf(CASE_ID to record.id)).build()
+        }
+
+        fun cancel(context: Context, caseId: String) {
+            WorkManager.getInstance(context).cancelUniqueWork("deadline_$caseId")
+            context.getSystemService(NotificationManager::class.java).cancel(caseId, 1)
         }
     }
 }

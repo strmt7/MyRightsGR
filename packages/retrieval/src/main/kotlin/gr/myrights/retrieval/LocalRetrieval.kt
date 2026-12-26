@@ -95,6 +95,12 @@ object GreekTextNormalizer {
     private val ignored = stopwords.mapTo(hashSetOf(), ::fold)
     fun normalize(input: String): String = fold(input)
 
+    // Keep one position for each search word. Expansion in tokenize() remains
+    // independent for emergency prompts and directory lookup.
+    internal fun searchWords(input: String): List<String> = fold(input).split(' ')
+        .filter { it.length >= 2 && it !in ignored }
+        .map { greeklishMap[it] ?: it }
+
     fun matchesDirectory(normalizedEntry: String, normalizedWords: List<String>): Boolean =
         normalizedWords.all { word ->
             word in normalizedEntry || greeklishMap[word]?.let { it in normalizedEntry } == true
@@ -138,22 +144,33 @@ object EmergencyDetector {
  * combining with optional future on-device embeddings (zero network calls).
  */
 class LocalBm25Retriever(catalog: CatalogPackage) {
-    private data class Doc(val id: String, val tokens: List<String>, val freqs: Map<String, Int>)
+    private data class Doc(
+        val id: String,
+        val length: Int,
+        val freqs: Map<String, Int>,
+        val keywords: Set<String>,
+        val titles: List<String>,
+        val phrases: List<String>
+    )
 
     private val docs: List<Doc> = catalog.procedures.map { proc ->
-        val raw = buildString {
-            append(proc.titleEl).append(' ')
-            append(proc.titleEn).append(' ')
-            append(proc.summaryEl).append(' ')
-            append(proc.summaryEn).append(' ')
-            append(proc.keywords.joinToString(" "))
-        }
-        val tokens = GreekTextNormalizer.tokenize(raw)
-        val freqs = tokens.groupingBy { it }.eachCount()
-        Doc(proc.id, tokens, freqs)
+        val titles = listOf(proc.titleEl, proc.titleEn).map(GreekTextNormalizer::searchWords)
+        val keywords = proc.keywords.map(GreekTextNormalizer::searchWords).distinct()
+        // Give the title twice the term frequency of a summary mention.
+        val titleWords = titles.flatten()
+        val tokens = titleWords + titleWords + keywords.flatten() +
+            GreekTextNormalizer.searchWords(proc.summaryEl + " " + proc.summaryEn)
+        val specific = keywords.filter(TopicVocabulary::isSpecific)
+        Doc(
+            proc.id, tokens.size, tokens.groupingBy { it }.eachCount(),
+            specific.mapNotNull { it.singleOrNull() }.toSet(),
+            titles.map { it.joinToString(" ") },
+            specific.filter { it.size > 1 }
+                .map { it.joinToString(" ", prefix = " ", postfix = " ") }
+        )
     }
 
-    private val avgDocLen: Double = if (docs.isEmpty()) 1.0 else docs.map { it.tokens.size }.average()
+    private val avgDocLen: Double = if (docs.isEmpty()) 1.0 else docs.map { it.length }.average()
     private val docFreq: Map<String, Int> = buildMap {
         for (doc in docs) {
             for (term in doc.freqs.keys) {
@@ -163,15 +180,21 @@ class LocalBm25Retriever(catalog: CatalogPackage) {
     }
 
     fun search(query: String, k1: Double = 1.5, b: Double = 0.75): Map<String, Double> {
-        val qTokens = GreekTextNormalizer.tokenize(query).distinct()
-        if (qTokens.isEmpty() || docs.isEmpty()) return emptyMap()
+        val words = GreekTextNormalizer.searchWords(query)
+        if (words.isEmpty() || docs.isEmpty()) return emptyMap()
+        val phrase = words.joinToString(" ")
+        val padded = " $phrase "
+        val qTokens = TopicVocabulary.terms(words, padded)
 
         val n = docs.size.toDouble()
         val scores = mutableMapOf<String, Double>()
 
         for (doc in docs) {
+            // Text in a summary (e.g. "δεν") can refine a match but can never
+            // nominate a topic by itself. A whole title remains searchable.
+            if (phrase !in doc.titles && doc.keywords.none { it in qTokens } && doc.phrases.none { it in padded }) continue
             var score = 0.0
-            val dl = doc.tokens.size.toDouble()
+            val dl = doc.length.toDouble()
             for (term in qTokens) {
                 val tf = doc.freqs[term]?.toDouble() ?: continue
                 val df = docFreq[term]?.toDouble() ?: continue

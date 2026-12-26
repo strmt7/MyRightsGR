@@ -73,8 +73,8 @@
     "id": "src_ecc_greece",
     "title_el": "Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας (ECC Greece)",
     "title_en": "European Consumer Centre Greece (ECC Greece)",
-    "url": "https://www.eccgreece.gr/el/poies-einai-oi-elahistes-proypotheseis-gia-na-einai-egkyri-i-ypoboli-mias-anaforas",
-    "legal_reference": "ECC-Net διασυνοριακές καταναλωτικές διαφορές ΕΕ/ΕΟΧ",
+    "url": "https://www.eccgreece.gr/about-us/complaint-submission",
+    "legal_reference": "ΕΚΚ Ελλάδας · Δικαιολογητικά και προϋποθέσεις αναφοράς",
     "retrieved_at": "2026-12-26",
     "effective_from": "2005-01-01",
     "effective_to": null,
@@ -535,7 +535,7 @@
     "id": "src_hobis_scope",
     "title_el": "Χρηματοοικονομική διαμεσολάβηση",
     "title_en": "Financial dispute resolution",
-    "url": "https://hobis.gr/ombudsman/",
+    "url": "https://hobis.gr/i-armodiotita-mas/",
     "legal_reference": "ΕΧΜ · Εναλλακτική επίλυση διαφορών",
     "retrieved_at": "2026-12-26",
     "effective_from": null,
@@ -572,5 +572,19 @@
     "reuse_status": "original_summary_link_only",
     "review_status": "draft_needs_legal_review",
     "content_hash": "ref_only_hli_anonymous"
+  },
+  {
+    "id": "src_ecc_scope",
+    "title_el": "ΕΚΚ Ελλάδας · Διασυνοριακές αγορές",
+    "title_en": "ECC Greece · Cross-border purchases",
+    "url": "https://www.eccgreece.gr/el/syhnes-erotiseis",
+    "legal_reference": "ΕΚΚ Ελλάδας · Τόπος κατοικίας, έδρα πωλητή και εξαιρέσεις",
+    "retrieved_at": "2026-12-26",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_ecc_scope"
   }
 ]

@@ -19,22 +19,40 @@ This remains an alpha. No source, procedure, deadline, license or public filing 
 
 | Area | Implemented | Further work |
 | --- | --- | --- |
-| Android | Adaptive phone and tablet navigation, localized onboarding, 112 directory, private notes, archive and unsaved change confirmation | Physical phone and tablet trials, TalkBack and switch access, frame timing under controlled load |
-| Catalog | 41 references, 28 directory entries, 61 procedures, 27 links, 40 templates. Added ferries, trains, coaches, packages, leases, hospital rights, banking oversight, geo-blocking, contract terms and debt contacts | Confirm actual jurisdiction, exceptions, time limits, handoff targets and ongoing validity with a qualified Greek reviewer |
-| Search and routing | Local keyword ranking, explicit category and relevant questions. Dates must parse. Source identifiers and exclusions are visible | Review false matches and missing information with domain experts. Read-only guides never use the information publisher as a submission recipient |
-| Case tools | Event journal, receipt linking, alternatives, escalations, conflicts, PDF and redacted-only ZIP export, encrypted backup and restore, explicit deletion | Validate complete workflows on physical devices and with Play entitlements. Avoid overwriting existing cases during restore |
-| Billing | One-time product, current product list API, store-driven pricing and restore | [License tester and internal track exercises](https://developer.android.com/google/play/billing/test) including cancellation, refund, pending, reconnection and purchase acknowledgement without the internet permission |
+| Android | Adaptive phone and tablet navigation, localized onboarding, 112 directory, editable drafts, private preparation checklists, archive and unsaved change confirmation | Physical phone and tablet trials, TalkBack and switch access, frame timing under controlled load |
+| Catalog | 42 references, 28 directory entries, 61 procedures, 27 links, 42 templates. Added ferries, trains, coaches, packages, leases, hospital rights, banking oversight, geo-blocking, contract terms and debt contacts | Confirm actual jurisdiction, exceptions, time limits, handoff targets and ongoing validity with a qualified Greek reviewer |
+| Search and routing | Local Greek, Greeklish and English topic ranking, explicit category and relevant questions. Dates must parse. Source identifiers and exclusions are visible | Review false matches and missing information with domain experts. Read-only guides never use the information publisher as a submission recipient |
+| Case tools | Event journal, receipt linking, alternatives, escalations, conflicts, PDF and ZIP export with individually selected redacted copies, encrypted backup and restore, explicit deletion | Validate complete workflows on physical devices and with Play entitlements. Avoid overwriting existing cases during restore |
+| Billing | One-time product, current product list API, store-driven pricing, resume checks, reconnect and restore | [License tester and internal track exercises](https://developer.android.com/google/play/billing/test) including cancellation, refund, pending, reconnection and purchase acknowledgement without the internet permission |
 | Catalog authenticity | Two-file picker, signed version and digest verification with disposable test keys, rollback checks | Owner-controlled offline key and public verification pin. Import stays unavailable until provisioned |
 | Licensing | Release lock, publisher metadata, SPDX inventory and bundled notices | Decide the Android SDK exceptions, final attribution and test-only JUnit license. See [notices](../licenses/THIRD_PARTY_NOTICES.md) |
-| Testing | Python evaluator and actual Kotlin engine replay the same 302 synthetic scenarios. The evaluator distinguishes exact sets and expected subsets and checks that routed IDs have known source references | Keep testing the separation of earlier contacts from follow-up options. Collect at least 2,000 independently reviewed multilingual, ambiguous, noisy and adversarial examples before claiming the plan’s qualification target |
+| Testing | Python evaluator and actual Kotlin engine replay the same 332 synthetic scenarios. The evaluator distinguishes exact sets and expected subsets and checks that routed IDs have known source references | Keep testing the separation of earlier contacts from follow-up options. Collect at least 2,000 independently reviewed multilingual, ambiguous, noisy and adversarial examples before claiming the plan’s qualification target |
 
 ### Reading the seed results
 
-The 302 examples contain only 82 distinct confirmed fact sets. Several inputs differ by wording or a suffix. The reported coverage and Wilson interval describe this synthetic file only. Neither measures real-world accuracy. Use the independent review target below for qualification.
+The 332 examples contain only 112 distinct confirmed fact sets. Several inputs differ by wording or a suffix. The reported coverage and Wilson interval describe this synthetic file only. Neither measures real-world accuracy. Use the independent review target below for qualification.
 
 The 26 December second revision treats four earlier public administration examples and two SOLVIT examples as missing jurisdiction facts. The inputs were preserved. Ten additional examples separate Greek administration, another EU or EEA authority and a possible EU rights issue, prior court action, unsupported situations and unknown details. See [the European Commission's SOLVIT explanation](https://ec.europa.eu/solvit/what-is-solvit/index_el.htm). The new questions are draft safeguards and do not establish jurisdiction.
 
-In 40 examples the full procedure set includes an earlier contact step. Only a confirmed prior contact and a matching follow-up connected by an explicitly marked edge can move that step below the follow-up. Both remain visible. In the other 262 examples the full set matches the expected set. The Python and Kotlin checks fail on an unexpected primary option. Recheck the reasoning with domain experts.
+Revision 3 adds 30 boundary cases. The shopping and banking examples now carry explicit confirmations for the relevant seller, personal purpose, prior complaint and eligibility conditions. Separate negative examples retain the older incomplete fact patterns. A previous yes or no answer about another EU country cannot establish the trader’s location. A current court status cannot rule out a previous decision.
+
+- The [Consumer Ombudsman](https://www.synigoroskatanaloti.gr/el/ypoboli-anaforas) describes territorial, documentation and court exclusions. The domestic path asks whether proceedings ever started.
+- [ECC Greece](https://www.eccgreece.gr/el/syhnes-erotiseis) lists residence in Greece and traders in another EU country, Norway, Iceland or the UK. Its [filing criteria](https://www.eccgreece.gr/about-us/complaint-submission) also address prior attempts, evidence, pending litigation and subject exclusions. Some exclusions remain warnings that require individual review.
+- The [Financial Ombudsman](https://hobis.gr/i-armodiotita-mas/) discusses participating providers, current and previous examination by courts or other dispute resolution bodies, commercial policy and debt restructuring. The bank oversight guide is informational. ECC Greece and financial mediation now have separate draft request templates.
+
+In 35 examples the full procedure set includes an earlier contact step. Only a confirmed prior contact and a matching follow-up connected by an explicitly marked edge can move that step below the follow-up. Both remain visible. In the other 297 examples the full set matches the expected set. The Python and Kotlin checks fail on an unexpected primary option. Recheck the reasoning with domain experts.
+
+### Files and recovery
+
+Case edits compare the original record with the latest vault contents under the same lock as the write. A stale snapshot cannot recreate a deleted case or silently discard newer evidence. A failed attachment commit removes only the rejected staging file. Changes to other records survive.
+
+The preview shows the draft and allows per-copy selection. The app checks each selected copy before writing, verifies it again while streaming and checks the length and digest of the saved file on readback. A write-only provider can leave an unverified result. Cleanup is limited to a newly created, initially empty document whose provider supports deletion. Keep originals until a restore succeeds. Backup and restore use [separate activity result launchers](https://developer.android.com/training/basics/intents/result) to preserve direction across recreation. A backup includes originals and encrypted case data.
+
+### Deadlines, handoff and reminders
+
+Version 2026.12.26.3 clears ten provisional verification flags. All eleven deadline records are unverified. Keep the candidate amounts and notes for independent assessment only. A number of calendar days cannot represent statutory months, years, holidays or extensions. The calculator abstains on working-day rules until an appropriate calendar and reviewed method exist.
+
+The reviewed path requires a current catalog, a matching procedure and reviewed sources within their effective and review dates. Templates default to unreviewed. A reminder needs the specific trigger fact confirmed by the user. Generic incident dates cannot substitute for delivery or notice. Only supported events have an input field. The scheduled job gets the opaque case ID, reloads the encrypted case and rechecks the rule, work ID, version and date before posting a generic notice. The intended reminder time is 09:00 in Athens three calendar days earlier. [WorkManager can delay execution](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work). The app suppresses late notices on or after the due date. Test [notification permission](https://developer.android.com/develop/ui/views/notifications/notification-permission), revoked access, reboot and time-zone changes before production. Synthetic unit tests do not establish device delivery.
 
 ### Catalog review
 
@@ -50,7 +68,7 @@ Check each linked source and each actual contact before review. Resolve old broa
    - Profile on physical **4 / 6 / 8 / 12 GB RAM** Android devices following [tests/device/DEVICE_PROFILING_PROTOCOL.md](../tests/device/DEVICE_PROFILING_PROTOCOL.md) (cold/warm start, peak RSS, TTFT, p50/p95 latency, tokens/s, thermal throttling, 20–30 consecutive cases, 0 OOM).
    - Keep `deterministic_fallback` always available; enforce `CitationValidator` and strict `AI_EXTRACTED_UNCONFIRMED` vs `USER_CONFIRMED` separation.
 10. **Expand GreekRightsBench & Red-Team Suite**
-    - Expand [tests/golden/golden_cases.json](../tests/golden/golden_cases.json) from 302 synthetic cases to **≥2,000 stratified, independently reviewed scenarios** (EL, EN, Greeklish, typos, ambiguous jurisdiction, OCR noise, deadline edge cases, conflicts).
+    - Expand [tests/golden/golden_cases.json](../tests/golden/golden_cases.json) from 332 synthetic cases to **≥2,000 stratified, independently reviewed scenarios** (EL, EN, Greeklish, typos, ambiguous jurisdiction, OCR noise, deadline edge cases, conflicts).
     - Add AI red-team fixtures (prompt injection inside PDFs, spoofed recipient instructions, fake statutory citations, sensitive third-party PII).
 
 ### Phase 4 — Legal Review, Security Signing & Google Play Launch (P3)

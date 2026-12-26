@@ -1,7 +1,12 @@
 package gr.myrights.app.ui
 
 import android.app.Activity
+import android.content.ContentResolver
+import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import android.provider.DocumentsContract
+import android.provider.DocumentsContract.Document
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -10,13 +15,93 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
+import gr.myrights.app.export.ExportOutcome
 import gr.myrights.app.export.PdfExporter
+import gr.myrights.app.export.writeAndCheckExport
 import gr.myrights.app.security.VaultStore
 import gr.myrights.domain.*
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.OutputStream
+
+private data class ReviewedExport(
+    val record: CaseRecord, val text: String, val greek: Boolean,
+    val packet: Boolean, val selection: Set<String>,
+    val procedure: ProcedureRecord, val authority: AuthorityRecord
+)
+
+// Only the URI returned by ACTION_CREATE_DOCUMENT is ever considered. An unknown
+// initial size or missing provider flag rules out automatic deletion.
+private fun mayCleanUp(context: Context, uri: Uri): Boolean = runCatching {
+    if (!DocumentsContract.isDocumentUri(context, uri)) return@runCatching false
+    val columns = arrayOf(Document.COLUMN_SIZE, Document.COLUMN_FLAGS)
+    context.contentResolver.query(uri, columns, null, null, null)?.use { cursor ->
+        val size = cursor.getColumnIndexOrThrow(Document.COLUMN_SIZE)
+        val flags = cursor.getColumnIndexOrThrow(Document.COLUMN_FLAGS)
+        cursor.count == 1 && cursor.moveToFirst() && !cursor.isNull(size) && cursor.getLong(size) == 0L &&
+            (cursor.getInt(flags) and Document.FLAG_SUPPORTS_DELETE) != 0
+    } == true
+}.getOrDefault(false)
+
+/** Called on the I/O dispatcher only for a destination returned by ACTION_CREATE_DOCUMENT. */
+internal fun writeAndCheckDocument(context: Context, uri: Uri, write: (OutputStream) -> Unit): ExportOutcome {
+    val resolver = context.contentResolver
+    val cleanup = mayCleanUp(context, uri)
+    return writeAndCheckExport(
+        open = { requireNotNull(resolver.openOutputStream(uri, "wt")) },
+        reopen = { requireNotNull(resolver.openInputStream(uri)) },
+        removeNewDocument = { cleanup && DocumentsContract.deleteDocument(resolver, uri) },
+        write = write
+    )
+}
+
+// Keep confirmed writes, cleanup and completion messages alive through navigation and
+// rotation without retaining an Activity.
+private object ActiveExports {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var running by mutableIntStateOf(0)
+    val busy get() = running > 0
+    var latest by mutableStateOf<Pair<String, ExportOutcome>?>(null)
+
+    fun start(context: Context, uri: Uri, store: VaultStore, plan: ReviewedExport) {
+        val app = context.applicationContext
+        scope.launch {
+            latest = null
+            running++
+            try {
+                val outcome = withContext(Dispatchers.IO) {
+                    writeAndCheckDocument(app, uri) { out ->
+                        if (plan.packet) {
+                            PdfExporter.writePacket(out, plan.record, plan.procedure, plan.authority,
+                                plan.text, plan.greek, plan.selection) { requireNotNull(store.readEvidenceBytes(it)) }
+                        } else {
+                            PdfExporter.writePdf(out, plan.record, plan.procedure, plan.authority, plan.text, plan.greek)
+                        }
+                    }
+                }
+                latest = plan.record.id to outcome
+                Toast.makeText(app, outcome.text(plan.greek), Toast.LENGTH_LONG).show()
+            } finally {
+                running--
+            }
+        }
+    }
+}
+
+private fun ExportOutcome.text(greek: Boolean): String = when (this) {
+    ExportOutcome.VERIFIED -> if (greek) "Το αρχείο αποθηκεύτηκε και ελέγχθηκε." else "File saved and verified."
+    ExportOutcome.UNVERIFIED -> if (greek) "Δεν επαληθεύτηκε το αρχείο. Ελέγξτε το πριν το μοιραστείτε."
+        else "File could not be verified. Check it before sharing."
+    ExportOutcome.FAILED_REMOVED -> if (greek) "Αποτυχία εξαγωγής. Το ημιτελές αρχείο διαγράφηκε."
+        else "Export failed. Incomplete file removed."
+    ExportOutcome.FAILED -> if (greek) "Αποτυχία εξαγωγής. Διαγράψτε τυχόν ημιτελές αρχείο."
+        else "Export failed. Delete any partial file."
+}
 
 @Composable
 internal fun ExportControls(
@@ -24,29 +109,23 @@ internal fun ExportControls(
     draft: String, greek: Boolean, pro: Boolean, upgrade: () -> Unit
 ) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     var packet by remember { mutableStateOf(false) }
-    var busy by remember { mutableStateOf(false) }
-    var confirm by remember { mutableStateOf(false) }
+    val busy = ActiveExports.busy
+    var confirm by remember(record, draft, greek, pro) { mutableStateOf(false) }
+    var reviewed by remember { mutableStateOf<ReviewedExport?>(null) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val uri = result.data?.data
-        if (result.resultCode == Activity.RESULT_OK && uri != null && pro) {
-            busy = true
-            scope.launch {
-                val ok = withContext(Dispatchers.IO) {
-                    runCatching {
-                        requireNotNull(context.contentResolver.openOutputStream(uri, "wt")).use { out ->
-                            if (packet) PdfExporter.writePacket(out, record, procedure, authority, draft, greek) {
-                                requireNotNull(store.readEvidenceBytes(it))
-                            } else PdfExporter.writePdf(out, record, procedure, authority, draft, greek)
-                        }
-                    }.isSuccess
-                }
-                busy = false
-                val message = if (ok) (if (greek) "Αρχείο αποθηκεύτηκε" else "File saved")
-                    else (if (greek) "Αποτυχία εξαγωγής. Διαγράψτε το μερικό αρχείο." else "Export failed. Delete any partial file.")
-                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        val plan = reviewed
+        reviewed = null
+        if (result.resultCode == Activity.RESULT_OK) {
+            if (uri == null || uri.scheme != ContentResolver.SCHEME_CONTENT || plan == null ||
+                !pro || plan.record != record || plan.text != draft || plan.greek != greek ||
+                plan.procedure != procedure || plan.authority != authority) {
+                Toast.makeText(context, if (greek) "Δεν έγινε εξαγωγή. Ελέγξτε ξανά το περιεχόμενο."
+                    else "Nothing exported. Review the content again.", Toast.LENGTH_LONG).show()
+                return@rememberLauncherForActivityResult
             }
+            ActiveExports.start(context, uri, store, plan)
         }
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -57,25 +136,34 @@ internal fun ExportControls(
         }
     }
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-    if (confirm) AlertDialog(
-        onDismissRequest = { confirm = false },
-        title = { Text(if (greek) "Εξαγωγή χωρίς κρυπτογράφηση" else "Unencrypted export") },
-        text = {
-            val count = record.evidence.count { it.isRedactedCopy }
-            Text(if (greek) "Ελέγξτε το προσχέδιο για προσωπικά στοιχεία. Το αρχείο παραμένει εκτός εφαρμογής. Πρωτότυπα συνημμένα δεν εξάγονται. Αντίγραφα με απόκρυψη στο αρχείο: " + (if (packet) count else 0)
-                else "Check your draft for personal details. The file stays outside this app. Originals are excluded. Redacted images included: " + (if (packet) count else 0))
-        },
-        confirmButton = {
-            TextButton(onClick = {
-                confirm = false
-                picker.launch(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    type = if (packet) "application/zip" else "application/pdf"
-                    putExtra(Intent.EXTRA_LOCAL_ONLY, true)
-                    putExtra(Intent.EXTRA_TITLE, if (packet) "case.zip" else "case.pdf")
-                })
-            }) { Text(if (greek) "Επιλογή αρχείου" else "Choose file") }
-        },
-        dismissButton = { TextButton(onClick = { confirm = false }) { Text(if (greek) "Άκυρο" else "Cancel") } }
-    )
+    // Keep the result visible on return and retranslate it after a language change.
+    // The process retains neither a file location nor any document text for this notice.
+    ActiveExports.latest?.takeIf { it.first == record.id }?.let { (_, outcome) ->
+        Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }) {
+            Text(outcome.text(greek), style = fonts.bodyMedium,
+                color = if (outcome == ExportOutcome.VERIFIED) colors.primary else colors.error)
+            TextButton(onClick = { ActiveExports.latest = null }) {
+                Text(if (greek) "Κλείσιμο μηνύματος" else "Dismiss message")
+            }
+        }
+    }
+    if (confirm) {
+        ReviewExport(store, record, procedure, draft, greek, packet, { confirm = false }) { selection ->
+            reviewed = ReviewedExport(record, draft, greek, packet, selection.toSet(), procedure, authority)
+            confirm = false
+            val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = if (packet) "application/zip" else "application/pdf"
+                putExtra(Intent.EXTRA_LOCAL_ONLY, true)
+                putExtra(Intent.EXTRA_TITLE, if (packet) "case.zip" else "case.pdf")
+            }
+            try {
+                picker.launch(intent)
+            } catch (_: android.content.ActivityNotFoundException) {
+                reviewed = null
+                Toast.makeText(context, if (greek) "Δεν υπάρχει εφαρμογή αποθήκευσης."
+                    else "No document picker is available.", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
 }

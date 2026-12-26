@@ -21,12 +21,55 @@ class IntakeTest {
         assertEquals(mapOf("sector" to "consumer"), state.facts())
         assertTrue(engine.route(state.facts()).abstained)
         state.answer("counterparty_type", "private_business")
+        assertTrue(engine.route(state.facts()).abstained)
+        state.answer("personal_purchase", "true")
+        state.answer("prior_company_contact", "false")
         assertFalse(engine.route(state.facts()).abstained)
         state.answer("counterparty_type", null)
         assertTrue(engine.route(state.facts()).abstained)
         state.answer("pending_in_court", "false")
         state.choose(sectors.first { it.key == "labour" })
         assertEquals(mapOf("sector" to "labour"), state.facts())
+    }
+
+    @Test fun changedSellerScopeCannotReuseHiddenAnswers() {
+        val state = Intake()
+        state.choose(sectors.first { it.key == "consumer" })
+        fun routeIds() = engine.route(state.facts()).eligible.map { it.procedure.id }
+        state.answer("counterparty_type", "private_business")
+        state.answer("personal_purchase", "true")
+        state.answer("prior_company_contact", "true")
+        state.answer("unresolved", "true")
+        state.answer("seller_location", "norway")
+        state.answer("resident_gr", "true")
+        state.answer("purchase_proof", "true")
+        state.answer("pending_in_court", "false")
+        assertEquals(listOf("proc_ecc_greece_cross_border"), routeIds())
+        state.answer("seller_location", "gr")
+        assertFalse("resident_gr" in state.facts())
+        assertFalse("pending_in_court" in state.facts())
+        assertTrue(routeIds().isEmpty())
+        state.answer("lawful_receipt", "true")
+        state.answer("court_filed", "false")
+        assertEquals(listOf("proc_synigoros_katanaloti_adr"), routeIds())
+        state.answer("counterparty_type", "public_authority")
+        assertEquals(setOf("sector", "counterparty_type"), state.facts().keys)
+        assertTrue(routeIds().isEmpty())
+    }
+
+    @Test fun pastBankProceedingsInvalidateEligibilityAnswers() {
+        val state = Intake()
+        state.choose(sectors.first { it.key == "banking" })
+        state.answer("prior_company_contact", "true")
+        state.answer("financial_proceedings", "false")
+        state.answer("participating_provider", "true")
+        state.answer("policy_or_restructuring", "false")
+        assertEquals("proc_hobis_mediation", engine.route(state.facts()).eligible.single().procedure.id)
+        state.answer("financial_proceedings", "true")
+        assertTrue(engine.route(state.facts()).abstained)
+        assertFalse("participating_provider" in state.facts())
+        state.answer("financial_proceedings", "false")
+        assertTrue(engine.route(state.facts()).abstained)
     }
 
     @Test fun dateMustExistAndUseTheDisplayedFormat() {

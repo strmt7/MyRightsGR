@@ -19,6 +19,12 @@ import gr.myrights.app.ui.CaseJournal
 import gr.myrights.app.ui.CasePreparation
 import gr.myrights.app.ui.Session
 import gr.myrights.app.ui.RedactionDialog
+import gr.myrights.app.ui.ReviewExport
+import gr.myrights.app.ui.AnswerChoices
+import gr.myrights.app.ui.questions
+import gr.myrights.app.ui.sectors
+import gr.myrights.app.ui.Intake
+import gr.myrights.domain.EvidenceItem
 import gr.myrights.app.ui.theme.MyRightsTheme
 import gr.myrights.domain.CaseRecord
 import org.junit.Assert.*
@@ -39,6 +45,109 @@ class VisualControlsTest {
         assumeTrue(app.packageName.endsWith(".debug") &&
             InstrumentationRegistry.getArguments().getString("disposableVault") == "true" &&
             app.vaultStore.loadCases().isEmpty())
+    }
+
+    private fun tapText(text: String) {
+        requireNotNull(device.wait(Until.findObject(By.text(text)), 8_000)) { "Missing $text" }.click()
+    }
+
+    @Test fun sellerPickerCanDismissChangeAndReturnToUnknown() {
+        fixtureOnly()
+        val field = questions.single { it.key == "seller_location" }
+        val state = Intake().apply {
+            choose(sectors.single { it.key == "consumer" })
+            answer("counterparty_type", "private_business")
+            answer("personal_purchase", "true")
+            answer("prior_company_contact", "true")
+            answer("unresolved", "true")
+        }
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity { activity ->
+                activity.setContent {
+                    MyRightsTheme {
+                        Column(Modifier.safeDrawingPadding()) {
+                            AnswerChoices(field, state.answers[field.key], true) { state.answer(field.key, it) }
+                        }
+                    }
+                }
+            }
+            tapText("Επιλέξτε αν γνωρίζετε")
+            assertTrue(device.wait(Until.hasObject(By.text(field.el)), 8_000))
+            device.pressBack()
+            assertTrue(device.wait(Until.gone(By.text(field.el)), 8_000))
+            assertNull(state.facts()[field.key])
+            tapText("Επιλέξτε αν γνωρίζετε")
+            tapText("Νορβηγία")
+            assertTrue(device.wait(Until.gone(By.text(field.el)), 8_000))
+            assertEquals("norway", state.facts()[field.key])
+            tapText("Νορβηγία")
+            tapText("Δεν ξέρω")
+            assertTrue(device.wait(Until.gone(By.text(field.el)), 8_000))
+            assertNull(state.facts()[field.key])
+        }
+    }
+
+    @Test fun nonDragMaskControlsAllowReviewAndUndo() {
+        fixtureOnly()
+        val source = Bitmap.createBitmap(480, 240, Bitmap.Config.ARGB_8888)
+        val saved = AtomicReference<List<RectF>>()
+        val finished = CountDownLatch(1)
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity { activity ->
+                activity.setContent {
+                    MyRightsTheme {
+                        RedactionDialog(source, false, {}) { rects -> saved.set(rects); finished.countDown() }
+                    }
+                }
+            }
+            tapText("Add area")
+            assertTrue(device.wait(Until.hasObject(By.text("Areas · 1")), 8_000))
+            tapText("Cover all")
+            assertTrue(device.wait(Until.hasObject(By.text("Entire image covered")), 8_000))
+            tapText("Undo")
+            assertTrue(device.wait(Until.hasObject(By.text("Areas · 1")), 8_000))
+            tapText("Clear")
+            tapText("Cancel")
+            tapText("Save redacted copy")
+            assertTrue(finished.await(8, TimeUnit.SECONDS))
+            assertEquals(RectF(.25f, .25f, .75f, .75f), saved.get().single())
+        }
+        source.recycle()
+    }
+
+    @Test fun reviewStartsEmptyAndSendsOnlySelectedCopyToPicker() {
+        fixtureOnly()
+        val catalog = app.catalogRepository.loadActiveCatalog()
+        val p = catalog.procedures.first { it.id == "proc_ferry_cancel" }
+        val image = EvidenceItem("original", "original.png", "image/png", "sample", "hash", addedAtIso = "")
+        val masked = image.copy(id = "masked", isRedactedCopy = true, originalEvidenceId = image.id)
+        val record = CaseRecord("sample", "Sample", "", p.id, p.authorityId,
+            catalog.catalogVersion, evidence = listOf(image, masked), createdAtIso = "", updatedAtIso = "")
+        val selection = AtomicReference<Set<String>>()
+        val finished = CountDownLatch(1)
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity { activity ->
+                activity.setContent {
+                    MyRightsTheme {
+                        ReviewExport(app.vaultStore, record, p, "Example", false, true, {}) {
+                            selection.set(it)
+                            finished.countDown()
+                        }
+                    }
+                }
+            }
+            assertTrue(device.wait(Until.hasObject(By.text("Review export · ZIP")), 8_000))
+            if (!device.hasObject(By.text("Choose file"))) {
+                device.swipe(device.displayWidth / 2, device.displayHeight * 4 / 5,
+                    device.displayWidth / 2, device.displayHeight / 3, 30)
+            }
+            assertTrue(device.wait(Until.hasObject(By.text("Selected copies · 0")), 8_000))
+            tapText("Copy 1")
+            assertTrue(device.wait(Until.hasObject(By.text("Selected copies · 1")), 8_000))
+            tapText("Choose file")
+            assertTrue(finished.await(8, TimeUnit.SECONDS))
+            assertEquals(setOf(masked.id), selection.get())
+        }
     }
 
     @Test fun nonSquareImageMapsDragToCopyCoordinates() {

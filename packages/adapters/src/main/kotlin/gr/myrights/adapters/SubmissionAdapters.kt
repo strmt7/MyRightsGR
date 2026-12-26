@@ -2,6 +2,7 @@ package gr.myrights.adapters
 
 import gr.myrights.domain.*
 import gr.myrights.rules.CatalogFreshnessGuard
+import gr.myrights.rules.ReviewPolicy
 import java.net.URI
 import java.time.Instant
 
@@ -110,6 +111,9 @@ object SubmissionSafetyGate {
             return HandoffDecision.Blocked("AUTO_SUBMIT_FORBIDDEN", "Autonomous submission is not permitted.")
         }
 
+        if (!ReviewPolicy.handoff(catalog, request.procedure, now)) {
+            return HandoffDecision.Blocked("REVIEW_REQUIRED", "This route is unavailable pending review.")
+        }
         return when (ch.channelType) {
             "web_handoff", "manual_fallback" -> {
                 if (!DomainAllowlistValidator.isAllowedUrl(request.recipient, request.authority)) {
@@ -138,11 +142,6 @@ object SubmissionSafetyGate {
                     HandoffDecision.Approved(consent.payloadHash, "mailto:${request.recipient}", "email_handoff")
                 }
             }
-            "phone_emergency" -> HandoffDecision.Approved(
-                consent.payloadHash,
-                "tel:${ch.phone ?: "112"}",
-                "phone_emergency"
-            )
             else -> HandoffDecision.Blocked("UNSUPPORTED_CHANNEL", "Unsupported channel: ${ch.channelType}")
         }
     }
