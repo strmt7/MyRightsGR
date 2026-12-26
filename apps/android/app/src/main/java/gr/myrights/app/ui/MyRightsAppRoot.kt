@@ -34,7 +34,6 @@ import gr.myrights.app.ui.theme.ProGold
 import gr.myrights.domain.*
 import gr.myrights.retrieval.EmergencyDetector
 import gr.myrights.retrieval.LocalBm25Retriever
-import gr.myrights.rules.CatalogFreshnessGuard
 import gr.myrights.rules.RightsGraphEngine
 import gr.myrights.rules.RouteMatch
 import java.time.Instant
@@ -80,6 +79,7 @@ fun MyRightsAppRoot(
     onLanguageChanged: (String) -> Unit
 ) {
     val context = LocalContext.current
+    val freeLimitMessage = stringResource(R.string.free_limit_reached)
     val currentLocale = AppCompatDelegate.getApplicationLocales().get(0)?.language ?: "el"
     val isGreek = currentLocale != "en"
 
@@ -215,7 +215,7 @@ fun MyRightsAppRoot(
                             showProSheet = true
                             Toast.makeText(
                                 context,
-                                context.getString(R.string.free_limit_reached),
+                                freeLimitMessage,
                                 Toast.LENGTH_LONG
                             ).show()
                             return@IntakeTab

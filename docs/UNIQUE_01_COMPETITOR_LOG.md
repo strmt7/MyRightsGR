@@ -9,7 +9,11 @@
 | **Mitos (ΕΜΔΔ)** | `https://mitos.gov.gr/` | National registry of administrative procedures + `/v1` JSON API (requires API key via email) | Reference registry | No | No | No (gov portal) | Verified via web search (2026-12-24) |
 | **EKPOIZO** | `https://www.ekpizo.gr/` | Consumer NGO providing guidance & legal support to members | Consumer focus | No | No | N/A | Verified via web search (2026-12-24) |
 | **DoNotPay** | Play / App Store | General complaint drafting/forwarding (English-focused; Greek not confirmed on App Store) | Overlap in concept | Unknown | Unknown | No (cloud) | Referenced in spec v4.0 |
-| **Product Hunt / CORDIS / Espacenet** | — | Patent & startup prior-art check | — | — | — | — | **PENDING MANUAL CHECK** |
+| **Product Hunt** | [DoNotPay](https://www.producthunt.com/products/donotpay) | Related consumer automation listing | Unknown | Unknown | Unknown | Unknown | Sample checked 2026-12-26 |
+| **CORDIS** | [NEMESIS](https://cordis.europa.eu/project/id/890793) | Research on online dispute resolution | Unknown | Unknown | Unknown | Unknown | Sample checked 2026-12-26 |
+| **Espacenet** | [Patent search](https://worldwide.espacenet.com/) | Search for consumer complaints was inaccessible on 2026-12-26 | Unknown | Unknown | Unknown | Unknown | Pending direct check |
+
+These samples do not establish uniqueness, patent clearance or complete market coverage.
 
 ## Target Differentiation Stack
 

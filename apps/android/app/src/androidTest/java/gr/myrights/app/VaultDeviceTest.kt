@@ -42,6 +42,26 @@ class VaultDeviceTest {
             assertEquals(Color.RED, masked.getPixel(90, 90))
             val record = CaseRecord("sample", "Synthetic", "fixture", "p", "a", "1",
                 evidence = listOf(original, copy), createdAtIso = "", updatedAtIso = "")
+            val catalog = (context.applicationContext as MyRightsApplication).catalogRepository.loadActiveCatalog()
+            val procedure = catalog.procedures.first { it.id == "proc_consumer_merchant_step1" }
+            val authority = requireNotNull(catalog.authorityById(procedure.authorityId))
+            val packet = ByteArrayOutputStream()
+            PdfExporter.writePacket(packet, record.copy(procedureId = procedure.id, authorityId = authority.id,
+                catalogVersion = catalog.catalogVersion), procedure, authority, "Synthetic", false) {
+                assertTrue(it.isRedactedCopy)
+                requireNotNull(store.readEvidenceBytes(it))
+            }
+            val entries = mutableMapOf<String, ByteArray>()
+            java.util.zip.ZipInputStream(packet.toByteArray().inputStream()).use { stream ->
+                while (true) {
+                    val entry = stream.nextEntry ?: break
+                    entries[entry.name] = stream.readBytes()
+                }
+            }
+            assertEquals(setOf("case.pdf", "summary.json", "origin.json", "checklist.txt", "copies/copy-1.png"), entries.keys)
+            assertArrayEquals(data, entries["copies/copy-1.png"])
+            assertTrue(entries.getValue("origin.json").decodeToString().contains(procedure.sourceIds.first()))
+            assertFalse(entries.getValue("summary.json").decodeToString().contains("test.png"))
             store.saveCases(listOf(record))
             assertEquals(record, VaultStore(context).loadCases().single())
             val archive = ByteArrayOutputStream()
@@ -69,10 +89,11 @@ class VaultDeviceTest {
 
     @Test fun exportedPdfCanBeOpened() {
         val record = CaseRecord("sample", "Synthetic", "fixture", "p", "a", "1", createdAtIso = "", updatedAtIso = "")
-        val file = PdfExporter.exportCasePdf(context, record, null, null, "Δοκιμή", true)
+        val file = File.createTempFile("synthetic", ".pdf", context.cacheDir)
+        file.outputStream().use { PdfExporter.writePdf(it, record, null, null, "Δοκιμή\n".repeat(150), true) }
         try {
             PdfRenderer(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)).use { doc ->
-                assertEquals(1, doc.pageCount)
+                assertTrue(doc.pageCount >= 3)
                 doc.openPage(0).use { assertTrue(it.height > it.width) }
             }
         } finally {

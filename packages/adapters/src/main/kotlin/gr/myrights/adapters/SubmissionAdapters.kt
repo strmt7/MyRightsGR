@@ -78,7 +78,7 @@ object SubmissionSafetyGate {
         if (!CatalogFreshnessGuard.isFresh(catalog, now)) {
             return HandoffDecision.Blocked("CATALOG_EXPIRED", "Catalog is expired or suspended; handoff blocked.")
         }
-        if (request.previousSubmissionState == CaseState.UNKNOWN) {
+        if (request.previousSubmissionState in setOf(CaseState.UNKNOWN, CaseState.HANDOFF)) {
             return HandoffDecision.Blocked(
                 "PREVIOUS_STATE_UNKNOWN",
                 "Previous submission status is UNKNOWN. Reconcile manually to prevent duplicate filing."
@@ -100,6 +100,11 @@ object SubmissionSafetyGate {
             )
         }
 
+        if (catalog.procedureById(request.procedure.id) != request.procedure ||
+            catalog.authorityById(request.authority.id) != request.authority ||
+            request.authority.id != request.procedure.authorityId) {
+            return HandoffDecision.Blocked("CATALOG_MISMATCH", "Check the selected procedure and authority.")
+        }
         val ch = request.procedure.channel
         if (ch.autoSubmitSupported) {
             return HandoffDecision.Blocked("AUTO_SUBMIT_FORBIDDEN", "Autonomous submission is not permitted.")
@@ -117,8 +122,13 @@ object SubmissionSafetyGate {
                 }
             }
             "email_handoff" -> {
-                val allowed = DomainAllowlistValidator.isAllowedEmail(request.recipient, request.authority) ||
-                    (allowUserSuppliedMerchantEmail && request.recipient.contains("@") && !request.recipient.contains(" "))
+                val singleAddress = request.recipient.matches(Regex("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}"))
+                val allowed = singleAddress && (if (ch.officialEmail != null) {
+                    request.recipient.equals(ch.officialEmail, ignoreCase = true) &&
+                        DomainAllowlistValidator.isAllowedEmail(request.recipient, request.authority)
+                } else {
+                    allowUserSuppliedMerchantEmail || DomainAllowlistValidator.isAllowedEmail(request.recipient, request.authority)
+                })
                 if (!allowed) {
                     HandoffDecision.Blocked(
                         "EMAIL_NOT_ALLOWLISTED",
