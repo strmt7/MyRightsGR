@@ -41,7 +41,8 @@ class VaultDeviceTest {
             assertEquals(Color.BLACK, masked.getPixel(10, 10))
             assertEquals(Color.RED, masked.getPixel(90, 90))
             val record = CaseRecord("sample", "Synthetic", "fixture", "p", "a", "1",
-                evidence = listOf(original, copy), createdAtIso = "", updatedAtIso = "")
+                evidence = listOf(original, copy), createdAtIso = "", updatedAtIso = "",
+                privateLabel = "only-in-vault", preparation = listOf(gr.myrights.domain.PreparationItem("Δοκιμή", "Sample", true)))
             val catalog = (context.applicationContext as MyRightsApplication).catalogRepository.loadActiveCatalog()
             val procedure = catalog.procedures.first { it.id == "proc_consumer_merchant_step1" }
             val authority = requireNotNull(catalog.authorityById(procedure.authorityId))
@@ -62,6 +63,7 @@ class VaultDeviceTest {
             assertArrayEquals(data, entries["copies/copy-1.png"])
             assertTrue(entries.getValue("origin.json").decodeToString().contains(procedure.sourceIds.first()))
             assertFalse(entries.getValue("summary.json").decodeToString().contains("test.png"))
+            assertTrue(entries.values.none { "only-in-vault" in it.decodeToString() })
             store.saveCases(listOf(record))
             assertEquals(record, VaultStore(context).loadCases().single())
             val archive = ByteArrayOutputStream()
@@ -76,6 +78,8 @@ class VaultDeviceTest {
             assertThrows(Exception::class.java) { store.restoreBackup(bytes.inputStream(), "different test phrase".toCharArray()) }
             assertTrue(store.loadCases().isEmpty())
             val restored = store.restoreBackup(bytes.inputStream(), password).single()
+            assertEquals(record.privateLabel, restored.privateLabel)
+            assertEquals(record.preparation, restored.preparation)
             assertNotEquals(original.encryptedFileName, restored.evidence.first().encryptedFileName)
             assertArrayEquals(file.readBytes(), store.readEvidenceBytes(restored.evidence.first()))
             assertArrayEquals(data, store.readEvidenceBytes(restored.evidence.last()))

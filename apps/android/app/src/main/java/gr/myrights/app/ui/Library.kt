@@ -49,11 +49,31 @@ internal fun CaseState.display(el: Boolean) = when (this) {
     CaseState.CLOSED -> if (el) "Κλειστό" else "Closed"
 }
 
+internal enum class CaseFilter { All, Active, Closed }
+
+internal fun visibleCases(
+    cases: List<CaseRecord>, catalog: CatalogPackage, filter: CaseFilter, query: String
+): List<CaseRecord> {
+    val words = GreekTextNormalizer.normalize(query).split(' ')
+    return cases.filter { record ->
+        val closed = record.state == CaseState.CLOSED
+        if ((filter == CaseFilter.Closed && !closed) || (filter == CaseFilter.Active && closed)) return@filter false
+        if (query.isBlank()) return@filter true
+        val procedure = catalog.procedureById(record.procedureId)?.takeIf { record.catalogVersion == catalog.catalogVersion }
+        val name = listOfNotNull(record.privateLabel, record.title, procedure?.titleEl, procedure?.titleEn).joinToString(" ")
+        GreekTextNormalizer.matchesDirectory(GreekTextNormalizer.normalize(name), words)
+    }.sortedByDescending { it.updatedAtIso }
+}
+
 @Composable
 internal fun CasesTab(
+    session: Session,
     cases: List<CaseRecord>, catalog: CatalogPackage, isGreek: Boolean, isPro: Boolean,
     onSelectCase: (CaseRecord) -> Unit, onStart: () -> Unit, onUpgrade: () -> Unit
 ) {
+    var query by session::caseSearch
+    var filter by session::caseFilter
+    val shown = remember(cases, catalog, filter, query) { visibleCases(cases, catalog, filter, query) }
     val active = cases.count { it.state != CaseState.CLOSED }
     val max = PlayBillingManager.FREE_MAX_ACTIVE_CASES
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -83,8 +103,35 @@ internal fun CasesTab(
                 Primary(if (isGreek) "Έναρξη ελέγχου" else "Start a check", onClick = onStart)
             }
         }
-        items(cases, key = { it.id }) { record ->
-            val authority = catalog.authorityById(record.authorityId)
+        if (cases.isNotEmpty()) item {
+            OutlinedTextField(query, { query = it.take(100) }, Modifier.fillMaxWidth(), singleLine = true,
+                label = { Text(if (isGreek) "Όνομα ή διαδικασία" else "Label or procedure") },
+                leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                trailingIcon = if (query.isEmpty()) null else {
+                    { IconButton({ query = "" }) { Icon(Icons.Outlined.Close, if (isGreek) "Καθαρισμός" else "Clear") } }
+                }, shape = MaterialTheme.shapes.medium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (choice in CaseFilter.entries) {
+                    val label = when (choice) {
+                        CaseFilter.All -> if (isGreek) "Όλοι" else "All"
+                        CaseFilter.Active -> if (isGreek) "Ενεργοί" else "Active"
+                        CaseFilter.Closed -> if (isGreek) "Κλειστοί" else "Closed"
+                    }
+                    FilterChip(selected = filter == choice, onClick = { filter = choice }, label = { Text(label) })
+                }
+            }
+        }
+        if (cases.isNotEmpty() && shown.isEmpty()) item {
+            Panel {
+                Text(if (isGreek) "Κανένας φάκελος με αυτά τα φίλτρα" else "No cases match these filters",
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = fonts.titleMedium)
+                TextButton({ query = ""; filter = CaseFilter.All }) {
+                    Text(if (isGreek) "Προβολή όλων" else "Show all cases")
+                }
+            }
+        }
+        items(shown, key = { it.id }) { record ->
+            val authority = catalog.authorityById(record.authorityId)?.takeIf { catalog.catalogVersion == record.catalogVersion }
             val procedure = catalog.procedureById(record.procedureId)?.takeIf { catalog.catalogVersion == record.catalogVersion }
             Surface(onClick = { onSelectCase(record) }, shape = MaterialTheme.shapes.large) {
                 Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -92,9 +139,16 @@ internal fun CasesTab(
                         Text(record.state.display(isGreek), Modifier.weight(1f), style = fonts.labelLarge, color = colors.primary)
                         Icon(Icons.Outlined.ChevronRight, null)
                     }
+                    if (record.privateLabel.isNotBlank()) Text(record.privateLabel, style = fonts.titleLarge)
                     Text(procedure?.let { if (isGreek) it.titleEl else it.titleEn } ?: record.title, style = fonts.titleMedium)
-                    Text(authority?.let { if (isGreek) it.nameEl else it.nameEn } ?: record.authorityId,
+                    if (authority != null) Text(if (isGreek) authority.nameEl else authority.nameEn,
                         style = fonts.bodyMedium, color = colors.onSurfaceVariant)
+                    else Text((if (isGreek) "Έκδοση καταλόγου " else "Catalog version ") + record.catalogVersion,
+                        style = fonts.bodySmall, color = colors.onSurfaceVariant)
+                    val items = record.preparation
+                    if (items.isNotEmpty()) Text(
+                        (if (isGreek) "Προετοιμασία" else "Preparation") + " · " + items.count { it.collected } + " / " + items.size,
+                        style = fonts.labelMedium, color = colors.primary)
                     Text(record.updatedAtIso.take(10) + "   ·   " +
                         (if (isGreek) "Συνημμένα" else "Attachments") + "  " + record.evidence.size,
                         style = fonts.labelSmall, color = colors.onSurfaceVariant)

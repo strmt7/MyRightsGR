@@ -29,6 +29,9 @@ internal class Session : ViewModel() {
     var tab by mutableIntStateOf(0)
     var intake by mutableStateOf(Intake())
     var filter by mutableStateOf("")
+    var caseSearch by mutableStateOf("")
+    var caseFilter by mutableStateOf(CaseFilter.All)
+    var preparation by mutableStateOf<PreparationDraft?>(null)
     var caseId by mutableStateOf<String?>(null)
     var editing by mutableStateOf<String?>(null)
 }
@@ -117,6 +120,7 @@ fun MyRightsAppRoot(
                         authorityId = match.authority.id,
                         catalogVersion = catalog.catalogVersion,
                         state = CaseState.DRAFT,
+                        preparation = match.procedure.preparationItems(),
                         facts = factsMap.mapValues { (k, v) -> UserFact(k, v) },
                         timeline = listOf(
                             TimelineEntry(UUID.randomUUID().toString(), now, if (isGreek) "Δημιουργία φακέλου" else "Case created", match.procedure.id)
@@ -125,12 +129,15 @@ fun MyRightsAppRoot(
                         updatedAtIso = now
                     )
                     if (!persistCases(listOf(newCase) + cases)) return@IntakeTab
+                    session.caseSearch = ""
+                    session.caseFilter = CaseFilter.All
                     selectedTab = 1
                     session.intake = Intake()
                     caseId = newCase.id
                 }
             )
             1 -> CasesTab(
+                session = session,
                 cases = cases,
                 catalog = catalog,
                 isGreek = isGreek,
@@ -160,6 +167,10 @@ fun MyRightsAppRoot(
                     selectedTab = 0
                     session.intake = Intake()
                     session.filter = ""
+                    session.editing = null
+                    session.preparation = null
+                    session.caseSearch = ""
+                    session.caseFilter = CaseFilter.All
                     cases = emptyList()
                     showOnboarding = true
                     Toast.makeText(
@@ -182,7 +193,7 @@ fun MyRightsAppRoot(
             isGreek = isGreek,
             isPro = billingState.isProUnlocked,
             session = session,
-            onDismiss = { session.editing = null; caseId = null },
+            onDismiss = { session.editing = null; session.preparation = null; caseId = null },
             onUpdateCase = { updated ->
                 persistCases(cases.map { if (it.id == updated.id) updated else it })
             },

@@ -16,6 +16,8 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import gr.myrights.app.ui.CaseJournal
+import gr.myrights.app.ui.CasePreparation
+import gr.myrights.app.ui.Session
 import gr.myrights.app.ui.RedactionDialog
 import gr.myrights.app.ui.theme.MyRightsTheme
 import gr.myrights.domain.CaseRecord
@@ -90,6 +92,55 @@ class VisualControlsTest {
             requireNotNull(save) { "Save did not become available" }.click()
             assertTrue("The save callback did not run", written.await(8, TimeUnit.SECONDS))
             assertEquals("Sample", requireNotNull(saved.get()).timeline.single().title)
+            assertTrue(app.vaultStore.loadCases().isEmpty())
+        }
+    }
+
+    @Test fun checklistCancelAndRetryPreserveProgressWithoutAttachingEvidence() {
+        fixtureOnly()
+        val catalog = app.catalogRepository.loadActiveCatalog()
+        val sample = catalog.procedures.first { it.id == "proc_ferry_cancel" }
+        val record = CaseRecord("sample", "Sample", "", sample.id, sample.authorityId,
+            catalog.catalogVersion, createdAtIso = "", updatedAtIso = "")
+        val session = Session()
+        val saved = AtomicReference<CaseRecord>()
+        val written = CountDownLatch(1)
+        val rejected = CountDownLatch(1)
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity { activity ->
+                activity.setContent {
+                    MyRightsTheme {
+                        Column(Modifier.safeDrawingPadding()) {
+                            CasePreparation(record, catalog, session, false) {
+                                if (rejected.count > 0) {
+                                    rejected.countDown()
+                                    false
+                                } else {
+                                    saved.set(it)
+                                    written.countDown()
+                                    true
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            fun tap(text: String) {
+                val control = device.wait(Until.findObject(By.text(text)), 10_000)
+                requireNotNull(control) { "Missing $text" }.click()
+            }
+            tap("Preparation")
+            tap(sample.evidenceChecklistEn.first())
+            device.pressBack()
+            tap("Keep editing")
+            tap("Save checklist")
+            assertTrue(rejected.await(8, TimeUnit.SECONDS))
+            assertNull(saved.get())
+            tap("Save checklist")
+            assertTrue(written.await(8, TimeUnit.SECONDS))
+            val result = requireNotNull(saved.get())
+            assertTrue(result.preparation.first().collected)
+            assertTrue(result.evidence.isEmpty())
             assertTrue(app.vaultStore.loadCases().isEmpty())
         }
     }

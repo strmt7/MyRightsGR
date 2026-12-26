@@ -53,9 +53,9 @@ internal fun CaseDetailDialog(
     onOpenProUpgrade: () -> Unit
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val procedure = catalog.procedureById(caseRecord.procedureId)
-    val authority = catalog.authorityById(caseRecord.authorityId)
     val sameVersion = caseRecord.catalogVersion == catalog.catalogVersion
+    val procedure = catalog.procedureById(caseRecord.procedureId)?.takeIf { sameVersion && it.authorityId == caseRecord.authorityId }
+    val authority = catalog.authorityById(caseRecord.authorityId)?.takeIf { procedure != null }
     val reviewed = sameVersion && catalog.status in setOf(CatalogStatus.reviewed, CatalogStatus.published) &&
         procedure != null && procedure.reviewStatus == "reviewed" && procedure.sourceIds.isNotEmpty() &&
         procedure.sourceIds.all { catalog.sourceById(it)?.reviewStatus == "reviewed" } &&
@@ -136,9 +136,13 @@ internal fun CaseDetailDialog(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Text(caseRecord.state.display(isGreek), style = fonts.labelLarge, color = colors.primary)
-            Text(procedure?.takeIf { sameVersion }?.let { if (isGreek) it.titleEl else it.titleEn } ?: caseRecord.title,
-                style = fonts.headlineMedium)
-            Text(if (isGreek) authority?.nameEl.orEmpty() else authority?.nameEn.orEmpty(), style = fonts.bodyMedium)
+            val heading = procedure?.let { if (isGreek) it.titleEl else it.titleEn } ?: caseRecord.title
+            Text(caseRecord.privateLabel.ifBlank { heading }, style = fonts.headlineMedium)
+            if (caseRecord.privateLabel.isNotBlank()) Text(heading, style = fonts.titleMedium)
+            if (authority != null) Text(if (isGreek) authority.nameEl else authority.nameEn, style = fonts.bodyMedium)
+            else Notice(if (isGreek) "Ο φάκελος βασίζεται σε άλλη έκδοση του καταλόγου. Ελέγξτε ξανά τις επιλογές από την αρχική."
+                else "This case uses a different catalog. Check the current options from Home.")
+            CasePreparation(caseRecord, catalog, session, isGreek, onUpdateCase)
             if (caseRecord.description.isNotBlank() && caseRecord.savedDraft != null && caseRecord.description != caseRecord.savedDraft) Panel {
                 Text(caseRecord.description, style = fonts.bodyMedium)
             }
@@ -189,7 +193,8 @@ internal fun CaseDetailDialog(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(ev.displayName, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
                                     Text(
-                                        "${if (ev.isRedactedCopy) "REDACTED COPY" else "ORIGINAL"} • sha256:${ev.sha256.take(10)}…",
+                                        (if (ev.isRedactedCopy) (if (isGreek) "Αντίγραφο με απόκρυψη" else "Redacted copy")
+                                            else if (isGreek) "Πρωτότυπο" else "Original") + " • sha256:${ev.sha256.take(10)}…",
                                         style = MaterialTheme.typography.labelSmall
                                     )
                                 }
@@ -208,9 +213,15 @@ internal fun CaseDetailDialog(
                 CaseJournal(caseRecord, catalog, isGreek, isPro, onUpdateCase, onOpenProUpgrade)
                 if (!reviewed) Notice(if (isGreek) "Οι σημειώσεις μένουν εδώ. Αποστολή και υπολογισμός προθεσμιών παραμένουν ανενεργά μέχρι την επαλήθευση."
                     else "You can keep notes here. Handoff and deadline calculations are unavailable pending review.")
-                Text(caseRecord.procedureId + " · v" + caseRecord.catalogVersion +
-                    (if (sameVersion) " · " + procedure?.sourceIds.orEmpty().joinToString() else ""),
-                    style = MaterialTheme.typography.labelSmall)
+                if (procedure == null) Text(caseRecord.procedureId + " · v" + caseRecord.catalogVersion, style = fonts.labelSmall)
+                if (procedure != null) {
+                    var sources by remember { mutableStateOf(false) }
+                    TextButton({ sources = !sources }) {
+                        Text(if (isGreek) "Πηγές διαδικασίας" else "Procedure sources")
+                        Icon(if (sources) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null)
+                    }
+                    if (sources) References(procedure, catalog, isGreek)
+                }
             }
             Panel {
                 // Draft editor

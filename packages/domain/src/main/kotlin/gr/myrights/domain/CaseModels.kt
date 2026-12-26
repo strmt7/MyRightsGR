@@ -106,6 +106,15 @@ data class ConsentToken(
     }
 }
 
+/** A local checklist item. A tick does not assert that a file was attached or verified. */
+@Serializable
+data class PreparationItem(val el: String, val en: String, val collected: Boolean = false)
+
+fun ProcedureRecord.preparationItems(): List<PreparationItem> {
+    if (evidenceChecklistEl.size != evidenceChecklistEn.size) return emptyList()
+    return evidenceChecklistEl.zip(evidenceChecklistEn) { el, en -> PreparationItem(el, en) }
+}
+
 @Serializable
 data class CaseRecord(
     val id: String,
@@ -125,8 +134,18 @@ data class CaseRecord(
     val origin: OutputOrigin = OutputOrigin.DETERMINISTIC_TEMPLATE,
     val createdAtIso: String,
     val updatedAtIso: String,
-    val savedDraft: String? = null
+    val savedDraft: String? = null,
+    val preparation: List<PreparationItem> = emptyList(),
+    val privateLabel: String = ""
 ) {
+    // Older cases have no snapshot. Never join their progress to new catalog rows by index.
+    fun checklist(catalog: CatalogPackage): List<PreparationItem> {
+        if (preparation.isNotEmpty()) return preparation
+        if (catalog.catalogVersion != catalogVersion) return emptyList()
+        return catalog.procedureById(procedureId)?.takeIf { it.authorityId == authorityId }
+            ?.preparationItems().orEmpty()
+    }
+
     val awaitingReconciliation: Boolean
         get() = state in setOf(CaseState.HANDOFF, CaseState.UNKNOWN) ||
             submissions.lastOrNull()?.state in setOf(CaseState.HANDOFF, CaseState.UNKNOWN)

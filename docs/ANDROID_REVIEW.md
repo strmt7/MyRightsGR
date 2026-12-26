@@ -42,10 +42,15 @@ These checks span design iterations. They are separate from physical accessibili
 | 30 | Journal entry | Exercised an isolated Compose journal with a synthetic record. Checked the saved title through the callback without writing to the vault. |
 | 31 | Rendering | Measured tab transitions with and without overlapping page layers. Limited top-level motion to the selected destination control. |
 | 32 | Platform range | Exercised the app and storage components at API 26, 36 and 37.2 with separate disposable AVDs. |
+| 33 | Energy follow-up | Confirmed prior written contact. The follow-up appeared before the earlier contact step. |
+| 34 | Saved preparation | Created a synthetic case, set a private label, selected two of three items, stopped the app and reopened it. The label and progress remained. |
+| 35 | Closed-case filter | Selected the closed filter with only an active case. Verified the empty result and returned to all cases. |
+| 36 | English at 200% | Switched to English, reopened the list and resized to 320 dp. Both checks survived and the save action remained reachable by scrolling. Shortened the version label after spotting an awkward wrap. |
+| 37 | Failed checklist save | Kept editing after Back, simulated a failed write and retried. The callback received the selection and no attachments. |
 
 ## How to repeat
 
-Use an empty dedicated debug installation. The Android test suite checks onboarding, permission state, navigation, an image mask, journal creation, encrypted storage, re-keyed restore, destructive erasure, PDF readback and packet contents. The synthetic journal and mask tests render controls directly. They do not prove purchase entitlement. The vault test erases the **selected debug installation's** data. Never opt in on a real installation.
+Use an empty dedicated debug installation. The Android test suite checks onboarding, permission state, navigation, an image mask, journal creation, checklist retry, encrypted storage, re-keyed restore, destructive erasure, PDF readback and packet contents. The synthetic journal and mask tests render controls directly. They do not prove purchase entitlement. The vault test erases the **selected debug installation's** data. Never opt in on a real installation.
 
 ```powershell
 ./gradlew :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest
@@ -54,7 +59,7 @@ adb -s $qaSerial install -r apps/android/app/build/outputs/apk/androidTest/debug
 adb -s $qaSerial shell am instrument -w -e disposableVault true gr.myrights.app.debug.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-A successful run reports five tests. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, both languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
+A successful run reports six tests. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, both languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
 
 ## Motion measurements
 

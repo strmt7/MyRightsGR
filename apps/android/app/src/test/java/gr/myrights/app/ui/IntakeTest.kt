@@ -1,7 +1,7 @@
 package gr.myrights.app.ui
 
 import gr.myrights.app.data.CatalogVerifier
-import gr.myrights.domain.CatalogPackage
+import gr.myrights.domain.*
 import gr.myrights.retrieval.LocalBm25Retriever
 import gr.myrights.retrieval.EmergencyDetector
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
@@ -137,5 +137,35 @@ class IntakeTest {
         state.answer("counterparty_type", "private_business")
         assertFalse("public_scope" in state.facts())
         assertTrue(engine.route(state.facts()).abstained)
+    }
+
+    @Test fun caseLibraryUsesLabelsAndStatusWithoutSearchingPrivateNotes() {
+        val p = catalog.procedures.first { it.id == "proc_ferry_cancel" }
+        val record = CaseRecord("sample", p.titleEl, "temporary", p.id, p.authorityId,
+            catalog.catalogVersion, createdAtIso = "", updatedAtIso = "2026-01-01",
+            privateLabel = "Καλοκαίρι", savedDraft = "invisible")
+        val archived = record.copy(id = "archive", state = CaseState.CLOSED, updatedAtIso = "2026-03-01")
+        val cases = listOf(record, archived)
+        assertEquals(archived, visibleCases(cases, catalog, CaseFilter.All, "").first())
+        assertEquals(record, visibleCases(cases, catalog, CaseFilter.Active, "ΚΑΛΟΚΑΙΡΙ").single())
+        assertEquals(archived, visibleCases(cases, catalog, CaseFilter.Closed, p.titleEn).single())
+        assertTrue(visibleCases(cases, catalog, CaseFilter.All, "invisible").isEmpty())
+    }
+
+    @Test fun oldCasesCannotAcquireAChangedChecklist() {
+        val p = catalog.procedures.first { it.id == "proc_ferry_cancel" }
+        val oldJson = """{"id":"sample","title":"Ferry","description":"","procedureId":"${p.id}",
+            "authorityId":"${p.authorityId}","catalogVersion":"${catalog.catalogVersion}","createdAtIso":"","updatedAtIso":""}"""
+        val old = Json.decodeFromString<CaseRecord>(oldJson)
+        assertEquals("", old.privateLabel)
+        val items = old.checklist(catalog)
+        assertTrue(items.isNotEmpty())
+        assertEquals(p.evidenceChecklistEn, items.map { it.en })
+        assertEquals(p.evidenceChecklistEl, items.map { it.el })
+        val next = catalog.copy(catalogVersion = "later")
+        assertTrue(old.checklist(next).isEmpty())
+        val saved = old.copy(preparation = items.map { it.copy(collected = true) })
+        assertEquals(saved.preparation, saved.checklist(next))
+        assertTrue(saved.evidence.isEmpty())
     }
 }

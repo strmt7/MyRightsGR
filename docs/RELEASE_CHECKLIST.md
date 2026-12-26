@@ -20,7 +20,7 @@
 - [x] Full Gradle debug build (`:apps:android:app:assembleDebug` succeeded, physical qualification pending)
 - [x] Generate release lock, publisher license inventory, SPDX file and bundled notices
 - [x] Implement encrypted portable restore, timeline and copy-only ZIP evidence export
-- [x] Exercise five instrumentation tests on disposable API 26, 36 and 37.2 emulators and inspect the alpha bundle locally
+- [x] Exercise the original five instrumentation tests on disposable API 26, 36 and 37.2 emulators and inspect the alpha bundle locally
 - [ ] Resolve Android SDK distribution exceptions and complete a human review of shipped notices
 - [ ] Verify a clean build with the [bundle checker](../tools/compliance/check_release_bundle.py) against the production candidate
 - [ ] Complete physical accessibility, resilience and performance qualification with [device procedures](ANDROID_REVIEW.md)

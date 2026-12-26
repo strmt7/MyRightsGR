@@ -10,6 +10,7 @@ The bundled catalog contains 61 draft procedures, 41 source references, 28 direc
 
 - Kotlin and Compose for Android 8 and later. No mandatory backend, account, cloud inference, ads or telemetry. External sites and the phone dialer open only through user actions.
 - Local three-valued rules, Greek and Greeklish search, evidence checklists and source references. An unreviewed route cannot activate generated legal claims, submission handoff or verified reminders.
+- Search active or closed cases by label or procedure. Save a private bilingual preparation checklist. A tick records personal progress and never attaches or certifies evidence. Labels and ticks stay out of PDF and ZIP exports.
 - Encrypted local cases and optional password-protected backup. Device loss without a portable backup can mean permanent data loss. Exported PDF and ZIP files leave the encrypted vault.
 - Two active cases in the free tier. The optional one-time Pro product covers unlimited cases, evidence, redacted copies, timeline editing, PDF and ZIP export and portable backup. Availability and price come from Google Play. Purchase and restoration still need live store testing.
 - Proprietary software. See [LICENSE](LICENSE), [licensing](licenses/LICENSING.md) and [third-party notices](licenses/THIRD_PARTY_NOTICES.md).
