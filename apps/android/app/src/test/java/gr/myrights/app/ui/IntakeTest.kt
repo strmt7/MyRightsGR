@@ -75,6 +75,12 @@ class IntakeTest {
             assertEquals(id, row.getValue("expected_emergency").jsonPrimitive.boolean, actual.emergencyTriggered)
             assertEquals(id, row.getValue("expected_abstain").jsonPrimitive.boolean, actual.abstained)
             assertTrue(id, ids.containsAll(expected))
+            // The only additional matches in this seed are earlier contact steps.
+            assertEquals(id, expected, ids - actual.earlierContactIds)
+            if (actual.earlierContactIds.isNotEmpty()) {
+                assertEquals(id, "true", facts["prior_company_contact"])
+                assertTrue(id, actual.eligible.first().procedure.id in expected)
+            }
             if (row.getValue("tags").jsonArray.contains(JsonPrimitive("exact"))) {
                 assertEquals(id, expected, ids)
                 val missing = row.getValue("expected_missing_facts").jsonArray.map { it.jsonPrimitive.content }.toSet()
@@ -82,7 +88,8 @@ class IntakeTest {
                 val sector = facts.getValue("sector")
                 val fields = relevantQuestions(sector, catalog, engine)
                 for ((key, value) in facts - "sector") {
-                    assertTrue(id, fields.first { it.key == key }.options.any { it.id == value })
+                    val options = fields.first { it.key == key }.options.map { it.id }.ifEmpty { listOf("true", "false") }
+                    assertTrue(id, value in options)
                 }
             }
             for (route in actual.eligible) {
@@ -112,5 +119,23 @@ class IntakeTest {
             "enoikio" to "lease", "nosokomeio" to "health", "eispraktiki" to "debt")) {
             assertEquals(query, key, suggestions(retriever.search(query), catalog, engine).firstOrNull()?.key)
         }
+    }
+
+    @Test fun changingJurisdictionRemovesInapplicableAnswers() {
+        val state = Intake()
+        state.choose(sectors.first { it.key == "public_admin" })
+        assertFalse(state.isRelevant("public_scope"))
+        state.answer("counterparty_type", "public_authority")
+        state.answer("public_scope", "eu_right")
+        state.answer("court_filed", "false")
+        assertEquals("proc_solvit_eu_public", engine.route(state.facts()).eligible.single().procedure.id)
+        state.answer("public_scope", "gr")
+        assertFalse("court_filed" in state.facts())
+        assertEquals("proc_synigoros_politi", engine.route(state.facts()).eligible.single().procedure.id)
+        state.answer("public_scope", "eu_right")
+        assertTrue(engine.route(state.facts()).abstained)
+        state.answer("counterparty_type", "private_business")
+        assertFalse("public_scope" in state.facts())
+        assertTrue(engine.route(state.facts()).abstained)
     }
 }

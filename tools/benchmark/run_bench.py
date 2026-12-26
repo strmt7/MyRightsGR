@@ -92,6 +92,11 @@ def main() -> int:
     citations = {p["id"]: p["source_ids"] for p in procedures}
     invalid_refs: set[str] = set()
     exact_sets = 0
+    initial_links = [(e["from"], e["to"]) for e in json.loads(
+        (DATA_DIR / "procedures" / "edges.json").read_text(encoding="utf-8")
+    ) if e.get("initial_contact") and e["relation"] == "escalates_to"]
+    earlier_count = 0
+    fact_sets = set()
     total = len(cases)
     emerg_total = 0
     emerg_hits = 0
@@ -106,8 +111,15 @@ def main() -> int:
         out = route_deterministic(c, procedures)
         expected = set(c["expected_procedure_ids"])
         actual = set(out["eligible"])
+        fact_sets.add(json.dumps(c["confirmed_facts"], sort_keys=True))
+        earlier = {a for a, b in initial_links if a in actual and b in actual
+                   and c["confirmed_facts"].get("prior_company_contact") is True}
         if actual == expected:
             exact_sets += 1
+        if earlier:
+            earlier_count += 1
+        if actual - earlier != expected:
+            failures.append({"id": c["id"], "reason": "unexpected_primary_procedure_set"})
         for pid in actual:
             if not citations.get(pid) or not set(citations[pid]).issubset(known):
                 invalid_refs.add(pid)
@@ -161,6 +173,8 @@ def main() -> int:
         if expected_abstain_total
         else 0.0,
         "exact_procedure_sets": exact_sets,
+        "distinct_confirmed_fact_sets": len(fact_sets),
+        "cases_with_earlier_contact": earlier_count,
         "unknown_or_empty_source_references": sorted(invalid_refs),
         "failures_count": len(failures),
         "sample_failures": failures[:10],

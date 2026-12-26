@@ -91,6 +91,13 @@ internal val questions = listOf(
         Choice("private_business", "Επιχείρηση", "Business"),
         Choice("public_authority", "Δημόσια αρχή", "Public authority")
     )),
+    Question("public_scope", "Ποια δημόσια αρχή αφορά η υπόθεση;", "Which public authority is involved?", listOf(
+        Choice("gr", "Ελληνική δημόσια αρχή", "A Greek public authority"),
+        Choice("eu_right", "Αρχή άλλης χώρας της ΕΕ ή του ΕΟΧ και πιθανή παραβίαση δικαιώματος της ΕΕ",
+            "An authority in another EU or EEA country and a possible breach of EU rights"),
+        Choice("other", "Άλλη περίπτωση", "Another situation")
+    )),
+    Question("court_filed", "Έχετε προσφύγει σε δικαστήριο για την υπόθεση;", "Have you taken this matter to court?"),
     Question("contract_channel", "Πού έγινε η αγορά;", "Where did you make the purchase?", listOf(
         Choice("online", "Διαδίκτυο", "Online"), Choice("distance", "Άλλη εξ αποστάσεως αγορά", "Other distance sale"),
         Choice("off_premises", "Εκτός καταστήματος", "Off premises"), Choice("store", "Κατάστημα", "In store")
@@ -133,6 +140,7 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
     back: () -> Unit, next: () -> Unit) {
     val sector = state.sector ?: return
     val fields = remember(sector, catalog) { relevantQuestions(sector.key, catalog, engine) }
+        .filter { field -> state.isRelevant(field.key) }
     val date = state.answers["event_date"].orEmpty()
     val badDate = date.isNotEmpty() && !validDate(date)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -201,11 +209,18 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
             item { Primary(if (greek) "Άμεση βοήθεια · 112" else "Urgent help · 112", onClick = emergency) }
         } else if (result.abstained) {
             item {
+                val missing = questions.filter { it.key in result.missingCriticalFacts && state.isRelevant(it.key) }
                 Panel {
-                    Text(if (greek) "Δεν υπάρχουν αρκετά στοιχεία" else "More information needed", style = fonts.titleLarge)
-                    Text(if (greek) "Ελέγξτε την κατηγορία και τις απαντήσεις σας. Δεν προκύπτει ασφαλής επιλογή."
-                        else "Check your category and answers. No reliable match is available.")
-                    questions.filter { it.key in result.missingCriticalFacts }.forEach { Text("• " + if (greek) it.el else it.en) }
+                    if (missing.isEmpty()) {
+                        Text(if (greek) "Δεν βρέθηκε κατάλληλη διαδικασία" else "No matching procedure", style = fonts.titleLarge)
+                        Text(if (greek) "Ο κατάλογος δεν καλύπτει αυτόν τον συνδυασμό απαντήσεων. Μπορείτε να ελέγξετε την κατηγορία ή να αναζητήσετε φορέα στις Αρχές."
+                            else "These answers are outside the current catalog. Check the category or use the directory to find an authority.")
+                    } else {
+                        Text(if (greek) "Χρειάζονται περισσότερα στοιχεία" else "More information needed", style = fonts.titleLarge)
+                        Text(if (greek) "Απαντήστε αν γνωρίζετε τα παρακάτω." else "Answer these questions if you can.")
+                        missing.forEach { Text("• " + if (greek) it.el else it.en) }
+                    }
+                    Primary(if (greek) "Έλεγχος απαντήσεων" else "Review answers", onClick = back)
                 }
             }
         } else {
@@ -213,14 +228,25 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                 Notice(result.freshnessWarning ?: if (greek) "Δοκιμαστικές πληροφορίες. Εκκρεμεί νομικός έλεγχος. Δεν αποτελούν νομική συμβουλή."
                     else "Preview pending legal review. For information only, without legal advice.")
             }
+            val earlier = result.earlierContactIds
+            val followUps = result.eligible.filter { it.procedure.id in earlier }.flatMap { it.escalatesTo }.toSet()
             items(result.eligible, key = { it.procedure.id }) { match ->
                 val p = match.procedure
                 val authority = match.authority
                 var more by remember { mutableStateOf(false) }
                 Panel {
+                    if (p.id in earlier) {
+                        DetailLine(Icons.Outlined.History,
+                            if (greek) "Αρχική επικοινωνία" else "Earlier contact",
+                            if (greek) "Αναφέρατε ότι επικοινωνήσατε γραπτώς. Ελέγξτε τι κρατήσατε από αυτό το βήμα."
+                            else "You reported writing to the company. Check what you kept from that step.")
+                        HorizontalDivider()
+                    } else if (p.id in followUps) {
+                        Text(if (greek) "Μετά την επικοινωνία σας" else "After your complaint",
+                            style = fonts.titleMedium, color = colors.primary)
+                    }
                     Text(if (greek) authority.nameEl else authority.nameEn, style = fonts.labelMedium, color = colors.primary)
-                    Text(p.id + " · " + match.citedSourceIds.joinToString(), style = fonts.labelSmall, color = colors.onSurfaceVariant)
-                    Text(if (greek) p.titleEl else p.titleEn, style = fonts.titleLarge)
+                    Text(if (greek) p.titleEl else p.titleEn, style = fonts.titleLarge, modifier = Modifier.semantics { heading() })
                     Text(if (greek) p.summaryEl else p.summaryEn, style = fonts.bodyMedium)
                     val information = p.channel.channelType == "information_only"
                     if (information) {
@@ -236,7 +262,11 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                         Text(if (greek) it.noteEl else it.noteEn, style = fonts.labelLarge)
                     }
                     match.warnings.filterNot { it == result.freshnessWarning }.forEach { Notice(it) }
-                    TextButton({ more = !more }, contentPadding = PaddingValues(horizontal = 2.dp)) {
+                    val expandedLabel = if (greek) "Αναπτύχθηκε" else "Expanded"
+                    val collapsedLabel = if (greek) "Σε σύμπτυξη" else "Collapsed"
+                    TextButton({ more = !more }, modifier = Modifier.semantics {
+                        stateDescription = if (more) expandedLabel else collapsedLabel
+                    }, contentPadding = PaddingValues(horizontal = 2.dp)) {
                         Text(if (greek) "Όροι, αποδεικτικά και πηγές" else "Limits, evidence and sources", Modifier.weight(1f, fill = false))
                         Icon(if (more) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
                     }
@@ -245,14 +275,7 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                             if (!information) (if (greek) p.exclusionsEl else p.exclusionsEn).forEach { Text(it, style = fonts.bodyMedium) }
                             Text(if (greek) "Χρήσιμα στοιχεία" else "What to gather", style = fonts.titleSmall)
                             (if (greek) p.evidenceChecklistEl else p.evidenceChecklistEn).forEach { Text("• $it", style = fonts.bodyMedium) }
-                            Text(if (greek) "Πηγές" else "Sources", style = fonts.titleSmall)
-                            Text("v" + catalog.catalogVersion,
-                                style = fonts.labelSmall, color = colors.onSurfaceVariant)
-                            for (id in match.citedSourceIds) catalog.sourceById(id)?.let {
-                                Text(if (greek) it.titleEl else it.titleEn, style = fonts.bodyMedium)
-                                Text(it.legalReference, style = fonts.labelMedium, color = colors.onSurfaceVariant)
-                                Text(it.url, style = fonts.bodySmall, color = colors.primary)
-                            }
+                            References(p, catalog, greek)
                         }
                     }
                     Primary(if (greek) "Νέος φάκελος" else "Create case") { create(match, state.query, facts) }

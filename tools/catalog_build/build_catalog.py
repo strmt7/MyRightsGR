@@ -212,7 +212,7 @@ def make_manifest(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build & validate MyRightsGR catalog.")
-    parser.add_argument("--version", default="2026.12.26.1")
+    parser.add_argument("--version", default="2026.12.26.2")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--sign-key", type=Path, default=None, help="Offline Ed25519 PEM private key path")
     parser.add_argument("--key-id", default="unsigned-draft")

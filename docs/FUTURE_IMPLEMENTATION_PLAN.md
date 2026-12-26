@@ -20,13 +20,21 @@ This remains an alpha. No source, procedure, deadline, license or public filing 
 | Area | Implemented | Further work |
 | --- | --- | --- |
 | Android | Adaptive phone and tablet navigation, localized onboarding, 112 directory, private notes, archive and unsaved change confirmation | Physical phone and tablet trials, TalkBack and switch access, frame timing under controlled load |
-| Catalog | 39 references, 28 directory entries, 61 procedures, 27 links, 40 templates. Added ferries, trains, coaches, packages, leases, hospital rights, banking oversight, geo-blocking, contract terms and debt contacts | Confirm actual jurisdiction, exceptions, time limits, handoff targets and ongoing validity with a qualified Greek reviewer |
+| Catalog | 41 references, 28 directory entries, 61 procedures, 27 links, 40 templates. Added ferries, trains, coaches, packages, leases, hospital rights, banking oversight, geo-blocking, contract terms and debt contacts | Confirm actual jurisdiction, exceptions, time limits, handoff targets and ongoing validity with a qualified Greek reviewer |
 | Search and routing | Local keyword ranking, explicit category and relevant questions. Dates must parse. Source identifiers and exclusions are visible | Review false matches and missing information with domain experts. Read-only guides never use the information publisher as a submission recipient |
 | Case tools | Event journal, receipt linking, alternatives, escalations, conflicts, PDF and redacted-only ZIP export, encrypted backup and restore, explicit deletion | Validate complete workflows on physical devices and with Play entitlements. Avoid overwriting existing cases during restore |
 | Billing | One-time product, current product list API, store-driven pricing and restore | [License tester and internal track exercises](https://developer.android.com/google/play/billing/test) including cancellation, refund, pending, reconnection and purchase acknowledgement without the internet permission |
 | Catalog authenticity | Two-file picker, signed version and digest verification with disposable test keys, rollback checks | Owner-controlled offline key and public verification pin. Import stays unavailable until provisioned |
 | Licensing | Release lock, publisher metadata, SPDX inventory and bundled notices | Decide the Android SDK exceptions, final attribution and test-only JUnit license. See [notices](../licenses/THIRD_PARTY_NOTICES.md) |
-| Testing | Python evaluator and actual Kotlin engine replay the same 292 synthetic scenarios. The evaluator distinguishes exact sets and expected subsets and checks that routed IDs have known source references | Investigate additional eligible results. Collect at least 2,000 independently reviewed multilingual, ambiguous, noisy and adversarial examples before claiming the plan’s qualification target |
+| Testing | Python evaluator and actual Kotlin engine replay the same 302 synthetic scenarios. The evaluator distinguishes exact sets and expected subsets and checks that routed IDs have known source references | Keep testing the separation of earlier contacts from follow-up options. Collect at least 2,000 independently reviewed multilingual, ambiguous, noisy and adversarial examples before claiming the plan’s qualification target |
+
+### Reading the seed results
+
+The 302 examples contain only 82 distinct confirmed fact sets. Several inputs differ by wording or a suffix. The reported coverage and Wilson interval describe this synthetic file only. Neither measures real-world accuracy. Use the independent review target below for qualification.
+
+The 26 December second revision treats four earlier public administration examples and two SOLVIT examples as missing jurisdiction facts. The inputs were preserved. Ten additional examples separate Greek administration, another EU or EEA authority and a possible EU rights issue, prior court action, unsupported situations and unknown details. See [the European Commission's SOLVIT explanation](https://ec.europa.eu/solvit/what-is-solvit/index_el.htm). The new questions are draft safeguards and do not establish jurisdiction.
+
+In 40 examples the full procedure set includes an earlier contact step. Only a confirmed prior contact and a matching follow-up connected by an explicitly marked edge can move that step below the follow-up. Both remain visible. In the other 262 examples the full set matches the expected set. The Python and Kotlin checks fail on an unexpected primary option. Recheck the reasoning with domain experts.
 
 ### Catalog review
 
@@ -42,7 +50,7 @@ Check each linked source and each actual contact before review. Resolve old broa
    - Profile on physical **4 / 6 / 8 / 12 GB RAM** Android devices following [tests/device/DEVICE_PROFILING_PROTOCOL.md](../tests/device/DEVICE_PROFILING_PROTOCOL.md) (cold/warm start, peak RSS, TTFT, p50/p95 latency, tokens/s, thermal throttling, 20–30 consecutive cases, 0 OOM).
    - Keep `deterministic_fallback` always available; enforce `CitationValidator` and strict `AI_EXTRACTED_UNCONFIRMED` vs `USER_CONFIRMED` separation.
 10. **Expand GreekRightsBench & Red-Team Suite**
-    - Expand [tests/golden/golden_cases.json](../tests/golden/golden_cases.json) from 292 synthetic cases to **≥2,000 stratified, independently reviewed scenarios** (EL, EN, Greeklish, typos, ambiguous jurisdiction, OCR noise, deadline edge cases, conflicts).
+    - Expand [tests/golden/golden_cases.json](../tests/golden/golden_cases.json) from 302 synthetic cases to **≥2,000 stratified, independently reviewed scenarios** (EL, EN, Greeklish, typos, ambiguous jurisdiction, OCR noise, deadline edge cases, conflicts).
     - Add AI red-team fixtures (prompt injection inside PDFs, spoofed recipient instructions, fake statutory citations, sensitive third-party PII).
 
 ### Phase 4 — Legal Review, Security Signing & Google Play Launch (P3)
@@ -63,6 +71,7 @@ Check each linked source and each actual contact before review. Resolve old broa
 ```powershell
 python tools/catalog_build/build_catalog.py --verify-only
 python tools/ingest/check_sources.py
+python tests/golden/generate_seed_cases.py --check
 python tools/benchmark/run_bench.py
 python tools/compliance/generate_sbom.py
 python tools/compliance/generate_sbom.py --check

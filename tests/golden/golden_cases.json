@@ -4826,12 +4826,14 @@
     "expected_categories": [
       "public_admin"
     ],
-    "expected_procedure_ids": [
-      "proc_synigoros_politi"
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "public_scope",
+      "court_filed",
+      "desired_outcome"
     ],
-    "expected_missing_facts": [],
-    "expected_abstain": false,
-    "notes": "",
+    "expected_abstain": true,
+    "notes": "Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
     "tags": [
       "public_admin",
       "el"
@@ -4851,12 +4853,14 @@
     "expected_categories": [
       "public_admin"
     ],
-    "expected_procedure_ids": [
-      "proc_synigoros_politi"
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "public_scope",
+      "court_filed",
+      "desired_outcome"
     ],
-    "expected_missing_facts": [],
-    "expected_abstain": false,
-    "notes": "",
+    "expected_abstain": true,
+    "notes": "Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
     "tags": [
       "public_admin",
       "en"
@@ -4876,12 +4880,14 @@
     "expected_categories": [
       "public_admin"
     ],
-    "expected_procedure_ids": [
-      "proc_synigoros_politi"
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "public_scope",
+      "court_filed",
+      "desired_outcome"
     ],
-    "expected_missing_facts": [],
-    "expected_abstain": false,
-    "notes": "",
+    "expected_abstain": true,
+    "notes": "Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
     "tags": [
       "public_admin",
       "el"
@@ -4901,12 +4907,14 @@
     "expected_categories": [
       "public_admin"
     ],
-    "expected_procedure_ids": [
-      "proc_synigoros_politi"
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "public_scope",
+      "court_filed",
+      "desired_outcome"
     ],
-    "expected_missing_facts": [],
-    "expected_abstain": false,
-    "notes": "",
+    "expected_abstain": true,
+    "notes": "Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
     "tags": [
       "public_admin",
       "en"
@@ -5272,12 +5280,14 @@
       "public_admin",
       "eu_cross_border"
     ],
-    "expected_procedure_ids": [
-      "proc_solvit_eu_public"
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "public_scope",
+      "court_filed",
+      "desired_outcome"
     ],
-    "expected_missing_facts": [],
-    "expected_abstain": false,
-    "notes": "",
+    "expected_abstain": true,
+    "notes": "Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
     "tags": [
       "solvit",
       "en"
@@ -5299,12 +5309,14 @@
       "public_admin",
       "eu_cross_border"
     ],
-    "expected_procedure_ids": [
-      "proc_solvit_eu_public"
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "public_scope",
+      "court_filed",
+      "desired_outcome"
     ],
-    "expected_missing_facts": [],
-    "expected_abstain": false,
-    "notes": "",
+    "expected_abstain": true,
+    "notes": "Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
     "tags": [
       "solvit",
       "en"
@@ -7342,6 +7354,258 @@
     "tags": [
       "bank_supervision",
       "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0293",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Ο δήμος στην Ελλάδα καθυστερεί να απαντήσει.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "desired_outcome": "individual_redress"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0294",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Ζητώ έλεγχο για παρατυπία σε ελληνική δημόσια υπηρεσία.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi",
+      "proc_aead_transparency"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0295",
+    "family": "public_admin",
+    "language": "en",
+    "input_text": "I need help with a public service in Greece.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi"
+    ],
+    "expected_missing_facts": [
+      "desired_outcome"
+    ],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0296",
+    "family": "public_admin",
+    "language": "en",
+    "input_text": "A public authority in another EU country denied recognition of a diploma. No court case.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "eu_right",
+      "court_filed": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_solvit_eu_public"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0297",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Διασυνοριακή διαφορά με δημόσια υπηρεσία της ΕΕ. Έχει γίνει προσφυγή στο δικαστήριο.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "eu_right",
+      "court_filed": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0298",
+    "family": "public_admin",
+    "language": "greeklish",
+    "input_text": "Arxi allis xoras tis EE. Den ksero an exei ginei prosfygi.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "eu_right"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "court_filed"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0299",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Αρχή εκτός Ευρώπης.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "other"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0300",
+    "family": "public_admin",
+    "language": "en",
+    "input_text": "Purchase from a private business, despite selecting public services.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "private_business"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0301",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Δεν ξέρω ποια δημόσια αρχή είναι αρμόδια.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "public_scope",
+      "court_filed",
+      "desired_outcome"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0302",
+    "family": "public_admin",
+    "language": "greeklish",
+    "input_text": "Dikaioma tis EE se alli xora, den piga se dikastirio.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "eu_right",
+      "court_filed": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_solvit_eu_public"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
       "exact"
     ],
     "review_status": "synthetic_seed"

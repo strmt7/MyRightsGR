@@ -100,8 +100,21 @@ internal class Intake {
         stage = if (stage == Stage.Results) Stage.Details else Stage.Start
     }
 
+    fun isRelevant(key: String): Boolean {
+        if (sector?.key != "public_admin" || key == "counterparty_type") return true
+        if (answers["counterparty_type"] != "public_authority") return false
+        return when (key) {
+            "court_filed" -> answers["public_scope"] == "eu_right"
+            "desired_outcome" -> answers["public_scope"] == "gr"
+            else -> true
+        }
+    }
+
     fun answer(key: String, value: String?) {
         if (value.isNullOrBlank()) answers.remove(key) else answers[key] = value
+        if (sector?.key == "public_admin") {
+            answers.keys.filterNot(::isRelevant).forEach(answers::remove)
+        }
     }
 
     fun facts(): Map<String, String> = buildMap {

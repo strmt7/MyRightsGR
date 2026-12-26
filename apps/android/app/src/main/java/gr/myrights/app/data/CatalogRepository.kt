@@ -5,6 +5,8 @@ import com.google.crypto.tink.subtle.Ed25519Verify
 import gr.myrights.app.BuildConfig
 import gr.myrights.app.security.VaultStore
 import gr.myrights.domain.CatalogManifest
+import gr.myrights.domain.SourceRecord
+import java.net.URI
 import gr.myrights.domain.CatalogPackage
 import gr.myrights.rules.CatalogFreshnessGuard
 import kotlinx.serialization.json.Json
@@ -23,6 +25,15 @@ internal object CatalogVerifier {
         val fields = value.split('.')
         require(fields.size == 4 && fields.all { it.matches(Regex("[0-9]{1,9}")) })
         return fields.map { it.toInt() }
+    }
+
+    // A reference can open only the exact, packaged reading link for this ID.
+    // Imported replacements stay text-only until the destination ships with the app.
+    fun readingLink(source: SourceRecord, bundled: CatalogPackage): URI? {
+        if (bundled.sourceById(source.id)?.url != source.url) return null
+        return runCatching { URI(source.url) }.getOrNull()?.takeIf {
+            it.scheme == "https" && !it.host.isNullOrBlank() && it.userInfo == null && it.port == -1
+        }
     }
 
     fun newer(candidate: String, current: String): Boolean {
@@ -99,6 +110,8 @@ class CatalogRepository(private val context: Context) {
             }
         }.getOrElse { bundled }
     }
+
+    internal fun readingLink(source: SourceRecord) = CatalogVerifier.readingLink(source, bundled.first)
 
     fun loadActiveCatalog(): CatalogPackage = current().first
     fun loadActiveManifest(): CatalogManifest = current().second

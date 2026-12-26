@@ -1005,8 +1005,8 @@
     },
     "lawyer_recommended": true,
     "template_id": "tpl_labour_dispute_summary",
-    "source_ids": ["src_hli"],
-    "version": "1.0.0",
+    "source_ids": ["src_hli", "src_hli_dispute"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24"
@@ -1045,8 +1045,8 @@
     },
     "lawyer_recommended": false,
     "template_id": null,
-    "source_ids": ["src_hli"],
-    "version": "1.0.0",
+    "source_ids": ["src_hli", "src_hli_anonymous"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24"
@@ -1064,7 +1064,8 @@
     "keywords": ["δημοσιο", "υπηρεσια", "δημος", "κακοδιοικηση", "καθυστερηση δημοσιου", "συνηγορος του πολιτη", "διακρισεις", "greek ombudsman", "public authority", "municipality", "maladministration", "discrimination", "dimosio"],
     "predicates": [
       { "fact_key": "sector", "op": "in", "value": ["public_admin", "discrimination"], "critical": true },
-      { "fact_key": "counterparty_type", "op": "equals", "value": "public_authority", "critical": true }
+      { "fact_key": "counterparty_type", "op": "equals", "value": "public_authority", "critical": true },
+      { "fact_key": "public_scope", "op": "equals", "value": "gr", "critical": true }
     ],
     "exclusions_el": [
       "Δεν επιλύει ιδιωτικές διαφορές με επιχειρήσεις (εκτός ειδικών θεμάτων διακρίσεων/παιδιού).",
@@ -1101,7 +1102,7 @@
     "lawyer_recommended": false,
     "template_id": "tpl_public_authority_petition",
     "source_ids": ["src_synigoros_politi"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24"
@@ -1119,6 +1120,8 @@
     "keywords": ["εαδ", "διαφανεια", "διαφθορα", "ακεραιοτητα", "δημοσιο ελεγχος", "transparency", "corruption", "nta", "aead"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "public_admin", "critical": true },
+      { "fact_key": "counterparty_type", "op": "equals", "value": "public_authority", "critical": true },
+      { "fact_key": "public_scope", "op": "equals", "value": "gr", "critical": true },
       { "fact_key": "desired_outcome", "op": "in", "value": ["supervisory_report", "inspection"], "critical": true }
     ],
     "exclusions_el": ["Δεν υποκαθιστά την ατομική διοικητική προσφυγή ή ποινική μήνυση."],
@@ -1141,7 +1144,7 @@
     "lawyer_recommended": false,
     "template_id": null,
     "source_ids": ["src_aead"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24"
@@ -1375,7 +1378,9 @@
     "keywords": ["solvit", "ενωσιακο δικαιο", "δημοσια αρχη ευρωπη", "διασυνοριακο δημοσιο", "eu rights", "solvit greece", "diploma recognition"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "public_admin", "critical": true },
-      { "fact_key": "cross_border_eu", "op": "equals", "value": true, "critical": true }
+      { "fact_key": "counterparty_type", "op": "equals", "value": "public_authority", "critical": true },
+      { "fact_key": "public_scope", "op": "equals", "value": "eu_right", "critical": true },
+      { "fact_key": "court_filed", "op": "equals", "value": false, "critical": true }
     ],
     "exclusions_el": ["Δεν εξετάζει ιδιωτικές καταναλωτικές διαφορές (εκεί χρησιμοποιείται το ECC Greece)."],
     "exclusions_en": ["Does not handle consumer-to-business disputes (use ECC Greece instead)."],
@@ -1397,7 +1402,7 @@
     "lawyer_recommended": false,
     "template_id": null,
     "source_ids": ["src_solvit"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24"

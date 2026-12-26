@@ -28,6 +28,8 @@ jobs:
         run: python tools/catalog_build/test_signing.py
       - name: Verify primary source hygiene
         run: python tools/ingest/check_sources.py
+      - name: Verify the synthetic examples are reproducible
+        run: python tests/golden/generate_seed_cases.py --check
       - name: Run GreekRightsBench seed benchmark
         run: python tools/benchmark/run_bench.py
       - name: Check that the benchmark report is reproducible

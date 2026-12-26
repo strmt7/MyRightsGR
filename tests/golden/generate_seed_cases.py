@@ -282,7 +282,10 @@ def build_cases() -> list[dict]:
             "el" if i % 2 == 0 else "en",
             f"Καθυστέρηση από δημόσια υπηρεσία/δήμο #{i}",
             {"sector": "public_admin", "counterparty_type": "public_authority"},
-            ["proc_synigoros_politi"],
+            [],
+            missing=["public_scope", "court_filed", "desired_outcome"],
+            abstain=True,
+            notes="Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
             cats=["public_admin"],
         )
     for i in range(4):
@@ -328,7 +331,10 @@ def build_cases() -> list[dict]:
             "en",
             f"Foreign EU public authority refused diploma recognition #{i}",
             {"sector": "public_admin", "cross_border_eu": True, "counterparty_type": "public_authority"},
-            ["proc_solvit_eu_public"],
+            [],
+            missing=["public_scope", "court_filed", "desired_outcome"],
+            abstain=True,
+            notes="Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
             cats=["public_admin", "eu_cross_border"],
         )
     for i in range(2):
@@ -383,13 +389,119 @@ def build_cases() -> list[dict]:
             abstain=True,
         )
 
+    # Bilingual guides use independent expected identifiers, never the active catalog.
+    guides = [
+        ('ferry', 'cancel', 'proc_ferry_cancel', 'Ματαίωση δρομολογίου', 'Cancelled sailing'),
+        ('ferry', 'departure', 'proc_ferry_departure', 'Καθυστέρηση αναχώρησης', 'Departure delay'),
+        ('ferry', 'arrival', 'proc_ferry_arrival', 'Καθυστερημένη άφιξη', 'Late ferry arrival'),
+        ('rail', 'cancel', 'proc_rail_cancel', 'Ακύρωση τρένου', 'Train cancellation'),
+        ('rail', 'delay', 'proc_rail_delay', 'Καθυστέρηση τρένου', 'Train delay'),
+        ('rail', 'connection', 'proc_rail_connection', 'Χαμένη ανταπόκριση', 'Missed train connection'),
+        ('bus', 'cancel', 'proc_bus_cancel', 'Ματαίωση λεωφορείου', 'Cancelled coach'),
+        ('bus', 'delay', 'proc_bus_delay', 'Αναμονή στον σταθμό', 'Delay at the terminal'),
+        ('bus', 'early', 'proc_bus_early', 'Πρόωρη αναχώρηση', 'Early departure'),
+        ('tour', 'info', 'proc_tour_info', 'Ασαφής προσφορά πακέτου', 'Unclear package offer'),
+        ('tour', 'change', 'proc_tour_change', 'Αλλαγή τιμής ή όρων πακέτου', 'Package price or terms changed'),
+        ('tour', 'service', 'proc_tour_service', 'Παροχή που έλειπε στο ταξίδι', 'Missing package service'),
+        ('lease', 'defect', 'proc_lease_defect', 'Ελάττωμα στο μίσθιο', 'Defect in rented property'),
+        ('lease', 'return', 'proc_lease_return', 'Παράδοση μισθίου', 'Returning the property'),
+        ('lease', 'deposit', 'proc_lease_deposit', 'Επιστροφή εγγύησης', 'Return of rental deposit'),
+        ('health', 'complaint', 'proc_health_complaint', 'Παράπονο για νοσοκομείο', 'Hospital complaint'),
+        ('health', 'guidance', 'proc_health_guidance', 'Ενημέρωση ασθενούς', 'Patient rights information'),
+        ('health', 'access', 'proc_health_access', 'Πρόσβαση χωρίς ασφάλιση', 'Access without insurance'),
+        ('terms', 'renew', 'proc_terms_renew', 'Αυτόματη ανανέωση', 'Automatic renewal'),
+        ('terms', 'penalty', 'proc_terms_penalty', 'Υψηλή χρέωση ακύρωσης', 'High cancellation charge'),
+        ('terms', 'unilateral', 'proc_terms_unilateral', 'Μονομερής αλλαγή όρων', 'Unilateral change'),
+        ('geo', 'redirect', 'proc_geo_redirect', 'Ανακατεύθυνση ιστοσελίδας', 'Website redirection'),
+        ('geo', 'payment', 'proc_geo_payment', 'Απόρριψη μέσου πληρωμής', 'Payment method rejected'),
+        ('geo', 'pickup', 'proc_geo_pickup', 'Άρνηση τοπικής παραλαβής', 'Local collection refused'),
+        ('debt', 'frequency', 'proc_debt_frequency', 'Επαναλαμβανόμενες κλήσεις', 'Repeated debt calls'),
+        ('debt', 'third', 'proc_debt_third', 'Γνωστοποίηση σε τρίτο', 'Disclosure to another person'),
+        ('debt', 'hidden', 'proc_debt_hidden', 'Κλήση με απόκρυψη', 'Withheld caller ID'),
+        ('bank_supervision', 'report', 'proc_bank_report', 'Εποπτική αναφορά', 'Supervisory report'),
+        ('bank_supervision', 'mediation', 'proc_bank_mediation', 'Ατομική τραπεζική διαφορά', 'Individual banking dispute'),
+    ]
+    for family, choice, expected, el, en in guides:
+        for language, text in (("el", el), ("en", en)):
+            add(family, language, text, {"sector": family, family + "_issue": choice},
+                [expected], cats=[family], tags=[family, language, "exact"])
+
+    for family, text in [
+        ('ferry', 'Πλοία'),
+        ('rail', 'Τρένα'),
+        ('bus', 'Λεωφορεία'),
+        ('tour', 'Ταξιδιωτικά πακέτα'),
+        ('lease', 'Ενοίκιο'),
+        ('health', 'Υγεία'),
+        ('terms', 'Συμβάσεις'),
+        ('geo', 'Αγορές στην ΕΕ'),
+        ('debt', 'Οχλήσεις'),
+        ('bank_supervision', 'Εποπτεία τραπεζών'),
+    ]:
+        add(family, "el", text, {"sector": family}, [], missing=[family + "_issue"],
+            abstain=True, tags=[family, "unknown", "exact"])
+
+    # Jurisdiction, court history and unknown facts are separate concerns.
+    add("public_admin", "el", "Ο δήμος στην Ελλάδα καθυστερεί να απαντήσει.",
+        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'gr', 'desired_outcome': 'individual_redress'},
+        ['proc_synigoros_politi'], missing=[], abstain=False,
+        cats=['public_admin'], tags=["public_admin", "exact"])
+    add("public_admin", "el", "Ζητώ έλεγχο για παρατυπία σε ελληνική δημόσια υπηρεσία.",
+        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'gr', 'desired_outcome': 'supervisory_report'},
+        ['proc_synigoros_politi', 'proc_aead_transparency'], missing=[], abstain=False,
+        cats=['public_admin'], tags=["public_admin", "exact"])
+    add("public_admin", "en", "I need help with a public service in Greece.",
+        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'gr'},
+        ['proc_synigoros_politi'], missing=['desired_outcome'], abstain=False,
+        cats=['public_admin'], tags=["public_admin", "exact"])
+    add("public_admin", "en", "A public authority in another EU country denied recognition of a diploma. No court case.",
+        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'eu_right', 'court_filed': False},
+        ['proc_solvit_eu_public'], missing=[], abstain=False,
+        cats=['public_admin'], tags=["public_admin", "exact"])
+    add("public_admin", "el", "Διασυνοριακή διαφορά με δημόσια υπηρεσία της ΕΕ. Έχει γίνει προσφυγή στο δικαστήριο.",
+        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'eu_right', 'court_filed': True},
+        [], missing=[], abstain=True,
+        cats=[], tags=["public_admin", "exact"])
+    add("public_admin", "greeklish", "Arxi allis xoras tis EE. Den ksero an exei ginei prosfygi.",
+        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'eu_right'},
+        [], missing=['court_filed'], abstain=True,
+        cats=[], tags=["public_admin", "exact"])
+    add("public_admin", "el", "Αρχή εκτός Ευρώπης.",
+        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'other'},
+        [], missing=[], abstain=True,
+        cats=[], tags=["public_admin", "exact"])
+    add("public_admin", "en", "Purchase from a private business, despite selecting public services.",
+        {'sector': 'public_admin', 'counterparty_type': 'private_business'},
+        [], missing=[], abstain=True,
+        cats=[], tags=["public_admin", "exact"])
+    add("public_admin", "el", "Δεν ξέρω ποια δημόσια αρχή είναι αρμόδια.",
+        {'sector': 'public_admin', 'counterparty_type': 'public_authority'},
+        [], missing=['public_scope', 'court_filed', 'desired_outcome'], abstain=True,
+        cats=[], tags=["public_admin", "exact"])
+    add("public_admin", "greeklish", "Dikaioma tis EE se alli xora, den piga se dikastirio.",
+        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'eu_right', 'court_filed': False},
+        ['proc_solvit_eu_public'], missing=[], abstain=False,
+        cats=['public_admin'], tags=["public_admin", "exact"])
     return cases
 
 
 def main() -> int:
     cases = build_cases()
+    if sys.argv[1:] == ["--check"]:
+        if json.loads(OUT_PATH.read_text(encoding="utf-8")) != cases:
+            print("Golden cases differ from the seed generator.")
+            return 1
+        print(f"Verified {len(cases)} synthetic examples.")
+        return 0
+    if sys.argv[1:]:
+        raise SystemExit("Expected no arguments or --check")
+    if OUT_PATH.exists() and any(
+        case.get("review_status") != "synthetic_seed"
+        for case in json.loads(OUT_PATH.read_text(encoding="utf-8"))
+    ):
+        raise SystemExit("Refusing to overwrite reviewed cases.")
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(cases, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUT_PATH.write_text(json.dumps(cases, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Generated {len(cases)} golden seed scenarios in {OUT_PATH}")
     return 0
 

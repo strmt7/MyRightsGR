@@ -28,7 +28,8 @@ data class RoutingResult(
     val abstained: Boolean,
     val catalogFresh: Boolean,
     val catalogVersion: String,
-    val freshnessWarning: String? = null
+    val freshnessWarning: String? = null,
+    val earlierContactIds: Set<String> = emptySet()
 )
 
 data class DeadlineCalculation(
@@ -281,7 +282,14 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
             missingCritical.add("sector")
         }
 
-        val sorted = eligible.sortedByDescending { it.score }
+        // Preserve the full result set. A prior contact answer changes presentation
+        // only when the corresponding follow-up also matched on confirmed facts.
+        val ids = eligible.mapTo(hashSetOf()) { it.procedure.id }
+        val earlier = if (confirmedFacts["prior_company_contact"] == "true") {
+            catalog.edges.filter { it.initialContact && it.relation == EdgeRelation.escalates_to &&
+                it.from in ids && it.to in ids }.mapTo(linkedSetOf()) { it.from }
+        } else emptySet()
+        val sorted = eligible.sortedWith(compareBy<RouteMatch> { it.procedure.id in earlier }.thenByDescending { it.score })
         return RoutingResult(
             emergencyTriggered = false,
             eligible = sorted,
@@ -290,7 +298,8 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
             abstained = sorted.isEmpty(),
             catalogFresh = fresh,
             catalogVersion = catalog.catalogVersion,
-            freshnessWarning = freshnessWarning
+            freshnessWarning = freshnessWarning,
+            earlierContactIds = earlier
         )
     }
 

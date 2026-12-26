@@ -103,7 +103,8 @@ data class GraphEdge(
     val from: String,
     val to: String,
     val relation: EdgeRelation,
-    val note: String = ""
+    val note: String = "",
+    @SerialName("initial_contact") val initialContact: Boolean = false
 )
 
 @Serializable

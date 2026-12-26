@@ -4,8 +4,8 @@
 - [x] Monorepo layout mirroring PDF B/17 (no `services/api`)
 - [x] Proprietary `LICENSE`, bilingual EULAs, `license-policy.json`, `THIRD_PARTY_NOTICES.md`
 - [x] Zero-leak / zero-cost / license compliance script (`tools/compliance/check_all.py`)
-- [x] Validated catalog structure with 28 directory entries, 61 draft procedures, 39 references and 40 bilingual templates
-- [x] Deterministic Rights Graph engine + golden test suite (292 synthetic scenarios)
+- [x] Validated catalog structure with 28 directory entries, 61 draft procedures, 41 references and 40 bilingual templates
+- [x] Deterministic Rights Graph engine + golden test suite (302 synthetic scenarios)
 - [ ] Owner switches GitHub repo to **Private**
 - [ ] Owner confirms ADR-001 (Native Android Kotlin/Compose) and `applicationId`
 
@@ -27,7 +27,7 @@
 
 ## P2 — Optional Local AI (Deferred Post-v1.0)
 - [ ] Physical Android profiling on 4 / 6 / 8 / 12 GB RAM devices (`tests/device/`)
-- [ ] Expand `tests/golden/` from 292 synthetic cases to ≥2,000 lawyer-reviewed cases
+- [ ] Expand `tests/golden/` from 302 synthetic cases to ≥2,000 lawyer-reviewed cases
 - [ ] AI red-team test suite (PDF injection, fake citations, recipient spoofing)
 
 ## P3 — Production Launch

@@ -38,4 +38,14 @@ class CatalogVerifierTest {
         assertThrows(Exception::class.java) { check(signed, bytes.clone().also { it[1] = 0 }) }
         assertThrows(Exception::class.java) { check(sign(manifest.copy(catalogVersion = "2026.12.24.2"))) }
     }
+
+    @Test fun onlyUnchangedPackagedReferencesOpen() {
+        val catalog = CatalogVerifier.json.decodeFromString<gr.myrights.domain.CatalogPackage>(
+            File("src/main/assets/catalog.json").readText())
+        for (source in catalog.sources) {
+            assertEquals(source.id, source.url, CatalogVerifier.readingLink(source, catalog)?.toASCIIString())
+            assertNull(CatalogVerifier.readingLink(source.copy(url = source.url + "different"), catalog))
+            assertNull(CatalogVerifier.readingLink(source.copy(id = "unknown"), catalog))
+        }
+    }
 }
