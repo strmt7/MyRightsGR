@@ -1,0 +1,234 @@
+package gr.myrights.app.ui
+
+import androidx.compose.animation.*
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import gr.myrights.app.ui.theme.Glass
+import gr.myrights.app.ui.theme.Pine
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import gr.myrights.app.BuildConfig
+import gr.myrights.app.MyRightsApplication
+import gr.myrights.app.R
+import gr.myrights.app.billing.PlayBillingManager
+import gr.myrights.domain.*
+import gr.myrights.retrieval.GreekTextNormalizer
+
+internal fun CaseState.display(el: Boolean) = when (this) {
+    CaseState.DRAFT -> if (el) "Πρόχειρο" else "Draft"
+    CaseState.NEEDS_INFO -> if (el) "Ελλιπή στοιχεία" else "Needs details"
+    CaseState.READY -> if (el) "Έτοιμο" else "Ready"
+    CaseState.APPROVED -> if (el) "Εγκρίθηκε" else "Approved"
+    CaseState.HANDOFF -> if (el) "Σε μετάβαση" else "Handoff"
+    CaseState.CONFIRMED -> if (el) "Επιβεβαιώθηκε" else "Confirmed"
+    CaseState.UNKNOWN -> if (el) "Άγνωστη έκβαση" else "Outcome unknown"
+    CaseState.FAILED -> if (el) "Αποτυχία" else "Failed"
+    CaseState.ACKNOWLEDGED -> if (el) "Παραλήφθηκε" else "Acknowledged"
+    CaseState.CLOSED -> if (el) "Κλειστό" else "Closed"
+}
+
+@Composable
+internal fun CasesTab(
+    cases: List<CaseRecord>, catalog: CatalogPackage, isGreek: Boolean, isPro: Boolean,
+    onSelectCase: (CaseRecord) -> Unit, onStart: () -> Unit, onUpgrade: () -> Unit
+) {
+    val active = cases.count { it.state != CaseState.CLOSED }
+    val max = PlayBillingManager.FREE_MAX_ACTIVE_CASES
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        item { Heading(if (isGreek) "Οι φάκελοί μου" else "My cases") }
+        if (!isPro) item {
+            Surface(onClick = onUpgrade, shape = MaterialTheme.shapes.medium) {
+                Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Token(Icons.Outlined.Folder)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(if (isGreek) "$active από $max ενεργοί" else "$active of $max active", style = fonts.labelLarge)
+                        LinearProgressIndicator(progress = { active.toFloat() / max }, modifier = Modifier.fillMaxWidth())
+                    }
+                    Text("Pro", style = fonts.titleSmall, color = colors.primary)
+                    Icon(Icons.Outlined.ChevronRight, null, tint = colors.primary)
+                }
+            }
+        }
+        if (cases.isEmpty()) item {
+            Panel {
+                Illustration(folder = true)
+                Text(if (isGreek) "Εδώ θα βρείτε τις υποθέσεις σας" else "Your cases will appear here",
+                    Modifier.fillMaxWidth(), style = fonts.titleLarge, textAlign = TextAlign.Center)
+                Text(if (isGreek) "Επιλέξτε κατηγορία στην αρχική και ανοίξτε φάκελο από τα αποτελέσματα."
+                    else "Choose a category on Home and create a case from the results.",
+                    Modifier.fillMaxWidth(), style = fonts.bodyMedium, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
+                Primary(if (isGreek) "Έναρξη ελέγχου" else "Start a check", onClick = onStart)
+            }
+        }
+        items(cases, key = { it.id }) { record ->
+            val authority = catalog.authorityById(record.authorityId)
+            val procedure = catalog.procedureById(record.procedureId)?.takeIf { catalog.catalogVersion == record.catalogVersion }
+            Surface(onClick = { onSelectCase(record) }, shape = MaterialTheme.shapes.large) {
+                Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(record.state.display(isGreek), Modifier.weight(1f), style = fonts.labelLarge, color = colors.primary)
+                        Icon(Icons.Outlined.ChevronRight, null)
+                    }
+                    Text(procedure?.let { if (isGreek) it.titleEl else it.titleEn } ?: record.title, style = fonts.titleMedium)
+                    Text(authority?.let { if (isGreek) it.nameEl else it.nameEn } ?: record.authorityId,
+                        style = fonts.bodyMedium, color = colors.onSurfaceVariant)
+                    Text(record.updatedAtIso.take(10) + "   ·   " +
+                        (if (isGreek) "Συνημμένα" else "Attachments") + "  " + record.evidence.size,
+                        style = fonts.labelSmall, color = colors.onSurfaceVariant)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Session) {
+    val context = LocalContext.current
+    var filter by session::filter
+    val entries = remember(catalog) {
+        catalog.authorities.associateWith { GreekTextNormalizer.normalize(it.nameEl + " " + it.nameEn + " " + it.officialDomain) }
+    }
+    val shown = remember(filter, entries) {
+        val words = GreekTextNormalizer.normalize(filter).split(" ")
+        entries.filterValues { text -> words.all { it in text } }.keys.toList()
+    }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        item {
+            Heading(if (greek) "Αρχές και φορείς" else "Directory")
+            Spacer(Modifier.height(18.dp))
+            OutlinedTextField(filter, { filter = it.take(160) }, Modifier.fillMaxWidth(), singleLine = true,
+                leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                label = { Text(if (greek) "Όνομα ή ιστότοπος" else "Name or website") },
+                trailingIcon = if (filter.isEmpty()) null else {
+                    { IconButton({ filter = "" }) { Icon(Icons.Outlined.Close, if (greek) "Καθαρισμός" else "Clear") } }
+                }, shape = MaterialTheme.shapes.medium)
+            Text(if (greek) "Αποτελέσματα · ${shown.size}" else "Results · ${shown.size}",
+                Modifier.padding(top = 18.dp, bottom = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                style = fonts.labelMedium, color = colors.onSurfaceVariant)
+        }
+        if (shown.isEmpty()) item {
+            Panel { DetailLine(Icons.Outlined.SearchOff, if (greek) "Δεν βρέθηκε φορέας" else "No matches",
+                if (greek) "Δοκιμάστε άλλη λέξη ή μέρος του ονόματος." else "Try part of a name or a different word.") }
+        }
+        items(shown, key = { it.id }) { authority ->
+            var open by remember { mutableStateOf(false) }
+            val stateLabel = if (open) (if (greek) "Ανοιχτό" else "Expanded") else if (greek) "Κλειστό" else "Collapsed"
+            Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
+                Column {
+                    Row(Modifier.fillMaxWidth().semantics { stateDescription = stateLabel }.clickable { open = !open }
+                        .padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Token(if (authority.id == "emergency_112") Icons.Outlined.Call else Icons.Outlined.AccountBalance)
+                        Column(Modifier.weight(1f)) {
+                            Text(if (greek) authority.nameEl else authority.nameEn, style = fonts.titleSmall)
+                            Text(authority.officialDomain, style = fonts.bodySmall, color = colors.primary)
+                        }
+                        Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
+                    }
+                    AnimatedVisibility(open) {
+                        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            if (authority.requiresTaxisnet) Text(if (greek) "Σύνδεση με Taxisnet" else "Taxisnet sign-in")
+                            if (authority.allowsAnonymous) Text(if (greek) "Δυνατότητα ανώνυμης αναφοράς" else "Anonymous reporting available")
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilledTonalButton({ openVerifiedUrl(context, authority.officialUrl, authority) }) {
+                                    Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(18.dp))
+                                    Spacer(Modifier.width(6.dp))
+                                    Text(if (greek) "Ιστότοπος" else "Website")
+                                }
+                                authority.hotline?.let { number -> TextButton({ openDialer(context, number) }) { Text(number) } }
+                            }
+                            Spacer(Modifier.height(6.dp))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun SettingsTab(
+    app: MyRightsApplication, catalog: CatalogPackage, isGreek: Boolean, isPro: Boolean,
+    onFlagSecureChanged: (Boolean) -> Unit, onLanguageChanged: (String) -> Unit, onOpenPro: () -> Unit,
+    onCatalogUpdated: (CatalogPackage) -> Unit, onRestore: (List<CaseRecord>) -> Unit, onDeleteAllData: () -> Unit
+) {
+    val context = LocalContext.current
+    var flagSecure by remember { mutableStateOf(app.vaultStore.isFlagSecureEnabled()) }
+    var showLicenses by remember { mutableStateOf(false) }
+    var confirmErase by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
+        verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Heading(if (isGreek) "Ρυθμίσεις" else "Settings")
+        ProBanner(isGreek, isPro, onOpenPro)
+        Panel {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Token(Icons.Outlined.Language)
+                Text(if (isGreek) "Γλώσσα" else "Language", Modifier.weight(1f), style = fonts.titleMedium)
+                TextButton({ onLanguageChanged(if (isGreek) "en" else "el") }) { Text(if (isGreek) "English" else "Ελληνικά") }
+            }
+            HorizontalDivider()
+            Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Token(Icons.Outlined.VisibilityOff)
+                Text(if (isGreek) "Φραγή στιγμιότυπων" else "Block screenshots", Modifier.weight(1f), style = fonts.titleSmall)
+                Switch(flagSecure, { flagSecure = it; onFlagSecureChanged(it) })
+            }
+        }
+        Panel {
+            Text(if (isGreek) "Αντίγραφα ασφαλείας" else "Backups", style = fonts.titleMedium)
+            BackupControls(app.vaultStore, isGreek, isPro, onOpenPro, onRestore)
+        }
+        Panel {
+            Text(if (isGreek) "Σχετικά και διαφάνεια" else "About and transparency", style = fonts.titleMedium)
+            Text(stringResource(R.string.disclaimer_short), style = fonts.bodyMedium)
+            Text(stringResource(R.string.ai_act_notice), style = fonts.bodyMedium)
+            CatalogImport(app.catalogRepository, isGreek, onCatalogUpdated)
+            TextButton({ showLicenses = true }) { Text(if (isGreek) "Άδειες λογισμικού" else "Software licenses") }
+            Text("v${BuildConfig.VERSION_NAME}  ·  ${catalog.catalogVersion}  ·  ${catalog.status}",
+                style = fonts.labelSmall, color = colors.onSurfaceVariant)
+        }
+        TextButton({ confirmErase = true }, Modifier.fillMaxWidth(), colors = ButtonDefaults.textButtonColors(contentColor = colors.error)) {
+            Text(if (isGreek) "Διαγραφή όλων των τοπικών δεδομένων" else "Delete all local data")
+        }
+    }
+    if (showLicenses) {
+        val lines = remember { context.assets.open("open_source_licenses.txt").bufferedReader().use { it.readLines() } }
+        PageDialog(if (isGreek) "Άδειες λογισμικού" else "Software licenses", isGreek, { showLicenses = false }) {
+            LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets) { items(lines) { Text(it, style = fonts.bodySmall) } }
+        }
+    }
+    if (confirmErase) AlertDialog(
+        onDismissRequest = { confirmErase = false },
+        title = { Text(if (isGreek) "Οριστική διαγραφή;" else "Delete permanently?") },
+        text = { Text(if (isGreek) "Όλοι οι φάκελοι και τα αποδεικτικά θα χαθούν από τη συσκευή. Δεν υπάρχει αντίγραφο στο cloud."
+            else "All cases and evidence will be erased from this device. There is no cloud backup.") },
+        confirmButton = {
+            Button({ confirmErase = false; onDeleteAllData() }, colors = ButtonDefaults.buttonColors(containerColor = colors.error)) {
+                Text(if (isGreek) "Διαγραφή" else "Delete")
+            }
+        },
+        dismissButton = { TextButton({ confirmErase = false }) { Text(if (isGreek) "Άκυρο" else "Cancel") } }
+    )
+}

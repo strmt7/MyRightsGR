@@ -1,55 +1,78 @@
 package gr.myrights.app.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
-val AegeanNavy = Color(0xFF0D2B4E)
-val HellenicBlue = Color(0xFF1B5E9E)
-val ProGold = Color(0xFFC8962E)
-val EmergencyRed = Color(0xFFB3261E)
-val SurfaceLight = Color(0xFFF6F8FB)
-
-private val LightColors = lightColorScheme(
-    primary = AegeanNavy,
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFFD6E4F5),
-    onPrimaryContainer = AegeanNavy,
-    secondary = HellenicBlue,
-    onSecondary = Color.White,
-    secondaryContainer = Color(0xFFDCEBFA),
-    onSecondaryContainer = AegeanNavy,
-    surfaceContainer = Color(0xFFEDF3FA),
-    surfaceVariant = Color(0xFFE7EFF8),
-    onSurfaceVariant = Color(0xFF35465A),
-    tertiary = ProGold,
-    error = EmergencyRed,
-    background = SurfaceLight,
-    surface = Color.White
+val Pine = Color(0xFF073F3C)
+val Glass = Color(0xFFACF2D9)
+private val ink = Color(0xFF102F30)
+private val canvas = Color(0xFFF4F8F7)
+private val night = Color(0xFF0B191A)
+private val paper = Color(0xFF142627)
+private val Light = lightColorScheme(
+    primary = Color(0xFF006B5E), onPrimary = Color.White,
+    primaryContainer = Color(0xFFCEF5E6), onPrimaryContainer = Pine,
+    secondary = Color(0xFF346963), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFE1F3EE), onSecondaryContainer = Pine,
+    tertiary = Color(0xFF805319), onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFFFEED5), onTertiaryContainer = Color(0xFF69410C),
+    background = canvas, onBackground = ink, surface = Color.White, onSurface = ink,
+    surfaceVariant = Color(0xFFEAF2F1), onSurfaceVariant = Color(0xFF506867),
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color.White,
+    surfaceContainer = Color(0xFFEFF6F4), surfaceContainerHigh = Color(0xFFE7F1EF),
+    surfaceContainerHighest = Color(0xFFE1EEEB), outline = Color(0xFF68817E),
+    outlineVariant = Color(0xFFD8E6E3), inverseSurface = Pine, inverseOnSurface = Color.White,
+    error = Color(0xFFA63535), errorContainer = Color(0xFFFFECE8), onErrorContainer = Color(0xFFA12D28)
+)
+private val Dark = darkColorScheme(
+    primary = Glass, onPrimary = Pine, primaryContainer = Color(0xFF154C46), onPrimaryContainer = Glass,
+    secondary = Color(0xFFACDCD3), onSecondary = Pine,
+    secondaryContainer = Color(0xFF21413F), onSecondaryContainer = Color(0xFFC9F7EE),
+    tertiary = Color(0xFFFFCD84), onTertiary = Color(0xFF432C13),
+    tertiaryContainer = Color(0xFF46341D), onTertiaryContainer = Color(0xFFFFDDAC),
+    background = night, onBackground = Color(0xFFF0FAF8), surface = paper, onSurface = Color(0xFFF0FAF8),
+    surfaceVariant = Color(0xFF203839), onSurfaceVariant = Color(0xFFB2C9C6),
+    surfaceContainerLowest = night, surfaceContainerLow = paper, surfaceContainer = Color(0xFF192F30),
+    surfaceContainerHigh = Color(0xFF213B3B), surfaceContainerHighest = Color(0xFF2A4241),
+    outline = Color(0xFF8BAEAA), outlineVariant = Color(0xFF304848),
+    inverseSurface = Glass, inverseOnSurface = Pine,
+    error = Color(0xFFFFB4AB), errorContainer = Color(0xFF502829), onErrorContainer = Color(0xFFFFC5BB)
 )
 
-private val DarkColors = darkColorScheme(
-    primary = Color(0xFF8EC0F2),
-    onPrimary = Color(0xFF08203A),
-    secondary = Color(0xFF6AA6E0),
-    secondaryContainer = Color(0xFF203F60),
-    onSecondaryContainer = Color(0xFFD5E9FF),
-    surfaceContainer = Color(0xFF192C40),
-    surfaceVariant = Color(0xFF213346),
-    onSurfaceVariant = Color(0xFFD5E4F6),
-    tertiary = Color(0xFFE5B852),
-    error = Color(0xFFF2B8B5),
-    background = Color(0xFF0E151E),
-    surface = Color(0xFF16202C)
+private fun type(size: Int, line: Int, weight: FontWeight, tracking: Double = 0.0) =
+    TextStyle(fontSize = size.sp, lineHeight = line.sp, fontWeight = weight, letterSpacing = tracking.sp)
+
+private val AppType = Typography(
+    headlineLarge = type(34, 41, FontWeight.Bold, -1.05),
+    headlineMedium = type(28, 35, FontWeight.Bold, -0.75),
+    titleLarge = type(21, 28, FontWeight.Bold, -0.45),
+    titleMedium = type(17, 23, FontWeight.SemiBold, -0.24),
+    titleSmall = type(15, 21, FontWeight.SemiBold, -0.14),
+    bodyLarge = type(16, 24, FontWeight.Normal),
+    bodyMedium = type(14, 21, FontWeight.Normal),
+    bodySmall = type(13, 19, FontWeight.Normal),
+    labelLarge = type(15, 20, FontWeight.SemiBold),
+    labelMedium = type(13, 18, FontWeight.Medium),
+    labelSmall = type(12, 16, FontWeight.Medium)
+)
+private val AppShapes = Shapes(
+    extraSmall = RoundedCornerShape(12.dp), small = RoundedCornerShape(16.dp),
+    medium = RoundedCornerShape(20.dp), large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(30.dp)
 )
 
 @Composable
 fun MyRightsTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = if (darkTheme) DarkColors else LightColors,
-        content = content
-    )
+    val palette = if (darkTheme) Dark else Light
+    MaterialTheme(colorScheme = palette, typography = AppType, shapes = AppShapes) {
+        CompositionLocalProvider(LocalContentColor provides palette.onBackground, content = content)
+    }
 }

@@ -1,0 +1,210 @@
+package gr.myrights.app.ui
+
+import androidx.compose.animation.*
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import gr.myrights.app.ui.theme.Glass
+import gr.myrights.app.ui.theme.Pine
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.platform.LocalContext
+import gr.myrights.domain.*
+import gr.myrights.retrieval.LocalBm25Retriever
+import gr.myrights.rules.*
+
+internal data class Choice(val id: String, val el: String, val en: String)
+internal data class Question(val key: String, val el: String, val en: String, val options: List<Choice> = emptyList())
+
+internal val questions = listOf(
+    Question("counterparty_type", "Με ποιον έχετε διαφορά;", "Who is the dispute with?", listOf(
+        Choice("private_business", "Επιχείρηση", "Business"),
+        Choice("public_authority", "Δημόσια αρχή", "Public authority")
+    )),
+    Question("contract_channel", "Πού έγινε η αγορά;", "Where did you make the purchase?", listOf(
+        Choice("online", "Διαδίκτυο", "Online"), Choice("distance", "Άλλη εξ αποστάσεως αγορά", "Other distance sale"),
+        Choice("off_premises", "Εκτός καταστήματος", "Off premises"), Choice("store", "Κατάστημα", "In store")
+    )),
+    Question("issue_type", "Τι αφορά το πρόβλημα;", "What is the issue?", listOf(
+        Choice("defect", "Ελάττωμα", "Defect"), Choice("non_conformity", "Διαφορετικό προϊόν", "Item not as described"),
+        Choice("warranty", "Εγγύηση", "Warranty"), Choice("digital_content", "Ψηφιακό περιεχόμενο", "Digital content")
+    )),
+    Question("prior_company_contact", "Στείλατε ήδη γραπτό παράπονο στην εταιρεία;", "Have you complained to the company in writing?"),
+    Question("cross_border_eu", "Η άλλη πλευρά βρίσκεται σε άλλη χώρα της ΕΕ;", "Is the other party in another EU country?"),
+    Question("pending_in_court", "Εκκρεμεί η υπόθεση σε δικαστήριο;", "Is the case already in court?"),
+    Question("wants_anonymous", "Θέλετε ανώνυμη καταγγελία;", "Do you want to report anonymously?"),
+    Question("desired_outcome", "Τι επιδιώκετε;", "What outcome are you seeking?", listOf(
+        Choice("individual_redress", "Αποκατάσταση", "Redress"),
+        Choice("supervisory_report", "Εποπτικό έλεγχο", "Supervisory review")
+    )),
+    Question("region", "Περιοχή ή δήμος", "Area or municipality"),
+    Question("event_date", "Ημερομηνία συμβάντος", "Event date")
+)
+
+internal fun relevantQuestions(key: String, catalog: CatalogPackage, engine: RightsGraphEngine): List<Question> {
+    val facts = mapOf("sector" to key)
+    val fields = catalog.procedures.filter { procedure ->
+        procedure.predicates.any { it.factKey == "sector" && engine.evaluatePredicate(it, facts) == TriState.TRUE }
+    }.flatMap { it.predicates }.map { it.factKey }.toSet()
+    return questions.filter { it.key in fields }
+}
+
+@Composable
+private fun StepBack(label: String, back: () -> Unit) {
+    TextButton(back, contentPadding = PaddingValues(horizontal = 4.dp)) {
+        Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, Modifier.size(19.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(label)
+    }
+}
+
+@Composable
+internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, engine: RightsGraphEngine,
+    back: () -> Unit, next: () -> Unit) {
+    val sector = state.sector ?: return
+    val fields = remember(sector, catalog) { relevantQuestions(sector.key, catalog, engine) }
+    val date = state.answers["event_date"].orEmpty()
+    val badDate = date.isNotEmpty() && !validDate(date)
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        item {
+            StepBack(if (greek) "Κατηγορίες" else "Categories", back)
+            Heading(sector.label(greek), if (fields.isEmpty()) {
+                if (greek) "Δεν χρειάζονται άλλες πληροφορίες για την αναζήτηση." else "No more information is needed for this search."
+            } else if (greek) "Απαντήστε μόνο σε όσα γνωρίζετε." else "Only answer what you know.")
+        }
+        items(fields, key = { it.key }) { field ->
+            val title = if (greek) field.el else field.en
+            val value = state.answers[field.key]
+            when (field.key) {
+                "event_date", "region" -> {
+                    val isDate = field.key == "event_date"
+                    OutlinedTextField(
+                        value.orEmpty(), { state.answer(field.key, it.take(if (isDate) 10 else 120)) },
+                        Modifier.fillMaxWidth(), label = { Text(title) }, singleLine = true,
+                        isError = isDate && badDate, supportingText = if (isDate) {
+                            { Text(if (greek) "Έτος-μήνας-ημέρα, π.χ. 2026-03-21. Αφήστε κενό αν δεν γνωρίζετε."
+                                else "Year-month-day, e.g. 2026-03-21. Leave blank if unknown.") }
+                        } else null
+                    )
+                }
+                else -> Panel {
+                    Text(title, style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
+                    val choices = field.options.ifEmpty { listOf(Choice("true", "Ναι", "Yes"), Choice("false", "Όχι", "No")) }
+                    FlowRow(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        for (choice in choices + Choice("", "Δεν ξέρω", "Unsure")) {
+                            val selected = choice.id == value.orEmpty()
+                            val fill by animateColorAsState(if (selected) colors.primaryContainer else colors.surfaceVariant,
+                                animationSpec = tween(130), label = "choice")
+                            Row(Modifier.heightIn(min = 48.dp).clip(MaterialTheme.shapes.small).background(fill)
+                                .selectable(selected, role = Role.RadioButton) { state.answer(field.key, choice.id) }
+                                .padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Icon(if (selected) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
+                                    null, Modifier.size(17.dp), tint = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant)
+                                Spacer(Modifier.width(6.dp))
+                                Text(if (greek) choice.el else choice.en, style = fonts.labelMedium,
+                                    color = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        item { Primary(if (greek) "Προβολή επιλογών" else "View options", !badDate, next) }
+    }
+}
+
+@Composable
+internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, engine: RightsGraphEngine,
+    retriever: LocalBm25Retriever, back: () -> Unit, emergency: () -> Unit,
+    create: (RouteMatch, String, Map<String, String>) -> Unit) {
+    val facts = state.facts()
+    val result = remember(facts, state.query, catalog, greek) { engine.route(facts, retriever.search(state.query), isGreek = greek) }
+    val context = LocalContext.current
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        item {
+            StepBack(if (greek) "Αλλαγή απαντήσεων" else "Change answers", back)
+            Heading(if (greek) "Επιλογές" else "Options", state.sector?.label(greek))
+        }
+        if (result.emergencyTriggered) {
+            item { Primary(if (greek) "Άμεση βοήθεια · 112" else "Urgent help · 112", onClick = emergency) }
+        } else if (result.abstained) {
+            item {
+                Panel {
+                    Text(if (greek) "Δεν υπάρχουν αρκετά στοιχεία" else "More information needed", style = fonts.titleLarge)
+                    Text(if (greek) "Ελέγξτε την κατηγορία και τις απαντήσεις σας. Δεν προκύπτει ασφαλής επιλογή."
+                        else "Check your category and answers. No reliable match is available.")
+                    questions.filter { it.key in result.missingCriticalFacts }.forEach { Text("• " + if (greek) it.el else it.en) }
+                }
+            }
+        } else {
+            if (!result.catalogFresh || catalog.status == CatalogStatus.draft) item {
+                Notice(result.freshnessWarning ?: if (greek) "Δοκιμαστικές πληροφορίες. Εκκρεμεί νομικός έλεγχος. Δεν αποτελούν νομική συμβουλή."
+                    else "Preview pending legal review. For information only, without legal advice.")
+            }
+            items(result.eligible, key = { it.procedure.id }) { match ->
+                val p = match.procedure
+                val authority = match.authority
+                var more by remember { mutableStateOf(false) }
+                Panel {
+                    Text(if (greek) authority.nameEl else authority.nameEn, style = fonts.labelMedium, color = colors.primary)
+                    Text(if (greek) p.titleEl else p.titleEn, style = fonts.titleLarge)
+                    Text(if (greek) p.summaryEl else p.summaryEn, style = fonts.bodyMedium)
+                    if (p.reviewStatus != "reviewed") Text(if (greek) "Υπό νομικό έλεγχο" else "Awaiting legal review",
+                        color = colors.tertiary, style = fonts.labelMedium)
+                    p.deadlineRule?.takeIf { it.isVerified && result.catalogFresh && p.reviewStatus == "reviewed" &&
+                        catalog.status in setOf(CatalogStatus.reviewed, CatalogStatus.published) }?.let {
+                        Text(if (greek) it.noteEl else it.noteEn, style = fonts.labelLarge)
+                    }
+                    match.warnings.filterNot { it == result.freshnessWarning }.forEach { Notice(it) }
+                    Text(p.id + " · " + match.citedSourceIds.joinToString() + " · v" + catalog.catalogVersion,
+                        style = fonts.labelSmall, color = colors.onSurfaceVariant)
+                    TextButton({ more = !more }, contentPadding = PaddingValues(horizontal = 2.dp)) {
+                        Text(if (greek) "Όροι, αποδεικτικά και πηγές" else "Limits, evidence and sources", Modifier.weight(1f, fill = false))
+                        Icon(if (more) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
+                    }
+                    AnimatedVisibility(more) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            (if (greek) p.exclusionsEl else p.exclusionsEn).forEach { Text(it, style = fonts.bodyMedium) }
+                            Text(if (greek) "Χρήσιμα στοιχεία" else "What to gather", style = fonts.titleSmall)
+                            (if (greek) p.evidenceChecklistEl else p.evidenceChecklistEn).forEach { Text("• $it", style = fonts.bodyMedium) }
+                            Text(if (greek) "Πηγές" else "Sources", style = fonts.titleSmall)
+                            for (id in match.citedSourceIds) catalog.sourceById(id)?.let {
+                                Text(if (greek) it.titleEl else it.titleEn, style = fonts.bodyMedium)
+                                Text(it.legalReference, style = fonts.labelMedium, color = colors.onSurfaceVariant)
+                                Text(it.url, style = fonts.bodySmall, color = colors.primary)
+                            }
+                        }
+                    }
+                    Primary(if (greek) "Νέος φάκελος" else "Create case") { create(match, state.query, facts) }
+                    OutlinedButton({ openVerifiedUrl(context, authority.officialUrl, authority) }, Modifier.fillMaxWidth()) {
+                        Text(authority.officialDomain, Modifier.weight(1f, fill = false))
+                        Spacer(Modifier.width(8.dp))
+                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(18.dp))
+                    }
+                }
+            }
+        }
+    }
+}

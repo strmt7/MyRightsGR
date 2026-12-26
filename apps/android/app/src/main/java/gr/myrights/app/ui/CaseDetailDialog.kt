@@ -28,8 +28,6 @@ import gr.myrights.adapters.HandoffRequest
 import gr.myrights.adapters.SubmissionSafetyGate
 import gr.myrights.app.MyRightsApplication
 import gr.myrights.app.reminders.DeadlineReminderWorker
-import gr.myrights.app.ui.theme.EmergencyRed
-import gr.myrights.app.ui.theme.ProGold
 import gr.myrights.domain.*
 import gr.myrights.inference.DeterministicFallbackEngine
 import gr.myrights.rules.DeadlineCalculator
@@ -39,7 +37,8 @@ import java.time.LocalDate
 import java.util.UUID
 
 @Composable
-fun CaseDetailDialog(
+internal fun CaseDetailDialog(
+    session: Session,
     caseRecord: CaseRecord,
     catalog: CatalogPackage,
     app: MyRightsApplication,
@@ -62,7 +61,7 @@ fun CaseDetailDialog(
     var confirmDelete by remember { mutableStateOf(false) }
     val engine = remember { DeterministicFallbackEngine() }
 
-    var draftText by remember(caseRecord.id) {
+    val original = remember(caseRecord.id, caseRecord.savedDraft, isGreek) {
         val base = if (template != null) {
             engine.draftFromTemplate(
                 if (isGreek) template.bodyEl else template.bodyEn,
@@ -80,8 +79,12 @@ fun CaseDetailDialog(
         } else {
             caseRecord.description
         }
-        mutableStateOf(caseRecord.savedDraft ?: base)
+        caseRecord.savedDraft ?: base
     }
+    val draftText = session.editing ?: original
+    var confirmLeave by remember { mutableStateOf(false) }
+    var confirmClose by remember { mutableStateOf(false) }
+    val leave = { if (draftText != original) confirmLeave = true else onDismiss() }
 
     var recipientInput by remember(caseRecord.id) {
         val defaultRec = when (procedure?.channel?.channelType) {
@@ -123,35 +126,28 @@ fun CaseDetailDialog(
         }
     }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Column {
-                Text(caseRecord.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text(
-                    "${caseRecord.state} • ${if (isGreek) authority?.nameEl ?: "" else authority?.nameEn ?: ""}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.secondary
-                )
+    PageDialog(if (isGreek) "Φάκελος" else "Case", isGreek, leave) {
+        Column(
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Text(caseRecord.state.display(isGreek), style = fonts.labelLarge, color = colors.primary)
+            Text(procedure?.takeIf { sameVersion }?.let { if (isGreek) it.titleEl else it.titleEn } ?: caseRecord.title,
+                style = fonts.headlineMedium)
+            Text(if (isGreek) authority?.nameEl.orEmpty() else authority?.nameEn.orEmpty(), style = fonts.bodyMedium)
+            if (caseRecord.description.isNotBlank()) Panel {
+                Text(caseRecord.description, style = fonts.bodyMedium)
             }
-        },
-        text = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 460.dp)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
+            Panel {
                 // Non-lawyer / deadline warning if applicable
                 if (procedure?.lawyerRecommended == true) {
-                    Surface(color = Color(0xFFFFF3E0), shape = MaterialTheme.shapes.small) {
+                    Surface(color = MaterialTheme.colorScheme.tertiaryContainer, shape = MaterialTheme.shapes.small) {
                         Text(
                             if (isGreek) "Συνιστάται έλεγχος από δικηγόρο (κρίσιμες/αποκλειστικές προθεσμίες ή σύνθετη υπόθεση)."
                             else "Consulting a Greek lawyer is recommended (strict procedural deadline or complex matter).",
                             modifier = Modifier.padding(8.dp),
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFF7A4100)
+                            color = MaterialTheme.colorScheme.onTertiaryContainer
                         )
                     }
                 }
@@ -203,6 +199,8 @@ fun CaseDetailDialog(
                     }
                 }
 
+            }
+            Panel {
                 CaseJournal(caseRecord, catalog, isGreek, isPro, onUpdateCase, onOpenProUpgrade)
                 if (!reviewed) {
                     Text(if (isGreek) "Εκκρεμεί επαλήθευση. Μπορείτε να κρατήσετε προσωπικές σημειώσεις. Η μετάβαση και οι προθεσμίες είναι ανενεργές."
@@ -211,6 +209,8 @@ fun CaseDetailDialog(
                 }
                 Text(caseRecord.procedureId + " • " + procedure?.sourceIds.orEmpty().joinToString(),
                     style = MaterialTheme.typography.labelSmall)
+            }
+            Panel {
                 // Draft editor
                 Text(
                     if (isGreek) "Προσχέδιο και σημειώσεις" else "Draft and notes",
@@ -219,7 +219,8 @@ fun CaseDetailDialog(
                 )
                 OutlinedTextField(
                     value = draftText,
-                    onValueChange = { draftText = it.take(100_000) },
+                    onValueChange = { session.editing = it.take(100_000) },
+                    label = { Text(if (isGreek) "Ιδιωτικές σημειώσεις" else "Private notes") },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 4,
                     maxLines = 8,
@@ -227,7 +228,7 @@ fun CaseDetailDialog(
                 )
 
                 // Copy / PDF export / Reminder actions
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
@@ -243,7 +244,7 @@ fun CaseDetailDialog(
                         },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text(if (isGreek) "Αντιγραφή" else "Copy", maxLines = 1)
+                        Text(if (isGreek) "Αντιγραφή" else "Copy")
                     }
                     TextButton(onClick = {
                         if (onUpdateCase(caseRecord.copy(savedDraft = draftText, updatedAtIso = Instant.now().toString()))) {
@@ -256,7 +257,7 @@ fun CaseDetailDialog(
                 }
 
                 // Local deadline reminder (Pro + ONLY verified deadline)
-                if (reviewed && procedure.deadlineRule != null) {
+                if (reviewed && caseRecord.state != CaseState.CLOSED && procedure.deadlineRule != null) {
                     val trigger = caseRecord.facts["event_date"]?.takeIf { it.provenance == FactProvenance.USER_CONFIRMED }?.value?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
                     val calc = DeadlineCalculator.calculate(procedure.deadlineRule, trigger, catalogFresh = CatalogFreshnessGuard.isFresh(catalog))
                     if (calc.dueDate != null && calc.isVerified) {
@@ -291,38 +292,40 @@ fun CaseDetailDialog(
                     }
                 }
 
-                HorizontalDivider()
+                if (reviewed && caseRecord.state != CaseState.CLOSED) {
+                    HorizontalDivider()
 
-                // Explicit Handoff Consent Gate
-                Text(
-                    if (isGreek) "Ασφαλής Μετάβαση (Ρητή Συγκατάθεση)" else "Safe Handoff (Explicit Consent Gate)",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold
-                )
-                OutlinedTextField(
-                    value = recipientInput,
-                    onValueChange = { recipientInput = it },
-                    label = { Text(if (isGreek) "Επίσημος παραλήπτης / URL" else "Official recipient / URL") },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
-                )
-                Button(
-                    onClick = { showConsentPreview = true },
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = reviewed && recipientInput.isNotBlank() && !caseRecord.awaitingReconciliation &&
-                        caseRecord.state in setOf(CaseState.DRAFT, CaseState.READY, CaseState.FAILED, CaseState.APPROVED)
-                ) {
-                    Text(if (isGreek) "Προεπισκόπηση & Επιβεβαίωση Μετάβασης" else "Preview & Confirm Handoff")
+                    // Explicit Handoff Consent Gate
+                    Text(
+                        if (isGreek) "Ασφαλής Μετάβαση (Ρητή Συγκατάθεση)" else "Safe Handoff (Explicit Consent Gate)",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    OutlinedTextField(
+                        value = recipientInput,
+                        onValueChange = { recipientInput = it },
+                        label = { Text(if (isGreek) "Επίσημος παραλήπτης / URL" else "Official recipient / URL") },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true
+                    )
+                    Button(
+                        onClick = { showConsentPreview = true },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = reviewed && recipientInput.isNotBlank() && !caseRecord.awaitingReconciliation &&
+                            caseRecord.state in setOf(CaseState.DRAFT, CaseState.READY, CaseState.FAILED, CaseState.APPROVED)
+                    ) {
+                        Text(if (isGreek) "Προεπισκόπηση & Επιβεβαίωση Μετάβασης" else "Preview & Confirm Handoff")
+                    }
                 }
 
                 if (caseRecord.awaitingReconciliation) {
-                    Surface(color = Color(0xFFFFEBEE), shape = MaterialTheme.shapes.small) {
+                    Surface(color = MaterialTheme.colorScheme.errorContainer, shape = MaterialTheme.shapes.small) {
                         Text(
                             if (isGreek) "Η υποβολή δεν έχει επιβεβαιωθεί. Επιβεβαιώστε χειροκίνητα πριν ξαναπροσπαθήσετε (αποφυγή διπλοϋποβολής)."
                             else "Delivery is unconfirmed. Reconcile manually before retrying to prevent duplicate filing.",
                             modifier = Modifier.padding(8.dp),
                             style = MaterialTheme.typography.bodySmall,
-                            color = EmergencyRed
+                            color = MaterialTheme.colorScheme.error
                         )
                     }
                 }
@@ -374,21 +377,52 @@ fun CaseDetailDialog(
                     }) { Text(if (isGreek) "Επιβεβαίωσα ότι δεν υποβλήθηκε" else "I verified that submission failed") }
                 }
 
+            }
+            Panel {
+                if (caseRecord.state.canTransitionTo(CaseState.CLOSED) && !caseRecord.awaitingReconciliation) {
+                    OutlinedButton(onClick = { confirmClose = true }, modifier = Modifier.fillMaxWidth()) {
+                        Text(if (isGreek) "Κλείσιμο φακέλου" else "Close case")
+                    }
+                }
                 TextButton(
                     onClick = { confirmDelete = true },
-                    colors = ButtonDefaults.textButtonColors(contentColor = EmergencyRed)
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
                 ) {
                     Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
                     Text(if (isGreek) "Οριστική διαγραφή φακέλου" else "Permanently delete case")
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text(if (isGreek) "Κλείσιμο" else "Close") }
         }
-    )
+    }
 
+    if (confirmLeave) AlertDialog(
+        onDismissRequest = { confirmLeave = false },
+        title = { Text(if (isGreek) "Μη αποθηκευμένες αλλαγές" else "Unsaved changes") },
+        confirmButton = {
+            TextButton(onClick = {
+                if (onUpdateCase(caseRecord.copy(savedDraft = draftText, updatedAtIso = Instant.now().toString()))) onDismiss()
+            }) { Text(if (isGreek) "Αποθήκευση" else "Save") }
+        },
+        dismissButton = { TextButton(onDismiss) { Text(if (isGreek) "Απόρριψη αλλαγών" else "Discard changes") } }
+    )
+    if (confirmClose) AlertDialog(
+        onDismissRequest = { confirmClose = false },
+        title = { Text(if (isGreek) "Κλείσιμο φακέλου;" else "Close this case?") },
+        text = { Text(if (isGreek) "Οι σημειώσεις θα αποθηκευτούν και οι υπενθυμίσεις θα σταματήσουν. Το κλείσιμο είναι οριστικό."
+            else "Notes will be saved and reminders stopped. This case cannot be reopened.") },
+        confirmButton = {
+            TextButton(onClick = {
+                if (!caseRecord.awaitingReconciliation && caseRecord.state.canTransitionTo(CaseState.CLOSED) &&
+                    onUpdateCase(caseRecord.copy(state = CaseState.CLOSED, savedDraft = draftText,
+                        reminderEnabled = false, updatedAtIso = Instant.now().toString()))) {
+                    androidx.work.WorkManager.getInstance(context).cancelUniqueWork("deadline_${caseRecord.id}")
+                    onDismiss()
+                }
+            }) { Text(if (isGreek) "Κλείσιμο" else "Close case") }
+        },
+        dismissButton = { TextButton({ confirmClose = false }) { Text(if (isGreek) "Άκυρο" else "Cancel") } }
+    )
     if (confirmDelete) AlertDialog(
         onDismissRequest = { confirmDelete = false },
         title = { Text(if (isGreek) "Διαγραφή φακέλου και αποδεικτικών;" else "Delete case and evidence?") },

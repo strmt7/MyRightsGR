@@ -18,11 +18,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
+enum class StoreMessage { UNAVAILABLE, RESTORE_OFFLINE, NOT_FOUND, PENDING, FAILED }
+
 data class BillingState(
     val isProUnlocked: Boolean = false,
-    val formattedPrice: String = "€6.99",
+    val formattedPrice: String? = null,
     val isConnected: Boolean = false,
-    val statusMessage: String? = null
+    val statusMessage: StoreMessage? = null
 )
 
 /**
@@ -66,13 +68,13 @@ class PlayBillingManager(
                 } else {
                     _state.value = _state.value.copy(
                         isConnected = false,
-                        statusMessage = "Play Store unavailable (offline mode active)."
+                        statusMessage = StoreMessage.UNAVAILABLE
                     )
                 }
             }
 
             override fun onBillingServiceDisconnected() {
-                _state.value = _state.value.copy(isConnected = false)
+                _state.value = _state.value.copy(isConnected = false, formattedPrice = null)
             }
         })
     }
@@ -100,7 +102,7 @@ class PlayBillingManager(
 
     fun restorePurchases() {
         if (!billingClient.isReady) {
-            _state.value = _state.value.copy(statusMessage = "Play Store connection required to restore.")
+            _state.value = _state.value.copy(statusMessage = StoreMessage.RESTORE_OFFLINE)
             return
         }
         val params = QueryPurchasesParams.newBuilder()
@@ -116,7 +118,7 @@ class PlayBillingManager(
                     unlockPro()
                 } else {
                     vaultStore.setProCached(false)
-                    _state.value = _state.value.copy(isProUnlocked = false, statusMessage = "No active Pro purchase found.")
+                    _state.value = _state.value.copy(isProUnlocked = false, statusMessage = StoreMessage.NOT_FOUND)
                 }
             }
         }
@@ -128,7 +130,7 @@ class PlayBillingManager(
         val details = productDetails
         if (!billingClient.isReady || details == null) {
             _state.value = _state.value.copy(
-                statusMessage = "Google Play product not available yet (configure SKU '$PRO_SKU_ID' in Play Console)."
+                statusMessage = StoreMessage.UNAVAILABLE
             )
             return
         }
@@ -152,7 +154,7 @@ class PlayBillingManager(
                                 unlockPro()
                             }
                             Purchase.PurchaseState.PENDING -> {
-                                _state.value = _state.value.copy(statusMessage = "Purchase pending confirmation.")
+                                _state.value = _state.value.copy(statusMessage = StoreMessage.PENDING)
                             }
                             else -> Unit
                         }
@@ -163,7 +165,7 @@ class PlayBillingManager(
                 _state.value = _state.value.copy(statusMessage = null)
             }
             else -> {
-                _state.value = _state.value.copy(statusMessage = billingResult.debugMessage.ifBlank { "Purchase failed." })
+                _state.value = _state.value.copy(statusMessage = StoreMessage.FAILED)
             }
         }
     }
