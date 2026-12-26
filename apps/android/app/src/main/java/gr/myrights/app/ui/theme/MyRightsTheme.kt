@@ -1,5 +1,6 @@
 package gr.myrights.app.ui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -19,6 +20,11 @@ private val LightColors = lightColorScheme(
     onPrimaryContainer = AegeanNavy,
     secondary = HellenicBlue,
     onSecondary = Color.White,
+    secondaryContainer = Color(0xFFDCEBFA),
+    onSecondaryContainer = AegeanNavy,
+    surfaceContainer = Color(0xFFEDF3FA),
+    surfaceVariant = Color(0xFFE7EFF8),
+    onSurfaceVariant = Color(0xFF35465A),
     tertiary = ProGold,
     error = EmergencyRed,
     background = SurfaceLight,
@@ -29,6 +35,11 @@ private val DarkColors = darkColorScheme(
     primary = Color(0xFF8EC0F2),
     onPrimary = Color(0xFF08203A),
     secondary = Color(0xFF6AA6E0),
+    secondaryContainer = Color(0xFF203F60),
+    onSecondaryContainer = Color(0xFFD5E9FF),
+    surfaceContainer = Color(0xFF192C40),
+    surfaceVariant = Color(0xFF213346),
+    onSurfaceVariant = Color(0xFFD5E4F6),
     tertiary = Color(0xFFE5B852),
     error = Color(0xFFF2B8B5),
     background = Color(0xFF0E151E),
@@ -36,7 +47,7 @@ private val DarkColors = darkColorScheme(
 )
 
 @Composable
-fun MyRightsTheme(darkTheme: Boolean = false, content: @Composable () -> Unit) {
+fun MyRightsTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
         content = content

@@ -189,9 +189,12 @@ def make_manifest(
         priv = serialization.load_pem_private_key(private_key_path.read_bytes(), password=None)
         if not isinstance(priv, Ed25519PrivateKey):
             raise ValueError("Signing key must be Ed25519")
-        signing_input = f"{catalog['schema_version']}|{catalog['catalog_version']}|{digest}|{len(catalog_bytes)}".encode(
-            "utf-8"
-        )
+        import re
+        if key_id == "unsigned-draft" or not re.fullmatch(r"[a-zA-Z0-9_.-]{1,80}", key_id):
+            raise ValueError("Provide a distinct signing key ID")
+        signing_input = (
+            f"{catalog['schema_version']}|{catalog['catalog_version']}|{digest}|{len(catalog_bytes)}|1|{key_id}"
+        ).encode("utf-8")
         sig_b64 = base64.b64encode(priv.sign(signing_input)).decode("ascii")
 
     return {
@@ -233,6 +236,19 @@ def main() -> int:
     )
 
     if args.verify_only:
+        expected = (json.dumps(catalog, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        if (args.out_dir / "catalog.json").read_bytes() != expected:
+            print("Bundled catalog differs from the validated source files")
+            return 1
+        manifest = load_json(args.out_dir / "catalog_manifest.json")
+        if any(catalog[key] != manifest[key] for key in ("catalog_version", "schema_version", "created_at", "expires_at")):
+            print("Manifest and catalog metadata differ")
+            return 1
+        if manifest["sha256"] != hashlib.sha256(expected).hexdigest() or manifest["size"] != len(expected):
+            print("Manifest does not describe the bundled bytes")
+            return 1
+        import jsonschema
+        jsonschema.validate(instance=manifest, schema=load_json(MANIFEST_SCHEMA_PATH))
         return 0
 
     catalog_bytes = write_canonical_json(args.out_dir / "catalog.json", catalog)

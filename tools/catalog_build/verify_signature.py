@@ -30,10 +30,15 @@ def verify(catalog_path: Path, manifest_path: Path, public_key_path: Path) -> bo
         print("Public key is not Ed25519")
         return False
 
+    catalog = json.loads(catalog_bytes)
+    for field in ("catalog_version", "schema_version", "created_at", "expires_at"):
+        if catalog[field] != manifest[field]:
+            return False
     signing_input = (
         f"{manifest['schema_version']}|{manifest['catalog_version']}|{digest}|{len(catalog_bytes)}"
+        f"|{manifest['min_app_version']}|{manifest['key_id']}"
     ).encode("utf-8")
-    sig = base64.b64decode(manifest["signature"])
+    sig = base64.b64decode(manifest["signature"], validate=True)
     pub.verify(sig, signing_input)
     print(f"Signature VALID for catalog {manifest['catalog_version']} (key_id={manifest['key_id']})")
     return True

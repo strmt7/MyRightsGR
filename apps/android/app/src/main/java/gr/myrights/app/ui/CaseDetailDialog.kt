@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
+import androidx.core.net.toUri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -451,12 +452,12 @@ fun CaseDetailDialog(
                                 )
                                 if (!saved) return@Button
                                 val intent = if (decision.channelType == "email_handoff") {
-                                    Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${Uri.encode(recipientInput)}")).apply {
+                                    Intent(Intent.ACTION_SENDTO, "mailto:${Uri.encode(recipientInput)}".toUri()).apply {
                                         putExtra(Intent.EXTRA_SUBJECT, caseRecord.title)
                                         putExtra(Intent.EXTRA_TEXT, draftText)
                                     }
                                 } else {
-                                    Intent(Intent.ACTION_VIEW, Uri.parse(decision.targetUri))
+                                    Intent(Intent.ACTION_VIEW, decision.targetUri.toUri())
                                 }
                                 runCatching { context.startActivity(intent) }.onFailure {
                                     Toast.makeText(context, "No app found to open link", Toast.LENGTH_SHORT).show()
@@ -512,7 +513,7 @@ fun openVerifiedUrl(context: Context, url: String, authority: AuthorityRecord) {
         return
     }
     runCatching {
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
     }.onFailure {
         Toast.makeText(context, "Could not open browser", Toast.LENGTH_SHORT).show()
     }

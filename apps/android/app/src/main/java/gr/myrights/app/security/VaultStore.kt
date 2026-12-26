@@ -1,6 +1,7 @@
 package gr.myrights.app.security
 
 import android.content.Context
+import androidx.core.content.edit
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -199,6 +200,8 @@ class VaultStore(private val context: Context) {
         }
     }
 
+    // The Boolean result of a synchronous preference commit matters during erasure.
+    @Suppress("UseKtx")
     @Synchronized
     fun deleteAllLocalData() {
         check(!vaultFile.exists() || vaultFile.delete())
@@ -215,13 +218,13 @@ class VaultStore(private val context: Context) {
     }
 
     fun isOnboardingAccepted(): Boolean = prefs.getBoolean("onboarding_accepted", false)
-    fun setOnboardingAccepted(accepted: Boolean) = prefs.edit().putBoolean("onboarding_accepted", accepted).apply()
+    fun setOnboardingAccepted(accepted: Boolean) = prefs.edit { putBoolean("onboarding_accepted", accepted) }
 
     fun isFlagSecureEnabled(): Boolean = prefs.getBoolean("flag_secure_enabled", true)
-    fun setFlagSecureEnabled(enabled: Boolean) = prefs.edit().putBoolean("flag_secure_enabled", enabled).apply()
+    fun setFlagSecureEnabled(enabled: Boolean) = prefs.edit { putBoolean("flag_secure_enabled", enabled) }
 
     fun isProCached(): Boolean = prefs.getBoolean("pro_unlocked_cache", false)
-    fun setProCached(unlocked: Boolean) = prefs.edit().putBoolean("pro_unlocked_cache", unlocked).apply()
+    fun setProCached(unlocked: Boolean) = prefs.edit { putBoolean("pro_unlocked_cache", unlocked) }
 
     companion object {
         fun sha256Hex(bytes: ByteArray): String =

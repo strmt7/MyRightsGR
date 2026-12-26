@@ -24,6 +24,8 @@ jobs:
           python -m pip install --only-binary=:all: -r tools/requirements.txt
       - name: Verify catalog schema & integrity
         run: python tools/catalog_build/build_catalog.py --verify-only
+      - name: Exercise catalog signing with disposable keys
+        run: python tools/catalog_build/test_signing.py
       - name: Verify primary source hygiene
         run: python tools/ingest/check_sources.py
       - name: Run GreekRightsBench seed benchmark

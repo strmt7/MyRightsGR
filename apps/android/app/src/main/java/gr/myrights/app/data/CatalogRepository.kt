@@ -1,105 +1,137 @@
 package gr.myrights.app.data
 
 import android.content.Context
-import android.util.Base64
 import com.google.crypto.tink.subtle.Ed25519Verify
+import gr.myrights.app.BuildConfig
+import gr.myrights.app.security.VaultStore
 import gr.myrights.domain.CatalogManifest
 import gr.myrights.domain.CatalogPackage
+import gr.myrights.rules.CatalogFreshnessGuard
 import kotlinx.serialization.json.Json
+import java.io.DataInputStream
+import java.io.DataOutputStream
 import java.io.File
-import java.security.MessageDigest
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.time.Instant
+import java.util.Base64
+
+internal object CatalogVerifier {
+    val json = Json { ignoreUnknownKeys = true }
+
+    private fun version(value: String): List<Int> {
+        val fields = value.split('.')
+        require(fields.size == 4 && fields.all { it.matches(Regex("[0-9]{1,9}")) })
+        return fields.map { it.toInt() }
+    }
+
+    fun newer(candidate: String, current: String): Boolean {
+        val a = version(candidate)
+        val b = version(current)
+        return a.indices.firstOrNull { a[it] != b[it] }?.let { a[it] > b[it] } ?: false
+    }
+
+    fun verify(
+        bytes: ByteArray, manifest: CatalogManifest, publicKey: ByteArray,
+        minimum: String, appVersion: Int, now: Instant = Instant.now()
+    ): CatalogPackage {
+        require(bytes.size in 1..MAX_CATALOG && bytes.size.toLong() == manifest.size)
+        require(manifest.schemaVersion == "1.0.0" && manifest.minAppVersion in 1..appVersion)
+        require(newer(manifest.catalogVersion, minimum))
+        require(manifest.sha256 == VaultStore.sha256Hex(bytes))
+        require(manifest.keyId.matches(Regex("[a-zA-Z0-9_.-]{1,80}")))
+        val signed = listOf(manifest.schemaVersion, manifest.catalogVersion, manifest.sha256,
+            manifest.size, manifest.minAppVersion, manifest.keyId).joinToString("|")
+        Ed25519Verify(publicKey).verify(Base64.getDecoder().decode(manifest.signature), signed.encodeToByteArray())
+        val catalog = json.decodeFromString<CatalogPackage>(bytes.decodeToString(throwOnInvalidSequence = true))
+        require(catalog.catalogVersion == manifest.catalogVersion && catalog.schemaVersion == manifest.schemaVersion)
+        require(catalog.createdAt == manifest.createdAt && catalog.expiresAt == manifest.expiresAt)
+        require(!Instant.parse(catalog.createdAt).isAfter(now) && CatalogFreshnessGuard.isFresh(catalog, now))
+        require(catalog.procedures.isNotEmpty() && catalog.procedures.map { it.id }.distinct().size == catalog.procedures.size)
+        require(catalog.procedures.all { p ->
+            catalog.authorityById(p.authorityId) != null && p.sourceIds.isNotEmpty() &&
+                p.sourceIds.all { catalog.sourceById(it) != null } &&
+                (p.templateId?.let { catalog.templateById(it) != null } ?: true)
+        })
+        return catalog
+    }
+
+    const val MAX_CATALOG = 8 * 1024 * 1024
+    const val MAX_MANIFEST = 16 * 1024
+}
 
 class CatalogRepository(private val context: Context) {
-    private val json = Json { ignoreUnknownKeys = true }
-    private val importedCatalogFile = File(context.filesDir, "catalog_imported.json")
-    private val importedManifestFile = File(context.filesDir, "catalog_imported_manifest.json")
-
-    /**
-     * Placeholder for the offline Ed25519 catalog-signing public key (32 raw bytes, base64).
-     * Private key stays STRICTLY offline and is NEVER committed to Git or bundled in the APK.
-     * Until the owner provisions a live keypair, manual signed imports fail closed!
-     */
+    // Pin only the owner's offline public verification key. Imports stay disabled until provisioned.
     private val pinnedPublicKeyBase64: String? = null
-
-    fun loadActiveCatalog(): CatalogPackage {
-        if (importedCatalogFile.exists() && importedManifestFile.exists()) {
-            runCatching {
-                return json.decodeFromString(CatalogPackage.serializer(), importedCatalogFile.readText(Charsets.UTF_8))
-            }
+    val canImport get() = pinnedPublicKeyBase64 != null
+    private val installed = File(context.filesDir, "signed-catalog.bin")
+    private val bundled by lazy {
+        val manifest = context.assets.open("catalog_manifest.json").bufferedReader().use {
+            CatalogVerifier.json.decodeFromString<CatalogManifest>(it.readText())
         }
-        val assetText = context.assets.open("catalog.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
-        return json.decodeFromString(CatalogPackage.serializer(), assetText)
+        val bytes = context.assets.open("catalog.json").use { it.readBytes() }
+        require(manifest.size == bytes.size.toLong() && manifest.sha256 == VaultStore.sha256Hex(bytes))
+        val catalog = CatalogVerifier.json.decodeFromString<CatalogPackage>(bytes.decodeToString())
+        require(catalog.catalogVersion == manifest.catalogVersion)
+        catalog to manifest
     }
 
-    fun loadActiveManifest(): CatalogManifest? {
-        if (importedManifestFile.exists()) {
-            runCatching {
-                return json.decodeFromString(CatalogManifest.serializer(), importedManifestFile.readText(Charsets.UTF_8))
-            }
-        }
+    private fun verified(bytes: ByteArray, meta: ByteArray, minimum: String, appVersion: Int): Pair<CatalogPackage, CatalogManifest> {
+        val key = Base64.getDecoder().decode(requireNotNull(pinnedPublicKeyBase64))
+        val manifest = CatalogVerifier.json.decodeFromString<CatalogManifest>(meta.decodeToString())
+        return CatalogVerifier.verify(bytes, manifest, key, minimum, appVersion) to manifest
+    }
+
+    private fun current(): Pair<CatalogPackage, CatalogManifest> {
+        if (!canImport || !installed.exists()) return bundled
         return runCatching {
-            val text = context.assets.open("catalog_manifest.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
-            json.decodeFromString(CatalogManifest.serializer(), text)
-        }.getOrNull()
+            DataInputStream(installed.inputStream()).use { input ->
+                val length = input.readInt()
+                require(length in 1..CatalogVerifier.MAX_MANIFEST)
+                val meta = ByteArray(length).also(input::readFully)
+                val size = installed.length() - length - 4
+                require(size in 1..CatalogVerifier.MAX_CATALOG.toLong())
+                val bytes = ByteArray(size.toInt()).also(input::readFully)
+                val active = verified(bytes, meta, bundled.first.catalogVersion, BuildConfig.VERSION_CODE)
+                val latest = context.getSharedPreferences("catalog_versions", Context.MODE_PRIVATE).getString("latest", null)
+                require(latest == null || !CatalogVerifier.newer(latest, active.first.catalogVersion))
+                active
+            }
+        }.getOrElse { bundled }
     }
 
-    /**
-     * Verifies SHA-256 hash, size, anti-rollback version, and Ed25519 signature before atomic install.
-     * Fails closed when no pinned public key is configured (no unverified catalog swaps!).
-     */
-    fun importSignedCatalog(catalogBytes: ByteArray, manifestBytes: ByteArray, currentAppVersionCode: Int): Result<CatalogPackage> {
-        val pubB64 = pinnedPublicKeyBase64
-            ?: return Result.failure(IllegalStateException("No pinned Ed25519 public key configured for catalog imports yet."))
+    fun loadActiveCatalog(): CatalogPackage = current().first
+    fun loadActiveManifest(): CatalogManifest = current().second
 
-        return runCatching {
-            val manifest = json.decodeFromString(CatalogManifest.serializer(), manifestBytes.toString(Charsets.UTF_8))
-            if (currentAppVersionCode < manifest.minAppVersion) {
-                error("App update required (minAppVersion=${manifest.minAppVersion}).")
+    // The update must report a failed synchronous version write.
+    @Suppress("UseKtx")
+    @Synchronized
+    fun importSignedCatalog(catalogBytes: ByteArray, manifestBytes: ByteArray, currentAppVersionCode: Int): Result<CatalogPackage> =
+        runCatching {
+            check(canImport)
+            require(manifestBytes.size in 1..CatalogVerifier.MAX_MANIFEST)
+            val minimum = current().first.catalogVersion
+            val floor = context.getSharedPreferences("catalog_versions", Context.MODE_PRIVATE)
+            floor.getString("latest", null)?.let { latest ->
+                val manifest = CatalogVerifier.json.decodeFromString<CatalogManifest>(manifestBytes.decodeToString())
+                require(CatalogVerifier.newer(manifest.catalogVersion, latest))
             }
-            val sha = sha256Hex(catalogBytes)
-            if (!sha.equals(manifest.sha256, ignoreCase = true)) {
-                error("SHA-256 mismatch.")
+            val (catalog, _) = verified(catalogBytes, manifestBytes, minimum, minOf(currentAppVersionCode, BuildConfig.VERSION_CODE))
+            val temp = File.createTempFile("catalog", ".tmp", context.filesDir)
+            try {
+                temp.outputStream().use { file ->
+                    val output = DataOutputStream(file)
+                    output.writeInt(manifestBytes.size)
+                    output.write(manifestBytes)
+                    output.write(catalogBytes)
+                    output.flush()
+                    file.fd.sync()
+                }
+                Files.move(temp.toPath(), installed.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+                check(floor.edit().putString("latest", catalog.catalogVersion).commit())
+                catalog
+            } finally {
+                temp.delete()
             }
-            if (catalogBytes.size.toLong() != manifest.size) {
-                error("Catalog byte size mismatch.")
-            }
-
-            // Anti-rollback protection against downgrades
-            val current = loadActiveCatalog()
-            if (manifest.catalogVersion < current.catalogVersion) {
-                error("Rollback blocked: ${manifest.catalogVersion} < ${current.catalogVersion}.")
-            }
-
-            // Verify Ed25519 signature via Google Tink (Apache-2.0)
-            val pubBytes = Base64.decode(pubB64, Base64.DEFAULT)
-            val verifier = Ed25519Verify(pubBytes)
-            val signingInput = "${manifest.schemaVersion}|${manifest.catalogVersion}|$sha|${catalogBytes.size}".toByteArray(Charsets.UTF_8)
-            val sigBytes = Base64.decode(manifest.signature, Base64.DEFAULT)
-            verifier.verify(sigBytes, signingInput)
-
-            // Parse & validate before atomic move
-            val parsed = json.decodeFromString(CatalogPackage.serializer(), catalogBytes.toString(Charsets.UTF_8))
-            val tmpCatalog = File(context.filesDir, "catalog_imported.json.tmp")
-            val tmpManifest = File(context.filesDir, "catalog_imported_manifest.json.tmp")
-            tmpCatalog.writeBytes(catalogBytes)
-            tmpManifest.writeBytes(manifestBytes)
-            if (!tmpCatalog.renameTo(importedCatalogFile)) {
-                tmpCatalog.copyTo(importedCatalogFile, overwrite = true)
-                tmpCatalog.delete()
-            }
-            if (!tmpManifest.renameTo(importedManifestFile)) {
-                tmpManifest.copyTo(importedManifestFile, overwrite = true)
-                tmpManifest.delete()
-            }
-            parsed
         }
-    }
-
-    fun resetToBundledCatalog() {
-        importedCatalogFile.delete()
-        importedManifestFile.delete()
-    }
-
-    private fun sha256Hex(bytes: ByteArray): String =
-        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 }

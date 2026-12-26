@@ -1,13 +1,14 @@
 package gr.myrights.app.ui
 
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
+import androidx.compose.ui.res.stringResource
+import gr.myrights.app.R
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -129,7 +130,7 @@ fun MyRightsAppRoot(
                         if (billingState.isProUnlocked) {
                             Surface(color = ProGold, shape = MaterialTheme.shapes.extraSmall) {
                                 Text(
-                                    "PRO",
+                                    stringResource(R.string.pro_badge),
                                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = AegeanNavy,
@@ -141,7 +142,7 @@ fun MyRightsAppRoot(
                 },
                 actions = {
                     IconButton(onClick = { showEmergencyDialog = true }) {
-                        Icon(Icons.Default.Warning, contentDescription = "112", tint = Color(0xFFFFB4AB))
+                        Icon(Icons.Default.Warning, contentDescription = stringResource(R.string.emergency_cta), tint = Color(0xFFFFB4AB))
                     }
                     TextButton(onClick = { onLanguageChanged(if (isGreek) "en" else "el") }) {
                         Text(if (isGreek) "EN" else "EL", color = Color.White, fontWeight = FontWeight.Bold)
@@ -155,25 +156,25 @@ fun MyRightsAppRoot(
                     selected = selectedTab == 0,
                     onClick = { selectedTab = 0 },
                     icon = { Icon(Icons.Default.Search, contentDescription = null) },
-                    label = { Text(if (isGreek) "Έλεγχος" else "Check") }
+                    label = { Text(stringResource(R.string.nav_check)) }
                 )
                 NavigationBarItem(
                     selected = selectedTab == 1,
                     onClick = { selectedTab = 1 },
                     icon = { Icon(Icons.Default.Folder, contentDescription = null) },
-                    label = { Text(if (isGreek) "Φάκελοι" else "Cases") }
+                    label = { Text(stringResource(R.string.nav_cases)) }
                 )
                 NavigationBarItem(
                     selected = selectedTab == 2,
                     onClick = { selectedTab = 2 },
                     icon = { Icon(Icons.Default.AccountBalance, contentDescription = null) },
-                    label = { Text(if (isGreek) "Αρχές" else "Authorities") }
+                    label = { Text(stringResource(R.string.nav_authorities)) }
                 )
                 NavigationBarItem(
                     selected = selectedTab == 3,
                     onClick = { selectedTab = 3 },
                     icon = { Icon(Icons.Default.Settings, contentDescription = null) },
-                    label = { Text(if (isGreek) "Ρυθμίσεις" else "Settings") }
+                    label = { Text(stringResource(R.string.nav_settings)) }
                 )
             }
         }
@@ -187,12 +188,13 @@ fun MyRightsAppRoot(
                     .clickable { showEmergencyDialog = true }
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        if (isGreek) "Άμεσος κίνδυνος; Πατήστε για 112 & γραμμές βοήθειας" else "Immediate danger? Tap for 112 & emergency lines",
+                        stringResource(R.string.emergency_banner),
+                        modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.labelMedium,
                         color = Color.White
                     )
@@ -213,8 +215,7 @@ fun MyRightsAppRoot(
                             showProSheet = true
                             Toast.makeText(
                                 context,
-                                if (isGreek) "Δωρεάν όριο: έως 2 ενεργοί φάκελοι. Αναβαθμίστε σε Pro."
-                                else "Free limit: up to 2 active cases. Unlock Pro for unlimited.",
+                                context.getString(R.string.free_limit_reached),
                                 Toast.LENGTH_LONG
                             ).show()
                             return@IntakeTab
@@ -260,6 +261,7 @@ fun MyRightsAppRoot(
                     onFlagSecureChanged = onFlagSecureChanged,
                     onLanguageChanged = onLanguageChanged,
                     onOpenPro = { showProSheet = true },
+                    onCatalogUpdated = { catalog = it },
                     onRestore = { cases = it; selectedTab = 1 },
                     onDeleteAllData = {
                         if (runCatching { app.vaultStore.deleteAllLocalData() }.isFailure) {
@@ -347,16 +349,16 @@ fun MyRightsAppRoot(
             onDismissRequest = { showEmergencyDialog = false },
             title = { Text(if (isGreek) "Γραμμές Έκτακτης Ανάγκης" else "Emergency Lines (Greece)", color = EmergencyRed) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     EMERGENCY_LINES.forEach { (num, el, en) ->
                         OutlinedButton(
                             onClick = {
-                                context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$num")))
+                                openDialer(context, num)
                             },
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text(if (isGreek) el else en, style = MaterialTheme.typography.bodySmall)
+                                Text(if (isGreek) el else en, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                                 Text(num, fontWeight = FontWeight.Bold, color = EmergencyRed)
                             }
                         }
@@ -373,9 +375,9 @@ fun MyRightsAppRoot(
     if (showProSheet) {
         AlertDialog(
             onDismissRequest = { showProSheet = false },
-            title = { Text(if (isGreek) "Δικαιώματα Pro — Εφάπαξ Αγορά" else "MyRightsGR Pro — One-Time Purchase") },
+            title = { Text(stringResource(R.string.pro_title)) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         if (isGreek) "Μία μόνο πληρωμή (${billingState.formattedPrice}), χωρίς συνδρομή, χωρίς διαφημίσεις."
                         else "Single one-time payment (${billingState.formattedPrice}), no subscription, no ads.",
@@ -444,6 +446,7 @@ private fun IntakeTab(
 ) {
     val context = LocalContext.current
     var query by remember { mutableStateOf("") }
+    var expanded by remember { mutableStateOf(false) }
     var selectedSector by remember { mutableStateOf<String?>(null) }
     var priorContact by remember { mutableStateOf<String?>(null) }     // "true" / "false" / null (UNKNOWN)
     var crossBorder by remember { mutableStateOf<String?>(null) }
@@ -505,17 +508,28 @@ private fun IntakeTab(
         }
 
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                SECTORS.forEach { chip ->
+            Text(if (isGreek) "Τομέας υπόθεσης" else "Case category", style = MaterialTheme.typography.titleSmall)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SECTORS.filterIndexed { index, chip -> expanded || index < 6 || selectedSector == chip.key }.forEach { chip ->
                     FilterChip(
                         selected = selectedSector == chip.key,
-                        onClick = { selectedSector = if (selectedSector == chip.key) null else chip.key },
+                        onClick = {
+                            selectedSector = if (selectedSector == chip.key) null else chip.key
+                            priorContact = null
+                            crossBorder = null
+                            pendingInCourt = null
+                            wantsAnonymous = null
+                            desiredOutcome = null
+                            region = ""
+                        },
                         label = { Text(if (isGreek) chip.el else chip.en) }
                     )
                 }
+            }
+            TextButton(onClick = { expanded = !expanded }) {
+                Text(if (expanded) (if (isGreek) "Λιγότερα" else "Show fewer")
+                    else (if (isGreek) "Όλοι οι τομείς" else "All categories"))
+                Icon(if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, contentDescription = null)
             }
         }
 
@@ -525,7 +539,7 @@ private fun IntakeTab(
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                     Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
-                            if (isGreek) "Κρίσιμες Διευκρινίσεις («Δεν γνωρίζω» = ασφαλής αποχή)" else "Critical Clarifications ('Unknown' = safe abstention)",
+                            if (isGreek) "Λίγες διευκρινίσεις" else "A few details",
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -613,12 +627,12 @@ private fun IntakeTab(
                 Card {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            if (isGreek) "Ασφαλής Αποχή — Απαιτούνται Περισσότερα Στοιχεία" else "Safe Abstention — More Details Needed",
+                            if (isGreek) "Χρειάζονται περισσότερα στοιχεία" else "More information needed",
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            if (isGreek) "Επιλέξτε τομέα και απαντήστε στις κρίσιμες ερωτήσεις. Λείπουν: ${result.missingCriticalFacts.joinToString(", ")}"
-                            else "Pick a sector and answer critical questions. Missing: ${result.missingCriticalFacts.joinToString(", ")}",
+                            if (isGreek) "Επιλέξτε τομέα και απαντήστε στις ερωτήσεις που γνωρίζετε. Αν τα στοιχεία δεν επαρκούν, δεν εμφανίζεται σύσταση."
+                            else "Choose a category and answer what you know. We only suggest a route when there is enough information.",
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
@@ -642,7 +656,7 @@ private fun IntakeTab(
                             if (isGreek) match.procedure.summaryEl else match.procedure.summaryEn,
                             style = MaterialTheme.typography.bodySmall
                         )
-                        match.procedure.deadlineRule?.let { dr ->
+                        match.procedure.deadlineRule?.takeIf { it.isVerified && result.catalogFresh && match.procedure.reviewStatus == "reviewed" }?.let { dr ->
                             Text(
                                 "⏱ " + (if (isGreek) dr.noteEl else dr.noteEn),
                                 style = MaterialTheme.typography.labelSmall,
@@ -661,7 +675,7 @@ private fun IntakeTab(
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(onClick = { onCreateCase(match, query, facts) }) {
                                 Text(if (isGreek) "Νέος Φάκελος" else "Open Case")
                             }
@@ -677,7 +691,11 @@ private fun IntakeTab(
         // Honest status footer
         item {
             Text(
-                "Catalog v${catalog.catalogVersion} • ${if (CatalogFreshnessGuard.isFresh(catalog)) "ACTIVE" else "EXPIRED"} • ${catalog.status}",
+                when {
+                    !result.catalogFresh -> if (isGreek) "Ο κατάλογος έχει λήξει" else "Catalog expired"
+                    catalog.status == CatalogStatus.draft -> if (isGreek) "Δοκιμαστικός κατάλογος • Εκκρεμεί νομικός έλεγχος" else "Draft catalog • Legal review pending"
+                    else -> "v${catalog.catalogVersion}"
+                },
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 6.dp, bottom = 12.dp)
@@ -690,7 +708,7 @@ private fun IntakeTab(
 private fun TriStateQuestionRow(label: String, value: String?, isGreek: Boolean, onChange: (String?) -> Unit) {
     Column {
         Text(label, style = MaterialTheme.typography.bodySmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(selected = value == "true", onClick = { onChange("true") }, label = { Text(if (isGreek) "Ναι" else "Yes") })
             FilterChip(selected = value == "false", onClick = { onChange("false") }, label = { Text(if (isGreek) "Όχι" else "No") })
             FilterChip(selected = value == null, onClick = { onChange(null) }, label = { Text(if (isGreek) "Άγνωστο" else "Unknown") })
@@ -709,7 +727,7 @@ private fun TriStateChoiceRow(
 ) {
     Column {
         Text(label, style = MaterialTheme.typography.bodySmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(selected = value == optionA.first, onClick = { onChange(optionA.first) }, label = { Text(optionA.second) })
             FilterChip(selected = value == optionB.first, onClick = { onChange(optionB.first) }, label = { Text(optionB.second) })
             FilterChip(selected = value == null, onClick = { onChange(null) }, label = { Text(if (isGreek) "Άγνωστο" else "Unknown") })
@@ -733,7 +751,7 @@ private fun CasesTab(
     ) {
         if (!isPro) {
             item {
-                Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF8E1))) {
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(12.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -834,7 +852,7 @@ private fun AuthoritiesTab(catalog: CatalogPackage, isGreek: Boolean) {
                             Text(if (isGreek) "Άνοιγμα" else "Open")
                         }
                         auth.hotline?.let { phone ->
-                            TextButton(onClick = { context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))) }) {
+                            TextButton(onClick = { openDialer(context, phone) }) {
                                 Text(phone)
                             }
                         }
@@ -857,6 +875,7 @@ private fun SettingsTab(
     onFlagSecureChanged: (Boolean) -> Unit,
     onLanguageChanged: (String) -> Unit,
     onOpenPro: () -> Unit,
+    onCatalogUpdated: (CatalogPackage) -> Unit,
     onRestore: (List<CaseRecord>) -> Unit,
     onDeleteAllData: () -> Unit
 ) {
@@ -869,7 +888,7 @@ private fun SettingsTab(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Card(colors = CardDefaults.cardColors(containerColor = if (isPro) Color(0xFFE8F5E9) else Color(0xFFFFF8E1))) {
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     if (isPro) (if (isGreek) "Δικαιώματα Pro Ενεργό" else "MyRightsGR Pro Active")
@@ -892,7 +911,7 @@ private fun SettingsTab(
         Card {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(if (isGreek) "Γλώσσα / Language" else "Language / Γλώσσα", fontWeight = FontWeight.Bold)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(selected = isGreek, onClick = { onLanguageChanged("el") }, label = { Text("Ελληνικά (Δικαιώματα)") })
                     FilterChip(selected = !isGreek, onClick = { onLanguageChanged("en") }, label = { Text("English (MyRightsGR)") })
                 }
@@ -923,15 +942,13 @@ private fun SettingsTab(
         Card {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(if (isGreek) "Πληροφορίες & Διαφάνεια AI" else "About & AI Transparency", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.disclaimer_short), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.ai_act_notice), style = MaterialTheme.typography.bodySmall)
+                CatalogImport(app.catalogRepository, isGreek, onCatalogUpdated)
                 TextButton(onClick = { showLicenses = true }) {
                     Text(if (isGreek) "Άδειες λογισμικού" else "Software licenses")
                 }
                 Text("Version: ${BuildConfig.VERSION_NAME} • Catalog: ${catalog.catalogVersion} (${catalog.status})", style = MaterialTheme.typography.bodySmall)
-                Text(
-                    if (isGreek) "EU AI Act (2024/1689) Άρθρο 50: deterministic engine — χωρίς cloud AI, χωρίς telemetry, χωρίς δικαίωμα INTERNET."
-                    else "EU AI Act (2024/1689) Art. 50: deterministic engine — zero cloud AI, zero telemetry, zero INTERNET permission.",
-                    style = MaterialTheme.typography.bodySmall
-                )
                 Text(
                     if (isGreek) "Copyright (c) 2026 [LEGAL_ENTITY_OR_OWNER_NAME]. Με επιφύλαξη παντός δικαιώματος."
                     else "Copyright (c) 2026 [LEGAL_ENTITY_OR_OWNER_NAME]. All rights reserved.",
@@ -974,5 +991,13 @@ private fun SettingsTab(
                 TextButton(onClick = { confirmErase = false }) { Text(if (isGreek) "Άκυρο" else "Cancel") }
             }
         )
+    }
+}
+
+private fun openDialer(context: android.content.Context, number: String) {
+    try {
+        context.startActivity(Intent(Intent.ACTION_DIAL, "tel:$number".toUri()))
+    } catch (_: android.content.ActivityNotFoundException) {
+        Toast.makeText(context, number, Toast.LENGTH_LONG).show()
     }
 }
