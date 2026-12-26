@@ -71,12 +71,12 @@ class VisualControlsTest {
                     }
                 }
             }
-            tapText("Επιλέξτε αν γνωρίζετε")
+            tapText("Διαλέξτε απάντηση")
             assertTrue(device.wait(Until.hasObject(By.text(field.el)), 8_000))
             device.pressBack()
             assertTrue(device.wait(Until.gone(By.text(field.el)), 8_000))
             assertNull(state.facts()[field.key])
-            tapText("Επιλέξτε αν γνωρίζετε")
+            tapText("Διαλέξτε απάντηση")
             tapText("Νορβηγία")
             assertTrue(device.wait(Until.gone(By.text(field.el)), 8_000))
             assertEquals("norway", state.facts()[field.key])
@@ -108,7 +108,7 @@ class VisualControlsTest {
             assertTrue(device.wait(Until.hasObject(By.text("Areas · 1")), 8_000))
             tapText("Clear")
             tapText("Cancel")
-            tapText("Save redacted copy")
+            tapText("Save edited copy")
             assertTrue(finished.await(8, TimeUnit.SECONDS))
             assertEquals(RectF(.25f, .25f, .75f, .75f), saved.get().single())
         }
@@ -136,15 +136,15 @@ class VisualControlsTest {
                     }
                 }
             }
-            assertTrue(device.wait(Until.hasObject(By.text("Review export · ZIP")), 8_000))
-            if (!device.hasObject(By.text("Choose file"))) {
+            assertTrue(device.wait(Until.hasObject(By.text("Review ZIP contents")), 8_000))
+            if (!device.hasObject(By.text("Choose where to save"))) {
                 device.swipe(device.displayWidth / 2, device.displayHeight * 4 / 5,
                     device.displayWidth / 2, device.displayHeight / 3, 30)
             }
             assertTrue(device.wait(Until.hasObject(By.text("Selected copies · 0")), 8_000))
             tapText("Copy 1")
             assertTrue(device.wait(Until.hasObject(By.text("Selected copies · 1")), 8_000))
-            tapText("Choose file")
+            tapText("Choose where to save")
             assertTrue(finished.await(8, TimeUnit.SECONDS))
             assertEquals(setOf(masked.id), selection.get())
         }
@@ -160,11 +160,11 @@ class VisualControlsTest {
                     MyRightsTheme { RedactionDialog(source, false, {}, saved::set) }
                 }
             }
-            val image = device.wait(Until.findObject(By.desc("Image to redact")), 12_000)!!.visibleBounds
+            val image = device.wait(Until.findObject(By.desc("Image to edit")), 12_000)!!.visibleBounds
             assertEquals(2f, image.width().toFloat() / image.height(), 0.04f)
             device.drag(image.left + image.width() / 4, image.top + image.height() / 4,
                 image.left + image.width() * 3 / 4, image.top + image.height() * 3 / 4, 35)
-            device.wait(Until.findObject(By.text("Save redacted copy")), 8_000)!!.click()
+            device.wait(Until.findObject(By.text("Save edited copy")), 8_000)!!.click()
             device.waitForIdle()
             val box = requireNotNull(saved.get()).single()
             assertTrue(box.contains(.5f, .5f) && !box.contains(.1f, .1f))

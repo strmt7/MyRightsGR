@@ -62,7 +62,7 @@ internal fun BackupControls(
         if (result.resultCode != Activity.RESULT_OK) return
         val uri = result.data?.data
         if (uri?.scheme != ContentResolver.SCHEME_CONTENT) {
-            problem = if (greek) "Επιλέξτε ξανά το αρχείο." else "Please select the file again."
+            problem = if (greek) "Δεν μπορέσαμε να ανοίξουμε το αρχείο. Επιλέξτε το ξανά." else "We couldn’t open the file. Please select it again."
             return
         }
         selected = BackupDocument(uri, restoring)
@@ -87,15 +87,15 @@ internal fun BackupControls(
         try {
             if (importing) readPicker.launch(intent) else writePicker.launch(intent)
         } catch (_: ActivityNotFoundException) {
-            problem = if (greek) "Δεν υπάρχει εφαρμογή επιλογής αρχείου." else "No file picker is available."
+            problem = if (greek) "Δεν ανοίγει η εφαρμογή διαχείρισης αρχείων." else "Your device can’t open the file browser."
         }
     }
 
-    OutlinedButton(onClick = { choose(false) }, modifier = Modifier.fillMaxWidth()) {
-        Text(if (greek) "Κρυπτογραφημένο αντίγραφο (Pro)" else "Encrypted backup (Pro)")
+    OutlinedButton(onClick = { choose(false) }, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
+        Text(if (greek) "Δημιουργία (Pro)" else "Back up (Pro)")
     }
-    OutlinedButton(onClick = { choose(true) }, modifier = Modifier.fillMaxWidth()) {
-        Text(if (greek) "Επαναφορά αντιγράφου (Pro)" else "Restore backup (Pro)")
+    OutlinedButton(onClick = { choose(true) }, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
+        Text(if (greek) "Επαναφορά (Pro)" else "Restore (Pro)")
     }
     problem?.let {
         Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
@@ -104,25 +104,29 @@ internal fun BackupControls(
     val (uri, restore) = selected ?: return
     AlertDialog(
         onDismissRequest = { if (!busy) clear() },
-        title = { Text(if (restore) (if (greek) "Επαναφορά" else "Restore") else (if (greek) "Αντίγραφο" else "Backup")) },
+        title = {
+            Text(if (restore) {
+                if (greek) "Επαναφορά από αντίγραφο" else "Restore from backup"
+            } else if (greek) "Νέο αντίγραφο" else "New encrypted backup")
+        },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(if (restore) {
-                    if (greek) "Προσθήκη φακέλων και συνημμένων χωρίς αντικατάσταση. Τα διπλότυπα ακυρώνουν την εισαγωγή. Οι υπενθυμίσεις χρειάζονται νέο έλεγχο."
-                    else "Add cases and evidence without replacing anything. Duplicate cases cancel the import. Recheck reminders after restoring."
+                    if (greek) "Οι φάκελοι και τα αρχεία που έχετε ήδη δεν θα αλλάξουν. Αν βρεθεί έστω ένα διπλότυπο, η επαναφορά ακυρώνεται. Μετά την επαναφορά, ορίστε ξανά τις υπενθυμίσεις σας."
+                    else "Your existing cases and files won’t change. If any case or attachment is already here, the entire restore stops. Set up your reminders again after restoring."
                 } else {
-                    if (greek) "Περιλαμβάνει όλα τα πρωτότυπα και αντίγραφα. Φυλάξτε τη φράση χωριστά. Δεν υπάρχει ανάκτηση κωδικού."
-                    else "Includes all originals and copies. Keep the passphrase separately. There is no password recovery."
+                    if (greek) "Το αντίγραφο περιλαμβάνει όλους τους φακέλους σας, τα πρωτότυπα αρχεία και τα αντίγραφα που έχετε επεξεργαστεί. Φυλάξτε τον κωδικό χωριστά. Αν τον ξεχάσετε, δεν θα μπορείτε να τον ανακτήσετε."
+                    else "This backup includes all your cases, original files and edited copies. Keep the password separate from the backup. If you forget it, you won’t be able to recover it."
                 })
                 if (busy) {
                     LinearProgressIndicator(Modifier.fillMaxWidth())
                 } else {
-                    SecretInput(password, if (greek) "Φράση (12–256 χαρακτήρες)" else "Passphrase (12–256 characters)")
+                    SecretInput(password, if (greek) "Κωδικός αντιγράφου (12–256 χαρακτήρες)" else "Backup password (12–256 characters)")
                     if (!restore) {
                         val mismatch = if (repeat.text.isNotEmpty() && !password.text.contentEquals(repeat.text)) {
-                            if (greek) "Οι φράσεις δεν ταιριάζουν." else "The passphrases do not match."
+                            if (greek) "Οι κωδικοί δεν ταιριάζουν." else "The passwords don’t match."
                         } else null
-                        SecretInput(repeat, if (greek) "Επανάληψη φράσης" else "Repeat passphrase", mismatch)
+                        SecretInput(repeat, if (greek) "Γράψτε ξανά τον κωδικό" else "Enter the password again", mismatch)
                     }
                 }
             }
@@ -148,19 +152,23 @@ internal fun BackupControls(
                                 }
                             }
                             if (cases != null) restored(cases)
-                            Toast.makeText(context, if (greek) "Η διαδικασία ολοκληρώθηκε." else "Backup operation complete.", Toast.LENGTH_SHORT).show()
+                            val message = if (restore) {
+                                if (greek) "Η επαναφορά ολοκληρώθηκε. Ορίστε ξανά τις υπενθυμίσεις σας."
+                                else "Backup restored. Set up your reminders again."
+                            } else if (greek) "Το αντίγραφο αποθηκεύτηκε και ελέγχθηκε." else "Backup saved and verified."
+                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: ReadbackUnavailable) {
-                            problem = if (greek) "Το αντίγραφο δεν επαληθεύτηκε. Κρατήστε τα αρχικά δεδομένα και δοκιμάστε άλλη θέση."
-                                else "Could not verify the backup. Keep the original data and try a different location."
+                            problem = if (greek) "Δεν μπορέσαμε να ελέγξουμε αν αποθηκεύτηκε σωστά το αντίγραφο. Κρατήστε τα αρχικά δεδομένα και δοκιμάστε άλλη θέση αποθήκευσης."
+                                else "We couldn’t verify the backup. Keep your original data and try saving the backup somewhere else."
                         } catch (_: Exception) {
                             problem = if (restore) {
-                                if (greek) "Η εισαγωγή απέτυχε. Ελέγξτε τη φράση, το αρχείο και τυχόν διπλότυπα."
-                                else "Restore failed. Check the passphrase, file and duplicate cases."
+                                if (greek) "Η επαναφορά δεν ολοκληρώθηκε. Ελέγξτε τον κωδικό, το αρχείο και αν υπάρχουν ήδη φάκελοι ή συνημμένα του αντιγράφου στη συσκευή σας."
+                                else "We couldn’t restore this backup. Check the password and file, then look for any cases or attachments you already have."
                             } else {
-                                if (greek) "Η δημιουργία αντιγράφου απέτυχε. Διαγράψτε τυχόν ημιτελές αρχείο και ελέγξτε τον χώρο αποθήκευσης."
-                                else "Backup failed. Delete any partial file and check available storage."
+                                if (greek) "Το αντίγραφο δεν δημιουργήθηκε. Διαγράψτε τυχόν ημιτελές αρχείο και ελέγξτε τον διαθέσιμο χώρο."
+                                else "We couldn’t create the backup. Delete any incomplete file and check how much storage space you have."
                             }
                         } finally {
                             pass.fill('\u0000')
@@ -169,7 +177,11 @@ internal fun BackupControls(
                         }
                     }
                 }
-            ) { Text(if (greek) "Συνέχεια" else "Continue") }
+            ) {
+                Text(if (restore) {
+                    if (greek) "Επαναφορά" else "Restore"
+                } else if (greek) "Δημιουργία αντιγράφου" else "Create backup")
+            }
         },
         dismissButton = { TextButton(enabled = !busy, onClick = { clear() }) { Text(if (greek) "Άκυρο" else "Cancel") } }
     )

@@ -178,8 +178,8 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
     ): RoutingResult {
         val fresh = CatalogFreshnessGuard.isFresh(catalog, now)
         val freshnessWarning = if (!fresh) {
-            if (isGreek) "Ο κατάλογος έχει λήξει ή ανασταλεί. Η άμεση υποβολή και οι μη επαληθευμένες προθεσμίες είναι απενεργοποιημένες."
-            else "Catalog is expired or suspended. Direct submission handoff and unverified deadlines are disabled."
+            if (isGreek) "Ο κατάλογος δεν είναι σε ισχύ. Δεν μπορείτε να προχωρήσετε σε υποβολή ή να υπολογίσετε προθεσμίες."
+            else "The directory is out of date or unavailable. You can’t send a draft or calculate deadlines right now."
         } else null
 
         // Step 1: Emergency short-circuit

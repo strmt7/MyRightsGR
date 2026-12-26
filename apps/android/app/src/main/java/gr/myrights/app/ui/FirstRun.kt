@@ -34,19 +34,19 @@ internal fun Welcome(greek: Boolean, accept: () -> Unit) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Illustration()
-            Heading(if (greek) "Τα δικαιώματά σας,\nσε ένα μέρος." else "Your rights,\nin one place.")
-            DetailLine(Icons.Outlined.Lock, if (greek) "Μόνο στη συσκευή σας" else "Only on this device",
-                if (greek) "Κρυπτογραφημένοι φάκελοι, χωρίς λογαριασμό. Χωρίς αντίγραφο, η απώλεια της συσκευής σημαίνει απώλεια των φακέλων."
-                else "Encrypted cases, no account. Without a backup, losing this device means losing your cases.")
-            DetailLine(Icons.AutoMirrored.Outlined.FactCheck, if (greek) "Πώς λειτουργεί" else "How it works",
-                if (greek) "Για την Ελλάδα, με τοπικούς κανόνες και πρότυπα κειμένου. Δεν χρησιμοποιείται παραγωγική ΤΝ."
-                else "For Greece, using local rules and text templates. No generative AI is running.")
-            Notice(if (greek) "Δοκιμαστική έκδοση. Εκκρεμεί νομικός έλεγχος. Η εφαρμογή δεν είναι δικηγόρος ή κρατική υπηρεσία και δεν παρέχει νομικές συμβουλές."
-                else "Preview pending legal review. This app is neither a lawyer nor a government service and provides no legal advice.")
-            Text(if (greek) "Σε άμεσο κίνδυνο καλέστε το 112." else "In immediate danger, call 112.",
+            Heading(if (greek) "Πού να απευθυνθώ;" else "Who can help?")
+            DetailLine(Icons.AutoMirrored.Outlined.FactCheck, if (greek) "Από πού να ξεκινήσετε" else "Where to start",
+                if (greek) "Γράψτε τι συνέβη και δείτε σε ποια υπηρεσία μπορείτε να απευθυνθείτε. Η αναζήτηση γίνεται στη συσκευή σας."
+                else "Describe what happened to find services in Greece that may be able to help. Your search stays on this device.")
+            DetailLine(Icons.Outlined.Lock, if (greek) "Χωρίς λογαριασμό" else "Your cases stay on this device",
+                if (greek) "Οι φάκελοι αποθηκεύονται κρυπτογραφημένοι. Αν χάσετε τη συσκευή, θα τους ανακτήσετε μόνο από αντίγραφο ασφαλείας."
+                else "Your cases are encrypted on this device. You don’t need an account. If you lose the device, you’ll need a backup to recover them.")
+            Notice(if (greek) "Η δοκιμαστική έκδοση δεν έχει ακόμη ελεγχθεί από νομικό. Η εφαρμογή δεν ανήκει στο Δημόσιο και δεν παρέχει νομικές συμβουλές. Για την υπόθεσή σας συμβουλευτείτε δικηγόρο."
+                else "This preview is awaiting legal review. MyRightsGR is independent of the government and does not provide legal advice. For advice about your case, speak to a lawyer.")
+            Text(if (greek) "Αν κινδυνεύετε, καλέστε αμέσως το 112." else "If you’re in immediate danger, call 112.",
                 style = fonts.labelLarge, color = colors.error)
         }
-        Box(Modifier.padding(vertical = 14.dp)) { Primary(if (greek) "Κατανόησα" else "I understand", onClick = accept) }
+        Box(Modifier.padding(vertical = 14.dp)) { Primary(if (greek) "Το κατάλαβα" else "I understand", onClick = accept) }
     }
 }
 
@@ -57,7 +57,7 @@ private val lines = listOf(
     Triple("199", "Πυροσβεστική", "Fire service"),
     Triple("108", "Λιμενικό", "Coast guard"),
     Triple("15900", "Γραμμή SOS για γυναίκες", "SOS helpline for women"),
-    Triple("1056", "Γραμμή για τα παιδιά", "Children’s helpline")
+    Triple("1056", "Γραμμή SOS για τα παιδιά", "Children’s helpline")
 )
 
 @Composable
@@ -65,8 +65,8 @@ internal fun EmergencyPage(greek: Boolean, close: () -> Unit, dial: (String) -> 
     PageDialog(if (greek) "Άμεση βοήθεια" else "Urgent help", greek, close) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(pageInsets),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Notice(if (greek) "Σε άμεσο κίνδυνο καλέστε το 112. Επιλέξτε αριθμό για να ανοίξει το τηλέφωνο. Εσείς ξεκινάτε την κλήση."
-                else "In immediate danger, call 112. Choose a number to open the dialer. You start the call.", urgent = true)
+            Notice(if (greek) "Αν κινδυνεύετε, καλέστε αμέσως το 112. Πατήστε έναν αριθμό για να τον δείτε στο τηλέφωνό σας. Η κλήση ξεκινά μόνο αν πατήσετε το κουμπί κλήσης."
+                else "If you’re in immediate danger, call 112. Tap a number to open it in your phone app. You decide when to make the call.", urgent = true)
             for ((number, el, en) in lines) {
                 val first = number == "112"
                 Surface(onClick = { dial(number) }, shape = MaterialTheme.shapes.medium,
@@ -85,34 +85,34 @@ internal fun EmergencyPage(greek: Boolean, close: () -> Unit, dial: (String) -> 
 
 @Composable
 internal fun ProPage(greek: Boolean, billing: BillingState, close: () -> Unit, restore: () -> Unit, purchase: () -> Unit) {
-    PageDialog(if (greek) "Επιλογές Pro" else "Pro features", greek, close) {
+    PageDialog(if (greek) "Τι περιλαμβάνει το Pro" else "What’s included in Pro", greek, close) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(pageInsets), verticalArrangement = Arrangement.spacedBy(18.dp)) {
             ProBanner(greek, billing.isProUnlocked)
-            DetailLine(Icons.Outlined.Folder, if (greek) "Χωρίς όριο φακέλων" else "Unlimited cases",
-                if (greek) "Ιστορικό, συσχετίσεις και τοπικές υπενθυμίσεις για επαληθευμένες προθεσμίες."
-                else "Timeline, related procedures and on-device reminders for verified deadlines.")
-            DetailLine(Icons.Outlined.Image, if (greek) "Αποδεικτικά" else "Evidence",
-                if (greek) "Συνημμένα και απόκρυψη στοιχείων σε αντίγραφο εικόνας."
-                else "Keep attachments and redact details on a copy of an image.")
-            DetailLine(Icons.Outlined.FileDownload, if (greek) "Εξαγωγή και αντίγραφα" else "Export and backup",
-                if (greek) "Εξαγωγή PDF ή ZIP και κρυπτογραφημένο αντίγραφο ασφαλείας με κωδικό."
-                else "PDF or ZIP export and encrypted backup with a passphrase.")
-            Text(if (greek) "Δωρεάν για όλους • Αναζήτηση, κατάλογος αρχών, 112 και δύο ενεργοί φάκελοι."
-                else "Free for everyone • Search, directory, 112 and two active cases.", style = fonts.bodyMedium)
+            DetailLine(Icons.Outlined.Folder, if (greek) "Όσοι φάκελοι χρειάζεστε" else "Unlimited cases",
+                if (greek) "Κρατήστε το ιστορικό κάθε υπόθεσης και δείτε τις σχετικές διαδικασίες. Οι υπενθυμίσεις αφορούν μόνο επαληθευμένες προθεσμίες."
+                else "Keep a timeline for each case and explore related options. Reminders are available only for verified deadlines.")
+            DetailLine(Icons.Outlined.Image, if (greek) "Έγγραφα και φωτογραφίες" else "Documents and photos",
+                if (greek) "Προσθέστε αρχεία στον φάκελο. Αν μια φωτογραφία δείχνει προσωπικά στοιχεία, καλύψτε τα σε αντίγραφο."
+                else "Add documents and photos to a case. Cover sensitive details on a copy and keep the original intact.")
+            DetailLine(Icons.Outlined.FileDownload, if (greek) "Εξαγωγή και αντίγραφα ασφαλείας" else "Export and backup",
+                if (greek) "Αποθηκεύστε το προσχέδιο σε PDF ή επιλέξτε ποια αντίγραφα θα μπουν στο ZIP. Κρατήστε ξεχωριστά ένα κρυπτογραφημένο αντίγραφο ασφαλείας."
+                else "Save your draft as a PDF or choose which redacted copies to include in a ZIP. You can also make an encrypted backup.")
+            Text(if (greek) "Η αναζήτηση, ο κατάλογος φορέων και οι αριθμοί έκτακτης ανάγκης είναι δωρεάν. Μπορείτε να έχετε έως δύο ενεργούς φακέλους."
+                else "Search, the directory and emergency numbers are free. You can keep up to two cases active at a time.", style = fonts.bodyMedium)
             if (!billing.isProUnlocked) {
                 val price = billing.formattedPrice?.takeIf { billing.isConnected }
-                if (price == null) Text(if (greek) "Η αγορά δεν είναι διαθέσιμη" else "Purchase unavailable",
+                if (price == null) Text(if (greek) "Η αγορά δεν είναι διαθέσιμη αυτή τη στιγμή." else "Purchases are unavailable right now.",
                     Modifier.fillMaxWidth(), color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
                 else Primary(if (greek) "Αγορά Pro · $price" else "Buy Pro · $price", onClick = purchase)
             }
             TextButton(restore, Modifier.fillMaxWidth()) {
-                Text(if (greek) "Επαναφορά αγορών Google Play" else "Restore Google Play purchases")
+                Text(if (greek) "Επαναφορά αγοράς από το Google Play" else "Restore purchase from Google Play")
             }
             val status = when (billing.statusMessage) {
-                StoreMessage.RESTORE_OFFLINE -> if (greek) "Για επαναφορά χρειάζεται σύνδεση στο Google Play." else "Connect to Google Play to restore."
-                StoreMessage.NOT_FOUND -> if (greek) "Δεν βρέθηκε ενεργή αγορά Pro." else "No active Pro purchase found."
-                StoreMessage.PENDING -> if (greek) "Αναμένεται επιβεβαίωση αγοράς." else "Purchase pending confirmation."
-                StoreMessage.FAILED -> if (greek) "Η αγορά απέτυχε." else "Purchase failed."
+                StoreMessage.RESTORE_OFFLINE -> if (greek) "Συνδεθείτε στο Google Play για να επαναφέρετε την αγορά σας." else "Connect to Google Play to restore your purchase."
+                StoreMessage.NOT_FOUND -> if (greek) "Δεν βρέθηκε αγορά του Pro σε αυτόν τον λογαριασμό." else "We couldn’t find a Pro purchase for this account."
+                StoreMessage.PENDING -> if (greek) "Το Google Play δεν έχει επιβεβαιώσει ακόμη την αγορά." else "Google Play hasn’t confirmed your purchase yet."
+                StoreMessage.FAILED -> if (greek) "Η αγορά δεν ολοκληρώθηκε." else "The purchase didn’t go through."
                 StoreMessage.UNAVAILABLE, null -> null
             }
             if (status != null) Text(status, Modifier.semantics { liveRegion = LiveRegionMode.Polite },

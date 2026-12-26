@@ -53,6 +53,12 @@ These checks span design iterations. They are separate from physical accessibili
 | 41 | Competing edits | Saved an edit from another snapshot, rejected stale changes, then checked deletion and restoration for unintended overwrites. |
 | 42 | Seller selection | Replaced the longest lists with scrollable selection dialogs. Dismissed the picker without answering, chose Norway and cleared it again with the Greek “Δεν ξέρω” action. |
 | 43 | Fractional mask boundaries | Checked synthetic pixels where a mask touches part of a pixel. Every intersecting pixel was black and the adjacent untouched pixel retained its colour. |
+| 44 | Starting a question | Rewrote the first screen around what happened. Used everyday examples in each language and checked that a person can start with a topic or their own words. |
+| 45 | Topic labels | Typing “Τράπεζες” used to favour oversight over everyday banking after the copy edit. Added a round trip for all 52 visible labels. Selecting a topic supplies no case facts. |
+| 46 | Case list | At 320 dp and 200% text the Greek heading and case count now have room to wrap. Decorative icons yield space to text. |
+| 47 | Settings | At the same scale checked that the screenshot control stays visible beside its Greek label. The narrow app bar keeps language and emergency actions accessible. |
+| 48 | Backup actions | Replaced long pill labels splitting Greek words with two shorter actions. Checked both buttons and the password explanation at 320 dp and 200% text on API 36. |
+| 49 | Dates and case history | Accept day-first dates in new entries. Keep calendar dates stable across time zones and show timestamps on the local day. Older ISO dates remain readable. |
 
 ## How to repeat
 

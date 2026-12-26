@@ -48,7 +48,7 @@ fun RedactionDialog(
     onSaveCopy: (List<RectF>) -> Unit
 ) {
     val editor = remember(bitmap) { MaskEditor(bitmap.width, bitmap.height) }
-    PageDialog(if (isGreek) "Απόκρυψη σε αντίγραφο" else "Redact a copy", isGreek, onDismiss) {
+    PageDialog(if (isGreek) "Απόκρυψη στοιχείων" else "Hide details in a copy", isGreek, onDismiss) {
         BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp)) {
             // Keep the image still and visible while scrolling through the edge controls.
             if (maxWidth >= 500.dp && maxWidth > maxHeight) {
@@ -81,7 +81,7 @@ private fun MaskPreview(bitmap: Bitmap, editor: MaskEditor, greek: Boolean, modi
         var pending by remember(editor, w, h) { mutableStateOf<RedactionArea?>(null) }
         Image(
             bitmap = remember(bitmap) { bitmap.asImageBitmap() },
-            contentDescription = if (greek) "Εικόνα προς απόκρυψη" else "Image to redact",
+            contentDescription = if (greek) "Εικόνα για επεξεργασία" else "Image to edit",
             contentScale = ContentScale.FillBounds,
             modifier = Modifier.size(w, h).background(Color.White)
                 .drawWithContent {
@@ -142,7 +142,7 @@ private fun MaskTools(editor: MaskEditor, greek: Boolean, save: (List<RectF>) ->
     val canAdd = enabled && !editor.fullyCovered
     var confirmClear by remember(editor) { mutableStateOf(false) }
     val saveButton: @Composable () -> Unit = {
-        Primary(if (greek) "Αποθήκευση αντιγράφου" else "Save redacted copy",
+        Primary(if (greek) "Αποθήκευση αντιγράφου" else "Save edited copy",
             enabled = enabled && areas.isNotEmpty()) {
             if (!editor.dragging && areas.isNotEmpty()) save(editor.rectangles())
         }
@@ -156,8 +156,8 @@ private fun MaskTools(editor: MaskEditor, greek: Boolean, save: (List<RectF>) ->
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    if (greek) "Σύρετε πάνω στην εικόνα ή προσθέστε μια περιοχή και ρυθμίστε τα όριά της. Το πρωτότυπο μένει ανέπαφο."
-                    else "Drag on the image or add an area and adjust its edges. The original stays unchanged.",
+                    if (greek) "Σύρετε το δάχτυλό σας πάνω στα στοιχεία που θέλετε να κρύψετε ή προσθέστε μια περιοχή και ρυθμίστε τα όριά της. Το πρωτότυπο παραμένει όπως είναι."
+                    else "Drag over the details you want to hide, or add an area and adjust its edges. The original stays unchanged.",
                     style = fonts.bodyMedium, color = colors.onSurfaceVariant
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -174,7 +174,7 @@ private fun MaskTools(editor: MaskEditor, greek: Boolean, save: (List<RectF>) ->
                         onClick = { areas.add(RedactionArea.full(editor.width, editor.height)) },
                         enabled = canAdd,
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
-                    ) { Text(if (greek) "Πλήρης κάλυψη" else "Cover all") }
+                    ) { Text(if (greek) "Κάλυψη όλης της εικόνας" else "Cover all") }
                 }
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -182,7 +182,7 @@ private fun MaskTools(editor: MaskEditor, greek: Boolean, save: (List<RectF>) ->
                 ) {
                     Text(
                         if (editor.fullyCovered) {
-                            if (greek) "Πλήρης κάλυψη εικόνας" else "Entire image covered"
+                            if (greek) "Καλύψατε όλη την εικόνα" else "Entire image covered"
                         } else {
                             if (greek) "Περιοχές · ${areas.size}" else "Areas · ${areas.size}"
                         },
@@ -193,17 +193,17 @@ private fun MaskTools(editor: MaskEditor, greek: Boolean, save: (List<RectF>) ->
                         Text(if (greek) "Αναίρεση" else "Undo")
                     }
                     TextButton(onClick = { confirmClear = true }, enabled = enabled && areas.isNotEmpty()) {
-                        Text(if (greek) "Καθαρισμός" else "Clear")
+                        Text(if (greek) "Αφαίρεση όλων" else "Clear")
                     }
                 }
                 val last = areas.lastOrNull()
                 if (last != null) {
                     Panel {
-                        Text(if (greek) "Όρια τελευταίας περιοχής" else "Adjust the last area",
+                        Text(if (greek) "Ρύθμιση της τελευταίας περιοχής" else "Adjust the last area",
                             style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
                         Text(
-                            if (greek) "Αποστάσεις από την πάνω αριστερή γωνία. Πατήστε − ή + για αλλαγή κατά ένα pixel."
-                            else "Measured from the top left. Tap − or + to adjust by one pixel.",
+                            if (greek) "Οι αποστάσεις μετρώνται από την πάνω αριστερή γωνία. Με κάθε πάτημα στο − ή στο + μετακινείτε το όριο κατά ένα πίξελ."
+                            else "Distances are measured from the top left corner. Tap − or + to move an edge by one pixel.",
                             style = fonts.bodySmall, color = colors.onSurfaceVariant
                         )
                         val index = areas.lastIndex
@@ -251,7 +251,8 @@ private fun EdgeControl(
     change: (Int) -> Unit
 ) {
     Column {
-        Text("$label · $position px", style = fonts.labelLarge)
+        val distance = if (greek) "$position πίξελ" else if (position == 1) "1 pixel" else "$position pixels"
+        Text("$label · $distance", style = fonts.labelLarge)
         // Keep the row in place if the opposite edge moves to within one pixel of the border.
         // Use in-memory slider state so changing areas, undo and the step buttons share one value.
         val slider = remember(range) {
@@ -263,8 +264,8 @@ private fun EdgeControl(
         SideEffect { slider.value = position.toFloat() }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { change(position - 1) }, enabled = enabled && position > range.first,
-                modifier = Modifier.semantics { stateDescription = "$position px" }) {
-                Icon(Icons.Outlined.Remove, if (greek) "$label, μείωση κατά ένα pixel" else "$label, decrease by one pixel")
+                modifier = Modifier.semantics { stateDescription = distance }) {
+                Icon(Icons.Outlined.Remove, if (greek) "$label, μείωση κατά ένα πίξελ" else "$label, decrease by one pixel")
             }
             Slider(
                 state = slider,
@@ -272,12 +273,12 @@ private fun EdgeControl(
                 enabled = enabled && range.first < range.last,
                 modifier = Modifier.weight(1f).semantics {
                     contentDescription = label
-                    stateDescription = "$position px"
+                    stateDescription = distance
                 }
             )
             IconButton(onClick = { change(position + 1) }, enabled = enabled && position < range.last,
-                modifier = Modifier.semantics { stateDescription = "$position px" }) {
-                Icon(Icons.Outlined.Add, if (greek) "$label, αύξηση κατά ένα pixel" else "$label, increase by one pixel")
+                modifier = Modifier.semantics { stateDescription = distance }) {
+                Icon(Icons.Outlined.Add, if (greek) "$label, αύξηση κατά ένα πίξελ" else "$label, increase by one pixel")
             }
         }
     }

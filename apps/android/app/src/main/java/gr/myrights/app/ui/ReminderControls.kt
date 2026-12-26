@@ -23,11 +23,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private fun triggerLabel(key: String, greek: Boolean): String? = when (key) {
-    "delivery_date" -> if (greek) "Ημερομηνία παράδοσης" else "Delivery date"
-    "knowledge_date" -> if (greek) "Ημερομηνία που λάβατε γνώση" else "Date you became aware"
-    "notification_date" -> if (greek) "Ημερομηνία κοινοποίησης" else "Date you were notified"
-    "complaint_submitted_date" -> if (greek) "Ημερομηνία υποβολής παραπόνου" else "Complaint submission date"
-    "request_received_date" -> if (greek) "Παραλαβή αιτήματος από τον υπεύθυνο" else "Date the controller received your request"
+    "delivery_date" -> if (greek) "Πότε παραλάβατε το προϊόν;" else "When did you receive the product?"
+    "knowledge_date" -> if (greek) "Πότε μάθατε για το περιστατικό;" else "When did you first learn what happened?"
+    "notification_date" -> if (greek) "Πότε σας κοινοποιήθηκε η πράξη;" else "When were you formally notified of the decision?"
+    "complaint_submitted_date" -> if (greek) "Πότε υποβάλατε το παράπονό σας;" else "When did you submit your complaint?"
+    "request_received_date" -> if (greek) "Πότε παρέλαβε ο υπεύθυνος επεξεργασίας το αίτημά σας;" else "When did the data controller receive your request?"
     else -> null
 }
 
@@ -92,7 +92,8 @@ internal fun ReminderControls(
     val scope = rememberCoroutineScope()
     var busy by remember(record.id) { mutableStateOf(false) }
     val checking = if (greek) "Έλεγχος υπενθύμισης…" else "Checking reminder…"
-    val disabled = if (greek) "Ελέγξτε την άδεια ειδοποιήσεων στις Ρυθμίσεις." else "Check notification access in Settings."
+    val disabled = if (greek) "Για να λάβετε υπενθύμιση, επιτρέψτε τις ειδοποιήσεις της εφαρμογής στις Ρυθμίσεις."
+        else "Allow notifications for this app in Settings to receive reminders."
     if (busy) {
         Text(checking, style = fonts.bodyMedium)
         return
@@ -105,13 +106,13 @@ internal fun ReminderControls(
         when {
             work == null -> Text(checking, style = fonts.bodyMedium)
             work.failed -> {
-                Notice(if (greek) "Δεν ήταν δυνατός ο έλεγχος της υπενθύμισης." else "Could not check the reminder.")
+                Notice(if (greek) "Δεν μπορέσαμε να ελέγξουμε αν η υπενθύμιση είναι ενεργή." else "We couldn’t check whether your reminder is active.")
                 TextButton({ attempt++ }) { Text(if (greek) "Νέος έλεγχος" else "Check again") }
             }
             blocked -> Notice(disabled)
             due != null -> Text(
-                (if (greek) "Εκκρεμεί υπενθύμιση για " else "Reminder pending for ") +
-                    due + " · " + rule?.sourceIds.orEmpty().joinToString(), style = fonts.bodyMedium
+                (if (greek) "Η υπενθύμιση είναι ενεργή. Η προθεσμία λήγει στις " else "Reminder active. The deadline is ") +
+                    displayDate(due.toString(), greek) + " · " + rule?.sourceIds.orEmpty().joinToString(), style = fonts.bodyMedium
             )
             else -> Text(if (greek) "Δεν υπάρχει ενεργή υπενθύμιση." else "No active reminder.", style = fonts.bodyMedium)
         }
@@ -132,27 +133,42 @@ internal fun ReminderControls(
         TextButton(upgrade) { Text(if (greek) "Υπενθύμιση προθεσμίας (Pro)" else "Deadline reminder (Pro)") }
         return
     }
-    var date by remember(record.id, record.reminderWorkId, trigger) {
+    var date by remember(record.id, record.reminderWorkId, trigger, greek) {
         val confirmed = record.facts[trigger]?.takeIf {
             it.key == trigger && it.provenance == FactProvenance.USER_CONFIRMED && validDate(it.value)
         }
-        mutableStateOf(confirmed?.value.orEmpty())
+        mutableStateOf(confirmed?.value?.let { displayDate(it, greek) }.orEmpty())
     }
     var denied by remember(record.id, record.reminderWorkId, date) { mutableStateOf(false) }
-    val candidate = record.copy(facts = record.facts + (trigger to UserFact(trigger, date)))
-    val due = if (validDate(date)) ReviewPolicy.dueDate(catalog, candidate, now) else null
+    val candidate = canonicalDate(date)?.let { iso ->
+        record.copy(facts = record.facts + (trigger to UserFact(trigger, iso)))
+    }
+    val due = candidate?.let { ReviewPolicy.dueDate(catalog, it, now) }
+    val invalid = date.isNotEmpty() && due == null
+    Text(if (greek) "Υπενθύμιση προθεσμίας" else "Deadline reminder", style = fonts.titleMedium)
+    Text(label, style = fonts.titleSmall)
     OutlinedTextField(date, { date = it.take(10) }, Modifier.fillMaxWidth(),
-        singleLine = true, label = { Text(label) }, supportingText = { Text("YYYY-MM-DD") },
-        isError = date.length == 10 && due == null)
-    if (due == null) return
-    Text((if (greek) "Προθεσμία " else "Due date ") + due + " · " + rule.sourceIds.joinToString())
+        singleLine = true, label = { Text(if (greek) "Ημερομηνία" else "Date") },
+        supportingText = {
+            Text(when {
+                invalid && candidate != null -> if (greek) "Δεν προκύπτει προθεσμία από αυτή την ημερομηνία."
+                    else "We can’t calculate a deadline from this date."
+                invalid && greek -> "Ελέγξτε την ημερομηνία. Γράψτε πρώτα την ημέρα, π.χ. 21/3/2026."
+                invalid -> "Check the date. Enter the day first, for example 21/3/2026."
+                greek -> "Π.χ. 21/3/2026. Αν δεν είστε σίγουροι, αφήστε το κενό."
+                else -> "Day/month/year, for example 21/3/2026. Leave blank if unsure."
+            })
+        },
+        isError = invalid)
+    if (candidate == null || due == null) return
+    Text((if (greek) "Η προθεσμία λήγει στις " else "The deadline is ") + displayDate(due.toString(), greek) + " · " + rule.sourceIds.joinToString())
     if (DeadlineReminderWorker.scheduleTime(catalog, candidate, due, now) == null) {
-        Text(if (greek) "Η υπενθύμιση δεν μπορεί να οριστεί με αυτές τις ημερομηνίες."
-            else "A reminder is unavailable for these dates.", style = fonts.bodySmall)
+        Text(if (greek) "Δεν μπορείτε να ορίσετε υπενθύμιση για αυτή την προθεσμία."
+            else "You can’t set a reminder for this deadline.", style = fonts.bodySmall)
         return
     }
-    Text(if (greek) "Η συσκευή θα προσπαθήσει να σας ειδοποιήσει τρεις ημέρες νωρίτερα. Ελέγχετε την ημερομηνία ανεξάρτητα."
-        else "Android will try to remind you three days earlier. Check the date independently.", style = fonts.bodySmall)
+    Text(if (greek) "Μπορείτε να ορίσετε υπενθύμιση τρεις ημέρες πριν από τη λήξη της προθεσμίας. Σημειώστε και εσείς την ημερομηνία, γιατί η ειδοποίηση μπορεί να μη φτάσει."
+        else "You can set a reminder for three days before the deadline. Keep a note of the date in case the notification doesn’t arrive.", style = fonts.bodySmall)
     if (denied && !blocked && !DeadlineReminderWorker.notificationsAllowed(context)) Notice(disabled)
     fun schedule() {
         if (busy) return
@@ -200,7 +216,7 @@ internal fun ReminderControls(
         } else schedule()
     }, enabled = !awaitingPermission) {
         Text(if (record.reminderEnabled) {
-            if (greek) "Επιβεβαίωση ημερομηνίας και νέα προσπάθεια" else "Confirm date and retry"
-        } else if (greek) "Επιβεβαίωση και υπενθύμιση" else "Confirm date and remind me")
+            if (greek) "Επιβεβαίωση ημερομηνίας και νέα προσπάθεια" else "Confirm date and try again"
+        } else if (greek) "Επιβεβαίωση ημερομηνίας και ορισμός υπενθύμισης" else "Confirm date and set reminder")
     }
 }

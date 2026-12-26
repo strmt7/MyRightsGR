@@ -128,7 +128,7 @@ internal fun ProBanner(greek: Boolean, active: Boolean, click: (() -> Unit)? = n
                     style = fonts.bodyMedium, color = Glass
                 )
             }
-            Token(if (click == null) Icons.Outlined.AutoAwesome else Icons.AutoMirrored.Rounded.ArrowForward, Pine, Glass)
+            if (!needsTextSpace) Token(if (click == null) Icons.Outlined.AutoAwesome else Icons.AutoMirrored.Rounded.ArrowForward, Pine, Glass)
         }
     }
 }

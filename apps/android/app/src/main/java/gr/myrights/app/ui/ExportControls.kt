@@ -95,12 +95,12 @@ private object ActiveExports {
 
 private fun ExportOutcome.text(greek: Boolean): String = when (this) {
     ExportOutcome.VERIFIED -> if (greek) "Το αρχείο αποθηκεύτηκε και ελέγχθηκε." else "File saved and verified."
-    ExportOutcome.UNVERIFIED -> if (greek) "Δεν επαληθεύτηκε το αρχείο. Ελέγξτε το πριν το μοιραστείτε."
-        else "File could not be verified. Check it before sharing."
-    ExportOutcome.FAILED_REMOVED -> if (greek) "Αποτυχία εξαγωγής. Το ημιτελές αρχείο διαγράφηκε."
-        else "Export failed. Incomplete file removed."
-    ExportOutcome.FAILED -> if (greek) "Αποτυχία εξαγωγής. Διαγράψτε τυχόν ημιτελές αρχείο."
-        else "Export failed. Delete any partial file."
+    ExportOutcome.UNVERIFIED -> if (greek) "Δεν μπορέσαμε να ελέγξουμε αν αποθηκεύτηκε σωστά το αρχείο. Ανοίξτε το και ελέγξτε το πριν το μοιραστείτε."
+        else "We couldn’t verify the saved file. Open it and check it before sharing."
+    ExportOutcome.FAILED_REMOVED -> if (greek) "Η αποθήκευση δεν ολοκληρώθηκε. Το ημιτελές αρχείο διαγράφηκε."
+        else "We couldn’t save the file. The incomplete copy was deleted."
+    ExportOutcome.FAILED -> if (greek) "Η αποθήκευση δεν ολοκληρώθηκε. Αν δημιουργήθηκε ημιτελές αρχείο, διαγράψτε το."
+        else "We couldn’t save the file. Delete any incomplete copy."
 }
 
 @Composable
@@ -121,8 +121,8 @@ internal fun ExportControls(
             if (uri == null || uri.scheme != ContentResolver.SCHEME_CONTENT || plan == null ||
                 !pro || plan.record != record || plan.text != draft || plan.greek != greek ||
                 plan.procedure != procedure || plan.authority != authority) {
-                Toast.makeText(context, if (greek) "Δεν έγινε εξαγωγή. Ελέγξτε ξανά το περιεχόμενο."
-                    else "Nothing exported. Review the content again.", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, if (greek) "Το περιεχόμενο δεν αποθηκεύτηκε. Ελέγξτε το ξανά πριν συνεχίσετε."
+                    else "The contents weren’t saved. Review them again before continuing.", Toast.LENGTH_LONG).show()
                 return@rememberLauncherForActivityResult
             }
             ActiveExports.start(context, uri, store, plan)
@@ -132,7 +132,10 @@ internal fun ExportControls(
         for (zip in listOf(false, true)) {
             OutlinedButton(enabled = !busy, onClick = {
                 if (!pro) upgrade() else { packet = zip; confirm = true }
-            }) { Text((if (zip) "ZIP" else "PDF") + if (pro) "" else " · Pro") }
+            }) {
+                val format = if (zip) "ZIP" else "PDF"
+                Text((if (greek) "Αποθήκευση ως $format" else "Save as $format") + if (pro) "" else " · Pro")
+            }
         }
     }
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -161,8 +164,8 @@ internal fun ExportControls(
                 picker.launch(intent)
             } catch (_: android.content.ActivityNotFoundException) {
                 reviewed = null
-                Toast.makeText(context, if (greek) "Δεν υπάρχει εφαρμογή αποθήκευσης."
-                    else "No document picker is available.", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, if (greek) "Δεν ανοίγει η εφαρμογή διαχείρισης αρχείων."
+                    else "Your device can’t open the file browser.", Toast.LENGTH_LONG).show()
             }
         }
     }

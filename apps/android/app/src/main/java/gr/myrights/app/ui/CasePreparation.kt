@@ -33,14 +33,14 @@ internal fun CasePreparation(
             color = colors.primaryContainer) {
             Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Icon(Icons.Outlined.Checklist, null)
+                if (!needsTextSpace) Icon(Icons.Outlined.Checklist, null)
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(title, style = fonts.titleMedium)
                     if (items.isNotEmpty()) {
-                        Text(if (greek) "$done από ${items.size} στοιχεία" else "$done of ${items.size} items", style = fonts.bodyMedium)
+                        Text(if (greek) "$done από ${items.size}" else "$done of ${items.size} checked", style = fonts.bodyMedium)
                         LinearProgressIndicator(progress = { done.toFloat() / items.size },
                             modifier = Modifier.fillMaxWidth(), trackColor = colors.surface)
-                    } else Text(if (greek) "Όνομα φακέλου" else "Case label", style = fonts.bodyMedium)
+                    } else Text(if (greek) "Όνομα φακέλου" else "Case name", style = fonts.bodyMedium)
                 }
                 Icon(Icons.Outlined.ChevronRight, null)
             }
@@ -55,14 +55,14 @@ internal fun CasePreparation(
             if (!closed) OutlinedTextField(
                 draft.label, { if (it.length <= 60) session.preparation = draft.copy(label = it) },
                 Modifier.fillMaxWidth(), singleLine = true,
-                label = { Text(if (greek) "Ιδιωτικό όνομα φακέλου" else "Private case label") },
-                supportingText = { Text(if (greek) "Προαιρετικό. Δεν εμφανίζεται στην εξαγωγή PDF ή ZIP."
-                    else "Optional. Omitted from PDF and ZIP exports.") }
+                label = { Text(if (greek) "Όνομα φακέλου" else "Case name") },
+                supportingText = { Text(if (greek) "Προαιρετικό. Δεν εμφανίζεται στο PDF ή στο ZIP."
+                    else "Optional. Hidden in PDF and ZIP exports.") }
             )
             if (draft.items.isNotEmpty()) Panel {
-                Text(if (greek) "Τι έχω συγκεντρώσει" else "What I have gathered", style = fonts.titleLarge)
-                Text(if (greek) "Η επιλογή δεν επισυνάπτει αρχείο ούτε επιβεβαιώνει την εγκυρότητά του."
-                    else "Checking an item does not attach or verify a file.", style = fonts.bodyMedium)
+                Text(if (greek) "Τι έχετε συγκεντρώσει" else "What you’ve gathered", style = fonts.titleLarge)
+                Text(if (greek) "Όταν σημειώνετε ένα στοιχείο, δεν επισυνάπτεται αρχείο ούτε ελέγχεται η εγκυρότητά του."
+                    else "Ticking a box doesn’t attach a file or check that it’s valid.", style = fonts.bodyMedium)
                 draft.items.forEachIndexed { index, item ->
                     HorizontalDivider()
                     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
@@ -77,7 +77,9 @@ internal fun CasePreparation(
                     }
                 }
             }
-            if (!closed) Primary(if (greek) "Αποθήκευση λίστας" else "Save checklist", draft != start) {
+            if (!closed) Primary(if (draft.items.isEmpty()) {
+                if (greek) "Αποθήκευση ονόματος" else "Save case name"
+            } else if (greek) "Αποθήκευση λίστας" else "Save checklist", draft != start) {
                 if (save(record.copy(preparation = draft.items, privateLabel = draft.label.trim(),
                         updatedAtIso = Instant.now().toString()))) session.preparation = null
             }
@@ -87,8 +89,8 @@ internal fun CasePreparation(
     }
     if (discard) AlertDialog(
         onDismissRequest = { discard = false },
-        title = { Text(if (greek) "Απόρριψη αλλαγών στη λίστα;" else "Discard checklist changes?") },
+        title = { Text(if (greek) "Να απορριφθούν οι αλλαγές σας;" else "Discard your changes?") },
         confirmButton = { TextButton({ session.preparation = null }) { Text(if (greek) "Απόρριψη" else "Discard") } },
-        dismissButton = { TextButton({ discard = false }) { Text(if (greek) "Συνέχεια" else "Keep editing") } }
+        dismissButton = { TextButton({ discard = false }) { Text(if (greek) "Συνέχεια επεξεργασίας" else "Keep editing") } }
     )
 }

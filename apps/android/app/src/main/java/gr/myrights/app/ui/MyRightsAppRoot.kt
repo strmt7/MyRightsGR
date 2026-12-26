@@ -58,9 +58,9 @@ fun MyRightsAppRoot(
     if (cases == null) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text(if (isGreek) "Ο φάκελος δεν διαβάζεται. Τα δεδομένα δεν αντικαταστάθηκαν." else "Cannot read the vault. Stored data has been preserved.")
-            Text(if (isGreek) "Σε άμεσο κίνδυνο καλέστε 112." else "In immediate danger call 112.")
-            Button(onClick = { attempt++ }) { Text(if (isGreek) "Νέα προσπάθεια" else "Retry") }
+            Text(if (isGreek) "Δεν άνοιξαν οι φάκελοί σας. Τα αποθηκευμένα στοιχεία έμειναν ως είχαν." else "Your cases couldn’t be opened. Your saved data is still in place.")
+            Text(if (isGreek) "Αν κινδυνεύετε, καλέστε αμέσως το 112." else "If you’re in immediate danger, call 112.")
+            Button(onClick = { attempt++ }) { Text(if (isGreek) "Δοκιμάστε ξανά" else "Retry") }
         }
         return
     }
@@ -83,8 +83,8 @@ fun MyRightsAppRoot(
             session.editing = null
             session.preparation = null
         }
-        Toast.makeText(context, if (isGreek) "Τα δεδομένα άλλαξαν. Ελέγξτε τα και δοκιμάστε ξανά."
-            else "Data changed. Review the latest version and try again.", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, if (isGreek) "Ο φάκελος άλλαξε. Ελέγξτε την τελευταία έκδοση και δοκιμάστε ξανά."
+            else "The case has changed. Check the latest version and try again.", Toast.LENGTH_LONG).show()
     }
 
     fun persistCases(commit: () -> List<CaseRecord>): Boolean {
@@ -95,7 +95,7 @@ fun MyRightsAppRoot(
             refreshAfterConflict(changed)
             false
         } catch (_: Exception) {
-            Toast.makeText(context, if (isGreek) "Αποτυχία αποθήκευσης" else "Could not save changes", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, if (isGreek) "Οι αλλαγές δεν αποθηκεύτηκαν." else "Could not save changes", Toast.LENGTH_LONG).show()
             false
         }
     }
@@ -141,7 +141,8 @@ fun MyRightsAppRoot(
                         preparation = match.procedure.preparationItems(),
                         facts = factsMap.mapValues { (k, v) -> UserFact(k, v) },
                         timeline = listOf(
-                            TimelineEntry(UUID.randomUUID().toString(), now, if (isGreek) "Δημιουργία φακέλου" else "Case created", match.procedure.id)
+                            TimelineEntry(UUID.randomUUID().toString(), now, if (isGreek) "Άνοιγμα φακέλου" else "Case opened",
+                                match.procedure.id, provenance = "case_created")
                         ),
                         createdAtIso = now,
                         updatedAtIso = now
@@ -183,7 +184,7 @@ fun MyRightsAppRoot(
                         refreshAfterConflict(changed)
                         return@SettingsTab
                     } catch (_: Exception) {
-                        Toast.makeText(context, if (isGreek) "Ατελής διαγραφή" else "Deletion incomplete", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, if (isGreek) "Δεν διαγράφηκαν όλα τα στοιχεία." else "Some data couldn’t be deleted.", Toast.LENGTH_LONG).show()
                         activity.recreate()
                         return@SettingsTab
                     }
@@ -200,7 +201,7 @@ fun MyRightsAppRoot(
                     showOnboarding = true
                     Toast.makeText(
                         context,
-                        if (isGreek) "Όλα τα τοπικά δεδομένα διαγράφηκαν οριστικά." else "All local data permanently deleted.",
+                        if (isGreek) "Τα δεδομένα της εφαρμογής διαγράφηκαν από τη συσκευή." else "The app’s data has been erased from this device.",
                         Toast.LENGTH_LONG
                     ).show()
                 }

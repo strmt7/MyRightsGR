@@ -40,6 +40,13 @@ internal val colors @Composable get() = MaterialTheme.colorScheme
 internal val fonts @Composable get() = MaterialTheme.typography
 internal val pageInsets = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 26.dp)
 
+// Keep full-size text and reclaim horizontal room from decorative details.
+internal val needsTextSpace: Boolean
+    @Composable get() {
+        val width = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.width
+        return with(LocalDensity.current) { width.toDp() / fontScale < 285.dp }
+    }
+
 @Composable
 internal fun Heading(title: String, subtitle: String? = null) {
     Text(title, style = fonts.headlineLarge, modifier = Modifier.semantics { heading() })
@@ -67,15 +74,17 @@ internal fun Token(icon: ImageVector, tint: Color = colors.primary, fill: Color 
 internal fun Primary(label: String, enabled: Boolean = true, onClick: () -> Unit) {
     Button(onClick, Modifier.fillMaxWidth().heightIn(min = 56.dp), enabled = enabled, shape = MaterialTheme.shapes.medium) {
         Text(label, Modifier.weight(1f, fill = false), textAlign = TextAlign.Center)
-        Spacer(Modifier.width(10.dp))
-        Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(20.dp))
+        if (!needsTextSpace) {
+            Spacer(Modifier.width(10.dp))
+            Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(20.dp))
+        }
     }
 }
 
 @Composable
 internal fun DetailLine(icon: ImageVector, title: String, body: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        Token(icon)
+        if (!needsTextSpace) Token(icon)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(title, style = fonts.titleMedium)
             Text(body, style = fonts.bodyMedium, color = colors.onSurfaceVariant)
@@ -157,7 +166,7 @@ private data class Destination(val icon: ImageVector, val el: String, val en: St
 private val destinations = listOf(
     Destination(Icons.Outlined.Home, "Αρχική", "Home"),
     Destination(Icons.Outlined.Folder, "Φάκελοι", "Cases"),
-    Destination(Icons.Outlined.AccountBalance, "Αρχές", "Directory"),
+    Destination(Icons.Outlined.AccountBalance, "Φορείς", "Directory"),
     Destination(Icons.Outlined.Settings, "Ρυθμίσεις", "Settings")
 )
 

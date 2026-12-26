@@ -31,22 +31,24 @@ internal fun ReviewExport(
     var selected by remember { mutableStateOf(emptySet<String>()) }
     var preview by remember { mutableStateOf<EvidenceItem?>(null) }
     val format = if (packet) "ZIP" else "PDF"
-    PageDialog(if (greek) "Έλεγχος εξαγωγής · $format" else "Review export · $format", greek, cancel) {
+    PageDialog(if (greek) "Ελέγξτε το $format" else "Review $format contents", greek, cancel) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Notice(if (greek) "Το αρχείο αποθηκεύεται χωρίς κρυπτογράφηση εκτός εφαρμογής. Ελέγξτε το κείμενο για προσωπικά στοιχεία."
-                else "This file will be saved outside the app without encryption. Check your text for personal details.")
+            Notice(if (greek) "Το αρχείο θα αποθηκευτεί έξω από την εφαρμογή, χωρίς κρυπτογράφηση. Ελέγξτε μήπως περιέχει προσωπικά στοιχεία που θέλετε να αφαιρέσετε."
+                else "This file will be saved outside the app without encryption. Check for personal details you’d like to remove.")
             Panel {
                 Text(if (greek) procedure.titleEl else procedure.titleEn, style = fonts.titleMedium)
                 Text(if (greek) "Προσχέδιο" else "Draft", color = colors.primary, style = fonts.labelLarge)
-                Text(draft.ifBlank { if (greek) "Κενό προσχέδιο" else "Empty draft" },
+                Text(draft.ifBlank { if (greek) "Δεν έχετε γράψει ακόμη κείμενο." else "Your draft is empty." },
                     modifier = Modifier.heightIn(max = 268.dp).verticalScroll(rememberScrollState()), style = fonts.bodyMedium)
-                Text(procedure.id + " · v" + record.catalogVersion, style = fonts.labelSmall, color = colors.onSurfaceVariant)
+                Text(if (greek) "Το αρχείο θα περιέχει επίσης τον φορέα, την κατάσταση του φακέλου και τους κωδικούς των πηγών."
+                    else "The file also includes the organisation, case status and source IDs.",
+                    style = fonts.bodySmall, color = colors.onSurfaceVariant)
             }
             if (packet && copies.isNotEmpty()) {
-                Text(if (greek) "Αντίγραφα με απόκρυψη" else "Redacted copies", style = fonts.titleLarge)
-                Text(if (greek) "Επιλέξτε όσα θέλετε να συμπεριλάβετε. Τα πρωτότυπα μένουν στον φάκελο."
-                    else "Choose the copies to include. Originals stay in your case.")
+                Text(if (greek) "Αντίγραφα με απόκρυψη στοιχείων" else "Edited copies", style = fonts.titleLarge)
+                Text(if (greek) "Επιλέξτε τα αντίγραφα που θέλετε να προσθέσετε στο ZIP. Τα πρωτότυπα μένουν στον φάκελό σας."
+                    else "Choose which copies to add to the ZIP. The originals stay in your case.")
                 copies.forEachIndexed { index, item ->
                     val checked = item.id in selected
                     val label = (if (greek) "Αντίγραφο " else "Copy ") + (index + 1)
@@ -58,7 +60,9 @@ internal fun ReviewExport(
                             Checkbox(checked, onCheckedChange = null)
                             Column {
                                 Text(label, style = fonts.titleMedium)
-                                Text(item.addedAtIso.take(10) + " · " + item.sha256.take(10), style = fonts.labelMedium)
+                                val date = displayDate(item.addedAtIso, greek)
+                                val fingerprint = "SHA-256 " + item.sha256.take(10) + "…"
+                                Text(if (date.isBlank()) fingerprint else "$date · $fingerprint", style = fonts.labelMedium)
                             }
                         }
                         val expanded = preview == item
@@ -75,9 +79,9 @@ internal fun ReviewExport(
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     style = fonts.titleMedium, color = colors.primary)
             } else {
-                Text(if (greek) "Δεν περιλαμβάνονται συνημμένα." else "No attachments included.")
+                Text(if (greek) "Το $format δεν θα περιλαμβάνει συνημμένα." else "The $format won’t include any attachments.")
             }
-            Primary(if (greek) "Επιλογή αρχείου" else "Choose file") { choose(selected) }
+            Primary(if (greek) "Επιλογή θέσης αποθήκευσης" else "Choose where to save") { choose(selected) }
         }
     }
 }
@@ -105,7 +109,7 @@ private fun CopyPreview(store: VaultStore, item: EvidenceItem, label: String, gr
     val bmp = loaded?.getOrNull()
     when {
         loaded == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
-        bmp == null -> Text(if (greek) "Η εικόνα δεν είναι διαθέσιμη" else "Image unavailable",
+        bmp == null -> Text(if (greek) "Δεν ήταν δυνατή η προεπισκόπηση της εικόνας." else "We couldn’t show a preview of this image.",
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         else -> Image(bmp.asImageBitmap(), label, Modifier.fillMaxWidth().heightIn(max = 360.dp))
     }

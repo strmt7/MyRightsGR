@@ -5,20 +5,20 @@
     "category": "emergency",
     "remedy_type": "emergency_help",
     "territorial_scope": "GR",
-    "title_el": "Άμεσος Κίνδυνος — Κλήση 112",
-    "title_en": "Immediate Danger — Call 112",
-    "summary_el": "Σε άμεσο κίνδυνο ζωής, σωματικής ακεραιότητας, φωτιάς, ατυχήματος ή εγκληματικής ενέργειας, καλέστε αμέσως το 112 (ή 100 Αστυνομία, 166 ΕΚΑΒ, 199 Πυροσβεστική, 108 Λιμενικό, 15900 Γραμμή SOS Κατά της Βίας, 1056 Χαμόγελο του Παιδιού).",
-    "summary_en": "For immediate danger to life, safety, fire, medical emergency, or crime in progress, call 112 immediately (Police 100, Ambulance 166, Fire 199, Coast Guard 108, SOS Violence Line 15900, Smile of the Child 1056).",
+    "title_el": "Σε άμεσο κίνδυνο καλέστε το 112",
+    "title_en": "Call 112 in an emergency",
+    "summary_el": "Καλέστε αμέσως το 112 αν κινδυνεύει κάποιος ή αν χρειάζεστε άμεση βοήθεια για φωτιά, ατύχημα ή έγκλημα σε εξέλιξη. Μπορείτε επίσης να καλέσετε την Αστυνομία (100), το ΕΚΑΒ (166), την Πυροσβεστική (199) ή το Λιμενικό (108). Για τη βία κατά των γυναικών υπάρχει η γραμμή SOS 15900. Για τα παιδιά καλέστε το 1056 («Το Χαμόγελο του Παιδιού»).",
+    "summary_en": "Call 112 now if anyone is in danger or you need urgent help with a fire, an accident, a medical emergency or a crime in progress. You can also call the police (100), an ambulance (166), the fire service (199) or the coast guard (108). For violence against women, call SOS on 15900. For children, call The Smile of the Child on 1056.",
     "keywords": ["112", "επειγον", "κινδυνος", "βια", "απειλη", "φωτια", "ασθενοφορο", "αιμορραγια", "αυτοκτονια", "emergency", "danger", "violence", "threat", "fire", "ambulance", "assault", "help", "kindynos", "epeigon"],
     "predicates": [
       { "fact_key": "is_emergency", "op": "equals", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Δεν αντικαθιστά τη νομική προσφυγή για μη επείγουσες αστικές διαφορές."],
-    "exclusions_en": ["Not for non-urgent civil/consumer disputes."],
-    "warnings_el": ["Η εφαρμογή δεν πραγματοποιεί αυτόματες κλήσεις έκτακτης ανάγκης. Πατήστε τον αριθμό στο τηλέφωνό σας."],
-    "warnings_en": ["The app does not place autonomous emergency calls. Dial directly from your phone."],
-    "evidence_checklist_el": ["Ακριβής τοποθεσία / διεύθυνση", "Σύντομη περιγραφή περιστατικού"],
-    "evidence_checklist_en": ["Exact location / address", "Brief description of the incident"],
+    "exclusions_el": ["Το 112 είναι μόνο για έκτακτες ανάγκες. Για αστικές ή καταναλωτικές διαφορές που δεν επείγουν, απευθυνθείτε στην αρμόδια υπηρεσία."],
+    "exclusions_en": ["Use 112 for emergencies only. For a civil or consumer dispute that can wait, contact the relevant authority."],
+    "warnings_el": ["Η εφαρμογή δεν καλεί αυτόματα. Ξεκινήστε εσείς την κλήση από το τηλέφωνό σας."],
+    "warnings_en": ["You need to start the call on your phone. The app won’t dial automatically."],
+    "evidence_checklist_el": ["Ακριβές σημείο ή διεύθυνση", "Τι συνέβη, με λίγα λόγια"],
+    "evidence_checklist_en": ["Exact location or address", "A brief account of what happened"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "phone_emergency",
@@ -44,10 +44,10 @@
     "category": "consumer",
     "remedy_type": "individual_redress",
     "territorial_scope": "GR",
-    "title_el": "Έγγραφο Παράπονο στην Επιχείρηση (Βήμα 1)",
-    "title_en": "Written Complaint to the Merchant (Step 1)",
-    "summary_el": "Πριν προσφύγετε σε φορέα ΕΕΔ, υποβάλετε γραπτό παράπονο στην επιχείρηση (email ή φόρμα με απόδειξη) και κρατήστε τον αριθμό αναφοράς/πρωτοκόλλου.",
-    "summary_en": "Before escalating to ADR/ombudsman mediation, submit a written complaint to the merchant (email or portal with receipt) and keep the reference number.",
+    "title_el": "Γραπτό παράπονο στην επιχείρηση",
+    "title_en": "Write to the seller first",
+    "summary_el": "Πριν ζητήσετε εξωδικαστική επίλυση, εξηγήστε στην επιχείρηση τι συνέβη και τι ζητάτε. Στείλτε email ή χρησιμοποιήστε τη φόρμα της και κρατήστε τον αριθμό αναφοράς ή πρωτοκόλλου.",
+    "summary_en": "Before seeking mediation, email the seller or use their complaint form. Explain what went wrong and what you’d like them to do. Note the reference number.",
     "keywords": ["καταστημα", "αγορα", "παραγγελια", "προιον", "eshop", "επιστροφη", "χρεωση", "απατηλη", "παραπονο", "merchant", "shop", "order", "refund", "product", "purchase", "parapono", "epistrofi", "katastima", "agora"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "consumer", "critical": true },
@@ -55,12 +55,12 @@
       { "fact_key": "personal_purchase", "op": "equals", "value": true, "critical": true },
       { "fact_key": "prior_company_contact", "op": "equals", "value": false, "critical": true }
     ],
-    "exclusions_el": ["Δεν ισχύει για ιδιωτικές συναλλαγές μεταξύ ιδιωτών (C2C) εκτός καταναλωτικού δικαίου."],
-    "exclusions_en": ["Does not apply to private consumer-to-consumer (C2C) sales."],
-    "warnings_el": ["Κρατήστε στιγμιότυπα οθόνης, απόδειξη αγοράς και επιβεβαίωση αποστολής."],
-    "warnings_en": ["Keep screenshots, purchase receipts, and proof of sending."],
-    "evidence_checklist_el": ["Απόδειξη αγοράς / τιμολόγιο", "Επιβεβαίωση παραγγελίας", "Φωτογραφίες ή τεκμήρια προβλήματος", "Πλήρη στοιχεία επιχείρησης"],
-    "evidence_checklist_en": ["Receipt / invoice", "Order confirmation", "Photos or evidence of the issue", "Full merchant details"],
+    "exclusions_el": ["Η διαδικασία αυτή δεν αφορά αγοραπωλησίες μεταξύ ιδιωτών."],
+    "exclusions_en": ["This process doesn’t cover a private sale between individuals."],
+    "warnings_el": ["Φυλάξτε την απόδειξη αγοράς, τα στιγμιότυπα οθόνης και το αποδεικτικό αποστολής του παραπόνου σας."],
+    "warnings_en": ["Keep screenshots, your purchase receipt and confirmation that you sent the complaint."],
+    "evidence_checklist_el": ["Απόδειξη αγοράς ή τιμολόγιο", "Επιβεβαίωση παραγγελίας", "Φωτογραφίες ή άλλα στοιχεία που δείχνουν το πρόβλημα", "Πλήρη στοιχεία της επιχείρησης"],
+    "evidence_checklist_en": ["Receipt or invoice", "Order confirmation", "Photos or other evidence of the problem", "Seller’s full business details"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "email_handoff",
@@ -87,9 +87,9 @@
     "remedy_type": "individual_redress",
     "territorial_scope": "GR_EU",
     "title_el": "Υπαναχώρηση από αγορά",
-    "title_en": "Withdrawal from a purchase",
-    "summary_el": "Ελέγξτε τον τρόπο σύναψης της σύμβασης, τις ημερομηνίες παραλαβής και τις εξαιρέσεις πριν ζητήσετε υπαναχώρηση.",
-    "summary_en": "Check how the contract was made, delivery dates and exclusions before requesting withdrawal.",
+    "title_en": "Changing your mind about a purchase",
+    "summary_el": "Αν αλλάξατε γνώμη, δείτε πώς κάνατε την αγορά και πότε παραλάβατε το προϊόν. Ελέγξτε αν έχετε δικαίωμα υπαναχώρησης στη δική σας περίπτωση.",
+    "summary_en": "To check whether you can withdraw from the purchase, look at how you made the agreement, when the goods arrived and whether any exceptions apply.",
     "keywords": ["υπαναχωρηση", "14 μερες", "online", "eshop", "επιστροφη χρηματων", "ακυρωση παραγγελιας", "εξ αποστασεως", "withdrawal", "14 days", "distance", "cancel order", "cooling off", "ypanaxorisi", "epanaxorisi", "eshop"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "consumer", "critical": true },
@@ -99,17 +99,17 @@
       { "fact_key": "event_date", "op": "exists", "value": true, "critical": true }
     ],
     "exclusions_el": [
-      "Εξαιρούνται ευπαθή προϊόντα, σφραγισμένα είδη υγιεινής που αποσφραγίστηκαν, εξατομικευμένα αγαθά και υπηρεσίες που ολοκληρώθηκαν πλήρως.",
-      "Για ψηφιακό περιεχόμενο (π.χ. εφαρμογές), το δικαίωμα χάνεται με ρητή προηγούμενη συγκατάθεση άμεσης εκτέλεσης (Άρθρο 16(m) Οδηγίας 2011/83/ΕΕ)."
+      "Εξαιρέσεις μπορεί να ισχύουν για ευπαθή προϊόντα, είδη υγιεινής που αποσφραγίσατε, είδη που φτιάχτηκαν ειδικά για εσάς ή υπηρεσίες που ολοκληρώθηκαν.",
+      "Για ψηφιακό περιεχόμενο χωρίς υλικό μέσο, όπως μια εφαρμογή, δείτε τι αποδεχτήκατε πριν αρχίσει η παροχή. Ελέγξτε αν δώσατε ρητή συγκατάθεση για άμεση έναρξη και αν αναγνωρίσατε ότι έτσι χάνετε το δικαίωμα υπαναχώρησης (άρθρο 16 στοιχείο ιγ΄ της Οδηγίας 2011/83/ΕΕ)."
     ],
     "exclusions_en": [
-      "Excludes perishable goods, unsealed hygiene goods, bespoke items, and fully performed services.",
-      "For non-tangible digital content, the right is lost upon prior express consent to immediate execution and acknowledgement (Art. 16(m) Directive 2011/83/EU)."
+      "Exceptions can apply to perishable goods, hygiene products you’ve unsealed, items made to your specifications and services already completed.",
+      "For digital content supplied without a physical copy, check whether you expressly agreed in advance to immediate access and acknowledged that you would lose the right to withdraw. See Article 16(m) of Directive 2011/83/EU."
     ],
-    "warnings_el": ["Ελέγξτε αν το προϊόν υπάγεται σε νόμιμη εξαίρεση πριν την αποστολή πίσω."],
-    "warnings_en": ["Check whether a statutory exception applies before returning the item."],
-    "evidence_checklist_el": ["Ημερομηνία παραλαβής", "Αριθμός παραγγελίας / απόδειξη", "Γραπτή δήλωση υπαναχώρησης", "Αποδεικτικό αποστολής επιστροφής"],
-    "evidence_checklist_en": ["Delivery date", "Order number / receipt", "Written withdrawal notice", "Proof of return shipment"],
+    "warnings_el": ["Πριν στείλετε το προϊόν πίσω, βεβαιωθείτε ότι δεν ανήκει στις εξαιρέσεις που προβλέπει ο νόμος."],
+    "warnings_en": ["Check the exceptions before you send the item back."],
+    "evidence_checklist_el": ["Ημερομηνία παραλαβής", "Αριθμός παραγγελίας ή απόδειξη αγοράς", "Γραπτή δήλωση υπαναχώρησης", "Αποδεικτικό ότι στείλατε το προϊόν πίσω"],
+    "evidence_checklist_en": ["Delivery date", "Order number or receipt", "Written notice that you’re withdrawing from the purchase", "Proof of return postage"],
     "deadline_rule": {
       "trigger_event": "delivery_date",
       "amount": 14,
@@ -144,10 +144,10 @@
     "category": "consumer",
     "remedy_type": "individual_redress",
     "territorial_scope": "GR_EU",
-    "title_el": "Νόμιμη εγγύηση προϊόντος",
-    "title_en": "Legal guarantee for goods",
-    "summary_el": "Περιγράψτε στον πωλητή τη διαφορά από τα συμφωνημένα και ζητήστε γραπτή απάντηση για τις διαθέσιμες λύσεις.",
-    "summary_en": "Describe how the item differs from what was agreed and ask the seller for a written response on possible remedies.",
+    "title_el": "Ελαττωματικό προϊόν και νόμιμη εγγύηση",
+    "title_en": "Faulty goods and your legal guarantee",
+    "summary_el": "Εξηγήστε στον πωλητή τι ελάττωμα έχει το προϊόν ή σε τι διαφέρει από αυτό που συμφωνήσατε. Ζητήστε του να σας προτείνει γραπτώς μια λύση.",
+    "summary_en": "Tell the seller what’s wrong with the item or how it differs from what you agreed to buy. Ask for a written response explaining how they can put it right.",
     "keywords": ["ελαττωματικο", "χαλασε", "εγγυηση", "2 χρονια", "επισκευη", "αντικατασταση", "warranty", "defective", "broken", "repair", "replacement", "guarantee", "elattomatiko", "eggyisi", "xalase"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "consumer", "critical": true },
@@ -156,12 +156,12 @@
       { "fact_key": "issue_type", "op": "in", "value": ["defect", "non_conformity", "warranty"], "critical": true },
       { "fact_key": "event_date", "op": "exists", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Δεν καλύπτει ζημιές από κακή χρήση ή φυσιολογική φθορά.", "Απευθύνεται στον πωλητή, όχι υποχρεωτικά μόνο στον κατασκευαστή."],
-    "exclusions_en": ["Does not cover misuse or normal wear.", "Legal guarantee applies against the seller, independent of commercial warranties."],
-    "warnings_el": ["Για μεταχειρισμένο προϊόν ελέγξτε χωριστά τους όρους και την ισχύουσα νομοθεσία."],
-    "warnings_en": ["For used goods check the terms and applicable law separately."],
-    "evidence_checklist_el": ["Απόδειξη / τιμολόγιο αγοράς", "Φωτογραφίες ή βίντεο ελαττώματος", "Ιστορικό επισκευών / σέρβις", "Επικοινωνία με τον πωλητή"],
-    "evidence_checklist_en": ["Receipt / invoice", "Photos or videos of the defect", "Service / repair history", "Correspondence with seller"],
+    "exclusions_el": ["Η νόμιμη εγγύηση δεν καλύπτει ζημιές από κακή χρήση ή φυσιολογική φθορά.", "Για τη νόμιμη εγγύηση απευθυνθείτε στον πωλητή, ανεξάρτητα από τυχόν εμπορική εγγύηση του κατασκευαστή."],
+    "exclusions_en": ["The guarantee doesn’t cover misuse or normal wear and tear.", "The seller is responsible for the legal guarantee, regardless of any separate commercial warranty."],
+    "warnings_el": ["Αν το προϊόν ήταν μεταχειρισμένο, ελέγξτε τους όρους της αγοράς και τι προβλέπει ο νόμος για την περίπτωσή σας."],
+    "warnings_en": ["For second-hand goods, check the terms of sale and the rules that apply to used items."],
+    "evidence_checklist_el": ["Απόδειξη αγοράς ή τιμολόγιο", "Φωτογραφίες ή βίντεο που δείχνουν το ελάττωμα", "Ιστορικό συντήρησης και επισκευών", "Αλληλογραφία με τον πωλητή"],
+    "evidence_checklist_en": ["Receipt or invoice", "Photos or video showing the fault", "Service and repair records", "Messages exchanged with the seller"],
     "deadline_rule": {
       "trigger_event": "delivery_date",
       "amount": 730,
@@ -196,10 +196,10 @@
     "category": "consumer",
     "remedy_type": "individual_redress",
     "territorial_scope": "GR_EU",
-    "title_el": "Ελαττωματικό Ψηφιακό Περιεχόμενο ή Υπηρεσία",
-    "title_en": "Non-Conforming Digital Content or Digital Service",
-    "summary_el": "Προστασία για εφαρμογές, συνδρομές, λογισμικό ή cloud υπηρεσίες που δεν λειτουργούν όπως συμφωνήθηκε ή δεν λαμβάνουν αναγκαίες ενημερώσεις ασφάλειας.",
-    "summary_en": "Remedies for apps, subscriptions, software, or digital services that fail to conform or lack agreed/required security updates.",
+    "title_el": "Πρόβλημα με εφαρμογή ή ψηφιακή υπηρεσία",
+    "title_en": "Problems with an app or digital service",
+    "summary_el": "Περιγράψτε τι περιμένατε από την εφαρμογή, τη συνδρομή, το λογισμικό ή την υπηρεσία cloud με βάση τη συμφωνία σας και τι δεν λειτούργησε. Αναφέρετε τυχόν ενημερώσεις ασφαλείας που έπρεπε να λάβετε.",
+    "summary_en": "Describe what you expected from the app, subscription, software or cloud service and what actually happened. Mention any missing security updates that were promised or required.",
     "keywords": ["εφαρμογη", "συνδρομη", "λογισμικο", "ψηφιακο", "software", "app", "subscription", "digital content", "streaming", "syndromi", "efarmogi"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "consumer", "critical": true },
@@ -207,12 +207,12 @@
       { "fact_key": "personal_purchase", "op": "equals", "value": true, "critical": true },
       { "fact_key": "issue_type", "op": "equals", "value": "digital_content", "critical": true }
     ],
-    "exclusions_el": ["Δεν καλύπτει δωρεάν ανοιχτού κώδικα λογισμικό χωρίς αντάλλαγμα/προσωπικά δεδομένα."],
-    "exclusions_en": ["Excludes pure free open-source software without price or personal data exchange."],
-    "warnings_el": ["Κρατήστε στιγμιότυπα σφαλμάτων, έκδοση εφαρμογής και όρους συνδρομής."],
-    "warnings_en": ["Keep error screenshots, app version details, and subscription terms."],
-    "evidence_checklist_el": ["Απόδειξη πληρωμής / συνδρομής", "Στιγμιότυπα σφάλματος", "Επικοινωνία με υποστήριξη"],
-    "evidence_checklist_en": ["Payment / subscription receipt", "Error screenshots", "Support correspondence"],
+    "exclusions_el": ["Η διαδικασία εξαιρεί δωρεάν λογισμικό ανοικτού κώδικα για το οποίο δεν δίνετε προσωπικά δεδομένα ως αντάλλαγμα."],
+    "exclusions_en": ["This process excludes free, open-source software provided without payment or personal data in exchange."],
+    "warnings_el": ["Σημειώστε ποια έκδοση της εφαρμογής χρησιμοποιείτε. Κρατήστε τους όρους της συνδρομής και ένα στιγμιότυπο με το μήνυμα σφάλματος."],
+    "warnings_en": ["Save a screenshot of the error, the app version and the terms of your subscription."],
+    "evidence_checklist_el": ["Απόδειξη πληρωμής ή συνδρομής", "Στιγμιότυπα οθόνης που δείχνουν το πρόβλημα", "Μηνύματα προς και από την τεχνική υποστήριξη"],
+    "evidence_checklist_en": ["Proof of payment or subscription", "Screenshots of the error", "Messages exchanged with support"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "email_handoff",
@@ -238,10 +238,10 @@
     "category": "consumer",
     "remedy_type": "mediation_adr",
     "territorial_scope": "GR",
-    "title_el": "Αναφορά στον Συνήγορο του Καταναλωτή (ΕΕΔ)",
-    "title_en": "Complaint to Hellenic Consumer Ombudsman (ADR)",
-    "summary_el": "Για διαφορά με επιχείρηση στην Ελλάδα εξετάστε τις προϋποθέσεις εξωδικαστικής διαμεσολάβησης και κρατήστε την προηγούμενη επικοινωνία.",
-    "summary_en": "For a dispute with a business in Greece check mediation eligibility and keep prior correspondence.",
+    "title_el": "Αναφορά στον Συνήγορο του Καταναλωτή",
+    "title_en": "Ask the Hellenic Consumer Ombudsman to mediate",
+    "summary_el": "Αν δεν βρήκατε λύση με την επιχείρηση, δείτε αν μπορεί να μεσολαβήσει ο Συνήγορος του Καταναλωτή. Φυλάξτε την αλληλογραφία σας.",
+    "summary_en": "If you couldn’t resolve the issue with a business in Greece, check whether the Consumer Ombudsman can help. Keep your correspondence with the business.",
     "keywords": ["συνηγορος καταναλωτη", "εξωδικαστικη", "διαμεσολαβηση", "αποζημιωση", "καταναλωτικη διαφορα", "consumer ombudsman", "mediation", "adr", "synigoros katanaloti", "synigoroskatanaloti"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "consumer", "critical": true },
@@ -253,12 +253,12 @@
       { "fact_key": "lawful_receipt", "op": "equals", "value": true, "critical": true },
       { "fact_key": "court_filed", "op": "equals", "value": false, "critical": true }
     ],
-    "exclusions_el": ["Η διαμεσολάβηση αφορά ιδιωτικές αγορές από επιχείρηση στην Ελλάδα με νόμιμο παραστατικό. Ελέγξτε αν έχει ήδη αρχίσει δικαστική διαδικασία."],
-    "exclusions_en": ["Mediation concerns private purchases from businesses in Greece with a lawful transaction document. Check whether court proceedings have already begun."],
-    "warnings_el": ["Ελέγξτε την προθεσμία και τον τρόπο υποβολής στην επίσημη σελίδα."],
-    "warnings_en": ["Check the filing period and submission method on the official page."],
-    "evidence_checklist_el": ["Στοιχεία επιχείρησης (ΑΦΜ αν υπάρχει)", "Απόδειξη αγοράς / σύμβαση", "Αντίγραφο προηγούμενου παραπόνου & απάντησης", "Συνοπτικό χρονολόγιο"],
-    "evidence_checklist_en": ["Business details (VAT/TIN if available)", "Receipt / contract", "Prior written complaint & reply", "Concise timeline"],
+    "exclusions_el": ["Η διαδικασία αφορά αγορές για προσωπική χρήση από επιχείρηση στην Ελλάδα, με νόμιμο παραστατικό. Ελέγξτε αν έχει ήδη αρχίσει δικαστική διαδικασία για την ίδια διαφορά."],
+    "exclusions_en": ["Mediation covers purchases for personal use from businesses in Greece where a valid receipt or other proof of sale was issued. Check whether court proceedings have already begun."],
+    "warnings_el": ["Στην επίσημη σελίδα του Συνηγόρου θα βρείτε πώς και μέχρι πότε μπορείτε να υποβάλετε αναφορά."],
+    "warnings_en": ["Check the Ombudsman’s website for the filing deadline and how to submit your complaint."],
+    "evidence_checklist_el": ["Στοιχεία της επιχείρησης και ΑΦΜ, αν το γνωρίζετε", "Απόδειξη αγοράς ή σύμβαση", "Αντίγραφο του παραπόνου σας και τυχόν απάντηση", "Τα βασικά γεγονότα με τις ημερομηνίες τους"],
+    "evidence_checklist_en": ["Business details, including the tax number (AFM) if known", "Receipt or contract", "Your written complaint and any reply", "A short timeline of events"],
     "deadline_rule": {
       "trigger_event": "knowledge_date",
       "amount": 365,
@@ -293,10 +293,10 @@
     "category": "consumer",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
-    "title_el": "Εποπτική Καταγγελία Αγοράς — MyKataggelies (1520)",
-    "title_en": "Supervisory Market Complaint — MyKataggelies (1520)",
-    "summary_el": "Επώνυμη ή ανώνυμη καταγγελία για αθέμιτες εμπορικές πρακτικές, παραπλανητικές εκπτώσεις, ελλείψεις τιμών ή αισχροκέρδεια. Αφορά έλεγχο αγοράς, όχι ατομική επιδίκαση αποζημίωσης.",
-    "summary_en": "Named or anonymous report for unfair commercial practices, misleading discounts, missing prices, or overcharging. Supervisory inspection only — does not award individual compensation.",
+    "title_el": "Καταγγελία για αθέμιτες εμπορικές πρακτικές",
+    "title_en": "Report unfair trading practices",
+    "summary_el": "Αναφέρετε επώνυμα ή ανώνυμα παραπλανητικές εκπτώσεις, τιμές που δεν αναγράφονται, αισχροκέρδεια ή άλλες αθέμιτες πρακτικές. Σκοπός είναι να ελεγχθεί η επιχείρηση.",
+    "summary_en": "You can report misleading discounts, missing prices, excessive charges or other unfair practices. Give your name or report anonymously so the authority can look into the matter.",
     "keywords": ["αισχροκερδεια", "υπερχρεωση", "παραπλανητικη προσφορα", "εκπτωσεις", "τιμη", "mykataggelies", "1520", "καταγγελια αγορας", "overcharge", "price gouging", "misleading discount", "market control", "kataggelia"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "consumer", "critical": true },
@@ -304,22 +304,22 @@
       { "fact_key": "personal_purchase", "op": "equals", "value": true, "critical": true },
       { "fact_key": "desired_outcome", "op": "in", "value": ["supervisory_report", "inspection", "penalty"], "critical": true }
     ],
-    "exclusions_el": ["Η εποπτική καταγγελία δεν επιστρέφει αυτόματα χρήματα στον καταναλωτή."],
-    "exclusions_en": ["Supervisory complaints do not automatically refund or compensate the consumer."],
-    "warnings_el": ["Για ατομική επιστροφή χρημάτων/διαμεσολάβηση χρησιμοποιήστε παράλληλα τον Συνήγορο του Καταναλωτή."],
-    "warnings_en": ["For individual refund/mediation, also consider the Consumer Ombudsman."],
-    "evidence_checklist_el": ["Φωτογραφίες ετικετών/ταμπέλας τιμών", "Απόδειξη ταμειακής", "Ακριβής διεύθυνση/επωνυμία επιχείρησης"],
-    "evidence_checklist_en": ["Photos of price tags/signs", "Receipt", "Exact business name and address"],
+    "exclusions_el": ["Η καταγγελία δεν εξασφαλίζει επιστροφή χρημάτων ούτε οδηγεί σε επιδίκαση αποζημίωσης."],
+    "exclusions_en": ["This process doesn’t award compensation or automatically get you a refund."],
+    "warnings_el": ["Για πληροφορίες καλέστε τη γραμμή καταναλωτή 1520. Αν θέλετε επιστροφή χρημάτων, δείτε παράλληλα αν μπορεί να μεσολαβήσει ο Συνήγορος του Καταναλωτή."],
+    "warnings_en": ["Call the consumer helpline on 1520 for information. If you want a refund, you can also check whether the Consumer Ombudsman can mediate."],
+    "evidence_checklist_el": ["Φωτογραφίες από τις ετικέτες ή τις πινακίδες τιμών", "Απόδειξη από το ταμείο", "Επωνυμία και ακριβής διεύθυνση της επιχείρησης"],
+    "evidence_checklist_en": ["Photos of price labels or signs", "Till receipt", "Business name and exact address"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://aaeapk.gr/",
+      "official_url": "https://kataggelies.mindev.gov.gr/",
       "official_email": null,
       "phone": "1520",
       "requires_taxisnet": false,
       "allows_anonymous": true,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-26"
     },
     "lawyer_recommended": false,
     "template_id": null,
@@ -335,10 +335,10 @@
     "category": "consumer",
     "remedy_type": "mediation_adr",
     "territorial_scope": "EU_CROSS_BORDER",
-    "title_el": "Διασυνοριακή διαφορά · ΕΚΚ Ελλάδας",
-    "title_en": "Cross-border purchase · ECC Greece",
-    "summary_el": "Αν διαμένετε στην Ελλάδα, το ΕΚΚ Ελλάδας μπορεί να βοηθήσει δωρεάν σε αγορές από επιχείρηση σε άλλη χώρα της ΕΕ, στη Νορβηγία, στην Ισλανδία ή στο Ηνωμένο Βασίλειο.",
-    "summary_en": "ECC Greece offers free assistance to people living in Greece with purchases from traders in another EU country, Norway, Iceland or the United Kingdom.",
+    "title_el": "Βοήθεια από το ΕΚΚ Ελλάδας για αγορά στο εξωτερικό",
+    "title_en": "Help from ECC Greece with a purchase abroad",
+    "summary_el": "Αν μένετε στην Ελλάδα, το Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας μπορεί να σας βοηθήσει δωρεάν για αγορά από επιχείρηση με έδρα σε άλλη χώρα της ΕΕ, στη Νορβηγία, στην Ισλανδία ή στο Ηνωμένο Βασίλειο.",
+    "summary_en": "If you live in Greece and bought from a business based in another EU country, Norway, Iceland or the UK, the European Consumer Centre in Greece can help free of charge.",
     "keywords": ["διασυνοριακη", "ευρωπη", "εξωτερικο", "ευρωπαικο κεντρο καταναλωτη", "ecc", "cross-border", "eu shop", "abroad", "foreign seller", "eccgreece", "exoteriko"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "consumer", "critical": true },
@@ -351,12 +351,12 @@
       { "fact_key": "purchase_proof", "op": "equals", "value": true, "critical": true },
       { "fact_key": "pending_in_court", "op": "equals", "value": false, "critical": true }
     ],
-    "exclusions_el": ["Εκκρεμοδικία, ιδιωτικές πωλήσεις και χρηματοοικονομικά προϊόντα δεν καλύπτονται. Το ΕΚΚ δεν αναλαμβάνει δικαστική εκπροσώπηση ή αξιώσεις λόγω ηθικής βλάβης."],
-    "exclusions_en": ["Pending court cases, private sales and financial products are outside this service. ECC does not provide legal representation or pursue claims for moral damages."],
-    "warnings_el": ["Κρατήστε αποδεικτικό αγοράς και αντίγραφα της ανεπιτυχούς γραπτής επικοινωνίας με τον πωλητή."],
-    "warnings_en": ["Keep proof of purchase and copies of your unsuccessful written attempts to resolve the issue with the seller."],
-    "evidence_checklist_el": ["Επιβεβαίωση παραγγελίας & απόδειξη", "Στοιχεία εμπόρου & χώρα έδρας", "Αντίγραφα επικοινωνίας"],
-    "evidence_checklist_en": ["Order confirmation & receipt", "Trader details & country of establishment", "Correspondence copies"],
+    "exclusions_el": ["Το Κέντρο δεν εξετάζει πωλήσεις μεταξύ ιδιωτών, διαφορές για χρηματοοικονομικά προϊόντα ή υποθέσεις που εκκρεμούν σε δικαστήριο. Δεν σας εκπροσωπεί στο δικαστήριο ούτε αναλαμβάνει αξιώσεις για ηθική βλάβη."],
+    "exclusions_en": ["The centre doesn’t handle private sales, financial products or cases pending in court. It cannot represent you in court or pursue compensation for moral harm."],
+    "warnings_el": ["Φυλάξτε την απόδειξη αγοράς και τα μηνύματα που δείχνουν ότι προσπαθήσατε γραπτώς να λύσετε το πρόβλημα με τον πωλητή χωρίς αποτέλεσμα."],
+    "warnings_en": ["Keep proof of purchase and copies of your written attempts to resolve the problem with the seller."],
+    "evidence_checklist_el": ["Επιβεβαίωση παραγγελίας και απόδειξη αγοράς", "Στοιχεία του πωλητή και χώρα όπου έχει την έδρα του", "Αντίγραφα της αλληλογραφίας σας"],
+    "evidence_checklist_en": ["Order confirmation and receipt", "Seller’s details and country where the business is based", "Copies of your correspondence"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -382,20 +382,20 @@
     "category": "telecom_postal",
     "remedy_type": "individual_redress",
     "territorial_scope": "GR",
-    "title_el": "Έγγραφο Παράπονο σε Πάροχο Τηλεπικοινωνιών (Βήμα 1)",
-    "title_en": "Written Complaint to Telecom Provider (Step 1)",
-    "summary_el": "Καταγράψτε γραπτώς το θέμα στον πάροχο και κρατήστε τον μοναδικό αριθμό αναφοράς και την απάντηση.",
-    "summary_en": "Write to the provider and keep the case reference and response.",
+    "title_el": "Παράπονο στον πάροχο τηλεφωνίας ή ίντερνετ",
+    "title_en": "Contact your phone or internet provider",
+    "summary_el": "Περιγράψτε γραπτώς το πρόβλημα με τη σύνδεση ή τον λογαριασμό σας. Ζητήστε από τον πάροχο τον μοναδικό αριθμό αναφοράς του παραπόνου σας και κρατήστε την απάντησή του.",
+    "summary_en": "Write to your provider about the problem with your service or bill. Ask for the unique reference number for your complaint and keep the reply.",
     "keywords": ["τηλεπικοινωνιες", "κινητη", "σταθερη", "ιντερνετ", "λογαριασμος", "βλαβη", "παροχος", "cosmote", "vodafone", "nova", "telecom", "internet", "fiber", "phone bill", "outage", "tilepikoinonies", "logariasmos", "paroxos"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "telecom", "critical": true }
     ],
-    "exclusions_el": ["Δεν αντικαθιστά δικαστικές αγωγές αποζημίωσης."],
-    "exclusions_en": ["Does not replace court claims for damages."],
-    "warnings_el": ["Χωρίς μοναδικό αριθμό αναφοράς του παρόχου η ΕΕΤΤ συνήθως δεν εξετάζει την καταγγελία."],
-    "warnings_en": ["Without the provider's unique reference number, EETT typically will not proceed."],
-    "evidence_checklist_el": ["Αριθμός σύνδεσης & λογαριασμός", "Σύμβαση / όροι πακέτου", "Ημερομηνία & περιγραφή βλάβης ή χρέωσης"],
-    "evidence_checklist_en": ["Line/account number & bill", "Contract terms", "Date & description of outage or billing dispute"],
+    "exclusions_el": ["Το γραπτό παράπονο δεν υποκαθιστά την αγωγή αποζημίωσης."],
+    "exclusions_en": ["Writing to the provider doesn’t take the place of filing a claim for damages in court."],
+    "warnings_el": ["Φυλάξτε τον αριθμό αναφοράς. Χωρίς αυτόν η ΕΕΤΤ συνήθως δεν εξετάζει την καταγγελία."],
+    "warnings_en": ["EETT usually needs the provider’s reference number to investigate a complaint."],
+    "evidence_checklist_el": ["Αριθμός σύνδεσης και λογαριασμός", "Σύμβαση και όροι του προγράμματός σας", "Πότε εμφανίστηκε η βλάβη ή η χρέωση και τι ακριβώς συνέβη"],
+    "evidence_checklist_en": ["Phone or service number and bill", "Contract and plan details", "Date and description of the fault or charge"],
     "deadline_rule": {
       "trigger_event": "complaint_submitted_date",
       "amount": 20,
@@ -430,21 +430,21 @@
     "category": "telecom_postal",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
-    "title_el": "Καταγγελία στην ΕΕΤΤ (Τηλεπικοινωνίες)",
-    "title_en": "EETT Telecom Complaint Escalation",
-    "summary_el": "Αν το ζήτημα παραμένει, ελέγξτε τη διαδικασία καταγγελίας στην ΕΕΤΤ και συγκεντρώστε την προηγούμενη επικοινωνία.",
-    "summary_en": "If the matter persists, check the EETT complaints process and collect your prior correspondence.",
+    "title_el": "Καταγγελία στην ΕΕΤΤ για τηλεφωνία ή ίντερνετ",
+    "title_en": "Take a phone or internet complaint to EETT",
+    "summary_el": "Αν ο πάροχος δεν έλυσε το πρόβλημα, συγκεντρώστε τα μηνύματα που ανταλλάξατε και διαβάστε τις οδηγίες της ΕΕΤΤ για την υποβολή καταγγελίας.",
+    "summary_en": "If your provider hasn’t resolved the issue, gather the messages you exchanged and check EETT’s instructions for filing a complaint.",
     "keywords": ["εεττ", "τηλεπικοινωνιες", "καταγγελια παροχου", "ιντερνετ βλαβη", "eett", "telecom complaint", "katalipsi", "kataggelia eett"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "telecom", "critical": true },
       { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Η ΕΕΤΤ δεν αποτελεί δικαστήριο και δεν επιδικάζει χρηματικές αποζημιώσεις."],
-    "exclusions_en": ["EETT is a regulator, not a court, and does not award civil damages."],
-    "warnings_el": ["Απαιτείται ο μοναδικός αριθμός αναφοράς του προηγούμενου παραπόνου στον πάροχο."],
-    "warnings_en": ["You need the unique reference number from your prior provider complaint."],
-    "evidence_checklist_el": ["Μοναδικός αριθμός αναφοράς παρόχου", "Αντίγραφο αρχικού παραπόνου", "Απάντηση παρόχου (αν υπάρχει)", "Λογαριασμοί / σύμβαση"],
-    "evidence_checklist_en": ["Provider reference number", "Copy of initial complaint", "Provider reply (if any)", "Bills / contract"],
+    "exclusions_el": ["Η ΕΕΤΤ δεν έχει δικαστική αρμοδιότητα και δεν επιδικάζει αποζημιώσεις."],
+    "exclusions_en": ["EETT regulates providers. It has no judicial powers and cannot award damages."],
+    "warnings_el": ["Θα χρειαστείτε τον μοναδικό αριθμό αναφοράς που σας έδωσε ο πάροχος όταν υποβάλατε το παράπονό σας."],
+    "warnings_en": ["You’ll need the unique reference number the provider gave you when you first complained."],
+    "evidence_checklist_el": ["Μοναδικός αριθμός αναφοράς του παραπόνου", "Αντίγραφο του αρχικού παραπόνου", "Τυχόν απάντηση του παρόχου", "Λογαριασμοί ή σύμβαση"],
+    "evidence_checklist_en": ["Provider’s complaint reference number", "Copy of your original complaint", "Provider’s reply, if any", "Bills or contract"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -470,21 +470,21 @@
     "category": "telecom_postal",
     "remedy_type": "individual_redress",
     "territorial_scope": "GR",
-    "title_el": "Έγγραφο Παράπονο σε Εταιρεία Courier / ΕΛΤΑ (Βήμα 1)",
-    "title_en": "Written Complaint to Courier / Postal Operator (Step 1)",
-    "summary_el": "Ενημερώστε γραπτώς την ταχυδρομική επιχείρηση για απώλεια, ζημιά ή καθυστέρηση και ζητήστε τον αριθμό παραπόνου.",
-    "summary_en": "Notify the postal operator in writing of the loss, damage or delay and request a complaint reference.",
+    "title_el": "Παράπονο στην εταιρεία ταχυμεταφορών ή στα ΕΛΤΑ",
+    "title_en": "Report a parcel problem to the courier or ELTA",
+    "summary_el": "Αν το δέμα σας χάθηκε, έφτασε με ζημιά ή καθυστέρησε, γράψτε στην εταιρεία που ανέλαβε την αποστολή. Ζητήστε τον αριθμό αναφοράς του παραπόνου σας.",
+    "summary_en": "If your parcel is missing, damaged or late, write to the company handling the delivery. Ask for a complaint reference number.",
     "keywords": ["courier", "κουριερ", "δεμα", "χαμενο δεμα", "κατεστραμμενο δεμα", "ελτα", "καθυστερηση δεματος", "voucher", "parcel", "damaged parcel", "lost parcel", "postal", "shipping", "dema", "kouriér", "kouriyer"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "courier", "critical": true },
       { "fact_key": "event_date", "op": "exists", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Σε ηλεκτρονικές αγορές, ο καταναλωτής-παραλήπτης συνήθως διατηρεί δικαίωμα και έναντι του πωλητή."],
-    "exclusions_en": ["For e-shop purchases, the consumer recipient typically also has rights directly against the seller."],
-    "warnings_el": ["Δεν επινοείται ποσό αποζημίωσης — εξαρτάται από δηλωμένη αξία/όρους και κανονισμό. Διευκρινίστε αν είστε αποστολέας ή παραλήπτης."],
-    "warnings_en": ["Compensation amounts depend on declared value, terms, and regulations — clarify whether you are sender or recipient."],
-    "evidence_checklist_el": ["Αριθμός voucher / αποστολής", "Φωτογραφίες ζημιάς & συσκευασίας", "Τιμολόγιο / απόδειξη αξίας", "Αντίγραφο παραλαβής με επιφύλαξη"],
-    "evidence_checklist_en": ["Tracking / voucher number", "Photos of damage & packaging", "Invoice / proof of value", "Delivery slip with reservation"],
+    "exclusions_el": ["Αν είστε ο παραλήπτης παραγγελίας από ηλεκτρονικό κατάστημα, συνήθως έχετε δικαιώματα και απέναντι στον πωλητή."],
+    "exclusions_en": ["If you bought the item online, you may also have rights against the seller."],
+    "warnings_el": ["Αναφέρετε αν είστε ο αποστολέας ή ο παραλήπτης. Το ποσό τυχόν αποζημίωσης εξαρτάται από τη δηλωμένη αξία, τους όρους αποστολής και τον κανονισμό."],
+    "warnings_en": ["Say whether you sent the parcel or were due to receive it. Any compensation depends on the declared value, delivery terms and applicable rules."],
+    "evidence_checklist_el": ["Αριθμός αποστολής (voucher)", "Φωτογραφίες της ζημιάς και της συσκευασίας", "Τιμολόγιο ή απόδειξη της αξίας του περιεχομένου", "Αντίγραφο της δήλωσης παραλαβής με επιφύλαξη"],
+    "evidence_checklist_en": ["Tracking number or shipping voucher", "Photos of the damage and packaging", "Invoice or receipt showing what the contents were worth", "Delivery receipt showing any concerns you noted on arrival"],
     "deadline_rule": {
       "trigger_event": "dispatch_or_delivery_date",
       "amount": 180,
@@ -519,21 +519,21 @@
     "category": "telecom_postal",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
-    "title_el": "Καταγγελία στην ΕΕΤΤ (Ταχυδρομεία / Courier)",
-    "title_en": "EETT Postal / Courier Complaint Escalation",
-    "summary_el": "Ελέγξτε τα στάδια επίλυσης της διαφοράς με την εταιρεία και τις προϋποθέσεις υποβολής παραπόνου στην ΕΕΤΤ.",
-    "summary_en": "Check the dispute steps with the postal operator and the conditions for submitting a complaint to EETT.",
+    "title_el": "Καταγγελία στην ΕΕΤΤ για ταχυδρομικές υπηρεσίες",
+    "title_en": "Take a postal or courier complaint to EETT",
+    "summary_el": "Δείτε ποια βήματα προβλέπει η εταιρεία για την επίλυση της διαφοράς και τι χρειάζεται για να υποβάλετε καταγγελία στην ΕΕΤΤ.",
+    "summary_en": "Check which steps you need to take with the postal or courier company before you can complain to EETT.",
     "keywords": ["εεττ", "courier", "δεμα", "χαμενο", "κατεστραμμενο", "ταχυδρομεια", "eett", "postal dispute"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "courier", "critical": true },
       { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true }
     ],
-    "exclusions_el": ["ΕΕΤΤ ελέγχει συμμόρφωση παρόχων — για αποζημίωση/διαμεσολάβηση δείτε και Συνήγορο του Καταναλωτή."],
-    "exclusions_en": ["EETT supervises operators — for individual redress/mediation also consider the Consumer Ombudsman."],
-    "warnings_el": ["Επισυνάψτε τον αριθμό voucher και την αρχική επικοινωνία."],
-    "warnings_en": ["Attach the tracking voucher and prior written complaint."],
-    "evidence_checklist_el": ["Αριθμός voucher", "Αριθμός αναφοράς εταιρείας", "Αποδείξεις/φωτογραφίες"],
-    "evidence_checklist_en": ["Tracking voucher", "Operator reference number", "Receipts/photos"],
+    "exclusions_el": ["Η ΕΕΤΤ ελέγχει αν η εταιρεία τηρεί τους κανόνες. Αν ζητάτε αποζημίωση, εξετάστε και τη δυνατότητα διαμεσολάβησης από τον Συνήγορο του Καταναλωτή."],
+    "exclusions_en": ["EETT checks whether operators follow the rules. If you’re seeking compensation, you can also ask whether the Consumer Ombudsman can mediate."],
+    "warnings_el": ["Αναφέρετε τον αριθμό αποστολής και επισυνάψτε τα πρώτα μηνύματα που ανταλλάξατε με την εταιρεία."],
+    "warnings_en": ["Include your tracking number and attach the first messages you exchanged with the company."],
+    "evidence_checklist_el": ["Αριθμός αποστολής (voucher)", "Αριθμός αναφοράς του παραπόνου στην εταιρεία", "Αποδείξεις ή φωτογραφίες"],
+    "evidence_checklist_en": ["Tracking number", "Company’s complaint reference number", "Receipts or photos"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -559,20 +559,20 @@
     "category": "energy_water",
     "remedy_type": "individual_redress",
     "territorial_scope": "GR",
-    "title_el": "Έγγραφο Παράπονο σε Πάροχο Ρεύματος / Αερίου (Βήμα 1)",
-    "title_en": "Written Complaint to Electricity / Gas Supplier (Step 1)",
-    "summary_el": "Πριν την προσφυγή στη ΡΑΑΕΥ, υποβάλετε γραπτό αίτημα/παράπονο στον πάροχο ενέργειας ή στον διαχειριστή δικτύου (ΔΕΔΔΗΕ) για μετρήσεις, λογαριασμούς ή διακοπές.",
-    "summary_en": "Before escalating to RAAEY, submit a written complaint to your energy supplier or grid operator (HEDNO) for metering, bills, or disconnections.",
+    "title_el": "Παράπονο για το ρεύμα ή το φυσικό αέριο",
+    "title_en": "Report an electricity or gas problem",
+    "summary_el": "Πριν απευθυνθείτε στη ΡΑΑΕΥ, γράψτε στον προμηθευτή ή στον διαχειριστή του δικτύου (ΔΕΔΔΗΕ για το ρεύμα). Εξηγήστε το πρόβλημα με τη μέτρηση, τον λογαριασμό ή τη διακοπή της παροχής.",
+    "summary_en": "For a disputed meter reading, billing error or disconnection, write to your supplier or network operator (HEDNO for electricity) before contacting RAAEY.",
     "keywords": ["ρευμα", "ηλεκτρικο", "φυσικο αεριο", "δεη", "δεδδηε", "ενεργεια", "λογαριασμος ρευματος", "εκκαθαριστικος", "electricity", "gas", "energy", "power bill", "raaey", "revma", "energeia"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "energy", "critical": true }
     ],
-    "exclusions_el": ["Σε επείγοντα κίνδυνο ηλεκτροπληξίας/διαρροής αερίου καλέστε αμέσως 112/199."],
-    "exclusions_en": ["For immediate electrical hazard or gas leak, call 112/199 immediately."],
-    "warnings_el": ["Φωτογραφίστε την ένδειξη του μετρητή με εμφανή ημερομηνία."],
-    "warnings_en": ["Photograph the meter reading with clear date."],
-    "evidence_checklist_el": ["Λογαριασμός & αριθμός παροχής", "Φωτογραφία μετρητή", "Σύμβαση τιμολογίου", "Αριθμός πρωτοκόλλου παραπόνου"],
-    "evidence_checklist_en": ["Bill & supply number", "Meter photo", "Tariff contract", "Complaint reference number"],
+    "exclusions_el": ["Αν υπάρχει άμεσος κίνδυνος ηλεκτροπληξίας ή διαρροή αερίου, καλέστε αμέσως το 112 ή το 199."],
+    "exclusions_en": ["If there’s an immediate risk of electric shock or a gas leak, call 112 or 199 immediately."],
+    "warnings_el": ["Αν είναι ασφαλές, φωτογραφίστε την ένδειξη του μετρητή έτσι ώστε να φαίνεται και η ημερομηνία."],
+    "warnings_en": ["If it’s safe, take a photo showing the meter reading and the date."],
+    "evidence_checklist_el": ["Λογαριασμός και αριθμός παροχής", "Φωτογραφία του μετρητή", "Σύμβαση με το τιμολόγιο που συμφωνήσατε", "Αριθμός πρωτοκόλλου του παραπόνου"],
+    "evidence_checklist_en": ["Bill and supply number", "Photo of the meter", "Contract showing the agreed tariff", "Complaint reference number"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "email_handoff",
@@ -598,21 +598,21 @@
     "category": "energy_water",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
-    "title_el": "Καταγγελία στη ΡΑΑΕΥ (Ενέργεια — my.rae.gr)",
-    "title_en": "RAAEY Energy Complaint (my.rae.gr)",
-    "summary_el": "Υποβολή καταγγελίας/παραπόνου στη ΡΑΑΕΥ για διαφορές ηλεκτρικής ενέργειας ή φυσικού αερίου με παρόχους ή διαχειριστές δικτύου.",
-    "summary_en": "File an electricity or natural gas complaint with RAAEY against suppliers or network operators.",
+    "title_el": "Παράπονο στη ΡΑΑΕΥ μέσω του MyRAE",
+    "title_en": "Submit an energy complaint through MyRAE",
+    "summary_el": "Αν δεν βρήκατε λύση με τον προμηθευτή ρεύματος ή φυσικού αερίου ή με τον διαχειριστή του δικτύου, μπορείτε να υποβάλετε παράπονο στη ΡΑΑΕΥ μέσω του MyRAE.",
+    "summary_en": "If you still have a dispute with your electricity or gas supplier or the network operator, you can submit a complaint to RAAEY through MyRAE.",
     "keywords": ["ρααευ", "ραε", "ρευμα", "αεριο", "my.rae.gr", "raaey", "energy regulator"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "energy", "critical": true },
       { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Ελέγξτε αν απαιτείται παράλληλα διαμεσολάβηση (π.χ. Συνήγορος του Καταναλωτή) για ατομική αποζημίωση."],
-    "exclusions_en": ["Check whether mediation (e.g., Consumer Ombudsman) is also appropriate for individual redress."],
-    "warnings_el": ["Η πλατφόρμα παραπόνων my.rae.gr ανοίγει στον επίσημο browser."],
-    "warnings_en": ["The complaints portal opens in your external browser."],
-    "evidence_checklist_el": ["Αριθμός παροχής", "Αντίγραφο λογαριασμών", "Προηγούμενη αλληλογραφία με πάροχο"],
-    "evidence_checklist_en": ["Supply number", "Copies of bills", "Prior correspondence with supplier"],
+    "exclusions_el": ["Αν ζητάτε αποζημίωση, ελέγξτε αν χρειάζεται και διαμεσολάβηση, για παράδειγμα από τον Συνήγορο του Καταναλωτή."],
+    "exclusions_en": ["If you’re seeking compensation, check whether you also need mediation, for example through the Consumer Ombudsman."],
+    "warnings_el": ["Η πλατφόρμα my.rae.gr ανοίγει στο πρόγραμμα περιήγησης της συσκευής σας."],
+    "warnings_en": ["The official MyRAE site (my.rae.gr) opens in your browser."],
+    "evidence_checklist_el": ["Αριθμός παροχής", "Αντίγραφα των λογαριασμών", "Αλληλογραφία με τον προμηθευτή ή τον διαχειριστή του δικτύου"],
+    "evidence_checklist_en": ["Supply number", "Copies of your bills", "Previous correspondence with the supplier or network operator"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -638,21 +638,21 @@
     "category": "energy_water",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR_LOCAL",
-    "title_el": "Ύδρευση / Νερό — Πάροχος & ΡΑΑΕΥ (ανά περιοχή)",
-    "title_en": "Water Utility Complaint & RAAEY (Location-Dependent)",
-    "summary_el": "Η αρμοδιότητα για το νερό εξαρτάται από την περιοχή και τον πάροχο (π.χ. ΕΥΔΑΠ, ΕΥΑΘ, ΔΕΥΑ). Υποβάλετε πρώτα παράπονο στον τοπικό πάροχο και κατόπιν ελέγξτε αρμοδιότητα ΡΑΑΕΥ / Συνηγόρου του Πολίτη.",
-    "summary_en": "Water dispute jurisdiction depends on region and operator (e.g., EYDAP, EYATH, municipal DEYA). File with the local utility first, then check RAAEY / Greek Ombudsman scope.",
+    "title_el": "Πού να απευθυνθείτε για πρόβλημα με το νερό",
+    "title_en": "Where to take a water supply complaint",
+    "summary_el": "Υποβάλετε πρώτα το παράπονό σας στην τοπική υπηρεσία ύδρευσης, όπως η ΕΥΔΑΠ, η ΕΥΑΘ ή η ΔΕΥΑ της περιοχής σας. Αν δεν βρεθεί λύση, ελέγξτε αν μπορεί να παρέμβει η ΡΑΑΕΥ ή ο Συνήγορος του Πολίτη.",
+    "summary_en": "Start with your local water supplier, such as EYDAP, EYATH or a municipal water company (DEYA). If the issue remains unresolved, check whether RAAEY or the Greek Ombudsman can help.",
     "keywords": ["νερο", "υδρευση", "ευδαπ", "ευαθ", "δευα", "water", "water bill", "eydap", "eyath", "deya", "nero", "ydrefsi"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "water", "critical": true },
       { "fact_key": "region", "op": "exists", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Χωρίς γνωστή περιοχή/πάροχο η εφαρμογή δεν προτείνει οριστική αρχή."],
-    "exclusions_en": ["Without region/utility details, the app abstains from picking a single authority."],
-    "warnings_el": ["Επαληθεύστε την τοπική υπηρεσία ύδρευσης και τον τρέχοντα κανονισμό ΡΑΑΕΥ."],
-    "warnings_en": ["Verify your local water utility and current RAAEY scope."],
-    "evidence_checklist_el": ["Λογαριασμός ύδρευσης", "Φωτογραφία υδρομέτρου", "Περιοχή / Δήμος"],
-    "evidence_checklist_en": ["Water bill", "Water meter photo", "Region / Municipality"],
+    "exclusions_el": ["Η εφαρμογή δεν μπορεί να προσδιορίσει την αρμόδια αρχή χωρίς την περιοχή και τον πάροχο ύδρευσης."],
+    "exclusions_en": ["The app can’t identify the right authority without knowing the area and who supplies the water."],
+    "warnings_el": ["Επιβεβαιώστε ποια υπηρεσία σάς παρέχει νερό και ελέγξτε τον ισχύοντα κανονισμό της ΡΑΑΕΥ."],
+    "warnings_en": ["Confirm which water company serves your area and check RAAEY’s current rules."],
+    "evidence_checklist_el": ["Λογαριασμός νερού", "Φωτογραφία του υδρομέτρου", "Περιοχή ή δήμος της παροχής"],
+    "evidence_checklist_en": ["Water bill", "Photo of the water meter", "Area or municipality where the property is located"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -678,20 +678,20 @@
     "category": "privacy",
     "remedy_type": "individual_redress",
     "territorial_scope": "GR_EU",
-    "title_el": "Αίτημα GDPR προς Υπεύθυνο Επεξεργασίας (Βήμα 1)",
-    "title_en": "GDPR Data Subject Request to Controller (Step 1)",
-    "summary_el": "Διευκρινίστε το δικαίωμα που ασκείτε και απευθύνετε το αίτημα στον υπεύθυνο επεξεργασίας. Κρατήστε απόδειξη παραλαβής.",
-    "summary_en": "Specify the right you wish to exercise and contact the data controller. Keep proof of receipt.",
+    "title_el": "Αίτημα για τα προσωπικά σας δεδομένα",
+    "title_en": "Make a request about your personal data",
+    "summary_el": "Απευθυνθείτε στον υπεύθυνο επεξεργασίας των δεδομένων σας. Εξηγήστε ποιο δικαίωμα θέλετε να ασκήσετε και κρατήστε αποδεικτικό παραλαβής του αιτήματος.",
+    "summary_en": "Write to the organisation responsible for processing your data (the data controller). Say which right you want to exercise and keep proof that it received your request.",
     "keywords": ["προσωπικα δεδομενα", "gdpr", "διαγραφη", "προσβαση", "διορθωση", "spam", "τηλεμαρκετινγκ", "καμερες", "privacy", "data deletion", "erasure", "access request", "prosopika dedomena", "diagrafi"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "privacy", "critical": true }
     ],
-    "exclusions_el": ["Ορισμένα αιτήματα ενδέχεται να περιορίζονται από νόμιμη υποχρέωση διατήρησης δεδομένων."],
-    "exclusions_en": ["Some requests may be restricted by statutory retention obligations."],
-    "warnings_el": ["Μην στέλνετε περιττά ευαίσθητα στοιχεία (π.χ. πλήρες ΑΜΚΑ/ταυτότητα χωρίς απόκρυψη) για ταυτοποίηση."],
-    "warnings_en": ["Do not send unnecessary sensitive data (e.g., unredacted full ID) for verification."],
-    "evidence_checklist_el": ["Αίτημα με σαφές άρθρο GDPR", "Ημερομηνία & αποδεικτικό αποστολής", "Στοιχεία υπευθύνου επεξεργασίας / DPO"],
-    "evidence_checklist_en": ["Request specifying GDPR article", "Date & proof of delivery", "Controller / DPO contact details"],
+    "exclusions_el": ["Αν ο φορέας οφείλει βάσει νόμου να διατηρήσει ορισμένα δεδομένα, μπορεί να μην ικανοποιήσει πλήρως το αίτημά σας."],
+    "exclusions_en": ["The organisation may have a legal duty to keep certain records. This can limit what it can do in response to your request."],
+    "warnings_el": ["Για την ταυτοποίησή σας στείλτε μόνο όσα είναι απαραίτητα. Αποφύγετε να αναφέρετε ολόκληρο τον ΑΜΚΑ σας ή να στείλετε αντίγραφο ταυτότητας με όλα τα στοιχεία ορατά."],
+    "warnings_en": ["Share only what’s needed to verify your identity. Avoid sending your full social security number (AMKA) or a copy of your ID with unnecessary details visible."],
+    "evidence_checklist_el": ["Το αίτημά σας με αναφορά στο σχετικό άρθρο του ΓΚΠΔ (GDPR)", "Ημερομηνία και αποδεικτικό αποστολής", "Στοιχεία του υπευθύνου επεξεργασίας ή του υπευθύνου προστασίας δεδομένων (DPO)"],
+    "evidence_checklist_en": ["Your request and the relevant GDPR article", "Date and proof of sending", "Contact details for the data controller or data protection officer (DPO)"],
     "deadline_rule": {
       "trigger_event": "request_received_date",
       "amount": 30,
@@ -726,21 +726,21 @@
     "category": "privacy",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
-    "title_el": "Καταγγελία στην ΑΠΔΠΧ (dpa.gr)",
-    "title_en": "Complaint to HDPA (dpa.gr)",
-    "summary_el": "Για καταγγελία παραβίασης δικαιώματος ελέγξτε τις οδηγίες της Αρχής και κρατήστε αντίγραφο του αιτήματος και τυχόν απάντησης.",
-    "summary_en": "For a complaint about a data right, check the Authority’s guidance and keep the request and any response.",
+    "title_el": "Καταγγελία στην Αρχή Προστασίας Δεδομένων",
+    "title_en": "Complain to the Hellenic Data Protection Authority",
+    "summary_el": "Αν θεωρείτε ότι παραβιάστηκε δικαίωμά σας, διαβάστε τις οδηγίες της Αρχής Προστασίας Δεδομένων Προσωπικού Χαρακτήρα. Κρατήστε το αρχικό σας αίτημα και τυχόν απάντηση.",
+    "summary_en": "If you believe an organisation has infringed your data rights, check the authority’s guidance. Keep a copy of your original request and any reply.",
     "keywords": ["απδπχ", "dpa", "καταγγελια δεδομενων", "διαρροη", "data breach", "gdpr complaint", "apdpχ", "apdpx"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "privacy", "critical": true },
       { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Χρησιμοποιήστε και τον επίσημο βοηθό καταλληλότητας στο dpa.gr πριν την υποβολή."],
-    "exclusions_en": ["Also check the official eligibility assistant on dpa.gr before submitting."],
-    "warnings_el": ["Η ΑΠΔΠΧ δεν επιδικάζει ατομική χρηματική αποζημίωση (άρθρο 82 GDPR)."],
-    "warnings_en": ["HDPA does not award individual civil damages (Art. 82 GDPR)."],
-    "evidence_checklist_el": ["Αντίγραφο αιτήματος GDPR", "Αποδεικτικό αποστολής & παρέλευσης μηνός", "Απάντηση εταιρείας (αν υπάρχει)"],
-    "evidence_checklist_en": ["Copy of GDPR request", "Proof of sending & 1-month lapse", "Controller reply (if any)"],
+    "exclusions_el": ["Πριν προχωρήσετε, χρησιμοποιήστε τον ψηφιακό βοηθό στο dpa.gr για να δείτε αν η Αρχή μπορεί να εξετάσει το θέμα σας."],
+    "exclusions_en": ["Before you file, use the online assistant at dpa.gr to see whether the authority can consider your complaint."],
+    "warnings_el": ["Η Αρχή δεν επιδικάζει χρηματική αποζημίωση για τη ζημιά που υποστήκατε (άρθρο 82 του ΓΚΠΔ)."],
+    "warnings_en": ["The authority cannot award you damages under Article 82 of the GDPR."],
+    "evidence_checklist_el": ["Αντίγραφο του αιτήματός σας βάσει του ΓΚΠΔ", "Αποδεικτικό αποστολής και στοιχεία που δείχνουν ότι πέρασε ένας μήνας", "Απάντηση του υπευθύνου επεξεργασίας, αν υπάρχει"],
+    "evidence_checklist_en": ["Copy of your GDPR request", "Proof of sending and evidence that a month has passed", "Reply from the data controller, if any"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -766,22 +766,22 @@
     "category": "banking_finance",
     "remedy_type": "individual_redress",
     "territorial_scope": "GR",
-    "title_el": "Έγγραφο Παράπονο σε Τράπεζα / Διαχειριστή (Βήμα 1)",
-    "title_en": "Written Complaint to Bank / Loan Servicer (Step 1)",
-    "summary_el": "Πριν προσφύγετε στον Ελληνικό Χρηματοοικονομικό Μεσολαβητή (hobis.gr), υποβάλετε γραπτό παράπονο στην υπηρεσία παραπόνων της τράπεζας ή εταιρείας διαχείρισης απαιτήσεων.",
-    "summary_en": "Before escalating to the Hellenic Financial Ombudsman (hobis.gr), submit a formal written complaint to your bank, investment firm, or loan servicer.",
+    "title_el": "Γραπτό παράπονο στην τράπεζα ή στον διαχειριστή δανείου",
+    "title_en": "Write to your bank or loan servicer",
+    "summary_el": "Πριν απευθυνθείτε στον Ελληνικό Χρηματοοικονομικό Μεσολαβητή (hobis.gr), γράψτε στην υπηρεσία παραπόνων της τράπεζας, της επενδυτικής εταιρείας ή του διαχειριστή του δανείου σας.",
+    "summary_en": "Before approaching the Hellenic Financial Ombudsman (hobis.gr), write to the complaints team at your bank, investment firm or loan servicer.",
     "keywords": ["τραπεζα", "δανειο", "καρτα", "χρεωση καρτας", "προμηθεια", "λογαριασμος", "servicer", "bank", "loan", "credit card", "chargeback", "fee", "trapeza", "daneio", "karta"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "banking", "critical": true },
       { "fact_key": "financial_proceedings", "op": "equals", "value": false, "critical": true },
       { "fact_key": "prior_company_contact", "op": "equals", "value": false, "critical": true }
     ],
-    "exclusions_el": ["Για υποθέσεις ιδιωτικής ασφάλισης επιλέξτε τη διαδρομή ασφαλιστικής διαφοράς (όχι HOBIS)."],
-    "exclusions_en": ["For private insurance disputes, use the insurance route (not HOBIS)."],
-    "warnings_el": ["Κρατήστε την ημερομηνία υποβολής και ελέγξτε χωριστά τις προθεσμίες διαμεσολάβησης."],
-    "warnings_en": ["Keep the filing date and check mediation time limits separately."],
-    "evidence_checklist_el": ["Αντίγραφο κίνησης/χρέωσης", "Σύμβαση δανείου/κάρτας", "Αριθμός πρωτοκόλλου παραπόνου"],
-    "evidence_checklist_en": ["Statement showing charge", "Loan/card contract", "Complaint reference number"],
+    "exclusions_el": ["Αν έχετε διαφορά με ασφαλιστική εταιρεία, επιλέξτε «Ιδιωτική ασφάλιση»."],
+    "exclusions_en": ["If your dispute is with an insurer, choose Private insurance."],
+    "warnings_el": ["Σημειώστε πότε υποβάλατε το παράπονο. Ελέγξτε χωριστά την προθεσμία για να ζητήσετε διαμεσολάβηση."],
+    "warnings_en": ["Note the date you sent your complaint. Check the deadline for requesting mediation separately."],
+    "evidence_checklist_el": ["Κίνηση λογαριασμού όπου φαίνεται η χρέωση", "Σύμβαση δανείου ή κάρτας", "Αριθμός πρωτοκόλλου του παραπόνου"],
+    "evidence_checklist_en": ["Statement showing the charge", "Loan or card agreement", "Complaint reference number"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "email_handoff",
@@ -807,10 +807,10 @@
     "category": "banking_finance",
     "remedy_type": "mediation_adr",
     "territorial_scope": "GR",
-    "title_el": "Ελληνικός Χρηματοοικονομικός Μεσολαβητής (hobis.gr)",
-    "title_en": "Hellenic Financial Ombudsman (hobis.gr)",
-    "summary_el": "Ελέγξτε αν η διαφορά και ο πάροχος καλύπτονται από τον Ελληνικό Χρηματοοικονομικό Μεσολαβητή.",
-    "summary_en": "Check whether the dispute and provider fall within the Financial Ombudsman’s scope.",
+    "title_el": "Αίτημα στον Ελληνικό Χρηματοοικονομικό Μεσολαβητή",
+    "title_en": "Mediation by the Hellenic Financial Ombudsman",
+    "summary_el": "Δείτε αν ο Μεσολαβητής μπορεί να εξετάσει το θέμα σας και αν η τράπεζα ή η εταιρεία με την οποία έχετε διαφορά συμμετέχει στη διαδικασία.",
+    "summary_en": "If the dispute is still open, check whether the Hellenic Financial Ombudsman can deal with it and whether your provider takes part in the scheme.",
     "keywords": ["χρηματοοικονομικος μεσολαβητης", "hobis", "εχμ", "τραπεζα", "τραπεζικος μεσολαβητης", "financial ombudsman", "banking dispute"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "banking", "critical": true },
@@ -819,12 +819,12 @@
       { "fact_key": "participating_provider", "op": "equals", "value": true, "critical": true },
       { "fact_key": "policy_or_restructuring", "op": "equals", "value": false, "critical": true }
     ],
-    "exclusions_el": ["Ελέγξτε ότι ο πάροχος συμμετέχει στη διαδικασία. Εξαιρούνται θέματα εμπορικής πολιτικής και ρύθμισης οφειλών.", "Δεν εξετάζονται διαφορές που εξετάζει ή έχει εξετάσει δικαστήριο ή άλλος φορέας εναλλακτικής επίλυσης διαφορών."],
-    "exclusions_en": ["Check that the provider participates. General business policy and debt restructuring are excluded.", "Disputes under review or previously examined by a court or another alternative dispute resolution body are excluded."],
-    "warnings_el": ["Η ηλεκτρονική υποβολή απαιτεί Taxisnet μέσω του επίσημου portal hobis.gr."],
-    "warnings_en": ["Online filing uses Taxisnet in the official browser portal hobis.gr."],
-    "evidence_checklist_el": ["Έγγραφο παράπονο στην τράπεζα & απάντηση", "Συμβάσεις & κινήσεις λογαριασμού", "Ταυτότητα/νομιμοποίηση (για ΜμΕ)"],
-    "evidence_checklist_en": ["Written bank complaint & reply", "Contracts & statements", "ID/authorization (for SMEs)"],
+    "exclusions_el": ["Ο Ελληνικός Χρηματοοικονομικός Μεσολαβητής (ΕΧΜ) δεν εξετάζει θέματα εμπορικής πολιτικής του παρόχου ή ρύθμισης οφειλών.", "Η υπόθεση εξαιρείται αν την εξετάζει ή την έχει ήδη εξετάσει δικαστήριο ή άλλος φορέας εξωδικαστικής επίλυσης διαφορών."],
+    "exclusions_en": ["The Ombudsman doesn’t handle complaints about general business policy or debt restructuring.", "The Ombudsman cannot take a case that a court or another dispute resolution body is considering or has already examined."],
+    "warnings_el": ["Για ηλεκτρονική υποβολή, μπείτε στον επίσημο ιστότοπο hobis.gr και συνδεθείτε με τους κωδικούς TAXISnet."],
+    "warnings_en": ["To file online, go to the official website at hobis.gr and sign in through TAXISnet."],
+    "evidence_checklist_el": ["Το γραπτό παράπονό σας και η απάντηση της τράπεζας", "Συμβάσεις και κινήσεις λογαριασμού", "Ταυτότητα ή έγγραφα εκπροσώπησης για μικρομεσαίες επιχειρήσεις"],
+    "evidence_checklist_en": ["Written complaint and the bank’s reply", "Agreements and account statements", "ID or proof you can act for a small or medium-sized business"],
     "deadline_rule": {
       "trigger_event": "complaint_submitted_date",
       "amount": 365,
@@ -859,21 +859,21 @@
     "category": "banking_finance",
     "remedy_type": "mediation_adr",
     "territorial_scope": "GR",
-    "title_el": "Διαφορά Ιδιωτικής Ασφάλισης (Εταιρεία → Συνήγορος του Καταναλωτή)",
-    "title_en": "Private Insurance Dispute (Insurer → Consumer Ombudsman)",
-    "summary_el": "Για διαφορές με ασφαλιστικές εταιρείες (αυτοκινήτου, υγείας, κατοικίας): πρώτα έγγραφη διαμαρτυρία στην ασφαλιστική εταιρεία, έπειτα εξωδικαστική διαμεσολάβηση μέσω Συνηγόρου του Καταναλωτή.",
-    "summary_en": "For private insurance disputes (auto, health, property): submit a written complaint to the insurer first, then escalate to the Consumer Ombudsman ADR.",
+    "title_el": "Διαφορά με την ασφαλιστική σας εταιρεία",
+    "title_en": "A dispute with your insurer",
+    "summary_el": "Για θέμα ασφάλισης αυτοκινήτου, υγείας ή κατοικίας, στείλτε πρώτα γραπτό παράπονο στην ασφαλιστική σας εταιρεία. Αν δεν βρεθεί λύση, δείτε αν μπορεί να μεσολαβήσει ο Συνήγορος του Καταναλωτή.",
+    "summary_en": "For a car, health or home insurance dispute, complain to your insurer in writing first. If that doesn’t resolve the issue, check whether the Consumer Ombudsman can mediate.",
     "keywords": ["ασφαλεια", "ασφαλιστικη", "αποζημιωση ασφαλειας", "συμβολαιο υγειας", "αυτοκινητο", "insurance", "insurer", "claim denied", "asfaleia", "asfalistiki"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "insurance", "critical": true },
       { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Οι διαφορές ιδιωτικής ασφάλισης διαχωρίζονται από τις τραπεζικές διαφορές του HOBIS."],
-    "exclusions_en": ["Private insurance disputes are routed separately from HOBIS banking/investment mediation."],
-    "warnings_el": ["Προσοχή στα δεδομένα υγείας: αποκρύψτε μη απαραίτητες ιατρικές πληροφορίες στα αντίγραφα."],
-    "warnings_en": ["Health data warning: redact unnecessary medical details in attachment copies."],
-    "evidence_checklist_el": ["Ασφαλιστήριο συμβόλαιο", "Αναγγελία ζημιάς / απόρριψη", "Αποδείξεις εξόδων", "Προηγούμενη επικοινωνία"],
-    "evidence_checklist_en": ["Insurance policy", "Claim filing / denial letter", "Expense receipts", "Prior correspondence"],
+    "exclusions_el": ["Τα θέματα ιδιωτικής ασφάλισης εξετάζονται χωριστά από τις τραπεζικές διαφορές που αναλαμβάνει ο Ελληνικός Χρηματοοικονομικός Μεσολαβητής."],
+    "exclusions_en": ["Private insurance disputes follow a separate process from banking and investment complaints handled by the Hellenic Financial Ombudsman."],
+    "warnings_el": ["Πριν στείλετε αντίγραφα, καλύψτε όσες ιατρικές πληροφορίες δεν χρειάζονται για την υπόθεση."],
+    "warnings_en": ["Before sharing copies of documents, cover any medical details that aren’t needed for the complaint."],
+    "evidence_checklist_el": ["Ασφαλιστήριο συμβόλαιο", "Αναγγελία ζημιάς ή επιστολή απόρριψης", "Αποδείξεις εξόδων", "Αλληλογραφία με την ασφαλιστική"],
+    "evidence_checklist_en": ["Insurance policy", "Claim notification or letter refusing the claim", "Receipts for expenses", "Earlier correspondence with your insurer"],
     "deadline_rule": {
       "trigger_event": "knowledge_date",
       "amount": 365,
@@ -908,21 +908,21 @@
     "category": "travel_transport",
     "remedy_type": "individual_redress",
     "territorial_scope": "EU_CROSS_BORDER",
-    "title_el": "Απαίτηση EU261 στην Αεροπορική Εταιρεία (Βήμα 1)",
-    "title_en": "EU261 Air Passenger Claim to Airline (Step 1)",
-    "summary_el": "Για ακύρωση, μεγάλη καθυστέρηση, άρνηση επιβίβασης ή υποβάθμιση θέσης: υποβάλετε πρώτα γραπτό αίτημα στην αεροπορική εταιρεία βάσει Κανονισμού (ΕΚ) 261/2004.",
-    "summary_en": "For flight cancellation, long delay, denied boarding, or downgrading: file a formal EU261 claim directly with the operating airline first.",
+    "title_el": "Γραπτό αίτημα στην αεροπορική εταιρεία",
+    "title_en": "Send a claim to the airline",
+    "summary_el": "Για ακύρωση, μεγάλη καθυστέρηση, άρνηση επιβίβασης ή υποβάθμιση θέσης, γράψτε πρώτα στην αεροπορική εταιρεία που εκτελεί την πτήση. Αναφέρετε τον Κανονισμό (ΕΚ) 261/2004.",
+    "summary_en": "Write first to the airline operating your flight if it was cancelled or severely delayed, or if you were denied boarding or downgraded. Refer to Regulation (EC) No 261/2004.",
     "keywords": ["πτηση", "ακυρωση πτησης", "καθυστερηση πτησης", "αεροπορικη", "αποζημιωση πτησης", "eu261", "flight", "cancelled flight", "delayed flight", "airline", "denied boarding", "ptisi", "akyrosi"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "flight", "critical": true },
       { "fact_key": "event_date", "op": "exists", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Έκτακτες περιστάσεις (π.χ. ακραία καιρικά φαινόμενα) ενδέχεται να απαλλάσσουν από χρηματική αποζημίωση, όχι όμως από φροντίδα/επιστροφή εισιτηρίου."],
-    "exclusions_en": ["Extraordinary circumstances may exempt cash compensation, though care/rerouting duties remain."],
-    "warnings_el": ["Μην αποδέχεστε voucher αν δικαιούστε και επιθυμείτε επιστροφή χρημάτων χωρίς να ελέγξετε τους όρους."],
-    "warnings_en": ["Review terms carefully before accepting vouchers instead of cash refunds."],
-    "evidence_checklist_el": ["Επιβεβαίωση κράτησης (PNR)", "Κάρτα επιβίβασης", "Ειδοποίηση καθυστέρησης/ακύρωσης", "Αποδείξεις φροντίδας (γεύματα/ξενοδοχείο)"],
-    "evidence_checklist_en": ["Booking confirmation (PNR)", "Boarding pass", "Delay/cancellation notice", "Care expense receipts"],
+    "exclusions_el": ["Σε έκτακτες περιστάσεις, όπως ακραία καιρικά φαινόμενα, η εταιρεία μπορεί να μην οφείλει αποζημίωση. Αυτό από μόνο του δεν την απαλλάσσει από τυχόν υποχρεώσεις για φροντίδα, επιστροφή χρημάτων ή μεταφορά με άλλη πτήση."],
+    "exclusions_en": ["Extraordinary circumstances such as severe weather can affect your right to compensation. They don’t by themselves remove the airline’s duties to provide care, a refund or alternative travel where applicable."],
+    "warnings_el": ["Αν δικαιούστε επιστροφή χρημάτων και την προτιμάτε, διαβάστε τους όρους πριν δεχτείτε κουπόνι (voucher)."],
+    "warnings_en": ["If you’re entitled to a refund and would prefer your money back, read the conditions before accepting a voucher."],
+    "evidence_checklist_el": ["Επιβεβαίωση κράτησης με τον κωδικό της (PNR)", "Κάρτα επιβίβασης", "Ειδοποίηση για την καθυστέρηση ή την ακύρωση", "Αποδείξεις για γεύματα, διαμονή ή άλλα σχετικά έξοδα"],
+    "evidence_checklist_en": ["Booking confirmation with the reference number (PNR)", "Boarding pass", "Delay or cancellation notice", "Receipts for meals, accommodation or other related expenses"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "email_handoff",
@@ -948,21 +948,21 @@
     "category": "travel_transport",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR_EU",
-    "title_el": "Καταγγελία στην ΥΠΑ — EU261 (apr@hcaa.gov.gr)",
-    "title_en": "HCAA (ΥΠΑ) EU261 Complaint Escalation",
-    "summary_el": "Για πτήσεις που αναχωρούν από ελληνικό αεροδρόμιο ή φθάνουν σε ελληνικό αεροδρόμιο από τρίτη χώρα με αερομεταφορέα ΕΕ, εφόσον η αεροπορική δεν ικανοποίησε το αίτημά σας.",
-    "summary_en": "For flights departing any Greek airport, or arriving from a non-EU country on an EU carrier, after filing first with the airline.",
+    "title_el": "Καταγγελία στην Αρχή Πολιτικής Αεροπορίας (ΑΠΑ)",
+    "title_en": "Complain to the Hellenic Civil Aviation Authority (HCAA)",
+    "summary_el": "Αν δεν βρήκατε λύση με την αεροπορική εταιρεία, δείτε αν μπορείτε να κάνετε καταγγελία στην ΑΠΑ. Η Αρχή καλύπτει πτήσεις από την Ελλάδα και πτήσεις προς την Ελλάδα από χώρα εκτός ΕΕ με εταιρεία της ΕΕ.",
+    "summary_en": "If the airline hasn’t resolved your claim, check whether you can take it to HCAA. It covers departures from Greece and flights into Greece from outside the EU operated by an EU airline.",
     "keywords": ["υπα", "απα", "eu261", "hcaa", "apr@hcaa.gov.gr", "καταγγελια αεροπορικης", "airline complaint greece"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "flight", "critical": true },
       { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Δεν καλύπτει πτήσεις εκτός ελληνικής εδαφικής αρμοδιότητας (ελέγξτε τον αντίστοιχο εθνικό φορέα ΕΕ)."],
-    "exclusions_en": ["Does not cover flights outside Greek NEB jurisdiction."],
-    "warnings_el": ["Η αποστολή γίνεται μέσω του email client σας με ρητή επιβεβαίωση — το άνοιγμα δεν ισοδυναμεί με παραλαβή."],
-    "warnings_en": ["Opens in your mail client after explicit consent — launching mail does not confirm delivery."],
-    "evidence_checklist_el": ["Έντυπο EU261", "Εισιτήριο & boarding pass", "Αποδείξεις εξόδων", "Αλληλογραφία με αεροπορική"],
-    "evidence_checklist_en": ["EU261 complaint form", "Ticket & boarding pass", "Receipts", "Airline correspondence"],
+    "exclusions_el": ["Αν η πτήση σας δεν εμπίπτει στην αρμοδιότητα της ΑΠΑ, αναζητήστε τον αρμόδιο εθνικό φορέα στην ΕΕ."],
+    "exclusions_en": ["If your flight falls outside HCAA’s remit, check which national authority in the EU handles it."],
+    "warnings_el": ["Μόνο αν συμφωνήσετε, θα ανοίξει ένα προσχέδιο στην εφαρμογή email. Εσείς επιλέγετε αν θα το στείλετε. Το άνοιγμα του μηνύματος δεν επιβεβαιώνει την παραλαβή του από την ΑΠΑ."],
+    "warnings_en": ["With your permission, a draft opens in your email app. You decide whether to send it. Opening the draft doesn’t confirm delivery."],
+    "evidence_checklist_el": ["Έντυπο καταγγελίας για τον Κανονισμό (ΕΚ) 261/2004", "Εισιτήριο και κάρτα επιβίβασης", "Αποδείξεις εξόδων", "Αλληλογραφία με την αεροπορική εταιρεία"],
+    "evidence_checklist_en": ["EU flight complaint form for Regulation (EC) No 261/2004", "Ticket and boarding pass", "Expense receipts", "Correspondence with the airline"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "email_handoff",
@@ -988,21 +988,21 @@
     "category": "labour",
     "remedy_type": "mediation_adr",
     "territorial_scope": "GR",
-    "title_el": "Επώνυμη Εργατική Διαφορά / Καταγγελία — Επιθεώρηση Εργασίας",
-    "title_en": "Named Labour Dispute / Complaint — HLI",
-    "summary_el": "Για απλήρωτους μισθούς, υπερωρίες, δώρα, άδειες ή απόλυση: επώνυμη αίτηση εργατικής διαφοράς ή καταγγελία στην Επιθεώρηση Εργασίας (hli.gov.gr / 1555).",
-    "summary_en": "For unpaid wages, overtime, bonuses, leave, or termination disputes: named labour dispute or complaint at the Hellenic Labour Inspectorate (hli.gov.gr / 1555).",
+    "title_el": "Εργατική διαφορά ή επώνυμη καταγγελία",
+    "title_en": "Raise a workplace dispute with the Labour Inspectorate",
+    "summary_el": "Για απλήρωτους μισθούς ή υπερωρίες, δώρα, άδειες ή απόλυση, απευθυνθείτε στην Επιθεώρηση Εργασίας. Στο hli.gov.gr ή στο 1555 θα βρείτε πληροφορίες για την αίτηση εργατικής διαφοράς και την επώνυμη καταγγελία.",
+    "summary_en": "For unpaid wages, overtime, bonuses, leave or dismissal, visit hli.gov.gr or call 1555. Ask how to start a labour dispute procedure or file a complaint in your name.",
     "keywords": ["εργασια", "μισθος", "απληρωτος", "υπερωριες", "απολυση", "δωρο", "αδεια", "σεπε", "επιθεωρηση εργασιας", "labour", "salary", "unpaid wages", "overtime", "fired", "ergasia", "misthos", "apolysh"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "labour", "critical": true },
       { "fact_key": "wants_anonymous", "op": "equals", "value": false, "critical": true }
     ],
-    "exclusions_el": ["Δεν υποκαθιστά την δικαστική αγωγή — προσοχή στις σύντομες αποσβεστικές προθεσμίες απόλυσης/μισθών."],
-    "exclusions_en": ["Does not replace court litigation — strict short statutory deadlines apply to dismissals/wage claims."],
-    "warnings_el": ["Σε καταγγελία σύμβασης (απόλυση) συμβουλευτείτε ΑΜΕΣΑ εργατολόγο για τις δικαστικές προθεσμίες."],
-    "warnings_en": ["For dismissals, consult a Greek labour lawyer IMMEDIATELY regarding court filing deadlines."],
-    "evidence_checklist_el": ["Σύμβαση εργασίας / αναγγελία ΕΡΓΑΝΗ", "Αποδείξεις μισθοδοσίας & τραπεζικές κινήσεις", "Βάρδιες / μηνύματα / email"],
-    "evidence_checklist_en": ["Employment contract / ERGANI filing", "Payslips & bank transfers", "Schedules / messages / emails"],
+    "exclusions_el": ["Η διαδικασία στην Επιθεώρηση δεν υποκαθιστά την αγωγή. Οι δικαστικές προθεσμίες για την απόλυση ή τη διεκδίκηση μισθών μπορεί να είναι σύντομες."],
+    "exclusions_en": ["This process doesn’t replace a court claim. Deadlines for dismissal or wage claims can be short."],
+    "warnings_el": ["Αν σας απέλυσαν, μιλήστε αμέσως με δικηγόρο που ειδικεύεται στο εργατικό δίκαιο για τις προθεσμίες προσφυγής στο δικαστήριο."],
+    "warnings_en": ["If you’ve been dismissed, speak to a Greek employment lawyer immediately about court deadlines."],
+    "evidence_checklist_el": ["Σύμβαση εργασίας ή αναγγελία στο ΕΡΓΑΝΗ", "Εκκαθαριστικά μισθοδοσίας και κινήσεις τραπεζικού λογαριασμού", "Πρόγραμμα βαρδιών, μηνύματα ή email"],
+    "evidence_checklist_en": ["Employment contract or ERGANI registration", "Payslips and bank statements", "Shift schedules, messages or emails"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -1028,21 +1028,21 @@
     "category": "labour",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
-    "title_el": "Ανώνυμη Καταγγελία — Επιθεώρηση Εργασίας (1555)",
-    "title_en": "Anonymous Workplace Inspection Report — HLI (1555)",
-    "summary_el": "Για αδήλωτη εργασία ή παραβιάσεις υγείας και ασφάλειας στην εργασία όπου ο εργαζόμενος επιθυμεί ανωνυμία. Αφορά επιτόπιο έλεγχο, όχι ατομική διεκδίκηση ποσών.",
-    "summary_en": "For undeclared work or occupational health & safety violations where anonymity is preferred. Triggers inspection scope rather than individual wage recovery.",
+    "title_el": "Ανώνυμη καταγγελία στην Επιθεώρηση Εργασίας",
+    "title_en": "Report a workplace issue anonymously",
+    "summary_el": "Μπορείτε να αναφέρετε αδήλωτη εργασία ή κινδύνους για την υγεία και την ασφάλεια στη δουλειά χωρίς να δώσετε το όνομά σας. Σκοπός είναι να γίνει επιτόπιος έλεγχος. Για πληροφορίες καλέστε το 1555.",
+    "summary_en": "You can report undeclared work or workplace health and safety risks without giving your name. The purpose is to prompt an on-site inspection. For information, call 1555.",
     "keywords": ["ανωνυμη καταγγελια εργασιας", "μαυρη εργασια", "ασφαλεια εργασιας", "αδηλωτη", "anonymous labour", "undeclared work", "workplace safety", "1555"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "labour", "critical": true },
       { "fact_key": "wants_anonymous", "op": "equals", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Δεν επιφέρει ατομική διαδικασία συμφιλίωσης ή επιδίκαση δεδουλευμένων."],
-    "exclusions_en": ["Does not initiate individual conciliation or recover personal wage arrears."],
-    "warnings_el": ["Μην συμπεριλάβετε στην περιγραφή λεπτομέρειες που σας ταυτοποιούν εάν θέλετε να παραμείνετε ανώνυμοι."],
-    "warnings_en": ["Avoid adding self-identifying details if you want to remain anonymous."],
-    "evidence_checklist_el": ["Επωνυμία & διεύθυνση επιχείρησης", "Ώρες/βάρδιες παράβασης", "Περιγραφή κινδύνου ΥΑΕ"],
-    "evidence_checklist_en": ["Employer name & address", "Shift times when violations occur", "Safety hazard description"],
+    "exclusions_el": ["Με την ανώνυμη καταγγελία δεν ξεκινά διαδικασία επίλυσης της δικής σας εργατικής διαφοράς ούτε επιδικάζονται δεδουλευμένα."],
+    "exclusions_en": ["An anonymous report won’t start a conciliation process for your own dispute or recover unpaid wages for you."],
+    "warnings_el": ["Για να προστατεύσετε την ανωνυμία σας, αφαιρέστε από την περιγραφή κάθε λεπτομέρεια που μπορεί να αποκαλύψει την ταυτότητά σας."],
+    "warnings_en": ["Before submitting the report, remove details that could give away your identity."],
+    "evidence_checklist_el": ["Επωνυμία και διεύθυνση της επιχείρησης", "Ώρες ή βάρδιες κατά τις οποίες παρατηρείται η παράβαση", "Περιγραφή του κινδύνου για την υγεία ή την ασφάλεια"],
+    "evidence_checklist_en": ["Employer’s business name and address", "Times or shifts when the problem occurs", "Description of the health or safety risk"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -1068,10 +1068,10 @@
     "category": "public_admin",
     "remedy_type": "mediation_adr",
     "territorial_scope": "GR",
-    "title_el": "Αναφορά στον Συνήγορο του Πολίτη (Δημόσια Διοίκηση)",
-    "title_en": "Report to the Greek Ombudsman (Public Administration)",
-    "summary_el": "Ελέγξτε την αρμοδιότητα του Συνηγόρου του Πολίτη για το συγκεκριμένο ζήτημα δημόσιας διοίκησης. Κρατήστε αντίγραφο της προηγούμενης αναφοράς.",
-    "summary_en": "Check whether the Greek Ombudsman covers this public administration matter. Keep prior correspondence.",
+    "title_el": "Αναφορά στον Συνήγορο του Πολίτη",
+    "title_en": "Ask the Greek Ombudsman for help",
+    "summary_el": "Αν έχετε πρόβλημα με δημόσια υπηρεσία, ελέγξτε αν μπορεί να παρέμβει ο Συνήγορος του Πολίτη. Κρατήστε αντίγραφο του αιτήματος που υποβάλατε στην υπηρεσία.",
+    "summary_en": "If you’re having trouble with a public service, check whether the Greek Ombudsman can intervene. Keep a copy of the request you sent to the service.",
     "keywords": ["δημοσιο", "υπηρεσια", "δημος", "κακοδιοικηση", "καθυστερηση δημοσιου", "συνηγορος του πολιτη", "διακρισεις", "greek ombudsman", "public authority", "municipality", "maladministration", "discrimination", "dimosio"],
     "predicates": [
       { "fact_key": "sector", "op": "in", "value": ["public_admin", "discrimination"], "critical": true },
@@ -1079,17 +1079,17 @@
       { "fact_key": "public_scope", "op": "equals", "value": "gr", "critical": true }
     ],
     "exclusions_el": [
-      "Δεν επιλύει ιδιωτικές διαφορές με επιχειρήσεις (εκτός ειδικών θεμάτων διακρίσεων/παιδιού).",
-      "Δεν εκπροσωπεί πολίτες στα δικαστήρια."
+      "Οι διαφορές με ιδιωτικές επιχειρήσεις είναι γενικά εκτός αρμοδιότητάς του. Υπάρχουν ειδικές εξαιρέσεις για θέματα διακρίσεων ή δικαιωμάτων του παιδιού.",
+      "Ο Συνήγορος του Πολίτη δεν σας εκπροσωπεί στο δικαστήριο."
     ],
     "exclusions_en": [
-      "Does not resolve private business disputes (except specific discrimination/children's rights mandates).",
-      "Does not represent citizens in court."
+      "Disputes with private businesses are generally outside the Ombudsman’s remit, with specific exceptions for discrimination and children’s rights.",
+      "The Ombudsman cannot represent you in court."
     ],
-    "warnings_el": ["ΠΡΟΣΟΧΗ: Η αναφορά στον Συνήγορο του Πολίτη ΔΕΝ αναστέλλει ούτε διακόπτει τις δικαστικές ή διοικητικές προθεσμίες."],
-    "warnings_en": ["WARNING: Filing with the Greek Ombudsman does NOT suspend or interrupt court or statutory appeal deadlines."],
-    "evidence_checklist_el": ["Αίτηση προς δημόσια υπηρεσία & αριθμός πρωτοκόλλου", "Προσβαλλόμενη πράξη/απάντηση", "Χρονολόγιο καθυστέρησης"],
-    "evidence_checklist_en": ["Prior filing to public body & protocol number", "Challenged act/reply", "Timeline of delay"],
+    "warnings_el": ["Η αναφορά στον Συνήγορο του Πολίτη δεν αναστέλλει ούτε διακόπτει τις προθεσμίες για δικαστικές ή διοικητικές ενέργειες."],
+    "warnings_en": ["Filing a report with the Ombudsman doesn’t pause or restart any court or administrative deadlines."],
+    "evidence_checklist_el": ["Αίτημα προς την υπηρεσία και αριθμός πρωτοκόλλου", "Πράξη ή απάντηση με την οποία διαφωνείτε", "Ημερομηνίες που δείχνουν πόσο καθυστέρησε η υπόθεση"],
+    "evidence_checklist_en": ["Request to the public service and its reference number", "Decision or reply you disagree with", "Dates showing how long you’ve been waiting"],
     "deadline_rule": {
       "trigger_event": "knowledge_date",
       "amount": 180,
@@ -1124,10 +1124,10 @@
     "category": "public_admin",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
-    "title_el": "Καταγγελία στην Εθνική Αρχή Διαφάνειας (ΕΑΔ)",
-    "title_en": "Report to National Transparency Authority (NTA / ΕΑΔ)",
-    "summary_el": "Καταγγελίες για διαφθορά, απάτη, παρατυπίες, σύγκρουση συμφερόντων ή παραβίαση ακεραιότητας στον δημόσιο τομέα.",
-    "summary_en": "Reports of corruption, fraud, irregularities, conflict of interest, or integrity breaches in the public sector.",
+    "title_el": "Καταγγελία στην Εθνική Αρχή Διαφάνειας",
+    "title_en": "Report misconduct to the National Transparency Authority",
+    "summary_el": "Αν διαπιστώσατε παρατυπίες σε δημόσιο φορέα, μπορείτε να τις αναφέρετε στην Αρχή. Η καταγγελία μπορεί να αφορά διαφθορά, απάτη, σύγκρουση συμφερόντων ή άλλο ζήτημα ακεραιότητας.",
+    "summary_en": "You can report suspected corruption, fraud, conflicts of interest or other misconduct in the public sector.",
     "keywords": ["εαδ", "διαφανεια", "διαφθορα", "ακεραιοτητα", "δημοσιο ελεγχος", "transparency", "corruption", "nta", "aead"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "public_admin", "critical": true },
@@ -1135,12 +1135,12 @@
       { "fact_key": "public_scope", "op": "equals", "value": "gr", "critical": true },
       { "fact_key": "desired_outcome", "op": "in", "value": ["supervisory_report", "inspection"], "critical": true }
     ],
-    "exclusions_el": ["Δεν υποκαθιστά την ατομική διοικητική προσφυγή ή ποινική μήνυση."],
-    "exclusions_en": ["Does not replace individual administrative appeals or criminal complaints."],
-    "warnings_el": ["Υποστηρίζει επώνυμες και ανώνυμες αναφορές μέσω της επίσημης πύλης."],
-    "warnings_en": ["Supports named and anonymous submissions via the official portal."],
-    "evidence_checklist_el": ["Υπηρεσία / εμπλεκόμενος φορέας", "Ημερομηνίες & έγγραφα τεκμηρίωσης"],
-    "evidence_checklist_en": ["Authority / body involved", "Dates & supporting documents"],
+    "exclusions_el": ["Η καταγγελία στην Αρχή δεν υποκαθιστά τη διοικητική προσφυγή για τη δική σας υπόθεση ούτε τη μήνυση."],
+    "exclusions_en": ["Reporting misconduct doesn’t replace an administrative appeal in your own case or a criminal complaint."],
+    "warnings_el": ["Στην επίσημη ιστοσελίδα της Αρχής μπορείτε να κάνετε την καταγγελία σας επώνυμα ή ανώνυμα."],
+    "warnings_en": ["The authority’s website lets you file a report with or without your name."],
+    "evidence_checklist_el": ["Υπηρεσία ή φορέας που εμπλέκεται", "Ημερομηνίες και έγγραφα που στηρίζουν την καταγγελία"],
+    "evidence_checklist_en": ["Public service or organisation involved", "Dates and documents supporting your report"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -1166,21 +1166,21 @@
     "category": "tax_social_security",
     "remedy_type": "formal_appeal",
     "territorial_scope": "GR",
-    "title_el": "ΑΑΔΕ — Ενδικοφανής Προσφυγή (ΔΕΔ)",
-    "title_en": "AADE — Administrative Tax Appeal (DED)",
-    "summary_el": "Συγκεντρώστε την πράξη και την κοινοποίησή της. Ελέγξτε άμεσα αν αφορά τη διαδικασία ενδικοφανούς προσφυγής της ΔΕΔ.",
-    "summary_en": "Collect the decision and notice. Check promptly whether the Dispute Resolution Directorate appeal procedure applies.",
+    "title_el": "Ενδικοφανής προσφυγή για φορολογική πράξη",
+    "title_en": "Request a review of a tax decision",
+    "summary_el": "Βρείτε την πράξη της ΑΑΔΕ και το αποδεικτικό κοινοποίησης. Ελέγξτε αμέσως αν μπορείτε να ζητήσετε επανεξέταση με ενδικοφανή προσφυγή στη Διεύθυνση Επίλυσης Διαφορών (ΔΕΔ).",
+    "summary_en": "Find the tax decision and the notice from Greece’s tax authority (AADE). Check right away whether you can file an administrative appeal with the Dispute Resolution Directorate (DED).",
     "keywords": ["ααδε", "εφορια", "φορος", "προστιμο", "δεδ", "ενδικοφανης προσφυγη", "myaade", "tax", "tax appeal", "aade", "eforia", "prostimo"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "tax", "critical": true },
       { "fact_key": "event_date", "op": "exists", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Η απλή καταγγελία δεν υποκαθιστά την ενδικοφανή προσφυγή."],
-    "exclusions_en": ["Informal complaints do NOT replace a formal DED administrative appeal."],
-    "warnings_el": ["Ζητήστε άμεσα επαγγελματική συμβουλή για την πράξη, την κοινοποίηση και τις προθεσμίες."],
-    "warnings_en": ["Seek prompt professional advice on the decision, notice and applicable time limits."],
-    "evidence_checklist_el": ["Κοινοποιηθείσα φορολογική πράξη", "Ημερομηνία κοινοποίησης", "Δικαιολογητικά / παραστατικά"],
-    "evidence_checklist_en": ["Notified tax assessment act", "Date of notification", "Supporting fiscal documents"],
+    "exclusions_el": ["Μια απλή καταγγελία δεν υποκαθιστά την ενδικοφανή προσφυγή."],
+    "exclusions_en": ["A general complaint doesn’t count as a formal administrative appeal."],
+    "warnings_el": ["Ζητήστε άμεσα τη βοήθεια ειδικού για να ελέγξετε την πράξη, την κοινοποίησή της και τις προθεσμίες που ισχύουν."],
+    "warnings_en": ["Get professional advice promptly on the decision, how and when you were notified, and the deadlines that apply."],
+    "evidence_checklist_el": ["Φορολογική πράξη που σας κοινοποιήθηκε", "Ημερομηνία κοινοποίησης", "Σχετικά δικαιολογητικά και παραστατικά"],
+    "evidence_checklist_en": ["Tax decision you received", "Date of formal notification", "Supporting records and receipts"],
     "deadline_rule": {
       "trigger_event": "notification_date",
       "amount": 30,
@@ -1215,21 +1215,21 @@
     "category": "tax_social_security",
     "remedy_type": "formal_appeal",
     "territorial_scope": "GR",
-    "title_el": "e-ΕΦΚΑ — Ένσταση ενώπιον ΤΔΕ",
-    "title_en": "e-EFKA — Objection before Local Administrative Committee (TDE)",
-    "summary_el": "Εντοπίστε στην πράξη του e-ΕΦΚΑ τις οδηγίες για την ένσταση, το αρμόδιο όργανο και την προθεσμία.",
-    "summary_en": "Check the e-EFKA decision for objection instructions, the competent body and time limit.",
+    "title_el": "Ένσταση κατά απόφασης του e-ΕΦΚΑ",
+    "title_en": "Object to an e-EFKA decision",
+    "summary_el": "Διαβάστε τις οδηγίες στην απόφαση του e-ΕΦΚΑ. Ελέγξτε αν η ένστασή σας εξετάζεται από Τοπική Διοικητική Επιτροπή (ΤΔΕ), πού υποβάλλεται και πότε λήγει η προθεσμία.",
+    "summary_en": "Read the instructions in the e-EFKA decision. Check whether a Local Administrative Committee (TDE) handles your objection, where to file it and when it’s due.",
     "keywords": ["εφκα", "e-efka", "συνταξη", "εισφορες", "τδε", "ενσταση", "efka", "pension", "social security", "enstasi", "syntaxi"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "social_security", "critical": true },
       { "fact_key": "event_date", "op": "exists", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Η απλή αναφορά/τηλέφωνο δεν υποκαθιστά την εμπρόθεσμη ένσταση."],
-    "exclusions_en": ["Informal complaints or phone calls do not substitute for a timely formal objection."],
-    "warnings_el": ["Ζητήστε άμεσα επαγγελματική συμβουλή για την πράξη, την κοινοποίηση και τις προθεσμίες."],
-    "warnings_en": ["Seek prompt professional advice on the decision, notice and applicable time limits."],
-    "evidence_checklist_el": ["Κοινοποιηθείσα απόφαση e-ΕΦΚΑ", "Αριθμός πρωτοκόλλου", "Ένσημα / βεβαιώσεις / αποδεικτικά"],
-    "evidence_checklist_en": ["Notified e-EFKA decision", "Protocol number", "Contribution records / certificates"],
+    "exclusions_el": ["Ένα τηλεφώνημα ή μια απλή αναφορά δεν υποκαθιστά την εμπρόθεσμη υποβολή ένστασης."],
+    "exclusions_en": ["A phone call or an informal complaint doesn’t replace filing an objection on time."],
+    "warnings_el": ["Ζητήστε άμεσα τη βοήθεια ειδικού για την απόφαση, την κοινοποίησή της και τις προθεσμίες που ισχύουν για την περίπτωσή σας."],
+    "warnings_en": ["Seek professional advice promptly about the decision, the notice you received and the deadlines that apply."],
+    "evidence_checklist_el": ["Απόφαση του e-ΕΦΚΑ που σας κοινοποιήθηκε", "Αριθμός πρωτοκόλλου", "Ένσημα, βεβαιώσεις ή άλλα αποδεικτικά"],
+    "evidence_checklist_en": ["e-EFKA decision you received", "Official reference number", "Contribution records, certificates or other evidence"],
     "deadline_rule": {
       "trigger_event": "notification_date",
       "amount": null,
@@ -1264,20 +1264,20 @@
     "category": "food_health",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
-    "title_el": "Καταγγελία Ασφάλειας Τροφίμων — ΕΦΕΤ",
-    "title_en": "Food Safety Complaint — EFET",
-    "summary_el": "Για αλλοιωμένα, επικίνδυνα ή λανθασμένα επισημασμένα τρόφιμα και προβλήματα υγιεινής σε καταστήματα εστίασης ή σούπερ μάρκετ.",
-    "summary_en": "For spoiled, unsafe, or mislabeled food products and hygiene violations at restaurants or supermarkets.",
+    "title_el": "Καταγγελία στον ΕΦΕΤ για τρόφιμα ή θέματα υγιεινής",
+    "title_en": "Report a food safety concern to EFET",
+    "summary_el": "Ενημερώστε τον ΕΦΕΤ αν εντοπίσετε αλλοιωμένα ή επικίνδυνα τρόφιμα, λάθη στην ετικέτα ή προβλήματα υγιεινής σε κατάστημα εστίασης ή σούπερ μάρκετ.",
+    "summary_en": "Contact the Hellenic Food Authority (EFET) about spoiled or unsafe food, incorrect labels or hygiene problems at a restaurant or supermarket.",
     "keywords": ["τροφιμα", "εφετ", "αλλοιωμενο", "δηλητηριαση", "εστιατοριο", "σουπερ μαρκετ", "υγιεινη", "food", "efet", "spoiled food", "hygiene", "food poisoning", "trofima"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "food_health", "critical": true }
     ],
-    "exclusions_el": ["Σε οξεία τροφική δηλητηρίαση καλέστε άμεσα 166 / 112."],
-    "exclusions_en": ["For acute food poisoning, seek emergency medical help (166 / 112)."],
-    "warnings_el": ["Φυλάξτε το προϊόν/συσκευασία (παρτίδα, ημερομηνία λήξης) και την απόδειξη αγοράς."],
-    "warnings_en": ["Keep the product/packaging (lot number, expiry date) and purchase receipt."],
-    "evidence_checklist_el": ["Φωτογραφία ετικέτας / παρτίδας", "Απόδειξη αγοράς", "Διεύθυνση καταστήματος"],
-    "evidence_checklist_en": ["Photo of label / lot number", "Purchase receipt", "Store address"],
+    "exclusions_el": ["Σε περίπτωση οξείας τροφικής δηλητηρίασης καλέστε αμέσως το 166 ή το 112."],
+    "exclusions_en": ["For acute food poisoning, call 166 or 112 immediately for medical help."],
+    "warnings_el": ["Φυλάξτε την απόδειξη αγοράς και, αν είναι ασφαλές, το προϊόν ή τη συσκευασία του. Σημειώστε τον αριθμό παρτίδας και την ημερομηνία λήξης."],
+    "warnings_en": ["Keep the receipt and, if safe, the product or its packaging. Note the batch number and expiry date."],
+    "evidence_checklist_el": ["Φωτογραφία της ετικέτας με τον αριθμό παρτίδας", "Απόδειξη αγοράς", "Διεύθυνση του καταστήματος"],
+    "evidence_checklist_en": ["Photo of the label showing the batch number", "Receipt", "Store or restaurant address"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -1303,21 +1303,21 @@
     "category": "property_environment",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR_LOCAL",
-    "title_el": "Δήμος / ΥΔΟΜ / Περιφέρεια — Ακίνητα & Περιβάλλον",
-    "title_en": "Municipality / Building Authority (YDOM) / Region",
-    "summary_el": "Για πολεοδομικές παραβάσεις, αυθαίρετα, θόρυβο/κοινόχρηστους χώρους ή περιβαλλοντική ρύπανση. Η αρμοδιότητα εξαρτάται από τον τόπο και το είδος παράβασης.",
-    "summary_en": "For building/zoning violations, illegal structures, public-space issues, or environmental pollution. Exact authority depends on location and violation type.",
+    "title_el": "Αυθαίρετα, κοινόχρηστοι χώροι και ρύπανση",
+    "title_en": "Report building, public space or pollution problems",
+    "summary_el": "Για αυθαίρετα, πολεοδομικές παραβάσεις, θόρυβο, προβλήματα σε κοινόχρηστους χώρους ή ρύπανση, ελέγξτε πού πρέπει να απευθυνθείτε. Αρμόδιος φορέας μπορεί να είναι ο δήμος, η Υπηρεσία Δόμησης (ΥΔΟΜ) ή η περιφέρεια.",
+    "summary_en": "For unauthorised construction, planning breaches, noise, misuse of public space or pollution, check whether to contact the municipality, the local building authority (YDOM) or the regional authority.",
     "keywords": ["πολεοδομια", "υδομ", "αυθαιρετο", "δημος", "περιβαλλον", "ρυπανση", "τραπεζοκαθισματα", "ακινητο", "building", "ydom", "municipality", "environment", "pollution", "akinito"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "property_environment", "critical": true },
       { "fact_key": "region", "op": "exists", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Χωρίς τόπο/Δήμο η εφαρμογή ζητά διευκρίνιση αντί να μαντέψει τοπική υπηρεσία."],
-    "exclusions_en": ["Without municipality/region, the app asks rather than guessing the local authority."],
-    "warnings_el": ["Για παράνομη κατάληψη τραπεζοκαθισμάτων ή αιγιαλών δείτε επίσης τις επίσημες εφαρμογές MyStreet / MyCoast."],
-    "warnings_en": ["For illegal public-space tables or beach occupation, also check official apps MyStreet / MyCoast."],
-    "evidence_checklist_el": ["Ακριβής διεύθυνση / συντεταγμένες", "Φωτογραφίες με ημερομηνία", "Τύπος παράβασης"],
-    "evidence_checklist_en": ["Exact address / coordinates", "Dated photos", "Type of violation"],
+    "exclusions_el": ["Η αρμοδιότητα εξαρτάται από το είδος της παράβασης και την περιοχή. Αν λείπει η τοποθεσία, η εφαρμογή θα σας τη ζητήσει."],
+    "exclusions_en": ["The right office depends on the issue and where it happened. The app will ask for the location if it’s missing."],
+    "warnings_el": ["Για παράνομη κατάληψη κοινόχρηστου χώρου από τραπεζοκαθίσματα δείτε και το MyStreet. Για παραβάσεις στον αιγιαλό δείτε το MyCoast."],
+    "warnings_en": ["Check MyStreet for tables and chairs occupying public space without permission. For unlawful use of the seashore, see MyCoast."],
+    "evidence_checklist_el": ["Ακριβής διεύθυνση ή συντεταγμένες", "Φωτογραφίες με ημερομηνία", "Είδος της παράβασης"],
+    "evidence_checklist_en": ["Exact address or coordinates", "Dated photos", "Type of problem"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -1343,20 +1343,20 @@
     "category": "fraud_criminal",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
-    "title_el": "Απάτη / Ηλεκτρονικό Έγκλημα — ΕΛ.ΑΣ.",
-    "title_en": "Fraud / Cybercrime — Hellenic Police",
-    "summary_el": "Για ηλεκτρονικές απάτες, phishing, παραβίαση λογαριασμών ή εκβιασμό. ΔΕΝ γίνεται καμία αυτόματη υποβολή ευαίσθητων ποινικών αναφορών. Επικοινωνήστε επίσης αμέσως με την τράπεζα σε περίπτωση υποκλοπής κάρτας.",
-    "summary_en": "For online scams, phishing, account takeover, or extortion. NEVER auto-submitted. Also contact your bank immediately to block compromised cards.",
+    "title_el": "Αναφορά απάτης ή άλλου διαδικτυακού εγκλήματος",
+    "title_en": "Report fraud or other online crime",
+    "summary_el": "Αν υποκλάπηκαν στοιχεία της κάρτας σας, καλέστε αμέσως την τράπεζά σας. Για διαδικτυακή απάτη, υποκλοπή στοιχείων (phishing), παραβίαση λογαριασμού ή εκβιασμό, απευθυνθείτε στη Διεύθυνση Δίωξης Κυβερνοεγκλήματος της ΕΛ.ΑΣ.",
+    "summary_en": "If your card details have been stolen, contact your bank immediately about blocking the card. Report online fraud, phishing, account takeovers or extortion to the Hellenic Police Cyber Crime Division.",
     "keywords": ["απατη", "ηλεκτρονικο εγκλημα", "phishing", "χακινγκ", "κλοπη καρτας", "scam", "fraud", "cybercrime", "hacked", "apathy", "apati", "apate"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "fraud_criminal", "critical": true }
     ],
-    "exclusions_el": ["Σε άμεσο κίνδυνο καλέστε 100 ή 112."],
-    "exclusions_en": ["In immediate danger, call 100 or 112."],
-    "warnings_el": ["ΚΡΑΤΗΣΤΕ ΟΛΑ ΤΑ ΑΠΟΔΕΙΚΤΙΚΑ (URL, IBAN, μηνύματα, headers). Καμία αυτόματη υποβολή από την εφαρμογή."],
-    "warnings_en": ["Preserve all evidence (URLs, IBANs, messages, headers). No autonomous filing by the app."],
-    "evidence_checklist_el": ["Στιγμιότυπα οθόνης / SMS / email", "IBAN / αποδεικτικά συναλλαγών", "Ημερομηνία & ώρα περιστατικού"],
-    "evidence_checklist_en": ["Screenshots / SMS / emails", "IBAN / transaction proofs", "Date & time of incident"],
+    "exclusions_el": ["Σε άμεσο κίνδυνο καλέστε το 100 ή το 112."],
+    "exclusions_en": ["If you’re in immediate danger, call 100 or 112."],
+    "warnings_el": ["Κρατήστε όλα τα αποδεικτικά, μαζί με τους συνδέσμους, τους αριθμούς IBAN, τα μηνύματα και τις κεφαλίδες των email. Η εφαρμογή δεν στέλνει αυτόματα αναφορά."],
+    "warnings_en": ["Keep all evidence, including web addresses, IBANs, messages and email headers. The app won’t file a report automatically."],
+    "evidence_checklist_el": ["Στιγμιότυπα οθόνης, SMS και email", "IBAN και αποδεικτικά συναλλαγών", "Ημερομηνία και ώρα του περιστατικού"],
+    "evidence_checklist_en": ["Screenshots, texts and emails", "IBANs and transaction records", "Date and time of the incident"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "manual_fallback",
@@ -1382,10 +1382,10 @@
     "category": "eu_cross_border",
     "remedy_type": "mediation_adr",
     "territorial_scope": "EU_CROSS_BORDER",
-    "title_el": "SOLVIT — Διασυνοριακό Πρόβλημα με Δημόσια Αρχή ΕΕ",
-    "title_en": "SOLVIT — Cross-Border EU Public Authority Issue",
-    "summary_el": "Δωρεάν δίκτυο ΕΕ όταν δημόσια αρχή άλλου κράτους-μέλους ΕΕ/ΕΟΧ δεν εφαρμόζει ορθά το ενωσιακό δίκαιο (π.χ. αναγνώριση πτυχίων, διαμονή, κοινωνική ασφάλιση).",
-    "summary_en": "Free EU network when a public authority in another EU/EEA country misapplies EU law (e.g., diploma recognition, residency, social security).",
+    "title_el": "Βοήθεια από το SOLVIT για διαφορά με δημόσια αρχή",
+    "title_en": "Get help from SOLVIT with a public authority abroad",
+    "summary_el": "Το SOLVIT παρέχει δωρεάν βοήθεια αν θεωρείτε ότι δημόσια αρχή άλλης χώρας της ΕΕ ή του ΕΟΧ εφάρμοσε λάθος το δίκαιο της ΕΕ. Ενδεικτικά θέματα είναι η αναγνώριση πτυχίου, η διαμονή και η κοινωνική ασφάλιση.",
+    "summary_en": "SOLVIT offers free help if a public authority in another EU or EEA country appears to have applied EU law incorrectly. Examples include recognition of qualifications, residence and social security.",
     "keywords": ["solvit", "ενωσιακο δικαιο", "δημοσια αρχη ευρωπη", "διασυνοριακο δημοσιο", "eu rights", "solvit greece", "diploma recognition"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "public_admin", "critical": true },
@@ -1393,12 +1393,12 @@
       { "fact_key": "public_scope", "op": "equals", "value": "eu_right", "critical": true },
       { "fact_key": "court_filed", "op": "equals", "value": false, "critical": true }
     ],
-    "exclusions_el": ["Δεν εξετάζει ιδιωτικές καταναλωτικές διαφορές (εκεί χρησιμοποιείται το ECC Greece)."],
-    "exclusions_en": ["Does not handle consumer-to-business disputes (use ECC Greece instead)."],
-    "warnings_el": ["Ελέγξτε αν εκκρεμεί δικαστική διαδικασία πριν την υποβολή."],
-    "warnings_en": ["Check whether court proceedings are already open before submitting."],
-    "evidence_checklist_el": ["Απόφαση/αλληλογραφία αλλοδαπής δημόσιας αρχής", "Περιγραφή ενωσιακού δικαιώματος"],
-    "evidence_checklist_en": ["Decision/correspondence from foreign public authority", "Summary of EU right affected"],
+    "exclusions_el": ["Το SOLVIT δεν εξετάζει διαφορές καταναλωτών με επιχειρήσεις. Για αγορά από το εξωτερικό δείτε αν μπορεί να σας βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας."],
+    "exclusions_en": ["SOLVIT doesn’t handle disputes between consumers and businesses. For a purchase abroad, check whether ECC Greece can help."],
+    "warnings_el": ["Πριν υποβάλετε αίτημα, ελέγξτε αν η υπόθεση εκκρεμεί σε δικαστήριο."],
+    "warnings_en": ["Before you apply, check whether court proceedings are already underway."],
+    "evidence_checklist_el": ["Απόφαση ή αλληλογραφία με τη δημόσια αρχή της άλλης χώρας", "Σύντομη περιγραφή του ευρωπαϊκού δικαιώματος που θεωρείτε ότι παραβιάστηκε"],
+    "evidence_checklist_en": ["Decision or correspondence from the public authority abroad", "Brief description of the EU right you believe was affected"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -1425,9 +1425,9 @@
     "remedy_type": "information",
     "territorial_scope": "GR",
     "title_el": "Ματαίωση δρομολογίου",
-    "title_en": "Cancelled sailing",
-    "summary_el": "Ζητήστε από την ακτοπλοϊκή γραπτή ενημέρωση για επιστροφή χρημάτων ή μεταφορά με άλλο δρομολόγιο.",
-    "summary_en": "Ask the ferry operator to explain refund or alternative crossing options in writing.",
+    "title_en": "When your ferry is cancelled",
+    "summary_el": "Ζητήστε από την ακτοπλοϊκή εταιρεία να σας εξηγήσει γραπτώς αν μπορείτε να πάρετε τα χρήματά σας πίσω ή να ταξιδέψετε με άλλο δρομολόγιο.",
+    "summary_en": "Ask the ferry operator to confirm in writing whether you can get a refund or travel on another sailing.",
     "keywords": [
       "πλοίο",
       "ακτοπλοϊκά",
@@ -1453,19 +1453,19 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε λιμένες, τύπο πλοίου, υπηρεσία και τυχόν εξαιρέσεις."
+      "Ελέγξτε αν υπάρχουν εξαιρέσεις για το είδος του πλοίου, την υπηρεσία που επιλέξατε και τα λιμάνια αναχώρησης και άφιξης."
     ],
     "exclusions_en": [
-      "Check ports, vessel, service and exclusions."
+      "Check for exceptions based on the type of vessel, the service and the ports you’re travelling between."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Εισιτήριο",
-      "Ανακοίνωση ματαίωσης"
+      "Εισιτήριο πλοίου",
+      "Ανακοίνωση για τη ματαίωση"
     ],
     "evidence_checklist_en": [
-      "Ticket",
+      "Ferry ticket",
       "Cancellation notice"
     ],
     "deadline_rule": null,
@@ -1498,8 +1498,8 @@
     "territorial_scope": "GR",
     "title_el": "Καθυστέρηση αναχώρησης",
     "title_en": "Departure delay",
-    "summary_el": "Καταγράψτε την αναμονή στο λιμάνι και ζητήστε ενημέρωση για διαθέσιμη βοήθεια και επιλογές μεταφοράς.",
-    "summary_en": "Record the wait at port and ask about available assistance and alternatives.",
+    "summary_el": "Σημειώστε πόση ώρα περιμένατε στο λιμάνι. Ρωτήστε την ακτοπλοϊκή εταιρεία τι βοήθεια μπορεί να σας προσφέρει και με ποιο άλλο δρομολόγιο μπορείτε να ταξιδέψετε.",
+    "summary_en": "Note how long you waited at the port. Ask the ferry operator what help is available and whether there’s another way to reach your destination.",
     "keywords": [
       "πλοίο",
       "ακτοπλοϊκά",
@@ -1525,20 +1525,20 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε λιμένες, τύπο πλοίου, υπηρεσία και τυχόν εξαιρέσεις."
+      "Ελέγξτε αν υπάρχουν εξαιρέσεις για το είδος του πλοίου, την υπηρεσία που επιλέξατε και τα λιμάνια αναχώρησης και άφιξης."
     ],
     "exclusions_en": [
-      "Check ports, vessel, service and exclusions."
+      "Check for exceptions based on the type of vessel, the service and the ports you’re travelling between."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Ωράριο απόπλου",
-      "Αποδείξεις εξόδων αναμονής"
+      "Προγραμματισμένη ώρα αναχώρησης του πλοίου",
+      "Αποδείξεις για τα έξοδα που κάνατε όσο περιμένατε"
     ],
     "evidence_checklist_en": [
-      "Departure schedule",
-      "Receipts for costs while waiting"
+      "Scheduled sailing time",
+      "Receipts for expenses while waiting"
     ],
     "deadline_rule": null,
     "channel": {
@@ -1569,9 +1569,9 @@
     "remedy_type": "information",
     "territorial_scope": "GR",
     "title_el": "Καθυστερημένη άφιξη",
-    "title_en": "Late ferry arrival",
-    "summary_el": "Συγκρίνετε προγραμματισμένη και πραγματική άφιξη. Ζητήστε έλεγχο των προϋποθέσεων αποζημίωσης από τον μεταφορέα.",
-    "summary_en": "Compare scheduled and actual arrival. Ask the carrier to assess compensation conditions.",
+    "title_en": "When your ferry arrives late",
+    "summary_el": "Συγκρίνετε την πραγματική ώρα άφιξης με την προγραμματισμένη. Ρωτήστε την ακτοπλοϊκή εταιρεία αν πληροίτε τις προϋποθέσεις για αποζημίωση.",
+    "summary_en": "Compare the scheduled arrival time with the time your ferry actually arrived. Ask the operator to check whether you qualify for compensation.",
     "keywords": [
       "πλοίο",
       "ακτοπλοϊκά",
@@ -1597,20 +1597,20 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε λιμένες, τύπο πλοίου, υπηρεσία και τυχόν εξαιρέσεις."
+      "Ελέγξτε αν υπάρχουν εξαιρέσεις για το είδος του πλοίου, την υπηρεσία που επιλέξατε και τα λιμάνια αναχώρησης και άφιξης."
     ],
     "exclusions_en": [
-      "Check ports, vessel, service and exclusions."
+      "Check for exceptions based on the type of vessel, the service and the ports you’re travelling between."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Διάρκεια δρομολογίου",
-      "Ώρα άφιξης και αιτιολογία"
+      "Προγραμματισμένη διάρκεια του ταξιδιού",
+      "Ώρα άφιξης και εξήγηση της εταιρείας για την καθυστέρηση"
     ],
     "evidence_checklist_en": [
-      "Scheduled duration",
-      "Arrival time and stated cause"
+      "Scheduled journey time",
+      "Actual arrival time and the operator’s explanation for the delay"
     ],
     "deadline_rule": null,
     "channel": {
@@ -1640,10 +1640,10 @@
     "category": "rail",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Ακύρωση τρένου",
-    "title_en": "Train cancellation",
-    "summary_el": "Ζητήστε από τη σιδηροδρομική επιχείρηση γραπτές επιλογές επιστροφής κομίστρου ή συνέχισης του ταξιδιού.",
-    "summary_en": "Ask the rail operator about reimbursement or continuing the journey.",
+    "title_el": "Ακύρωση δρομολογίου τρένου",
+    "title_en": "When your train is cancelled",
+    "summary_el": "Ζητήστε από τη σιδηροδρομική εταιρεία να σας ενημερώσει γραπτώς αν μπορείτε να πάρετε πίσω το αντίτιμο του εισιτηρίου ή να συνεχίσετε το ταξίδι σας με άλλο τρόπο.",
+    "summary_en": "Ask the train operator to explain in writing what options you have for a refund or for continuing your journey.",
     "keywords": [
       "τρένο",
       "τρένου",
@@ -1669,20 +1669,20 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε τυχόν εξαιρέσεις της υπηρεσίας και το είδος εισιτηρίου."
+      "Ελέγξτε τι ισχύει για το εισιτήριό σας και αν το συγκεκριμένο δρομολόγιο εξαιρείται."
     ],
     "exclusions_en": [
-      "Check service exemptions and your type of ticket."
+      "Check your ticket type and whether any exceptions apply to this rail service."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Εισιτήριο",
-      "Ακύρωση και εναλλακτικές προτάσεις"
+      "Εισιτήριο τρένου",
+      "Ειδοποίηση ακύρωσης και εναλλακτικές λύσεις που σας πρότειναν"
     ],
     "evidence_checklist_en": [
-      "Ticket",
-      "Cancellation notice and alternatives offered"
+      "Train ticket",
+      "Cancellation notice and any alternatives offered"
     ],
     "deadline_rule": null,
     "channel": {
@@ -1713,9 +1713,9 @@
     "remedy_type": "information",
     "territorial_scope": "GR",
     "title_el": "Καθυστέρηση τρένου",
-    "title_en": "Train delay",
-    "summary_el": "Ζητήστε επιβεβαίωση της καθυστέρησης στον τελικό προορισμό και διευκρίνιση για βοήθεια ή αποζημίωση.",
-    "summary_en": "Ask for confirmation of the delay at the final destination and clarification of assistance or compensation.",
+    "title_en": "When your train arrives late",
+    "summary_el": "Ζητήστε βεβαίωση που να δείχνει πόσο αργότερα φτάσατε στον τελικό προορισμό σας. Ρωτήστε την εταιρεία αν προβλέπεται βοήθεια ή αποζημίωση.",
+    "summary_en": "Ask the train operator for written confirmation of the delay at your final destination. Find out what assistance or compensation may be available.",
     "keywords": [
       "τρένο",
       "τρένου",
@@ -1741,20 +1741,20 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε τυχόν εξαιρέσεις της υπηρεσίας και το είδος εισιτηρίου."
+      "Ελέγξτε τι ισχύει για το εισιτήριό σας και αν το συγκεκριμένο δρομολόγιο εξαιρείται."
     ],
     "exclusions_en": [
-      "Check service exemptions and your type of ticket."
+      "Check your ticket type and whether any exceptions apply to this rail service."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Στοιχεία διαδρομής",
+      "Δρομολόγιο και στοιχεία του ταξιδιού",
       "Βεβαίωση καθυστέρησης"
     ],
     "evidence_checklist_en": [
-      "Itinerary",
-      "Delay certificate"
+      "Journey details",
+      "Written confirmation of the delay"
     ],
     "deadline_rule": null,
     "channel": {
@@ -1784,10 +1784,10 @@
     "category": "rail",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Χαμένη ανταπόκριση",
+    "title_el": "Χαμένη ανταπόκριση με άλλο τρένο",
     "title_en": "Missed train connection",
-    "summary_el": "Ελέγξτε αν υπάρχει ενιαίο εισιτήριο. Καταγράψτε τις χαμένες συνδέσεις και ζητήστε επιλογές συνέχισης του ταξιδιού.",
-    "summary_en": "Check whether you had a through-ticket. Record missed connections and request onward travel options.",
+    "summary_el": "Δείτε αν έχετε ενιαίο εισιτήριο για όλη τη διαδρομή. Σημειώστε ποιες ανταποκρίσεις χάσατε και ρωτήστε τη σιδηροδρομική εταιρεία πώς μπορείτε να συνεχίσετε το ταξίδι σας.",
+    "summary_en": "Check whether one through-ticket covers your whole journey. Note which connections you missed and ask the train operator how you can continue your trip.",
     "keywords": [
       "τρένο",
       "τρένου",
@@ -1813,20 +1813,20 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε τυχόν εξαιρέσεις της υπηρεσίας και το είδος εισιτηρίου."
+      "Ελέγξτε τι ισχύει για το εισιτήριό σας και αν το συγκεκριμένο δρομολόγιο εξαιρείται."
     ],
     "exclusions_en": [
-      "Check service exemptions and your type of ticket."
+      "Check your ticket type and whether any exceptions apply to this rail service."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Όλα τα σκέλη και οι κρατήσεις",
-      "Ενημέρωση πριν από την αγορά"
+      "Κρατήσεις για κάθε σκέλος του ταξιδιού",
+      "Πληροφορίες που λάβατε πριν αγοράσετε το εισιτήριο"
     ],
     "evidence_checklist_en": [
-      "All journey legs and reservations",
-      "Pre-sale information"
+      "Route and reservations for each part of the journey",
+      "Information you received before buying the ticket"
     ],
     "deadline_rule": null,
     "channel": {
@@ -1856,10 +1856,10 @@
     "category": "bus",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Ματαίωση λεωφορείου",
-    "title_en": "Cancelled coach",
-    "summary_el": "Ζητήστε από τον μεταφορέα εξήγηση για τις διαθέσιμες λύσεις επαναδρομολόγησης ή επιστροφής κομίστρου.",
-    "summary_en": "Ask the carrier to outline rerouting or refund options.",
+    "title_el": "Ακύρωση δρομολογίου λεωφορείου",
+    "title_en": "When your bus or coach is cancelled",
+    "summary_el": "Ρωτήστε την εταιρεία αν μπορείτε να φτάσετε στον προορισμό σας με άλλο δρομολόγιο ή να πάρετε πίσω το αντίτιμο του εισιτηρίου.",
+    "summary_en": "Ask the operator about other ways to reach your destination and whether you can get your fare back.",
     "keywords": [
       "λεωφορείο",
       "κτελ",
@@ -1885,20 +1885,20 @@
       }
     ],
     "exclusions_el": [
-      "Η τακτική γραμμή, η συνολική απόσταση και η τοποθεσία στάσης επηρεάζουν την κάλυψη."
+      "Για να δείτε ποιοι κανόνες ισχύουν, ελέγξτε αν η γραμμή είναι τακτική, πόσα χιλιόμετρα καλύπτει ολόκληρο το δρομολόγιο και πού βρίσκεται η στάση σας."
     ],
     "exclusions_en": [
-      "Coverage depends on scheduled service, route distance and stop location."
+      "Check whether this is a regular service, the distance of the entire route and the location of your stop. These details affect which rules apply."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Κράτηση",
-      "Απόσταση πλήρους δρομολογίου"
+      "Επιβεβαίωση κράτησης",
+      "Συνολική απόσταση από την αφετηρία ως το τέρμα της γραμμής"
     ],
     "evidence_checklist_en": [
-      "Reservation",
-      "Distance of entire scheduled service"
+      "Booking confirmation",
+      "Total distance from the first stop to the last"
     ],
     "deadline_rule": null,
     "channel": {
@@ -1927,10 +1927,10 @@
     "category": "bus",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Αναμονή στον σταθμό",
-    "title_en": "Delay at the terminal",
-    "summary_el": "Σημειώστε τον χρόνο αναμονής και ρωτήστε τον μεταφορέα ποια συνδρομή προβλέπεται στον σταθμό.",
-    "summary_en": "Record the wait and ask the carrier about assistance at the terminal.",
+    "title_el": "Αναμονή στον σταθμό λεωφορείων",
+    "title_en": "Waiting at the bus or coach station",
+    "summary_el": "Σημειώστε πόση ώρα περιμένατε στον σταθμό. Ρωτήστε την εταιρεία τι βοήθεια προβλέπεται σε περίπτωση καθυστέρησης.",
+    "summary_en": "Keep a record of how long you waited. Ask the operator what help is available at the station during the delay.",
     "keywords": [
       "λεωφορείο",
       "κτελ",
@@ -1956,20 +1956,20 @@
       }
     ],
     "exclusions_el": [
-      "Η τακτική γραμμή, η συνολική απόσταση και η τοποθεσία στάσης επηρεάζουν την κάλυψη."
+      "Για να δείτε ποιοι κανόνες ισχύουν, ελέγξτε αν η γραμμή είναι τακτική, πόσα χιλιόμετρα καλύπτει ολόκληρο το δρομολόγιο και πού βρίσκεται η στάση σας."
     ],
     "exclusions_en": [
-      "Coverage depends on scheduled service, route distance and stop location."
+      "Check whether this is a regular service, the distance of the entire route and the location of your stop. These details affect which rules apply."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Πρόγραμμα αναχώρησης",
-      "Ανακοινώσεις σταθμού"
+      "Προγραμματισμένη ώρα αναχώρησης",
+      "Ανακοινώσεις που έγιναν στον σταθμό"
     ],
     "evidence_checklist_en": [
-      "Timetable",
-      "Terminal announcements"
+      "Scheduled departure time",
+      "Announcements at the station"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2000,8 +2000,8 @@
     "territorial_scope": "GR",
     "title_el": "Πρόωρη αναχώρηση",
     "title_en": "Early departure",
-    "summary_el": "Συγκρίνετε ώρα στο εισιτήριο και πραγματική αναχώρηση. Ζητήστε γραπτή θέση για την πρόωρη αναχώρηση.",
-    "summary_en": "Compare ticket time with the actual departure. Ask the operator to address the early departure in writing.",
+    "summary_el": "Συγκρίνετε την ώρα που έφυγε το λεωφορείο με την ώρα που αναγράφει το εισιτήριο. Ζητήστε από την εταιρεία να σας εξηγήσει γραπτώς γιατί έφυγε νωρίτερα.",
+    "summary_en": "Compare the departure time on your ticket with the time the bus or coach left. Ask the operator for a written explanation of the early departure.",
     "keywords": [
       "λεωφορείο",
       "κτελ",
@@ -2027,20 +2027,20 @@
       }
     ],
     "exclusions_el": [
-      "Η τακτική γραμμή, η συνολική απόσταση και η τοποθεσία στάσης επηρεάζουν την κάλυψη."
+      "Για να δείτε ποιοι κανόνες ισχύουν, ελέγξτε αν η γραμμή είναι τακτική, πόσα χιλιόμετρα καλύπτει ολόκληρο το δρομολόγιο και πού βρίσκεται η στάση σας."
     ],
     "exclusions_en": [
-      "Coverage depends on scheduled service, route distance and stop location."
+      "Check whether this is a regular service, the distance of the entire route and the location of your stop. These details affect which rules apply."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Εισιτήριο με ώρα",
-      "Τοποθεσία στάσης και ενημέρωση"
+      "Εισιτήριο με την ώρα αναχώρησης",
+      "Τοποθεσία της στάσης και τυχόν ενημέρωση που λάβατε"
     ],
     "evidence_checklist_en": [
-      "Timed ticket",
-      "Stop location and notices"
+      "Ticket showing the departure time",
+      "Stop location and any notices you received"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2069,10 +2069,10 @@
     "category": "tour",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Ασαφής προσφορά πακέτου",
-    "title_en": "Unclear package offer",
-    "summary_el": "Ζητήστε αναλυτικά τις παροχές, το συνολικό τίμημα και τα στοιχεία διοργανωτή πριν δεσμευτείτε.",
-    "summary_en": "Request an itemised service list, total price and organiser details before committing.",
+    "title_el": "Τι περιλαμβάνει το ταξιδιωτικό πακέτο",
+    "title_en": "What’s included in a package holiday",
+    "summary_el": "Πριν δεσμευτείτε, ζητήστε να σας εξηγήσουν αναλυτικά τι περιλαμβάνει το πακέτο, πόσο θα πληρώσετε συνολικά και ποιος διοργανώνει το ταξίδι.",
+    "summary_en": "Before you commit, ask for a list of everything included in the trip, the total price and the organiser’s details.",
     "keywords": [
       "διακοπές",
       "ταξιδιωτικό",
@@ -2099,20 +2099,20 @@
       }
     ],
     "exclusions_el": [
-      "Επιβεβαιώστε αν πρόκειται για πακέτο ή συνδεδεμένο ταξιδιωτικό διακανονισμό."
+      "Δείτε στα έγγραφα της κράτησης αν πρόκειται για οργανωμένο ταξίδι (πακέτο) ή για συνδεδεμένο ταξιδιωτικό διακανονισμό."
     ],
     "exclusions_en": [
-      "Distinguish a package from a linked travel arrangement."
+      "Check your booking documents to see whether you bought a package holiday or a linked travel arrangement."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Διαφήμιση",
-      "Προσυμβατικό έντυπο"
+      "Διαφήμιση του πακέτου",
+      "Ενημερωτικό έντυπο που λάβατε πριν από τη σύμβαση"
     ],
     "evidence_checklist_en": [
-      "Advertisement",
-      "Pre-contract information"
+      "Advert for the holiday",
+      "Information supplied before you agreed to book"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2141,10 +2141,10 @@
     "category": "tour",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Αλλαγή τιμής ή όρων πακέτου",
-    "title_en": "Package price or terms changed",
-    "summary_el": "Ζητήστε την αιτιολογία, τον υπολογισμό της μεταβολής και τις διαθέσιμες επιλογές βάσει της σύμβασης.",
-    "summary_en": "Request the reasons, calculation and contractual options following a change.",
+    "title_el": "Αλλαγή στην τιμή ή στους όρους του ταξιδιού",
+    "title_en": "Changes to your holiday price or booking terms",
+    "summary_el": "Ζητήστε από τον διοργανωτή να εξηγήσει γιατί έγινε η αλλαγή και πώς υπολόγισε τη διαφορά στην τιμή. Δείτε ποιες επιλογές σάς δίνει η σύμβαση.",
+    "summary_en": "Ask the organiser why the terms changed, how they calculated any price difference and what options your contract gives you.",
     "keywords": [
       "διακοπές",
       "ταξιδιωτικό",
@@ -2171,20 +2171,20 @@
       }
     ],
     "exclusions_el": [
-      "Επιβεβαιώστε αν πρόκειται για πακέτο ή συνδεδεμένο ταξιδιωτικό διακανονισμό."
+      "Δείτε στα έγγραφα της κράτησης αν πρόκειται για οργανωμένο ταξίδι (πακέτο) ή για συνδεδεμένο ταξιδιωτικό διακανονισμό."
     ],
     "exclusions_en": [
-      "Distinguish a package from a linked travel arrangement."
+      "Check your booking documents to see whether you bought a package holiday or a linked travel arrangement."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Αρχική σύμβαση",
-      "Ειδοποίηση μεταβολής"
+      "Αρχική σύμβαση για το ταξίδι",
+      "Ειδοποίηση για την αλλαγή"
     ],
     "evidence_checklist_en": [
-      "Original contract",
-      "Notice of change"
+      "Original travel agreement",
+      "Notice of the change"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2213,10 +2213,10 @@
     "category": "tour",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Παροχή που έλειπε στο ταξίδι",
-    "title_en": "Missing package service",
-    "summary_el": "Ενημερώστε τον διοργανωτή για την απόκλιση και καταγράψτε τη λύση που προτάθηκε.",
-    "summary_en": "Notify the organiser about the missing service and document any proposed solution.",
+    "title_el": "Υπηρεσία που έλειπε από το ταξίδι",
+    "title_en": "A service missing from your package holiday",
+    "summary_el": "Ενημερώστε τον διοργανωτή για την υπηρεσία που περιλαμβανόταν στο πακέτο αλλά δεν σας προσφέρθηκε. Σημειώστε τι λύση πρότεινε.",
+    "summary_en": "Tell the organiser which part of the package you didn’t receive. Keep a record of any solution they offered.",
     "keywords": [
       "διακοπές",
       "ταξιδιωτικό",
@@ -2243,20 +2243,20 @@
       }
     ],
     "exclusions_el": [
-      "Επιβεβαιώστε αν πρόκειται για πακέτο ή συνδεδεμένο ταξιδιωτικό διακανονισμό."
+      "Δείτε στα έγγραφα της κράτησης αν πρόκειται για οργανωμένο ταξίδι (πακέτο) ή για συνδεδεμένο ταξιδιωτικό διακανονισμό."
     ],
     "exclusions_en": [
-      "Distinguish a package from a linked travel arrangement."
+      "Check your booking documents to see whether you bought a package holiday or a linked travel arrangement."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Πρόγραμμα ταξιδιού",
-      "Επικοινωνία με διοργανωτή"
+      "Πρόγραμμα του ταξιδιού",
+      "Αλληλογραφία με τον διοργανωτή"
     ],
     "evidence_checklist_en": [
-      "Itinerary",
-      "Communication with organiser"
+      "Holiday itinerary",
+      "Messages exchanged with the organiser"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2285,10 +2285,10 @@
     "category": "lease",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Ελάττωμα στο μίσθιο",
-    "title_en": "Defect in rented property",
-    "summary_el": "Καταγράψτε πώς περιορίζεται η συμφωνημένη χρήση και ζητήστε γραπτή απάντηση για αποκατάσταση.",
-    "summary_en": "Document how the defect affects agreed use and request a written repair response.",
+    "title_el": "Πρόβλημα στο ακίνητο που νοικιάζετε",
+    "title_en": "A fault in the property you rent",
+    "summary_el": "Εξηγήστε πώς το πρόβλημα σάς εμποδίζει να χρησιμοποιήσετε το ακίνητο όπως προβλέπει το μισθωτήριο. Ζητήστε από τον ιδιοκτήτη γραπτή απάντηση για την επισκευή.",
+    "summary_en": "Describe how the fault limits your use of the property under the lease. Ask the landlord for a written response about repairs.",
     "keywords": [
       "σπίτι",
       "ενοίκιο",
@@ -2317,20 +2317,20 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε το μισθωτήριο και την ισχύουσα νομοθεσία με δικηγόρο πριν αλλάξετε πληρωμές."
+      "Πριν αλλάξετε το ποσό ή τον τρόπο πληρωμής του ενοικίου, συζητήστε με δικηγόρο τι προβλέπουν το μισθωτήριο και η ισχύουσα νομοθεσία."
     ],
     "exclusions_en": [
-      "Review the lease and current law with a lawyer before changing payments."
+      "Before changing the amount of rent you pay or how you pay it, review the lease and current law with a lawyer."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Όρος συμφωνημένης χρήσης",
-      "Φωτογραφίες και ειδοποιήσεις"
+      "Ο όρος του μισθωτηρίου για τη χρήση του ακινήτου",
+      "Φωτογραφίες και μηνύματα με τα οποία ενημερώσατε τον ιδιοκτήτη"
     ],
     "evidence_checklist_en": [
-      "Agreed use clause",
-      "Photos and notices"
+      "Lease clause describing the agreed use",
+      "Photos and notices you sent the landlord"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2359,10 +2359,10 @@
     "category": "lease",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Παράδοση μισθίου",
-    "title_en": "Returning the property",
-    "summary_el": "Οργανώστε στοιχεία για την κατάσταση του ακινήτου κατά την απόδοση και ζητήστε επιβεβαίωση παράδοσης κλειδιών.",
-    "summary_en": "Document the condition at return and ask for confirmation of key handover.",
+    "title_el": "Παράδοση του ακινήτου και των κλειδιών",
+    "title_en": "Handing back a rented property",
+    "summary_el": "Καταγράψτε την κατάσταση του ακινήτου όταν φεύγετε. Ζητήστε από τον ιδιοκτήτη να επιβεβαιώσει ότι παρέλαβε τα κλειδιά.",
+    "summary_en": "Document the condition of the property when you leave. Ask the landlord to confirm that they received the keys.",
     "keywords": [
       "σπίτι",
       "ενοίκιο",
@@ -2391,20 +2391,20 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε το μισθωτήριο και την ισχύουσα νομοθεσία με δικηγόρο πριν αλλάξετε πληρωμές."
+      "Πριν αλλάξετε το ποσό ή τον τρόπο πληρωμής του ενοικίου, συζητήστε με δικηγόρο τι προβλέπουν το μισθωτήριο και η ισχύουσα νομοθεσία."
     ],
     "exclusions_en": [
-      "Review the lease and current law with a lawyer before changing payments."
+      "Before changing the amount of rent you pay or how you pay it, review the lease and current law with a lawyer."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Κατάσταση κατά την εγκατάσταση",
-      "Πρωτόκολλο παράδοσης"
+      "Στοιχεία για την κατάσταση του ακινήτου όταν το παραλάβατε",
+      "Πρωτόκολλο παράδοσης του ακινήτου"
     ],
     "evidence_checklist_en": [
-      "Move-in inventory",
-      "Handover record"
+      "Inventory or condition report from when you moved in",
+      "Record of the handover"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2433,10 +2433,10 @@
     "category": "lease",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Επιστροφή εγγύησης",
-    "title_en": "Return of rental deposit",
-    "summary_el": "Ελέγξτε τι συμφωνήθηκε για την εγγύηση. Ζητήστε ανάλυση τυχόν κρατήσεων και τα παραστατικά τους, χωρίς να θεωρείτε δεδομένο συμψηφισμό.",
-    "summary_en": "Check the deposit clause. Ask for itemised deductions and receipts. Do not assume a rent offset.",
+    "title_el": "Επιστροφή της εγγύησης για το ενοίκιο",
+    "title_en": "Getting your rental deposit back",
+    "summary_el": "Δείτε τι λέει το μισθωτήριο για την εγγύηση. Για κάθε ποσό που κράτησε ο ιδιοκτήτης, ζητήστε εξήγηση και παραστατικά. Μη θεωρήσετε δεδομένο ότι η εγγύηση συμψηφίζεται με ενοίκια.",
+    "summary_en": "Check the deposit clause in your lease. Ask the landlord to explain each deduction and provide receipts. Don’t assume you can use the deposit to cover rent.",
     "keywords": [
       "σπίτι",
       "ενοίκιο",
@@ -2465,20 +2465,20 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε το μισθωτήριο και την ισχύουσα νομοθεσία με δικηγόρο πριν αλλάξετε πληρωμές."
+      "Πριν αλλάξετε το ποσό ή τον τρόπο πληρωμής του ενοικίου, συζητήστε με δικηγόρο τι προβλέπουν το μισθωτήριο και η ισχύουσα νομοθεσία."
     ],
     "exclusions_en": [
-      "Review the lease and current law with a lawyer before changing payments."
+      "Before changing the amount of rent you pay or how you pay it, review the lease and current law with a lawyer."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Όρος εγγύησης και απόδειξη πληρωμής",
-      "Λήξη και παράδοση μισθίου"
+      "Όρος του μισθωτηρίου για την εγγύηση και απόδειξη πληρωμής",
+      "Στοιχεία για τη λήξη της μίσθωσης και την παράδοση του ακινήτου"
     ],
     "evidence_checklist_en": [
       "Deposit clause and proof of payment",
-      "Lease end and handover"
+      "Records showing when the lease ended and you handed back the property"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2508,10 +2508,10 @@
     "category": "health",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Παράπονο για νοσοκομείο",
-    "title_en": "Hospital complaint",
-    "summary_el": "Εντοπίστε το γραφείο προστασίας δικαιωμάτων του νοσοκομείου ΕΣΥ και ζητήστε οδηγίες για την καταγραφή του παραπόνου.",
-    "summary_en": "Locate the ESY hospital patient rights office and ask how to register a complaint.",
+    "title_el": "Παράπονο για νοσοκομείο του ΕΣΥ",
+    "title_en": "Make a complaint about a public hospital",
+    "summary_el": "Απευθυνθείτε στο Γραφείο Προστασίας Δικαιωμάτων Ληπτών Υπηρεσιών Υγείας του νοσοκομείου. Ρωτήστε πώς μπορείτε να καταθέσετε το παράπονό σας.",
+    "summary_en": "Contact the hospital’s patient rights office and ask how to register your complaint.",
     "keywords": [
       "ασθενής",
       "νοσοκομείο",
@@ -2539,20 +2539,20 @@
       }
     ],
     "exclusions_el": [
-      "Για νοσοκομεία του ΕΣΥ. Μην καταχωρίζετε ιατρικά δεδομένα. Σε άμεσο κίνδυνο καλέστε το 112."
+      "Οι πληροφορίες αφορούν νοσοκομεία του ΕΣΥ. Μην καταχωρίζετε ιατρικά δεδομένα στην εφαρμογή. Σε άμεσο κίνδυνο καλέστε το 112."
     ],
     "exclusions_en": [
-      "For public ESY hospitals. Leave out medical data. In immediate danger call 112."
+      "This guidance covers public hospitals in Greece’s national health system (ESY). Keep medical details out of the app. In immediate danger, call 112."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Τμήμα και ημερομηνία",
-      "Αριθμός πρωτοκόλλου εφόσον υπάρχει"
+      "Τμήμα του νοσοκομείου και ημερομηνία του περιστατικού",
+      "Αριθμός πρωτοκόλλου, αν υπάρχει"
     ],
     "evidence_checklist_en": [
-      "Department and date",
-      "Receipt reference if available"
+      "Hospital department and date of the incident",
+      "Complaint reference number, if available"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2581,10 +2581,10 @@
     "category": "health",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Ενημέρωση ασθενούς",
-    "title_en": "Patient rights information",
-    "summary_el": "Ζητήστε από το γραφείο δικαιωμάτων πληροφορίες για το αρμόδιο όργανο και ασφαλή τρόπο επικοινωνίας.",
-    "summary_en": "Ask the patient rights office for the appropriate contact and a confidential communication channel.",
+    "title_el": "Τα δικαιώματά σας ως ασθενούς",
+    "title_en": "Ask about your rights as a patient",
+    "summary_el": "Ρωτήστε το γραφείο προστασίας δικαιωμάτων του νοσοκομείου σε ποια υπηρεσία να απευθυνθείτε και πώς να επικοινωνήσετε μαζί της με ασφάλεια.",
+    "summary_en": "Ask the hospital’s patient rights office who can answer your question and how to contact them confidentially.",
     "keywords": [
       "ασθενής",
       "νοσοκομείο",
@@ -2612,20 +2612,20 @@
       }
     ],
     "exclusions_el": [
-      "Για νοσοκομεία του ΕΣΥ. Μην καταχωρίζετε ιατρικά δεδομένα. Σε άμεσο κίνδυνο καλέστε το 112."
+      "Οι πληροφορίες αφορούν νοσοκομεία του ΕΣΥ. Μην καταχωρίζετε ιατρικά δεδομένα στην εφαρμογή. Σε άμεσο κίνδυνο καλέστε το 112."
     ],
     "exclusions_en": [
-      "For public ESY hospitals. Leave out medical data. In immediate danger call 112."
+      "This guidance covers public hospitals in Greece’s national health system (ESY). Keep medical details out of the app. In immediate danger, call 112."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Θέμα ερωτήματος χωρίς διάγνωση",
-      "Προηγούμενη απάντηση"
+      "Το ερώτημά σας χωρίς αναφορά σε διάγνωση",
+      "Τυχόν απάντηση που έχετε ήδη λάβει"
     ],
     "evidence_checklist_en": [
-      "Question without diagnosis",
-      "Prior response"
+      "Your question, without a diagnosis",
+      "Any reply you’ve already received"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2654,10 +2654,10 @@
     "category": "health",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Πρόσβαση χωρίς ασφάλιση",
-    "title_en": "Access without insurance",
-    "summary_el": "Ελέγξτε την ενημέρωση του Υπουργείου για ανασφάλιστους και ρωτήστε τη δημόσια δομή ποια δικαιολογητικά χρειάζονται.",
-    "summary_en": "Consult the Ministry guidance for uninsured patients and ask the public facility what documents are needed.",
+    "title_el": "Περίθαλψη αν δεν έχετε ασφάλιση",
+    "title_en": "Getting hospital care without insurance",
+    "summary_el": "Διαβάστε τις οδηγίες του Υπουργείου Υγείας για τους ανασφάλιστους και ρωτήστε το δημόσιο νοσοκομείο ποια δικαιολογητικά χρειάζεται να έχετε μαζί σας.",
+    "summary_en": "Read the Ministry of Health guidance for people without insurance. Ask the public hospital which documents to bring.",
     "keywords": [
       "ασθενής",
       "νοσοκομείο",
@@ -2685,20 +2685,20 @@
       }
     ],
     "exclusions_el": [
-      "Για νοσοκομεία του ΕΣΥ. Μην καταχωρίζετε ιατρικά δεδομένα. Σε άμεσο κίνδυνο καλέστε το 112."
+      "Οι πληροφορίες αφορούν νοσοκομεία του ΕΣΥ. Μην καταχωρίζετε ιατρικά δεδομένα στην εφαρμογή. Σε άμεσο κίνδυνο καλέστε το 112."
     ],
     "exclusions_en": [
-      "For public ESY hospitals. Leave out medical data. In immediate danger call 112."
+      "This guidance covers public hospitals in Greece’s national health system (ESY). Keep medical details out of the app. In immediate danger, call 112."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Είδος διοικητικού αιτήματος",
-      "Τυχόν αιτιολογία άρνησης"
+      "Τι ζητήσατε από τη διοικητική υπηρεσία",
+      "Λόγος απόρριψης του αιτήματος, αν σας γνωστοποιήθηκε"
     ],
     "evidence_checklist_en": [
-      "Administrative request type",
-      "Reason given for refusal"
+      "What you asked the hospital administration to do",
+      "Any reason given for refusing your request"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2727,10 +2727,10 @@
     "category": "terms",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Αυτόματη ανανέωση",
-    "title_en": "Automatic renewal",
-    "summary_el": "Συγκρίνετε τον χρόνο ειδοποίησης μη ανανέωσης με τη λήξη της σύμβασης και ζητήστε επεξήγηση του όρου.",
-    "summary_en": "Compare the opt-out point with contract expiry and ask the business to explain the renewal term.",
+    "title_el": "Αυτόματη ανανέωση της σύμβασης",
+    "title_en": "When a contract renews automatically",
+    "summary_el": "Βρείτε πότε λήγει η σύμβασή σας και μέχρι πότε πρέπει να ειδοποιήσετε την επιχείρηση αν δεν θέλετε να ανανεωθεί. Ζητήστε να σας εξηγήσουν τον σχετικό όρο.",
+    "summary_en": "Compare the contract end date with the last day you can give notice to stop renewal. Ask the business to explain the renewal clause.",
     "keywords": [
       "καταχρηστικός",
       "όρος",
@@ -2757,20 +2757,20 @@
       }
     ],
     "exclusions_el": [
-      "Η αξιολόγηση εξαρτάται από τη σύμβαση και τη διαπραγμάτευση. Δεν κρίνεται εδώ η εγκυρότητα του όρου."
+      "Η εγκυρότητα του όρου εξαρτάται από τη σύμβαση και από το πώς έγινε η διαπραγμάτευση. Η εφαρμογή δεν μπορεί να την κρίνει."
     ],
     "exclusions_en": [
-      "Context and negotiation matter. This check cannot decide whether a term is valid."
+      "Whether the term is valid depends on the contract and how you negotiated it. The app can’t make that assessment."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Ρήτρα ανανέωσης",
-      "Αίτημα διακοπής"
+      "Όρος για την αυτόματη ανανέωση",
+      "Αίτημα διακοπής ή μη ανανέωσης"
     ],
     "evidence_checklist_en": [
-      "Renewal clause",
-      "Cancellation request"
+      "Automatic renewal clause",
+      "Request to cancel or stop renewal"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2799,10 +2799,10 @@
     "category": "terms",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Υψηλή χρέωση ακύρωσης",
-    "title_en": "High cancellation charge",
-    "summary_el": "Ζητήστε ανάλυση της χρέωσης και ελέγξτε τι προβλέπεται όταν ακυρώνει η άλλη πλευρά.",
-    "summary_en": "Request a breakdown and compare the terms when the business cancels.",
+    "title_el": "Υψηλή χρέωση για ακύρωση",
+    "title_en": "A high cancellation fee",
+    "summary_el": "Ζητήστε να σας εξηγήσουν πώς υπολόγισαν τη χρέωση. Δείτε τι προβλέπει η σύμβαση για την περίπτωση που ακυρώνει η επιχείρηση.",
+    "summary_en": "Ask the business to show how it calculated the fee. Check what the contract says would happen if the business cancelled instead.",
     "keywords": [
       "καταχρηστικός",
       "όρος",
@@ -2829,20 +2829,20 @@
       }
     ],
     "exclusions_el": [
-      "Η αξιολόγηση εξαρτάται από τη σύμβαση και τη διαπραγμάτευση. Δεν κρίνεται εδώ η εγκυρότητα του όρου."
+      "Η εγκυρότητα του όρου εξαρτάται από τη σύμβαση και από το πώς έγινε η διαπραγμάτευση. Η εφαρμογή δεν μπορεί να την κρίνει."
     ],
     "exclusions_en": [
-      "Context and negotiation matter. This check cannot decide whether a term is valid."
+      "Whether the term is valid depends on the contract and how you negotiated it. The app can’t make that assessment."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Ρήτρα ακύρωσης",
-      "Ανάλυση χρέωσης"
+      "Όρος για την ακύρωση",
+      "Αναλυτικός υπολογισμός της χρέωσης"
     ],
     "evidence_checklist_en": [
       "Cancellation clause",
-      "Charge breakdown"
+      "Breakdown of the fee"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2871,10 +2871,10 @@
     "category": "terms",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Μονομερής αλλαγή όρων",
-    "title_en": "Unilateral change",
-    "summary_el": "Αντιπαραβάλετε τις εκδόσεις των όρων και ζητήστε τη συγκεκριμένη βάση της αλλαγής και τις επιλογές εξόδου.",
-    "summary_en": "Compare versions and ask the trader to specify the basis for the change and available exit options.",
+    "title_el": "Αλλαγή των όρων από την επιχείρηση",
+    "title_en": "When a business changes the terms on its own",
+    "summary_el": "Συγκρίνετε τους παλιούς όρους με τους νέους. Ζητήστε από την επιχείρηση να εξηγήσει γιατί άλλαξε τους όρους χωρίς τη συμφωνία σας και πώς μπορείτε να λύσετε τη σύμβαση.",
+    "summary_en": "Compare the old and new terms. Ask the business what allows it to make the change without your agreement and what options you have to end the contract.",
     "keywords": [
       "καταχρηστικός",
       "όρος",
@@ -2901,20 +2901,20 @@
       }
     ],
     "exclusions_el": [
-      "Η αξιολόγηση εξαρτάται από τη σύμβαση και τη διαπραγμάτευση. Δεν κρίνεται εδώ η εγκυρότητα του όρου."
+      "Η εγκυρότητα του όρου εξαρτάται από τη σύμβαση και από το πώς έγινε η διαπραγμάτευση. Η εφαρμογή δεν μπορεί να την κρίνει."
     ],
     "exclusions_en": [
-      "Context and negotiation matter. This check cannot decide whether a term is valid."
+      "Whether the term is valid depends on the contract and how you negotiated it. The app can’t make that assessment."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Αρχικοί όροι",
-      "Νέοι όροι και ειδοποίηση"
+      "Οι όροι που συμφωνήσατε αρχικά",
+      "Οι νέοι όροι και η ειδοποίηση για την αλλαγή"
     ],
     "evidence_checklist_en": [
-      "Original terms",
-      "New terms and notice"
+      "Terms you originally agreed to",
+      "New terms and notice of the change"
     ],
     "deadline_rule": null,
     "channel": {
@@ -2943,10 +2943,10 @@
     "category": "geo",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Ανακατεύθυνση ιστοσελίδας",
-    "title_en": "Website redirection",
-    "summary_el": "Καταγράψτε την αρχική σελίδα, την ανακατεύθυνση και τυχόν επιλογή συναίνεσης. Ζητήστε αιτιολόγηση.",
-    "summary_en": "Record the original page, redirection and any consent choice. Request an explanation.",
+    "title_el": "Ανακατεύθυνση σε άλλη σελίδα και γεωγραφικός αποκλεισμός",
+    "title_en": "Website redirects and geoblocking",
+    "summary_el": "Σημειώστε ποια σελίδα ανοίξατε, πού σας μετέφερε το κατάστημα και αν σας έδωσε την επιλογή να συμφωνήσετε ή να αρνηθείτε. Ζητήστε να σας εξηγήσουν γιατί έγινε η ανακατεύθυνση.",
+    "summary_en": "Note which page you tried to open, where the shop sent you and whether you could accept or decline the redirect. Ask the shop why it happened.",
     "keywords": [
       "γεωγραφικός",
       "αποκλεισμός",
@@ -2973,20 +2973,20 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε τη χώρα, την υπηρεσία και τις εξαιρέσεις. Δεν προβλέπεται γενική υποχρέωση αποστολής παντού."
+      "Ελέγξτε τι ισχύει για τη συγκεκριμένη χώρα και υπηρεσία και αν υπάρχουν εξαιρέσεις. Τα καταστήματα δεν έχουν γενική υποχρέωση να στέλνουν προϊόντα σε όλες τις χώρες."
     ],
     "exclusions_en": [
-      "Check country, service and exceptions. Delivery to every country is not automatically required."
+      "Check the rules and exceptions for the country and service involved. Shops aren’t generally required to deliver to every country."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Διευθύνσεις ιστοσελίδων χωρίς κωδικούς",
-      "Μήνυμα περιορισμού"
+      "Διευθύνσεις των δύο σελίδων χωρίς κωδικούς πρόσβασης ή σύνδεσης",
+      "Μήνυμα που εμφανίστηκε για τον περιορισμό"
     ],
     "evidence_checklist_en": [
-      "Web addresses without tokens",
-      "Restriction message"
+      "Both web addresses, with any sign-in codes or access tokens removed",
+      "Message explaining the restriction"
     ],
     "deadline_rule": null,
     "channel": {
@@ -3015,10 +3015,10 @@
     "category": "geo",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Απόρριψη μέσου πληρωμής",
-    "title_en": "Payment method rejected",
-    "summary_el": "Συγκρίνετε κατηγορία κάρτας, νόμισμα και δηλωμένα μέσα πληρωμής. Ζητήστε τον λόγο απόρριψης χωρίς να κοινοποιήσετε στοιχεία κάρτας.",
-    "summary_en": "Compare card category, currency and accepted methods. Ask why payment was refused without sharing card details.",
+    "title_el": "Το κατάστημα δεν δέχτηκε τον τρόπο πληρωμής",
+    "title_en": "When a shop refuses your payment method",
+    "summary_el": "Ελέγξτε αν το κατάστημα δέχεται την κατηγορία της κάρτας σας, το νόμισμα και τον τρόπο πληρωμής που επιλέξατε. Ρωτήστε γιατί απορρίφθηκε η πληρωμή χωρίς να δώσετε στοιχεία της κάρτας.",
+    "summary_en": "Compare your card type and currency with the payment methods the shop says it accepts. Ask why the payment was refused without sharing your card details.",
     "keywords": [
       "γεωγραφικός",
       "αποκλεισμός",
@@ -3045,20 +3045,20 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε τη χώρα, την υπηρεσία και τις εξαιρέσεις. Δεν προβλέπεται γενική υποχρέωση αποστολής παντού."
+      "Ελέγξτε τι ισχύει για τη συγκεκριμένη χώρα και υπηρεσία και αν υπάρχουν εξαιρέσεις. Τα καταστήματα δεν έχουν γενική υποχρέωση να στέλνουν προϊόντα σε όλες τις χώρες."
     ],
     "exclusions_en": [
-      "Check country, service and exceptions. Delivery to every country is not automatically required."
+      "Check the rules and exceptions for the country and service involved. Shops aren’t generally required to deliver to every country."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Πολιτική πληρωμών",
+      "Όροι πληρωμής του καταστήματος",
       "Μήνυμα σφάλματος χωρίς στοιχεία κάρτας"
     ],
     "evidence_checklist_en": [
-      "Payment policy",
-      "Error without card details"
+      "Shop’s payment policy",
+      "Error message with card details removed"
     ],
     "deadline_rule": null,
     "channel": {
@@ -3087,10 +3087,10 @@
     "category": "geo",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Άρνηση τοπικής παραλαβής",
-    "title_en": "Local collection refused",
-    "summary_el": "Ελέγξτε αν το κατάστημα προσφέρει ήδη παραλαβή στο συγκεκριμένο σημείο και ζητήστε εξήγηση της διαφοράς.",
-    "summary_en": "Check whether pickup is already offered at that location and ask why conditions differ.",
+    "title_el": "Πρόβλημα με το σημείο παραλαβής",
+    "title_en": "When a shop won’t let you collect an order",
+    "summary_el": "Δείτε αν το κατάστημα προσφέρει ήδη παραλαβή από το συγκεκριμένο σημείο. Αν την προσφέρει, ρωτήστε γιατί δεν ήταν διαθέσιμη για τη δική σας παραγγελία.",
+    "summary_en": "Check whether the shop already offers collection at the location you chose. If it does, ask why that option wasn’t available for your order.",
     "keywords": [
       "γεωγραφικός",
       "αποκλεισμός",
@@ -3117,20 +3117,20 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε τη χώρα, την υπηρεσία και τις εξαιρέσεις. Δεν προβλέπεται γενική υποχρέωση αποστολής παντού."
+      "Ελέγξτε τι ισχύει για τη συγκεκριμένη χώρα και υπηρεσία και αν υπάρχουν εξαιρέσεις. Τα καταστήματα δεν έχουν γενική υποχρέωση να στέλνουν προϊόντα σε όλες τις χώρες."
     ],
     "exclusions_en": [
-      "Check country, service and exceptions. Delivery to every country is not automatically required."
+      "Check the rules and exceptions for the country and service involved. Shops aren’t generally required to deliver to every country."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Όροι παραλαβής",
-      "Επιλογές χώρας"
+      "Όροι παραλαβής της παραγγελίας",
+      "Χώρες που μπορούσατε να επιλέξετε"
     ],
     "evidence_checklist_en": [
       "Collection terms",
-      "Available countries"
+      "Countries you could select"
     ],
     "deadline_rule": null,
     "channel": {
@@ -3159,10 +3159,10 @@
     "category": "debt",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Επαναλαμβανόμενες κλήσεις",
-    "title_en": "Repeated debt calls",
-    "summary_el": "Τηρήστε χρονολόγιο ημερών και ωρών. Ελέγξτε την επίσημη ενημέρωση για τη συχνότητα επικοινωνίας και την ιδιότητα του καλούντος.",
-    "summary_en": "Log dates and times. Check official guidance on frequency and the caller’s role.",
+    "title_el": "Συχνά τηλεφωνήματα για οφειλή",
+    "title_en": "Repeated calls about a debt",
+    "summary_el": "Σημειώστε την ημερομηνία και την ώρα κάθε κλήσης. Δείτε στις επίσημες οδηγίες πόσο συχνά επιτρέπεται η επικοινωνία, ανάλογα με το ποιος σας καλεί.",
+    "summary_en": "Write down the date and time of each call. Check the official guidance on how often you can be contacted and how the caller’s role affects the rules.",
     "keywords": [
       "εισπρακτική",
       "εταιρεία",
@@ -3190,20 +3190,20 @@
       }
     ],
     "exclusions_el": [
-      "Εξακριβώστε ποιος καλεί. Οι κανόνες των εταιρειών ενημέρωσης δεν ισχύουν αυτομάτως για κάθε καλούντα."
+      "Εξακριβώστε ποιος σας τηλεφωνεί. Οι κανόνες για τις εταιρείες ενημέρωσης οφειλετών δεν ισχύουν αυτομάτως για όλες τις κλήσεις που αφορούν οφειλές."
     ],
     "exclusions_en": [
-      "Identify the caller. Rules for debt notification companies do not apply automatically to every caller."
+      "Check who is calling. The rules for companies that contact people about debts don’t automatically apply to every caller."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Χρονολόγιο κλήσεων",
-      "Ιδιότητα καλούντος"
+      "Ημέρες και ώρες των κλήσεων",
+      "Ιδιότητα του προσώπου που σας κάλεσε"
     ],
     "evidence_checklist_en": [
-      "Call timeline",
-      "Caller role"
+      "Dates and times of the calls",
+      "Who the caller said they represented"
     ],
     "deadline_rule": null,
     "channel": {
@@ -3232,10 +3232,10 @@
     "category": "debt",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Γνωστοποίηση σε τρίτο",
-    "title_en": "Disclosure to another person",
-    "summary_el": "Καταγράψτε τι κοινοποιήθηκε και αν ο αποδέκτης ήταν συνοφειλέτης ή εγγυητής. Αποφύγετε προσωπικά στοιχεία τρίτων.",
-    "summary_en": "Record what was disclosed and whether the recipient was a co-debtor or guarantor. Omit third-party identifiers.",
+    "title_el": "Ενημέρωση άλλου προσώπου για την οφειλή σας",
+    "title_en": "When someone else is told about your debt",
+    "summary_el": "Σημειώστε ποιες πληροφορίες δόθηκαν και αν το πρόσωπο που ενημερώθηκε ήταν συνοφειλέτης ή εγγυητής. Μην καταχωρίσετε προσωπικά του στοιχεία.",
+    "summary_en": "Record what the caller disclosed and whether the person who received the information was a co-debtor or guarantor. Leave out their personal details.",
     "keywords": [
       "εισπρακτική",
       "εταιρεία",
@@ -3263,20 +3263,20 @@
       }
     ],
     "exclusions_el": [
-      "Εξακριβώστε ποιος καλεί. Οι κανόνες των εταιρειών ενημέρωσης δεν ισχύουν αυτομάτως για κάθε καλούντα."
+      "Εξακριβώστε ποιος σας τηλεφωνεί. Οι κανόνες για τις εταιρείες ενημέρωσης οφειλετών δεν ισχύουν αυτομάτως για όλες τις κλήσεις που αφορούν οφειλές."
     ],
     "exclusions_en": [
-      "Identify the caller. Rules for debt notification companies do not apply automatically to every caller."
+      "Check who is calling. The rules for companies that contact people about debts don’t automatically apply to every caller."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Ρόλος αποδέκτη",
-      "Περιγραφή ενημέρωσης"
+      "Σχέση του προσώπου με την οφειλή",
+      "Ποιες πληροφορίες δόθηκαν"
     ],
     "evidence_checklist_en": [
-      "Recipient role",
-      "Description of disclosure"
+      "How the person was connected to the debt",
+      "What information was shared"
     ],
     "deadline_rule": null,
     "channel": {
@@ -3305,10 +3305,10 @@
     "category": "debt",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Κλήση με απόκρυψη",
-    "title_en": "Withheld caller ID",
-    "summary_el": "Καταγράψτε την ένδειξη απόκρυψης και πώς συστήθηκε ο καλών. Ελέγξτε αν πρόκειται για εταιρεία ενημέρωσης οφειλετών.",
-    "summary_en": "Note the withheld caller ID and stated role. Check whether a debt notification company made the call.",
+    "title_el": "Κλήση για οφειλή με απόκρυψη αριθμού",
+    "title_en": "A debt call with no caller ID",
+    "summary_el": "Σημειώστε την ένδειξη απόκρυψης στην οθόνη και πώς συστήθηκε το άτομο που σας κάλεσε. Ελέγξτε αν τηλεφώνησε για λογαριασμό εταιρείας ενημέρωσης οφειλετών.",
+    "summary_en": "Note what your caller ID showed and how the caller introduced themselves. Check whether they were calling for a company that notifies people about debts.",
     "keywords": [
       "εισπρακτική",
       "εταιρεία",
@@ -3336,20 +3336,20 @@
       }
     ],
     "exclusions_el": [
-      "Εξακριβώστε ποιος καλεί. Οι κανόνες των εταιρειών ενημέρωσης δεν ισχύουν αυτομάτως για κάθε καλούντα."
+      "Εξακριβώστε ποιος σας τηλεφωνεί. Οι κανόνες για τις εταιρείες ενημέρωσης οφειλετών δεν ισχύουν αυτομάτως για όλες τις κλήσεις που αφορούν οφειλές."
     ],
     "exclusions_en": [
-      "Identify the caller. Rules for debt notification companies do not apply automatically to every caller."
+      "Check who is calling. The rules for companies that contact people about debts don’t automatically apply to every caller."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Ώρα κλήσης",
-      "Περιγραφή χωρίς αριθμούς"
+      "Ώρα της κλήσης",
+      "Σύντομη περιγραφή χωρίς αριθμούς τηλεφώνου"
     ],
     "evidence_checklist_en": [
-      "Call time",
-      "Description without phone numbers"
+      "Time of the call",
+      "A brief account of the call without phone numbers"
     ],
     "deadline_rule": null,
     "channel": {
@@ -3378,10 +3378,10 @@
     "category": "bank_supervision",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Εποπτική αναφορά",
-    "title_en": "Supervisory report",
-    "summary_el": "Ελέγξτε αν το ίδρυμα εποπτεύεται από την Τράπεζα της Ελλάδος και αν το θέμα περιλαμβάνεται στις αρμοδιότητές της.",
-    "summary_en": "Check whether the Bank of Greece supervises the institution and whether the issue falls within its remit.",
+    "title_el": "Αναφορά για εποπτικό έλεγχο τράπεζας",
+    "title_en": "Report a financial institution to the regulator",
+    "summary_el": "Ελέγξτε αν η Τράπεζα της Ελλάδος εποπτεύει το συγκεκριμένο ίδρυμα και αν μπορεί να εξετάσει την πρακτική που θέλετε να αναφέρετε.",
+    "summary_en": "Check whether the Bank of Greece supervises the institution and has the authority to look into the practice you want to report.",
     "keywords": [
       "τραπεζική",
       "εποπτεία",
@@ -3409,20 +3409,20 @@
       }
     ],
     "exclusions_el": [
-      "Η εποπτεία διαφέρει από τη διαμεσολάβηση. Η Τράπεζα της Ελλάδος δεν επιδικάζει αποζημιώσεις."
+      "Η Τράπεζα της Ελλάδος ασκεί εποπτεία. Δεν μεσολαβεί για την επίλυση της δικής σας διαφοράς ούτε επιδικάζει αποζημιώσεις."
     ],
     "exclusions_en": [
-      "Supervision differs from mediation. The Bank of Greece does not award individual compensation."
+      "The Bank of Greece supervises financial institutions. It doesn’t mediate individual disputes or award compensation."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Κατηγορία ιδρύματος",
-      "Επίμαχη πρακτική και προηγούμενη απάντηση"
+      "Είδος χρηματοπιστωτικού ιδρύματος",
+      "Περιγραφή της πρακτικής και απάντηση που λάβατε από το ίδρυμα"
     ],
     "evidence_checklist_en": [
-      "Institution type",
-      "Practice and prior response"
+      "Type of financial institution",
+      "Description of the practice and any reply from the institution"
     ],
     "deadline_rule": null,
     "channel": {
@@ -3452,10 +3452,10 @@
     "category": "bank_supervision",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Ατομική τραπεζική διαφορά",
-    "title_en": "Individual banking dispute",
-    "summary_el": "Για ατομική διαφορά εξετάστε χωριστά τους όρους διαμεσολάβησης του ΕΧΜ και την προηγούμενη αλληλογραφία με το ίδρυμα.",
-    "summary_en": "For an individual dispute, check the Financial Ombudsman’s eligibility rules and prior correspondence with the institution.",
+    "title_el": "Διαμεσολάβηση για τραπεζική διαφορά",
+    "title_en": "Mediation for an individual banking dispute",
+    "summary_el": "Για να ζητήσετε διαμεσολάβηση, συγκεντρώστε την αλληλογραφία με την τράπεζα και ελέγξτε αν πληροίτε τις προϋποθέσεις του Ελληνικού Χρηματοοικονομικού Μεσολαβητή (ΕΧΜ).",
+    "summary_en": "If you want help resolving your own dispute, gather your correspondence with the bank. Check whether you meet the Hellenic Financial Ombudsman’s conditions for mediation.",
     "keywords": [
       "τραπεζική",
       "εποπτεία",
@@ -3483,20 +3483,20 @@
       }
     ],
     "exclusions_el": [
-      "Η εποπτεία διαφέρει από τη διαμεσολάβηση. Η Τράπεζα της Ελλάδος δεν επιδικάζει αποζημιώσεις."
+      "Η Τράπεζα της Ελλάδος ασκεί εποπτεία. Δεν μεσολαβεί για την επίλυση της δικής σας διαφοράς ούτε επιδικάζει αποζημιώσεις."
     ],
     "exclusions_en": [
-      "Supervision differs from mediation. The Bank of Greece does not award individual compensation."
+      "The Bank of Greece supervises financial institutions. It doesn’t mediate individual disputes or award compensation."
     ],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": [
-      "Γραπτό παράπονο",
-      "Απάντηση ιδρύματος"
+      "Το γραπτό παράπονο που στείλατε στην τράπεζα",
+      "Η απάντηση της τράπεζας"
     ],
     "evidence_checklist_en": [
-      "Written complaint",
-      "Institution response"
+      "Written complaint you sent the bank",
+      "The bank’s reply"
     ],
     "deadline_rule": null,
     "channel": {

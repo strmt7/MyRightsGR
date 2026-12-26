@@ -9,6 +9,7 @@ import argparse
 import base64
 import hashlib
 import json
+import re
 import sys
 from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
@@ -63,6 +64,47 @@ def detect_requires_cycles(edges: list[dict[str, Any]]) -> list[str]:
     return []
 
 
+# Fields supplied to draftFromTemplate by the case editor.
+DRAFT_FIELDS = frozenset({
+    "sender_name", "sender_contact", "recipient_name", "order_ref",
+    "event_date", "desired_remedy", "summary", "today",
+})
+DRAFT_TOKEN = re.compile(r"\{\{([a-zA-Z0-9_]+)}}")
+
+
+def validate_draft_pair(template: dict[str, Any]) -> list[str]:
+    """The two drafts may order or repeat the same facts differently.
+
+    >>> pair = dict(id="sample", title_el="Αίτημα", title_en="Request",
+    ...             body_el="{{summary}} {{today}}", body_en="{{today}} {{summary}} {{summary}}")
+    >>> validate_draft_pair(pair)
+    []
+    >>> all(validate_draft_pair(dict(pair, body_en=body)) for body in
+    ...     ["", "{{summary}}", "{{unknown}}", "{{summary}} {{today}} {extra}"])
+    True
+    >>> bool(validate_draft_pair(dict(pair, body_el="{{extra}}", body_en="{{extra}}")))
+    True
+    """
+    errors = []
+    fields = {}
+    for language in ("el", "en"):
+        label = f"Template {template['id']} ({language})"
+        title, body = template.get(f"title_{language}"), template.get(f"body_{language}")
+        if not isinstance(title, str) or not title.strip():
+            errors.append(f"{label} needs a title")
+        if not isinstance(body, str) or not body.strip():
+            errors.append(f"{label} needs a body")
+            continue
+        fields[language] = set(DRAFT_TOKEN.findall(body))
+        if fields[language] - DRAFT_FIELDS:
+            errors.append(f"{label} has unsupported draft fields")
+        if re.search(r"[{}]", DRAFT_TOKEN.sub("", body)):
+            errors.append(f"{label} has malformed placeholders")
+    if len(fields) == 2 and fields["el"] != fields["en"]:
+        errors.append(f"Template {template['id']} uses different fields in Greek and English")
+    return errors
+
+
 def validate_catalog(catalog: dict[str, Any]) -> list[str]:
     errors: list[str] = []
 
@@ -99,6 +141,8 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
 
     # Cross-reference checks
     for src in catalog["sources"]:
+        if not all(str(src.get(field) or "").strip() for field in ("title_el", "title_en", "legal_reference", "legal_reference_en")):
+            errors.append(f"Missing Greek or English reference text in {src['id']}")
         url = src.get("url", "")
         if not url.startswith("https://"):
             errors.append(f"Source {src['id']} URL must use HTTPS: {url}")
@@ -160,6 +204,7 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
         errors.append(f"Cycle detected in 'requires' edges: {cycles}")
 
     for tpl in catalog["templates"]:
+        errors.extend(validate_draft_pair(tpl))
         for sid in tpl.get("source_ids", []):
             if sid not in source_ids:
                 errors.append(f"Template {tpl['id']} references unknown source_id: {sid}")
@@ -222,7 +267,7 @@ def make_manifest(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build & validate MyRightsGR catalog.")
-    parser.add_argument("--version", default="2026.12.26.3")
+    parser.add_argument("--version", default="2026.12.26.4")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--sign-key", type=Path, default=None, help="Offline Ed25519 PEM private key path")
     parser.add_argument("--key-id", default="unsigned-draft")

@@ -49,7 +49,7 @@ class TopicRankingTest {
         for ((key, queries) in examples) {
             for (query in queries) {
                 val scores = retriever.search(query)
-                val topics = suggestions(scores, catalog, engine)
+                val topics = suggestions(query, retriever, catalog, engine)
                 assertEquals(query, key, topics.firstOrNull()?.key)
                 val result = engine.route(emptyMap(), scores)
                 assertTrue(query, result.abstained && result.eligible.isEmpty())
@@ -61,7 +61,7 @@ class TopicRankingTest {
     @Test fun eitherLanguageOfEveryTopicLabelFindsItsOwnCategory() {
         for (sector in sectors) {
             for (label in listOf(sector.el, sector.en)) {
-                val topics = suggestions(retriever.search(label), catalog, engine)
+                val topics = suggestions(label, retriever, catalog, engine)
                 assertEquals(label, sector.key, topics.firstOrNull()?.key)
             }
         }
@@ -73,13 +73,14 @@ class TopicRankingTest {
             "Έχω μια αόριστη διαφορά", "Καθυστέρηση", "thelo na kano kataggelia",
             "Something went wrong", "I have a problem with a company", "My bill is wrong", "100 €"
         )) {
-            assertTrue(query, suggestions(retriever.search(query), catalog, engine).isEmpty())
+            assertTrue(query, suggestions(query, retriever, catalog, engine).isEmpty())
         }
     }
 
     @Test fun mixedTopicsRemainAvailableForConfirmation() {
-        val scores = retriever.search("Η τράπεζα χρέωσε την κάρτα μου και χάθηκε το δέμα")
-        val keys = suggestions(scores, catalog, engine).map { it.key }
+        val query = "Η τράπεζα χρέωσε την κάρτα μου και χάθηκε το δέμα"
+        val scores = retriever.search(query)
+        val keys = suggestions(query, retriever, catalog, engine).map { it.key }
         assertTrue(keys.containsAll(listOf("banking", "courier")))
         val facts = mapOf("sector" to "courier", "event_date" to "2026-03-01", "prior_company_contact" to "false")
         fun matches(scores: Map<String, Double>) = engine.route(facts, scores).eligible.map { it.procedure.id }.toSet()

@@ -37,9 +37,9 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import gr.myrights.domain.*
 import gr.myrights.retrieval.EmergencyDetector
+import gr.myrights.retrieval.GreekTextNormalizer
 import gr.myrights.retrieval.LocalBm25Retriever
 import gr.myrights.rules.*
-import java.time.LocalDate
 
 internal data class Sector(val key: String, val el: String, val en: String, val icon: ImageVector) {
     fun label(greek: Boolean) = if (greek) el else en
@@ -48,29 +48,29 @@ internal data class Sector(val key: String, val el: String, val en: String, val 
 internal val sectors = listOf(
     Sector("consumer", "Αγορές", "Shopping", Icons.Outlined.ShoppingBag),
     Sector("courier", "Δέματα", "Parcels", Icons.Outlined.LocalShipping),
-    Sector("telecom", "Τηλεφωνία", "Telecoms", Icons.Outlined.CellTower),
-    Sector("energy", "Ενέργεια", "Energy", Icons.Outlined.Bolt),
+    Sector("telecom", "Τηλέφωνο και ίντερνετ", "Phone and internet", Icons.Outlined.CellTower),
+    Sector("energy", "Ρεύμα και αέριο", "Gas and electricity", Icons.Outlined.Bolt),
     Sector("banking", "Τράπεζες", "Banking", Icons.Outlined.AccountBalance),
     Sector("labour", "Εργασία", "Work", Icons.Outlined.WorkOutline),
     Sector("water", "Νερό", "Water", Icons.Outlined.WaterDrop),
-    Sector("privacy", "Απόρρητο", "Privacy", Icons.Outlined.Lock),
-    Sector("insurance", "Ασφάλιση", "Insurance", Icons.Outlined.HealthAndSafety),
+    Sector("privacy", "Προσωπικά δεδομένα", "Personal data", Icons.Outlined.Lock),
+    Sector("insurance", "Ιδιωτική ασφάλιση", "Private insurance", Icons.Outlined.HealthAndSafety),
     Sector("flight", "Πτήσεις", "Flights", Icons.Outlined.Flight),
     Sector("public_admin", "Δημόσιο", "Public services", Icons.Outlined.Apartment),
     Sector("tax", "Φόροι", "Tax", Icons.AutoMirrored.Outlined.ReceiptLong),
     Sector("social_security", "e-ΕΦΚΑ", "e-EFKA", Icons.Outlined.Badge),
     Sector("food_health", "Τρόφιμα", "Food safety", Icons.Outlined.Restaurant),
-    Sector("property_environment", "Δόμηση", "Construction", Icons.Outlined.HomeWork),
-    Sector("fraud_criminal", "Απάτη", "Fraud", Icons.Outlined.GppBad),
+    Sector("property_environment", "Πολεοδομία", "Building permits", Icons.Outlined.HomeWork),
+    Sector("fraud_criminal", "Διαδικτυακή απάτη", "Online fraud", Icons.Outlined.GppBad),
     Sector("ferry", "Πλοία", "Ferries", Icons.Outlined.DirectionsBoat),
-    Sector("rail", "Τρένα", "Rail", Icons.Outlined.Train),
-    Sector("bus", "Λεωφορεία", "Coaches", Icons.Outlined.DirectionsBus),
-    Sector("tour", "Ταξιδιωτικά πακέτα", "Travel packages", Icons.Outlined.Luggage),
+    Sector("rail", "Τρένα", "Trains", Icons.Outlined.Train),
+    Sector("bus", "Λεωφορεία", "Bus and coach", Icons.Outlined.DirectionsBus),
+    Sector("tour", "Οργανωμένα ταξίδια", "Package holidays", Icons.Outlined.Luggage),
     Sector("lease", "Ενοίκιο", "Renting", Icons.Outlined.Key),
-    Sector("health", "Υγεία", "Health", Icons.Outlined.LocalHospital),
-    Sector("terms", "Συμβάσεις", "Contracts", Icons.AutoMirrored.Outlined.Article),
+    Sector("health", "Νοσοκομεία", "Hospitals", Icons.Outlined.LocalHospital),
+    Sector("terms", "Όροι συμβάσεων", "Contract terms", Icons.AutoMirrored.Outlined.Article),
     Sector("geo", "Αγορές στην ΕΕ", "EU shopping", Icons.Outlined.Public),
-    Sector("debt", "Οχλήσεις", "Debt calls", Icons.AutoMirrored.Outlined.PhoneCallback),
+    Sector("debt", "Κλήσεις για οφειλές", "Debt collection calls", Icons.AutoMirrored.Outlined.PhoneCallback),
     Sector("bank_supervision", "Εποπτεία τραπεζών", "Bank oversight", Icons.Outlined.AssuredWorkload)
 )
 
@@ -145,17 +145,28 @@ internal class Intake {
     fun facts(): Map<String, String> = buildMap {
         sector?.let { put("sector", it.key) }
         for ((key, value) in answers) {
-            if (value.isNotBlank() && (key != "event_date" || validDate(value))) put(key, value.trim())
+            if (key == "event_date") canonicalDate(value)?.let { put(key, it) }
+            else if (value.isNotBlank()) put(key, value.trim())
         }
     }
 }
 
-internal fun validDate(value: String) = value.matches(Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}")) &&
-    runCatching { LocalDate.parse(value).year > 0 }.getOrDefault(false)
+// Keep the names people see on screen searchable even after a legal editor
+// rewrites the underlying text. No search match supplies a confirmed answer.
+private val topicLabels = sectors.flatMap { sector ->
+    listOf(sector.el, sector.en).map { GreekTextNormalizer.normalize(it) to sector }
+}.toMap()
 
-// Search can reorder the categories. It can never confirm a fact on a person's behalf.
-internal fun suggestions(scores: Map<String, Double>, catalog: CatalogPackage, engine: RightsGraphEngine): List<Sector> {
+internal fun suggestions(
+    query: String, retriever: LocalBm25Retriever, catalog: CatalogPackage, engine: RightsGraphEngine
+): List<Sector> {
     val matches = linkedSetOf<Sector>()
+    val scores = retriever.search(query)
+    topicLabels[GreekTextNormalizer.normalize(query)]?.let { exact ->
+        if (catalog.procedures.any { p -> p.predicates.any {
+                it.factKey == "sector" && engine.evaluatePredicate(it, mapOf("sector" to exact.key)) == TriState.TRUE
+            } }) matches.add(exact)
+    }
     scores.entries.sortedByDescending { it.value }.forEach { (id, score) ->
         if (score <= 0.0) return@forEach
         val rule = catalog.procedureById(id)?.predicates?.firstOrNull { it.factKey == "sector" } ?: return@forEach
@@ -197,7 +208,7 @@ private fun Start(
 ) {
     val focus = LocalFocusManager.current
     val suggested = remember(state.searching, state.submitted, catalog) {
-        if (state.searching) suggestions(retriever.search(state.query), catalog, engine) else emptyList()
+        if (state.searching) suggestions(state.query, retriever, catalog, engine) else emptyList()
     }
     val ordered = remember(suggested, state.expanded) {
         (suggested + sectors).distinct().take(if (state.expanded) sectors.size else 6)
@@ -211,15 +222,15 @@ private fun Start(
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
-                Heading(if (greek) "Τι συνέβη;" else "What happened?",
-                    if (greek) "Γράψτε λίγα λόγια ή επιλέξτε κατηγορία."
-                    else "Describe it or pick a category.")
+                Heading(if (greek) "Τι σας απασχολεί;" else "What happened?",
+                    if (greek) "Γράψτε με λίγα λόγια τι έγινε ή διαλέξτε θέμα."
+                    else "Describe the problem or choose a topic.")
             }
             item {
                 if (urgent) {
                     Box(Modifier.clickable(role = Role.Button, onClick = emergency).semantics { liveRegion = LiveRegionMode.Assertive }) {
-                        Notice(if (greek) "Σε άμεσο κίνδυνο καλέστε το 112. Δείτε τις γραμμές βοήθειας."
-                            else "In immediate danger, call 112. View emergency numbers.", true)
+                        Notice(if (greek) "Αν κινδυνεύετε, καλέστε αμέσως το 112. Δείτε και τους άλλους αριθμούς βοήθειας."
+                            else "If you’re in immediate danger, call 112. See other numbers for help.", true)
                     }
                 }
                 Composer(state, greek) {
@@ -230,17 +241,17 @@ private fun Start(
             item {
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
                     itemVerticalAlignment = Alignment.CenterVertically) {
-                    Text(if (greek) "Κατηγορίες" else "Categories",
+                    Text(if (greek) "Θέματα" else "Topics",
                         style = fonts.titleLarge, modifier = Modifier.semantics { heading() })
                     TextButton({ state.expanded = !state.expanded }, contentPadding = PaddingValues(horizontal = 6.dp)) {
-                        Text(if (state.expanded) (if (greek) "Λιγότερες" else "Fewer")
-                            else if (greek) "Όλες (${sectors.size})" else "All (${sectors.size})", style = fonts.labelMedium)
+                        Text(if (state.expanded) (if (greek) "Λιγότερα" else "Fewer")
+                            else if (greek) "Όλα (${sectors.size})" else "All (${sectors.size})", style = fonts.labelMedium)
                         Icon(if (state.expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null, Modifier.size(20.dp))
                     }
                 }
                 if (state.searching) Text(
-                    if (suggested.isEmpty()) (if (greek) "Δεν βρέθηκε αντιστοιχία. Επιλέξτε κατηγορία." else "No match. Choose a category.")
-                    else if (greek) "Πρώτα οι σχετικές κατηγορίες. Επιβεβαιώστε μία." else "Related categories first. Choose one to confirm.",
+                    if (suggested.isEmpty()) (if (greek) "Δεν βρέθηκε σχετικό θέμα. Δοκιμάστε άλλες λέξεις ή διαλέξτε από τη λίστα." else "Try different words or choose a topic below.")
+                    else if (greek) "Δείτε πρώτα τα θέματα που ταιριάζουν στην περιγραφή σας." else "The closest matches are at the top. Choose the one that fits.",
                     color = colors.primary, style = fonts.bodyMedium, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
             items(ordered.chunked(count), key = { row -> row.first().key }) { row ->
@@ -255,8 +266,8 @@ private fun Start(
                 }
             }
             item {
-                Text(if (greek) "Δοκιμαστικός κατάλογος · Εκκρεμεί νομικός έλεγχος"
-                    else "Preview catalog · Legal review pending", Modifier.padding(vertical = 8.dp),
+                Text(if (greek) "Το περιεχόμενο δεν έχει ακόμη ελεγχθεί από νομικό."
+                    else "This content is awaiting legal review.", Modifier.padding(vertical = 8.dp),
                     style = fonts.labelSmall, color = colors.onSurfaceVariant)
             }
         }
@@ -265,14 +276,14 @@ private fun Start(
 
 @Composable
 private fun Composer(state: Intake, greek: Boolean, submit: () -> Unit) {
-    val hint = if (greek) "π.χ. Το δέμα μου έφτασε κατεστραμμένο…" else "e.g. My parcel arrived damaged…"
+    val hint = if (greek) "π.χ. Το δέμα μου ήρθε χτυπημένο" else "For example, my parcel arrived damaged"
     val canSearch = state.query.isNotBlank()
     Surface(Modifier.fillMaxWidth().padding(top = 5.dp), color = colors.surface,
         shape = MaterialTheme.shapes.extraLarge, border = BorderStroke(1.dp, colors.outlineVariant), shadowElevation = 1.dp) {
         Column(Modifier.padding(17.dp)) {
             BasicTextField(
                 state = state.description, inputTransformation = InputTransformation.maxLengthReject(4000),
-                textStyle = fonts.bodyLarge.copy(color = colors.onSurface), lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 3, maxHeightInLines = 5),
+                textStyle = fonts.bodyLarge.copy(color = colors.onSurface), lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 2, maxHeightInLines = 5),
                 modifier = Modifier.fillMaxWidth().semantics { contentDescription = if (greek) "Περιγραφή" else "Description" },
                 cursorBrush = SolidColor(colors.primary), decorator = { input ->
                     Box(Modifier.fillMaxWidth().padding(3.dp)) {
@@ -292,7 +303,7 @@ private fun Composer(state: Intake, greek: Boolean, submit: () -> Unit) {
                         containerColor = colors.primary,
                         disabledContainerColor = colors.secondaryContainer, disabledContentColor = colors.secondary)) {
                     Icon(Icons.AutoMirrored.Rounded.ArrowForward,
-                        if (greek) "Εύρεση κατηγορίας" else "Find a category")
+                        if (greek) "Βρείτε σχετικό θέμα" else "Find a topic")
                 }
             }
         }

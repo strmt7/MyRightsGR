@@ -17,7 +17,8 @@ data class SourceRecord(
     @SerialName("next_review") val nextReview: String? = null,
     @SerialName("reuse_status") val reuseStatus: String,
     @SerialName("review_status") val reviewStatus: String,
-    @SerialName("content_hash") val contentHash: String
+    @SerialName("content_hash") val contentHash: String,
+    @SerialName("legal_reference_en") val legalReferenceEn: String? = null
 )
 
 @Serializable

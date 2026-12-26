@@ -18,14 +18,23 @@ import gr.myrights.domain.ProcedureRecord
 @Composable
 internal fun References(procedure: ProcedureRecord, catalog: CatalogPackage, greek: Boolean) {
     Text(if (greek) "Πηγές" else "Sources", style = fonts.titleSmall)
-    Text(procedure.id + " · v" + catalog.catalogVersion, style = fonts.labelSmall, color = colors.onSurfaceVariant)
+    var showIds by remember(procedure.id) { mutableStateOf(false) }
     for (id in procedure.sourceIds) catalog.sourceById(id)?.let { source ->
         HorizontalDivider()
         Text(if (greek) source.titleEl else source.titleEn, style = fonts.titleSmall)
-        Text(source.legalReference, style = fonts.bodySmall, color = colors.onSurfaceVariant)
-        Text(id + " · " + (if (greek) "Ανάκτηση " else "Retrieved ") + source.retrievedAt,
+        val description = if (greek) source.legalReference else source.legalReferenceEn ?: source.legalReference
+        Text(description, style = fonts.bodySmall, color = colors.onSurfaceVariant)
+        Text((if (greek) "Τελευταία πρόσβαση στις " else "Accessed on ") + displayDate(source.retrievedAt, greek),
             style = fonts.labelSmall, color = colors.onSurfaceVariant)
         ReferenceLink(id, catalog, greek)
+    }
+    TextButton(onClick = { showIds = !showIds }) {
+        Text(if (showIds) (if (greek) "Απόκρυψη κωδικών" else "Hide reference IDs")
+            else if (greek) "Κωδικοί διαδικασίας και πηγών" else "Procedure and source IDs")
+    }
+    if (showIds) {
+        Text(procedure.id + " · v" + catalog.catalogVersion, style = fonts.labelSmall)
+        procedure.sourceIds.forEach { Text(it, style = fonts.labelSmall, color = colors.onSurfaceVariant) }
     }
 }
 
@@ -40,18 +49,18 @@ internal fun ReferenceLink(id: String, catalog: CatalogPackage, greek: Boolean) 
                 // A fixed reference link only. No case, query, attachment or recipient.
                 runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toASCIIString().toUri())) }
                     .onFailure {
-                        Toast.makeText(context, if (greek) "Η πηγή δεν άνοιξε" else "Could not open source",
+                        Toast.makeText(context, if (greek) "Δεν άνοιξε η σελίδα της πηγής." else "Couldn’t open this page.",
                             Toast.LENGTH_SHORT).show()
                     }
             }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(url.host, Modifier.weight(1f, fill = false))
                 Spacer(Modifier.width(8.dp))
                 Icon(Icons.AutoMirrored.Outlined.OpenInNew,
-                    if (greek) "Άνοιγμα εξωτερικής πηγής" else "Open external source", Modifier.size(18.dp))
+                    if (greek) "Άνοιγμα πηγής στο πρόγραμμα περιήγησης" else "Open source in browser", Modifier.size(18.dp))
             }
         } else {
-            Text(if (greek) "Ο σύνδεσμος δεν είναι διαθέσιμος σε αυτή την έκδοση."
-                else "This link is unavailable in this version.", style = fonts.bodySmall)
+            Text(if (greek) "Ο σύνδεσμος δεν είναι διαθέσιμος ακόμη."
+                else "This link isn’t available yet.", style = fonts.bodySmall)
         }
     }
 }

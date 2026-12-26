@@ -79,6 +79,33 @@ class IntakeTest {
         }
     }
 
+    @Test fun dayFirstAndIsoInputYieldTheSameConfirmedFact() {
+        val state = Intake()
+        state.choose(sectors.first { it.key == "tax" })
+        for (input in listOf("7/3/2026", "07/03/2026", "2026-03-07")) {
+            state.answer("event_date", input)
+            assertEquals("2026-03-07", state.facts()["event_date"])
+        }
+        for (input in listOf("31/04/2026", "1/1/0000", "1/2/26", "02/29/2024", "29/2/2026")) {
+            state.answer("event_date", input)
+            assertFalse(input, "event_date" in state.facts())
+        }
+        assertEquals("2024-02-29", canonicalDate("29/2/2024"))
+        for (greek in listOf(true, false)) {
+            assertEquals("2026-03-07", canonicalDate(displayDate("2026-03-07", greek)))
+        }
+    }
+
+    @Test fun languageChangesTranslateGeneratedLabelsOnly() {
+        val entry = TimelineEntry("local", "2026-03-07", "Ανοίξατε τον φάκελο", "proc_sample", "case_created")
+        assertEquals("Case opened" to "", entry.displayEntry(false))
+        val manual = entry.copy(title = "Αγαπημένο έγγραφο", note = "My text", provenance = "manual_event")
+        for (greek in listOf(true, false)) assertEquals(manual.title to manual.note, manual.displayEntry(greek))
+        val evidence = entry.copy(note = "scan.pdf", provenance = "evidence_added")
+        assertEquals("Προσθέσατε αρχείο" to "scan.pdf", evidence.displayEntry(true))
+        assertEquals("File added" to "scan.pdf", evidence.displayEntry(false))
+    }
+
     @Test fun everyPredicateHasAVisibleQuestion() {
         val keys = sectors.map { it.key }
         assertEquals(keys.distinct(), keys)
@@ -94,7 +121,7 @@ class IntakeTest {
         val retriever = LocalBm25Retriever(catalog)
         for (query in listOf("damaged parcel", "δέμα courier")) {
             val scores = retriever.search(query)
-            assertEquals("courier", suggestions(scores, catalog, engine).first().key)
+            assertEquals("courier", suggestions(query, retriever, catalog, engine).first().key)
             assertTrue(engine.route(emptyMap(), scores).abstained)
         }
     }
@@ -160,7 +187,7 @@ class IntakeTest {
         val retriever = LocalBm25Retriever(catalog)
         for ((query, key) in mapOf("ploio" to "ferry", "treno" to "rail", "leoforeio" to "bus",
             "enoikio" to "lease", "nosokomeio" to "health", "eispraktiki" to "debt")) {
-            assertEquals(query, key, suggestions(retriever.search(query), catalog, engine).firstOrNull()?.key)
+            assertEquals(query, key, suggestions(query, retriever, catalog, engine).firstOrNull()?.key)
         }
     }
 

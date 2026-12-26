@@ -30,97 +30,97 @@ internal data class Choice(val id: String, val el: String, val en: String)
 internal data class Question(val key: String, val el: String, val en: String, val options: List<Choice> = emptyList())
 
 internal val questions = listOf(
-    Question("ferry_issue", "Τι συνέβη στο ταξίδι με πλοίο;", "What happened on the crossing?", listOf(
-        Choice("cancel", "Ματαίωση δρομολογίου", "Cancelled sailing"),
-        Choice("departure", "Καθυστέρηση αναχώρησης", "Departure delay"),
-        Choice("arrival", "Καθυστερημένη άφιξη", "Late ferry arrival")
+    Question("ferry_issue", "Τι συνέβη με το πλοίο;", "What happened on your ferry trip?", listOf(
+        Choice("cancel", "Το δρομολόγιο ακυρώθηκε", "The sailing was cancelled"),
+        Choice("departure", "Το πλοίο έφυγε με καθυστέρηση", "The ferry left late"),
+        Choice("arrival", "Φτάσαμε με καθυστέρηση", "We arrived late")
     )),
-    Question("rail_issue", "Ποιο ήταν το πρόβλημα με το τρένο;", "What happened on the train journey?", listOf(
-        Choice("cancel", "Ακύρωση τρένου", "Train cancellation"),
-        Choice("delay", "Καθυστέρηση τρένου", "Train delay"),
-        Choice("connection", "Χαμένη ανταπόκριση", "Missed train connection")
+    Question("rail_issue", "Τι συνέβη με το τρένο;", "What happened on your train journey?", listOf(
+        Choice("cancel", "Το δρομολόγιο ακυρώθηκε", "My train was cancelled"),
+        Choice("delay", "Το τρένο καθυστέρησε", "My train was delayed"),
+        Choice("connection", "Έχασα την ανταπόκριση", "I missed my connection")
     )),
-    Question("bus_issue", "Τι συνέβη στο δρομολόγιο;", "What happened on the coach journey?", listOf(
-        Choice("cancel", "Ματαίωση λεωφορείου", "Cancelled coach"),
-        Choice("delay", "Αναμονή στον σταθμό", "Delay at the terminal"),
-        Choice("early", "Πρόωρη αναχώρηση", "Early departure")
+    Question("bus_issue", "Τι συνέβη με το λεωφορείο;", "What happened on your bus or coach journey?", listOf(
+        Choice("cancel", "Το δρομολόγιο ακυρώθηκε", "The service was cancelled"),
+        Choice("delay", "Περίμενα στον σταθμό λόγω καθυστέρησης", "I was left waiting at the station"),
+        Choice("early", "Έφυγε νωρίτερα από την ώρα του", "It left early")
     )),
-    Question("tour_issue", "Τι αφορά το ταξιδιωτικό πακέτο;", "What is the package travel issue?", listOf(
-        Choice("info", "Ασαφής προσφορά πακέτου", "Unclear package offer"),
-        Choice("change", "Αλλαγή τιμής ή όρων πακέτου", "Package price or terms changed"),
-        Choice("service", "Παροχή που έλειπε στο ταξίδι", "Missing package service")
+    Question("tour_issue", "Τι πήγε στραβά με το οργανωμένο ταξίδι;", "What went wrong with your package holiday?", listOf(
+        Choice("info", "Δεν ήταν σαφές τι περιλάμβανε η τιμή", "It wasn’t clear what the price included"),
+        Choice("change", "Άλλαξε η τιμή ή οι όροι του ταξιδιού", "The price or terms changed"),
+        Choice("service", "Δεν μου πρόσφεραν κάτι που είχα πληρώσει", "I didn’t get a service I paid for")
     )),
-    Question("lease_issue", "Τι αφορά η μίσθωση;", "What is the rental issue?", listOf(
-        Choice("defect", "Ελάττωμα στο μίσθιο", "Defect in rented property"),
-        Choice("return", "Παράδοση μισθίου", "Returning the property"),
-        Choice("deposit", "Επιστροφή εγγύησης", "Return of rental deposit")
+    Question("lease_issue", "Τι σας απασχολεί με το ακίνητο που νοικιάσατε;", "What’s the issue with the place you rent?", listOf(
+        Choice("defect", "Υπάρχει πρόβλημα στο ακίνητο", "There’s a problem with the property"),
+        Choice("return", "Θέλω να παραδώσω το ακίνητο", "I’m handing the property back"),
+        Choice("deposit", "Θέλω να πάρω πίσω την εγγύηση", "I want my deposit back")
     )),
-    Question("health_issue", "Τι χρειάζεστε από νοσοκομείο του ΕΣΥ;", "What do you need from an ESY public hospital?", listOf(
-        Choice("complaint", "Παράπονο για νοσοκομείο", "Hospital complaint"),
-        Choice("guidance", "Ενημέρωση ασθενούς", "Patient rights information"),
-        Choice("access", "Πρόσβαση χωρίς ασφάλιση", "Access without insurance")
+    Question("health_issue", "Τι χρειάζεστε από το δημόσιο νοσοκομείο;", "What do you need help with at a Greek public hospital?", listOf(
+        Choice("complaint", "Θέλω να κάνω παράπονο", "I want to make a complaint"),
+        Choice("guidance", "Θέλω να μάθω τα δικαιώματά μου ως ασθενής", "I want to know my rights as a patient"),
+        Choice("access", "Χρειάζομαι περίθαλψη και δεν έχω ασφάλιση", "I need care and don’t have insurance")
     )),
-    Question("terms_issue", "Ποιος όρος καταναλωτικής σύμβασης σας απασχολεί;", "Which consumer contract term concerns you?", listOf(
-        Choice("renew", "Αυτόματη ανανέωση", "Automatic renewal"),
-        Choice("penalty", "Υψηλή χρέωση ακύρωσης", "High cancellation charge"),
-        Choice("unilateral", "Μονομερής αλλαγή όρων", "Unilateral change")
+    Question("terms_issue", "Ποιος όρος της σύμβασης σας προβληματίζει;", "Which part of your contract concerns you?", listOf(
+        Choice("renew", "Η σύμβαση ανανεώθηκε αυτόματα", "My contract renewed automatically"),
+        Choice("penalty", "Μου ζητούν μεγάλο ποσό για την ακύρωση", "The cancellation fee seems too high"),
+        Choice("unilateral", "Η εταιρεία άλλαξε τους όρους χωρίς να συμφωνήσω", "The company changed the terms without my agreement")
     )),
-    Question("geo_issue", "Πού εμφανίστηκε ο περιορισμός στην ΕΕ;", "Where did you encounter the EU shopping restriction?", listOf(
-        Choice("redirect", "Ανακατεύθυνση ιστοσελίδας", "Website redirection"),
-        Choice("payment", "Απόρριψη μέσου πληρωμής", "Payment method rejected"),
-        Choice("pickup", "Άρνηση τοπικής παραλαβής", "Local collection refused")
+    Question("geo_issue", "Τι έγινε όταν προσπαθήσατε να ψωνίσετε στην ΕΕ;", "What happened when you tried to shop in the EU?", listOf(
+        Choice("redirect", "Η σελίδα με έστειλε σε άλλο ηλεκτρονικό κατάστημα", "The website sent me to another store"),
+        Choice("payment", "Το κατάστημα δεν δέχτηκε τον τρόπο πληρωμής μου", "The store wouldn’t accept my payment method"),
+        Choice("pickup", "Δεν με άφησαν να παραλάβω από το κατάστημα", "The store refused local collection")
     )),
-    Question("debt_issue", "Τι παρατηρήσατε στις κλήσεις για οφειλή;", "What happened during the debt calls?", listOf(
-        Choice("frequency", "Επαναλαμβανόμενες κλήσεις", "Repeated debt calls"),
-        Choice("third", "Γνωστοποίηση σε τρίτο", "Disclosure to another person"),
-        Choice("hidden", "Κλήση με απόκρυψη", "Withheld caller ID")
+    Question("debt_issue", "Τι σας ενόχλησε στις κλήσεις για την οφειλή;", "What happened when someone called about a debt?", listOf(
+        Choice("frequency", "Με καλούν συνέχεια", "They keep calling"),
+        Choice("third", "Μίλησαν σε άλλον για την οφειλή μου", "They told someone else about my debt"),
+        Choice("hidden", "Με καλούν με απόκρυψη", "They hid their number")
     )),
-    Question("bank_supervision_issue", "Τι επιδιώκετε από την τράπεζα;", "What is your goal in a bank dispute?", listOf(
-        Choice("report", "Εποπτική αναφορά", "Supervisory report"),
-        Choice("mediation", "Ατομική τραπεζική διαφορά", "Individual banking dispute")
+    Question("bank_supervision_issue", "Τι θέλετε να κάνετε;", "What would you like to do?", listOf(
+        Choice("report", "Να αναφέρω μια πρακτική της τράπεζας για έλεγχο", "Report a banking practice to the regulator"),
+        Choice("mediation", "Να λύσω τη διαφορά μου με την τράπεζα", "Resolve my own dispute with the bank")
     )),
-    Question("counterparty_type", "Με ποιον έχετε διαφορά;", "Who is the dispute with?", listOf(
-        Choice("private_business", "Επιχείρηση", "Business"),
-        Choice("public_authority", "Δημόσια αρχή", "Public authority"),
-        Choice("individual", "Ιδιώτη", "Private individual")
+    Question("counterparty_type", "Με ποιον έχετε το πρόβλημα;", "Who is the problem with?", listOf(
+        Choice("private_business", "Με επιχείρηση", "A business"),
+        Choice("public_authority", "Με δημόσια υπηρεσία", "A public authority"),
+        Choice("individual", "Με ιδιώτη", "A private seller or individual")
     )),
-    Question("public_scope", "Ποια δημόσια αρχή αφορά η υπόθεση;", "Which public authority is involved?", listOf(
-        Choice("gr", "Ελληνική δημόσια αρχή", "A Greek public authority"),
-        Choice("eu_right", "Αρχή άλλης χώρας της ΕΕ ή του ΕΟΧ και πιθανή παραβίαση δικαιώματος της ΕΕ",
-            "An authority in another EU or EEA country and a possible breach of EU rights"),
-        Choice("other", "Άλλη περίπτωση", "Another situation")
+    Question("public_scope", "Ποια περίπτωση ταιριάζει στην υπόθεσή σας;", "Which of these describes your situation?", listOf(
+        Choice("gr", "Το πρόβλημα αφορά ελληνική δημόσια υπηρεσία", "The problem is with a Greek public authority"),
+        Choice("eu_right", "Δημόσια υπηρεσία άλλης χώρας της ΕΕ ή του ΕΟΧ ενδέχεται να παραβίασε δικαίωμά μου που προβλέπει η ΕΕ",
+            "An authority in another EU or EEA country may have violated my rights under EU law"),
+        Choice("other", "Καμία από τις δύο", "Neither of these")
     )),
-    Question("personal_purchase", "Η αγορά αφορά προσωπική χρήση εκτός επαγγελματικής δραστηριότητας;", "Is this a personal purchase outside your business or profession?"),
-    Question("contract_channel", "Πού έγινε η αγορά;", "Where did you make the purchase?", listOf(
-        Choice("online", "Διαδίκτυο", "Online"), Choice("distance", "Άλλη εξ αποστάσεως αγορά", "Other distance sale"),
-        Choice("off_premises", "Εκτός καταστήματος", "Off premises"), Choice("store", "Κατάστημα", "In store")
+    Question("personal_purchase", "Κάνατε την αγορά για προσωπική χρήση, εκτός της επαγγελματικής σας δραστηριότητας;", "Did you buy this for personal use, outside your trade or profession?"),
+    Question("contract_channel", "Πώς κάνατε την αγορά;", "How did you buy it?", listOf(
+        Choice("online", "Μέσω διαδικτύου", "Online"), Choice("distance", "Από απόσταση, π.χ. τηλεφωνικά", "Remotely, for example by phone"),
+        Choice("off_premises", "Από κοντά, αλλά εκτός καταστήματος", "In person, away from the seller’s premises"), Choice("store", "Σε κατάστημα", "In a shop")
     )),
-    Question("issue_type", "Τι αφορά το πρόβλημα;", "What is the issue?", listOf(
-        Choice("defect", "Ελάττωμα", "Defect"), Choice("non_conformity", "Διαφορετικό προϊόν", "Item not as described"),
-        Choice("warranty", "Εγγύηση", "Warranty"), Choice("digital_content", "Ψηφιακό περιεχόμενο", "Digital content")
+    Question("issue_type", "Ποιο ήταν το πρόβλημα;", "What went wrong?", listOf(
+        Choice("defect", "Το προϊόν είναι ελαττωματικό", "The item is faulty"), Choice("non_conformity", "Το προϊόν δεν είναι όπως το περιέγραφαν", "The item isn’t as described"),
+        Choice("warranty", "Έχω πρόβλημα με την εγγύηση", "I’m having trouble with the warranty"), Choice("digital_content", "Το πρόβλημα αφορά ψηφιακό περιεχόμενο", "I have a problem with digital content")
     )),
-    Question("prior_company_contact", "Στείλατε ήδη γραπτό παράπονο στην εταιρεία;", "Have you complained to the company in writing?"),
-    Question("unresolved", "Προσπαθήσατε να λύσετε τη διαφορά γραπτώς χωρίς αποτέλεσμα;", "Have your written attempts to resolve this with the seller failed?"),
-    Question("seller_location", "Πού έχει την έδρα του ο πωλητής;", "Where is the seller established?", listOf(
+    Question("prior_company_contact", "Έχετε ήδη κάνει γραπτό παράπονο στην εταιρεία;", "Have you already sent the company a written complaint?"),
+    Question("unresolved", "Παρόλο που γράψατε στον πωλητή, το πρόβλημα παραμένει;", "Is the problem still unresolved after you wrote to the seller?"),
+    Question("seller_location", "Πού έχει την έδρα του ο πωλητής;", "Where is the seller based?", listOf(
         Choice("gr", "Ελλάδα", "Greece"), Choice("other_eu", "Άλλη χώρα της ΕΕ", "Another EU country"),
         Choice("norway", "Νορβηγία", "Norway"), Choice("iceland", "Ισλανδία", "Iceland"),
         Choice("uk", "Ηνωμένο Βασίλειο", "United Kingdom"), Choice("other", "Αλλού", "Elsewhere")
     )),
-    Question("lawful_receipt", "Εκδόθηκε νόμιμο παραστατικό για τη συναλλαγή;", "Was a lawful receipt or equivalent document issued?"),
-    Question("resident_gr", "Διαμένετε στην Ελλάδα;", "Do you live in Greece?"),
-    Question("purchase_proof", "Έχετε αποδεικτικό αγοράς, όπως απόδειξη ή επιβεβαίωση παραγγελίας;", "Do you have proof of purchase such as a receipt or order confirmation?"),
-    Question("court_filed", "Έχει αρχίσει ποτέ δικαστική διαδικασία για την υπόθεση;", "Have court proceedings ever started in this matter?"),
-    Question("financial_proceedings", "Εξετάζει ή έχει εξετάσει τη διαφορά δικαστήριο ή άλλος φορέας εξωδικαστικής επίλυσης;", "Is a court or another dispute resolution body examining this dispute, or has one already examined it?"),
-    Question("participating_provider", "Συμμετέχει ο πάροχος στην Ελλάδα στη διαδικασία του Ελληνικού Χρηματοοικονομικού Μεσολαβητή;", "Does the provider in Greece participate in the Hellenic Financial Ombudsman procedure?"),
-    Question("policy_or_restructuring", "Αφορά το αίτημα εμπορική πολιτική του παρόχου ή ρύθμιση οφειλών;", "Does this request concern the provider’s business policy or debt restructuring?"),
-    Question("pending_in_court", "Εκκρεμεί η υπόθεση σε δικαστήριο;", "Is the case already in court?"),
-    Question("wants_anonymous", "Θέλετε ανώνυμη καταγγελία;", "Do you want to report anonymously?"),
-    Question("desired_outcome", "Τι επιδιώκετε;", "What outcome are you seeking?", listOf(
-        Choice("individual_redress", "Αποκατάσταση", "Redress"),
-        Choice("supervisory_report", "Εποπτικό έλεγχο", "Supervisory review")
+    Question("lawful_receipt", "Εκδόθηκε απόδειξη ή άλλο νόμιμο παραστατικό;", "Did the seller issue a valid receipt or equivalent document?"),
+    Question("resident_gr", "Μένετε στην Ελλάδα;", "Do you live in Greece?"),
+    Question("purchase_proof", "Έχετε κάποιο αποδεικτικό αγοράς, όπως απόδειξη ή επιβεβαίωση παραγγελίας;", "Do you have proof of purchase such as a receipt or order confirmation?"),
+    Question("court_filed", "Έχει ξεκινήσει δικαστική διαδικασία για την ίδια υπόθεση, έστω κι αν έχει τελειώσει;", "Have court proceedings ever started over this matter, even if they’ve since ended?"),
+    Question("financial_proceedings", "Εξετάζει ή έχει ήδη εξετάσει την υπόθεση δικαστήριο ή άλλος φορέας εξωδικαστικής επίλυσης διαφορών;", "Is a court or another dispute resolution body looking into this, or has one already done so?"),
+    Question("participating_provider", "Συμμετέχει το χρηματοπιστωτικό ίδρυμα στην Ελλάδα στη διαδικασία του Ελληνικού Χρηματοοικονομικού Μεσολαβητή;", "Does your financial provider in Greece take part in the Hellenic Financial Ombudsman scheme?"),
+    Question("policy_or_restructuring", "Το αίτημά σας αφορά την εμπορική πολιτική του ιδρύματος ή τη ρύθμιση οφειλών;", "Is your request about the provider’s business policies or restructuring a debt?"),
+    Question("pending_in_court", "Εκκρεμεί η υπόθεση σε δικαστήριο;", "Is the case currently before a court?"),
+    Question("wants_anonymous", "Θέλετε να κάνετε την καταγγελία ανώνυμα;", "Do you want to report anonymously?"),
+    Question("desired_outcome", "Τι θα θέλατε να γίνει;", "What would you like to happen?", listOf(
+        Choice("individual_redress", "Να λυθεί το δικό μου πρόβλημα", "I’d like my own problem resolved"),
+        Choice("supervisory_report", "Να ελέγξει ο αρμόδιος φορέας την πρακτική αυτή", "I’d like a regulator to look into this practice")
     )),
     Question("region", "Περιοχή ή δήμος", "Area or municipality"),
-    Question("event_date", "Ημερομηνία συμβάντος", "Event date")
+    Question("event_date", "Πότε συνέβη;", "When did it happen?")
 )
 
 internal fun relevantQuestions(key: String, catalog: CatalogPackage, engine: RightsGraphEngine): List<Question> {
@@ -147,13 +147,13 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
     val fields = remember(sector, catalog) { relevantQuestions(sector.key, catalog, engine) }
         .filter { field -> state.isRelevant(field.key) }
     val date = state.answers["event_date"].orEmpty()
-    val badDate = date.isNotEmpty() && !validDate(date)
+    val badDate = date.isNotEmpty() && canonicalDate(date) == null
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
-            StepBack(if (greek) "Κατηγορίες" else "Categories", back)
+            StepBack(if (greek) "Όλα τα θέματα" else "All topics", back)
             Heading(sector.label(greek), if (fields.isEmpty()) {
-                if (greek) "Δεν χρειάζονται άλλες πληροφορίες για την αναζήτηση." else "No more information is needed for this search."
-            } else if (greek) "Απαντήστε μόνο σε όσα γνωρίζετε." else "Only answer what you know.")
+                if (greek) "Μπορείτε να προχωρήσετε χωρίς άλλες απαντήσεις." else "You can continue without answering any more questions."
+            } else if (greek) "Απαντήστε μόνο σε όσα γνωρίζετε." else "Answer what you can. It’s fine to leave questions blank.")
         }
         items(fields, key = { it.key }) { field ->
             val title = if (greek) field.el else field.en
@@ -165,23 +165,27 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                         value.orEmpty(), { state.answer(field.key, it.take(if (isDate) 10 else 120)) },
                         Modifier.fillMaxWidth(), label = { Text(title) }, singleLine = true,
                         isError = isDate && badDate, supportingText = if (isDate) {
-                            { Text(if (greek) "Έτος-μήνας-ημέρα, π.χ. 2026-03-21. Αφήστε κενό αν δεν γνωρίζετε."
-                                else "Year-month-day, e.g. 2026-03-21. Leave blank if unknown.") }
+                            { Text(when {
+                                badDate && greek -> "Ελέγξτε την ημερομηνία. Γράψτε πρώτα την ημέρα, π.χ. 21/3/2026."
+                                badDate -> "Check the date. Enter the day first, for example 21/3/2026."
+                                greek -> "Π.χ. 21/3/2026. Αν δεν θυμάστε, αφήστε το κενό."
+                                else -> "Day/month/year, for example 21/3/2026. Leave blank if unsure."
+                            }) }
                         } else null
                     )
                 }
                 else -> Panel(Modifier.animateItem()) {
                     Text(title, style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
                     if (field.key == "participating_provider") {
-                        Text(if (greek) "Ελέγξτε τους όρους και τους συμμετέχοντες παρόχους στην επίσημη σελίδα."
-                            else "Check the criteria and participating providers on the official site.", style = fonts.bodySmall)
+                        Text(if (greek) "Στην ιστοσελίδα του Μεσολαβητή θα βρείτε τις προϋποθέσεις και τα ιδρύματα που συμμετέχουν."
+                            else "The Ombudsman’s website lists the criteria and participating providers.", style = fonts.bodySmall)
                         ReferenceLink("src_hobis_scope", catalog, greek)
                     }
                     AnswerChoices(field, value, greek) { state.answer(field.key, it) }
                 }
             }
         }
-        item { Primary(if (greek) "Προβολή επιλογών" else "View options", !badDate, next) }
+        item { Primary(if (greek) "Δείτε τι μπορείτε να κάνετε" else "See what you can do", !badDate, next) }
     }
 }
 
@@ -191,7 +195,7 @@ private fun Choice.label(greek: Boolean) = if (greek) el else en
 internal fun AnswerChoices(field: Question, value: String?, greek: Boolean, answer: (String) -> Unit) {
     val choices = remember(field) {
         field.options.ifEmpty { listOf(Choice("true", "Ναι", "Yes"), Choice("false", "Όχι", "No")) } +
-            Choice("", "Δεν ξέρω", "Unsure")
+            Choice("", "Δεν ξέρω", "I’m not sure")
     }
     if (field.options.size < 4) {
         RadioChoices(choices, value, greek, field.options.isNotEmpty(), answer)
@@ -207,7 +211,7 @@ internal fun AnswerChoices(field: Question, value: String?, greek: Boolean, answ
         .clickable(role = Role.Button, onClickLabel = title) { picking = true }
         .padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         val color = if (current == null) colors.onSurfaceVariant else colors.onPrimaryContainer
-        Text(current?.label(greek) ?: if (greek) "Επιλέξτε αν γνωρίζετε" else "Choose if known",
+        Text(current?.label(greek) ?: if (greek) "Διαλέξτε απάντηση" else "Choose an answer",
             Modifier.weight(1f), color = color, style = fonts.labelLarge)
         Icon(Icons.Outlined.ExpandMore, null, tint = color)
     }
@@ -265,7 +269,7 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
             StepBack(if (greek) "Αλλαγή απαντήσεων" else "Change answers", back)
-            Heading(if (greek) "Επιλογές" else "Options", state.sector?.label(greek))
+            Heading(if (greek) "Τι μπορείτε να κάνετε" else "What you can do", state.sector?.label(greek))
         }
         if (result.emergencyTriggered) {
             item { Primary(if (greek) "Άμεση βοήθεια · 112" else "Urgent help · 112", onClick = emergency) }
@@ -274,21 +278,21 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                 val missing = questions.filter { it.key in result.missingCriticalFacts && state.isRelevant(it.key) }
                 Panel {
                     if (missing.isEmpty()) {
-                        Text(if (greek) "Δεν βρέθηκε κατάλληλη διαδικασία" else "No matching procedure", style = fonts.titleLarge)
-                        Text(if (greek) "Ο κατάλογος δεν καλύπτει αυτόν τον συνδυασμό απαντήσεων. Μπορείτε να ελέγξετε την κατηγορία ή να αναζητήσετε φορέα στις Αρχές."
-                            else "These answers are outside the current catalog. Check the category or use the directory to find an authority.")
+                        Text(if (greek) "Δεν βρέθηκε διαδικασία που να ταιριάζει" else "We couldn’t find a match", style = fonts.titleLarge)
+                        Text(if (greek) "Δοκιμάστε άλλο θέμα ή αναζητήστε την αρμόδια υπηρεσία στην καρτέλα «Φορείς»."
+                            else "Try another topic or look up an organisation in the directory.")
                     } else {
-                        Text(if (greek) "Χρειάζονται περισσότερα στοιχεία" else "More information needed", style = fonts.titleLarge)
-                        Text(if (greek) "Απαντήστε αν γνωρίζετε τα παρακάτω." else "Answer these questions if you can.")
+                        Text(if (greek) "Χρειάζονται μερικές διευκρινίσεις" else "A few details would help", style = fonts.titleLarge)
+                        Text(if (greek) "Αν γνωρίζετε κάτι από τα παρακάτω, προσθέστε το στις απαντήσεις σας." else "Go back to the questions if you know any of the following.")
                         missing.forEach { Text("• " + if (greek) it.el else it.en) }
                     }
-                    Primary(if (greek) "Έλεγχος απαντήσεων" else "Review answers", onClick = back)
+                    Primary(if (greek) "Επιστροφή στις ερωτήσεις" else "Back to questions", onClick = back)
                 }
             }
         } else {
             if (!result.catalogFresh || catalog.status == CatalogStatus.draft) item {
-                Notice(result.freshnessWarning ?: if (greek) "Δοκιμαστικές πληροφορίες. Εκκρεμεί νομικός έλεγχος. Δεν αποτελούν νομική συμβουλή."
-                    else "Preview pending legal review. For information only, without legal advice.")
+                Notice(result.freshnessWarning ?: if (greek) "Οι πληροφορίες δεν έχουν ελεγχθεί ακόμη από νομικό και δεν αποτελούν νομική συμβουλή."
+                    else "This information is awaiting legal review. It does not constitute legal advice.")
             }
             val earlier = result.earlierContactIds
             val followUps = result.eligible.filter { it.procedure.id in earlier }.flatMap { it.escalatesTo }.toSet()
@@ -299,12 +303,12 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                 Panel {
                     if (p.id in earlier) {
                         DetailLine(Icons.Outlined.History,
-                            if (greek) "Αρχική επικοινωνία" else "Earlier contact",
-                            if (greek) "Αναφέρατε ότι επικοινωνήσατε γραπτώς. Ελέγξτε τι κρατήσατε από αυτό το βήμα."
-                            else "You reported writing to the company. Check what you kept from that step.")
+                            if (greek) "Τι έχετε ήδη κάνει" else "What you’ve already done",
+                            if (greek) "Έχετε ήδη στείλει γραπτό παράπονο. Κρατήστε ένα αντίγραφο και την απάντηση που τυχόν λάβατε."
+                            else "You’ve already written to the company. Keep a copy of your complaint and any reply.")
                         HorizontalDivider()
                     } else if (p.id in followUps) {
-                        Text(if (greek) "Μετά την επικοινωνία σας" else "After your complaint",
+                        Text(if (greek) "Το επόμενο βήμα" else "Your next step",
                             style = fonts.titleMedium, color = colors.primary)
                     }
                     Text(if (greek) authority.nameEl else authority.nameEn, style = fonts.labelMedium, color = colors.primary)
@@ -312,33 +316,33 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                     Text(if (greek) p.summaryEl else p.summaryEn, style = fonts.bodyMedium)
                     val information = p.channel.channelType == "information_only"
                     if (information) {
-                        Text(if (greek) "Πηγή ενημέρωσης μόνο. Δεν αποστέλλεται αίτημα."
-                            else "Reference only. No request is sent.", style = fonts.labelMedium, color = colors.primary)
+                        Text(if (greek) "Εδώ θα βρείτε πληροφορίες. Δεν υποβάλλεται αίτημα."
+                            else "For information only. Nothing is sent from here.", style = fonts.labelMedium, color = colors.primary)
                         (if (greek) p.exclusionsEl else p.exclusionsEn).forEach { Notice(it) }
                     }
-                    if (p.reviewStatus != "reviewed" && catalog.status != CatalogStatus.draft) Text(if (greek) "Υπό νομικό έλεγχο" else "Awaiting legal review",
+                    if (p.reviewStatus != "reviewed" && catalog.status != CatalogStatus.draft) Text(if (greek) "Εκκρεμεί νομικός έλεγχος" else "Awaiting legal review",
                         color = colors.tertiary, style = fonts.labelMedium)
                     ReviewPolicy.deadline(catalog, p)?.let {
                         Text(if (greek) it.noteEl else it.noteEn, style = fonts.labelLarge)
                     }
                     match.warnings.filterNot { it == result.freshnessWarning }.forEach { Notice(it) }
-                    val expandedLabel = if (greek) "Αναπτύχθηκε" else "Expanded"
-                    val collapsedLabel = if (greek) "Σε σύμπτυξη" else "Collapsed"
+                    val expandedLabel = if (greek) "Οι λεπτομέρειες εμφανίζονται" else "Expanded"
+                    val collapsedLabel = if (greek) "Οι λεπτομέρειες είναι κρυμμένες" else "Collapsed"
                     TextButton({ more = !more }, modifier = Modifier.semantics {
                         stateDescription = if (more) expandedLabel else collapsedLabel
                     }, contentPadding = PaddingValues(horizontal = 2.dp)) {
-                        Text(if (greek) "Όροι, αποδεικτικά και πηγές" else "Limits, evidence and sources", Modifier.weight(1f, fill = false))
+                        Text(if (greek) "Προϋποθέσεις, έγγραφα και πηγές" else "Requirements, documents and sources", Modifier.weight(1f, fill = false))
                         Icon(if (more) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
                     }
                     AnimatedVisibility(more) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (!information) (if (greek) p.exclusionsEl else p.exclusionsEn).forEach { Text(it, style = fonts.bodyMedium) }
-                            Text(if (greek) "Χρήσιμα στοιχεία" else "What to gather", style = fonts.titleSmall)
+                            Text(if (greek) "Τι θα σας χρειαστεί" else "What to gather", style = fonts.titleSmall)
                             (if (greek) p.evidenceChecklistEl else p.evidenceChecklistEn).forEach { Text("• $it", style = fonts.bodyMedium) }
                             References(p, catalog, greek)
                         }
                     }
-                    Primary(if (greek) "Νέος φάκελος" else "Create case") { create(match, state.query, facts) }
+                    Primary(if (greek) "Νέος φάκελος" else "Open a case") { create(match, state.query, facts) }
                     OutlinedButton({ openVerifiedUrl(context, authority.officialUrl, authority) }, Modifier.fillMaxWidth()) {
                         Text(authority.officialDomain, Modifier.weight(1f, fill = false))
                         Spacer(Modifier.width(8.dp))

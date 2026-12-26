@@ -15,17 +15,17 @@
   },
   {
     "id": "aaeapk_mykataggelies",
-    "name_el": "ΑΑΕΑ&ΠΚ — MyKataggelies",
-    "name_en": "Market Control & Consumer Protection (MyKataggelies)",
+    "name_el": "Καταγγελίες καταναλωτών · Γραμμή 1520",
+    "name_en": "Consumer complaints · 1520 helpline",
     "jurisdiction": "GR",
     "sector": "consumer",
-    "official_domain": "aaeapk.gr",
-    "official_url": "https://aaeapk.gr/",
+    "official_domain": "kataggelies.mindev.gov.gr",
+    "official_url": "https://kataggelies.mindev.gov.gr/",
     "official_email": null,
     "hotline": "1520",
     "requires_taxisnet": false,
     "allows_anonymous": true,
-    "verified_at": "2026-12-24"
+    "verified_at": "2026-12-26"
   },
   {
     "id": "ecc_greece",
@@ -43,8 +43,8 @@
   },
   {
     "id": "eett",
-    "name_el": "ΕΕΤΤ (Τηλεπικοινωνίες & Ταχυδρομεία)",
-    "name_en": "EETT (Telecommunications & Post Commission)",
+    "name_el": "Εθνική Επιτροπή Τηλεπικοινωνιών και Ταχυδρομείων (ΕΕΤΤ)",
+    "name_en": "Hellenic Telecommunications and Post Commission (EETT)",
     "jurisdiction": "GR",
     "sector": "telecom_postal",
     "official_domain": "eett.gr",
@@ -57,8 +57,8 @@
   },
   {
     "id": "raaey",
-    "name_el": "ΡΑΑΕΥ (Ενέργεια, Απόβλητα & Ύδατα)",
-    "name_en": "RAAEY (Energy, Waste & Water Regulatory Authority)",
+    "name_el": "Ρυθμιστική Αρχή Αποβλήτων, Ενέργειας και Υδάτων (ΡΑΑΕΥ)",
+    "name_en": "Regulatory Authority for Waste, Energy and Water (RAAEY)",
     "jurisdiction": "GR",
     "sector": "energy_water",
     "official_domain": "raaey.gr",
@@ -71,8 +71,8 @@
   },
   {
     "id": "dpa",
-    "name_el": "ΑΠΔΠΧ (Προστασία Προσωπικών Δεδομένων)",
-    "name_en": "HDPA (Hellenic Data Protection Authority)",
+    "name_el": "Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (ΑΠΔΠΧ)",
+    "name_en": "Hellenic Data Protection Authority (HDPA)",
     "jurisdiction": "GR",
     "sector": "privacy",
     "official_domain": "dpa.gr",
@@ -169,8 +169,8 @@
   },
   {
     "id": "efet",
-    "name_el": "ΕΦΕΤ (Ασφάλεια Τροφίμων)",
-    "name_en": "EFET (Hellenic Food Authority)",
+    "name_el": "Ενιαίος Φορέας Ελέγχου Τροφίμων (ΕΦΕΤ)",
+    "name_en": "Hellenic Food Authority (EFET)",
     "jurisdiction": "GR",
     "sector": "food_health",
     "official_domain": "efet.gr",
@@ -183,8 +183,8 @@
   },
   {
     "id": "hcaa",
-    "name_el": "ΥΠΑ (Δικαιώματα Επιβατών Αεροπορικών Μεταφορών)",
-    "name_en": "HCAA (Hellenic Civil Aviation Authority)",
+    "name_el": "Αρχή Πολιτικής Αεροπορίας (ΑΠΑ)",
+    "name_en": "Hellenic Civil Aviation Authority (HCAA)",
     "jurisdiction": "GR",
     "sector": "travel_transport",
     "official_domain": "hcaa.gov.gr",
@@ -197,8 +197,8 @@
   },
   {
     "id": "ydom_municipality",
-    "name_el": "Δήμος / ΥΔΟΜ / Περιφέρεια (μέσω gov.gr)",
-    "name_en": "Municipality / Building Authority (YDOM) / Region",
+    "name_el": "Δήμοι, Υπηρεσίες Δόμησης και Περιφέρειες",
+    "name_en": "Municipalities, building authorities and regions",
     "jurisdiction": "GR_LOCAL",
     "sector": "property_environment",
     "official_domain": "gov.gr",
@@ -211,8 +211,8 @@
   },
   {
     "id": "cybercrime_police",
-    "name_el": "Ελληνική Αστυνομία / Δίωξη Ηλεκτρονικού Εγκλήματος",
-    "name_en": "Hellenic Police / Cybercrime Division",
+    "name_el": "Ελληνική Αστυνομία · Διεύθυνση Δίωξης Κυβερνοεγκλήματος",
+    "name_en": "Hellenic Police · Cybercrime Division",
     "jurisdiction": "GR",
     "sector": "fraud_criminal",
     "official_domain": "astynomia.gr",
@@ -239,8 +239,8 @@
   },
   {
     "id": "emergency_112",
-    "name_el": "112 — Γραμμές Έκτακτης Ανάγκης",
-    "name_en": "112 — Emergency Services",
+    "name_el": "112 · Άμεση βοήθεια",
+    "name_en": "112 · Emergency services",
     "jurisdiction": "GR",
     "sector": "emergency",
     "official_domain": "gov.gr",
@@ -282,7 +282,7 @@
   {
     "id": "guide_bus",
     "name_el": "Η Ευρώπη σου · Λεωφορεία",
-    "name_en": "Your Europe · Coaches",
+    "name_en": "Your Europe · Bus and coach travel",
     "jurisdiction": "EU",
     "sector": "bus",
     "official_domain": "europa.eu",
@@ -296,7 +296,7 @@
   {
     "id": "guide_tour",
     "name_el": "Η Ευρώπη σου · Οργανωμένα ταξίδια",
-    "name_en": "Your Europe · Packages",
+    "name_en": "Your Europe · Package holidays",
     "jurisdiction": "EU",
     "sector": "tour",
     "official_domain": "europa.eu",
@@ -366,7 +366,7 @@
   {
     "id": "guide_debt",
     "name_el": "Γενική Γραμματεία Εμπορίου · Ενημέρωση οφειλετών",
-    "name_en": "General Secretariat of Commerce · Debt contacts",
+    "name_en": "General Secretariat of Commerce · Calls about debt",
     "jurisdiction": "GR",
     "sector": "debt",
     "official_domain": "kataggelies.mindev.gov.gr",

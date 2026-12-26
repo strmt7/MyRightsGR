@@ -13,6 +13,14 @@ Choose research and navigation methods as needed. Optional helpers never gate a 
 5. **No Self-Approved Legal Rules:** AI agents **never** change `review_status` from `"draft_needs_legal_review"` to `"reviewed"` without documented sign-off by a qualified Greek lawyer.
 6. **Truthful Verification:** Never claim a build, test, or device check passed unless it actually ran and exited 0.
 
+## Writing and testing each language
+
+Start a Greek journey with a real question someone in Greece might ask, such as “Μου ήρθε διπλός λογαριασμός. Πού να απευθυνθώ;” Write the English journey separately. Read both aloud, including the empty states, errors, spending decisions and the final handoff. Use plain words for actions and keep official names and citations where readers can check them. See the [Greek public service writing guides](https://guide.services.gov.gr/docs/library).
+
+The December pass covers 61 procedure pairs, 42 template pairs and 42 source notes. Recheck the [consumer complaint portal](https://kataggelies.mindev.gov.gr/), [air passenger complaint procedure](https://hcaa.gov.gr/el/diadikasia-ypobolis-kataggelias) and [cybercrime directorate](https://www.astynomia.gr/elliniki-astynomia/eidikes-ypiresies/diefthynsi-dioxis-kyvernoegklimatos/) when routes change. Stable internal identifiers may predate the current service name. Neither a source check nor a copy edit approves a legal rule.
+
+For each revision, test exact topic names and everyday descriptions in both languages. Compare the recipient, prerequisites, evidence, placeholders and consequences of each draft. Try a narrow screen at [200% font size](https://developer.android.com/about/versions/14/features#non-linear-font-scaling). Ask Greek and English readers to explain what happens next in their own words, including what has been sent and what remains on the phone. Record comprehension gaps separately from legal review.
+
 ## Implementation status on 26 December 2026
 
 This remains an alpha. No source, procedure, deadline, license or public filing channel has gained qualified legal approval through software testing.
