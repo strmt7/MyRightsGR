@@ -112,8 +112,8 @@ internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Se
         catalog.authorities.associateWith { GreekTextNormalizer.normalize(it.nameEl + " " + it.nameEn + " " + it.officialDomain) }
     }
     val shown = remember(filter, entries) {
-        val words = GreekTextNormalizer.normalize(filter).split(" ")
-        entries.filterValues { text -> words.all { it in text } }.keys.toList()
+        val words = GreekTextNormalizer.normalize(filter).split(' ')
+        entries.filterValues { text -> GreekTextNormalizer.matchesDirectory(text, words) }.keys.toList()
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {

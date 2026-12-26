@@ -87,8 +87,11 @@ internal class Intake {
     val searching get() = submitted == query
     val answers = mutableStateMapOf<String, String>()
 
+    private var answeredFor: String? = null
+
     fun choose(item: Sector) {
-        if (item != sector) answers.clear()
+        if (item != sector || answeredFor != query) answers.clear()
+        answeredFor = query
         sector = item
         stage = Stage.Details
     }
@@ -106,7 +109,6 @@ internal class Intake {
         for ((key, value) in answers) {
             if (value.isNotBlank() && (key != "event_date" || validDate(value))) put(key, value.trim())
         }
-        if (EmergencyDetector.isEmergency(query)) put("is_emergency", "true")
     }
 }
 
@@ -143,7 +145,7 @@ internal fun IntakeTab(
             Stage.Start -> Start(state, isGreek, urgent, onEmergency, catalog, engine, retriever)
             Stage.Details -> Details(state, isGreek, catalog, engine, back) {
                 focus.clearFocus()
-                if (urgent) onEmergency() else state.stage = Stage.Results
+                state.stage = Stage.Results
             }
             Stage.Results -> Results(state, isGreek, catalog, engine, retriever, back, onEmergency, onCreateCase)
         }
@@ -176,56 +178,55 @@ private fun Start(
                     else "Describe it or pick a category.")
             }
             item {
-                Composer(state, greek, urgent) {
+                if (urgent) {
+                    Box(Modifier.clickable(role = Role.Button, onClick = emergency).semantics { liveRegion = LiveRegionMode.Assertive }) {
+                        Notice(if (greek) "Σε άμεσο κίνδυνο καλέστε το 112. Δείτε τις γραμμές βοήθειας."
+                            else "In immediate danger, call 112. View emergency numbers.", true)
+                    }
+                }
+                Composer(state, greek) {
                     focus.clearFocus()
-                    if (urgent) emergency() else state.submitted = state.query
+                    state.submitted = state.query
                 }
             }
-            if (urgent) item {
-                Box(Modifier.clickable(role = Role.Button, onClick = emergency).semantics { liveRegion = LiveRegionMode.Assertive }) {
-                    Notice(if (greek) "Σε άμεσο κίνδυνο καλέστε το 112. Δείτε τις γραμμές βοήθειας."
-                        else "In immediate danger, call 112. View emergency numbers.", true)
-                }
-            } else {
-                item {
-                    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
-                        itemVerticalAlignment = Alignment.CenterVertically) {
-                        Text(if (greek) "Κατηγορίες" else "Categories",
-                            style = fonts.titleLarge, modifier = Modifier.semantics { heading() })
-                        TextButton({ state.expanded = !state.expanded }, contentPadding = PaddingValues(horizontal = 6.dp)) {
-                            Text(if (state.expanded) (if (greek) "Λιγότερες" else "Fewer")
-                                else if (greek) "Όλες (${sectors.size})" else "All (${sectors.size})", style = fonts.labelMedium)
-                            Icon(if (state.expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null, Modifier.size(20.dp))
-                        }
-                    }
-                    if (state.searching) Text(
-                        if (suggested.isEmpty()) (if (greek) "Δεν βρέθηκε αντιστοιχία. Επιλέξτε κατηγορία." else "No match. Choose a category.")
-                        else if (greek) "Πρώτα οι σχετικές κατηγορίες. Επιβεβαιώστε μία." else "Related categories first. Choose one to confirm.",
-                        color = colors.primary, style = fonts.bodyMedium, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-                }
-                items(ordered.chunked(count), key = { row -> row.first().key }) { row ->
-                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).animateItem(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        row.forEach { sector ->
-                            TopicTile(sector, greek, sector in suggested, Modifier.weight(1f).fillMaxHeight()) {
-                                focus.clearFocus()
-                                state.choose(sector)
-                            }
-                        }
-                        repeat(count - row.size) { Spacer(Modifier.weight(1f)) }
+            item {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                    itemVerticalAlignment = Alignment.CenterVertically) {
+                    Text(if (greek) "Κατηγορίες" else "Categories",
+                        style = fonts.titleLarge, modifier = Modifier.semantics { heading() })
+                    TextButton({ state.expanded = !state.expanded }, contentPadding = PaddingValues(horizontal = 6.dp)) {
+                        Text(if (state.expanded) (if (greek) "Λιγότερες" else "Fewer")
+                            else if (greek) "Όλες (${sectors.size})" else "All (${sectors.size})", style = fonts.labelMedium)
+                        Icon(if (state.expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null, Modifier.size(20.dp))
                     }
                 }
-                item {
-                    Text(if (greek) "Δοκιμαστικός κατάλογος · Εκκρεμεί νομικός έλεγχος"
-                        else "Preview catalog · Legal review pending", Modifier.padding(vertical = 8.dp),
-                        style = fonts.labelSmall, color = colors.onSurfaceVariant)
+                if (state.searching) Text(
+                    if (suggested.isEmpty()) (if (greek) "Δεν βρέθηκε αντιστοιχία. Επιλέξτε κατηγορία." else "No match. Choose a category.")
+                    else if (greek) "Πρώτα οι σχετικές κατηγορίες. Επιβεβαιώστε μία." else "Related categories first. Choose one to confirm.",
+                    color = colors.primary, style = fonts.bodyMedium, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            }
+            items(ordered.chunked(count), key = { row -> row.first().key }) { row ->
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).animateItem(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    row.forEach { sector ->
+                        TopicTile(sector, greek, sector in suggested, Modifier.weight(1f).fillMaxHeight()) {
+                            focus.clearFocus()
+                            state.choose(sector)
+                        }
+                    }
+                    repeat(count - row.size) { Spacer(Modifier.weight(1f)) }
                 }
+            }
+            item {
+                Text(if (greek) "Δοκιμαστικός κατάλογος · Εκκρεμεί νομικός έλεγχος"
+                    else "Preview catalog · Legal review pending", Modifier.padding(vertical = 8.dp),
+                    style = fonts.labelSmall, color = colors.onSurfaceVariant)
             }
         }
     }
 }
 
 @Composable
-private fun Composer(state: Intake, greek: Boolean, urgent: Boolean, submit: () -> Unit) {
+private fun Composer(state: Intake, greek: Boolean, submit: () -> Unit) {
     val hint = if (greek) "π.χ. Το δέμα μου έφτασε κατεστραμμένο…" else "e.g. My parcel arrived damaged…"
     val canSearch = state.query.isNotBlank()
     Surface(Modifier.fillMaxWidth().padding(top = 5.dp), color = colors.surface,
@@ -250,10 +251,10 @@ private fun Composer(state: Intake, greek: Boolean, urgent: Boolean, submit: () 
                     Modifier.weight(1f), color = colors.onSurfaceVariant, style = fonts.labelSmall)
                 FilledIconButton(submit, enabled = canSearch, modifier = Modifier.size(48.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(
-                        containerColor = if (urgent) colors.error else colors.primary,
+                        containerColor = colors.primary,
                         disabledContainerColor = colors.secondaryContainer, disabledContentColor = colors.secondary)) {
-                    Icon(if (urgent) Icons.Outlined.Call else Icons.AutoMirrored.Rounded.ArrowForward,
-                        if (urgent) "112" else if (greek) "Εύρεση κατηγορίας" else "Find a category")
+                    Icon(Icons.AutoMirrored.Rounded.ArrowForward,
+                        if (greek) "Εύρεση κατηγορίας" else "Find a category")
                 }
             }
         }

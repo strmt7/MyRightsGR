@@ -3,6 +3,8 @@ package gr.myrights.app.ui
 import gr.myrights.app.data.CatalogVerifier
 import gr.myrights.domain.CatalogPackage
 import gr.myrights.retrieval.LocalBm25Retriever
+import gr.myrights.retrieval.EmergencyDetector
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import gr.myrights.rules.RightsGraphEngine
 import java.io.File
 import org.junit.Assert.*
@@ -62,7 +64,11 @@ class IntakeTest {
             val row = case.jsonObject
             val id = row.getValue("id").jsonPrimitive.content
             val facts = row.getValue("confirmed_facts").jsonObject.mapValues { it.value.jsonPrimitive.content }
-            val scores = retriever.search(row.getValue("input_text").jsonPrimitive.content)
+            val text = row.getValue("input_text").jsonPrimitive.content
+            val scores = retriever.search(text)
+            if (row.getValue("expected_emergency").jsonPrimitive.boolean) {
+                assertTrue(id, EmergencyDetector.isEmergency(text))
+            }
             val actual = engine.route(facts, scores)
             val expected = row.getValue("expected_procedure_ids").jsonArray.map { it.jsonPrimitive.content }.toSet()
             val ids = actual.eligible.map { it.procedure.id }.toSet()
@@ -83,6 +89,28 @@ class IntakeTest {
                 assertTrue(id, route.citedSourceIds.isNotEmpty())
                 assertTrue(id, route.citedSourceIds.all { catalog.sourceById(it) != null })
             }
+        }
+    }
+
+    @Test fun changingDescriptionStartsFreshEvenForSameCategory() {
+        val state = Intake()
+        val sector = sectors.first { it.key == "energy" }
+        state.choose(sector)
+        state.answer("prior_company_contact", "true")
+        state.back()
+        state.choose(sector)
+        assertEquals("true", state.facts()["prior_company_contact"])
+        state.back()
+        state.description.setTextAndPlaceCursorAtEnd("κίνδυνος")
+        state.choose(sector)
+        assertEquals(mapOf("sector" to "energy"), state.facts())
+    }
+
+    @Test fun greeklishSearchIncludesNewTopics() {
+        val retriever = LocalBm25Retriever(catalog)
+        for ((query, key) in mapOf("ploio" to "ferry", "treno" to "rail", "leoforeio" to "bus",
+            "enoikio" to "lease", "nosokomeio" to "health", "eispraktiki" to "debt")) {
+            assertEquals(query, key, suggestions(retriever.search(query), catalog, engine).firstOrNull()?.key)
         }
     }
 }

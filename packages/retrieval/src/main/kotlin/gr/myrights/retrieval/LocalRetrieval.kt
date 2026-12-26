@@ -8,7 +8,7 @@ object GreekTextNormalizer {
     private val diacriticsRegex = Regex("\\p{InCombiningDiacriticalMarks}+")
     private val nonWordRegex = Regex("[^\\p{L}\\p{Nd}]+")
 
-    private val greeklishMap = listOf(
+    private val greeklishMap = mapOf(
         "kataggelia" to "καταγγελια",
         "katagelia" to "καταγγελια",
         "tilepikoinonies" to "τηλεπικοινωνιες",
@@ -52,10 +52,31 @@ object GreekTextNormalizer {
         "enstasi" to "ενσταση",
         "trofima" to "τροφιμα",
         "apati" to "απατη",
+        "ploio" to "πλοιο",
+        "karavi" to "καραβι",
+        "treno" to "τρενο",
+        "leoforeio" to "λεωφορειο",
+        "taksidi" to "ταξιδι",
+        "taxidiotiko" to "ταξιδιωτικο",
+        "enoikio" to "ενοικιο",
+        "enoikioy" to "ενοικιο",
+        "misthotirio" to "μισθωτηριο",
+        "nosokomeio" to "νοσοκομειο",
+        "asthenis" to "ασθενης",
+        "symvasi" to "συμβαση",
+        "eispraktiki" to "εισπρακτικη",
+        "ofeili" to "οφειλη",
+        "geografikos" to "γεωγραφικος",
+        "trapeziki" to "τραπεζικη",
         "kindynos" to "κινδυνος",
+        "kindinos" to "κινδυνος",
+        "kindinevo" to "κινδυνευω",
+        "kindynevo" to "κινδυνευω",
+        "fotia" to "φωτια",
+        "asthenoforo" to "ασθενοφορο",
         "epeigon" to "επειγον",
         "apeilei" to "απειλη"
-    )
+    ).mapValues { fold(it.value) }
 
     private val stopwords = setOf(
         "και", "το", "τη", "την", "του", "της", "των", "τα", "οι", "να", "με", "σε", "για", "απο",
@@ -63,35 +84,52 @@ object GreekTextNormalizer {
         "the", "and", "for", "with", "from", "that", "this", "have", "want", "my", "to", "in", "of", "on", "a", "an"
     )
 
-    fun normalize(input: String): String {
+    private fun fold(input: String): String {
         val decomposed = Normalizer.normalize(input, Normalizer.Form.NFD)
         val stripped = diacriticsRegex.replace(decomposed, "")
-        var lowered = stripped.lowercase().replace('ς', 'σ')
-        for ((lat, gr) in greeklishMap) {
-            if (lowered.contains(lat)) {
-                lowered = "$lowered $gr"
-            }
-        }
-        return nonWordRegex.replace(lowered, " ").trim()
+        return nonWordRegex.replace(stripped.lowercase().replace('ς', 'σ'), " ").trim()
     }
 
-    fun tokenize(input: String): List<String> =
-        normalize(input)
-            .split(" ")
-            .filter { it.length >= 2 && it !in stopwords }
+    // One expansion per whole word. Directory searches use alternatives within
+    // a word and require a match for every word in the query.
+    private val ignored = stopwords.mapTo(hashSetOf(), ::fold)
+    fun normalize(input: String): String = fold(input)
+
+    fun matchesDirectory(normalizedEntry: String, normalizedWords: List<String>): Boolean =
+        normalizedWords.all { word ->
+            word in normalizedEntry || greeklishMap[word]?.let { it in normalizedEntry } == true
+        }
+
+    fun tokenize(input: String): List<String> = buildList {
+        for (word in fold(input).split(' ')) {
+            if (word.length < 2 || word in ignored) continue
+            add(word)
+            greeklishMap[word]?.let { add(it) }
+        }
+    }
 }
 
 object EmergencyDetector {
-    private val emergencyTokens = setOf(
-        "112", "100", "166", "199", "επειγον", "επειγουσα", "κινδυνος", "αμεσος", "απειλη", "απειλουν",
-        "βια", "χτυπαει", "φωτια", "αιμορραγια", "ασθενοφορο", "αυτοκτονια", "ληστεια", "δηλητηριαση",
-        "emergency", "danger", "assault", "violence", "threat", "fire", "bleeding", "ambulance",
-        "suicide", "robbery", "poisoning", "kindynos", "epeigon", "apeilei", "fotia"
-    )
+    private val urgentWords = GreekTextNormalizer.tokenize(
+        "επείγον επείγουσα επείγοντα κίνδυνος κίνδυνο κινδυνεύω κινδυνεύει κινδυνεύουμε " +
+            "απειλή απειλεί απειλούν βία χτυπάει χτυπά φωτιά πυρκαγιά αιμορραγία αιμορραγώ " +
+            "ασθενοφόρο αυτοκτονία ληστεία δηλητηρίαση πνίγομαι πνίγεται " +
+            "emergency danger assault assaulting violence threat threatening fire bleeding ambulance " +
+            "suicide suicidal robbery poisoning drowning choking"
+    ).toSet()
+    private val helpNumbers = setOf("112", "100", "166", "199")
+    private val calls = setOf("call", "dial", "καλεσε", "καλεσω", "καλω", "παρε", "τηλεφωνησε")
 
+    // A warning is a prompt for the person, never a diagnosis or a confirmed fact.
     fun isEmergency(rawText: String): Boolean {
-        val tokens = GreekTextNormalizer.tokenize(rawText).toSet()
-        return tokens.any { it in emergencyTokens }
+        val words = GreekTextNormalizer.tokenize(rawText)
+        if (words.any { it in urgentWords }) return true
+        if (words.size == 1 && words.first() in helpNumbers) {
+            return rawText.none { Character.getType(it) == Character.CURRENCY_SYMBOL.toInt() }
+        }
+        return words.indices.any { i ->
+            words[i] in helpNumbers && (words.getOrNull(i - 1) in calls || words.getOrNull(i - 2) in calls)
+        }
     }
 }
 
