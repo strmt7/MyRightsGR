@@ -283,9 +283,6 @@ class VaultStore(private val context: Context) {
     fun isOnboardingAccepted(): Boolean = prefs.getBoolean("onboarding_accepted", false)
     fun setOnboardingAccepted(accepted: Boolean) = prefs.edit { putBoolean("onboarding_accepted", accepted) }
 
-    fun isFlagSecureEnabled(): Boolean = prefs.getBoolean("flag_secure_enabled", true)
-    fun setFlagSecureEnabled(enabled: Boolean) = prefs.edit { putBoolean("flag_secure_enabled", enabled) }
-
     fun isProCached(): Boolean = prefs.getBoolean("pro_unlocked_cache", false)
     fun setProCached(unlocked: Boolean) = prefs.edit { putBoolean("pro_unlocked_cache", unlocked) }
 

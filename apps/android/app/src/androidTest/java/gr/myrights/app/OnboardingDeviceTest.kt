@@ -1,6 +1,7 @@
 package gr.myrights.app
 
 import android.view.WindowManager
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -24,7 +25,7 @@ class OnboardingDeviceTest {
             assertTrue(device.wait(Until.hasObject(By.textContains("112")), 20_000))
             it.onActivity { activity ->
                 val blocked = activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0
-                assertTrue(blocked == app.vaultStore.isFlagSecureEnabled())
+                assertTrue(blocked)
             }
             device.wait(Until.findObject(By.text("112")), 10_000)!!.click()
             assertTrue(device.wait(Until.hasObject(By.text("Άμεση βοήθεια")), 10_000))
@@ -41,6 +42,20 @@ class OnboardingDeviceTest {
             device.wait(Until.findObject(By.text("Ρυθμίσεις")), 10_000)!!.click()
             assertTrue(device.wait(Until.hasObject(By.textContains("Google Play")), 12_000))
             assertTrue(app.vaultStore.isOnboardingAccepted())
+            // The accessibility class of a Compose switch varies across Android versions.
+            fun protection(checked: Boolean) = By.checkable(true).checked(checked)
+                .hasDescendant(By.text("Φραγή στιγμιότυπων οθόνης"))
+            requireNotNull(device.wait(Until.findObject(protection(true)), 8_000)).click()
+            assertTrue(device.wait(Until.hasObject(protection(false)), 8_000))
+            it.onActivity { activity ->
+                assertTrue(activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE == 0)
+            }
+            it.moveToState(Lifecycle.State.STARTED)
+            it.onActivity { activity ->
+                assertTrue(activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
+            }
+            it.moveToState(Lifecycle.State.RESUMED)
+            assertTrue(device.wait(Until.hasObject(protection(true)), 8_000))
             device.wait(Until.findObject(By.text("Δικαιώματα Pro")), 10_000)!!.click()
             assertTrue(device.wait(Until.hasObject(By.text("Τι περιλαμβάνει το Pro")), 10_000))
             device.pressBack()

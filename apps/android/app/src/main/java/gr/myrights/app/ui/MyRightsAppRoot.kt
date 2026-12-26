@@ -43,6 +43,7 @@ internal class Session : ViewModel() {
 fun MyRightsAppRoot(
     app: MyRightsApplication,
     activity: MainActivity,
+    flagSecure: Boolean,
     onFlagSecureChanged: (Boolean) -> Unit,
     onLanguageChanged: (String) -> Unit
 ) {
@@ -171,6 +172,7 @@ fun MyRightsAppRoot(
                 catalog = catalog,
                 isGreek = isGreek,
                 isPro = billingState.isProUnlocked,
+                flagSecure = flagSecure,
                 onFlagSecureChanged = onFlagSecureChanged,
                 onLanguageChanged = onLanguageChanged,
                 onOpenPro = { showProSheet = true },

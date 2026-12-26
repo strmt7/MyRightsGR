@@ -6,7 +6,7 @@ The palette combines deep teal, sea glass and soft white. The shield uses local 
 
 ## Focused review passes
 
-These checks span design iterations. They are separate from physical accessibility certification and real Play testing. All app cases and descriptions used in the review were synthetic. Screenshots were enabled through Settings on a disposable emulator for visual inspection.
+These checks span design iterations. They are separate from physical accessibility certification and real Play testing. All app cases and descriptions used in the review were synthetic. Screenshots were enabled through Settings on a disposable emulator for visual inspection. Enable capture only after choosing the language. Leaving the app or recreating the activity restores protection.
 
 | Pass | Surface or action | Observation or change |
 | --- | --- | --- |
@@ -61,6 +61,7 @@ These checks span design iterations. They are separate from physical accessibili
 | 49 | Dates and case history | Accept day-first dates in new entries. Keep calendar dates stable across time zones and show timestamps on the local day. Older ISO dates remain readable. |
 | 50 | Switching languages after a restart | On the optimized APK, created a Greek energy case, entered a synthetic name, marked two of three items, saved and stopped the process. Reopened in English and checked the same name, progress and two selections with English labels. |
 | 51 | Back with the keyboard open | On API 26, the first system Back dismissed the keyboard. The next Back offered to discard changes. The repeatable test uses the toolbar arrow and checks the selection before leaving and again after choosing Keep editing. |
+| 52 | Temporary screen capture | After an abrupt emulator shutdown, a saved preference disagreed with the last observed window flag. Removed persistent opt-out. Check the switch and window before, during and after pausing the activity. |
 
 ## How to repeat
 

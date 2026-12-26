@@ -228,11 +228,10 @@ internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Se
 @Composable
 internal fun SettingsTab(
     app: MyRightsApplication, catalog: CatalogPackage, isGreek: Boolean, isPro: Boolean,
-    onFlagSecureChanged: (Boolean) -> Unit, onLanguageChanged: (String) -> Unit, onOpenPro: () -> Unit,
+    flagSecure: Boolean, onFlagSecureChanged: (Boolean) -> Unit, onLanguageChanged: (String) -> Unit, onOpenPro: () -> Unit,
     onCatalogUpdated: (CatalogPackage) -> Unit, onRestore: (List<CaseRecord>) -> Unit, onDeleteAllData: () -> Unit
 ) {
     val context = LocalContext.current
-    var flagSecure by remember { mutableStateOf(app.vaultStore.isFlagSecureEnabled()) }
     var showLicenses by remember { mutableStateOf(false) }
     var confirmErase by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
@@ -249,15 +248,17 @@ internal fun SettingsTab(
             }
             HorizontalDivider()
             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                .toggleable(value = flagSecure, role = Role.Switch) {
-                    flagSecure = it
-                    onFlagSecureChanged(it)
-                }, verticalAlignment = Alignment.CenterVertically,
+                .toggleable(value = flagSecure, role = Role.Switch, onValueChange = onFlagSecureChanged), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (!needsTextSpace) Token(Icons.Outlined.VisibilityOff)
                 Text(if (isGreek) "Φραγή στιγμιότυπων οθόνης" else "Block screenshots", Modifier.weight(1f), style = fonts.titleSmall)
                 Switch(flagSecure, onCheckedChange = null)
             }
+            Text(
+                if (isGreek) "Αν απενεργοποιήσετε τη φραγή, θα επανέλθει μόλις φύγετε από την εφαρμογή."
+                else "If you turn this off, screenshots will be blocked again when you leave the app.",
+                style = fonts.bodyMedium, color = colors.onSurfaceVariant,
+            )
         }
         Panel {
             Text(if (isGreek) "Αντίγραφα ασφαλείας" else "Backups", style = fonts.titleMedium)
