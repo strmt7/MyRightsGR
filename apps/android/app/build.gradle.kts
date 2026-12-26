@@ -13,6 +13,7 @@ android {
 
     defaultConfig {
         applicationId = "gr.myrights.app"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
@@ -90,6 +91,9 @@ dependencies {
     implementation(libs.play.billing.ktx)
 
     testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.automator)
 }
 
 // Lock the runtime graph used to produce the distributable app, including transitive modules.

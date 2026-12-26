@@ -46,7 +46,7 @@ fun CaseDetailDialog(
     isGreek: Boolean,
     isPro: Boolean,
     onDismiss: () -> Unit,
-    onUpdateCase: (CaseRecord) -> Unit,
+    onUpdateCase: (CaseRecord) -> Boolean,
     onDeleteCase: (String) -> Unit,
     onOpenProUpgrade: () -> Unit
 ) {
@@ -110,7 +110,7 @@ fun CaseDetailDialog(
                     ),
                     updatedAtIso = Instant.now().toString()
                 )
-                onUpdateCase(updated)
+                if (!onUpdateCase(updated)) return@onSuccess
             }.onFailure {
                 Toast.makeText(context, it.message ?: "Import failed", Toast.LENGTH_SHORT).show()
             }
@@ -353,7 +353,7 @@ fun CaseDetailDialog(
                                 ),
                                 updatedAtIso = Instant.now().toString()
                             )
-                            onUpdateCase(updated)
+                            if (onUpdateCase(updated)) protocolInput = ""
                         },
                         enabled = protocolInput.isNotBlank()
                     ) { Text(if (isGreek) "Επιβεβαίωση" else "Confirm") }
@@ -363,7 +363,7 @@ fun CaseDetailDialog(
                             state = CaseState.UNKNOWN,
                             updatedAtIso = Instant.now().toString()
                         )
-                        onUpdateCase(updated)
+                        if (onUpdateCase(updated)) consentChecked = false
                     }) { Text("UNKNOWN") }
                 }
 
@@ -442,13 +442,14 @@ fun CaseDetailDialog(
                                     catalogVersion = catalog.catalogVersion,
                                     state = CaseState.HANDOFF
                                 )
-                                onUpdateCase(
+                                val saved = onUpdateCase(
                                     caseRecord.copy(
                                         state = CaseState.HANDOFF,
                                         submissions = caseRecord.submissions + sub,
                                         updatedAtIso = Instant.now().toString()
                                     )
                                 )
+                                if (!saved) return@Button
                                 val intent = if (decision.channelType == "email_handoff") {
                                     Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${Uri.encode(recipientInput)}")).apply {
                                         putExtra(Intent.EXTRA_SUBJECT, caseRecord.title)
@@ -489,13 +490,13 @@ fun CaseDetailDialog(
                 onDismiss = { redactTarget = null },
                 onSaveCopy = { boxes ->
                     app.vaultStore.saveRedactedCopy(target, bmp, boxes).onSuccess { redacted ->
-                        onUpdateCase(
+                        val saved = onUpdateCase(
                             caseRecord.copy(
                                 evidence = caseRecord.evidence + redacted,
                                 updatedAtIso = Instant.now().toString()
                             )
                         )
-                        redactTarget = null
+                        if (saved) redactTarget = null
                     }.onFailure {
                         Toast.makeText(context, it.message ?: "Redaction failed", Toast.LENGTH_SHORT).show()
                     }

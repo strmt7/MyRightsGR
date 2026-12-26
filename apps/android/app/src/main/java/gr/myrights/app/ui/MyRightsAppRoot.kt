@@ -83,7 +83,17 @@ fun MyRightsAppRoot(
     val isGreek = currentLocale != "en"
 
     var catalog by remember { mutableStateOf(app.catalogRepository.loadActiveCatalog()) }
-    var cases by remember { mutableStateOf(app.vaultStore.loadCases()) }
+    var attempt by remember { mutableIntStateOf(0) }
+    val loaded = remember(attempt) { runCatching { app.vaultStore.loadCases() } }
+    if (loaded.isFailure) {
+        Column(Modifier.safeDrawingPadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(if (isGreek) "Ο φάκελος δεν διαβάζεται. Τα δεδομένα δεν αντικαταστάθηκαν." else "Cannot read the vault. Stored data has been preserved.")
+            Text(if (isGreek) "Σε άμεσο κίνδυνο καλέστε 112." else "In immediate danger call 112.")
+            Button(onClick = { attempt++ }) { Text(if (isGreek) "Νέα προσπάθεια" else "Retry") }
+        }
+        return
+    }
+    var cases by remember { mutableStateOf(loaded.getOrThrow()) }
     val billingState by app.billingManager.state.collectAsState()
     var selectedTab by remember { mutableIntStateOf(0) }
     var showOnboarding by remember { mutableStateOf(!app.vaultStore.isOnboardingAccepted()) }
@@ -94,9 +104,15 @@ fun MyRightsAppRoot(
     val engine = remember(catalog) { RightsGraphEngine(catalog) }
     val retriever = remember(catalog) { LocalBm25Retriever(catalog) }
 
-    fun persistCases(updated: List<CaseRecord>) {
-        cases = updated
-        app.vaultStore.saveCases(updated)
+    fun persistCases(updated: List<CaseRecord>): Boolean {
+        return try {
+            app.vaultStore.saveCases(updated)
+            cases = updated
+            true
+        } catch (_: Exception) {
+            Toast.makeText(context, if (isGreek) "Αποτυχία αποθήκευσης" else "Could not save changes", Toast.LENGTH_LONG).show()
+            false
+        }
     }
 
     Scaffold(
@@ -219,7 +235,7 @@ fun MyRightsAppRoot(
                             createdAtIso = now,
                             updatedAtIso = now
                         )
-                        persistCases(listOf(newCase) + cases)
+                        if (!persistCases(listOf(newCase) + cases)) return@IntakeTab
                         selectedTab = 1
                         selectedCase = newCase
                     }
@@ -244,9 +260,15 @@ fun MyRightsAppRoot(
                     onFlagSecureChanged = onFlagSecureChanged,
                     onLanguageChanged = onLanguageChanged,
                     onOpenPro = { showProSheet = true },
-                    onCatalogUpdated = { catalog = it },
+                    onRestore = { cases = it; selectedTab = 1 },
                     onDeleteAllData = {
-                        app.vaultStore.deleteAllLocalData()
+                        if (runCatching { app.vaultStore.deleteAllLocalData() }.isFailure) {
+                            Toast.makeText(context, if (isGreek) "Ατελής διαγραφή" else "Deletion incomplete", Toast.LENGTH_LONG).show()
+                            activity.recreate()
+                            return@SettingsTab
+                        }
+                        onFlagSecureChanged(true)
+                        selectedTab = 0
                         cases = emptyList()
                         showOnboarding = true
                         Toast.makeText(
@@ -271,12 +293,15 @@ fun MyRightsAppRoot(
             isPro = billingState.isProUnlocked,
             onDismiss = { selectedCase = null },
             onUpdateCase = { updated ->
-                persistCases(cases.map { if (it.id == updated.id) updated else it })
-                selectedCase = updated
+                persistCases(cases.map { if (it.id == updated.id) updated else it }).also { saved ->
+                    if (saved) selectedCase = updated
+                }
             },
             onDeleteCase = { id ->
-                persistCases(cases.filterNot { it.id == id })
-                selectedCase = null
+                if (persistCases(cases.filterNot { it.id == id })) {
+                    androidx.work.WorkManager.getInstance(context).cancelUniqueWork("deadline_$id")
+                    selectedCase = null
+                }
             },
             onOpenProUpgrade = { showProSheet = true }
         )
@@ -288,7 +313,7 @@ fun MyRightsAppRoot(
             onDismissRequest = {},
             title = { Text(if (isGreek) "Καλώς ήρθατε στα Δικαιώματα" else "Welcome to MyRightsGR") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         if (isGreek) "Ιδιωτικό εργαλείο ενημέρωσης & οργάνωσης υποθέσεων για την Ελλάδα. Δεν αποτελεί δικηγόρο, νομική συμβουλή ή κρατική υπηρεσία."
                         else "Private informational & case-management tool for Greece. Not a law firm, not legal advice, and not a government service.",
@@ -370,7 +395,7 @@ fun MyRightsAppRoot(
                             "✓ Copy-safe image redaction tool\n" +
                             "✓ Formatted PDF dossier export (EU AI Act Art. 50 tagged)\n" +
                             "✓ On-device verified deadline reminders (WorkManager)\n" +
-                            "✓ Encrypted local backup export",
+                            "✓ Encrypted local backup and restore",
                         style = MaterialTheme.typography.bodySmall
                     )
                     Text(
@@ -832,25 +857,13 @@ private fun SettingsTab(
     onFlagSecureChanged: (Boolean) -> Unit,
     onLanguageChanged: (String) -> Unit,
     onOpenPro: () -> Unit,
-    onCatalogUpdated: (CatalogPackage) -> Unit,
+    onRestore: (List<CaseRecord>) -> Unit,
     onDeleteAllData: () -> Unit
 ) {
     val context = LocalContext.current
     var flagSecure by remember { mutableStateOf(app.vaultStore.isFlagSecureEnabled()) }
     var showLicenses by remember { mutableStateOf(false) }
     var confirmErase by remember { mutableStateOf(false) }
-
-    val catalogExport = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-        if (uri != null) {
-            runCatching {
-                val bytes = app.vaultStore.exportEncryptedBackup()
-                context.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
-                Toast.makeText(context, if (isGreek) "Κρυπτογραφημένο backup αποθηκεύτηκε" else "Encrypted backup saved", Toast.LENGTH_SHORT).show()
-            }.onFailure {
-                Toast.makeText(context, it.message ?: "Backup error", Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
@@ -890,21 +903,13 @@ private fun SettingsTab(
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(if (isGreek) "Ασφάλεια & Ιδιωτικότητα" else "Security & Privacy", fontWeight = FontWeight.Bold)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (isGreek) "Φραγή στιγμιότυπων (FLAG_SECURE)" else "Block screenshots (FLAG_SECURE)", style = MaterialTheme.typography.bodySmall)
+                    Text(if (isGreek) "Φραγή στιγμιότυπων" else "Block screenshots", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                     Switch(checked = flagSecure, onCheckedChange = {
                         flagSecure = it
                         onFlagSecureChanged(it)
                     })
                 }
-                OutlinedButton(
-                    onClick = {
-                        if (isPro) catalogExport.launch("myrightsgr_backup_${System.currentTimeMillis()}.enc")
-                        else onOpenPro()
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(if (isGreek) "Εξαγωγή Κρυπτογραφημένου Backup (PRO)" else "Export Encrypted Backup (PRO)")
-                }
+                BackupControls(app.vaultStore, isGreek, isPro, onOpenPro, onRestore)
                 OutlinedButton(
                     onClick = { confirmErase = true },
                     modifier = Modifier.fillMaxWidth(),

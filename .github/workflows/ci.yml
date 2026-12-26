@@ -51,7 +51,7 @@ jobs:
               "$ANDROID_HOME/cmdline-tools/latest/bin/android" --no-metrics sdk install "$pkg"
             done
           else
-            sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0"
           fi
       - name: Run Kotlin and Android checks
-        run: ./gradlew :packages:domain:test :packages:rules:test :packages:retrieval:test :packages:adapters:test :packages:inference:test :apps:android:app:testDebugUnitTest :apps:android:app:assembleDebug --no-daemon
+        run: ./gradlew :packages:domain:test :packages:rules:test :packages:retrieval:test :packages:adapters:test :packages:inference:test :apps:android:app:testDebugUnitTest :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest --no-daemon

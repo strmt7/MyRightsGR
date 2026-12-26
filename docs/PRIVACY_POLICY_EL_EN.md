@@ -51,3 +51,9 @@ Because we store zero personal data on remote servers, you exercise rights direc
 - **Export:** Create an encrypted local backup (Pro).
 - **Erasure (Art. 17):** Tap *Delete All Local Data* to permanently destroy local cases and attachments.
 - **Supervisory authority:** Hellenic Data Protection Authority — `https://www.dpa.gr/`.
+
+## Φορητά αντίγραφα ασφαλείας / Portable backups
+
+Η εξαγωγή Pro περιλαμβάνει τους φακέλους, τα πρωτότυπα συνημμένα και τα αντίγραφά τους. Επιλέξτε τοπικό αρχείο και φυλάξτε τη φράση πρόσβασης χωριστά. Η διαγραφή δεδομένων στην εφαρμογή δεν διαγράφει τα εξαγόμενα αρχεία. Δεν υπάρχει ανάκτηση φράσης. Η επαναφορά ακυρώνεται αν βρεθούν διπλότυπα.
+
+Pro backups include case records, original evidence and redacted copies. Select a local file and store the passphrase separately. Erasing app data leaves user exports intact. Lost passphrases cannot be recovered. Restore rejects duplicate cases or evidence and does not schedule reminders. The app cannot restore an older, device-bound alpha export. Export again from the original installation before moving devices.

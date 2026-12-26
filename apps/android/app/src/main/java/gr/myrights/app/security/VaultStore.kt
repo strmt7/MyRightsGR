@@ -18,6 +18,11 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.InputStream
+import java.io.OutputStream
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.security.KeyStore
 import java.security.MessageDigest
 import java.time.Instant
 import java.util.UUID
@@ -37,7 +42,10 @@ class VaultStore(private val context: Context) {
     private val prefs = context.getSharedPreferences("myrights_prefs", Context.MODE_PRIVATE)
     private val associatedData = "myrightsgr-vault-v1".toByteArray(Charsets.UTF_8)
 
-    private val aead: Aead by lazy {
+    private var key = newKey()
+    private val aead: Aead get() = key.value
+
+    private fun newKey() = lazy {
         AeadConfig.register()
         val keysetHandle = AndroidKeysetManager.Builder()
             .withSharedPref(context, "myrights_keyset", "myrights_keyset_prefs")
@@ -48,27 +56,48 @@ class VaultStore(private val context: Context) {
         keysetHandle.getPrimitive(RegistryConfiguration.get(), Aead::class.java)
     }
 
+    @Synchronized
     fun loadCases(): List<CaseRecord> {
         if (!vaultFile.exists()) return emptyList()
-        return runCatching {
-            val plaintext = aead.decrypt(vaultFile.readBytes(), associatedData)
-            json.decodeFromString<List<CaseRecord>>(plaintext.toString(Charsets.UTF_8))
-        }.getOrDefault(emptyList())
+        val plaintext = aead.decrypt(vaultFile.readBytes(), associatedData)
+        return json.decodeFromString<List<CaseRecord>>(plaintext.decodeToString())
     }
 
+    @Synchronized
     fun saveCases(cases: List<CaseRecord>) {
-        val raw = json.encodeToString(cases).toByteArray(Charsets.UTF_8)
-        val encrypted = aead.encrypt(raw, associatedData)
-        val tmp = File(context.filesDir, "cases_vault.enc.tmp")
-        tmp.writeBytes(encrypted)
-        if (!tmp.renameTo(vaultFile)) {
-            tmp.copyTo(vaultFile, overwrite = true)
+        val previous = loadCases()
+        val encrypted = aead.encrypt(json.encodeToString(cases).encodeToByteArray(), associatedData)
+        val tmp = File.createTempFile("cases_", ".tmp", context.filesDir)
+        try {
+            tmp.outputStream().use { it.write(encrypted); it.fd.sync() }
+            Files.move(tmp.toPath(), vaultFile.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+        } finally {
             tmp.delete()
+        }
+        val kept = cases.flatMap { it.evidence }.mapTo(mutableSetOf()) { it.encryptedFileName }
+        previous.flatMap { it.evidence }.filter { it.encryptedFileName !in kept }.forEach {
+            if (isLocalName(it.encryptedFileName)) File(evidenceDir, it.encryptedFileName).delete()
         }
     }
 
+    private fun isLocalName(name: String) = name.matches(Regex("[a-f0-9-]{36}[.]enc"))
+
+    private fun InputStream.readItem(): ByteArray {
+        val output = ByteArrayOutputStream()
+        val buffer = ByteArray(8192)
+        while (true) {
+            val count = read(buffer)
+            if (count < 0) break
+            require(count > 0 && output.size() + count <= PortableBackup.MAX_ITEM)
+            output.write(buffer, 0, count)
+        }
+        require(output.size() > 0)
+        return output.toByteArray()
+    }
+
+    @Synchronized
     fun importEvidence(uri: Uri, displayName: String, mimeType: String): Result<EvidenceItem> = runCatching {
-        val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+        val bytes = context.contentResolver.openInputStream(uri)?.use { it.readItem() }
             ?: error("Could not read selected file.")
         val sha = sha256Hex(bytes)
         val fileName = "${UUID.randomUUID()}.enc"
@@ -86,6 +115,7 @@ class VaultStore(private val context: Context) {
     }
 
     fun readEvidenceBytes(item: EvidenceItem): ByteArray? = runCatching {
+        require(isLocalName(item.encryptedFileName))
         val file = File(evidenceDir, item.encryptedFileName)
         if (!file.exists()) return@runCatching null
         aead.decrypt(file.readBytes(), item.sha256.toByteArray(Charsets.UTF_8))
@@ -100,6 +130,9 @@ class VaultStore(private val context: Context) {
         sourceBitmap: Bitmap,
         normalizedBoxes: List<RectF>
     ): Result<EvidenceItem> = runCatching {
+        require(normalizedBoxes.isNotEmpty() && normalizedBoxes.all {
+            it.left >= 0 && it.top >= 0 && it.right <= 1 && it.bottom <= 1 && it.width() > 0 && it.height() > 0
+        })
         val copy = sourceBitmap.copy(Bitmap.Config.ARGB_8888, true)
         val canvas = Canvas(copy)
         val paint = Paint().apply {
@@ -117,7 +150,8 @@ class VaultStore(private val context: Context) {
             canvas.drawRect(rect, paint)
         }
         val baos = ByteArrayOutputStream()
-        copy.compress(Bitmap.CompressFormat.PNG, 100, baos)
+        check(copy.compress(Bitmap.CompressFormat.PNG, 100, baos))
+        require(baos.size() <= PortableBackup.MAX_ITEM)
         val bytes = baos.toByteArray()
         val sha = sha256Hex(bytes)
         val fileName = "${UUID.randomUUID()}.enc"
@@ -136,18 +170,48 @@ class VaultStore(private val context: Context) {
         )
     }
 
-    /**
-     * Exports all cases as an encrypted binary envelope (user-selected SAF target).
-     */
-    fun exportEncryptedBackup(): ByteArray {
-        val raw = json.encodeToString(loadCases()).toByteArray(Charsets.UTF_8)
-        return aead.encrypt(raw, "myrightsgr-backup-v1".toByteArray(Charsets.UTF_8))
+    @Synchronized
+    fun exportBackup(output: OutputStream, password: CharArray) {
+        PortableBackup.write(output, password, loadCases()) { requireNotNull(readEvidenceBytes(it)) }
     }
 
+    @Synchronized
+    fun restoreBackup(input: InputStream, password: CharArray): List<CaseRecord> {
+        val current = loadCases()
+        val staged = mutableListOf<File>()
+        try {
+            val restored = PortableBackup.read(input, password) { item, bytes ->
+                val file = File(evidenceDir, "${UUID.randomUUID()}.enc")
+                staged.add(file)
+                val encrypted = aead.encrypt(bytes, item.sha256.encodeToByteArray())
+                file.outputStream().use { it.write(encrypted); it.fd.sync() }
+                file.name
+            }
+            val existing = current.mapTo(mutableSetOf()) { it.id }
+            val existingEvidence = current.flatMap { it.evidence }.mapTo(mutableSetOf()) { it.id }
+            require(restored.none { it.id in existing || it.evidence.any { e -> e.id in existingEvidence } })
+            val merged = restored + current
+            saveCases(merged)
+            staged.clear()
+            return merged
+        } finally {
+            staged.forEach { it.delete() }
+        }
+    }
+
+    @Synchronized
     fun deleteAllLocalData() {
-        vaultFile.delete()
-        evidenceDir.listFiles()?.forEach { it.delete() }
-        prefs.edit().remove("onboarding_accepted").apply()
+        check(!vaultFile.exists() || vaultFile.delete())
+        evidenceDir.listFiles()?.forEach { check(it.delete()) }
+        context.filesDir.listFiles()?.filter { it.name.startsWith("cases_") && it.name.endsWith(".tmp") }
+            ?.forEach { check(it.delete()) }
+        File(context.cacheDir, "exports").listFiles()?.filter { it.isFile }?.forEach { check(it.delete()) }
+        check(prefs.edit().clear().commit())
+        check(context.getSharedPreferences("myrights_keyset_prefs", Context.MODE_PRIVATE).edit().clear().commit())
+        key = newKey()
+        KeyStore.getInstance("AndroidKeyStore").apply { load(null); deleteEntry("myrights_master_key") }
+        androidx.work.WorkManager.getInstance(context).cancelAllWork()
+        context.getSystemService(android.app.NotificationManager::class.java).cancelAll()
     }
 
     fun isOnboardingAccepted(): Boolean = prefs.getBoolean("onboarding_accepted", false)
