@@ -57,7 +57,8 @@ internal fun CaseDetailDialog(
         procedure != null && procedure.reviewStatus == "reviewed" && procedure.sourceIds.isNotEmpty() &&
         procedure.sourceIds.all { catalog.sourceById(it)?.reviewStatus == "reviewed" } &&
         authority != null && procedure.authorityId == authority.id && CatalogFreshnessGuard.isFresh(catalog)
-    val template = procedure?.templateId?.takeIf { reviewed }?.let { catalog.templateById(it) }
+    val canHandOff = reviewed && procedure.channel.channelType != "information_only"
+    val template = procedure?.templateId?.takeIf { canHandOff }?.let { catalog.templateById(it) }
     var confirmDelete by remember { mutableStateOf(false) }
     val engine = remember { DeterministicFallbackEngine() }
 
@@ -292,7 +293,7 @@ internal fun CaseDetailDialog(
                     }
                 }
 
-                if (reviewed && caseRecord.state != CaseState.CLOSED) {
+                if (canHandOff && caseRecord.state != CaseState.CLOSED) {
                     HorizontalDivider()
 
                     // Explicit Handoff Consent Gate
@@ -311,7 +312,7 @@ internal fun CaseDetailDialog(
                     Button(
                         onClick = { showConsentPreview = true },
                         modifier = Modifier.fillMaxWidth(),
-                        enabled = reviewed && recipientInput.isNotBlank() && !caseRecord.awaitingReconciliation &&
+                        enabled = canHandOff && recipientInput.isNotBlank() && !caseRecord.awaitingReconciliation &&
                             caseRecord.state in setOf(CaseState.DRAFT, CaseState.READY, CaseState.FAILED, CaseState.APPROVED)
                     ) {
                         Text(if (isGreek) "Προεπισκόπηση & Επιβεβαίωση Μετάβασης" else "Preview & Confirm Handoff")
@@ -431,7 +432,7 @@ internal fun CaseDetailDialog(
     )
 
     // Explicit SHA-256 Consent Preview Dialog
-    if (showConsentPreview && reviewed) {
+    if (showConsentPreview && canHandOff) {
         // Browser and mail handoff launchers do not transmit files.
         val hashes = emptyList<String>()
         val previewHash = ConsentToken.computePayloadHash(recipientInput, draftText, hashes, catalog.catalogVersion)

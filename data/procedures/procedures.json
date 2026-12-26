@@ -84,10 +84,10 @@
     "category": "consumer",
     "remedy_type": "individual_redress",
     "territorial_scope": "GR_EU",
-    "title_el": "Δικαίωμα Υπαναχώρησης 14 Ημερών (Εξ αποστάσεως)",
-    "title_en": "14-Day Right of Withdrawal (Distance / Online Contracts)",
-    "summary_el": "Για ηλεκτρονικές ή εξ αποστάσεως αγορές, ο καταναλωτής μπορεί κατά κανόνα να υπαναχωρήσει αναιτιολόγητα εντός 14 ημερολογιακών ημερών από την παραλαβή, με συγκεκριμένες νόμιμες εξαιρέσεις (π.χ. ψηφιακό περιεχόμενο με ρητή παραίτηση, εξατομικευμένα αγαθά).",
-    "summary_en": "For online or distance purchases, consumers generally have 14 calendar days from delivery to withdraw without giving a reason, subject to statutory exceptions (e.g., digital content with prior express waiver, bespoke goods).",
+    "title_el": "Υπαναχώρηση από αγορά",
+    "title_en": "Withdrawal from a purchase",
+    "summary_el": "Ελέγξτε τον τρόπο σύναψης της σύμβασης, τις ημερομηνίες παραλαβής και τις εξαιρέσεις πριν ζητήσετε υπαναχώρηση.",
+    "summary_en": "Check how the contract was made, delivery dates and exclusions before requesting withdrawal.",
     "keywords": ["υπαναχωρηση", "14 μερες", "online", "eshop", "επιστροφη χρηματων", "ακυρωση παραγγελιας", "εξ αποστασεως", "withdrawal", "14 days", "distance", "cancel order", "cooling off", "ypanaxorisi", "epanaxorisi", "eshop"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "consumer", "critical": true },
@@ -140,10 +140,10 @@
     "category": "consumer",
     "remedy_type": "individual_redress",
     "territorial_scope": "GR_EU",
-    "title_el": "Νόμιμη Εγγύηση 2 Ετών (Ελαττωματικό Προϊόν)",
-    "title_en": "2-Year Legal Guarantee (Defective Product)",
-    "summary_el": "Ο πωλητής ευθύνεται για έλλειψη ανταπόκρισης/ελάττωμα που υπάρχει κατά την παράδοση και εμφανίζεται εντός 2 ετών (επισκευή, αντικατάσταση, μείωση τιμής ή υπαναχώρηση).",
-    "summary_en": "The seller is liable for lack of conformity/defects appearing within 2 years of delivery (repair, replacement, price reduction, or termination/refund).",
+    "title_el": "Νόμιμη εγγύηση προϊόντος",
+    "title_en": "Legal guarantee for goods",
+    "summary_el": "Περιγράψτε στον πωλητή τη διαφορά από τα συμφωνημένα και ζητήστε γραπτή απάντηση για τις διαθέσιμες λύσεις.",
+    "summary_en": "Describe how the item differs from what was agreed and ask the seller for a written response on possible remedies.",
     "keywords": ["ελαττωματικο", "χαλασε", "εγγυηση", "2 χρονια", "επισκευη", "αντικατασταση", "warranty", "defective", "broken", "repair", "replacement", "guarantee", "elattomatiko", "eggyisi", "xalase"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "consumer", "critical": true },
@@ -152,8 +152,8 @@
     ],
     "exclusions_el": ["Δεν καλύπτει ζημιές από κακή χρήση ή φυσιολογική φθορά.", "Απευθύνεται στον πωλητή, όχι υποχρεωτικά μόνο στον κατασκευαστή."],
     "exclusions_en": ["Does not cover misuse or normal wear.", "Legal guarantee applies against the seller, independent of commercial warranties."],
-    "warnings_el": ["Για μεταχειρισμένα αγαθά ενδέχεται να συμφωνηθεί συντομότερη προθεσμία (όχι κάτω του 1 έτους)."],
-    "warnings_en": ["For second-hand goods, a shorter period (at least 1 year) may be agreed."],
+    "warnings_el": ["Για μεταχειρισμένο προϊόν ελέγξτε χωριστά τους όρους και την ισχύουσα νομοθεσία."],
+    "warnings_en": ["For used goods check the terms and applicable law separately."],
     "evidence_checklist_el": ["Απόδειξη / τιμολόγιο αγοράς", "Φωτογραφίες ή βίντεο ελαττώματος", "Ιστορικό επισκευών / σέρβις", "Επικοινωνία με τον πωλητή"],
     "evidence_checklist_en": ["Receipt / invoice", "Photos or videos of the defect", "Service / repair history", "Correspondence with seller"],
     "deadline_rule": {
@@ -232,8 +232,8 @@
     "territorial_scope": "GR",
     "title_el": "Αναφορά στον Συνήγορο του Καταναλωτή (ΕΕΔ)",
     "title_en": "Complaint to Hellenic Consumer Ombudsman (ADR)",
-    "summary_el": "Δωρεάν εξωδικαστική διαμεσολάβηση για ατομικές καταναλωτικές διαφορές με επιχειρήσεις εγκατεστημένες στην Ελλάδα. Υποβολή εντός 1 έτους από την πλήρη γνώση.",
-    "summary_en": "Free out-of-court mediation for individual consumer disputes with Greece-based businesses. File within 1 year of full knowledge of the harmful act/omission.",
+    "summary_el": "Για διαφορά με επιχείρηση στην Ελλάδα εξετάστε τις προϋποθέσεις εξωδικαστικής διαμεσολάβησης και κρατήστε την προηγούμενη επικοινωνία.",
+    "summary_en": "For a dispute with a business in Greece check mediation eligibility and keep prior correspondence.",
     "keywords": ["συνηγορος καταναλωτη", "εξωδικαστικη", "διαμεσολαβηση", "αποζημιωση", "καταναλωτικη διαφορα", "consumer ombudsman", "mediation", "adr", "synigoros katanaloti", "synigoroskatanaloti"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "consumer", "critical": true },
@@ -249,14 +249,8 @@
       "Does not handle disputes already pending before courts.",
       "For cross-border EU/EEA traders, route to ECC Greece."
     ],
-    "warnings_el": [
-      "Απαιτείται ταυτοποίηση Taxisnet για ηλεκτρονική υποβολή (ανοίγει στον επίσημο browser).",
-      "Ελέγξτε αν έχει παρέλθει το 1 έτος από την πλήρη γνώση."
-    ],
-    "warnings_en": [
-      "Online submission requires Taxisnet login (opens in external system browser).",
-      "Verify that the 1-year deadline has not expired."
-    ],
+    "warnings_el": ["Ελέγξτε την προθεσμία και τον τρόπο υποβολής στην επίσημη σελίδα."],
+    "warnings_en": ["Check the filing period and submission method on the official page."],
     "evidence_checklist_el": ["Στοιχεία επιχείρησης (ΑΦΜ αν υπάρχει)", "Απόδειξη αγοράς / σύμβαση", "Αντίγραφο προηγούμενου παραπόνου & απάντησης", "Συνοπτικό χρονολόγιο"],
     "evidence_checklist_en": ["Business details (VAT/TIN if available)", "Receipt / contract", "Prior written complaint & reply", "Concise timeline"],
     "deadline_rule": {
@@ -376,8 +370,8 @@
     "territorial_scope": "GR",
     "title_el": "Έγγραφο Παράπονο σε Πάροχο Τηλεπικοινωνιών (Βήμα 1)",
     "title_en": "Written Complaint to Telecom Provider (Step 1)",
-    "summary_el": "Υποχρεωτικό πρώτο βήμα πριν την ΕΕΤΤ: γραπτή αναφορά στον πάροχο σταθερής/κινητής/internet. Ζητήστε και κρατήστε τον μοναδικό αριθμό αναφοράς. Ο πάροχος απαντά εγγράφως εντός 20 ημερολογιακών ημερών.",
-    "summary_en": "Mandatory step before EETT: written complaint to the mobile/landline/internet provider. Keep the unique reference number. Provider must reply in writing within 20 calendar days.",
+    "summary_el": "Καταγράψτε γραπτώς το θέμα στον πάροχο και κρατήστε τον μοναδικό αριθμό αναφοράς και την απάντηση.",
+    "summary_en": "Write to the provider and keep the case reference and response.",
     "keywords": ["τηλεπικοινωνιες", "κινητη", "σταθερη", "ιντερνετ", "λογαριασμος", "βλαβη", "παροχος", "cosmote", "vodafone", "nova", "telecom", "internet", "fiber", "phone bill", "outage", "tilepikoinonies", "logariasmos", "paroxos"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "telecom", "critical": true }
@@ -424,8 +418,8 @@
     "territorial_scope": "GR",
     "title_el": "Καταγγελία στην ΕΕΤΤ (Τηλεπικοινωνίες)",
     "title_en": "EETT Telecom Complaint Escalation",
-    "summary_el": "Υποβολή καταγγελίας στην ΕΕΤΤ εάν ο πάροχος δεν απαντήσει εντός 20 ημερολογιακών ημερών ή η απάντηση δεν ικανοποιεί. Η ΕΕΤΤ επιβάλλει ρυθμιστικές κυρώσεις — δεν επιδικάζει αποζημιώσεις.",
-    "summary_en": "Escalate to EETT if the telecom provider fails to reply within 20 calendar days or the reply is unsatisfactory. EETT enforces regulation — it is not a court awarding damages.",
+    "summary_el": "Αν το ζήτημα παραμένει, ελέγξτε τη διαδικασία καταγγελίας στην ΕΕΤΤ και συγκεντρώστε την προηγούμενη επικοινωνία.",
+    "summary_en": "If the matter persists, check the EETT complaints process and collect your prior correspondence.",
     "keywords": ["εεττ", "τηλεπικοινωνιες", "καταγγελια παροχου", "ιντερνετ βλαβη", "eett", "telecom complaint", "katalipsi", "kataggelia eett"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "telecom", "critical": true },
@@ -464,8 +458,8 @@
     "territorial_scope": "GR",
     "title_el": "Έγγραφο Παράπονο σε Εταιρεία Courier / ΕΛΤΑ (Βήμα 1)",
     "title_en": "Written Complaint to Courier / Postal Operator (Step 1)",
-    "summary_el": "Για κατεστραμμένο, χαμένο ή καθυστερημένο δέμα: υποβάλετε γραπτό παράπονο στην εταιρεία courier εντός 6 μηνών από αποστολή/παράδοση. Προβλέπεται επίλυση εντός 15 εργάσιμων ημερών (έως 40 αν ζητηθούν επιπλέον στοιχεία).",
-    "summary_en": "For damaged, lost, or delayed parcels: submit a written complaint to the courier within 6 months of dispatch/delivery. Resolution target is 15 working days (up to 40 if extra evidence is needed).",
+    "summary_el": "Ενημερώστε γραπτώς την ταχυδρομική επιχείρηση για απώλεια, ζημιά ή καθυστέρηση και ζητήστε τον αριθμό παραπόνου.",
+    "summary_en": "Notify the postal operator in writing of the loss, damage or delay and request a complaint reference.",
     "keywords": ["courier", "κουριερ", "δεμα", "χαμενο δεμα", "κατεστραμμενο δεμα", "ελτα", "καθυστερηση δεματος", "voucher", "parcel", "damaged parcel", "lost parcel", "postal", "shipping", "dema", "kouriér", "kouriyer"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "courier", "critical": true },
@@ -513,8 +507,8 @@
     "territorial_scope": "GR",
     "title_el": "Καταγγελία στην ΕΕΤΤ (Ταχυδρομεία / Courier)",
     "title_en": "EETT Postal / Courier Complaint Escalation",
-    "summary_el": "Εάν η εταιρεία courier δεν επιλύσει το παράπονο εντός 15 εργάσιμων ημερών (ή έως 40 με πρόσθετα στοιχεία), υποβάλετε αναφορά στην ΕΕΤΤ με τον αριθμό αναφοράς.",
-    "summary_en": "If the courier does not resolve the complaint within 15 working days (or up to 40 with extra info), escalate to EETT with your reference number.",
+    "summary_el": "Ελέγξτε τα στάδια επίλυσης της διαφοράς με την εταιρεία και τις προϋποθέσεις υποβολής παραπόνου στην ΕΕΤΤ.",
+    "summary_en": "Check the dispute steps with the postal operator and the conditions for submitting a complaint to EETT.",
     "keywords": ["εεττ", "courier", "δεμα", "χαμενο", "κατεστραμμενο", "ταχυδρομεια", "eett", "postal dispute"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "courier", "critical": true },
@@ -672,8 +666,8 @@
     "territorial_scope": "GR_EU",
     "title_el": "Αίτημα GDPR προς Υπεύθυνο Επεξεργασίας (Βήμα 1)",
     "title_en": "GDPR Data Subject Request to Controller (Step 1)",
-    "summary_el": "Άσκηση δικαιωμάτων πρόσβασης (άρθρο 15), διόρθωσης (16) ή διαγραφής (17) GDPR απευθείας στην εταιρεία/φορέα. Προθεσμία απάντησης: 1 μήνας (παράταση έως 2 επιπλέον μήνες με ενημέρωση).",
-    "summary_en": "Exercise GDPR access (Art. 15), rectification (16), or erasure (17) rights directly with the controller. Response deadline: 1 month (extendable by 2 months with notice).",
+    "summary_el": "Διευκρινίστε το δικαίωμα που ασκείτε και απευθύνετε το αίτημα στον υπεύθυνο επεξεργασίας. Κρατήστε απόδειξη παραλαβής.",
+    "summary_en": "Specify the right you wish to exercise and contact the data controller. Keep proof of receipt.",
     "keywords": ["προσωπικα δεδομενα", "gdpr", "διαγραφη", "προσβαση", "διορθωση", "spam", "τηλεμαρκετινγκ", "καμερες", "privacy", "data deletion", "erasure", "access request", "prosopika dedomena", "diagrafi"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "privacy", "critical": true }
@@ -720,8 +714,8 @@
     "territorial_scope": "GR",
     "title_el": "Καταγγελία στην ΑΠΔΠΧ (dpa.gr)",
     "title_en": "Complaint to HDPA (dpa.gr)",
-    "summary_el": "Εφόσον έχει προηγηθεί αίτημα στον υπεύθυνο επεξεργασίας (όπου απαιτείται) και παρήλθε άπρακτος 1 μήνας ή η απάντηση δεν ικανοποιεί, υποβάλετε καταγγελία στην ΑΠΔΠΧ.",
-    "summary_en": "Where a prior request to the controller applies and 1 month passed without reply or with an unsatisfactory reply, submit a complaint to HDPA.",
+    "summary_el": "Για καταγγελία παραβίασης δικαιώματος ελέγξτε τις οδηγίες της Αρχής και κρατήστε αντίγραφο του αιτήματος και τυχόν απάντησης.",
+    "summary_en": "For a complaint about a data right, check the Authority’s guidance and keep the request and any response.",
     "keywords": ["απδπχ", "dpa", "καταγγελια δεδομενων", "διαρροη", "data breach", "gdpr complaint", "apdpχ", "apdpx"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "privacy", "critical": true },
@@ -769,8 +763,8 @@
     ],
     "exclusions_el": ["Για υποθέσεις ιδιωτικής ασφάλισης επιλέξτε τη διαδρομή ασφαλιστικής διαφοράς (όχι HOBIS)."],
     "exclusions_en": ["For private insurance disputes, use the insurance route (not HOBIS)."],
-    "warnings_el": ["Κρατήστε την ακριβή ημερομηνία υποβολής του εγγράφου παραπόνου — εκκινεί το έτος για τον ΕΧΜ."],
-    "warnings_en": ["Record the exact submission date of the written complaint — it starts the 1-year HOBIS window."],
+    "warnings_el": ["Κρατήστε την ημερομηνία υποβολής και ελέγξτε χωριστά τις προθεσμίες διαμεσολάβησης."],
+    "warnings_en": ["Keep the filing date and check mediation time limits separately."],
     "evidence_checklist_el": ["Αντίγραφο κίνησης/χρέωσης", "Σύμβαση δανείου/κάρτας", "Αριθμός πρωτοκόλλου παραπόνου"],
     "evidence_checklist_en": ["Statement showing charge", "Loan/card contract", "Complaint reference number"],
     "deadline_rule": null,
@@ -800,8 +794,8 @@
     "territorial_scope": "GR",
     "title_el": "Ελληνικός Χρηματοοικονομικός Μεσολαβητής (hobis.gr)",
     "title_en": "Hellenic Financial Ombudsman (hobis.gr)",
-    "summary_el": "Δωρεάν εξωδικαστική επίλυση διαφορών με τράπεζες, επενδυτικές εταιρείες και διαχειριστές δανείων (φυσικά πρόσωπα & μικρές επιχειρήσεις έως €3.000.000 τζίρο). Προθεσμία: 1 έτος από το γραπτό παράπονο.",
-    "summary_en": "Free ADR mediation for disputes with banks, investment firms, and loan servicers (consumers & SMEs up to €3M annual turnover). Deadline: 1 year from prior written complaint.",
+    "summary_el": "Ελέγξτε αν η διαφορά και ο πάροχος καλύπτονται από τον Ελληνικό Χρηματοοικονομικό Μεσολαβητή.",
+    "summary_en": "Check whether the dispute and provider fall within the Financial Ombudsman’s scope.",
     "keywords": ["χρηματοοικονομικος μεσολαβητης", "hobis", "εχμ", "τραπεζα", "τραπεζικος μεσολαβητης", "financial ombudsman", "banking dispute"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "banking", "critical": true },
@@ -1065,8 +1059,8 @@
     "territorial_scope": "GR",
     "title_el": "Αναφορά στον Συνήγορο του Πολίτη (Δημόσια Διοίκηση)",
     "title_en": "Report to the Greek Ombudsman (Public Administration)",
-    "summary_el": "Δωρεάν διαμεσολάβηση για παρανομίες, καθυστερήσεις ή κακοδιοίκηση δημοσίων υπηρεσιών, δήμων, περιφερειών, ΝΠΔΔ και ΟΤΑ. Προθεσμία: 6 μήνες από την πλήρη γνώση.",
-    "summary_en": "Free mediation for maladministration, delays, or unlawful acts by ministries, municipalities, regions, and public bodies. General deadline: 6 months from full knowledge.",
+    "summary_el": "Ελέγξτε την αρμοδιότητα του Συνηγόρου του Πολίτη για το συγκεκριμένο ζήτημα δημόσιας διοίκησης. Κρατήστε αντίγραφο της προηγούμενης αναφοράς.",
+    "summary_en": "Check whether the Greek Ombudsman covers this public administration matter. Keep prior correspondence.",
     "keywords": ["δημοσιο", "υπηρεσια", "δημος", "κακοδιοικηση", "καθυστερηση δημοσιου", "συνηγορος του πολιτη", "διακρισεις", "greek ombudsman", "public authority", "municipality", "maladministration", "discrimination", "dimosio"],
     "predicates": [
       { "fact_key": "sector", "op": "in", "value": ["public_admin", "discrimination"], "critical": true },
@@ -1160,8 +1154,8 @@
     "territorial_scope": "GR",
     "title_el": "ΑΑΔΕ — Ενδικοφανής Προσφυγή (ΔΕΔ)",
     "title_en": "AADE — Administrative Tax Appeal (DED)",
-    "summary_el": "Υποχρεωτικό διοικητικό βοήθημα κατά φορολογικών πράξεων και προστίμων της ΑΑΔΕ (μέσω myAADE). Αποκλειστική προθεσμία 30 ημερών για κατοίκους εσωτερικού.",
-    "summary_en": "Mandatory administrative appeal against AADE tax assessments and fines (via myAADE). Strict 30-day deadline for domestic residents.",
+    "summary_el": "Συγκεντρώστε την πράξη και την κοινοποίησή της. Ελέγξτε άμεσα αν αφορά τη διαδικασία ενδικοφανούς προσφυγής της ΔΕΔ.",
+    "summary_en": "Collect the decision and notice. Check promptly whether the Dispute Resolution Directorate appeal procedure applies.",
     "keywords": ["ααδε", "εφορια", "φορος", "προστιμο", "δεδ", "ενδικοφανης προσφυγη", "myaade", "tax", "tax appeal", "aade", "eforia", "prostimo"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "tax", "critical": true },
@@ -1169,8 +1163,8 @@
     ],
     "exclusions_el": ["Η απλή καταγγελία δεν υποκαθιστά την ενδικοφανή προσφυγή."],
     "exclusions_en": ["Informal complaints do NOT replace a formal DED administrative appeal."],
-    "warnings_el": ["ΑΠΟΚΛΕΙΣΤΙΚΗ ΠΡΟΘΕΣΜΙΑ: Επικοινωνήστε ΑΜΕΣΑ με φοροτεχνικό/δικηγόρο. Η απώλεια της προθεσμίας καθιστά την προσφυγή απαράδεκτη."],
-    "warnings_en": ["STRICT PROCEDURAL DEADLINE: Consult a Greek tax lawyer/accountant IMMEDIATELY. Missing it bars court review."],
+    "warnings_el": ["Ζητήστε άμεσα επαγγελματική συμβουλή για την πράξη, την κοινοποίηση και τις προθεσμίες."],
+    "warnings_en": ["Seek prompt professional advice on the decision, notice and applicable time limits."],
     "evidence_checklist_el": ["Κοινοποιηθείσα φορολογική πράξη", "Ημερομηνία κοινοποίησης", "Δικαιολογητικά / παραστατικά"],
     "evidence_checklist_en": ["Notified tax assessment act", "Date of notification", "Supporting fiscal documents"],
     "deadline_rule": {
@@ -1209,8 +1203,8 @@
     "territorial_scope": "GR",
     "title_el": "e-ΕΦΚΑ — Ένσταση ενώπιον ΤΔΕ",
     "title_en": "e-EFKA — Objection before Local Administrative Committee (TDE)",
-    "summary_el": "Αμφισβήτηση διοικητικών πράξεων συντάξεων, εισφορών ή παροχών e-ΕΦΚΑ. Η ακριβής προθεσμία εξαρτάται από το είδος της πράξης (συχνά 60 ημέρες, ή ειδικότερη προθεσμία επί του εγγράφου).",
-    "summary_en": "Challenge e-EFKA pension, contribution, or benefit decisions. Exact deadline depends on the specific act (commonly 60 days, verify directly on the notified decision).",
+    "summary_el": "Εντοπίστε στην πράξη του e-ΕΦΚΑ τις οδηγίες για την ένσταση, το αρμόδιο όργανο και την προθεσμία.",
+    "summary_en": "Check the e-EFKA decision for objection instructions, the competent body and time limit.",
     "keywords": ["εφκα", "e-efka", "συνταξη", "εισφορες", "τδε", "ενσταση", "efka", "pension", "social security", "enstasi", "syntaxi"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "social_security", "critical": true },
@@ -1218,8 +1212,8 @@
     ],
     "exclusions_el": ["Η απλή αναφορά/τηλέφωνο δεν υποκαθιστά την εμπρόθεσμη ένσταση."],
     "exclusions_en": ["Informal complaints or phone calls do not substitute for a timely formal objection."],
-    "warnings_el": ["Μη επαληθευμένος ενιαίος κανόνας προθεσμίας: ελέγξτε την προθεσμία που αναγράφεται πάνω στη διοικητική πράξη και συμβουλευτείτε ειδικό."],
-    "warnings_en": ["Unverified uniform deadline: check the exact deadline printed on the administrative decision and consult a specialist."],
+    "warnings_el": ["Ζητήστε άμεσα επαγγελματική συμβουλή για την πράξη, την κοινοποίηση και τις προθεσμίες."],
+    "warnings_en": ["Seek prompt professional advice on the decision, notice and applicable time limits."],
     "evidence_checklist_el": ["Κοινοποιηθείσα απόφαση e-ΕΦΚΑ", "Αριθμός πρωτοκόλλου", "Ένσημα / βεβαιώσεις / αποδεικτικά"],
     "evidence_checklist_en": ["Notified e-EFKA decision", "Protocol number", "Contribution records / certificates"],
     "deadline_rule": {
@@ -1403,6 +1397,2108 @@
     "lawyer_recommended": false,
     "template_id": null,
     "source_ids": ["src_solvit"],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_ferry_cancel",
+    "authority_id": "guide_ferrygr",
+    "category": "ferry",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Ματαίωση δρομολογίου",
+    "title_en": "Cancelled sailing",
+    "summary_el": "Ζητήστε από την ακτοπλοϊκή γραπτή ενημέρωση για επιστροφή χρημάτων ή μεταφορά με άλλο δρομολόγιο.",
+    "summary_en": "Ask the ferry operator to explain refund or alternative crossing options in writing.",
+    "keywords": [
+      "πλοίο",
+      "ακτοπλοϊκά",
+      "καράβι",
+      "ferry",
+      "ship",
+      "ploio",
+      "Ματαίωση δρομολογίου",
+      "Cancelled sailing"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "ferry",
+        "critical": true
+      },
+      {
+        "fact_key": "ferry_issue",
+        "op": "equals",
+        "value": "cancel",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Ελέγξτε λιμένες, τύπο πλοίου, υπηρεσία και τυχόν εξαιρέσεις."
+    ],
+    "exclusions_en": [
+      "Check ports, vessel, service and exclusions."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Εισιτήριο",
+      "Ανακοίνωση ματαίωσης"
+    ],
+    "evidence_checklist_en": [
+      "Ticket",
+      "Cancellation notice"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://passengersynanp.yna.gov.gr/parapona/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_ferry_cancel",
+    "source_ids": [
+      "src_ferry",
+      "src_ferrygr"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_ferry_departure",
+    "authority_id": "guide_ferrygr",
+    "category": "ferry",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Καθυστέρηση αναχώρησης",
+    "title_en": "Departure delay",
+    "summary_el": "Καταγράψτε την αναμονή στο λιμάνι και ζητήστε ενημέρωση για διαθέσιμη βοήθεια και επιλογές μεταφοράς.",
+    "summary_en": "Record the wait at port and ask about available assistance and alternatives.",
+    "keywords": [
+      "πλοίο",
+      "ακτοπλοϊκά",
+      "καράβι",
+      "ferry",
+      "ship",
+      "ploio",
+      "Καθυστέρηση αναχώρησης",
+      "Departure delay"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "ferry",
+        "critical": true
+      },
+      {
+        "fact_key": "ferry_issue",
+        "op": "equals",
+        "value": "departure",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Ελέγξτε λιμένες, τύπο πλοίου, υπηρεσία και τυχόν εξαιρέσεις."
+    ],
+    "exclusions_en": [
+      "Check ports, vessel, service and exclusions."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Ωράριο απόπλου",
+      "Αποδείξεις εξόδων αναμονής"
+    ],
+    "evidence_checklist_en": [
+      "Departure schedule",
+      "Receipts for costs while waiting"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://passengersynanp.yna.gov.gr/parapona/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_ferry_departure",
+    "source_ids": [
+      "src_ferry",
+      "src_ferrygr"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_ferry_arrival",
+    "authority_id": "guide_ferrygr",
+    "category": "ferry",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Καθυστερημένη άφιξη",
+    "title_en": "Late ferry arrival",
+    "summary_el": "Συγκρίνετε προγραμματισμένη και πραγματική άφιξη. Ζητήστε έλεγχο των προϋποθέσεων αποζημίωσης από τον μεταφορέα.",
+    "summary_en": "Compare scheduled and actual arrival. Ask the carrier to assess compensation conditions.",
+    "keywords": [
+      "πλοίο",
+      "ακτοπλοϊκά",
+      "καράβι",
+      "ferry",
+      "ship",
+      "ploio",
+      "Καθυστερημένη άφιξη",
+      "Late ferry arrival"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "ferry",
+        "critical": true
+      },
+      {
+        "fact_key": "ferry_issue",
+        "op": "equals",
+        "value": "arrival",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Ελέγξτε λιμένες, τύπο πλοίου, υπηρεσία και τυχόν εξαιρέσεις."
+    ],
+    "exclusions_en": [
+      "Check ports, vessel, service and exclusions."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Διάρκεια δρομολογίου",
+      "Ώρα άφιξης και αιτιολογία"
+    ],
+    "evidence_checklist_en": [
+      "Scheduled duration",
+      "Arrival time and stated cause"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://passengersynanp.yna.gov.gr/parapona/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_ferry_arrival",
+    "source_ids": [
+      "src_ferry",
+      "src_ferrygr"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_rail_cancel",
+    "authority_id": "guide_railgr",
+    "category": "rail",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Ακύρωση τρένου",
+    "title_en": "Train cancellation",
+    "summary_el": "Ζητήστε από τη σιδηροδρομική επιχείρηση γραπτές επιλογές επιστροφής κομίστρου ή συνέχισης του ταξιδιού.",
+    "summary_en": "Ask the rail operator about reimbursement or continuing the journey.",
+    "keywords": [
+      "τρένο",
+      "τρένου",
+      "σιδηρόδρομος",
+      "train",
+      "rail",
+      "treno",
+      "Ακύρωση τρένου",
+      "Train cancellation"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "rail",
+        "critical": true
+      },
+      {
+        "fact_key": "rail_issue",
+        "op": "equals",
+        "value": "cancel",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Ελέγξτε τυχόν εξαιρέσεις της υπηρεσίας και το είδος εισιτηρίου."
+    ],
+    "exclusions_en": [
+      "Check service exemptions and your type of ticket."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Εισιτήριο",
+      "Ακύρωση και εναλλακτικές προτάσεις"
+    ],
+    "evidence_checklist_en": [
+      "Ticket",
+      "Cancellation notice and alternatives offered"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://ras-el.gr/epivates/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_rail_cancel",
+    "source_ids": [
+      "src_rail",
+      "src_railgr"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_rail_delay",
+    "authority_id": "guide_railgr",
+    "category": "rail",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Καθυστέρηση τρένου",
+    "title_en": "Train delay",
+    "summary_el": "Ζητήστε επιβεβαίωση της καθυστέρησης στον τελικό προορισμό και διευκρίνιση για βοήθεια ή αποζημίωση.",
+    "summary_en": "Ask for confirmation of the delay at the final destination and clarification of assistance or compensation.",
+    "keywords": [
+      "τρένο",
+      "τρένου",
+      "σιδηρόδρομος",
+      "train",
+      "rail",
+      "treno",
+      "Καθυστέρηση τρένου",
+      "Train delay"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "rail",
+        "critical": true
+      },
+      {
+        "fact_key": "rail_issue",
+        "op": "equals",
+        "value": "delay",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Ελέγξτε τυχόν εξαιρέσεις της υπηρεσίας και το είδος εισιτηρίου."
+    ],
+    "exclusions_en": [
+      "Check service exemptions and your type of ticket."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Στοιχεία διαδρομής",
+      "Βεβαίωση καθυστέρησης"
+    ],
+    "evidence_checklist_en": [
+      "Itinerary",
+      "Delay certificate"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://ras-el.gr/epivates/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_rail_delay",
+    "source_ids": [
+      "src_rail",
+      "src_railgr"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_rail_connection",
+    "authority_id": "guide_railgr",
+    "category": "rail",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Χαμένη ανταπόκριση",
+    "title_en": "Missed train connection",
+    "summary_el": "Ελέγξτε αν υπάρχει ενιαίο εισιτήριο. Καταγράψτε τις χαμένες συνδέσεις και ζητήστε επιλογές συνέχισης του ταξιδιού.",
+    "summary_en": "Check whether you had a through-ticket. Record missed connections and request onward travel options.",
+    "keywords": [
+      "τρένο",
+      "τρένου",
+      "σιδηρόδρομος",
+      "train",
+      "rail",
+      "treno",
+      "Χαμένη ανταπόκριση",
+      "Missed train connection"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "rail",
+        "critical": true
+      },
+      {
+        "fact_key": "rail_issue",
+        "op": "equals",
+        "value": "connection",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Ελέγξτε τυχόν εξαιρέσεις της υπηρεσίας και το είδος εισιτηρίου."
+    ],
+    "exclusions_en": [
+      "Check service exemptions and your type of ticket."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Όλα τα σκέλη και οι κρατήσεις",
+      "Ενημέρωση πριν από την αγορά"
+    ],
+    "evidence_checklist_en": [
+      "All journey legs and reservations",
+      "Pre-sale information"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://ras-el.gr/epivates/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_rail_connection",
+    "source_ids": [
+      "src_rail",
+      "src_railgr"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_bus_cancel",
+    "authority_id": "guide_bus",
+    "category": "bus",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Ματαίωση λεωφορείου",
+    "title_en": "Cancelled coach",
+    "summary_el": "Ζητήστε από τον μεταφορέα εξήγηση για τις διαθέσιμες λύσεις επαναδρομολόγησης ή επιστροφής κομίστρου.",
+    "summary_en": "Ask the carrier to outline rerouting or refund options.",
+    "keywords": [
+      "λεωφορείο",
+      "κτελ",
+      "πούλμαν",
+      "ktel",
+      "bus",
+      "coach",
+      "Ματαίωση λεωφορείου",
+      "Cancelled coach"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "bus",
+        "critical": true
+      },
+      {
+        "fact_key": "bus_issue",
+        "op": "equals",
+        "value": "cancel",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Η τακτική γραμμή, η συνολική απόσταση και η τοποθεσία στάσης επηρεάζουν την κάλυψη."
+    ],
+    "exclusions_en": [
+      "Coverage depends on scheduled service, route distance and stop location."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Κράτηση",
+      "Απόσταση πλήρους δρομολογίου"
+    ],
+    "evidence_checklist_en": [
+      "Reservation",
+      "Distance of entire scheduled service"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_en.htm",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_bus_cancel",
+    "source_ids": [
+      "src_bus"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_bus_delay",
+    "authority_id": "guide_bus",
+    "category": "bus",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Αναμονή στον σταθμό",
+    "title_en": "Delay at the terminal",
+    "summary_el": "Σημειώστε τον χρόνο αναμονής και ρωτήστε τον μεταφορέα ποια συνδρομή προβλέπεται στον σταθμό.",
+    "summary_en": "Record the wait and ask the carrier about assistance at the terminal.",
+    "keywords": [
+      "λεωφορείο",
+      "κτελ",
+      "πούλμαν",
+      "ktel",
+      "bus",
+      "coach",
+      "Αναμονή στον σταθμό",
+      "Delay at the terminal"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "bus",
+        "critical": true
+      },
+      {
+        "fact_key": "bus_issue",
+        "op": "equals",
+        "value": "delay",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Η τακτική γραμμή, η συνολική απόσταση και η τοποθεσία στάσης επηρεάζουν την κάλυψη."
+    ],
+    "exclusions_en": [
+      "Coverage depends on scheduled service, route distance and stop location."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Πρόγραμμα αναχώρησης",
+      "Ανακοινώσεις σταθμού"
+    ],
+    "evidence_checklist_en": [
+      "Timetable",
+      "Terminal announcements"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_en.htm",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_bus_delay",
+    "source_ids": [
+      "src_bus"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_bus_early",
+    "authority_id": "guide_bus",
+    "category": "bus",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Πρόωρη αναχώρηση",
+    "title_en": "Early departure",
+    "summary_el": "Συγκρίνετε ώρα στο εισιτήριο και πραγματική αναχώρηση. Ζητήστε γραπτή θέση για την πρόωρη αναχώρηση.",
+    "summary_en": "Compare ticket time with the actual departure. Ask the operator to address the early departure in writing.",
+    "keywords": [
+      "λεωφορείο",
+      "κτελ",
+      "πούλμαν",
+      "ktel",
+      "bus",
+      "coach",
+      "Πρόωρη αναχώρηση",
+      "Early departure"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "bus",
+        "critical": true
+      },
+      {
+        "fact_key": "bus_issue",
+        "op": "equals",
+        "value": "early",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Η τακτική γραμμή, η συνολική απόσταση και η τοποθεσία στάσης επηρεάζουν την κάλυψη."
+    ],
+    "exclusions_en": [
+      "Coverage depends on scheduled service, route distance and stop location."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Εισιτήριο με ώρα",
+      "Τοποθεσία στάσης και ενημέρωση"
+    ],
+    "evidence_checklist_en": [
+      "Timed ticket",
+      "Stop location and notices"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_en.htm",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_bus_early",
+    "source_ids": [
+      "src_bus"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_tour_info",
+    "authority_id": "guide_tour",
+    "category": "tour",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Ασαφής προσφορά πακέτου",
+    "title_en": "Unclear package offer",
+    "summary_el": "Ζητήστε αναλυτικά τις παροχές, το συνολικό τίμημα και τα στοιχεία διοργανωτή πριν δεσμευτείτε.",
+    "summary_en": "Request an itemised service list, total price and organiser details before committing.",
+    "keywords": [
+      "διακοπές",
+      "ταξιδιωτικό",
+      "πακέτο",
+      "πακέτα",
+      "package",
+      "travel",
+      "holidays",
+      "Ασαφής προσφορά πακέτου",
+      "Unclear package offer"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "tour",
+        "critical": true
+      },
+      {
+        "fact_key": "tour_issue",
+        "op": "equals",
+        "value": "info",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Επιβεβαιώστε αν πρόκειται για πακέτο ή συνδεδεμένο ταξιδιωτικό διακανονισμό."
+    ],
+    "exclusions_en": [
+      "Distinguish a package from a linked travel arrangement."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Διαφήμιση",
+      "Προσυμβατικό έντυπο"
+    ],
+    "evidence_checklist_en": [
+      "Advertisement",
+      "Pre-contract information"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_en.htm",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_tour_info",
+    "source_ids": [
+      "src_tour"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_tour_change",
+    "authority_id": "guide_tour",
+    "category": "tour",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Αλλαγή τιμής ή όρων πακέτου",
+    "title_en": "Package price or terms changed",
+    "summary_el": "Ζητήστε την αιτιολογία, τον υπολογισμό της μεταβολής και τις διαθέσιμες επιλογές βάσει της σύμβασης.",
+    "summary_en": "Request the reasons, calculation and contractual options following a change.",
+    "keywords": [
+      "διακοπές",
+      "ταξιδιωτικό",
+      "πακέτο",
+      "πακέτα",
+      "package",
+      "travel",
+      "holidays",
+      "Αλλαγή τιμής ή όρων πακέτου",
+      "Package price or terms changed"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "tour",
+        "critical": true
+      },
+      {
+        "fact_key": "tour_issue",
+        "op": "equals",
+        "value": "change",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Επιβεβαιώστε αν πρόκειται για πακέτο ή συνδεδεμένο ταξιδιωτικό διακανονισμό."
+    ],
+    "exclusions_en": [
+      "Distinguish a package from a linked travel arrangement."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Αρχική σύμβαση",
+      "Ειδοποίηση μεταβολής"
+    ],
+    "evidence_checklist_en": [
+      "Original contract",
+      "Notice of change"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_en.htm",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_tour_change",
+    "source_ids": [
+      "src_tour"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_tour_service",
+    "authority_id": "guide_tour",
+    "category": "tour",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Παροχή που έλειπε στο ταξίδι",
+    "title_en": "Missing package service",
+    "summary_el": "Ενημερώστε τον διοργανωτή για την απόκλιση και καταγράψτε τη λύση που προτάθηκε.",
+    "summary_en": "Notify the organiser about the missing service and document any proposed solution.",
+    "keywords": [
+      "διακοπές",
+      "ταξιδιωτικό",
+      "πακέτο",
+      "πακέτα",
+      "package",
+      "travel",
+      "holidays",
+      "Παροχή που έλειπε στο ταξίδι",
+      "Missing package service"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "tour",
+        "critical": true
+      },
+      {
+        "fact_key": "tour_issue",
+        "op": "equals",
+        "value": "service",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Επιβεβαιώστε αν πρόκειται για πακέτο ή συνδεδεμένο ταξιδιωτικό διακανονισμό."
+    ],
+    "exclusions_en": [
+      "Distinguish a package from a linked travel arrangement."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Πρόγραμμα ταξιδιού",
+      "Επικοινωνία με διοργανωτή"
+    ],
+    "evidence_checklist_en": [
+      "Itinerary",
+      "Communication with organiser"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_en.htm",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_tour_service",
+    "source_ids": [
+      "src_tour"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_lease_defect",
+    "authority_id": "guide_lease",
+    "category": "lease",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Ελάττωμα στο μίσθιο",
+    "title_en": "Defect in rented property",
+    "summary_el": "Καταγράψτε πώς περιορίζεται η συμφωνημένη χρήση και ζητήστε γραπτή απάντηση για αποκατάσταση.",
+    "summary_en": "Document how the defect affects agreed use and request a written repair response.",
+    "keywords": [
+      "σπίτι",
+      "ενοίκιο",
+      "μίσθωση",
+      "μισθωτήριο",
+      "ενοικιαστής",
+      "lease",
+      "rent",
+      "deposit",
+      "enoikio",
+      "Ελάττωμα στο μίσθιο",
+      "Defect in rented property"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "lease",
+        "critical": true
+      },
+      {
+        "fact_key": "lease_issue",
+        "op": "equals",
+        "value": "defect",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Ελέγξτε το μισθωτήριο και την ισχύουσα νομοθεσία με δικηγόρο πριν αλλάξετε πληρωμές."
+    ],
+    "exclusions_en": [
+      "Review the lease and current law with a lawyer before changing payments."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Όρος συμφωνημένης χρήσης",
+      "Φωτογραφίες και ειδοποιήσεις"
+    ],
+    "evidence_checklist_en": [
+      "Agreed use clause",
+      "Photos and notices"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://ministryofjustice.gr/wp-content/uploads/2019/10/%CE%91%CF%83%CF%84%CE%B9%CE%BA%CF%8C%CF%82-%CE%9A%CF%8E%CE%B4%CE%B9%CE%BA%CE%B1%CF%82.pdf#page=168",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": true,
+    "template_id": "tpl_lease_defect",
+    "source_ids": [
+      "src_lease"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_lease_return",
+    "authority_id": "guide_lease",
+    "category": "lease",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Παράδοση μισθίου",
+    "title_en": "Returning the property",
+    "summary_el": "Οργανώστε στοιχεία για την κατάσταση του ακινήτου κατά την απόδοση και ζητήστε επιβεβαίωση παράδοσης κλειδιών.",
+    "summary_en": "Document the condition at return and ask for confirmation of key handover.",
+    "keywords": [
+      "σπίτι",
+      "ενοίκιο",
+      "μίσθωση",
+      "μισθωτήριο",
+      "ενοικιαστής",
+      "lease",
+      "rent",
+      "deposit",
+      "enoikio",
+      "Παράδοση μισθίου",
+      "Returning the property"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "lease",
+        "critical": true
+      },
+      {
+        "fact_key": "lease_issue",
+        "op": "equals",
+        "value": "return",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Ελέγξτε το μισθωτήριο και την ισχύουσα νομοθεσία με δικηγόρο πριν αλλάξετε πληρωμές."
+    ],
+    "exclusions_en": [
+      "Review the lease and current law with a lawyer before changing payments."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Κατάσταση κατά την εγκατάσταση",
+      "Πρωτόκολλο παράδοσης"
+    ],
+    "evidence_checklist_en": [
+      "Move-in inventory",
+      "Handover record"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://ministryofjustice.gr/wp-content/uploads/2019/10/%CE%91%CF%83%CF%84%CE%B9%CE%BA%CF%8C%CF%82-%CE%9A%CF%8E%CE%B4%CE%B9%CE%BA%CE%B1%CF%82.pdf#page=168",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": true,
+    "template_id": "tpl_lease_return",
+    "source_ids": [
+      "src_lease"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_lease_deposit",
+    "authority_id": "guide_lease",
+    "category": "lease",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Επιστροφή εγγύησης",
+    "title_en": "Return of rental deposit",
+    "summary_el": "Ελέγξτε τι συμφωνήθηκε για την εγγύηση. Ζητήστε ανάλυση τυχόν κρατήσεων και τα παραστατικά τους, χωρίς να θεωρείτε δεδομένο συμψηφισμό.",
+    "summary_en": "Check the deposit clause. Ask for itemised deductions and receipts. Do not assume a rent offset.",
+    "keywords": [
+      "σπίτι",
+      "ενοίκιο",
+      "μίσθωση",
+      "μισθωτήριο",
+      "ενοικιαστής",
+      "lease",
+      "rent",
+      "deposit",
+      "enoikio",
+      "Επιστροφή εγγύησης",
+      "Return of rental deposit"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "lease",
+        "critical": true
+      },
+      {
+        "fact_key": "lease_issue",
+        "op": "equals",
+        "value": "deposit",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Ελέγξτε το μισθωτήριο και την ισχύουσα νομοθεσία με δικηγόρο πριν αλλάξετε πληρωμές."
+    ],
+    "exclusions_en": [
+      "Review the lease and current law with a lawyer before changing payments."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Όρος εγγύησης και απόδειξη πληρωμής",
+      "Λήξη και παράδοση μισθίου"
+    ],
+    "evidence_checklist_en": [
+      "Deposit clause and proof of payment",
+      "Lease end and handover"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://ministryofjustice.gr/wp-content/uploads/2019/10/%CE%91%CF%83%CF%84%CE%B9%CE%BA%CF%8C%CF%82-%CE%9A%CF%8E%CE%B4%CE%B9%CE%BA%CE%B1%CF%82.pdf#page=168",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": true,
+    "template_id": "tpl_lease_deposit",
+    "source_ids": [
+      "src_lease",
+      "src_deposit"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_health_complaint",
+    "authority_id": "guide_health",
+    "category": "health",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Παράπονο για νοσοκομείο",
+    "title_en": "Hospital complaint",
+    "summary_el": "Εντοπίστε το γραφείο προστασίας δικαιωμάτων του νοσοκομείου ΕΣΥ και ζητήστε οδηγίες για την καταγραφή του παραπόνου.",
+    "summary_en": "Locate the ESY hospital patient rights office and ask how to register a complaint.",
+    "keywords": [
+      "ασθενής",
+      "νοσοκομείο",
+      "εσυ",
+      "υγεία",
+      "patient",
+      "hospital",
+      "health",
+      "nosokomeio",
+      "Παράπονο για νοσοκομείο",
+      "Hospital complaint"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "health",
+        "critical": true
+      },
+      {
+        "fact_key": "health_issue",
+        "op": "equals",
+        "value": "complaint",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Για νοσοκομεία του ΕΣΥ. Μην καταχωρίζετε ιατρικά δεδομένα. Σε άμεσο κίνδυνο καλέστε το 112."
+    ],
+    "exclusions_en": [
+      "For public ESY hospitals. Leave out medical data. In immediate danger call 112."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Τμήμα και ημερομηνία",
+      "Αριθμός πρωτοκόλλου εφόσον υπάρχει"
+    ],
+    "evidence_checklist_en": [
+      "Department and date",
+      "Receipt reference if available"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://www.moh.gov.gr/articles/citizen/dikaiwmata-lhptwn-yphresiwn-ygeias/syxnes-erwtapanthseis/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_health_complaint",
+    "source_ids": [
+      "src_health"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_health_guidance",
+    "authority_id": "guide_health",
+    "category": "health",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Ενημέρωση ασθενούς",
+    "title_en": "Patient rights information",
+    "summary_el": "Ζητήστε από το γραφείο δικαιωμάτων πληροφορίες για το αρμόδιο όργανο και ασφαλή τρόπο επικοινωνίας.",
+    "summary_en": "Ask the patient rights office for the appropriate contact and a confidential communication channel.",
+    "keywords": [
+      "ασθενής",
+      "νοσοκομείο",
+      "εσυ",
+      "υγεία",
+      "patient",
+      "hospital",
+      "health",
+      "nosokomeio",
+      "Ενημέρωση ασθενούς",
+      "Patient rights information"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "health",
+        "critical": true
+      },
+      {
+        "fact_key": "health_issue",
+        "op": "equals",
+        "value": "guidance",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Για νοσοκομεία του ΕΣΥ. Μην καταχωρίζετε ιατρικά δεδομένα. Σε άμεσο κίνδυνο καλέστε το 112."
+    ],
+    "exclusions_en": [
+      "For public ESY hospitals. Leave out medical data. In immediate danger call 112."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Θέμα ερωτήματος χωρίς διάγνωση",
+      "Προηγούμενη απάντηση"
+    ],
+    "evidence_checklist_en": [
+      "Question without diagnosis",
+      "Prior response"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://www.moh.gov.gr/articles/citizen/dikaiwmata-lhptwn-yphresiwn-ygeias/syxnes-erwtapanthseis/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_health_guidance",
+    "source_ids": [
+      "src_health"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_health_access",
+    "authority_id": "guide_health",
+    "category": "health",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Πρόσβαση χωρίς ασφάλιση",
+    "title_en": "Access without insurance",
+    "summary_el": "Ελέγξτε την ενημέρωση του Υπουργείου για ανασφάλιστους και ρωτήστε τη δημόσια δομή ποια δικαιολογητικά χρειάζονται.",
+    "summary_en": "Consult the Ministry guidance for uninsured patients and ask the public facility what documents are needed.",
+    "keywords": [
+      "ασθενής",
+      "νοσοκομείο",
+      "εσυ",
+      "υγεία",
+      "patient",
+      "hospital",
+      "health",
+      "nosokomeio",
+      "Πρόσβαση χωρίς ασφάλιση",
+      "Access without insurance"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "health",
+        "critical": true
+      },
+      {
+        "fact_key": "health_issue",
+        "op": "equals",
+        "value": "access",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Για νοσοκομεία του ΕΣΥ. Μην καταχωρίζετε ιατρικά δεδομένα. Σε άμεσο κίνδυνο καλέστε το 112."
+    ],
+    "exclusions_en": [
+      "For public ESY hospitals. Leave out medical data. In immediate danger call 112."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Είδος διοικητικού αιτήματος",
+      "Τυχόν αιτιολογία άρνησης"
+    ],
+    "evidence_checklist_en": [
+      "Administrative request type",
+      "Reason given for refusal"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://www.moh.gov.gr/articles/citizen/dikaiwmata-lhptwn-yphresiwn-ygeias/syxnes-erwtapanthseis/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_health_access",
+    "source_ids": [
+      "src_health"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_terms_renew",
+    "authority_id": "guide_terms",
+    "category": "terms",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Αυτόματη ανανέωση",
+    "title_en": "Automatic renewal",
+    "summary_el": "Συγκρίνετε τον χρόνο ειδοποίησης μη ανανέωσης με τη λήξη της σύμβασης και ζητήστε επεξήγηση του όρου.",
+    "summary_en": "Compare the opt-out point with contract expiry and ask the business to explain the renewal term.",
+    "keywords": [
+      "καταχρηστικός",
+      "όρος",
+      "όροι",
+      "σύμβαση",
+      "contract",
+      "unfair",
+      "terms",
+      "Αυτόματη ανανέωση",
+      "Automatic renewal"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "terms",
+        "critical": true
+      },
+      {
+        "fact_key": "terms_issue",
+        "op": "equals",
+        "value": "renew",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Η αξιολόγηση εξαρτάται από τη σύμβαση και τη διαπραγμάτευση. Δεν κρίνεται εδώ η εγκυρότητα του όρου."
+    ],
+    "exclusions_en": [
+      "Context and negotiation matter. This check cannot decide whether a term is valid."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Ρήτρα ανανέωσης",
+      "Αίτημα διακοπής"
+    ],
+    "evidence_checklist_en": [
+      "Renewal clause",
+      "Cancellation request"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-contract-terms/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": true,
+    "template_id": "tpl_terms_renew",
+    "source_ids": [
+      "src_terms"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_terms_penalty",
+    "authority_id": "guide_terms",
+    "category": "terms",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Υψηλή χρέωση ακύρωσης",
+    "title_en": "High cancellation charge",
+    "summary_el": "Ζητήστε ανάλυση της χρέωσης και ελέγξτε τι προβλέπεται όταν ακυρώνει η άλλη πλευρά.",
+    "summary_en": "Request a breakdown and compare the terms when the business cancels.",
+    "keywords": [
+      "καταχρηστικός",
+      "όρος",
+      "όροι",
+      "σύμβαση",
+      "contract",
+      "unfair",
+      "terms",
+      "Υψηλή χρέωση ακύρωσης",
+      "High cancellation charge"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "terms",
+        "critical": true
+      },
+      {
+        "fact_key": "terms_issue",
+        "op": "equals",
+        "value": "penalty",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Η αξιολόγηση εξαρτάται από τη σύμβαση και τη διαπραγμάτευση. Δεν κρίνεται εδώ η εγκυρότητα του όρου."
+    ],
+    "exclusions_en": [
+      "Context and negotiation matter. This check cannot decide whether a term is valid."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Ρήτρα ακύρωσης",
+      "Ανάλυση χρέωσης"
+    ],
+    "evidence_checklist_en": [
+      "Cancellation clause",
+      "Charge breakdown"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-contract-terms/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": true,
+    "template_id": "tpl_terms_penalty",
+    "source_ids": [
+      "src_terms"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_terms_unilateral",
+    "authority_id": "guide_terms",
+    "category": "terms",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Μονομερής αλλαγή όρων",
+    "title_en": "Unilateral change",
+    "summary_el": "Αντιπαραβάλετε τις εκδόσεις των όρων και ζητήστε τη συγκεκριμένη βάση της αλλαγής και τις επιλογές εξόδου.",
+    "summary_en": "Compare versions and ask the trader to specify the basis for the change and available exit options.",
+    "keywords": [
+      "καταχρηστικός",
+      "όρος",
+      "όροι",
+      "σύμβαση",
+      "contract",
+      "unfair",
+      "terms",
+      "Μονομερής αλλαγή όρων",
+      "Unilateral change"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "terms",
+        "critical": true
+      },
+      {
+        "fact_key": "terms_issue",
+        "op": "equals",
+        "value": "unilateral",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Η αξιολόγηση εξαρτάται από τη σύμβαση και τη διαπραγμάτευση. Δεν κρίνεται εδώ η εγκυρότητα του όρου."
+    ],
+    "exclusions_en": [
+      "Context and negotiation matter. This check cannot decide whether a term is valid."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Αρχικοί όροι",
+      "Νέοι όροι και ειδοποίηση"
+    ],
+    "evidence_checklist_en": [
+      "Original terms",
+      "New terms and notice"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-contract-terms/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": true,
+    "template_id": "tpl_terms_unilateral",
+    "source_ids": [
+      "src_terms"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_geo_redirect",
+    "authority_id": "guide_geo",
+    "category": "geo",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Ανακατεύθυνση ιστοσελίδας",
+    "title_en": "Website redirection",
+    "summary_el": "Καταγράψτε την αρχική σελίδα, την ανακατεύθυνση και τυχόν επιλογή συναίνεσης. Ζητήστε αιτιολόγηση.",
+    "summary_en": "Record the original page, redirection and any consent choice. Request an explanation.",
+    "keywords": [
+      "γεωγραφικός",
+      "αποκλεισμός",
+      "ανακατεύθυνση",
+      "χώρα",
+      "geoblocking",
+      "geo-blocking",
+      "online",
+      "Ανακατεύθυνση ιστοσελίδας",
+      "Website redirection"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "geo",
+        "critical": true
+      },
+      {
+        "fact_key": "geo_issue",
+        "op": "equals",
+        "value": "redirect",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Ελέγξτε τη χώρα, την υπηρεσία και τις εξαιρέσεις. Δεν προβλέπεται γενική υποχρέωση αποστολής παντού."
+    ],
+    "exclusions_en": [
+      "Check country, service and exceptions. Delivery to every country is not automatically required."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Διευθύνσεις ιστοσελίδων χωρίς κωδικούς",
+      "Μήνυμα περιορισμού"
+    ],
+    "evidence_checklist_en": [
+      "Web addresses without tokens",
+      "Restriction message"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://www.consilium.europa.eu/en/policies/geo-blocking/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_geo_redirect",
+    "source_ids": [
+      "src_geo"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_geo_payment",
+    "authority_id": "guide_geo",
+    "category": "geo",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Απόρριψη μέσου πληρωμής",
+    "title_en": "Payment method rejected",
+    "summary_el": "Συγκρίνετε κατηγορία κάρτας, νόμισμα και δηλωμένα μέσα πληρωμής. Ζητήστε τον λόγο απόρριψης χωρίς να κοινοποιήσετε στοιχεία κάρτας.",
+    "summary_en": "Compare card category, currency and accepted methods. Ask why payment was refused without sharing card details.",
+    "keywords": [
+      "γεωγραφικός",
+      "αποκλεισμός",
+      "ανακατεύθυνση",
+      "χώρα",
+      "geoblocking",
+      "geo-blocking",
+      "online",
+      "Απόρριψη μέσου πληρωμής",
+      "Payment method rejected"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "geo",
+        "critical": true
+      },
+      {
+        "fact_key": "geo_issue",
+        "op": "equals",
+        "value": "payment",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Ελέγξτε τη χώρα, την υπηρεσία και τις εξαιρέσεις. Δεν προβλέπεται γενική υποχρέωση αποστολής παντού."
+    ],
+    "exclusions_en": [
+      "Check country, service and exceptions. Delivery to every country is not automatically required."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Πολιτική πληρωμών",
+      "Μήνυμα σφάλματος χωρίς στοιχεία κάρτας"
+    ],
+    "evidence_checklist_en": [
+      "Payment policy",
+      "Error without card details"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://www.consilium.europa.eu/en/policies/geo-blocking/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_geo_payment",
+    "source_ids": [
+      "src_geo"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_geo_pickup",
+    "authority_id": "guide_geo",
+    "category": "geo",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Άρνηση τοπικής παραλαβής",
+    "title_en": "Local collection refused",
+    "summary_el": "Ελέγξτε αν το κατάστημα προσφέρει ήδη παραλαβή στο συγκεκριμένο σημείο και ζητήστε εξήγηση της διαφοράς.",
+    "summary_en": "Check whether pickup is already offered at that location and ask why conditions differ.",
+    "keywords": [
+      "γεωγραφικός",
+      "αποκλεισμός",
+      "ανακατεύθυνση",
+      "χώρα",
+      "geoblocking",
+      "geo-blocking",
+      "online",
+      "Άρνηση τοπικής παραλαβής",
+      "Local collection refused"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "geo",
+        "critical": true
+      },
+      {
+        "fact_key": "geo_issue",
+        "op": "equals",
+        "value": "pickup",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Ελέγξτε τη χώρα, την υπηρεσία και τις εξαιρέσεις. Δεν προβλέπεται γενική υποχρέωση αποστολής παντού."
+    ],
+    "exclusions_en": [
+      "Check country, service and exceptions. Delivery to every country is not automatically required."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Όροι παραλαβής",
+      "Επιλογές χώρας"
+    ],
+    "evidence_checklist_en": [
+      "Collection terms",
+      "Available countries"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://www.consilium.europa.eu/en/policies/geo-blocking/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_geo_pickup",
+    "source_ids": [
+      "src_geo"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_debt_frequency",
+    "authority_id": "guide_debt",
+    "category": "debt",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Επαναλαμβανόμενες κλήσεις",
+    "title_en": "Repeated debt calls",
+    "summary_el": "Τηρήστε χρονολόγιο ημερών και ωρών. Ελέγξτε την επίσημη ενημέρωση για τη συχνότητα επικοινωνίας και την ιδιότητα του καλούντος.",
+    "summary_en": "Log dates and times. Check official guidance on frequency and the caller’s role.",
+    "keywords": [
+      "εισπρακτική",
+      "εταιρεία",
+      "οφειλή",
+      "οφειλές",
+      "οχλήσεις",
+      "debt",
+      "collection",
+      "calls",
+      "Επαναλαμβανόμενες κλήσεις",
+      "Repeated debt calls"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "debt",
+        "critical": true
+      },
+      {
+        "fact_key": "debt_issue",
+        "op": "equals",
+        "value": "frequency",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Εξακριβώστε ποιος καλεί. Οι κανόνες των εταιρειών ενημέρωσης δεν ισχύουν αυτομάτως για κάθε καλούντα."
+    ],
+    "exclusions_en": [
+      "Identify the caller. Rules for debt notification companies do not apply automatically to every caller."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Χρονολόγιο κλήσεων",
+      "Ιδιότητα καλούντος"
+    ],
+    "evidence_checklist_en": [
+      "Call timeline",
+      "Caller role"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://kataggelies.mindev.gov.gr/%CE%B5%CE%BD%CE%B7%CE%BC%CE%AD%CF%81%CF%89%CF%83%CE%B7-%CE%BA%CE%B1%CF%84%CE%B1%CE%BD%CE%B1%CE%BB%CF%89%CF%84%CF%8E%CE%BD/%CE%BB%CE%BF%CE%B9%CF%80%CE%AC-%CF%87%CF%81%CE%B7%CE%BC%CE%B1%CF%84%CE%BF-%CE%BF%CE%B9%CE%BA%CE%BF%CE%BD%CE%BF%CE%BC%CE%B9%CE%BA%CE%AC/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": true,
+    "template_id": "tpl_debt_frequency",
+    "source_ids": [
+      "src_debt"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_debt_third",
+    "authority_id": "guide_debt",
+    "category": "debt",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Γνωστοποίηση σε τρίτο",
+    "title_en": "Disclosure to another person",
+    "summary_el": "Καταγράψτε τι κοινοποιήθηκε και αν ο αποδέκτης ήταν συνοφειλέτης ή εγγυητής. Αποφύγετε προσωπικά στοιχεία τρίτων.",
+    "summary_en": "Record what was disclosed and whether the recipient was a co-debtor or guarantor. Omit third-party identifiers.",
+    "keywords": [
+      "εισπρακτική",
+      "εταιρεία",
+      "οφειλή",
+      "οφειλές",
+      "οχλήσεις",
+      "debt",
+      "collection",
+      "calls",
+      "Γνωστοποίηση σε τρίτο",
+      "Disclosure to another person"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "debt",
+        "critical": true
+      },
+      {
+        "fact_key": "debt_issue",
+        "op": "equals",
+        "value": "third",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Εξακριβώστε ποιος καλεί. Οι κανόνες των εταιρειών ενημέρωσης δεν ισχύουν αυτομάτως για κάθε καλούντα."
+    ],
+    "exclusions_en": [
+      "Identify the caller. Rules for debt notification companies do not apply automatically to every caller."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Ρόλος αποδέκτη",
+      "Περιγραφή ενημέρωσης"
+    ],
+    "evidence_checklist_en": [
+      "Recipient role",
+      "Description of disclosure"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://kataggelies.mindev.gov.gr/%CE%B5%CE%BD%CE%B7%CE%BC%CE%AD%CF%81%CF%89%CF%83%CE%B7-%CE%BA%CE%B1%CF%84%CE%B1%CE%BD%CE%B1%CE%BB%CF%89%CF%84%CF%8E%CE%BD/%CE%BB%CE%BF%CE%B9%CF%80%CE%AC-%CF%87%CF%81%CE%B7%CE%BC%CE%B1%CF%84%CE%BF-%CE%BF%CE%B9%CE%BA%CE%BF%CE%BD%CE%BF%CE%BC%CE%B9%CE%BA%CE%AC/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": true,
+    "template_id": "tpl_debt_third",
+    "source_ids": [
+      "src_debt"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_debt_hidden",
+    "authority_id": "guide_debt",
+    "category": "debt",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Κλήση με απόκρυψη",
+    "title_en": "Withheld caller ID",
+    "summary_el": "Καταγράψτε την ένδειξη απόκρυψης και πώς συστήθηκε ο καλών. Ελέγξτε αν πρόκειται για εταιρεία ενημέρωσης οφειλετών.",
+    "summary_en": "Note the withheld caller ID and stated role. Check whether a debt notification company made the call.",
+    "keywords": [
+      "εισπρακτική",
+      "εταιρεία",
+      "οφειλή",
+      "οφειλές",
+      "οχλήσεις",
+      "debt",
+      "collection",
+      "calls",
+      "Κλήση με απόκρυψη",
+      "Withheld caller ID"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "debt",
+        "critical": true
+      },
+      {
+        "fact_key": "debt_issue",
+        "op": "equals",
+        "value": "hidden",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Εξακριβώστε ποιος καλεί. Οι κανόνες των εταιρειών ενημέρωσης δεν ισχύουν αυτομάτως για κάθε καλούντα."
+    ],
+    "exclusions_en": [
+      "Identify the caller. Rules for debt notification companies do not apply automatically to every caller."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Ώρα κλήσης",
+      "Περιγραφή χωρίς αριθμούς"
+    ],
+    "evidence_checklist_en": [
+      "Call time",
+      "Description without phone numbers"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://kataggelies.mindev.gov.gr/%CE%B5%CE%BD%CE%B7%CE%BC%CE%AD%CF%81%CF%89%CF%83%CE%B7-%CE%BA%CE%B1%CF%84%CE%B1%CE%BD%CE%B1%CE%BB%CF%89%CF%84%CF%8E%CE%BD/%CE%BB%CE%BF%CE%B9%CF%80%CE%AC-%CF%87%CF%81%CE%B7%CE%BC%CE%B1%CF%84%CE%BF-%CE%BF%CE%B9%CE%BA%CE%BF%CE%BD%CE%BF%CE%BC%CE%B9%CE%BA%CE%AC/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": true,
+    "template_id": "tpl_debt_hidden",
+    "source_ids": [
+      "src_debt"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_bank_report",
+    "authority_id": "guide_bank",
+    "category": "bank_supervision",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Εποπτική αναφορά",
+    "title_en": "Supervisory report",
+    "summary_el": "Ελέγξτε αν το ίδρυμα εποπτεύεται από την Τράπεζα της Ελλάδος και αν το θέμα περιλαμβάνεται στις αρμοδιότητές της.",
+    "summary_en": "Check whether the Bank of Greece supervises the institution and whether the issue falls within its remit.",
+    "keywords": [
+      "τραπεζική",
+      "εποπτεία",
+      "τράπεζα",
+      "ττε",
+      "hobis",
+      "εποπτικός",
+      "bank",
+      "supervision",
+      "Εποπτική αναφορά",
+      "Supervisory report"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "bank_supervision",
+        "critical": true
+      },
+      {
+        "fact_key": "bank_supervision_issue",
+        "op": "equals",
+        "value": "report",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Η εποπτεία διαφέρει από τη διαμεσολάβηση. Η Τράπεζα της Ελλάδος δεν επιδικάζει αποζημιώσεις."
+    ],
+    "exclusions_en": [
+      "Supervision differs from mediation. The Bank of Greece does not award individual compensation."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Κατηγορία ιδρύματος",
+      "Επίμαχη πρακτική και προηγούμενη απάντηση"
+    ],
+    "evidence_checklist_en": [
+      "Institution type",
+      "Practice and prior response"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://www.bankofgreece.gr/kiries-leitourgies/epopteia/pistwtika-idrymata/kataggelies-sthn-tte",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_bank_report",
+    "source_ids": [
+      "src_bank",
+      "src_hobis_scope"
+    ],
+    "version": "1.0.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24"
+  },
+  {
+    "id": "proc_bank_mediation",
+    "authority_id": "hobis",
+    "category": "bank_supervision",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Ατομική τραπεζική διαφορά",
+    "title_en": "Individual banking dispute",
+    "summary_el": "Για ατομική διαφορά εξετάστε χωριστά τους όρους διαμεσολάβησης του ΕΧΜ και την προηγούμενη αλληλογραφία με το ίδρυμα.",
+    "summary_en": "For an individual dispute, check the Financial Ombudsman’s eligibility rules and prior correspondence with the institution.",
+    "keywords": [
+      "τραπεζική",
+      "εποπτεία",
+      "τράπεζα",
+      "ττε",
+      "hobis",
+      "εποπτικός",
+      "bank",
+      "supervision",
+      "Ατομική τραπεζική διαφορά",
+      "Individual banking dispute"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "bank_supervision",
+        "critical": true
+      },
+      {
+        "fact_key": "bank_supervision_issue",
+        "op": "equals",
+        "value": "mediation",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Η εποπτεία διαφέρει από τη διαμεσολάβηση. Η Τράπεζα της Ελλάδος δεν επιδικάζει αποζημιώσεις."
+    ],
+    "exclusions_en": [
+      "Supervision differs from mediation. The Bank of Greece does not award individual compensation."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Γραπτό παράπονο",
+      "Απάντηση ιδρύματος"
+    ],
+    "evidence_checklist_en": [
+      "Written complaint",
+      "Institution response"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://hobis.gr/ombudsman/",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-26"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_bank_mediation",
+    "source_ids": [
+      "src_bank",
+      "src_hobis_scope"
+    ],
     "version": "1.0.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",

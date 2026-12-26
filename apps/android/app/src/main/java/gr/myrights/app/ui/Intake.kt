@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Article
+import androidx.compose.material.icons.automirrored.outlined.PhoneCallback
 import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
@@ -59,7 +61,17 @@ internal val sectors = listOf(
     Sector("social_security", "e-ΕΦΚΑ", "e-EFKA", Icons.Outlined.Badge),
     Sector("food_health", "Τρόφιμα", "Food safety", Icons.Outlined.Restaurant),
     Sector("property_environment", "Δόμηση", "Construction", Icons.Outlined.HomeWork),
-    Sector("fraud_criminal", "Απάτη", "Fraud", Icons.Outlined.GppBad)
+    Sector("fraud_criminal", "Απάτη", "Fraud", Icons.Outlined.GppBad),
+    Sector("ferry", "Πλοία", "Ferries", Icons.Outlined.DirectionsBoat),
+    Sector("rail", "Τρένα", "Rail", Icons.Outlined.Train),
+    Sector("bus", "Λεωφορεία", "Coaches", Icons.Outlined.DirectionsBus),
+    Sector("tour", "Ταξιδιωτικά πακέτα", "Travel packages", Icons.Outlined.Luggage),
+    Sector("lease", "Ενοίκιο", "Renting", Icons.Outlined.Key),
+    Sector("health", "Υγεία", "Health", Icons.Outlined.LocalHospital),
+    Sector("terms", "Συμβάσεις", "Contracts", Icons.AutoMirrored.Outlined.Article),
+    Sector("geo", "Αγορές στην ΕΕ", "EU shopping", Icons.Outlined.Public),
+    Sector("debt", "Οχλήσεις", "Debt calls", Icons.AutoMirrored.Outlined.PhoneCallback),
+    Sector("bank_supervision", "Εποπτεία τραπεζών", "Bank oversight", Icons.Outlined.AssuredWorkload)
 )
 
 internal enum class Stage { Start, Details, Results }
@@ -216,7 +228,7 @@ private fun Composer(state: Intake, greek: Boolean, urgent: Boolean, submit: () 
     val hint = if (greek) "π.χ. Το δέμα μου έφτασε κατεστραμμένο…" else "e.g. My parcel arrived damaged…"
     val canSearch = state.query.isNotBlank()
     Surface(Modifier.fillMaxWidth().padding(top = 5.dp), color = colors.surface,
-        shape = MaterialTheme.shapes.extraLarge, border = BorderStroke(1.dp, colors.outlineVariant), shadowElevation = 2.dp) {
+        shape = MaterialTheme.shapes.extraLarge, border = BorderStroke(1.dp, colors.outlineVariant), shadowElevation = 1.dp) {
         Column(Modifier.padding(17.dp)) {
             BasicTextField(
                 state = state.description, inputTransformation = InputTransformation.maxLengthReject(4000),

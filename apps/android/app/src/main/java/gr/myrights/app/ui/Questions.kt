@@ -38,6 +38,55 @@ internal data class Choice(val id: String, val el: String, val en: String)
 internal data class Question(val key: String, val el: String, val en: String, val options: List<Choice> = emptyList())
 
 internal val questions = listOf(
+    Question("ferry_issue", "Τι συνέβη στο ταξίδι με πλοίο;", "What happened on the crossing?", listOf(
+        Choice("cancel", "Ματαίωση δρομολογίου", "Cancelled sailing"),
+        Choice("departure", "Καθυστέρηση αναχώρησης", "Departure delay"),
+        Choice("arrival", "Καθυστερημένη άφιξη", "Late ferry arrival")
+    )),
+    Question("rail_issue", "Ποιο ήταν το πρόβλημα με το τρένο;", "What happened on the train journey?", listOf(
+        Choice("cancel", "Ακύρωση τρένου", "Train cancellation"),
+        Choice("delay", "Καθυστέρηση τρένου", "Train delay"),
+        Choice("connection", "Χαμένη ανταπόκριση", "Missed train connection")
+    )),
+    Question("bus_issue", "Τι συνέβη στο δρομολόγιο;", "What happened on the coach journey?", listOf(
+        Choice("cancel", "Ματαίωση λεωφορείου", "Cancelled coach"),
+        Choice("delay", "Αναμονή στον σταθμό", "Delay at the terminal"),
+        Choice("early", "Πρόωρη αναχώρηση", "Early departure")
+    )),
+    Question("tour_issue", "Τι αφορά το ταξιδιωτικό πακέτο;", "What is the package travel issue?", listOf(
+        Choice("info", "Ασαφής προσφορά πακέτου", "Unclear package offer"),
+        Choice("change", "Αλλαγή τιμής ή όρων πακέτου", "Package price or terms changed"),
+        Choice("service", "Παροχή που έλειπε στο ταξίδι", "Missing package service")
+    )),
+    Question("lease_issue", "Τι αφορά η μίσθωση;", "What is the rental issue?", listOf(
+        Choice("defect", "Ελάττωμα στο μίσθιο", "Defect in rented property"),
+        Choice("return", "Παράδοση μισθίου", "Returning the property"),
+        Choice("deposit", "Επιστροφή εγγύησης", "Return of rental deposit")
+    )),
+    Question("health_issue", "Τι χρειάζεστε από νοσοκομείο του ΕΣΥ;", "What do you need from an ESY public hospital?", listOf(
+        Choice("complaint", "Παράπονο για νοσοκομείο", "Hospital complaint"),
+        Choice("guidance", "Ενημέρωση ασθενούς", "Patient rights information"),
+        Choice("access", "Πρόσβαση χωρίς ασφάλιση", "Access without insurance")
+    )),
+    Question("terms_issue", "Ποιος όρος καταναλωτικής σύμβασης σας απασχολεί;", "Which consumer contract term concerns you?", listOf(
+        Choice("renew", "Αυτόματη ανανέωση", "Automatic renewal"),
+        Choice("penalty", "Υψηλή χρέωση ακύρωσης", "High cancellation charge"),
+        Choice("unilateral", "Μονομερής αλλαγή όρων", "Unilateral change")
+    )),
+    Question("geo_issue", "Πού εμφανίστηκε ο περιορισμός στην ΕΕ;", "Where did you encounter the EU shopping restriction?", listOf(
+        Choice("redirect", "Ανακατεύθυνση ιστοσελίδας", "Website redirection"),
+        Choice("payment", "Απόρριψη μέσου πληρωμής", "Payment method rejected"),
+        Choice("pickup", "Άρνηση τοπικής παραλαβής", "Local collection refused")
+    )),
+    Question("debt_issue", "Τι παρατηρήσατε στις κλήσεις για οφειλή;", "What happened during the debt calls?", listOf(
+        Choice("frequency", "Επαναλαμβανόμενες κλήσεις", "Repeated debt calls"),
+        Choice("third", "Γνωστοποίηση σε τρίτο", "Disclosure to another person"),
+        Choice("hidden", "Κλήση με απόκρυψη", "Withheld caller ID")
+    )),
+    Question("bank_supervision_issue", "Τι επιδιώκετε από την τράπεζα;", "What is your goal in a bank dispute?", listOf(
+        Choice("report", "Εποπτική αναφορά", "Supervisory report"),
+        Choice("mediation", "Ατομική τραπεζική διαφορά", "Individual banking dispute")
+    )),
     Question("counterparty_type", "Με ποιον έχετε διαφορά;", "Who is the dispute with?", listOf(
         Choice("private_business", "Επιχείρηση", "Business"),
         Choice("public_authority", "Δημόσια αρχή", "Public authority")
@@ -171,9 +220,16 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                     Text(if (greek) authority.nameEl else authority.nameEn, style = fonts.labelMedium, color = colors.primary)
                     Text(if (greek) p.titleEl else p.titleEn, style = fonts.titleLarge)
                     Text(if (greek) p.summaryEl else p.summaryEn, style = fonts.bodyMedium)
+                    val information = p.channel.channelType == "information_only"
+                    if (information) {
+                        Text(if (greek) "Πηγή ενημέρωσης μόνο. Δεν αποστέλλεται αίτημα."
+                            else "Reference only. No request is sent.", style = fonts.labelMedium, color = colors.primary)
+                        (if (greek) p.exclusionsEl else p.exclusionsEn).forEach { Notice(it) }
+                    }
                     if (p.reviewStatus != "reviewed") Text(if (greek) "Υπό νομικό έλεγχο" else "Awaiting legal review",
                         color = colors.tertiary, style = fonts.labelMedium)
                     p.deadlineRule?.takeIf { it.isVerified && result.catalogFresh && p.reviewStatus == "reviewed" &&
+                        it.sourceIds.isNotEmpty() && (it.sourceIds + p.sourceIds).all { id -> catalog.sourceById(id)?.reviewStatus == "reviewed" } &&
                         catalog.status in setOf(CatalogStatus.reviewed, CatalogStatus.published) }?.let {
                         Text(if (greek) it.noteEl else it.noteEn, style = fonts.labelLarge)
                     }
@@ -186,7 +242,7 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                     }
                     AnimatedVisibility(more) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            (if (greek) p.exclusionsEl else p.exclusionsEn).forEach { Text(it, style = fonts.bodyMedium) }
+                            if (!information) (if (greek) p.exclusionsEl else p.exclusionsEn).forEach { Text(it, style = fonts.bodyMedium) }
                             Text(if (greek) "Χρήσιμα στοιχεία" else "What to gather", style = fonts.titleSmall)
                             (if (greek) p.evidenceChecklistEl else p.evidenceChecklistEn).forEach { Text("• $it", style = fonts.bodyMedium) }
                             Text(if (greek) "Πηγές" else "Sources", style = fonts.titleSmall)

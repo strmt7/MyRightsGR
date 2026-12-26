@@ -97,5 +97,391 @@
     "body_el": "Προς: {{recipient_name}}\nΘέμα: Αίτημα / Αναφορά Πολίτη (Σχετ.: {{order_ref}})\n\nΑξιότιμοι κύριοι,\n\nΥποβάλλω το κάτωθι αίτημα/αναφορά (ημερομηνία περιστατικού: {{event_date}}):\n\n{{summary}}\n\nΠαρακαλώ για την πρωτοκόλληση του παρόντος και τη γραπτή ενημέρωσή μου.\n\nΣΗΜΕΙΩΣΗ: Η παρούσα αναφορά δεν υποκαθιστά αποκλειστικές ενδικοφανείς ή δικαστικές προθεσμίες.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
     "body_en": "To: {{recipient_name}}\nSubject: Citizen Petition / Submission (Ref: {{order_ref}})\n\nDear Sir/Madam,\n\nI submit the following petition/report (event date: {{event_date}}):\n\n{{summary}}\n\nPlease register this submission with a protocol number and respond in writing.\n\nNOTE: An informal petition does NOT substitute for strict administrative or judicial appeal deadlines.\n\nSincerely,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
     "source_ids": ["src_synigoros_politi", "src_gov_gr"]
+  },
+  {
+    "id": "tpl_ferry_cancel",
+    "title_el": "Ματαίωση δρομολογίου",
+    "title_en": "Cancelled sailing",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Ματαίωση δρομολογίου\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Cancelled sailing\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_ferry",
+      "src_ferrygr"
+    ]
+  },
+  {
+    "id": "tpl_ferry_departure",
+    "title_el": "Καθυστέρηση αναχώρησης",
+    "title_en": "Departure delay",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Καθυστέρηση αναχώρησης\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Departure delay\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_ferry",
+      "src_ferrygr"
+    ]
+  },
+  {
+    "id": "tpl_ferry_arrival",
+    "title_el": "Καθυστερημένη άφιξη",
+    "title_en": "Late ferry arrival",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Καθυστερημένη άφιξη\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Late ferry arrival\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_ferry",
+      "src_ferrygr"
+    ]
+  },
+  {
+    "id": "tpl_rail_cancel",
+    "title_el": "Ακύρωση τρένου",
+    "title_en": "Train cancellation",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Ακύρωση τρένου\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Train cancellation\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_rail",
+      "src_railgr"
+    ]
+  },
+  {
+    "id": "tpl_rail_delay",
+    "title_el": "Καθυστέρηση τρένου",
+    "title_en": "Train delay",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Καθυστέρηση τρένου\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Train delay\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_rail",
+      "src_railgr"
+    ]
+  },
+  {
+    "id": "tpl_rail_connection",
+    "title_el": "Χαμένη ανταπόκριση",
+    "title_en": "Missed train connection",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Χαμένη ανταπόκριση\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Missed train connection\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_rail",
+      "src_railgr"
+    ]
+  },
+  {
+    "id": "tpl_bus_cancel",
+    "title_el": "Ματαίωση λεωφορείου",
+    "title_en": "Cancelled coach",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Ματαίωση λεωφορείου\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Cancelled coach\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_bus"
+    ]
+  },
+  {
+    "id": "tpl_bus_delay",
+    "title_el": "Αναμονή στον σταθμό",
+    "title_en": "Delay at the terminal",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Αναμονή στον σταθμό\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Delay at the terminal\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_bus"
+    ]
+  },
+  {
+    "id": "tpl_bus_early",
+    "title_el": "Πρόωρη αναχώρηση",
+    "title_en": "Early departure",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Πρόωρη αναχώρηση\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Early departure\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_bus"
+    ]
+  },
+  {
+    "id": "tpl_tour_info",
+    "title_el": "Ασαφής προσφορά πακέτου",
+    "title_en": "Unclear package offer",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Ασαφής προσφορά πακέτου\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Unclear package offer\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_tour"
+    ]
+  },
+  {
+    "id": "tpl_tour_change",
+    "title_el": "Αλλαγή τιμής ή όρων πακέτου",
+    "title_en": "Package price or terms changed",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Αλλαγή τιμής ή όρων πακέτου\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Package price or terms changed\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_tour"
+    ]
+  },
+  {
+    "id": "tpl_tour_service",
+    "title_el": "Παροχή που έλειπε στο ταξίδι",
+    "title_en": "Missing package service",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Παροχή που έλειπε στο ταξίδι\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Missing package service\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_tour"
+    ]
+  },
+  {
+    "id": "tpl_lease_defect",
+    "title_el": "Ελάττωμα στο μίσθιο",
+    "title_en": "Defect in rented property",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Ελάττωμα στο μίσθιο\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Defect in rented property\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_lease"
+    ]
+  },
+  {
+    "id": "tpl_lease_return",
+    "title_el": "Παράδοση μισθίου",
+    "title_en": "Returning the property",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Παράδοση μισθίου\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Returning the property\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_lease"
+    ]
+  },
+  {
+    "id": "tpl_lease_deposit",
+    "title_el": "Επιστροφή εγγύησης",
+    "title_en": "Return of rental deposit",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Επιστροφή εγγύησης\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Return of rental deposit\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_lease",
+      "src_deposit"
+    ]
+  },
+  {
+    "id": "tpl_health_complaint",
+    "title_el": "Παράπονο για νοσοκομείο",
+    "title_en": "Hospital complaint",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Παράπονο για νοσοκομείο\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Hospital complaint\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_health"
+    ]
+  },
+  {
+    "id": "tpl_health_guidance",
+    "title_el": "Ενημέρωση ασθενούς",
+    "title_en": "Patient rights information",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Ενημέρωση ασθενούς\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Patient rights information\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_health"
+    ]
+  },
+  {
+    "id": "tpl_health_access",
+    "title_el": "Πρόσβαση χωρίς ασφάλιση",
+    "title_en": "Access without insurance",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Πρόσβαση χωρίς ασφάλιση\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Access without insurance\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_health"
+    ]
+  },
+  {
+    "id": "tpl_terms_renew",
+    "title_el": "Αυτόματη ανανέωση",
+    "title_en": "Automatic renewal",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Αυτόματη ανανέωση\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Automatic renewal\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_terms"
+    ]
+  },
+  {
+    "id": "tpl_terms_penalty",
+    "title_el": "Υψηλή χρέωση ακύρωσης",
+    "title_en": "High cancellation charge",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Υψηλή χρέωση ακύρωσης\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — High cancellation charge\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_terms"
+    ]
+  },
+  {
+    "id": "tpl_terms_unilateral",
+    "title_el": "Μονομερής αλλαγή όρων",
+    "title_en": "Unilateral change",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Μονομερής αλλαγή όρων\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Unilateral change\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_terms"
+    ]
+  },
+  {
+    "id": "tpl_geo_redirect",
+    "title_el": "Ανακατεύθυνση ιστοσελίδας",
+    "title_en": "Website redirection",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Ανακατεύθυνση ιστοσελίδας\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Website redirection\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_geo"
+    ]
+  },
+  {
+    "id": "tpl_geo_payment",
+    "title_el": "Απόρριψη μέσου πληρωμής",
+    "title_en": "Payment method rejected",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Απόρριψη μέσου πληρωμής\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Payment method rejected\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_geo"
+    ]
+  },
+  {
+    "id": "tpl_geo_pickup",
+    "title_el": "Άρνηση τοπικής παραλαβής",
+    "title_en": "Local collection refused",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Άρνηση τοπικής παραλαβής\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Local collection refused\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_geo"
+    ]
+  },
+  {
+    "id": "tpl_debt_frequency",
+    "title_el": "Επαναλαμβανόμενες κλήσεις",
+    "title_en": "Repeated debt calls",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Επαναλαμβανόμενες κλήσεις\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Repeated debt calls\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_debt"
+    ]
+  },
+  {
+    "id": "tpl_debt_third",
+    "title_el": "Γνωστοποίηση σε τρίτο",
+    "title_en": "Disclosure to another person",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Γνωστοποίηση σε τρίτο\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Disclosure to another person\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_debt"
+    ]
+  },
+  {
+    "id": "tpl_debt_hidden",
+    "title_el": "Κλήση με απόκρυψη",
+    "title_en": "Withheld caller ID",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Κλήση με απόκρυψη\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Withheld caller ID\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_debt"
+    ]
+  },
+  {
+    "id": "tpl_bank_report",
+    "title_el": "Εποπτική αναφορά",
+    "title_en": "Supervisory report",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Εποπτική αναφορά\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Supervisory report\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_bank",
+      "src_hobis_scope"
+    ]
+  },
+  {
+    "id": "tpl_bank_mediation",
+    "title_el": "Ατομική τραπεζική διαφορά",
+    "title_en": "Individual banking dispute",
+    "required_facts": [
+      "summary"
+    ],
+    "body_el": "Θέμα — Ατομική τραπεζική διαφορά\n\n{{summary}}\n\nΠαρακαλώ ενημερώστε με γραπτώς για τη διαδικασία και τα δικαιολογητικά που απαιτούνται για την εξέταση του αιτήματός μου.",
+    "body_en": "Subject — Individual banking dispute\n\n{{summary}}\n\nPlease explain in writing how this request will be assessed and what supporting records are required.",
+    "source_ids": [
+      "src_bank",
+      "src_hobis_scope"
+    ]
   }
 ]

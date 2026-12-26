@@ -7,6 +7,7 @@ import gr.myrights.rules.RightsGraphEngine
 import java.io.File
 import org.junit.Assert.*
 import org.junit.Test
+import kotlinx.serialization.json.*
 
 class IntakeTest {
     private val catalog = CatalogVerifier.json.decodeFromString<CatalogPackage>(File("src/main/assets/catalog.json").readText())
@@ -50,6 +51,38 @@ class IntakeTest {
             val scores = retriever.search(query)
             assertEquals("courier", suggestions(scores, catalog, engine).first().key)
             assertTrue(engine.route(emptyMap(), scores).abstained)
+        }
+    }
+
+    @Test fun replayGoldenCasesAgainstTheShippedEngine() {
+        val path = File("../../../tests/golden/golden_cases.json")
+        val cases = Json.parseToJsonElement(path.readText()).jsonArray
+        val retriever = LocalBm25Retriever(catalog)
+        for (case in cases) {
+            val row = case.jsonObject
+            val id = row.getValue("id").jsonPrimitive.content
+            val facts = row.getValue("confirmed_facts").jsonObject.mapValues { it.value.jsonPrimitive.content }
+            val scores = retriever.search(row.getValue("input_text").jsonPrimitive.content)
+            val actual = engine.route(facts, scores)
+            val expected = row.getValue("expected_procedure_ids").jsonArray.map { it.jsonPrimitive.content }.toSet()
+            val ids = actual.eligible.map { it.procedure.id }.toSet()
+            assertEquals(id, row.getValue("expected_emergency").jsonPrimitive.boolean, actual.emergencyTriggered)
+            assertEquals(id, row.getValue("expected_abstain").jsonPrimitive.boolean, actual.abstained)
+            assertTrue(id, ids.containsAll(expected))
+            if (row.getValue("tags").jsonArray.contains(JsonPrimitive("exact"))) {
+                assertEquals(id, expected, ids)
+                val missing = row.getValue("expected_missing_facts").jsonArray.map { it.jsonPrimitive.content }.toSet()
+                assertEquals(id, missing, actual.missingCriticalFacts.toSet())
+                val sector = facts.getValue("sector")
+                val fields = relevantQuestions(sector, catalog, engine)
+                for ((key, value) in facts - "sector") {
+                    assertTrue(id, fields.first { it.key == key }.options.any { it.id == value })
+                }
+            }
+            for (route in actual.eligible) {
+                assertTrue(id, route.citedSourceIds.isNotEmpty())
+                assertTrue(id, route.citedSourceIds.all { catalog.sourceById(it) != null })
+            }
         }
     }
 }

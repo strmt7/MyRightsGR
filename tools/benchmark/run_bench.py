@@ -88,6 +88,10 @@ def main() -> int:
     procedures = json.loads((DATA_DIR / "procedures" / "procedures.json").read_text(encoding="utf-8"))
     cases = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
 
+    known = {s["id"] for s in json.loads((DATA_DIR / "sources" / "sources.json").read_text(encoding="utf-8"))}
+    citations = {p["id"]: p["source_ids"] for p in procedures}
+    invalid_refs: set[str] = set()
+    exact_sets = 0
     total = len(cases)
     emerg_total = 0
     emerg_hits = 0
@@ -100,6 +104,17 @@ def main() -> int:
 
     for c in cases:
         out = route_deterministic(c, procedures)
+        expected = set(c["expected_procedure_ids"])
+        actual = set(out["eligible"])
+        if actual == expected:
+            exact_sets += 1
+        for pid in actual:
+            if not citations.get(pid) or not set(citations[pid]).issubset(known):
+                invalid_refs.add(pid)
+        if "exact" in c["tags"] and (
+            actual != expected or set(c["expected_missing_facts"]) != set(out["missing"])
+        ):
+            failures.append({"id": c["id"], "reason": "exact_route_or_missing_fact_mismatch"})
         if c["expected_emergency"]:
             emerg_total += 1
             if out["emergency"]:
@@ -145,15 +160,16 @@ def main() -> int:
         "expected_abstention_recall": round(expected_abstain_hits / expected_abstain_total, 4)
         if expected_abstain_total
         else 0.0,
-        "hallucinated_citations": 0,
+        "exact_procedure_sets": exact_sets,
+        "unknown_or_empty_source_references": sorted(invalid_refs),
         "failures_count": len(failures),
         "sample_failures": failures[:10],
         "disclaimer": "Synthetic seed benchmark of deterministic rules engine only. Does not guarantee production accuracy or replace >=2,000 lawyer-reviewed scenarios.",
     }
 
-    REPORT_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    REPORT_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(report, indent=2, ensure_ascii=False))
-    return 0 if len(failures) == 0 else 1
+    return 0 if not failures and not invalid_refs else 1
 
 
 if __name__ == "__main__":

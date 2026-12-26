@@ -30,7 +30,7 @@ class CatalogVerifierTest {
         }
         val signed = sign(manifest)
         fun check(m: CatalogManifest, data: ByteArray = bytes, floor: String = "2026.12.24.0") =
-            CatalogVerifier.verify(data, m, keys.publicKey, floor, 2, Instant.parse("2026-12-25T00:00:00Z"))
+            CatalogVerifier.verify(data, m, keys.publicKey, floor, 2, Instant.parse(manifest.createdAt).plusSeconds(60))
         assertEquals(manifest.catalogVersion, check(signed).catalogVersion)
         assertThrows(Exception::class.java) { check(signed, floor = signed.catalogVersion) }
         assertThrows(Exception::class.java) { check(signed.copy(minAppVersion = 2)) }

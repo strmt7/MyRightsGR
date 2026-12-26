@@ -158,7 +158,7 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
 
 
 def assemble_catalog(version: str) -> dict[str, Any]:
-    now = datetime(2026, 12, 24, 0, 0, 0, tzinfo=timezone.utc)
+    now = datetime.strptime(version.rsplit(".", 1)[0], "%Y.%m.%d").replace(tzinfo=timezone.utc)
     expires = now + timedelta(days=90)
     return {
         "schema_version": "1.0.0",
@@ -212,7 +212,7 @@ def make_manifest(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build & validate MyRightsGR catalog.")
-    parser.add_argument("--version", default="2026.12.24.1")
+    parser.add_argument("--version", default="2026.12.26.1")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--sign-key", type=Path, default=None, help="Offline Ed25519 PEM private key path")
     parser.add_argument("--key-id", default="unsigned-draft")

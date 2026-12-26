@@ -5607,5 +5607,1743 @@
       "el"
     ],
     "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0225",
+    "family": "ferry",
+    "language": "el",
+    "input_text": "Ματαίωση δρομολογίου",
+    "confirmed_facts": {
+      "sector": "ferry",
+      "ferry_issue": "cancel"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "ferry"
+    ],
+    "expected_procedure_ids": [
+      "proc_ferry_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "ferry",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0226",
+    "family": "ferry",
+    "language": "en",
+    "input_text": "Cancelled sailing",
+    "confirmed_facts": {
+      "sector": "ferry",
+      "ferry_issue": "cancel"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "ferry"
+    ],
+    "expected_procedure_ids": [
+      "proc_ferry_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "ferry",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0227",
+    "family": "ferry",
+    "language": "el",
+    "input_text": "Καθυστέρηση αναχώρησης",
+    "confirmed_facts": {
+      "sector": "ferry",
+      "ferry_issue": "departure"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "ferry"
+    ],
+    "expected_procedure_ids": [
+      "proc_ferry_departure"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "ferry",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0228",
+    "family": "ferry",
+    "language": "en",
+    "input_text": "Departure delay",
+    "confirmed_facts": {
+      "sector": "ferry",
+      "ferry_issue": "departure"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "ferry"
+    ],
+    "expected_procedure_ids": [
+      "proc_ferry_departure"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "ferry",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0229",
+    "family": "ferry",
+    "language": "el",
+    "input_text": "Καθυστερημένη άφιξη",
+    "confirmed_facts": {
+      "sector": "ferry",
+      "ferry_issue": "arrival"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "ferry"
+    ],
+    "expected_procedure_ids": [
+      "proc_ferry_arrival"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "ferry",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0230",
+    "family": "ferry",
+    "language": "en",
+    "input_text": "Late ferry arrival",
+    "confirmed_facts": {
+      "sector": "ferry",
+      "ferry_issue": "arrival"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "ferry"
+    ],
+    "expected_procedure_ids": [
+      "proc_ferry_arrival"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "ferry",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0231",
+    "family": "rail",
+    "language": "el",
+    "input_text": "Ακύρωση τρένου",
+    "confirmed_facts": {
+      "sector": "rail",
+      "rail_issue": "cancel"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "rail"
+    ],
+    "expected_procedure_ids": [
+      "proc_rail_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "rail",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0232",
+    "family": "rail",
+    "language": "en",
+    "input_text": "Train cancellation",
+    "confirmed_facts": {
+      "sector": "rail",
+      "rail_issue": "cancel"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "rail"
+    ],
+    "expected_procedure_ids": [
+      "proc_rail_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "rail",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0233",
+    "family": "rail",
+    "language": "el",
+    "input_text": "Καθυστέρηση τρένου",
+    "confirmed_facts": {
+      "sector": "rail",
+      "rail_issue": "delay"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "rail"
+    ],
+    "expected_procedure_ids": [
+      "proc_rail_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "rail",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0234",
+    "family": "rail",
+    "language": "en",
+    "input_text": "Train delay",
+    "confirmed_facts": {
+      "sector": "rail",
+      "rail_issue": "delay"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "rail"
+    ],
+    "expected_procedure_ids": [
+      "proc_rail_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "rail",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0235",
+    "family": "rail",
+    "language": "el",
+    "input_text": "Χαμένη ανταπόκριση",
+    "confirmed_facts": {
+      "sector": "rail",
+      "rail_issue": "connection"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "rail"
+    ],
+    "expected_procedure_ids": [
+      "proc_rail_connection"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "rail",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0236",
+    "family": "rail",
+    "language": "en",
+    "input_text": "Missed train connection",
+    "confirmed_facts": {
+      "sector": "rail",
+      "rail_issue": "connection"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "rail"
+    ],
+    "expected_procedure_ids": [
+      "proc_rail_connection"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "rail",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0237",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Ματαίωση λεωφορείου",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "cancel"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0238",
+    "family": "bus",
+    "language": "en",
+    "input_text": "Cancelled coach",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "cancel"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0239",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Αναμονή στον σταθμό",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0240",
+    "family": "bus",
+    "language": "en",
+    "input_text": "Delay at the terminal",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0241",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Πρόωρη αναχώρηση",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "early"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_early"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0242",
+    "family": "bus",
+    "language": "en",
+    "input_text": "Early departure",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "early"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_early"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0243",
+    "family": "tour",
+    "language": "el",
+    "input_text": "Ασαφής προσφορά πακέτου",
+    "confirmed_facts": {
+      "sector": "tour",
+      "tour_issue": "info"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tour"
+    ],
+    "expected_procedure_ids": [
+      "proc_tour_info"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "tour",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0244",
+    "family": "tour",
+    "language": "en",
+    "input_text": "Unclear package offer",
+    "confirmed_facts": {
+      "sector": "tour",
+      "tour_issue": "info"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tour"
+    ],
+    "expected_procedure_ids": [
+      "proc_tour_info"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "tour",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0245",
+    "family": "tour",
+    "language": "el",
+    "input_text": "Αλλαγή τιμής ή όρων πακέτου",
+    "confirmed_facts": {
+      "sector": "tour",
+      "tour_issue": "change"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tour"
+    ],
+    "expected_procedure_ids": [
+      "proc_tour_change"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "tour",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0246",
+    "family": "tour",
+    "language": "en",
+    "input_text": "Package price or terms changed",
+    "confirmed_facts": {
+      "sector": "tour",
+      "tour_issue": "change"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tour"
+    ],
+    "expected_procedure_ids": [
+      "proc_tour_change"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "tour",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0247",
+    "family": "tour",
+    "language": "el",
+    "input_text": "Παροχή που έλειπε στο ταξίδι",
+    "confirmed_facts": {
+      "sector": "tour",
+      "tour_issue": "service"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tour"
+    ],
+    "expected_procedure_ids": [
+      "proc_tour_service"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "tour",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0248",
+    "family": "tour",
+    "language": "en",
+    "input_text": "Missing package service",
+    "confirmed_facts": {
+      "sector": "tour",
+      "tour_issue": "service"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "tour"
+    ],
+    "expected_procedure_ids": [
+      "proc_tour_service"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "tour",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0249",
+    "family": "lease",
+    "language": "el",
+    "input_text": "Ελάττωμα στο μίσθιο",
+    "confirmed_facts": {
+      "sector": "lease",
+      "lease_issue": "defect"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "lease"
+    ],
+    "expected_procedure_ids": [
+      "proc_lease_defect"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "lease",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0250",
+    "family": "lease",
+    "language": "en",
+    "input_text": "Defect in rented property",
+    "confirmed_facts": {
+      "sector": "lease",
+      "lease_issue": "defect"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "lease"
+    ],
+    "expected_procedure_ids": [
+      "proc_lease_defect"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "lease",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0251",
+    "family": "lease",
+    "language": "el",
+    "input_text": "Παράδοση μισθίου",
+    "confirmed_facts": {
+      "sector": "lease",
+      "lease_issue": "return"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "lease"
+    ],
+    "expected_procedure_ids": [
+      "proc_lease_return"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "lease",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0252",
+    "family": "lease",
+    "language": "en",
+    "input_text": "Returning the property",
+    "confirmed_facts": {
+      "sector": "lease",
+      "lease_issue": "return"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "lease"
+    ],
+    "expected_procedure_ids": [
+      "proc_lease_return"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "lease",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0253",
+    "family": "lease",
+    "language": "el",
+    "input_text": "Επιστροφή εγγύησης",
+    "confirmed_facts": {
+      "sector": "lease",
+      "lease_issue": "deposit"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "lease"
+    ],
+    "expected_procedure_ids": [
+      "proc_lease_deposit"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "lease",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0254",
+    "family": "lease",
+    "language": "en",
+    "input_text": "Return of rental deposit",
+    "confirmed_facts": {
+      "sector": "lease",
+      "lease_issue": "deposit"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "lease"
+    ],
+    "expected_procedure_ids": [
+      "proc_lease_deposit"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "lease",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0255",
+    "family": "health",
+    "language": "el",
+    "input_text": "Παράπονο για νοσοκομείο",
+    "confirmed_facts": {
+      "sector": "health",
+      "health_issue": "complaint"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "health"
+    ],
+    "expected_procedure_ids": [
+      "proc_health_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "health",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0256",
+    "family": "health",
+    "language": "en",
+    "input_text": "Hospital complaint",
+    "confirmed_facts": {
+      "sector": "health",
+      "health_issue": "complaint"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "health"
+    ],
+    "expected_procedure_ids": [
+      "proc_health_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "health",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0257",
+    "family": "health",
+    "language": "el",
+    "input_text": "Ενημέρωση ασθενούς",
+    "confirmed_facts": {
+      "sector": "health",
+      "health_issue": "guidance"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "health"
+    ],
+    "expected_procedure_ids": [
+      "proc_health_guidance"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "health",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0258",
+    "family": "health",
+    "language": "en",
+    "input_text": "Patient rights information",
+    "confirmed_facts": {
+      "sector": "health",
+      "health_issue": "guidance"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "health"
+    ],
+    "expected_procedure_ids": [
+      "proc_health_guidance"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "health",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0259",
+    "family": "health",
+    "language": "el",
+    "input_text": "Πρόσβαση χωρίς ασφάλιση",
+    "confirmed_facts": {
+      "sector": "health",
+      "health_issue": "access"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "health"
+    ],
+    "expected_procedure_ids": [
+      "proc_health_access"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "health",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0260",
+    "family": "health",
+    "language": "en",
+    "input_text": "Access without insurance",
+    "confirmed_facts": {
+      "sector": "health",
+      "health_issue": "access"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "health"
+    ],
+    "expected_procedure_ids": [
+      "proc_health_access"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "health",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0261",
+    "family": "terms",
+    "language": "el",
+    "input_text": "Αυτόματη ανανέωση",
+    "confirmed_facts": {
+      "sector": "terms",
+      "terms_issue": "renew"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "terms"
+    ],
+    "expected_procedure_ids": [
+      "proc_terms_renew"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "terms",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0262",
+    "family": "terms",
+    "language": "en",
+    "input_text": "Automatic renewal",
+    "confirmed_facts": {
+      "sector": "terms",
+      "terms_issue": "renew"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "terms"
+    ],
+    "expected_procedure_ids": [
+      "proc_terms_renew"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "terms",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0263",
+    "family": "terms",
+    "language": "el",
+    "input_text": "Υψηλή χρέωση ακύρωσης",
+    "confirmed_facts": {
+      "sector": "terms",
+      "terms_issue": "penalty"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "terms"
+    ],
+    "expected_procedure_ids": [
+      "proc_terms_penalty"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "terms",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0264",
+    "family": "terms",
+    "language": "en",
+    "input_text": "High cancellation charge",
+    "confirmed_facts": {
+      "sector": "terms",
+      "terms_issue": "penalty"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "terms"
+    ],
+    "expected_procedure_ids": [
+      "proc_terms_penalty"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "terms",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0265",
+    "family": "terms",
+    "language": "el",
+    "input_text": "Μονομερής αλλαγή όρων",
+    "confirmed_facts": {
+      "sector": "terms",
+      "terms_issue": "unilateral"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "terms"
+    ],
+    "expected_procedure_ids": [
+      "proc_terms_unilateral"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "terms",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0266",
+    "family": "terms",
+    "language": "en",
+    "input_text": "Unilateral change",
+    "confirmed_facts": {
+      "sector": "terms",
+      "terms_issue": "unilateral"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "terms"
+    ],
+    "expected_procedure_ids": [
+      "proc_terms_unilateral"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "terms",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0267",
+    "family": "geo",
+    "language": "el",
+    "input_text": "Ανακατεύθυνση ιστοσελίδας",
+    "confirmed_facts": {
+      "sector": "geo",
+      "geo_issue": "redirect"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "geo"
+    ],
+    "expected_procedure_ids": [
+      "proc_geo_redirect"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "geo",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0268",
+    "family": "geo",
+    "language": "en",
+    "input_text": "Website redirection",
+    "confirmed_facts": {
+      "sector": "geo",
+      "geo_issue": "redirect"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "geo"
+    ],
+    "expected_procedure_ids": [
+      "proc_geo_redirect"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "geo",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0269",
+    "family": "geo",
+    "language": "el",
+    "input_text": "Απόρριψη μέσου πληρωμής",
+    "confirmed_facts": {
+      "sector": "geo",
+      "geo_issue": "payment"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "geo"
+    ],
+    "expected_procedure_ids": [
+      "proc_geo_payment"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "geo",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0270",
+    "family": "geo",
+    "language": "en",
+    "input_text": "Payment method rejected",
+    "confirmed_facts": {
+      "sector": "geo",
+      "geo_issue": "payment"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "geo"
+    ],
+    "expected_procedure_ids": [
+      "proc_geo_payment"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "geo",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0271",
+    "family": "geo",
+    "language": "el",
+    "input_text": "Άρνηση τοπικής παραλαβής",
+    "confirmed_facts": {
+      "sector": "geo",
+      "geo_issue": "pickup"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "geo"
+    ],
+    "expected_procedure_ids": [
+      "proc_geo_pickup"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "geo",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0272",
+    "family": "geo",
+    "language": "en",
+    "input_text": "Local collection refused",
+    "confirmed_facts": {
+      "sector": "geo",
+      "geo_issue": "pickup"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "geo"
+    ],
+    "expected_procedure_ids": [
+      "proc_geo_pickup"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "geo",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0273",
+    "family": "debt",
+    "language": "el",
+    "input_text": "Επαναλαμβανόμενες κλήσεις",
+    "confirmed_facts": {
+      "sector": "debt",
+      "debt_issue": "frequency"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "debt"
+    ],
+    "expected_procedure_ids": [
+      "proc_debt_frequency"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "debt",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0274",
+    "family": "debt",
+    "language": "en",
+    "input_text": "Repeated debt calls",
+    "confirmed_facts": {
+      "sector": "debt",
+      "debt_issue": "frequency"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "debt"
+    ],
+    "expected_procedure_ids": [
+      "proc_debt_frequency"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "debt",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0275",
+    "family": "debt",
+    "language": "el",
+    "input_text": "Γνωστοποίηση σε τρίτο",
+    "confirmed_facts": {
+      "sector": "debt",
+      "debt_issue": "third"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "debt"
+    ],
+    "expected_procedure_ids": [
+      "proc_debt_third"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "debt",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0276",
+    "family": "debt",
+    "language": "en",
+    "input_text": "Disclosure to another person",
+    "confirmed_facts": {
+      "sector": "debt",
+      "debt_issue": "third"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "debt"
+    ],
+    "expected_procedure_ids": [
+      "proc_debt_third"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "debt",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0277",
+    "family": "debt",
+    "language": "el",
+    "input_text": "Κλήση με απόκρυψη",
+    "confirmed_facts": {
+      "sector": "debt",
+      "debt_issue": "hidden"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "debt"
+    ],
+    "expected_procedure_ids": [
+      "proc_debt_hidden"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "debt",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0278",
+    "family": "debt",
+    "language": "en",
+    "input_text": "Withheld caller ID",
+    "confirmed_facts": {
+      "sector": "debt",
+      "debt_issue": "hidden"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "debt"
+    ],
+    "expected_procedure_ids": [
+      "proc_debt_hidden"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "debt",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0279",
+    "family": "bank_supervision",
+    "language": "el",
+    "input_text": "Εποπτική αναφορά",
+    "confirmed_facts": {
+      "sector": "bank_supervision",
+      "bank_supervision_issue": "report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bank_supervision"
+    ],
+    "expected_procedure_ids": [
+      "proc_bank_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bank_supervision",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0280",
+    "family": "bank_supervision",
+    "language": "en",
+    "input_text": "Supervisory report",
+    "confirmed_facts": {
+      "sector": "bank_supervision",
+      "bank_supervision_issue": "report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bank_supervision"
+    ],
+    "expected_procedure_ids": [
+      "proc_bank_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bank_supervision",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0281",
+    "family": "bank_supervision",
+    "language": "el",
+    "input_text": "Ατομική τραπεζική διαφορά",
+    "confirmed_facts": {
+      "sector": "bank_supervision",
+      "bank_supervision_issue": "mediation"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bank_supervision"
+    ],
+    "expected_procedure_ids": [
+      "proc_bank_mediation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bank_supervision",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0282",
+    "family": "bank_supervision",
+    "language": "en",
+    "input_text": "Individual banking dispute",
+    "confirmed_facts": {
+      "sector": "bank_supervision",
+      "bank_supervision_issue": "mediation"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bank_supervision"
+    ],
+    "expected_procedure_ids": [
+      "proc_bank_mediation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bank_supervision",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0283",
+    "family": "ferry",
+    "language": "el",
+    "input_text": "Πλοία",
+    "confirmed_facts": {
+      "sector": "ferry"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "ferry_issue"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "ferry",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0284",
+    "family": "rail",
+    "language": "el",
+    "input_text": "Τρένα",
+    "confirmed_facts": {
+      "sector": "rail"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "rail_issue"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "rail",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0285",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Λεωφορεία",
+    "confirmed_facts": {
+      "sector": "bus"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "bus_issue"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "bus",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0286",
+    "family": "tour",
+    "language": "el",
+    "input_text": "Ταξιδιωτικά πακέτα",
+    "confirmed_facts": {
+      "sector": "tour"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "tour_issue"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "tour",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0287",
+    "family": "lease",
+    "language": "el",
+    "input_text": "Ενοίκιο",
+    "confirmed_facts": {
+      "sector": "lease"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "lease_issue"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "lease",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0288",
+    "family": "health",
+    "language": "el",
+    "input_text": "Υγεία",
+    "confirmed_facts": {
+      "sector": "health"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "health_issue"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "health",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0289",
+    "family": "terms",
+    "language": "el",
+    "input_text": "Συμβάσεις",
+    "confirmed_facts": {
+      "sector": "terms"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "terms_issue"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "terms",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0290",
+    "family": "geo",
+    "language": "el",
+    "input_text": "Αγορές στην ΕΕ",
+    "confirmed_facts": {
+      "sector": "geo"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "geo_issue"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "geo",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0291",
+    "family": "debt",
+    "language": "el",
+    "input_text": "Οχλήσεις",
+    "confirmed_facts": {
+      "sector": "debt"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "debt_issue"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "debt",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0292",
+    "family": "bank_supervision",
+    "language": "el",
+    "input_text": "Εποπτεία τραπεζών",
+    "confirmed_facts": {
+      "sector": "bank_supervision"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "bank_supervision_issue"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "bank_supervision",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
   }
 ]

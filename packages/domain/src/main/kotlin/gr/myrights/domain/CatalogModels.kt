@@ -12,7 +12,7 @@ data class SourceRecord(
     val url: String,
     @SerialName("legal_reference") val legalReference: String,
     @SerialName("retrieved_at") val retrievedAt: String,
-    @SerialName("effective_from") val effectiveFrom: String,
+    @SerialName("effective_from") val effectiveFrom: String?,
     @SerialName("effective_to") val effectiveTo: String? = null,
     @SerialName("next_review") val nextReview: String? = null,
     @SerialName("reuse_status") val reuseStatus: String,

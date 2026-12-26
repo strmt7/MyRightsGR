@@ -17,5 +17,53 @@
   { "from": "proc_airline_eu261_step1", "to": "proc_hcaa_eu261_escalation", "relation": "escalates_to", "note": "Escalate EU261 to HCAA after contacting operating airline." },
   { "from": "proc_hli_named_dispute", "to": "proc_hli_anonymous_report", "relation": "conflicts_with", "note": "Named conciliation vs anonymous inspection report." },
   { "from": "proc_synigoros_politi", "to": "proc_aead_transparency", "relation": "alternative_to", "note": "Maladministration mediation vs integrity/corruption investigation." },
-  { "from": "proc_synigoros_politi", "to": "proc_solvit_eu_public", "relation": "alternative_to", "note": "Domestic Greek public body vs cross-border EU public body." }
+  { "from": "proc_synigoros_politi", "to": "proc_solvit_eu_public", "relation": "alternative_to", "note": "Domestic Greek public body vs cross-border EU public body." },
+  {
+    "from": "proc_bank_report",
+    "to": "proc_bank_mediation",
+    "relation": "alternative_to",
+    "note": "Supervisory reporting and individual dispute resolution serve different purposes."
+  },
+  {
+    "from": "proc_bank_mediation",
+    "to": "proc_hobis_mediation",
+    "relation": "requires",
+    "note": "Check eligibility for financial mediation separately."
+  },
+  {
+    "from": "proc_debt_third",
+    "to": "proc_gdpr_dsr_controller",
+    "relation": "alternative_to",
+    "note": "Separately consider access to personal data."
+  },
+  {
+    "from": "proc_terms_penalty",
+    "to": "proc_synigoros_katanaloti_adr",
+    "relation": "alternative_to",
+    "note": "Check domestic consumer mediation criteria independently."
+  },
+  {
+    "from": "proc_terms_unilateral",
+    "to": "proc_synigoros_katanaloti_adr",
+    "relation": "alternative_to",
+    "note": "Review dispute resolution conditions before choosing a channel."
+  },
+  {
+    "from": "proc_geo_pickup",
+    "to": "proc_ecc_greece_cross_border",
+    "relation": "alternative_to",
+    "note": "Check whether this purchase is a cross-border consumer dispute."
+  },
+  {
+    "from": "proc_geo_redirect",
+    "to": "proc_ecc_greece_cross_border",
+    "relation": "alternative_to",
+    "note": "Check the trader location and prior contact."
+  },
+  {
+    "from": "proc_geo_payment",
+    "to": "proc_ecc_greece_cross_border",
+    "relation": "alternative_to",
+    "note": "Check cross-border eligibility separately."
+  }
 ]

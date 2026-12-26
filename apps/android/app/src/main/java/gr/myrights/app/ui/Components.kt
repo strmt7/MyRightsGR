@@ -15,6 +15,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
@@ -163,14 +165,17 @@ private val destinations = listOf(
 private fun DockItem(index: Int, active: Boolean, greek: Boolean, compact: Boolean, select: (Int) -> Unit, modifier: Modifier) {
     val dest = destinations[index]
     val label = if (greek) dest.el else dest.en
-    val tint by animateColorAsState(if (active) colors.primary else colors.onSurfaceVariant, tween(160), label = "tab ink")
-    val fill by animateColorAsState(if (active) colors.primaryContainer else Color.Transparent, tween(180), label = "tab fill")
-    val progress = animateFloatAsState(if (active) 1f else 0f, spring(stiffness = 540f, dampingRatio = 0.8f), label = "tab lift")
+    val tint = if (active) colors.primary else colors.onSurfaceVariant
+    val fill = colors.primaryContainer
+    val progress = animateFloatAsState(if (active) 1f else 0f, spring(stiffness = 540f, dampingRatio = 0.85f), label = "tab lift")
     Column(
-        modifier.heightIn(min = 48.dp).clip(MaterialTheme.shapes.medium).selectable(active, role = Role.Tab, onClick = { select(index) })
+        modifier.graphicsLayer().heightIn(min = 48.dp).clip(MaterialTheme.shapes.medium).selectable(active, role = Role.Tab, onClick = { select(index) })
             .padding(vertical = 5.dp), horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Box(Modifier.size(52.dp, 32.dp).background(fill, CircleShape), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(52.dp, 32.dp).drawBehind {
+            val amount = progress.value.coerceIn(0f, 1f)
+            if (amount > 0f) drawRoundRect(fill, alpha = amount, cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2))
+        }, contentAlignment = Alignment.Center) {
             Icon(dest.icon, if (compact) label else null, Modifier.size(23.dp).graphicsLayer {
                 scaleX = 1f + progress.value * .08f
                 scaleY = scaleX
@@ -192,7 +197,11 @@ internal fun Frame(
     val rail = !onboarding && with(LocalDensity.current) { window.width.toDp() >= 600.dp }
     val sky = colors.secondaryContainer
     val base = colors.background
-    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(sky, base, base))).safeDrawingPadding(),
+    Box(Modifier.fillMaxSize().background(base).drawWithCache {
+        val depth = 282.dp.toPx()
+        val wash = Brush.verticalGradient(listOf(sky, base), endY = depth)
+        onDrawBehind { drawRect(wash, size = size.copy(height = depth)) }
+    }.safeDrawingPadding(),
         contentAlignment = Alignment.TopCenter) {
         Row(Modifier.widthIn(max = if (rail) 930.dp else 680.dp).fillMaxSize()) {
             if (rail) Surface(Modifier.padding(12.dp).width(92.dp).align(Alignment.CenterVertically), shape = MaterialTheme.shapes.extraLarge) {
@@ -202,20 +211,14 @@ internal fun Frame(
             }
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 BrandBar(greek, language, emergency)
-                AnimatedContent(
-                    targetState = if (onboarding) -1 else tab,
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
-                    transitionSpec = {
-                        val sign = if (targetState > initialState) 1 else -1
-                        (fadeIn(tween(190, 45)) + slideInHorizontally(tween(240, easing = LinearOutSlowInEasing)) { sign * it / 22 })
-                            .togetherWith(fadeOut(tween(90))).using(null)
-                    }, label = "destination"
-                ) { index ->
-                    if (index < 0) Welcome(greek, accept) else holder.SaveableStateProvider(index) { page(index) }
+                // Keep navigation motion local to the dock. A full-screen transition would
+                // redraw the whole document for each frame, even when it is off-screen.
+                Box(Modifier.weight(1f).fillMaxWidth().graphicsLayer()) {
+                    if (onboarding) Welcome(greek, accept) else holder.SaveableStateProvider(tab) { page(tab) }
                 }
                 if (!onboarding && !rail && !WindowInsets.isImeVisible) {
-                    Surface(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 10.dp, top = 4.dp).fillMaxWidth(),
-                        shadowElevation = 4.dp, shape = MaterialTheme.shapes.extraLarge) {
+                    Surface(Modifier.graphicsLayer().padding(start = 14.dp, end = 14.dp, bottom = 10.dp, top = 4.dp).fillMaxWidth(),
+                        shadowElevation = 1.dp, shape = MaterialTheme.shapes.extraLarge) {
                         BoxWithConstraints {
                             val compact = maxWidth < 252.dp * LocalDensity.current.fontScale
                             Row(Modifier.fillMaxWidth().selectableGroup().padding(6.dp)) {
