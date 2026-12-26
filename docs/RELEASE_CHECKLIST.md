@@ -21,7 +21,7 @@
 - [x] Generate release lock, publisher license inventory, SPDX file and bundled notices
 - [x] Implement encrypted portable restore, timeline and copy-only ZIP evidence export
 - [x] Exercise the original five instrumentation tests on disposable API 26, 36 and 37.2 emulators and inspect the alpha bundle locally
-- [x] Run the expanded twelve-test suite on API 36 with synthetic data, including stale edits, export selection and the seller picker
+- [x] Run twelve instrumentation tests per emulator on APIs 26, 36 and 37.2 with synthetic data, including stale edits, export selection and the seller picker. The API 26 checklist test uses the toolbar to avoid the soft keyboard consuming system Back.
 - [ ] Resolve Android SDK distribution exceptions and complete a human review of shipped notices
 - [ ] Verify a clean build with the [bundle checker](../tools/compliance/check_release_bundle.py) against the production candidate
 - [ ] Complete physical accessibility, resilience and performance qualification with [device procedures](ANDROID_REVIEW.md)
@@ -34,7 +34,7 @@
 ## P3 — Production Launch
 - [ ] Independent Greek legal review & sign-off of all rules (`review_status = "reviewed"`)
 - [ ] Replace all `[LEGAL_ENTITY_OR_OWNER_NAME]` / email placeholders
-- [ ] Complete UNIQUE-01 checks on Product Hunt, CORDIS, and Espacenet
+- [ ] Extend the Product Hunt and CORDIS sample and complete the outstanding Espacenet review in [UNIQUE-01](UNIQUE_01_COMPETITOR_LOG.md)
 - [ ] Provision offline Ed25519 catalog-signing keypair & pin public key in `CatalogRepository.kt`
 - [ ] Provision offline Android release keystore & enable Play App Signing
 - [ ] Create `myrights_pro_lifetime` in Google Play Console & complete Data Safety + Tax setup

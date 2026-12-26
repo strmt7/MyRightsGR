@@ -240,8 +240,11 @@ class VisualControlsTest {
             }
             tap("Preparation")
             tap(sample.evidenceChecklistEn.first())
-            device.pressBack()
+            assertTrue("The checklist item was not checked", device.wait(Until.hasObject(By.checked(true)), 8_000))
+            // System Back may dismiss the name keyboard first. The toolbar always requests exit.
+            requireNotNull(device.wait(Until.findObject(By.desc("Back")), 8_000)).click()
             tap("Keep editing")
+            assertTrue("The checked item was lost", device.wait(Until.hasObject(By.checked(true)), 8_000))
             tap("Save checklist")
             assertTrue(rejected.await(8, TimeUnit.SECONDS))
             assertNull(saved.get())

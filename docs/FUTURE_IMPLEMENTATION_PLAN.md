@@ -85,7 +85,7 @@ Check each linked source and each actual contact before review. Resolve old broa
     - Switch `MyRightsGR` to **Private**.
     - Replace all `[LEGAL_ENTITY_OR_OWNER_NAME]`, `[REGISTERED_ADDRESS]`, `[LEGAL_CONTACT_EMAIL]`, and `[SECURITY_CONTACT_EMAIL]` placeholders.
     - Obtain qualified Greek attorney sign-off on all catalog rules, deadlines, `LICENSE`, `EULA_EL.md`, `EULA_EN.md`, `PRIVACY_POLICY_EL_EN.md`, GDPR DPIA screening, and EU AI Act Art. 50 assessment.
-    - Complete remaining UNIQUE-01 checks (Product Hunt, CORDIS, Espacenet).
+    - Extend the [sampled product and research listings](UNIQUE_01_COMPETITOR_LOG.md) and complete the outstanding Espacenet check.
 12. **Release Signing & Play Console Submission**
     - Generate offline Android upload/release keystore (never commit!) and offline Ed25519 catalog-signing keypair (pin public key in `CatalogRepository.kt`).
     - Configure `myrights_pro_lifetime` SKU in Google Play Console, Data Safety form (zero data collected), tax/VAT compliance, and closed beta testing (20 citizens + 5 domain experts per spec B/19).

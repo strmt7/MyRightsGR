@@ -59,6 +59,8 @@ These checks span design iterations. They are separate from physical accessibili
 | 47 | Settings | At the same scale checked that the screenshot control stays visible beside its Greek label. The narrow app bar keeps language and emergency actions accessible. |
 | 48 | Backup actions | Replaced long pill labels splitting Greek words with two shorter actions. Checked both buttons and the password explanation at 320 dp and 200% text on API 36. |
 | 49 | Dates and case history | Accept day-first dates in new entries. Keep calendar dates stable across time zones and show timestamps on the local day. Older ISO dates remain readable. |
+| 50 | Switching languages after a restart | On the optimized APK, created a Greek energy case, entered a synthetic name, marked two of three items, saved and stopped the process. Reopened in English and checked the same name, progress and two selections with English labels. |
+| 51 | Back with the keyboard open | On API 26, the first system Back dismissed the keyboard. The next Back offered to discard changes. The repeatable test uses the toolbar arrow and checks the selection before leaving and again after choosing Keep editing. |
 
 ## How to repeat
 
@@ -92,6 +94,13 @@ Software rendering regressed against the original sample. The flat background tr
 ## Release build rehearsal
 
 On the API 36 host-GPU emulator a universal APK built from the optimized bundle with a local debug test certificate launched in Greek. Two consecutive runs of the same navigation exercise each rendered 270 frames. Median frame time was 17 ms in both, p95 was 22 ms then 20 ms, and the reported janky frame counts were 4 then 6. These are measurements of an emulator using a local test certificate, without production signing or Play delivery.
+
+The bilingual revision `344c624` used the same API 36 host-GPU device with the optimized test APK. Two runs of the four-destination sequence repeated twice, with a 480 ms delay between taps, yielded the following observations. The change in timing and shared host load preclude a controlled comparison.
+
+| Run | Frames | p50 | p95 | Janky frames |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 247 | 17 ms | 21 ms | 3 |
+| 2 | 248 | 17 ms | 18 ms | 2 |
 
 ## Review still needed
 
