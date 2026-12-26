@@ -166,7 +166,7 @@ private fun Start(
         val width = maxWidth / LocalDensity.current.fontScale
         val count = when {
             width >= 542.dp -> 3
-            width >= 305.dp -> 2
+            width >= 327.dp -> 2
             else -> 1
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -188,9 +188,10 @@ private fun Start(
                 }
             } else {
                 item {
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                        itemVerticalAlignment = Alignment.CenterVertically) {
                         Text(if (greek) "Κατηγορίες" else "Categories",
-                            style = fonts.titleLarge, modifier = Modifier.weight(1f).semantics { heading() })
+                            style = fonts.titleLarge, modifier = Modifier.semantics { heading() })
                         TextButton({ state.expanded = !state.expanded }, contentPadding = PaddingValues(horizontal = 6.dp)) {
                             Text(if (state.expanded) (if (greek) "Λιγότερες" else "Fewer")
                                 else if (greek) "Όλες (${sectors.size})" else "All (${sectors.size})", style = fonts.labelMedium)
@@ -203,9 +204,9 @@ private fun Start(
                         color = colors.primary, style = fonts.bodyMedium, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                 }
                 items(ordered.chunked(count), key = { row -> row.first().key }) { row ->
-                    Row(Modifier.fillMaxWidth().animateItem(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).animateItem(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         row.forEach { sector ->
-                            TopicTile(sector, greek, sector in suggested, Modifier.weight(1f)) {
+                            TopicTile(sector, greek, sector in suggested, Modifier.weight(1f).fillMaxHeight()) {
                                 focus.clearFocus()
                                 state.choose(sector)
                             }
@@ -241,6 +242,7 @@ private fun Composer(state: Intake, greek: Boolean, urgent: Boolean, submit: () 
                     }
                 }
             )
+            Spacer(Modifier.height(6.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Lock, null, Modifier.size(17.dp), colors.primary)
                 Spacer(Modifier.width(6.dp))

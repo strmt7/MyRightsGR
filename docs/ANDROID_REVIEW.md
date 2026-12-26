@@ -1,0 +1,83 @@
+# Android design and verification record
+
+26 December 2026 · Development preview · Greek and English
+
+The palette combines deep teal, sea glass and soft white. The shield uses local vector paths, the first-run and empty-state illustrations use Compose drawing, and the launcher includes a themed mask. The app relies on platform font scaling. Search and case text stay in memory until a person creates or saves a case. No screenshots, external recordings or workstation details belong in the repository.
+
+## Focused review passes
+
+These checks span design iterations. They are separate from physical accessibility certification and real Play testing. All app cases and descriptions used in the review were synthetic. Screenshots were enabled through Settings on a disposable emulator for visual inspection.
+
+| Pass | Surface or action | Observation or change |
+| --- | --- | --- |
+| 01 | Original home | Replaced the wide category strip and empty-input diagnosis with an explicit category grid. |
+| 02 | Greek home | Shortened the prompt to fit at normal scale. Kept an example in the description box. |
+| 03 | English home | Checked the wordmark, language switch, privacy hint and four destinations. |
+| 04 | Dark background | A black heading on teal was unreadable. Supplied the foreground at theme scope and verified light headings. |
+| 05 | Dark category tiles | Checked icon and label contrast against the three tonal fills. |
+| 06 | Dark empty cases | Checked illustration, quota and action. Rechecked the heading after the theme correction. |
+| 07 | Settings | Switched screenshot protection from an isolated empty test installation. Confirmed the preference against the activity window in instrumentation. |
+| 08 | Offline Pro page | Removed fallback pricing and replaced disabled low-contrast purchase copy with availability text when price is absent. |
+| 09 | Emergency directory | Opened from onboarding and the main header. Verified the return path without dialing. |
+| 10 | Urgent input | An English emergency keyword replaced the category grid with a 112 prompt and phone action. |
+| 11 | Greek directory | Checked authority names, domains and wrapping on a small portrait display. |
+| 12 | Expanded directory entry | Checked that expanding a row reveals a separate website action. No external site launched in this test. |
+| 13 | Empty directory search | Entered a synthetic unmatched string and checked the zero count and recovery instructions. |
+| 14 | Keyword ranking | A damaged parcel description moved Parcels to the first position without confirming it. |
+| 15 | 140% text | The category grid changed to a single column. The description survived the change. |
+| 16 | Wide window | Verified side navigation in a landscape-sized window with enlarged text. |
+| 17 | Language change | Confirmed a Greek case title could be displayed in English for the same catalog revision. |
+| 18 | Shopping questions | Added previously missing business, channel and issue questions. Default answers remain unknown. |
+| 19 | Energy results | Checked source and procedure IDs and the draft warning. |
+| 20 | Evidence and limits | Expanded the route details and inspected evidence and exclusions. |
+| 21 | Case detail | Opened a synthetic case in a full-screen window. Fixed the contrast of system controls above light dialogs. |
+| 22 | Notes editor | Added explicit unsaved-change handling and removed the unreviewed route summary as a default personal statement. |
+| 23 | Saved cases | Verified one case appears against the two-case free quota. |
+| 24 | System motion off | Searched for a ferry, confirmed a cancellation, opened a case and exercised the save prompt. |
+| 25 | 200% text at 320 dp | Found split category heading. Rechecked after letting the expand action move below the title. |
+| 26 | Ferry detail | Changed ragged long choices to equal-width rows and rechecked the Greek layout. |
+| 27 | Incomplete ferry information | Kept the unknown answer and verified that no route appeared. The question and edit action remained available. |
+| 28 | First run | Checked the illustration, local storage notice, legal boundary, 112 and acknowledgement control on the phone. |
+| 29 | Evidence masking | Dragged across a synthetic 2:1 image, verified normalized coordinates and checked original pixels separately from the copy. |
+| 30 | Journal entry | Exercised an isolated Compose journal with a synthetic record. Checked the saved title through the callback without writing to the vault. |
+| 31 | Rendering | Measured tab transitions with and without overlapping page layers. Limited top-level motion to the selected destination control. |
+| 32 | Platform range | Exercised the app and storage components at API 26, 36 and 37.2 with separate disposable AVDs. |
+
+## How to repeat
+
+Use an empty dedicated debug installation. The Android test suite checks onboarding, permission state, navigation, an image mask, journal creation, encrypted storage, re-keyed restore, destructive erasure, PDF readback and packet contents. The synthetic journal and mask tests render controls directly. They do not prove purchase entitlement. The vault test erases the **selected debug installation's** data. Never opt in on a real installation.
+
+```powershell
+./gradlew :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest
+adb -s $qaSerial install -r apps/android/app/build/outputs/apk/debug/app-debug.apk
+adb -s $qaSerial install -r apps/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb -s $qaSerial shell am instrument -w -e disposableVault true gr.myrights.app.debug.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+A successful run reports five tests. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, both languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
+
+## Motion measurements
+
+One Android 16 AVD used a 720 × 1600 window at 280 dpi. After starting the application, reset `dumpsys gfxinfo`, visit Cases, Directory, Settings and Home twice with a 530 ms delay after each tap, then capture frame statistics. Do not compare different renderers as a controlled speedup.
+
+| Debug run | Renderer | p50 | p95 | Janky frames |
+| --- | --- | ---: | ---: | ---: |
+| Earlier UI | Software | 8 ms | 25 ms | 8 / 263 |
+| Overlapping animated destinations | Software | 27 ms | 77 ms | 24 / 234 |
+| Same design, repeat | Software | 26 ms | 81 ms | 25 / 231 |
+| Single translated page | Software | 24 ms | 69 ms | 27 / 226 |
+| Dock motion and cached header shading | Software | 23 ms | 53 ms | 29 / 225 |
+| Flat background experiment | Software | 23 ms | 48 ms | 26 / 230 |
+| Refined layout | Host GPU | 17 ms | 32 ms | 7 / 252 |
+
+Software rendering regressed against the original sample. The flat background trial did not isolate a decisive improvement. Measurements were taken on a shared host with changing load. These debug timings do not qualify physical performance.
+
+## Release build rehearsal
+
+On the API 36 host-GPU emulator a universal APK built from the optimized bundle with a local debug test certificate launched in Greek. Two consecutive runs of the same navigation exercise each rendered 270 frames. Median frame time was 17 ms in both, p95 was 22 ms then 20 ms, and the reported janky frame counts were 4 then 6. These are measurements of an emulator using a local test certificate, without production signing or Play delivery.
+
+## Review still needed
+
+Use [Android accessibility testing](https://developer.android.com/guide/topics/ui/accessibility/testing) for TalkBack, switch navigation, keyboard focus and the image masking interaction. Test actual physical phones and tablets with [release-like benchmarks](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview), especially transitions, first composition, large case histories, evidence imports and low-memory recovery. Complete [Google Play billing tests](https://developer.android.com/google/play/billing/test) in a real test track.
+
+Design references include [window size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes), [touch target defaults](https://developer.android.com/develop/ui/compose/accessibility/api-defaults), [state-based editing](https://developer.android.com/develop/ui/compose/text/migrate-state-based), [graphics layers](https://developer.android.com/develop/ui/compose/graphics/draw/modifiers) and [animation guidance](https://developer.android.com/develop/ui/compose/animation/quick-guide).

@@ -1,6 +1,6 @@
 # Future Implementation Plan (Agent Handoff Guide)
 
-> **Purpose:** Actionable, prioritized execution plan for future AI agents continuing **MyRightsGR / Δικαιώματα** from commit `v1.0.0-alpha`. Read [AGENTS.md](../AGENTS.md) and [docs/OPEN_DECISIONS.md](OPEN_DECISIONS.md) first.
+> **Purpose:** Actionable, prioritized execution plan for future AI agents continuing **MyRightsGR / Δικαιώματα** on `main`. Read [AGENTS.md](../AGENTS.md) and [docs/OPEN_DECISIONS.md](OPEN_DECISIONS.md) first.
 
 ## Workflow and product constraints
 
@@ -13,53 +13,26 @@ Choose research and navigation methods as needed. Optional helpers never gate a 
 5. **No Self-Approved Legal Rules:** AI agents **never** change `review_status` from `"draft_needs_legal_review"` to `"reviewed"` without documented sign-off by a qualified Greek lawyer.
 6. **Truthful Verification:** Never claim a build, test, or device check passed unless it actually ran and exited 0.
 
-## Baseline Status (Already Completed & Verified)
+## Implementation status on 26 December 2026
 
-- `packages/domain`, `packages/rules`, `packages/retrieval`, `packages/adapters`, `packages/inference`: implemented and passing all JUnit tests (Gradle 9.4.1 / JDK 17 / Kotlin 2.3.20).
-- `apps/android/app`: compiles cleanly (`:apps:android:app:assembleDebug` -> `BUILD SUCCESSFUL`), Greek default (`Δικαιώματα`) + English (`MyRightsGR`), Material 3 Compose UI, Android Keystore + Tink AES-256-GCM vault, copy-safe redaction, `PdfDocument` exporter with EU AI Act Art. 50 metadata, `WorkManager` reminders, Google Play Billing `9.2.1` (`myrights_pro_lifetime`), Ed25519 signed catalog importer, and **zero `android.permission.INTERNET`** in merged manifest.
-- `data/`: 25 sources, 18 authorities, 32 procedures, 19 Rights Graph edges, 11 bilingual templates (`build_catalog.py --verify-only` passes; Ed25519 sign/verify roundtrip passes).
-- `tests/golden/`: 224 synthetic seed scenarios passing (`run_bench.py`, 100% emergency recall, 100% abstention recall, 0 hallucinated citations).
-- `tools/compliance/check_all.py`: passing.
+This remains an alpha. No source, procedure, deadline, license or public filing channel has gained qualified legal approval through software testing.
 
----
+| Area | Implemented | Further work |
+| --- | --- | --- |
+| Android | Adaptive phone and tablet navigation, localized onboarding, 112 directory, private notes, archive and unsaved change confirmation | Physical phone and tablet trials, TalkBack and switch access, frame timing under controlled load |
+| Catalog | 39 references, 28 directory entries, 61 procedures, 27 links, 40 templates. Added ferries, trains, coaches, packages, leases, hospital rights, banking oversight, geo-blocking, contract terms and debt contacts | Confirm actual jurisdiction, exceptions, time limits, handoff targets and ongoing validity with a qualified Greek reviewer |
+| Search and routing | Local keyword ranking, explicit category and relevant questions. Dates must parse. Source identifiers and exclusions are visible | Review false matches and missing information with domain experts. Read-only guides never use the information publisher as a submission recipient |
+| Case tools | Event journal, receipt linking, alternatives, escalations, conflicts, PDF and redacted-only ZIP export, encrypted backup and restore, explicit deletion | Validate complete workflows on physical devices and with Play entitlements. Avoid overwriting existing cases during restore |
+| Billing | One-time product, current product list API, store-driven pricing and restore | [License tester and internal track exercises](https://developer.android.com/google/play/billing/test) including cancellation, refund, pending, reconnection and purchase acknowledgement without the internet permission |
+| Catalog authenticity | Two-file picker, signed version and digest verification with disposable test keys, rollback checks | Owner-controlled offline key and public verification pin. Import stays unavailable until provisioned |
+| Licensing | Release lock, publisher metadata, SPDX inventory and bundled notices | Decide the Android SDK exceptions, final attribution and test-only JUnit license. See [notices](../licenses/THIRD_PARTY_NOTICES.md) |
+| Testing | Python evaluator and actual Kotlin engine replay the same 292 synthetic scenarios. The evaluator distinguishes exact sets and expected subsets and checks that routed IDs have known source references | Investigate additional eligible results. Collect at least 2,000 independently reviewed multilingual, ambiguous, noisy and adversarial examples before claiming the plan’s qualification target |
 
-## Prioritized Backlog
+### Catalog review
 
-### Phase 1 — Immediate Hardening & Physical Device QA (P1)
+The records in `data/` are the editable sources. Rebuild the packaged assets with `python tools/catalog_build/build_catalog.py` after a version increment. The first three fields of the catalog version set the reproducible UTC issue date. An undated web reference can have a null effective date. Retrieval dates record source work, never statutory commencement. A reference-only identifier is not a digest of a remote page.
 
-1. **Physical Device / Emulator Smoke Test**
-   - Install `app-debug.apk` on Android 8+ (API 26–36) devices.
-   - Verify: Greek default launcher label `Δικαιώματα`, switching to English updates UI & launcher (`MyRightsGR`), onboarding/112/AI Act disclosure, free-tier 2-case cap, evidence import + copy-safe redaction (original unchanged!), PDF export opens cleanly, GDPR delete-all wipes vault & prefs.
-   - **Critical test:** Verify **Google Play Billing `9.2.1`** purchase/restore flow using internal testing track **with `android.permission.INTERNET` removed (`tools:node="remove"`)**. If Play Store IPC requires removing any other transitive component or fails without `INTERNET`, document exact root cause and get owner decision before changing manifest policy.
-2. **Code Quality & Warning Cleanup**
-   - Replace deprecated `purchase.products` usage in [BillingManager.kt](../apps/android/app/src/main/java/gr/myrights/app/billing/BillingManager.kt) (lines ~112, ~146) when Play Billing 9.x exposes replacement.
-   - Add Android unit/instrumented tests (`apps/android/app/src/test/` and `androidTest/`) covering `VaultStore` roundtrip, `CatalogRepository` Ed25519 verification/anti-rollback rejection, `PdfExporter`, and Compose UI smoke checks.
-   - Enable **signed catalog import UI** in `SettingsTab` ([MyRightsAppRoot.kt](../apps/android/app/src/main/java/gr/myrights/app/ui/MyRightsAppRoot.kt)) via Android SAF (two-file picker or `.zip` bundle: `catalog.json` + `catalog_manifest.json`) once owner supplies offline Ed25519 public key.
-3. **Full Transitive Dependency & License Lockfile Audit**
-   - Generate Gradle dependency lockfile (`./gradlew dependencies --write-locks`) and update [licenses/sbom.spdx.json](../licenses/sbom.spdx.json) and [licenses/THIRD_PARTY_NOTICES.md](../licenses/THIRD_PARTY_NOTICES.md) with every transitive runtime artifact and license.
-   - Bundle generated `assets/open_source_licenses.txt` (Apache-2.0 notices + MIT/BSD notices) and link it in `SettingsTab`.
-   - Confirm with owner whether test-only `junit:junit:4.13.2` (EPL-1.0) should be replaced with Apache-2.0 `kotlin.test`.
-4. **Encrypted Backup Restore Flow**
-   - Implement matching **decrypt/import encrypted backup** in [VaultStore.kt](../apps/android/app/src/main/java/gr/myrights/app/security/VaultStore.kt) (currently export-only) with passphrase-wrapped envelope (e.g., Argon2id/PBKDF2 + AES-256-GCM) so backups survive device replacement where Android Keystore keys are unavailable!
-
-### Phase 2 — Catalog Expansion, UX Polish & Full Test Matrix (P1.5)
-
-5. **Expand Greek Consumer & Citizen Procedures (32 -> 60+)**
-   - Add verified procedures (still `review_status = "draft_needs_legal_review"` until lawyer signs off!) for:
-     - Maritime/ferry passenger rights (EU 1177/2010), rail/bus passenger rights
-     - Tenancy/lease disputes & deposits (Greek Civil Code references)
-     - Package travel (Directive (EU) 2015/2302)
-     - Medical/patient rights & hospital complaints
-     - Bank of Greece consumer supervision nuances (distinguished from HOBIS & Synigoros)
-     - E-commerce geo-blocking, unfair contract terms, debt-collection harassment (Law 3758/2009)
-   - Add matching bilingual claim templates in [data/templates/templates.json](../data/templates/templates.json) and graph edges in [data/procedures/edges.json](../data/procedures/edges.json).
-6. **Multi-Step Escalation Planner & Full Timeline UI (Pro)**
-   - Surface `escalates_to`, `alternative_to`, and `conflicts_with` graph edges directly in `CaseDetailDialog` so users can visually see Step 1 -> Step 2 (e.g., Merchant -> Ombudsman vs MyKataggelies, Telecom -> EETT, Airline -> HCAA).
-   - Add full timeline event creation/editing & protocol attachment receipt linking.
-7. **Accessibility (WCAG AA) & UX Audit**
-   - Ensure full TalkBack `contentDescription` labels in Greek & English, 48dp minimum touch targets, dynamic font-scaling resilience, dark mode contrast audit.
-8. **Full Export Packet (ZIP)**
-   - Add ZIP packet exporter combining: formatted PDF, redacted evidence copies, JSON case summary, plain-text checklist, and EU AI Act Art. 50 origin manifest.
+Check each linked source and each actual contact before review. Resolve old broad homepage links, document differences between official information, competent recipients and channels, and retain qualified sign-off outside public source control. The system must abstain on unsupported facts. A link or operator launch never proves delivery.
 
 ### Phase 3 — Optional On-Device Local AI (P2 — Post-v1.0 Only)
 
@@ -69,7 +42,7 @@ Choose research and navigation methods as needed. Optional helpers never gate a 
    - Profile on physical **4 / 6 / 8 / 12 GB RAM** Android devices following [tests/device/DEVICE_PROFILING_PROTOCOL.md](../tests/device/DEVICE_PROFILING_PROTOCOL.md) (cold/warm start, peak RSS, TTFT, p50/p95 latency, tokens/s, thermal throttling, 20–30 consecutive cases, 0 OOM).
    - Keep `deterministic_fallback` always available; enforce `CitationValidator` and strict `AI_EXTRACTED_UNCONFIRMED` vs `USER_CONFIRMED` separation.
 10. **Expand GreekRightsBench & Red-Team Suite**
-    - Expand [tests/golden/golden_cases.json](../tests/golden/golden_cases.json) from 224 seed cases to **≥2,000 stratified, independently reviewed scenarios** (EL, EN, Greeklish, typos, ambiguous jurisdiction, OCR noise, deadline edge cases, conflicts).
+    - Expand [tests/golden/golden_cases.json](../tests/golden/golden_cases.json) from 292 synthetic cases to **≥2,000 stratified, independently reviewed scenarios** (EL, EN, Greeklish, typos, ambiguous jurisdiction, OCR noise, deadline edge cases, conflicts).
     - Add AI red-team fixtures (prompt injection inside PDFs, spoofed recipient instructions, fake statutory citations, sensitive third-party PII).
 
 ### Phase 4 — Legal Review, Security Signing & Google Play Launch (P3)
@@ -85,15 +58,26 @@ Choose research and navigation methods as needed. Optional helpers never gate a 
 
 ---
 
-## Standard Verification Commands (Run Before Every Push to `main`)
+## Verification
 
 ```powershell
 python tools/catalog_build/build_catalog.py --verify-only
 python tools/ingest/check_sources.py
 python tools/benchmark/run_bench.py
 python tools/compliance/generate_sbom.py
+python tools/compliance/generate_sbom.py --check
 python tools/compliance/check_all.py
+python tools/catalog_build/test_signing.py
 
 # Gradle (set JAVA_HOME to JDK 17 and ANDROID_HOME to Android SDK)
-gradlew :packages:domain:test :packages:rules:test :packages:retrieval:test :packages:adapters:test :packages:inference:test :apps:android:app:assembleDebug --no-daemon
+./gradlew :packages:domain:test :packages:rules:test :packages:retrieval:test :packages:adapters:test :packages:inference:test :apps:android:app:testDebugUnitTest :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest --no-daemon
 ```
+
+For a release rehearsal run the following in a clean checkout. Use a verified local [bundletool](https://developer.android.com/tools/bundletool) jar. On a busy workstation add `--max-workers=2 --no-parallel` to Gradle and run one disposable emulator at a time.
+
+```powershell
+./gradlew :apps:android:app:lintDebug :apps:android:app:lintRelease :apps:android:app:assembleRelease :apps:android:app:bundleRelease
+python tools/compliance/check_release_bundle.py --bundletool "$env:BUNDLETOOL_JAR"
+```
+
+Record the source revision, AAB digest, checks and review status locally. This command checks the bundle and its embedded assets. It cannot authorize distribution, validate legal approvals or prove the origin of arbitrary compiled code.

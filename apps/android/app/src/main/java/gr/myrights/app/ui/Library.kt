@@ -185,7 +185,9 @@ internal fun SettingsTab(
         Panel {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Token(Icons.Outlined.Language)
-                Text(if (isGreek) "Γλώσσα" else "Language", Modifier.weight(1f), style = fonts.titleMedium)
+                if (LocalDensity.current.fontScale <= 1.4f) {
+                    Text(if (isGreek) "Γλώσσα" else "Language", Modifier.weight(1f), style = fonts.titleMedium)
+                } else Spacer(Modifier.weight(1f))
                 TextButton({ onLanguageChanged(if (isGreek) "en" else "el") }) { Text(if (isGreek) "English" else "Ελληνικά") }
             }
             HorizontalDivider()

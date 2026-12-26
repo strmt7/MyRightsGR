@@ -4,7 +4,10 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import android.net.Uri
 import androidx.core.net.toUri
 import android.widget.Toast
@@ -136,7 +139,7 @@ internal fun CaseDetailDialog(
             Text(procedure?.takeIf { sameVersion }?.let { if (isGreek) it.titleEl else it.titleEn } ?: caseRecord.title,
                 style = fonts.headlineMedium)
             Text(if (isGreek) authority?.nameEl.orEmpty() else authority?.nameEn.orEmpty(), style = fonts.bodyMedium)
-            if (caseRecord.description.isNotBlank()) Panel {
+            if (caseRecord.description.isNotBlank() && caseRecord.savedDraft != null && caseRecord.description != caseRecord.savedDraft) Panel {
                 Text(caseRecord.description, style = fonts.bodyMedium)
             }
             Panel {
@@ -154,10 +157,10 @@ internal fun CaseDetailDialog(
                 }
 
                 // Evidence vault section (Pro)
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    itemVerticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         if (isGreek) "Αποδεικτικά (${caseRecord.evidence.size})" else "Evidence Vault (${caseRecord.evidence.size})",
@@ -203,12 +206,10 @@ internal fun CaseDetailDialog(
             }
             Panel {
                 CaseJournal(caseRecord, catalog, isGreek, isPro, onUpdateCase, onOpenProUpgrade)
-                if (!reviewed) {
-                    Text(if (isGreek) "Εκκρεμεί επαλήθευση. Μπορείτε να κρατήσετε προσωπικές σημειώσεις. Η μετάβαση και οι προθεσμίες είναι ανενεργές."
-                        else "Review pending. You can save your own notes. Handoff and deadlines are disabled.",
-                        color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                }
-                Text(caseRecord.procedureId + " • " + procedure?.sourceIds.orEmpty().joinToString(),
+                if (!reviewed) Notice(if (isGreek) "Οι σημειώσεις μένουν εδώ. Αποστολή και υπολογισμός προθεσμιών παραμένουν ανενεργά μέχρι την επαλήθευση."
+                    else "You can keep notes here. Handoff and deadline calculations are unavailable pending review.")
+                Text(caseRecord.procedureId + " · v" + caseRecord.catalogVersion +
+                    (if (sameVersion) " · " + procedure?.sourceIds.orEmpty().joinToString() else ""),
                     style = MaterialTheme.typography.labelSmall)
             }
             Panel {
@@ -537,17 +538,24 @@ internal fun CaseDetailDialog(
     // Copy-safe Redaction Dialog
     val target = redactTarget
     if (target != null) {
-        val bytes = remember(target.id) { app.vaultStore.readEvidenceBytes(target) }
-        val bmp = remember(target.id) {
-            bytes?.let {
-                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                BitmapFactory.decodeByteArray(it, 0, it.size, bounds)
-                if (bounds.outWidth.toLong() * bounds.outHeight in 1..12_000_000L) {
-                    BitmapFactory.decodeByteArray(it, 0, it.size)
-                } else null
+        val decoded by produceState<Result<Bitmap>?>(null, target.id) {
+            value = withContext(Dispatchers.IO) {
+                runCatching {
+                    val bytes = requireNotNull(app.vaultStore.readEvidenceBytes(target))
+                    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+                    require(bounds.outWidth > 0 && bounds.outHeight > 0 &&
+                        bounds.outWidth.toLong() * bounds.outHeight <= 12_000_000L)
+                    requireNotNull(BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
+                }
             }
         }
-        if (bmp == null) LaunchedEffect(target.id) {
+        val bmp = decoded?.getOrNull()
+        if (decoded == null) {
+            AlertDialog(onDismissRequest = { redactTarget = null }, text = { LinearProgressIndicator(Modifier.fillMaxWidth()) },
+                confirmButton = { TextButton({ redactTarget = null }) { Text(if (isGreek) "Άκυρο" else "Cancel") } })
+        }
+        if (decoded?.isFailure == true) LaunchedEffect(target.id) {
             redactTarget = null
             Toast.makeText(context, if (isGreek) "Μη διαθέσιμη εικόνα ή μέγεθος άνω των 12 MP"
                 else "Image unavailable or larger than 12 MP", Toast.LENGTH_LONG).show()

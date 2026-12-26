@@ -166,7 +166,8 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                             val selected = choice.id == value.orEmpty()
                             val fill by animateColorAsState(if (selected) colors.primaryContainer else colors.surfaceVariant,
                                 animationSpec = tween(130), label = "choice")
-                            Row(Modifier.heightIn(min = 48.dp).clip(MaterialTheme.shapes.small).background(fill)
+                            Row(Modifier.then(if (field.options.isNotEmpty() || LocalDensity.current.fontScale > 1.24f)
+                                Modifier.fillMaxWidth() else Modifier).heightIn(min = 48.dp).clip(MaterialTheme.shapes.small).background(fill)
                                 .selectable(selected, role = Role.RadioButton) { state.answer(field.key, choice.id) }
                                 .padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Icon(if (selected) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
@@ -218,6 +219,7 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                 var more by remember { mutableStateOf(false) }
                 Panel {
                     Text(if (greek) authority.nameEl else authority.nameEn, style = fonts.labelMedium, color = colors.primary)
+                    Text(p.id + " · " + match.citedSourceIds.joinToString(), style = fonts.labelSmall, color = colors.onSurfaceVariant)
                     Text(if (greek) p.titleEl else p.titleEn, style = fonts.titleLarge)
                     Text(if (greek) p.summaryEl else p.summaryEn, style = fonts.bodyMedium)
                     val information = p.channel.channelType == "information_only"
@@ -226,7 +228,7 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                             else "Reference only. No request is sent.", style = fonts.labelMedium, color = colors.primary)
                         (if (greek) p.exclusionsEl else p.exclusionsEn).forEach { Notice(it) }
                     }
-                    if (p.reviewStatus != "reviewed") Text(if (greek) "Υπό νομικό έλεγχο" else "Awaiting legal review",
+                    if (p.reviewStatus != "reviewed" && catalog.status != CatalogStatus.draft) Text(if (greek) "Υπό νομικό έλεγχο" else "Awaiting legal review",
                         color = colors.tertiary, style = fonts.labelMedium)
                     p.deadlineRule?.takeIf { it.isVerified && result.catalogFresh && p.reviewStatus == "reviewed" &&
                         it.sourceIds.isNotEmpty() && (it.sourceIds + p.sourceIds).all { id -> catalog.sourceById(id)?.reviewStatus == "reviewed" } &&
@@ -234,8 +236,6 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                         Text(if (greek) it.noteEl else it.noteEn, style = fonts.labelLarge)
                     }
                     match.warnings.filterNot { it == result.freshnessWarning }.forEach { Notice(it) }
-                    Text(p.id + " · " + match.citedSourceIds.joinToString() + " · v" + catalog.catalogVersion,
-                        style = fonts.labelSmall, color = colors.onSurfaceVariant)
                     TextButton({ more = !more }, contentPadding = PaddingValues(horizontal = 2.dp)) {
                         Text(if (greek) "Όροι, αποδεικτικά και πηγές" else "Limits, evidence and sources", Modifier.weight(1f, fill = false))
                         Icon(if (more) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
@@ -246,6 +246,8 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                             Text(if (greek) "Χρήσιμα στοιχεία" else "What to gather", style = fonts.titleSmall)
                             (if (greek) p.evidenceChecklistEl else p.evidenceChecklistEn).forEach { Text("• $it", style = fonts.bodyMedium) }
                             Text(if (greek) "Πηγές" else "Sources", style = fonts.titleSmall)
+                            Text("v" + catalog.catalogVersion,
+                                style = fonts.labelSmall, color = colors.onSurfaceVariant)
                             for (id in match.citedSourceIds) catalog.sourceById(id)?.let {
                                 Text(if (greek) it.titleEl else it.titleEn, style = fonts.bodyMedium)
                                 Text(it.legalReference, style = fonts.labelMedium, color = colors.onSurfaceVariant)

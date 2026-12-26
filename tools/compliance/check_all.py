@@ -39,11 +39,13 @@ ALLOWED_PUBLIC_DOMAINS = {
     "mitos.gov.gr",
 }
 
+INTERNET_PERMISSION = "android.permission.INTERNET"
+
 FORBIDDEN_TEXT_PATTERNS = [
     (re.compile(r"-----BEGIN (?:OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----"), "private_key"),
     (re.compile(r"(?i)(?:storePassword|keyPassword)\s*=\s*[\"'][^\"']+[\"']"), "hardcoded_keystore_password"),
     (re.compile(r"(?i)\b(firebase-analytics|google-analytics|mixpanel|amplitude|crashlytics|sentry-android|segment\.com|appsflyer|adjust\.com|openai\.com|api\.anthropic\.com)\b"), "forbidden_cloud_or_telemetry_sdk"),
-    (re.compile(r"(?i)android\.permission\.INTERNET"), "unexpected_internet_permission"),
+    (re.compile(re.escape(INTERNET_PERMISSION), re.I), "unexpected_internet_permission"),
     (re.compile(r"(?i)android:allowBackup\s*=\s*\"true\""), "allow_backup_enabled"),
     (re.compile(r"(?i)(?:C:\\Users\\|/home/)[a-zA-Z0-9._-]+"), "local_user_path_leak"),
 ]
@@ -87,7 +89,7 @@ def scan_leaks_and_zero_cost() -> list[str]:
                 if rel.endswith(".md") or rel.startswith("docs/"):
                     continue
                 # Allow explicit tools:node="remove" lines that strip transitive INTERNET permissions
-                offending = [ln for ln in text.splitlines() if "android.permission.INTERNET" in ln and 'tools:node="remove"' not in ln]
+                offending = [ln for ln in text.splitlines() if pattern.search(ln) and 'tools:node="remove"' not in ln]
                 if not offending:
                     continue
             if tag == "allow_backup_enabled" and rel.endswith(".md"):

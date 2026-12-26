@@ -7,6 +7,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -32,104 +36,93 @@ fun RedactionDialog(
     onDismiss: () -> Unit,
     onSaveCopy: (List<RectF>) -> Unit
 ) {
-    val boxes = remember { mutableStateListOf<RectF>() }
+    val boxes = remember(bitmap) { mutableStateListOf<RectF>() }
     var dragStart by remember { mutableStateOf<Offset?>(null) }
     var dragEnd by remember { mutableStateOf<Offset?>(null) }
     var canvasSize by remember { mutableStateOf(IntSize(1, 1)) }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(if (isGreek) "Απόκρυψη Δεδομένων (Αντίγραφο)" else "Redact Copy (Original Untouched)")
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    if (isGreek) "Σύρετε πάνω στην εικόνα για να καλύψετε ευαίσθητα στοιχεία. Το πρωτότυπο παραμένει ανέπαφο."
-                    else "Drag over the image to black out sensitive info. Your original encrypted file stays untouched.",
-                    style = MaterialTheme.typography.bodySmall
-                )
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(300.dp)
-                        .background(Color.Black)
-                        .onSizeChanged { canvasSize = it }
-                        .pointerInput(Unit) {
-                            detectDragGestures(
-                                onDragStart = { pos ->
-                                    dragStart = pos
-                                    dragEnd = pos
-                                },
-                                onDrag = { change, _ ->
-                                    change.consume()
-                                    dragEnd = change.position
-                                },
-                                onDragEnd = {
-                                    val s = dragStart
-                                    val e = dragEnd
-                                    if (s != null && e != null && canvasSize.width > 0 && canvasSize.height > 0) {
-                                        val left = (minOf(s.x, e.x) / canvasSize.width).coerceIn(0f, 1f)
-                                        val top = (minOf(s.y, e.y) / canvasSize.height).coerceIn(0f, 1f)
-                                        val right = (maxOf(s.x, e.x) / canvasSize.width).coerceIn(0f, 1f)
-                                        val bottom = (maxOf(s.y, e.y) / canvasSize.height).coerceIn(0f, 1f)
-                                        if (right - left > 0.01f && bottom - top > 0.01f) {
-                                            boxes.add(RectF(left, top, right, bottom))
-                                        }
+    PageDialog(if (isGreek) "Απόκρυψη σε αντίγραφο" else "Redact a copy", isGreek, onDismiss) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(
+                if (isGreek) "Σύρετε πάνω στην εικόνα για να καλύψετε ευαίσθητα στοιχεία. Το πρωτότυπο παραμένει ανέπαφο."
+                else "Drag over the image to black out sensitive info. Your original encrypted file stays untouched.",
+                style = MaterialTheme.typography.bodySmall
+            )
+            Box(
+                modifier = Modifier
+                    .heightIn(max = 480.dp)
+                    .aspectRatio(bitmap.width.toFloat() / bitmap.height)
+                    .clipToBounds()
+                    .background(Color.Black)
+                    .onSizeChanged { canvasSize = it }
+                    .pointerInput(Unit) {
+                        detectDragGestures(
+                            onDragStart = { pos ->
+                                dragStart = pos
+                                dragEnd = pos
+                            },
+                            onDrag = { change, _ ->
+                                change.consume()
+                                dragEnd = change.position
+                            },
+                            onDragCancel = {
+                                dragStart = null
+                                dragEnd = null
+                            },
+                            onDragEnd = {
+                                val s = dragStart
+                                val e = dragEnd
+                                if (s != null && e != null && canvasSize.width > 0 && canvasSize.height > 0) {
+                                    val left = (minOf(s.x, e.x) / canvasSize.width).coerceIn(0f, 1f)
+                                    val top = (minOf(s.y, e.y) / canvasSize.height).coerceIn(0f, 1f)
+                                    val right = (maxOf(s.x, e.x) / canvasSize.width).coerceIn(0f, 1f)
+                                    val bottom = (maxOf(s.y, e.y) / canvasSize.height).coerceIn(0f, 1f)
+                                    if (right - left > 0.01f && bottom - top > 0.01f) {
+                                        boxes.add(RectF(left, top, right, bottom))
                                     }
-                                    dragStart = null
-                                    dragEnd = null
                                 }
-                            )
-                        }
-                ) {
-                    Image(
-                        bitmap = bitmap.asImageBitmap(),
-                        contentDescription = if (isGreek) "Εικόνα προς απόκρυψη" else "Image to redact",
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.FillBounds
-                    )
-                    Canvas(modifier = Modifier.fillMaxSize()) {
-                        boxes.forEach { r ->
-                            drawRect(
-                                color = Color.Black,
-                                topLeft = Offset(r.left * size.width, r.top * size.height),
-                                size = Size((r.right - r.left) * size.width, (r.bottom - r.top) * size.height)
-                            )
-                        }
-                        val s = dragStart
-                        val e = dragEnd
-                        if (s != null && e != null) {
-                            drawRect(
-                                color = Color.Black.copy(alpha = 0.65f),
-                                topLeft = Offset(minOf(s.x, e.x), minOf(s.y, e.y)),
-                                size = Size(kotlin.math.abs(e.x - s.x), kotlin.math.abs(e.y - s.y))
-                            )
-                        }
+                                dragStart = null
+                                dragEnd = null
+                            }
+                        )
                     }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { if (boxes.isNotEmpty()) boxes.removeAt(boxes.lastIndex) }) {
-                        Text(if (isGreek) "Αναίρεση" else "Undo")
-                    }
-                    TextButton(onClick = { boxes.clear() }) {
-                        Text(if (isGreek) "Καθαρισμός" else "Clear")
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = { onSaveCopy(boxes.toList()) },
-                enabled = boxes.isNotEmpty()
             ) {
-                Text(if (isGreek) "Αποθήκευση Αντιγράφου" else "Save Redacted Copy")
+                Image(
+                    bitmap = bitmap.asImageBitmap(),
+                    contentDescription = if (isGreek) "Εικόνα προς απόκρυψη" else "Image to redact",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Fit
+                )
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    boxes.forEach { r ->
+                        drawRect(
+                            color = Color.Black,
+                            topLeft = Offset(r.left * size.width, r.top * size.height),
+                            size = Size((r.right - r.left) * size.width, (r.bottom - r.top) * size.height)
+                        )
+                    }
+                    val s = dragStart
+                    val e = dragEnd
+                    if (s != null && e != null) {
+                        drawRect(
+                            color = Color.Black.copy(alpha = 0.65f),
+                            topLeft = Offset(minOf(s.x, e.x), minOf(s.y, e.y)),
+                            size = Size(kotlin.math.abs(e.x - s.x), kotlin.math.abs(e.y - s.y))
+                        )
+                    }
+                }
             }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(if (isGreek) "Άκυρο" else "Cancel")
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = { if (boxes.isNotEmpty()) boxes.removeAt(boxes.lastIndex) }) {
+                    Text(if (isGreek) "Αναίρεση" else "Undo")
+                }
+                TextButton(onClick = { boxes.clear() }) {
+                    Text(if (isGreek) "Καθαρισμός" else "Clear")
+                }
             }
+            Primary(if (isGreek) "Αποθήκευση αντιγράφου" else "Save redacted copy",
+                enabled = boxes.isNotEmpty()) { onSaveCopy(boxes.toList()) }
         }
-    )
+    }
 }

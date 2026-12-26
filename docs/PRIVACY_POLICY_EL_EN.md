@@ -20,7 +20,8 @@
 
 ### 3. Εξωτερικές Αλληλεπιδράσεις (Μόνο με δική σας ενέργεια)
 - **Google Play Billing:** Η εφάπαξ αγορά Pro (`myrights_pro_lifetime`) διεκπεραιώνεται απευθείας από την Google (Google Play Store) βάσει των δικών της όρων απορρήτου. Ο δημιουργός δεν λαμβάνει στοιχεία κάρτας ή πληρωμής.
-- **Επίσημες Πύλες / Email:** Όταν επιλέξετε να ανοίξετε μια επίσημη ιστοσελίδα αρχής ή το email client σας μετά από ρητή επιβεβαίωση, τα δεδομένα αποστέλλονται απευθείας από τη συσκευή σας στον φορέα που επιλέξατε.
+- **Ιστότοποι, τηλέφωνο και email** ανοίγουν με δική σας ενέργεια. Ένας σύνδεσμος καταλόγου ανοίγει μόνο τη διεύθυνση του ιστοτόπου. Σε επιλέξιμη μετάβαση μέσω email, το επιβεβαιωμένο κείμενο και ο παραλήπτης περνούν στην εφαρμογή email. Το άνοιγμα δεν επιβεβαιώνει υποβολή. Ισχύουν και οι όροι της εξωτερικής εφαρμογής.
+- **Αντιγραφή και εξαγωγή** τοποθετούν στοιχεία εκτός της κρυπτογραφημένης εφαρμογής. Ελέγχετε το πρόχειρο, το κείμενο και τα αντίγραφα εικόνων. Τα PDF και ZIP δεν κρυπτογραφούνται από την εφαρμογή. Η απενεργοποίηση της φραγής στιγμιότυπων επιτρέπει την αποτύπωση του περιεχομένου της οθόνης.
 
 ### 4. Τα Δικαιώματά σας (GDPR)
 Δεδομένου ότι δεν τηρούμε δεδομένα σε δικούς μας διακομιστές, έχετε πλήρη άμεσο έλεγχο μέσα από τις **Ρυθμίσεις**:
@@ -44,7 +45,8 @@ All case records, drafts, and evidence files are encrypted on-device with **AES-
 
 ### 3. External Interactions (User-Initiated Only)
 - **Google Play Billing:** The optional one-time Pro purchase (`myrights_pro_lifetime`) is processed directly by Google Play under Google's privacy policy. The developer never receives payment card details.
-- **Official Portals / Email:** When you explicitly confirm and launch an official authority website or your email app, data leaves your device strictly to the recipient you chose.
+- **Websites, dialer and email** open at your request. Directory links pass the website address. For an eligible email handoff the mail app receives the confirmed recipient and body. Opening another app does not confirm delivery. Its own privacy terms apply.
+- **Copying and export** move selected content outside the encrypted vault. Review clipboard content, text and masked images before sharing. PDF and ZIP exports are unencrypted. Turning off screenshot protection allows screen contents to be captured.
 
 ### 4. Your GDPR Rights
 Because we store zero personal data on remote servers, you exercise rights directly in **Settings**:

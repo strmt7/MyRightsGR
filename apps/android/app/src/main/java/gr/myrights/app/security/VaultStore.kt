@@ -135,29 +135,32 @@ class VaultStore(private val context: Context) {
             it.left >= 0 && it.top >= 0 && it.right <= 1 && it.bottom <= 1 && it.width() > 0 && it.height() > 0
         })
         val copy = sourceBitmap.copy(Bitmap.Config.ARGB_8888, true)
-        val canvas = Canvas(copy)
-        val paint = Paint().apply {
-            color = Color.BLACK
-            style = Paint.Style.FILL
-            isAntiAlias = false
+        val bytes = try {
+            val canvas = Canvas(copy)
+            val paint = Paint().apply {
+                color = Color.BLACK
+                style = Paint.Style.FILL
+                isAntiAlias = false
+            }
+            normalizedBoxes.forEach { norm ->
+                val rect = RectF(
+                    norm.left * copy.width,
+                    norm.top * copy.height,
+                    norm.right * copy.width,
+                    norm.bottom * copy.height
+                )
+                canvas.drawRect(rect, paint)
+            }
+            val baos = ByteArrayOutputStream()
+            check(copy.compress(Bitmap.CompressFormat.PNG, 100, baos))
+            require(baos.size() <= PortableBackup.MAX_ITEM)
+            baos.toByteArray()
+        } finally {
+            copy.recycle()
         }
-        normalizedBoxes.forEach { norm ->
-            val rect = RectF(
-                norm.left * copy.width,
-                norm.top * copy.height,
-                norm.right * copy.width,
-                norm.bottom * copy.height
-            )
-            canvas.drawRect(rect, paint)
-        }
-        val baos = ByteArrayOutputStream()
-        check(copy.compress(Bitmap.CompressFormat.PNG, 100, baos))
-        require(baos.size() <= PortableBackup.MAX_ITEM)
-        val bytes = baos.toByteArray()
         val sha = sha256Hex(bytes)
         val fileName = "${UUID.randomUUID()}.enc"
         File(evidenceDir, fileName).writeBytes(aead.encrypt(bytes, sha.toByteArray(Charsets.UTF_8)))
-        copy.recycle()
 
         EvidenceItem(
             id = UUID.randomUUID().toString(),

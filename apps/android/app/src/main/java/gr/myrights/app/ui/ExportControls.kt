@@ -53,7 +53,7 @@ internal fun ExportControls(
         for (zip in listOf(false, true)) {
             OutlinedButton(enabled = !busy, onClick = {
                 if (!pro) upgrade() else { packet = zip; confirm = true }
-            }) { Text(if (zip) "ZIP" else "PDF") }
+            }) { Text((if (zip) "ZIP" else "PDF") + if (pro) "" else " · Pro") }
         }
     }
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())

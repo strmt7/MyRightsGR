@@ -1,6 +1,10 @@
 package gr.myrights.app.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -23,7 +27,7 @@ internal fun CaseJournal(
         Text(if (greek) "Ιστορικό και επόμενα βήματα (Pro)" else "Timeline and next steps (Pro)")
     }
     if (!expanded || !pro) return
-    val edges = catalog.edges.filter { it.from == record.procedureId ||
+    val edges = catalog.edges.takeIf { record.catalogVersion == catalog.catalogVersion }.orEmpty().filter { it.from == record.procedureId ||
         (it.to == record.procedureId && it.relation in setOf(EdgeRelation.conflicts_with, EdgeRelation.alternative_to)) }
     if (edges.isNotEmpty()) {
         Text(if (greek) "Σχετικές διαδικασίες • Ελέγξτε τις προϋποθέσεις κάθε διαδικασίας"
@@ -39,20 +43,41 @@ internal fun CaseJournal(
                 EdgeRelation.requires -> if (greek) "Προαπαιτούμενο" else "Prerequisite"
                 EdgeRelation.supersedes -> if (greek) "Αντικαθιστά" else "Replaces"
             }
-            Text(relation + " • " + if (greek) target.titleEl else target.titleEn)
-            Text(target.id + " • " + target.sourceIds.joinToString() + " • " + target.reviewStatus,
-                style = MaterialTheme.typography.labelSmall)
+            Surface(shape = MaterialTheme.shapes.small, color = colors.surfaceVariant) {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text(relation, color = colors.primary, style = fonts.labelMedium)
+                    Text(if (greek) target.titleEl else target.titleEn, style = fonts.titleSmall)
+                    if (target.reviewStatus != "reviewed") Text(if (greek) "Εκκρεμεί νομικός έλεγχος" else "Legal review pending",
+                        color = colors.tertiary, style = fonts.bodySmall)
+                    Text(target.id + " · " + target.sourceIds.joinToString(), style = fonts.labelSmall)
+                }
+            }
         }
     }
     HorizontalDivider()
     Text(if (greek) "Ιστορικό" else "Timeline", fontWeight = FontWeight.Bold)
-    for (event in record.timeline.asReversed()) {
-        Text(event.timestampIso.take(16).replace('T', ' ') + " UTC  •  " + event.title,
-            style = MaterialTheme.typography.labelLarge)
-        if (event.note.isNotBlank()) Text(event.note, style = MaterialTheme.typography.bodySmall)
-        record.evidence.find { it.id == event.receiptEvidenceId }?.let { Text(it.displayName) }
-        if (event.provenance == "manual_event") {
-            TextButton(onClick = { editing = event }) { Text(if (greek) "Επεξεργασία" else "Edit entry") }
+    for ((index, event) in record.timeline.asReversed().withIndex()) {
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+                Spacer(Modifier.height(4.dp))
+                Box(Modifier.size(11.dp).background(colors.primary, CircleShape))
+                if (index < record.timeline.lastIndex) Box(Modifier.width(2.dp).weight(1f).background(colors.outlineVariant))
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(event.timestampIso.take(16).replace('T', ' ') + " UTC", style = fonts.labelSmall, color = colors.primary)
+                Text(event.title, style = fonts.titleSmall)
+                if (event.note.isNotBlank()) Text(event.note, style = fonts.bodyMedium)
+                record.evidence.find { it.id == event.receiptEvidenceId }?.let {
+                    Text(it.displayName, color = colors.onSurfaceVariant, style = fonts.bodySmall)
+                }
+                if (event.provenance == "manual_event") {
+                    TextButton(onClick = { editing = event }) {
+                        Icon(Icons.Outlined.Edit, null, Modifier.size(17.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(if (greek) "Επεξεργασία" else "Edit entry")
+                    }
+                }
+            }
         }
     }
     TextButton(onClick = {

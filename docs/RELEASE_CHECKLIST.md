@@ -4,8 +4,8 @@
 - [x] Monorepo layout mirroring PDF B/17 (no `services/api`)
 - [x] Proprietary `LICENSE`, bilingual EULAs, `license-policy.json`, `THIRD_PARTY_NOTICES.md`
 - [x] Zero-leak / zero-cost / license compliance script (`tools/compliance/check_all.py`)
-- [x] Verified schema & 18 authorities / 32 procedures / 25 primary sources / 11 bilingual templates
-- [x] Deterministic Rights Graph engine + golden test suite (224 seed scenarios)
+- [x] Validated catalog structure with 28 directory entries, 61 draft procedures, 39 references and 40 bilingual templates
+- [x] Deterministic Rights Graph engine + golden test suite (292 synthetic scenarios)
 - [ ] Owner switches GitHub repo to **Private**
 - [ ] Owner confirms ADR-001 (Native Android Kotlin/Compose) and `applicationId`
 
@@ -17,12 +17,17 @@
 - [x] SHA-256 `ConsentToken` handoff gate & `UNKNOWN` retry blocker
 - [x] Greek (`Δικαιώματα`) default + English (`MyRightsGR`) localization + `locales_config.xml`
 - [x] Google Play Billing 9.2.1 integration (`myrights_pro_lifetime`)
-- [x] Full Gradle debug build (`:apps:android:app:assembleDebug` succeeded; smoke test on physical device/emulator pending)
-- [ ] Verify resolved transitive dependency licenses from Gradle lockfile & update `sbom.spdx.json`
+- [x] Full Gradle debug build (`:apps:android:app:assembleDebug` succeeded, physical qualification pending)
+- [x] Generate release lock, publisher license inventory, SPDX file and bundled notices
+- [x] Implement encrypted portable restore, timeline and copy-only ZIP evidence export
+- [x] Exercise five instrumentation tests on disposable API 26, 36 and 37.2 emulators and inspect the alpha bundle locally
+- [ ] Resolve Android SDK distribution exceptions and complete a human review of shipped notices
+- [ ] Verify a clean build with the [bundle checker](../tools/compliance/check_release_bundle.py) against the production candidate
+- [ ] Complete physical accessibility, resilience and performance qualification with [device procedures](ANDROID_REVIEW.md)
 
 ## P2 — Optional Local AI (Deferred Post-v1.0)
 - [ ] Physical Android profiling on 4 / 6 / 8 / 12 GB RAM devices (`tests/device/`)
-- [ ] Expand `tests/golden/` from 224 seed cases to ≥2,000 lawyer-reviewed cases
+- [ ] Expand `tests/golden/` from 292 synthetic cases to ≥2,000 lawyer-reviewed cases
 - [ ] AI red-team test suite (PDF injection, fake citations, recipient spoofing)
 
 ## P3 — Production Launch
