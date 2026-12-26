@@ -837,6 +837,7 @@ private fun SettingsTab(
 ) {
     val context = LocalContext.current
     var flagSecure by remember { mutableStateOf(app.vaultStore.isFlagSecureEnabled()) }
+    var showLicenses by remember { mutableStateOf(false) }
     var confirmErase by remember { mutableStateOf(false) }
 
     val catalogExport = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
@@ -917,6 +918,9 @@ private fun SettingsTab(
         Card {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(if (isGreek) "Πληροφορίες & Διαφάνεια AI" else "About & AI Transparency", fontWeight = FontWeight.Bold)
+                TextButton(onClick = { showLicenses = true }) {
+                    Text(if (isGreek) "Άδειες λογισμικού" else "Software licenses")
+                }
                 Text("Version: ${BuildConfig.VERSION_NAME} • Catalog: ${catalog.catalogVersion} (${catalog.status})", style = MaterialTheme.typography.bodySmall)
                 Text(
                     if (isGreek) "EU AI Act (2024/1689) Άρθρο 50: deterministic engine — χωρίς cloud AI, χωρίς telemetry, χωρίς δικαίωμα INTERNET."
@@ -930,6 +934,16 @@ private fun SettingsTab(
                 )
             }
         }
+    }
+
+    if (showLicenses) {
+        val lines = remember { context.assets.open("open_source_licenses.txt").bufferedReader().use { it.readLines() } }
+        AlertDialog(
+            onDismissRequest = { showLicenses = false },
+            title = { Text(if (isGreek) "Άδειες λογισμικού" else "Software licenses") },
+            text = { LazyColumn { items(lines) { Text(it, style = MaterialTheme.typography.bodySmall) } } },
+            confirmButton = { TextButton(onClick = { showLicenses = false }) { Text(if (isGreek) "Κλείσιμο" else "Close") } }
+        )
     }
 
     if (confirmErase) {

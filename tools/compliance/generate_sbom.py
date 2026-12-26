@@ -1,82 +1,90 @@
-#!/usr/bin/env python3
-"""Generate a minimal SPDX 2.3 SBOM JSON listing runtime & tooling dependencies."""
-from __future__ import annotations
-
+"""Build the app notices and SPDX inventory offline from the locked release graph."""
+import argparse
 import hashlib
 import json
-import sys
-from datetime import datetime, timezone
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_PATH = ROOT / "licenses" / "sbom.spdx.json"
-
-PACKAGES = [
-    ("myrightsgr-app", "1.0.0-alpha", "NOASSERTION", "Proprietary-All-Rights-Reserved", "Owner proprietary Android application"),
-    ("org.jetbrains.kotlin:kotlin-stdlib", "2.3.20", "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.3.20", "Apache-2.0", "Runtime"),
-    ("org.jetbrains.kotlinx:kotlinx-serialization-json", "1.10.0", "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json@1.10.0", "Apache-2.0", "Runtime"),
-    ("org.jetbrains.kotlinx:kotlinx-coroutines-android", "1.10.2", "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.2", "Apache-2.0", "Runtime"),
-    ("androidx.core:core-ktx", "1.17.0", "pkg:maven/androidx.core/core-ktx@1.17.0", "Apache-2.0", "Runtime"),
-    ("androidx.appcompat:appcompat", "1.7.1", "pkg:maven/androidx.appcompat/appcompat@1.7.1", "Apache-2.0", "Runtime"),
-    ("androidx.activity:activity-compose", "1.11.0", "pkg:maven/androidx.activity/activity-compose@1.11.0", "Apache-2.0", "Runtime"),
-    ("androidx.lifecycle:lifecycle-runtime-ktx", "2.9.4", "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.9.4", "Apache-2.0", "Runtime"),
-    ("androidx.compose:compose-bom", "2025.08.00", "pkg:maven/androidx.compose/compose-bom@2025.08.00", "Apache-2.0", "Runtime BOM"),
-    ("androidx.work:work-runtime-ktx", "2.10.5", "pkg:maven/androidx.work/work-runtime-ktx@2.10.5", "Apache-2.0", "Runtime"),
-    ("com.google.crypto.tink:tink-android", "1.18.0", "pkg:maven/com.google.crypto.tink/tink-android@1.18.0", "Apache-2.0", "Runtime Crypto"),
-    ("com.android.billingclient:billing-ktx", "9.2.1", "pkg:maven/com.android.billingclient/billing-ktx@9.2.1", "LicenseRef-Android-SDK-License-Agreement", "Runtime Play Billing"),
-]
+LICENSES = ROOT / "licenses"
+APP = ROOT / "apps/android/app"
+ASSETS = APP / "src/main/assets"
+SDK = "LicenseRef-Android-SDK-License-Agreement"
 
 
-def main() -> int:
-    catalog_path = ROOT / "apps" / "android" / "app" / "src" / "main" / "assets" / "catalog.json"
-    catalog_sha = hashlib.sha256(catalog_path.read_bytes()).hexdigest() if catalog_path.exists() else "NOT_BUILT"
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
 
-    sbom = {
-        "spdxVersion": "SPDX-2.3",
-        "dataLicense": "CC0-1.0",
-        "SPDXID": "SPDXRef-DOCUMENT",
-        "name": "MyRightsGR-SBOM",
-        "documentNamespace": "https://myrights.gr/spdx/1.0.0-alpha",
-        "creationInfo": {
-            "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "creators": ["Tool: myrightsgr-generate-sbom-1.0"],
-            "comment": "Seed manifest-level SBOM. Re-generate from resolved Gradle lockfile before Play Store release.",
-        },
-        "packages": [
-            {
-                "SPDXID": f"SPDXRef-Pkg-{idx}",
-                "name": name,
-                "versionInfo": ver,
-                "downloadLocation": "NOASSERTION",
-                "licenseConcluded": lic,
-                "licenseDeclared": lic,
-                "comment": note,
-                "externalRefs": (
-                    [{"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": purl}]
-                    if purl != "NOASSERTION"
-                    else []
-                ),
-            }
-            for idx, (name, ver, purl, lic, note) in enumerate(PACKAGES, start=1)
-        ]
-        + [
-            {
-                "SPDXID": "SPDXRef-Catalog",
-                "name": "myrightsgr-catalog-json",
-                "versionInfo": "2026.12.24.1",
-                "downloadLocation": "NONE",
-                "licenseConcluded": "LicenseRef-Proprietary-All-Rights-Reserved",
-                "licenseDeclared": "LicenseRef-Proprietary-All-Rights-Reserved",
-                "checksums": [{"algorithm": "SHA256", "checksumValue": catalog_sha}],
-                "comment": "Original bilingual catalog summaries; no verbatim CC-BY-SA text copied.",
-            }
-        ],
+
+def generate():
+    locked = sorted(line.split("=")[0] for line in (APP / "gradle.lockfile").read_text().splitlines()
+                    if line.endswith("=releaseRuntimeClasspath"))
+    metadata = json.loads((LICENSES / "runtime-metadata.json").read_bytes())
+    if not locked or locked != sorted(metadata):
+        raise SystemExit("Release lock and reviewed POM inventory differ. Review new or removed dependencies.")
+    manifest = json.loads((ASSETS / "catalog_manifest.json").read_bytes())
+    catalog_hash = sha((ASSETS / "catalog.json").read_bytes())
+    if catalog_hash != manifest["sha256"]:
+        raise SystemExit("Bundled catalog does not match the manifest")
+    version = re.search(r'versionName = "([^"]+)"', (APP / "build.gradle.kts").read_text())[1]
+    packages = []
+    notices = ["MyRightsGR • Third-party components", "", "Resolved release dependencies, including platform constraints.",
+               "License identifiers reflect publisher metadata. Android SDK terms require separate review.", ""]
+    for coord in locked:
+        record = metadata[coord]
+        group, artifact, ver = coord.split(":")
+        lic = record["declared"]
+        if lic not in ("Apache-2.0", SDK) or not re.fullmatch("[a-f0-9]{64}", record["pom_sha256"]):
+            raise SystemExit(f"Review license evidence for {coord}")
+        notices.append(f"{coord}  {lic}")
+        packages.append({
+            "SPDXID": "SPDXRef-Module-" + sha(coord.encode())[:16],
+            "name": f"{group}:{artifact}", "versionInfo": ver, "filesAnalyzed": False,
+            "downloadLocation": record["url"].rsplit("/", 1)[0] + "/",
+            "licenseDeclared": lic, "licenseConcluded": "NOASSERTION", "copyrightText": "NOASSERTION",
+            "sourceInfo": f'POM SHA256 {record["pom_sha256"]}. See runtime-metadata.json for provenance.',
+            "externalRefs": [{"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl",
+                              "referenceLocator": f"pkg:maven/{group}/{artifact}@{ver}"}],
+        })
+    notices.extend(["", "Android SDK terms • https://developer.android.com/studio/terms", "",
+                    (LICENSES / "Apache-2.0.txt").read_text(encoding="utf-8").rstrip(), ""])
+    app = {"SPDXID": "SPDXRef-App", "name": "MyRightsGR", "versionInfo": version,
+           "filesAnalyzed": False, "downloadLocation": "NOASSERTION", "licenseDeclared": "NOASSERTION",
+           "licenseConcluded": "NOASSERTION", "copyrightText": "NOASSERTION"}
+    catalog = {**app, "SPDXID": "SPDXRef-Catalog", "name": "catalog.json", "versionInfo": manifest["catalog_version"],
+               "checksums": [{"algorithm": "SHA256", "checksumValue": catalog_hash}]}
+    key = sha(json.dumps([app, packages, catalog], sort_keys=True).encode())
+    target = LICENSES / "sbom.spdx.json"
+    old = json.loads(target.read_bytes()) if target.exists() else {}
+    namespace = "https://myrights.gr/spdx/" + key
+    if old.get("documentNamespace") == namespace:
+        created = old["creationInfo"]["created"]
+    else:
+        from datetime import UTC, datetime
+        created = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    doc = {
+        "spdxVersion": "SPDX-2.3", "dataLicense": "CC0-1.0", "SPDXID": "SPDXRef-DOCUMENT",
+        "name": "MyRightsGR-SBOM", "documentNamespace": namespace,
+        "creationInfo": {"created": created, "creators": ["Tool: myrightsgr-generate-sbom-2.0"],
+                         "comment": "Resolved Gradle release graph. Final packaged files and notices require review."},
+        "documentDescribes": [app["SPDXID"]], "packages": [app, catalog, *packages],
+        "relationships": [{"spdxElementId": app["SPDXID"], "relationshipType": "DEPENDS_ON",
+                           "relatedSpdxElement": x["SPDXID"]} for x in [catalog, *packages]],
+        "hasExtractedLicensingInfos": [{"licenseId": SDK, "name": "Android Software Development Kit License",
+                                       "extractedText": "Android Software Development Kit License",
+                                       "seeAlsos": ["https://developer.android.com/studio/terms"]}],
     }
-
-    OUT_PATH.write_text(json.dumps(sbom, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Generated {OUT_PATH} with {len(sbom['packages'])} entries.")
-    return 0
+    return {target: json.dumps(doc, ensure_ascii=False, indent=2) + "\n",
+            ASSETS / "open_source_licenses.txt": "\n".join(notices)}
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    for path, content in generate().items():
+        if parser.parse_args().check:
+            if not path.exists() or path.read_bytes() != content.encode():
+                raise SystemExit(f"Stale generated file {path.name}")
+        else:
+            path.write_bytes(content.encode())
+        print(path.name, sha(content.encode()))

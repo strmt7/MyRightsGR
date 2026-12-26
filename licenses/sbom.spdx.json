@@ -3,193 +3,2286 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "MyRightsGR-SBOM",
-  "documentNamespace": "https://myrights.gr/spdx/1.0.0-alpha",
+  "documentNamespace": "https://myrights.gr/spdx/ebf3dcacf91697b0aca02d29d9da648ff99d0323393b9ed89cf8ac982cb4a99a",
   "creationInfo": {
-    "created": "2026-12-25T14:49:09Z",
+    "created": "2026-12-26T19:11:01Z",
     "creators": [
-      "Tool: myrightsgr-generate-sbom-1.0"
+      "Tool: myrightsgr-generate-sbom-2.0"
     ],
-    "comment": "Seed manifest-level SBOM. Re-generate from resolved Gradle lockfile before Play Store release."
+    "comment": "Resolved Gradle release graph. Final packaged files and notices require review."
   },
+  "documentDescribes": [
+    "SPDXRef-App"
+  ],
   "packages": [
     {
-      "SPDXID": "SPDXRef-Pkg-1",
-      "name": "myrightsgr-app",
+      "SPDXID": "SPDXRef-App",
+      "name": "MyRightsGR",
       "versionInfo": "1.0.0-alpha",
+      "filesAnalyzed": false,
       "downloadLocation": "NOASSERTION",
-      "licenseConcluded": "Proprietary-All-Rights-Reserved",
-      "licenseDeclared": "Proprietary-All-Rights-Reserved",
-      "comment": "Owner proprietary Android application",
-      "externalRefs": []
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
     },
     {
-      "SPDXID": "SPDXRef-Pkg-2",
-      "name": "org.jetbrains.kotlin:kotlin-stdlib",
-      "versionInfo": "2.3.20",
+      "SPDXID": "SPDXRef-Catalog",
+      "name": "catalog.json",
+      "versionInfo": "2026.12.24.1",
+      "filesAnalyzed": false,
       "downloadLocation": "NOASSERTION",
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "comment": "Runtime",
-      "externalRefs": [
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "checksums": [
         {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.3.20"
+          "algorithm": "SHA256",
+          "checksumValue": "7dc546df6a5a9365fbaadbf88bf66e0a12a99f920697bb76482c7ef0069e6ec2"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-Pkg-3",
-      "name": "org.jetbrains.kotlinx:kotlinx-serialization-json",
-      "versionInfo": "1.10.0",
-      "downloadLocation": "NOASSERTION",
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "comment": "Runtime",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json@1.10.0"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-Pkg-4",
-      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
-      "versionInfo": "1.10.2",
-      "downloadLocation": "NOASSERTION",
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "comment": "Runtime",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-Pkg-5",
-      "name": "androidx.core:core-ktx",
-      "versionInfo": "1.17.0",
-      "downloadLocation": "NOASSERTION",
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "comment": "Runtime",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:maven/androidx.core/core-ktx@1.17.0"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-Pkg-6",
-      "name": "androidx.appcompat:appcompat",
-      "versionInfo": "1.7.1",
-      "downloadLocation": "NOASSERTION",
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "comment": "Runtime",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:maven/androidx.appcompat/appcompat@1.7.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-Pkg-7",
+      "SPDXID": "SPDXRef-Module-20521a6101187c29",
       "name": "androidx.activity:activity-compose",
-      "versionInfo": "1.11.0",
-      "downloadLocation": "NOASSERTION",
-      "licenseConcluded": "Apache-2.0",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-compose/1.13.1/",
       "licenseDeclared": "Apache-2.0",
-      "comment": "Runtime",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 224699ed95abf07ad3e9e395f27eaff82bf39d67e596cab7fda0e2713d7b3388. See runtime-metadata.json for provenance.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:maven/androidx.activity/activity-compose@1.11.0"
+          "referenceLocator": "pkg:maven/androidx.activity/activity-compose@1.13.1"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-Pkg-8",
-      "name": "androidx.lifecycle:lifecycle-runtime-ktx",
-      "versionInfo": "2.9.4",
-      "downloadLocation": "NOASSERTION",
-      "licenseConcluded": "Apache-2.0",
+      "SPDXID": "SPDXRef-Module-c90f2e046854533c",
+      "name": "androidx.activity:activity-ktx",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-ktx/1.13.1/",
       "licenseDeclared": "Apache-2.0",
-      "comment": "Runtime",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 dd8aef10a79f25906da3a886ddbab09d6272787ee4dc6337ba2c0578b25422fd. See runtime-metadata.json for provenance.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.9.4"
+          "referenceLocator": "pkg:maven/androidx.activity/activity-ktx@1.13.1"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-Pkg-9",
+      "SPDXID": "SPDXRef-Module-e939a24d0c064101",
+      "name": "androidx.activity:activity",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/activity/activity/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 5f667b7bb8e5e13aa96a09d1b3a03024f565d475e5a98d323a66ab9250466e6e. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.activity/activity@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-f6bc7dbaab625d53",
+      "name": "androidx.annotation:annotation-experimental",
+      "versionInfo": "1.4.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-experimental/1.4.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 fe57b228417f4d7c677903dc61fb4a7cf993d603499de26d8d8113e477cc4f1b. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.annotation/annotation-experimental@1.4.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-3a5791837c184891",
+      "name": "androidx.annotation:annotation-jvm",
+      "versionInfo": "1.10.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.10.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 5eece0903b4810aa1da85414dc4c2746046d878a543aa12dd4f1fe74171f7506. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.annotation/annotation-jvm@1.10.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-0949dc91ce4db46b",
+      "name": "androidx.annotation:annotation",
+      "versionInfo": "1.10.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation/1.10.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 880f7bf4b35d060746cbef319d4a052b4bd826bb71b40500e55319721ffa4e76. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.annotation/annotation@1.10.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-43d7c89ec94f4a7e",
+      "name": "androidx.appcompat:appcompat-resources",
+      "versionInfo": "1.8.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/appcompat/appcompat-resources/1.8.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 cc6e87c34b66e610d8ac0ad8ed0f657a086f4a8765244f7927b15e6099bf3a17. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.appcompat/appcompat-resources@1.8.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-0cb491d1fc66c463",
+      "name": "androidx.appcompat:appcompat",
+      "versionInfo": "1.8.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/appcompat/appcompat/1.8.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 2d6c30b8b8bb3f684e08c7f21b2d20bf853533227b178a8e5069966efec4ec93. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.appcompat/appcompat@1.8.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-0862be3c5b5d62b3",
+      "name": "androidx.arch.core:core-common",
+      "versionInfo": "2.2.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/arch/core/core-common/2.2.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 1e17d4af8d6425be2a69f8af4d654a87e0456259a9eef1542869bcb023547e28. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.arch.core/core-common@2.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-ec7a5d0996b262da",
+      "name": "androidx.arch.core:core-runtime",
+      "versionInfo": "2.2.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/arch/core/core-runtime/2.2.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 0f953706598140d9d8735cdd5aeb1fa35933f4e2f31c0bf3eb81a053a4c8c1a5. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.arch.core/core-runtime@2.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-36076778574caf7f",
+      "name": "androidx.autofill:autofill",
+      "versionInfo": "1.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/autofill/autofill/1.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 3677abead5d4e06cf76cbacb954151e051779c2274494451fb424e375aa9e450. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.autofill/autofill@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-9dce099355c7dac0",
+      "name": "androidx.collection:collection-jvm",
+      "versionInfo": "1.6.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/collection/collection-jvm/1.6.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 87a94bb3e8b6a1472f3b0ddc177a9f121ef71aa01e1e30491d1a065b57d70712. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.collection/collection-jvm@1.6.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-4d05c780569323c7",
+      "name": "androidx.collection:collection-ktx",
+      "versionInfo": "1.6.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/collection/collection-ktx/1.6.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 3ab4624b71ed2294dedca050ac68437799d1ec3c901b7345942c27db014f6258. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.collection/collection-ktx@1.6.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-ad0646bcc68cb007",
+      "name": "androidx.collection:collection",
+      "versionInfo": "1.6.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/collection/collection/1.6.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 0e12fc515b33ede942f2e0881960a9d36fd4392ad3e5a8b82118e54306713234. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.collection/collection@1.6.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-a07106d3c55da081",
+      "name": "androidx.compose.animation:animation-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 2801354097334dd3af0ab382cbf938ffb9dec5df289fbacb3ee7a616fd029fba. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.animation/animation-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-7d1f3065045f1679",
+      "name": "androidx.compose.animation:animation-core-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 4f5a96b8172d1bca31573f782d72391aaa583282b6d373ff1d5259e8ba20172c. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.animation/animation-core-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-d00598fd7f10566e",
+      "name": "androidx.compose.animation:animation-core",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 ff5b1853a82fd8ac747f3f7322b3003f2a3901086cfe7e41c7bd22788c209d3d. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.animation/animation-core@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-b850f2efbfeb75e7",
+      "name": "androidx.compose.animation:animation",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 057d4c37a39424949837e4a59ff11c515617b56fc1ff9125eab6a7b63ba9482a. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.animation/animation@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-291bb3310271659a",
+      "name": "androidx.compose.foundation:foundation-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 5425d933be0341581225620dfbd4a582f4b0fe7a8dabd6d412bfc5efc45b3adf. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.foundation/foundation-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-e2e4cf18bf1cd732",
+      "name": "androidx.compose.foundation:foundation-layout-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 4f7d9b9a8e2c5666af1121708f50761635d68452f184ee9faaea841b618a3bb9. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.foundation/foundation-layout-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-0652cfa7ec6be73e",
+      "name": "androidx.compose.foundation:foundation-layout",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 9e9610f663fbdcfbbc2147e54e4a50b49367b527124bafddad1e95e7ea27c491. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.foundation/foundation-layout@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-7ad2615fed9c5ecf",
+      "name": "androidx.compose.foundation:foundation",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 df8375a2dff33e7a337d3c23cf4d50de76fb8e96f570ab9473a20cd54c48cdf8. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.foundation/foundation@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-b6f91fbd643f174f",
+      "name": "androidx.compose.material3:material3-android",
+      "versionInfo": "1.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-android/1.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 7657336a442c4965a3ce575c484544d2a91b3380afea2bb1213d122275ef6070. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.material3/material3-android@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-2336ace1432f0f80",
+      "name": "androidx.compose.material3:material3-ripple-android",
+      "versionInfo": "1.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-ripple-android/1.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 5743fbae96014746c439ed73ccf1106e8f4c6c7fb30d24eda7585407ae15d87d. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.material3/material3-ripple-android@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-9d47bc54d22a97a1",
+      "name": "androidx.compose.material3:material3-ripple",
+      "versionInfo": "1.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-ripple/1.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 e3c02e559c00ef9963aa292affbd33403e8e3d1e994b7205447e0c2573ccc3b2. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.material3/material3-ripple@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-280e38b412d3e83f",
+      "name": "androidx.compose.material3:material3",
+      "versionInfo": "1.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/1.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 8076af16e8271f89303d84da1ddd207e6b42f59bdc27b8eff8daaf6f0883cfa1. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.material3/material3@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-eb8f16e23c9f2406",
+      "name": "androidx.compose.material:material-icons-core-android",
+      "versionInfo": "1.7.8",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-core-android/1.7.8/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 df671e1144120b43f83464e1e94ff828d0ded8132b3b15b86de07f1b82d0d932. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.material/material-icons-core-android@1.7.8"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-e648e0d059b8c7e7",
+      "name": "androidx.compose.material:material-icons-core",
+      "versionInfo": "1.7.8",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-core/1.7.8/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 eeefc6cd1c66baf21dbf4e916c46504017787784cd2327233cec23806422299a. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.material/material-icons-core@1.7.8"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-89f79c23e7889b89",
+      "name": "androidx.compose.material:material-icons-extended-android",
+      "versionInfo": "1.7.8",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-extended-android/1.7.8/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 e1582bfe84d5df59487c3ed2d3399601dc2a16241708ecb6721a25809df8558e. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.material/material-icons-extended-android@1.7.8"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-4b8d54a8e21ee908",
+      "name": "androidx.compose.material:material-icons-extended",
+      "versionInfo": "1.7.8",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-extended/1.7.8/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 dad3723163c1b04d0c4cce4d280e7ddc1041b08d73b8c4f8d07a67c755758515. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.material/material-icons-extended@1.7.8"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-fd284d15e4fba0f4",
+      "name": "androidx.compose.material:material-ripple-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 552da05aecf16306a1926f555040e570b1cc11d4b4644952f86b0a2dbf3ee7eb. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.material/material-ripple-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-afb5e3d3f0809f2e",
+      "name": "androidx.compose.material:material-ripple",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 98bff3408a16ed0b676379f9ac8faf345c6786b7622ddfe2eb986579bf41a6eb. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.material/material-ripple@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-f2cc6d562bc42cbb",
+      "name": "androidx.compose.runtime:runtime-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 bf9cde48e18ac05a3d066a19f7320d5942d14c292d6743b2359a4c7c97ca209c. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.runtime/runtime-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-0092d77d0ae48929",
+      "name": "androidx.compose.runtime:runtime-annotation-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-annotation-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 fbe42ff1179cfe5cfe84462b7c7133c58ed91b32f8614f597b6a84f203d63d5c. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.runtime/runtime-annotation-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-e92fffe5d8bad6ea",
+      "name": "androidx.compose.runtime:runtime-annotation",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-annotation/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 c44817a04ef10c9d359236ce2cd1af6acb3d6ed5a1dcb854c832c1007efbb7f0. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.runtime/runtime-annotation@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-70ee5144a8718726",
+      "name": "androidx.compose.runtime:runtime-retain-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-retain-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 fda55c877da5add56f3dc42b163e9ee0c3f71c6ffb15685869ab38f595c7b2f5. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.runtime/runtime-retain-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-d6410a95ad71ab8d",
+      "name": "androidx.compose.runtime:runtime-retain",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-retain/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 670bb3a8780369b8054806580e0595eec231c282ccf7eae3511a229292872b4f. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.runtime/runtime-retain@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-e6456b376a3a6579",
+      "name": "androidx.compose.runtime:runtime-saveable-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-saveable-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 eff83aa9b0c06f4086acd5b0a8ae79b141d916a5f8a4e8fce5befbbbc598affd. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.runtime/runtime-saveable-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-e52100af6fa8c874",
+      "name": "androidx.compose.runtime:runtime-saveable",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-saveable/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 f432e4439ecedb20ae07db6e3cd7f944d3dccb31ab08dd4187cc4337bdba5ced. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.runtime/runtime-saveable@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-53168580bc9f6423",
+      "name": "androidx.compose.runtime:runtime",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 c072ae294585df8ee7d067f7b5461e82dd0283a46b26adac399ecd215d0987d3. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.runtime/runtime@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-db8d19c5e05802f6",
+      "name": "androidx.compose.ui:ui-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 3113c85a95419678d4322a1753ea9f151d68573e41ae9cf9d7e5c2ed6616eef8. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-1dc8e15c9d34b910",
+      "name": "androidx.compose.ui:ui-geometry-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-geometry-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 d38d680d896b4db133881dac57ab64762413fe6d71de09c447b16dfb86a25f6f. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui-geometry-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-731dc74da52f50fb",
+      "name": "androidx.compose.ui:ui-geometry",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-geometry/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 b1f34f2991b5f981d6de7b7a09a378382b1956184c0e08fd8b689e39fbb70591. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui-geometry@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-e6c268f048fe378d",
+      "name": "androidx.compose.ui:ui-graphics-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-graphics-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 504ec05b245f5b507249bacd52c4ac63acf3da48c7f1e4eacb4a65b3280715e1. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui-graphics-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-fc0e13ca7d4dbf38",
+      "name": "androidx.compose.ui:ui-graphics",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-graphics/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 0c7baeab4e1d892444dde77a7d3be4dc65633b4f28b3e8a77cf4fdee1409f7ae. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui-graphics@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-e3d43eecb55f85a7",
+      "name": "androidx.compose.ui:ui-text-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-text-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 23a3a72b1ccfc14ae1f1607f22f3aba03f69f4bff77726de60931421859f61e4. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui-text-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-45d544b6e6ed2662",
+      "name": "androidx.compose.ui:ui-text",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-text/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 157d48c7f539a7eb318c9f4a071b6f84261e1459002e919e245c6f95b92d3fdb. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui-text@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-106a84ac2192241d",
+      "name": "androidx.compose.ui:ui-tooling-preview-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-preview-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 54eaab087ebeca992d641dac8fc93bdeba13f5f915e1ea0f30edf8d9d0f768fd. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui-tooling-preview-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-f7c2d0e4fb1b51b3",
+      "name": "androidx.compose.ui:ui-tooling-preview",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-preview/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 f676d2beebcf94ed7d8ae5b0c292163588f4ff1811bf5936104e77d7d3b14ca7. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui-tooling-preview@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-91cdc76c772f04f2",
+      "name": "androidx.compose.ui:ui-unit-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-unit-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 0b46cca48c5e1c0da6514e163b0409996384c64e597985ed166e62b1a9c8ef6e. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui-unit-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-28909d6ec1ce11e7",
+      "name": "androidx.compose.ui:ui-unit",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-unit/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 c61031c5dc40fe4ff28b8d343a92bfebe1e9190514db528ad71070ddae94a935. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui-unit@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-bb85e2d1a1fcc366",
+      "name": "androidx.compose.ui:ui-util-android",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-util-android/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 64f9abb85f3c3699f2331c251d33504d612a7ec65f4ccab34d81baa99b2024c9. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui-util-android@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-5d89c2e677efb2ea",
+      "name": "androidx.compose.ui:ui-util",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-util/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 40190404119d13e0c5dd73c9eddf631b8052a47c55c4d00551332320a9a7c68e. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui-util@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-89c29d04df557d44",
+      "name": "androidx.compose.ui:ui",
+      "versionInfo": "1.13.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui/1.13.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 52d5ce783ea0890639f1ee8b7d5cbc041933c805726a3a237067c1eebff83c5b. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.compose.ui/ui@1.13.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-2edd3fd50641f844",
       "name": "androidx.compose:compose-bom",
-      "versionInfo": "2025.08.00",
-      "downloadLocation": "NOASSERTION",
-      "licenseConcluded": "Apache-2.0",
+      "versionInfo": "2026.12.00",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/2026.12.00/",
       "licenseDeclared": "Apache-2.0",
-      "comment": "Runtime BOM",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 99cce45c821be9fa0e5b46e438d63e55675bb1d1dcc28f35b5c169256286bd0a. See runtime-metadata.json for provenance.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:maven/androidx.compose/compose-bom@2025.08.00"
+          "referenceLocator": "pkg:maven/androidx.compose/compose-bom@2026.12.00"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-Pkg-10",
+      "SPDXID": "SPDXRef-Module-ca94325b85a96466",
+      "name": "androidx.concurrent:concurrent-futures-ktx",
+      "versionInfo": "1.1.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/concurrent/concurrent-futures-ktx/1.1.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 c903f8f51e3f4ea5e7e1f0a6fe3be873c357221227d103d08d7fd042f4b7570c. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.concurrent/concurrent-futures-ktx@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-a96db9d9025e960c",
+      "name": "androidx.concurrent:concurrent-futures",
+      "versionInfo": "1.1.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/concurrent/concurrent-futures/1.1.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 748a34eb5d13d19d187adecaea82667fded5f1b0b98a655e13ed2e4a8b3d8ae6. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.concurrent/concurrent-futures@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-272a98d099d4e286",
+      "name": "androidx.core:core-ktx",
+      "versionInfo": "1.20.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/1.20.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 0c4681a78031650c0f6efbd6a9cee01902c537e3a98f41c606a9f250bc600992. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.core/core-ktx@1.20.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-523b8e06ac403412",
+      "name": "androidx.core:core-viewtree",
+      "versionInfo": "1.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/core/core-viewtree/1.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 d4f2ed1176fa8c5612b80f74c952a8799142a9ed36022a1a238fde5b140580d9. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.core/core-viewtree@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-55dc752317ac9cf9",
+      "name": "androidx.core:core",
+      "versionInfo": "1.20.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/core/core/1.20.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 40ea41d18447f53584d9cef62b7ad1e7331563e4703cf61009a104277e270b34. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.core/core@1.20.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-f53e51e6b36dcf06",
+      "name": "androidx.cursoradapter:cursoradapter",
+      "versionInfo": "1.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/cursoradapter/cursoradapter/1.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 62d95c89850af21030b19f14d5f7ecd6d8bcc9a3014c59002ec99624caac8100. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.cursoradapter/cursoradapter@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-2ed3d2491def176b",
+      "name": "androidx.customview:customview-poolingcontainer",
+      "versionInfo": "1.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/customview/customview-poolingcontainer/1.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 9fa62196c4c4e79b6a58dbb38a8c022bef8db21989d7dae2da0f6f5b66289a9c. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.customview/customview-poolingcontainer@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-51d8d5c2ad2e81d1",
+      "name": "androidx.customview:customview",
+      "versionInfo": "1.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/customview/customview/1.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 ce9e47b87184f5bd5e139e9becd5b26476d42d78c31bf2fdedc37acb41b9ad49. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.customview/customview@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-ba71813cba49ddcb",
+      "name": "androidx.drawerlayout:drawerlayout",
+      "versionInfo": "1.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/drawerlayout/drawerlayout/1.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 da6733425a83f5ce850878fa7201082345fed7c668dd58550fdd19c0396c6fa4. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.drawerlayout/drawerlayout@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-78eecba80065e078",
+      "name": "androidx.emoji2:emoji2-views-helper",
+      "versionInfo": "1.7.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/emoji2/emoji2-views-helper/1.7.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 949cb499059080b58a450b9494560324cf5b81adb38bea3c23476593a30b3a7d. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.emoji2/emoji2-views-helper@1.7.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-f10918a81e4e2bda",
+      "name": "androidx.emoji2:emoji2",
+      "versionInfo": "1.7.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/emoji2/emoji2/1.7.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 ae1844ff8beaf74ae953346d5e3cc1581fda05372f3a267a3469b2276932465e. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.emoji2/emoji2@1.7.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-72eeae69f607ee63",
+      "name": "androidx.fragment:fragment",
+      "versionInfo": "1.5.4",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/fragment/fragment/1.5.4/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 f8ca1877c66e642c554907e1ce5a493a897ca29270cb19e2bb6d424ba43b6c98. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.fragment/fragment@1.5.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-56922ed47dcc2c93",
+      "name": "androidx.graphics:graphics-path",
+      "versionInfo": "1.1.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-path/1.1.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 5f190798b00fe8fd49887962f2f9b7aab4315491f9087d8935449399bedbd3de. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.graphics/graphics-path@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-b02ab36d165c0576",
+      "name": "androidx.graphics:graphics-shapes-android",
+      "versionInfo": "1.0.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-shapes-android/1.0.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 81de7bcc8549084d104d5af33b120f93e10d45424a15a454cfa1f24304aa4d11. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.graphics/graphics-shapes-android@1.0.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-84b7b813512cd971",
+      "name": "androidx.graphics:graphics-shapes",
+      "versionInfo": "1.0.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-shapes/1.0.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 76b50ce664fa44a4b16542081e088991cf316ae6e723aa4cd01a62719f1a8a27. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.graphics/graphics-shapes@1.0.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-c20898fdbd504887",
+      "name": "androidx.interpolator:interpolator",
+      "versionInfo": "1.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/interpolator/interpolator/1.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 0ddc07cc39699f48ecd9ec894b5830c0f09e22e82959294edf37217224c88b7b. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.interpolator/interpolator@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-55102d590f5eb335",
+      "name": "androidx.lifecycle:lifecycle-common-java8",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common-java8/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 003e83f02a1191accf9f304bd8f625aed1419690684b35a2f6ccb36cafdc5a15. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-common-java8@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-c8f642a2a02b2154",
+      "name": "androidx.lifecycle:lifecycle-common-jvm",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common-jvm/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 6cbf5f7e94cb415eb0a82b8beeb0259b1d0ac128e38fdb22ed9dd2d06d0ec0c8. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-common-jvm@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-85d6ebedbc0fb503",
+      "name": "androidx.lifecycle:lifecycle-common",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 06a66971c051161dcb3506aafde897fcc1d41cefde48967e8d26d64c395ec80f. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-common@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-bbf33c065804f103",
+      "name": "androidx.lifecycle:lifecycle-livedata-core-ktx",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata-core-ktx/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 c8a006ebc4be37ecf721c9404c4db5a08a4f356796fa8a70c832cc24d657b9ab. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-livedata-core-ktx@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-b3803ca03b157d0c",
+      "name": "androidx.lifecycle:lifecycle-livedata-core",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata-core/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 229493555df53cf4b5309f549b4b88302c877a93b88d8a20c73180296645c24c. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-livedata-core@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-4969fef7e63afaf5",
+      "name": "androidx.lifecycle:lifecycle-livedata",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 6126f05726ec01199d3083335f0270dbd1840288c6c525f3f9741344d71705af. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-livedata@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-3a3b09a0d5320acf",
+      "name": "androidx.lifecycle:lifecycle-process",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-process/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 b026576bf0252e17f12eae0ee2af25570ed8dbc905b907fe95e33fd262d9600a. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-process@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-7a28bdcbef25a2e4",
+      "name": "androidx.lifecycle:lifecycle-runtime-android",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-android/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 59e583b7f9c521b00bba4b15e1f4d35059e5aedc512a5cf7fa2a0731b1646254. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-runtime-android@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-44437091fccb83dc",
+      "name": "androidx.lifecycle:lifecycle-runtime-compose-android",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose-android/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 8fee5fc20edc4b3e3a7e24ce22c81f34666b37311639750860362ab9f227bca7. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-runtime-compose-android@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-8508df66d189f943",
+      "name": "androidx.lifecycle:lifecycle-runtime-compose",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 00201073f9ebc99f72b90255017d45e63bc837372557f8091acc06fa8648c41d. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-runtime-compose@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-50a52ef99f5044a3",
+      "name": "androidx.lifecycle:lifecycle-runtime-ktx-android",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-ktx-android/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 acbd085226fa42d2c55288f19309bb52fb92efb286448a3da05149c6ab2b6eb9. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx-android@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-7f95c954767436e0",
+      "name": "androidx.lifecycle:lifecycle-runtime-ktx",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-ktx/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 ac21ea10bcddce8e521f47e36679cd3648979d5b0001acd7fd58f2dc55f14d9c. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-e1453fe12df3fe76",
+      "name": "androidx.lifecycle:lifecycle-runtime",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 5854db0b1dafa0df6b4c2107e696c3570b0fb8af917528f7ce9e0439aa266b0a. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-runtime@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-a66d4ae63e44cd4b",
+      "name": "androidx.lifecycle:lifecycle-service",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-service/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 fefe4983adb7b6dac86d548eadf06a43fd9f5f5ca1b7ad6b7bc06fca94b52951. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-service@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-c4e3180cda883c87",
+      "name": "androidx.lifecycle:lifecycle-viewmodel-android",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-android/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 531c1abdf880dc6c6a8db6ff451897973fa72c272d4a834340f95a039529ddb4. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-android@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-9d33fb34f1094038",
+      "name": "androidx.lifecycle:lifecycle-viewmodel-compose-android",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 f2ac1e31bb0342d2ff3f7703b79ac635f01ccd7fa9824cd270607fa71554136f. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-compose-android@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-48c0e70934d55a0c",
+      "name": "androidx.lifecycle:lifecycle-viewmodel-compose",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-compose/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 721a9ced07797d7c2e67aabb374aba3a8f9ae6f7d5d11e2812fbed274e2c0ccf. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-compose@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-d7e787feb3316a6a",
+      "name": "androidx.lifecycle:lifecycle-viewmodel-ktx",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-ktx/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 a70c03d3d78a4a78dee21d05e78e7dbb0ad4dd6b34bcf5a3fdef7e296b9d7dd3. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-ktx@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-a654cd4cff00b8d7",
+      "name": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 9864405bfa5043a6feb82e768bf8438c2d0e6a66919091a49c5ccdd8294cb4d9. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-savedstate-android@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-f3bd68859b29c42a",
+      "name": "androidx.lifecycle:lifecycle-viewmodel-savedstate",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-savedstate/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 659fdd4c7197e0cfc79075a273d7e74ce9f993d2cc4a980cc2b774593d77c34b. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-savedstate@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-5c700f4838152387",
+      "name": "androidx.lifecycle:lifecycle-viewmodel",
+      "versionInfo": "2.11.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel/2.11.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 49889a7b5c09358ecb8278974518bec11e4fcbe7849645ffa4bde0df53641bb7. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-819a9e1f3a1f2e1a",
+      "name": "androidx.loader:loader",
+      "versionInfo": "1.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/loader/loader/1.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 c978d550808b47434aa49a63164110a50b55b0bcc6160a93a2e37d5110df8c5e. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.loader/loader@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-0a61b47dfd1da8a3",
+      "name": "androidx.navigationevent:navigationevent-android",
+      "versionInfo": "1.1.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/navigationevent/navigationevent-android/1.1.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 b0cf4fc58c165b9d1ee4836e6e21d512afebf8841746a9e2bd5fddf5d3a7714e. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.navigationevent/navigationevent-android@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-88b8b0e3a1521f09",
+      "name": "androidx.navigationevent:navigationevent-compose-android",
+      "versionInfo": "1.1.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/navigationevent/navigationevent-compose-android/1.1.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 3528fc88ebfcaa55b4573015483ae555a3e1378ed6ab3005bab9131afea8ea69. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.navigationevent/navigationevent-compose-android@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-6bfb5867336d55c5",
+      "name": "androidx.navigationevent:navigationevent-compose",
+      "versionInfo": "1.1.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/navigationevent/navigationevent-compose/1.1.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 0002ba7a66709ffa1ad3b55675f2fe5cabe00f65f3abe30ae30576698ad9ce14. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.navigationevent/navigationevent-compose@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-39a3be1d3612e95f",
+      "name": "androidx.navigationevent:navigationevent",
+      "versionInfo": "1.1.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/navigationevent/navigationevent/1.1.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 126981b2b086a94551c581528a1dd84ac86fc3da08e5489677df8113d4d222f2. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.navigationevent/navigationevent@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-d3520b62e95c7a2c",
+      "name": "androidx.profileinstaller:profileinstaller",
+      "versionInfo": "1.4.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/profileinstaller/profileinstaller/1.4.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 d5fe39981a3b4b7c39585130da0bfc93835054c834a438d3e63e065e5f78be55. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.profileinstaller/profileinstaller@1.4.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-114705e4f1f6dbf4",
+      "name": "androidx.resourceinspection:resourceinspection-annotation",
+      "versionInfo": "1.0.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/resourceinspection/resourceinspection-annotation/1.0.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 b8eb4938ed95d7fcdaa2712ebca363e46a0f9228b8be7f23154def56846815dc. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.resourceinspection/resourceinspection-annotation@1.0.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-e81e4c053f9641dc",
+      "name": "androidx.room:room-common-jvm",
+      "versionInfo": "2.7.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/room/room-common-jvm/2.7.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 8ea01b5d78a7eee5697975ab5d0ef5b8aad1f9566dc915b1807858f6b9270be8. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.room/room-common-jvm@2.7.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-e491eceb49979a10",
+      "name": "androidx.room:room-common",
+      "versionInfo": "2.7.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/room/room-common/2.7.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 fcd1cc684505349166185be740015279331cfad6fc81ba7a0f0a9ce5b1d8be33. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.room/room-common@2.7.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-0f39191c98dc4b0e",
+      "name": "androidx.room:room-runtime-android",
+      "versionInfo": "2.7.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/room/room-runtime-android/2.7.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 f592f541a9c19e506ab2b033d589a6124887aff58156ceb747db4cae4f1e83b0. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.room/room-runtime-android@2.7.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-1b4091fb72281393",
+      "name": "androidx.room:room-runtime",
+      "versionInfo": "2.7.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/room/room-runtime/2.7.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 9ff1c390ac3cd0818c23a011676b9b83e3e2ddbd1b64a45761f05d0013f11af0. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.room/room-runtime@2.7.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-f8f6fb5be5f34579",
+      "name": "androidx.savedstate:savedstate-android",
+      "versionInfo": "1.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-android/1.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 1b270ea1272838d496583dab77791f4706a3098f153e116eb23e919eeae33bfd. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.savedstate/savedstate-android@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-3f3e384aa638f4b3",
+      "name": "androidx.savedstate:savedstate-compose-android",
+      "versionInfo": "1.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-compose-android/1.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 e854c31eefbf8de709a1026fbdf6d07aed0f0c40adef0a178c3ca4bc9c23d1d3. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.savedstate/savedstate-compose-android@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-90576c32c313a79e",
+      "name": "androidx.savedstate:savedstate-compose",
+      "versionInfo": "1.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-compose/1.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 23e1d1f34c6a80b067337e38f12d0474a1cdd227f2da88e866d0c0be2a9d4dc6. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.savedstate/savedstate-compose@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-0dd46460c1061123",
+      "name": "androidx.savedstate:savedstate-ktx",
+      "versionInfo": "1.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-ktx/1.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 ea6df978e1dccaff1d96c95a3942fca040a2d6ed6060fdddeab2f4bb7d8e6d72. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.savedstate/savedstate-ktx@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-86367dc81970e1e7",
+      "name": "androidx.savedstate:savedstate",
+      "versionInfo": "1.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate/1.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 39358d3aca843a62f18756e88b09a8ba76405fc7fea55e0d23f9534f3e90456e. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.savedstate/savedstate@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-a6798aa789775f59",
+      "name": "androidx.sqlite:sqlite-android",
+      "versionInfo": "2.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/sqlite/sqlite-android/2.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 e5dc07ce1a335bcd127c3d04b594dd2a83f61887a5e933327373866cc4edbf30. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.sqlite/sqlite-android@2.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-2e510e0f16070aba",
+      "name": "androidx.sqlite:sqlite-framework-android",
+      "versionInfo": "2.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/sqlite/sqlite-framework-android/2.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 8d1f2657347e05d7145990bdc84d091a296a2ce1eccc007c25e71ebaef02ceec. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.sqlite/sqlite-framework-android@2.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-b97a10fb9b4cc3b4",
+      "name": "androidx.sqlite:sqlite-framework",
+      "versionInfo": "2.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/sqlite/sqlite-framework/2.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 51fcf2f5947198fc738527301d4d489a6537fb8947eef47998d981c9e105f197. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.sqlite/sqlite-framework@2.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-33cb1e3d9bf57423",
+      "name": "androidx.sqlite:sqlite",
+      "versionInfo": "2.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/sqlite/sqlite/2.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 ad3f6e8f4aac2428d2fec6dc99876004a98b788d0410a8f4b169ab57826d563f. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.sqlite/sqlite@2.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-eff6521ffd99e4e1",
+      "name": "androidx.startup:startup-runtime",
+      "versionInfo": "1.1.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/startup/startup-runtime/1.1.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 f4114b5c6859bb1bc3caf281cb6d6f25998fa7f7292c64ceaea74a93210e746b. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.startup/startup-runtime@1.1.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-e8a89b78010d8511",
+      "name": "androidx.tracing:tracing-ktx",
+      "versionInfo": "1.2.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing-ktx/1.2.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 8958b5a0153c1a82cb133703d3d11155898738280a354e92ca1817d7ca6f4cb7. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.tracing/tracing-ktx@1.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-476c9ae6eebbf2fd",
+      "name": "androidx.tracing:tracing",
+      "versionInfo": "1.2.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing/1.2.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 f34bec4eb58871d31002901377108aaa1ebfe77fa6d882b8b86200b158e26ea1. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.tracing/tracing@1.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-047f4b2fdb7a825b",
+      "name": "androidx.vectordrawable:vectordrawable-animated",
+      "versionInfo": "1.1.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/vectordrawable/vectordrawable-animated/1.1.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 276a20116b705fb75b9003ee9496c56f6fd3b32375fb232472811eba60a040bd. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.vectordrawable/vectordrawable-animated@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-195092472037bd12",
+      "name": "androidx.vectordrawable:vectordrawable",
+      "versionInfo": "1.1.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/vectordrawable/vectordrawable/1.1.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 5b0e2d5b2179e54804785cbc21ce5f473b5e1ddd55a57da482e94dcd39492bb2. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.vectordrawable/vectordrawable@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-6191237aa961e11d",
+      "name": "androidx.versionedparcelable:versionedparcelable",
+      "versionInfo": "1.1.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/versionedparcelable/versionedparcelable/1.1.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 5f51e65873ca612de3838fa90d2ee95b8d040efd31b9c390a19bf94d615cdb2f. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.versionedparcelable/versionedparcelable@1.1.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-db6442cebb80d138",
+      "name": "androidx.viewpager:viewpager",
+      "versionInfo": "1.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/viewpager/viewpager/1.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 1f72f836339d03c6eb013f65075e76ca87075a577578eb4f95f74a3a5d253128. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.viewpager/viewpager@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-27c75ff377d840b0",
+      "name": "androidx.window:window-core-android",
+      "versionInfo": "1.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/window/window-core-android/1.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 463c50b22a969c6274ebdb7b5f56ba1ea1dde352e9679f0a0ba90f3971dbcd57. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.window/window-core-android@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-3513a4d03a180db5",
+      "name": "androidx.window:window-core",
+      "versionInfo": "1.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/window/window-core/1.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 e38a30fe9a9ccb575531b265fec8e23207bda9818977aae495f3fe74b9c9e1f3. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.window/window-core@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-9345d93d7ce93c5a",
+      "name": "androidx.window:window",
+      "versionInfo": "1.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/window/window/1.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 d4f22b991a69600e2ffc36b42ac199626fd96d5f1648c3beeccd35de06fcc351. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.window/window@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-9fef96f359e27980",
       "name": "androidx.work:work-runtime-ktx",
-      "versionInfo": "2.10.5",
-      "downloadLocation": "NOASSERTION",
-      "licenseConcluded": "Apache-2.0",
+      "versionInfo": "2.12.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/work/work-runtime-ktx/2.12.0/",
       "licenseDeclared": "Apache-2.0",
-      "comment": "Runtime",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 f19d2d7fceb36ce076f9777e9924cc0643da62918bfbb8e4aa71a72f799a289a. See runtime-metadata.json for provenance.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:maven/androidx.work/work-runtime-ktx@2.10.5"
+          "referenceLocator": "pkg:maven/androidx.work/work-runtime-ktx@2.12.0"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-Pkg-11",
-      "name": "com.google.crypto.tink:tink-android",
-      "versionInfo": "1.18.0",
-      "downloadLocation": "NOASSERTION",
-      "licenseConcluded": "Apache-2.0",
+      "SPDXID": "SPDXRef-Module-72c6bca2caa021e9",
+      "name": "androidx.work:work-runtime",
+      "versionInfo": "2.12.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/work/work-runtime/2.12.0/",
       "licenseDeclared": "Apache-2.0",
-      "comment": "Runtime Crypto",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 68544d4ed7062252edc5cbc2540b3e071a31ab045baea017c6684c150d357379. See runtime-metadata.json for provenance.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:maven/com.google.crypto.tink/tink-android@1.18.0"
+          "referenceLocator": "pkg:maven/androidx.work/work-runtime@2.12.0"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-Pkg-12",
+      "SPDXID": "SPDXRef-Module-73344ab55fd52adc",
       "name": "com.android.billingclient:billing-ktx",
       "versionInfo": "9.2.1",
-      "downloadLocation": "NOASSERTION",
-      "licenseConcluded": "LicenseRef-Android-SDK-License-Agreement",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/android/billingclient/billing-ktx/9.2.1/",
       "licenseDeclared": "LicenseRef-Android-SDK-License-Agreement",
-      "comment": "Runtime Play Billing",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 91040c7ffda41888ec60952951763353888e2a2832de5459d1d3cc928bd58745. See runtime-metadata.json for provenance.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
@@ -199,19 +2292,1359 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-Catalog",
-      "name": "myrightsgr-catalog-json",
-      "versionInfo": "2026.12.24.1",
-      "downloadLocation": "NONE",
-      "licenseConcluded": "LicenseRef-Proprietary-All-Rights-Reserved",
-      "licenseDeclared": "LicenseRef-Proprietary-All-Rights-Reserved",
-      "checksums": [
+      "SPDXID": "SPDXRef-Module-8c11c543db610136",
+      "name": "com.android.billingclient:billing",
+      "versionInfo": "9.2.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/android/billingclient/billing/9.2.1/",
+      "licenseDeclared": "LicenseRef-Android-SDK-License-Agreement",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 726289711d62f2372f881b3e82e3f3a81d25302cfe836fb0eaf6c31ff58b7977. See runtime-metadata.json for provenance.",
+      "externalRefs": [
         {
-          "algorithm": "SHA256",
-          "checksumValue": "7dc546df6a5a9365fbaadbf88bf66e0a12a99f920697bb76482c7ef0069e6ec2"
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.android.billingclient/billing@9.2.1"
         }
-      ],
-      "comment": "Original bilingual catalog summaries; no verbatim CC-BY-SA text copied."
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-5212d4d4d99520d1",
+      "name": "com.google.android.datatransport:transport-api",
+      "versionInfo": "3.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-api/3.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 1537bebd44da2eb7e3be73fc4259e1116f2a68a5305f4fe23c6cea9a6f84f791. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.android.datatransport/transport-api@3.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-f4ca08748c340840",
+      "name": "com.google.android.datatransport:transport-backend-cct",
+      "versionInfo": "3.1.8",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-backend-cct/3.1.8/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 42698696ebd5af1eb33f917e582baa416e289a21cd83ee329c255852216b8a78. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.android.datatransport/transport-backend-cct@3.1.8"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-50dfd0bf889753ed",
+      "name": "com.google.android.datatransport:transport-runtime",
+      "versionInfo": "3.1.8",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-runtime/3.1.8/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 d6ff762251fb35594afe5efe860b5871064e18c0bd1bdb77084e3573f90e4e8f. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.android.datatransport/transport-runtime@3.1.8"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-83c073d2335a7df0",
+      "name": "com.google.android.gms:play-services-base",
+      "versionInfo": "18.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-base/18.5.0/",
+      "licenseDeclared": "LicenseRef-Android-SDK-License-Agreement",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 2570b515c2717af386c890e97f644782e3f86da7b677a4ff1036147e7ea622a4. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.android.gms/play-services-base@18.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-12e8261ed12e6735",
+      "name": "com.google.android.gms:play-services-basement",
+      "versionInfo": "18.9.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-basement/18.9.0/",
+      "licenseDeclared": "LicenseRef-Android-SDK-License-Agreement",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 601ef047167c6c280b8b190942d9e94a0463e891acd9c6ccf532eb298a5efe5b. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.android.gms/play-services-basement@18.9.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-d80fbc467170ad14",
+      "name": "com.google.android.gms:play-services-location",
+      "versionInfo": "19.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-location/19.0.0/",
+      "licenseDeclared": "LicenseRef-Android-SDK-License-Agreement",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 cce60a0c4250e5be6d33f46505ba7269048a68d478862c87bf761c69ef84da3e. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.android.gms/play-services-location@19.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-31c5cdd6609d01ce",
+      "name": "com.google.android.gms:play-services-places-placereport",
+      "versionInfo": "17.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-places-placereport/17.0.0/",
+      "licenseDeclared": "LicenseRef-Android-SDK-License-Agreement",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 23604d3a278bd430af4f204105e48492f71501516201d8a2a8e72253fb9396f7. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.android.gms/play-services-places-placereport@17.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-941c5629b6bbf402",
+      "name": "com.google.android.gms:play-services-tasks",
+      "versionInfo": "18.2.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-tasks/18.2.0/",
+      "licenseDeclared": "LicenseRef-Android-SDK-License-Agreement",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 6b99c48a895d155e58abcee66cc22146db83abd5d84caf6c8f7a2aea9b1bcd21. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.android.gms/play-services-tasks@18.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-b9748bf56c300be0",
+      "name": "com.google.code.findbugs:jsr305",
+      "versionInfo": "3.0.2",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 19889dbdf1b254b2601a5ee645b8147a974644882297684c798afe5d63d78dfe. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-02e3e88b1f01d9ef",
+      "name": "com.google.code.gson:gson",
+      "versionInfo": "2.13.2",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.13.2/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 3aa06aa7c0f9af092961a42d09578e4324be146348a0ee6ed47857f7c2677b76. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.code.gson/gson@2.13.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-24514220ca97af8b",
+      "name": "com.google.crypto.tink:tink-android",
+      "versionInfo": "1.24.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink-android/1.24.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 ccaabd3e92984057efbe19ed02db93affbfa2770111a36b82eb9893b72093546. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.crypto.tink/tink-android@1.24.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-8fcc485b5c57c19a",
+      "name": "com.google.errorprone:error_prone_annotations",
+      "versionInfo": "2.41.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.41.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 a151df1e2e0b48618d8b06a180748a29b3abb39b1b2396f6a1c879a727488c6e. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.errorprone/error_prone_annotations@2.41.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-51369450ce83e25a",
+      "name": "com.google.firebase:firebase-encoders-json",
+      "versionInfo": "18.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-encoders-json/18.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 3a7d59795a799683afa6435931066c5bb634adfebd2883a08b4765f38cdd3ea1. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.firebase/firebase-encoders-json@18.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-f884d5adfa83326a",
+      "name": "com.google.firebase:firebase-encoders-proto",
+      "versionInfo": "16.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-encoders-proto/16.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 5f5fb74af3fff0e1f961fcb5f3f99267c103b16a23c89b556c8cb4a711a8dcb2. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.firebase/firebase-encoders-proto@16.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-d3c9b6ac38021ac2",
+      "name": "com.google.firebase:firebase-encoders",
+      "versionInfo": "17.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-encoders/17.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 423575e3500e9910e3aa83f9d7a6d755b5f76ac591823baf67570fb6ce7ea816. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.firebase/firebase-encoders@17.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-955f689b9bdc385c",
+      "name": "com.google.guava:listenablefuture",
+      "versionInfo": "1.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 53873caf26bc1ed8a567ea6c939ab2aaa3f47a5e32d5cade95ddf5080d23238a. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.google.guava/listenablefuture@1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-ec1c09078365e6be",
+      "name": "javax.inject:javax.inject",
+      "versionInfo": "1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/javax/inject/javax.inject/1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 943e12b100627804638fa285805a0ab788a680266531e650921ebfe4621a8bfa. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/javax.inject/javax.inject@1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-a617f313ee1237c3",
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-common",
+      "versionInfo": "2.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/2.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 5c115eace44cb28b2299a5391c880563ceedf0a24f40a7513083bda00771eba9. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-common@2.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-30bd5988df60e1ad",
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "versionInfo": "2.5.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.5.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 973b92508b62cc1571f5aad582a8e1c0702b7fc327ff06c40ba488e0272cb292. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-2939cda1a208a1eb",
+      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+      "versionInfo": "1.11.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.11.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 224567420d3e0ed5fef40f789fded45dfd51b162319e28d77d3c9a8dec4821b8. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.11.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-55a260b81c27af1f",
+      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-bom",
+      "versionInfo": "1.11.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.11.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 f65860bce58a2bfadf05fdc516d38333421f0e387fef87e24449c0394c80d254. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.11.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-aea2fff3a12bf498",
+      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
+      "versionInfo": "1.11.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 dd54b97aa3fab91fc24f5df2916c22be9429a339d2f45b7ff092332f6c19dc39. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.11.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-1b3d9a0c6d97a0e0",
+      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+      "versionInfo": "1.11.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.11.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 41b6e78c1b0d11bc99de795390df9e4ece64dc113f482d6e308f1b7a421c1d30. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.11.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-274a0d542071499f",
+      "name": "org.jetbrains.kotlinx:kotlinx-serialization-bom",
+      "versionInfo": "1.13.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-bom/1.13.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 4f8e55ba312f3ea93723e2337a3f2c3b2d27a66e715d225fa1ed5520f2f0bed0. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-bom@1.13.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-ec0979d687548fac",
+      "name": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm",
+      "versionInfo": "1.13.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 2145edca7a506739e416622a87e886499ac7ee02af913382968643e4a47be059. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-core-jvm@1.13.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-e3a3611e5769b86e",
+      "name": "org.jetbrains.kotlinx:kotlinx-serialization-core",
+      "versionInfo": "1.13.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.13.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 1acbf8ab3b4318b0204020425f93e8c9d553cdd070f5175cd8f7d26a7e6c1878. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-core@1.13.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-3165b8b2c0a7aaa2",
+      "name": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm",
+      "versionInfo": "1.13.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.13.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 cb769e5c57727986cbe30042ba3496dea24a120e61909e43dea9d5f892bb590e. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json-jvm@1.13.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-e78c187e39ac3a3f",
+      "name": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+      "versionInfo": "1.13.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json/1.13.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 23b426037da3ff1858875b8619cb64b5e3e27f9c8af5bc484c4258969d9a7aa4. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json@1.13.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-1ae97b136dea032f",
+      "name": "org.jetbrains:annotations",
+      "versionInfo": "23.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/23.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 c9490f655132328df2cfbcfdf743f53fc3916d6c1d10437175a6ca6e3a67771c. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jetbrains/annotations@23.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-611b14d8d0410063",
+      "name": "org.jspecify:jspecify",
+      "versionInfo": "1.0.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 cdab929a3b95211f43d2090c5e2d0dfe8465960e378bc32b35841dab324433a6. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.jspecify/jspecify@1.0.0"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Catalog"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-20521a6101187c29"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-c90f2e046854533c"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e939a24d0c064101"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-f6bc7dbaab625d53"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-3a5791837c184891"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-0949dc91ce4db46b"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-43d7c89ec94f4a7e"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-0cb491d1fc66c463"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-0862be3c5b5d62b3"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-ec7a5d0996b262da"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-36076778574caf7f"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-9dce099355c7dac0"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-4d05c780569323c7"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-ad0646bcc68cb007"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-a07106d3c55da081"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-7d1f3065045f1679"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-d00598fd7f10566e"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-b850f2efbfeb75e7"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-291bb3310271659a"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e2e4cf18bf1cd732"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-0652cfa7ec6be73e"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-7ad2615fed9c5ecf"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-b6f91fbd643f174f"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-2336ace1432f0f80"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-9d47bc54d22a97a1"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-280e38b412d3e83f"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-eb8f16e23c9f2406"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e648e0d059b8c7e7"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-89f79c23e7889b89"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-4b8d54a8e21ee908"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-fd284d15e4fba0f4"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-afb5e3d3f0809f2e"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-f2cc6d562bc42cbb"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-0092d77d0ae48929"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e92fffe5d8bad6ea"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-70ee5144a8718726"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-d6410a95ad71ab8d"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e6456b376a3a6579"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e52100af6fa8c874"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-53168580bc9f6423"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-db8d19c5e05802f6"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-1dc8e15c9d34b910"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-731dc74da52f50fb"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e6c268f048fe378d"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-fc0e13ca7d4dbf38"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e3d43eecb55f85a7"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-45d544b6e6ed2662"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-106a84ac2192241d"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-f7c2d0e4fb1b51b3"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-91cdc76c772f04f2"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-28909d6ec1ce11e7"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-bb85e2d1a1fcc366"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-5d89c2e677efb2ea"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-89c29d04df557d44"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-2edd3fd50641f844"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-ca94325b85a96466"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-a96db9d9025e960c"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-272a98d099d4e286"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-523b8e06ac403412"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-55dc752317ac9cf9"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-f53e51e6b36dcf06"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-2ed3d2491def176b"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-51d8d5c2ad2e81d1"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-ba71813cba49ddcb"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-78eecba80065e078"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-f10918a81e4e2bda"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-72eeae69f607ee63"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-56922ed47dcc2c93"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-b02ab36d165c0576"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-84b7b813512cd971"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-c20898fdbd504887"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-55102d590f5eb335"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-c8f642a2a02b2154"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-85d6ebedbc0fb503"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-bbf33c065804f103"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-b3803ca03b157d0c"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-4969fef7e63afaf5"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-3a3b09a0d5320acf"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-7a28bdcbef25a2e4"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-44437091fccb83dc"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-8508df66d189f943"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-50a52ef99f5044a3"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-7f95c954767436e0"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e1453fe12df3fe76"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-a66d4ae63e44cd4b"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-c4e3180cda883c87"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-9d33fb34f1094038"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-48c0e70934d55a0c"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-d7e787feb3316a6a"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-a654cd4cff00b8d7"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-f3bd68859b29c42a"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-5c700f4838152387"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-819a9e1f3a1f2e1a"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-0a61b47dfd1da8a3"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-88b8b0e3a1521f09"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-6bfb5867336d55c5"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-39a3be1d3612e95f"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-d3520b62e95c7a2c"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-114705e4f1f6dbf4"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e81e4c053f9641dc"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e491eceb49979a10"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-0f39191c98dc4b0e"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-1b4091fb72281393"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-f8f6fb5be5f34579"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-3f3e384aa638f4b3"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-90576c32c313a79e"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-0dd46460c1061123"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-86367dc81970e1e7"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-a6798aa789775f59"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-2e510e0f16070aba"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-b97a10fb9b4cc3b4"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-33cb1e3d9bf57423"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-eff6521ffd99e4e1"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e8a89b78010d8511"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-476c9ae6eebbf2fd"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-047f4b2fdb7a825b"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-195092472037bd12"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-6191237aa961e11d"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-db6442cebb80d138"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-27c75ff377d840b0"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-3513a4d03a180db5"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-9345d93d7ce93c5a"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-9fef96f359e27980"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-72c6bca2caa021e9"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-73344ab55fd52adc"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-8c11c543db610136"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-5212d4d4d99520d1"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-f4ca08748c340840"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-50dfd0bf889753ed"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-83c073d2335a7df0"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-12e8261ed12e6735"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-d80fbc467170ad14"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-31c5cdd6609d01ce"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-941c5629b6bbf402"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-b9748bf56c300be0"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-02e3e88b1f01d9ef"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-24514220ca97af8b"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-8fcc485b5c57c19a"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-51369450ce83e25a"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-f884d5adfa83326a"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-d3c9b6ac38021ac2"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-955f689b9bdc385c"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-ec1c09078365e6be"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-a617f313ee1237c3"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-30bd5988df60e1ad"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-2939cda1a208a1eb"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-55a260b81c27af1f"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-aea2fff3a12bf498"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-1b3d9a0c6d97a0e0"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-274a0d542071499f"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-ec0979d687548fac"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e3a3611e5769b86e"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-3165b8b2c0a7aaa2"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-e78c187e39ac3a3f"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-1ae97b136dea032f"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-611b14d8d0410063"
+    }
+  ],
+  "hasExtractedLicensingInfos": [
+    {
+      "licenseId": "LicenseRef-Android-SDK-License-Agreement",
+      "name": "Android Software Development Kit License",
+      "extractedText": "Android Software Development Kit License",
+      "seeAlsos": [
+        "https://developer.android.com/studio/terms"
+      ]
     }
   ]
 }

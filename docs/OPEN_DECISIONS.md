@@ -21,4 +21,4 @@ The following items require **your explicit decision or action** before public c
    - Android App Upload/Release Keystore (Google Play App Signing)
    - Ed25519 Catalog Signing Keypair (pin public key in `CatalogRepository.kt`)
 9. **Local AI Decision (Future v2):** Keep `deterministic_fallback` for v1.0 launch (recommended — zero risk, zero download, instant on all RAM tiers). Only approve a local SLM (`Qwen3.5-2B` etc.) after physical 6/8/12 GB Android profiling + ≥2,000 lawyer-reviewed GreekRightsBench scenarios.
-10. **Git Commit / Push Strategy:** `git user.name` and `user.email` are unset locally (and we avoided inventing an identity or leaking personal details). Tell us how you want commits pushed to `MyRightsGR` (e.g., after making the repo Private, or using your GitHub noreply email).
+10. **Development publication** uses the official GitHub CLI on the owner-authorized main branch with the authenticated account’s noreply identity. Publication of a release requires separate approval.

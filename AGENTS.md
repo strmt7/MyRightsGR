@@ -11,6 +11,15 @@
 7. **GitHub discipline.** Use only the official `gh` CLI connector for GitHub operations. Do not invent commit author identities. Do not change repository visibility, push to `main`, create releases, or open issues without explicit owner approval.
 8. **AI agents cannot self-approve legal rules.** All catalog rules with real legal effect require qualified Greek legal review before public release (`review_status = "reviewed"`).
 
+## Choosing a workflow
+
+Research, search and writing aids are optional. Choose tools that fit the task and
+confirm findings in the relevant source, tests or built app. If a helper is
+unavailable, use another method and explain any material gap. Keep local evidence,
+other repositories and personal paths out of commits. The owner authorizes
+development on main only through the official GitHub CLI. This does not authorize
+a public release, visibility changes or standing permission to rewrite history.
+
 ## Verification Commands
 
 - Python schema/catalog/compliance/golden checks:

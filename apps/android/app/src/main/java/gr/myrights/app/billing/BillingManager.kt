@@ -108,19 +108,21 @@ class PlayBillingManager(
             .build()
         billingClient.queryPurchasesAsync(params) { result, purchases ->
             if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                val owned = purchases.any {
-                    PRO_SKU_ID in it.products && it.purchaseState == Purchase.PurchaseState.PURCHASED
+                val owned = purchases.filter { purchase ->
+                    purchase.containsPro() && purchase.purchaseState == Purchase.PurchaseState.PURCHASED
                 }
-                if (owned) {
-                    purchases.filter { !it.isAcknowledged && it.purchaseState == Purchase.PurchaseState.PURCHASED }
-                        .forEach { acknowledge(it) }
+                if (owned.isNotEmpty()) {
+                    owned.filterNot { it.isAcknowledged }.forEach { acknowledge(it) }
                     unlockPro()
-                } else if (!vaultStore.isProCached()) {
-                    _state.value = _state.value.copy(statusMessage = "No active Pro purchase found.")
+                } else {
+                    vaultStore.setProCached(false)
+                    _state.value = _state.value.copy(isProUnlocked = false, statusMessage = "No active Pro purchase found.")
                 }
             }
         }
     }
+
+    private fun Purchase.containsPro() = productsList.any { it.productId == PRO_SKU_ID }
 
     fun launchPurchaseFlow(activity: Activity) {
         val details = productDetails
@@ -143,7 +145,7 @@ class PlayBillingManager(
         when (billingResult.responseCode) {
             BillingClient.BillingResponseCode.OK -> {
                 purchases.orEmpty().forEach { purchase ->
-                    if (PRO_SKU_ID in purchase.products) {
+                    if (purchase.containsPro()) {
                         when (purchase.purchaseState) {
                             Purchase.PurchaseState.PURCHASED -> {
                                 if (!purchase.isAcknowledged) acknowledge(purchase)

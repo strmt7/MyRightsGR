@@ -6,12 +6,15 @@ plugins {
 
 android {
     namespace = "gr.myrights.app"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
+    buildToolsVersion = "37.0.0"
 
     defaultConfig {
         applicationId = "gr.myrights.app"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0.0-alpha"
     }
@@ -87,4 +90,9 @@ dependencies {
     implementation(libs.play.billing.ktx)
 
     testImplementation(libs.junit)
+}
+
+// Lock the runtime graph used to produce the distributable app, including transitive modules.
+configurations.matching { it.name == "releaseRuntimeClasspath" }.configureEach {
+    resolutionStrategy.activateDependencyLocking()
 }

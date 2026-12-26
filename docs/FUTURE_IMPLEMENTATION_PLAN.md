@@ -2,9 +2,11 @@
 
 > **Purpose:** Actionable, prioritized execution plan for future AI agents continuing **MyRightsGR / Δικαιώματα** from commit `v1.0.0-alpha`. Read [AGENTS.md](../AGENTS.md) and [docs/OPEN_DECISIONS.md](OPEN_DECISIONS.md) first.
 
-## Workflow & Non-Negotiable Rules for All Agents
+## Workflow and product constraints
 
-1. **Workspace & Git:** Work locally in the repo root and commit frequently **directly to `main`** (owner-approved; **do not create extra branches** unless asked). Use **only the official `gh` CLI connector** with anonymous noreply author email (`<id>+<login>@users.noreply.github.com`).
+Choose research and navigation methods as needed. Optional helpers never gate a task. Keep the evidence needed to reproduce material findings.
+
+1. **Workspace & Git:** Work locally in the repo root and commit frequently **directly to `main`** (owner-approved; **do not create extra branches** unless asked). Use **only the official `gh` CLI connector** with the authenticated owner’s GitHub noreply identity.
 2. **Zero Personal Data Leaks:** Run `python tools/compliance/check_all.py` **before every commit**. Never commit real names, personal emails, usernames, local paths, AFM/AMKA, keystores, signing keys, or tokens. Keep placeholders (`[LEGAL_ENTITY_OR_OWNER_NAME]`, `[LEGAL_CONTACT_EMAIL]`, etc.) until the owner supplies approved public business details.
 3. **Zero Mandatory Cost & Zero Backend:** No servers, no paid/freemium APIs, no analytics/telemetry, no cloud inference, no `services/api/`. Keep `tools:node="remove"` on `android.permission.INTERNET` in [AndroidManifest.xml](../apps/android/app/src/main/AndroidManifest.xml).
 4. **100% Proprietary Commercial Licensing:** No GPL/AGPL/LGPL/MPL/SSPL/BSL/NC/research-only runtime dependencies and no verbatim CC-BY-SA text copied from Mitos or elsewhere.
@@ -93,5 +95,5 @@ python tools/compliance/generate_sbom.py
 python tools/compliance/check_all.py
 
 # Gradle (set JAVA_HOME to JDK 17 and ANDROID_HOME to Android SDK)
-gradle :packages:domain:test :packages:rules:test :packages:retrieval:test :packages:adapters:test :packages:inference:test :apps:android:app:assembleDebug --no-daemon
+gradlew :packages:domain:test :packages:rules:test :packages:retrieval:test :packages:adapters:test :packages:inference:test :apps:android:app:assembleDebug --no-daemon
 ```

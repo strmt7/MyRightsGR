@@ -4,21 +4,13 @@ The proprietary source code and catalogs of **MyRightsGR / Δικαιώματα*
 
 The compiled Android application and local development tooling rely on unmodified third-party components listed below. **All runtime components must be audited again via Gradle dependency report & SPDX SBOM generation before every public release.**
 
-## Android Runtime Dependencies (Pinned)
+## Android release dependencies
 
-| Artifact | Pinned Version | License | Commercial Use | Source / Notes |
-| --- | --- | --- | --- | --- |
-| `org.jetbrains.kotlin:kotlin-stdlib` | `2.3.20` | Apache-2.0 | Allowed | Kotlin Standard Library |
-| `org.jetbrains.kotlinx:kotlinx-serialization-json` | `1.10.0` | Apache-2.0 | Allowed | JSON serialization (verify exact version resolved in Gradle lock) |
-| `org.jetbrains.kotlinx:kotlinx-coroutines-android` | `1.10.2` | Apache-2.0 | Allowed | Structured concurrency (verify exact version resolved in Gradle lock) |
-| `androidx.core:core-ktx` | `1.17.0` | Apache-2.0 | Allowed | AndroidX Core Kotlin extensions |
-| `androidx.appcompat:appcompat` | `1.7.1` | Apache-2.0 | Allowed | Per-app locale support (`AppCompatDelegate.setApplicationLocales`) |
-| `androidx.activity:activity-compose` | `1.11.0` | Apache-2.0 | Allowed | Jetpack Compose Activity integration |
-| `androidx.lifecycle:lifecycle-runtime-ktx` | `2.9.4` | Apache-2.0 | Allowed | Lifecycle & ViewModel Compose support |
-| `androidx.compose:compose-bom` | `2025.08.00` | Apache-2.0 | Allowed | Material 3, Foundation, UI, Icons |
-| `androidx.work:work-runtime-ktx` | `2.10.5` | Apache-2.0 | Allowed | On-device deadline reminders (no push server) |
-| `com.google.crypto.tink:tink-android` | `1.18.0` | Apache-2.0 | Allowed | AES-256-GCM AEAD + Ed25519 signature verification |
-| `com.android.billingclient:billing-ktx` | `9.2.1` | Android SDK License Agreement | Allowed (Platform Policy) | Google Play Billing Library; explicit exception documented in `license-policy.json` |
+The [release lock](../apps/android/app/gradle.lockfile) lists direct and transitive components, including platform constraints. The [publisher metadata](runtime-metadata.json) records the source POM and digest for each coordinate. ListenableFuture inherits its license from the recorded Guava parent. The [SPDX inventory](sbom.spdx.json) and [in-app list](../apps/android/app/src/main/assets/open_source_licenses.txt) come from this same graph.
+
+149 entries declare Apache-2.0. Seven declare Android SDK terms. Only the two Billing modules appear in the existing pending exception list. The five Google Play services entries require owner and legal review before distribution. The build includes the [Apache terms](Apache-2.0.txt) from AndroidX Core. Final packaged notices, upstream attribution and redistribution terms still require a human audit.
+
+Regenerate the graph with ./gradlew :apps:android:app:dependencies --configuration releaseRuntimeClasspath --write-locks. Review changes in publisher metadata and run python tools/compliance/generate_sbom.py. CI checks the inventory and packaged list for drift.
 
 ## Test-Only Dependencies (Not Shipped in APK)
 
