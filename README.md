@@ -1,16 +1,20 @@
 # MyRightsGR / Δικαιώματα
 
-**Greek and English Android preview for organising consumer and public-service cases in Greece.** The app is privately developed. It does not provide legal advice or represent a government body. In immediate danger call **112**.
+**An Android preview for people dealing with a purchase, a bill or a public service in Greece.** MyRightsGR is independent. It provides general information and cannot offer legal advice. In immediate danger call **112**.
 
-The initial language is Greek. Switch to English with the globe button. Describe a problem without identifiers or choose a category directly. Search ranks categories on the device. Confirm the facts you know. Missing critical facts can leave a case without a match.
+Start with a short description, such as “Το δέμα μου ήρθε χτυπημένο”, or pick a topic. Leave out names and contact details. The app suggests topics on the phone and asks what happened. If you’re unsure, leave the question open. You can check the source and save a private checklist before you contact anyone.
 
-The bundled catalog contains 61 draft procedures, 42 source references, 28 directory entries, 27 relationships and 42 bilingual templates. Some entries point to official reading material only. No public release or qualified legal approval has been granted. Check [release gates](docs/RELEASE_CHECKLIST.md) and [implementation status](docs/FUTURE_IMPLEMENTATION_PLAN.md).
+Greek is the default. Tap the flag to choose Ελληνικά, English, Shqip, Română, Български, Српски or Türkçe. The five additional translations still need native and legal review. Official source documents remain in their original languages.
+
+The offline catalog contains 61 draft procedures, 46 references, 42 directory entries, 27 relationships and 50 templates. Some entries point to official reading material only. This catalog covers selected situations. It does not contain every Greek law, circular or authority. See the [release checklist](docs/RELEASE_CHECKLIST.md) and [implementation status](docs/FUTURE_IMPLEMENTATION_PLAN.md).
 
 ## Privacy and capabilities
 
 - Kotlin and Compose for Android 8 and later. No mandatory backend, account, cloud inference, ads or telemetry. External sites and the phone dialer open only through user actions.
 - Local three-valued rules, Greek and Greeklish search, evidence checklists and source references. An unreviewed route cannot activate generated legal claims, submission handoff or verified reminders.
-- Search active or closed cases by label or procedure. Save a private bilingual preparation checklist. A tick records personal progress and never attaches or certifies evidence. Labels and ticks stay out of PDF and ZIP exports.
+- Search active or closed cases by label or procedure. Save a private preparation checklist. A tick records personal progress and never attaches or certifies evidence. Labels and ticks stay out of PDF and ZIP exports.
+- Use Settings to reorder or hide home topics, adjust colours, type and motion, or change screenshot protection. Hidden topics remain available under All topics.
+- Report a problem from Settings. Check the preview and save a text file where you choose. Diagnostics are optional. No report is sent automatically.
 - Encrypted local cases and optional password-protected backup. Device loss without a portable backup can mean permanent data loss. Review the draft before exporting a PDF or ZIP. The ZIP starts with no images selected. Only explicitly chosen redacted copies can be included. Both formats leave the encrypted vault without encryption.
 - Two active cases in the free tier. The optional one-time Pro product covers unlimited cases, evidence, redacted copies, timeline editing, PDF and ZIP export and portable backup. Availability and price come from Google Play. Purchase and restoration still need live store testing.
 - Proprietary software. See [LICENSE](LICENSE), [licensing](licenses/LICENSING.md) and [third-party notices](licenses/THIRD_PARTY_NOTICES.md).
@@ -34,7 +38,7 @@ tools/catalog_build/   Catalog bundler + Ed25519 manifest signer & verifier
 tools/benchmark/       GreekRightsBench evaluator (coverage, abstention, accuracy, 95% Wilson CI)
 tools/compliance/      License policy gate, SPDX SBOM generator, zero-cost & leak checks
 tests/golden/          Stratified golden test cases (EL, EN, Greeklish, ambiguous, expired)
-tests/device/          Physical device profiling protocol & CSV templates (4/6/8/12 GB RAM)
+tests/device/          Emulator visual checks and physical device profiling protocol
 docs/                  ADRs, Threat Model, GDPR/DPIA, AI Act Art. 50, UNIQUE-01, Privacy, Terms
 licenses/              Proprietary licensing docs, bilingual EULAs, third-party notices, policy
 ```

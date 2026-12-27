@@ -2,7 +2,7 @@
 
 The following items require **your explicit decision or action** before public commercial launch on Google Play:
 
-1. **Repository Visibility (CRITICAL):** `MyRightsGR` is currently **PUBLIC** on GitHub. For a 100% proprietary commercial app ("zero rights for anybody else"), switch it to **Private** in GitHub Settings. (Not changed automatically.)
+1. **Repository Visibility (CRITICAL):** `MyRightsGR` is currently **PUBLIC** on GitHub. Review visibility before launch. The owner reserves commercial rights under [LICENSE](../LICENSE). [GitHub’s public repository terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content) still apply. Check build costs and access to diagnostics before changing visibility.
 2. **Legal Entity & Contact Details (Zero-Leak Placeholders):** Replace these placeholders in `LICENSE`, `licenses/LICENSING.md`, `licenses/EULA_*.md`, `docs/PRIVACY_POLICY_EL_EN.md`, `SECURITY.md`, and the public store listing:
    - `[LEGAL_ENTITY_OR_OWNER_NAME]` (your legal name, sole proprietorship, or IKE/company)
    - `[REGISTERED_ADDRESS]`
@@ -20,5 +20,5 @@ The following items require **your explicit decision or action** before public c
 8. **Offline Cryptographic Keys:** Generate and store strictly offline (never in Git!):
    - Android App Upload/Release Keystore (Google Play App Signing)
    - Ed25519 Catalog Signing Keypair (pin public key in `CatalogRepository.kt`)
-9. **Local AI Decision (Future v2):** Keep `deterministic_fallback` for v1.0 launch (the current build bundles no model weights). Only approve a local SLM (`Qwen3.5-2B` etc.) after physical 4/6/8/12 GB Android profiling + ≥2,000 lawyer-reviewed GreekRightsBench scenarios.
+9. **On-device AI.** The release build uses local topic matching and guided questions. No model weights ship with it. See the [debug trial](ANDROID_REVIEW.md#customisation-and-conversation-checks). Evaluate performance, quality and redistribution terms before proposing any model for release.
 10. **Development publication** uses the official GitHub CLI on the owner-authorized main branch with the authenticated account’s noreply identity. Publication of a release requires separate approval.

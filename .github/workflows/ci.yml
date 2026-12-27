@@ -42,6 +42,8 @@ jobs:
         run: python tools/benchmark/run_bench.py
       - name: Check that the benchmark report is reproducible
         run: git diff --exit-code -- tests/golden/benchmark_report.json
+      - name: Exercise revision and permission checks
+        run: python tools/compliance/test_release_bundle.py
       - name: Validate release inventory
         run: python tools/compliance/generate_sbom.py --check
       - name: Run compliance, zero-cost & leak gate
@@ -75,6 +77,15 @@ jobs:
           fi
       - name: Run Kotlin and Android checks
         run: ./gradlew :packages:domain:test :packages:rules:test :packages:retrieval:test :packages:adapters:test :packages:inference:test :apps:android:app:testDebugUnitTest :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest :apps:android:app:lintDebug :apps:android:app:lintRelease :apps:android:app:bundleRelease --no-daemon --max-workers=2
+
+      - name: Check release revision, permissions and offline assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download 1.18.3 -R google/bundletool -p bundletool-all-1.18.3.jar -D "$RUNNER_TEMP"
+          jar="$RUNNER_TEMP/bundletool-all-1.18.3.jar"
+          echo "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29  $jar" | sha256sum --check
+          python3 tools/compliance/check_release_bundle.py --bundletool "$jar"
 
       - name: Publish android-debug diagnostics
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}

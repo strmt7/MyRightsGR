@@ -21,8 +21,8 @@ These samples do not establish uniqueness, patent clearance or complete market c
 
 ## Target Differentiation Stack
 
-**MyRightsGR / Δικαιώματα** targets the following capabilities in one offline-first Greek/English Android app:
-1. Cross-sector Greek & EU authority routing (28 directory entries, 61 draft procedures)
+**MyRightsGR / Δικαιώματα** targets the following capabilities in one offline-first Android app:
+1. Cross-sector Greek & EU authority routing (42 directory entries, 61 draft procedures)
 2. Deterministic 3-valued Rights Graph (`TRUE`/`FALSE`/`UNKNOWN`) with escalation & conflict edges
 3. Source citations per claim + explicit unverified-deadline abstention
 4. Local AES-256-GCM Evidence Vault + copy-safe redaction

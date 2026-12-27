@@ -32,6 +32,7 @@ import gr.myrights.app.ui.theme.Glass
 import gr.myrights.app.ui.theme.Pine
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -371,6 +372,9 @@ private fun Composer(state: Intake, greek: Boolean, compact: Boolean, submit: ()
         shape = MaterialTheme.shapes.extraLarge, border = BorderStroke(1.dp, colors.outlineVariant), shadowElevation = 1.dp) {
         Column(Modifier.padding(if (compact) 10.dp else 17.dp)) {
             BasicTextField(
+                // Focus may move here during startup or keyboard navigation. Only a
+                // deliberate tap should replace the navigation bar with the IME.
+                keyboardOptions = KeyboardOptions(showKeyboardOnFocus = false),
                 state = state.description, inputTransformation = InputTransformation.maxLengthReject(4000),
                 textStyle = fonts.bodyLarge.copy(color = colors.onSurface), lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = if (compact) 1 else 2, maxHeightInLines = 5),
                 modifier = Modifier.fillMaxWidth().semantics { contentDescription = if (greek) "Περιγραφή" else tr("Description") },

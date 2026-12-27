@@ -61,7 +61,7 @@ These checks span design iterations. They are separate from physical accessibili
 | 49 | Dates and case history | Accept day-first dates in new entries. Keep calendar dates stable across time zones and show timestamps on the local day. Older ISO dates remain readable. |
 | 50 | Switching languages after a restart | On the optimized APK, created a Greek energy case, entered a synthetic name, marked two of three items, saved and stopped the process. Reopened in English and checked the same name, progress and two selections with English labels. |
 | 51 | Back with the keyboard open | On API 26, the first system Back dismissed the keyboard. The next Back offered to discard changes. The repeatable test uses the toolbar arrow and checks the selection before leaving and again after choosing Keep editing. |
-| 52 | Temporary screen capture | After an abrupt emulator shutdown, a saved preference disagreed with the last observed window flag. Removed persistent opt-out. Check the switch and window before, during and after pausing the activity. |
+| 52 | Temporary screen capture | After an abrupt emulator shutdown, a saved preference disagreed with the last observed window flag. The current implementation saves the foreground choice independently of background protection. Check the switch and window before, during and after pausing the activity. |
 | 53 | Payment in progress | Show one pending-payment message when no price can be offered. Verified the presentation policy on the JVM. A real Google Play test is still required. |
 | 54 | Rotating during image editing | Recreate the activity with two completed masks, decode a fresh image, undo the last mask and compare the remaining coordinates with the original selection. |
 | 55 | Switching cases and images | Checked that starting another edit, changing case or replacing an image cannot carry the previous masks across. A late dismissal cannot clear the new selection. |
@@ -77,7 +77,7 @@ adb -s $qaSerial install -r apps/android/app/build/outputs/apk/androidTest/debug
 adb -s $qaSerial shell am instrument -w -e disposableVault true gr.myrights.app.debug.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-The expanded run combines AndroidX Compose UI Test and UI Automator. It contains twenty tests, including settings, report review, emergency overlay recreation and concurrent updates to the same case. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, all languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
+The expanded run combines AndroidX Compose UI Test and UI Automator. It contains 21 tests, including typing after launch, settings, report review, emergency overlay recreation and concurrent updates to the same case. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, all languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
 
 ## Visual regression runs
 
@@ -108,6 +108,11 @@ One Android 16 AVD used a 720 × 1600 window at 280 dpi. After starting the appl
 Software rendering regressed against the original sample. The flat background trial did not isolate a decisive improvement. Measurements were taken on a shared host with changing load. These debug timings do not qualify physical performance.
 
 ## Release build rehearsal
+
+The bundle checker runs against a clean checkout. It compares the Git revision recorded by the Android Gradle Plugin, verifies the complete [merged permission list](https://developer.android.com/build/manage-manifests) and compares the bundled assets with the files in the checkout. The workflow verifies the downloaded bundletool digest before using it. Matching metadata alone cannot prove reproducibility. Retain the SHA-256 digest of the candidate you actually tested.
+
+On Android 8 a soft keyboard could cover the navigation bar when focus moved to the home description field on launch. The description now waits for a tap before opening the keyboard. Test navigation before touching the field, then tap it, type, dismiss the keyboard and return from Settings.
+
 
 On the API 36 host-GPU emulator a universal APK built from the optimized bundle with a local debug test certificate launched in Greek. Two consecutive runs of the same navigation exercise each rendered 270 frames. Median frame time was 17 ms in both, p95 was 22 ms then 20 ms, and the reported janky frame counts were 4 then 6. These are measurements of an emulator using a local test certificate, without production signing or Play delivery.
 

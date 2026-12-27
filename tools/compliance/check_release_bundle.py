@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import xml.etree.ElementTree as ET
@@ -24,6 +25,25 @@ def require(condition: bool, message: str) -> None:
         raise SystemExit(message)
 
 
+# Includes WorkManager, Billing and the app's AndroidX receiver protection.
+# Require deliberate review when the merged manifest changes, even via a library.
+PERMISSIONS = {
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.WAKE_LOCK",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.FOREGROUND_SERVICE",
+    "com.android.vending.BILLING",
+    "gr.myrights.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+}
+
+
+def verify_revision(metadata: bytes, head: bytes) -> None:
+    require(re.fullmatch(rb"(?:[a-f0-9]{40}|[a-f0-9]{64})", head) is not None, "Invalid source revision")
+    expected = (b'repositories { system: GIT local_root_path: "$PROJECT_DIR" revision: "' + head + b'" }')
+    require(b" ".join(metadata.split()) == expected, "Bundle must identify only the current Git revision")
+
+
 def verify_manifest(document: bytes) -> None:
     root = ET.fromstring(document)
     application = root.find("application")
@@ -35,9 +55,14 @@ def verify_manifest(document: bytes) -> None:
     require(sdk.get(ANDROID + "targetSdkVersion") == "37", "Target SDK changed")
     require(application.get(ANDROID + "allowBackup") == "false", "Backup must be explicitly disabled")
     require(application.get(ANDROID + "debuggable", "false") == "false", "Debuggable release")
+    permissions = set()
     for item in root:
         if item.tag.startswith("uses-permission"):
-            require(item.get(ANDROID + "name") != INTERNET_PERMISSION, "Internet permission present")
+            name = item.get(ANDROID + "name")
+            require(name != INTERNET_PERMISSION, "Internet permission present")
+            require(name in PERMISSIONS, "Review unexpected permission")
+            permissions.add(name)
+    require(permissions == PERMISSIONS, "Expected release permissions changed")
 
 
 def main() -> None:
@@ -45,6 +70,9 @@ def main() -> None:
     parser.add_argument("--bundletool", required=True, type=Path, help="Local verified bundletool JAR")
     parser.add_argument("--bundle", type=Path, default=APP / "build/outputs/bundle/release/app-release.aab")
     args = parser.parse_args()
+    require(not subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT),
+            "Check the release bundle from a clean working tree")
+    head = subprocess.check_output(["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT).strip()
     base = ["java", "-Xmx384m", "-jar", str(args.bundletool)]
     target = "--bundle=" + str(args.bundle)
     subprocess.run(base + ["validate", target], check=True, stdout=subprocess.DEVNULL)
@@ -55,6 +83,7 @@ def main() -> None:
         require(len(names) == len(set(names)), "Duplicate bundle entries")
         require([name for name in names if name.endswith("/manifest/AndroidManifest.xml")] ==
                 ["base/manifest/AndroidManifest.xml"], "Review every module before accepting a multi-module app")
+        verify_revision(bundle.read("base/root/META-INF/version-control-info.textproto"), head)
         expected = {p.relative_to(APP / "src/main/assets").as_posix()
                     for p in (APP / "src/main/assets").rglob("*") if p.is_file()}
         packaged = {name.removeprefix("base/assets/") for name in names
@@ -70,7 +99,7 @@ def main() -> None:
         require(meta["catalog_version"] == json.loads(catalog)["catalog_version"], "Catalog version mismatch")
     with args.bundle.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    print(f"Bundle checks passed. SHA-256 {digest}")
+    print(f"Bundle checks passed for {head.decode()}. SHA-256 {digest}")
     print(f"Catalog {meta['catalog_version']} ({json.loads(catalog)['status']}). Signing and legal approval are separate.")
 
 

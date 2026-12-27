@@ -1,7 +1,15 @@
 package gr.myrights.app
 
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import org.junit.Rule
@@ -49,6 +57,11 @@ class SettingsJourneyTest {
         }
     }
 
+    private fun enterSettings() {
+        compose.onNodeWithText("Ρυθμίσεις").assertIsDisplayed().performClick()
+        compose.waitForIdle()
+    }
+
     private fun tap(text: String) {
         requireNotNull(device.wait(Until.findObject(By.text(text)), 8000)) { "Missing $text" }.click()
         compose.waitForIdle()
@@ -67,8 +80,19 @@ class SettingsJourneyTest {
         assertEquals(expected, DisplayOptions.read(app.vaultStore.displayOptions()))
     }
 
+    @Test fun navigationStartsVisibleAndTheDescriptionAcceptsATapAndText() = fixture { scenario ->
+        compose.onNodeWithText("Ρυθμίσεις").assertIsDisplayed()
+        val field = compose.onNodeWithContentDescription("Περιγραφή")
+        field.assertIsDisplayed().performTouchInput { click() }
+        field.assertIsFocused().performTextInput("Το δέμα μου")
+        compose.waitForIdle()
+        scenario.onActivity {
+            assertEquals("Το δέμα μου", ViewModelProvider(it)[Session::class.java].intake.query)
+        }
+    }
+
     @Test fun changeEveryDisplayOptionThenCancelAndConfirmReset() = fixture { scenario ->
-        tap("Ρυθμίσεις")
+        enterSettings()
         assertTrue(device.wait(Until.hasObject(By.text("Εμφάνιση")), 8000))
         var expected = DisplayOptions()
         fun press(label: String, next: DisplayOptions) {
@@ -104,7 +128,7 @@ class SettingsJourneyTest {
         assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 8000))
         assertFalse(device.hasObject(By.text("Συζήτηση")))
         assertFalse(device.hasObject(By.text("Χωρίς ονόματα ή τηλέφωνα")))
-        tap("Ρυθμίσεις")
+        enterSettings()
         tapSetting("Αρχικές ρυθμίσεις εμφάνισης")
         tap("Επαναφορά")
         verify(DisplayOptions())
@@ -115,7 +139,7 @@ class SettingsJourneyTest {
     }
 
     @Test fun reorderAndHideTopicsWithoutLosingAccess() = fixture { scenario ->
-        tap("Ρυθμίσεις")
+        enterSettings()
         assertTrue(device.wait(Until.hasObject(By.text("Εμφάνιση")), 8000))
         tapSetting("Επιλογή και σειρά θεμάτων")
         val move = By.desc("Πιο πάνω · Δέματα")
@@ -144,7 +168,7 @@ class SettingsJourneyTest {
     }
 
     @Test fun reportDraftSurvivesRotationAndDiscardRequiresConfirmation() = fixture { scenario ->
-        tap("Ρυθμίσεις")
+        enterSettings()
         tap("Αναφορά προβλήματος")
         assertTrue(device.wait(Until.hasObject(By.text("Πού είναι το πρόβλημα;")), 8000))
         tap("Γλώσσα")
@@ -192,8 +216,15 @@ class SettingsJourneyTest {
 
     @Test fun guideRetainsAnswersAcrossEveryTabAndEmergencyOverlay() = fixture { scenario ->
         tap("Δέματα")
-        tap("Ναι")
-        tap("Συνέχεια")
+        val yes = compose.onNodeWithText("Ναι")
+        yes.assertIsDisplayed().performTouchInput { click() }
+        compose.waitForIdle()
+        yes.assertIsSelected()
+        scenario.onActivity {
+            assertEquals("true", ViewModelProvider(it)[Session::class.java].intake.answers["prior_company_contact"])
+        }
+        compose.onNodeWithText("Συνέχεια").performScrollTo().assertIsDisplayed().performClick()
+        compose.waitForIdle()
         assertTrue(device.wait(Until.hasObject(By.text("Αλλαγή απαντήσεων")), 8000))
         tap("112")
         assertTrue(device.wait(Until.hasObject(By.text("Άμεση βοήθεια")), 8000))
@@ -215,6 +246,7 @@ class SettingsJourneyTest {
         device.pressBack()
         compose.waitForIdle()
         assertTrue(device.wait(Until.hasObject(By.text("Ναι")), 8000))
+        compose.onNodeWithText("Ναι").assertIsSelected()
         device.pressBack()
         compose.waitForIdle()
         assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 8000))
@@ -222,16 +254,20 @@ class SettingsJourneyTest {
 
     @Test fun fastTabChangesEndOnOnePageAndBackReturnsHome() = fixture { scenario ->
         val positions = listOf("Αρχική", "Φάκελοι", "Φορείς", "Ρυθμίσεις").map {
-            requireNotNull(device.wait(Until.findObject(By.text(it)), 6000)).visibleCenter
+            compose.onNodeWithText(it).assertIsDisplayed().fetchSemanticsNode().boundsInRoot.center
         }
-        for (start in positions.indices) for (other in positions.indices) {
-            if (start == other) continue
-            for (p in listOf(positions[start], positions[other])) device.click(p.x, p.y)
+        // Send one burst to the same Compose root, without waiting for animations
+        // or consulting an accessibility snapshot between taps.
+        compose.onRoot().performTouchInput {
+            for (start in positions.indices) for (other in positions.indices) {
+                if (start == other) continue
+                click(positions[start])
+                click(positions[other])
+            }
+            click(positions.last())
         }
-        device.click(positions.last().x, positions.last().y)
         compose.waitForIdle()
-        assertTrue(device.wait(Until.hasObject(By.text("Δικαιώματα Pro")), 8000))
-        assertEquals(1, device.findObjects(By.text("Δικαιώματα Pro")).size)
+        compose.onNodeWithText("Δικαιώματα Pro").assertIsDisplayed()
         scenario.onActivity { assertEquals(3, ViewModelProvider(it)[Session::class.java].tab) }
         device.pressBack()
         compose.waitForIdle()
