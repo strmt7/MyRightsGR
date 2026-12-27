@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import androidx.work.*
 import gr.myrights.app.MyRightsApplication
 import gr.myrights.app.R
@@ -31,8 +32,8 @@ class DeadlineReminderWorker(context: Context, params: WorkerParameters) : Worke
         if (!notificationsAllowed(app)) return Result.failure()
         val notification = NotificationCompat.Builder(app, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle(app.getString(R.string.app_name))
-            .setContentText(app.getString(R.string.reminder_body))
+            .setContentTitle(ContextCompat.getString(app, R.string.app_name))
+            .setContentText(ContextCompat.getString(app, R.string.reminder_body))
             .setVisibility(NotificationCompat.VISIBILITY_SECRET)
             .setAutoCancel(true)
             .build()
@@ -53,7 +54,7 @@ class DeadlineReminderWorker(context: Context, params: WorkerParameters) : Worke
                 != PackageManager.PERMISSION_GRANTED) return false
             val manager = context.getSystemService(NotificationManager::class.java)
             if (createChannel) manager.createNotificationChannel(NotificationChannel(
-                CHANNEL, context.getString(R.string.reminder_channel), NotificationManager.IMPORTANCE_DEFAULT))
+                CHANNEL, ContextCompat.getString(context, R.string.reminder_channel), NotificationManager.IMPORTANCE_DEFAULT))
             val channel = manager.getNotificationChannel(CHANNEL) ?: return false
             return manager.areNotificationsEnabled() && channel.importance != NotificationManager.IMPORTANCE_NONE
         }

@@ -14,6 +14,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import org.junit.Rule
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -121,7 +122,7 @@ class SettingsJourneyTest {
             assertEquals(disabled, gr.myrights.app.ui.ReportOptions.read(vault.reportOptions()))
             assertEquals(disabled, app.diagnostics.options)
             assertEquals(permission, app.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO))
-            compose.onNodeWithText(app.getString(R.string.accept_intro)).performClick()
+            compose.onNodeWithText(ContextCompat.getString(app, R.string.accept_intro)).performClick()
             compose.waitForIdle()
             assertTrue(vault.isOnboardingAccepted())
             compose.onNodeWithText("Ρυθμίσεις").assertIsDisplayed()
@@ -136,10 +137,16 @@ class SettingsJourneyTest {
         val vault = app.vaultStore
         val defaults = gr.myrights.app.ui.ReportOptions()
         try {
-            scenario.onActivity { app.diagnostics.configure(defaults) }
+            // Before Android 13 the application context can still use the system language.
+            scenario.onActivity { activity ->
+                app.diagnostics.configure(defaults)
+                for (id in listOf(R.string.reminder_channel, R.string.reminder_body, R.string.app_name)) {
+                    assertEquals(activity.getString(id), ContextCompat.getString(app, id))
+                }
+            }
             enterSettings()
             tapSetting("Στοιχεία αναφοράς")
-            tapSetting(app.getString(R.string.report_count))
+            tapSetting(ContextCompat.getString(app, R.string.report_count))
             tapSetting("Στοιχεία οθόνης, γλώσσα και έκδοση Android")
             tapSetting("Αποθήκευση επιλογών")
             val enabled = defaults.copy(device = true, counters = true)
