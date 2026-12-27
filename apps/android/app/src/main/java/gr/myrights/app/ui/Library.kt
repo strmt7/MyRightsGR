@@ -246,6 +246,7 @@ internal fun SettingsTab(
 ) {
     var tiles by rememberSaveable { mutableStateOf(false) }
     var report by rememberSaveable { mutableStateOf(false) }
+    var privacy by rememberSaveable { mutableStateOf(false) }
     var showLicenses by rememberSaveable { mutableStateOf(false) }
     var confirmErase by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
@@ -274,6 +275,7 @@ internal fun SettingsTab(
                 style = fonts.bodyMedium, color = colors.onSurfaceVariant,
             )
         }
+        OutlinedButton({ privacy = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.privacy_title)) }
         OutlinedButton({ report = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.report_problem)) }
         Personalization(isGreek) { tiles = true }
         Panel {
@@ -308,6 +310,7 @@ internal fun SettingsTab(
     }
     if (tiles) TileEditor(isGreek) { tiles = false }
     if (report) ProblemReport(isGreek, catalog.catalogVersion) { report = false }
+    if (privacy) PrivacyPolicy(isGreek) { privacy = false }
     if (showLicenses) LicenseReader(isGreek) { showLicenses = false }
     if (confirmErase) AlertDialog(
         onDismissRequest = { confirmErase = false },
@@ -322,4 +325,30 @@ internal fun SettingsTab(
         },
         dismissButton = { TextButton({ confirmErase = false }) { Text(if (isGreek) "Άκυρο" else tr("Cancel")) } }
     )
+}
+
+@Composable
+private fun PrivacyPolicy(greek: Boolean, close: () -> Unit) {
+    val topics = remember {
+        listOf(
+            R.string.privacy_device_title to R.string.privacy_device_body,
+            R.string.privacy_cases_title to R.string.privacy_cases_body,
+            R.string.privacy_billing_title to R.string.privacy_billing_body,
+            R.string.privacy_sharing_title to R.string.privacy_sharing_body,
+            R.string.privacy_report_title to R.string.privacy_report_body,
+            R.string.privacy_erase_title to R.string.privacy_erase_body,
+            R.string.privacy_authority_title to R.string.privacy_authority_body
+        )
+    }
+    PageDialog(stringResource(R.string.privacy_title), greek, close) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            item { Notice(stringResource(R.string.privacy_preview)) }
+            items(topics, key = { it.first }) { (title, body) ->
+                Panel {
+                    Text(stringResource(title), Modifier.semantics { heading() }, style = fonts.titleMedium)
+                    Text(stringResource(body), style = fonts.bodyLarge)
+                }
+            }
+        }
+    }
 }

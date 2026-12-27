@@ -147,7 +147,9 @@ class PlayBillingManager(
     }
 
     // Only keep the displayed terms. Fetch a fresh, unambiguous lifetime offer on each tap.
-    private fun queryOffer(request: Long, host: WeakReference<Activity>? = null) {
+    private fun queryOffer(
+        request: Long, host: WeakReference<Activity>? = null, consent: CheckoutConsent? = null
+    ) {
         val product = QueryProductDetailsParams.Product.newBuilder()
             .setProductId(PRO_SKU_ID)
             .setProductType(BillingClient.ProductType.INAPP)
@@ -156,7 +158,7 @@ class PlayBillingManager(
         billingClient.queryProductDetailsAsync(params) { result, details ->
             if (request != revision || closed) return@queryProductDetailsAsync
             val pro = details.productDetailsList.singleOrNull {
-                it.productId == PRO_SKU_ID && it.productType == BillingClient.ProductType.INAPP
+                isOwnProProduct(app.packageName, it.packageName, it.productId, it.productType)
             }
             val offer = pro?.oneTimePurchaseOfferDetailsList?.singleOrNull()
             if (result.responseCode != BillingResponseCode.OK || !billingClient.isReady ||
@@ -169,7 +171,7 @@ class PlayBillingManager(
             val quote = OfferQuote(offer.formattedPrice, offer.priceCurrencyCode, offer.priceAmountMicros,
                 offer.purchaseOptionId, offer.offerId)
             val activity = host?.get()
-            if (quote == displayedOffer && activity is LifecycleOwner &&
+            if (consent?.take(quote) == true && activity is LifecycleOwner &&
                 activity.lifecycle.currentState == Lifecycle.State.RESUMED &&
                 !activity.isFinishing && !activity.isDestroyed
             ) {
@@ -182,10 +184,12 @@ class PlayBillingManager(
         }
     }
 
-    fun launchPurchaseFlow(activity: Activity) {
-        if (closed || state.value.isProUnlocked || !state.value.isConnected || state.value.formattedPrice == null) return
+    internal fun launchPurchaseFlow(activity: Activity, consent: CheckoutConsent) {
+        val price = state.value.paywall().price ?: return
+        val quote = displayedOffer ?: return
+        if (closed || state.value.isProUnlocked || quote.formattedPrice != price || !consent.confirm(quote)) return
         _state.value = state.value.startOfferCheck(connected = true, forCheckout = true)
-        queryOffer(++revision, WeakReference(activity))
+        queryOffer(++revision, WeakReference(activity), consent)
     }
 
     private fun launch(activity: Activity, product: ProductDetails, offer: ProductDetails.OneTimePurchaseOfferDetails) {

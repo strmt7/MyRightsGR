@@ -1,32 +1,32 @@
 [
   {
     "id": "src_law_2251_1994",
-    "title_el": "Ν. 2251/1994 — Προστασία των καταναλωτών (όπως τροποποιήθηκε)",
-    "title_en": "Greek Law 2251/1994 — Consumer Protection (as amended)",
-    "url": "https://www.et.gr/",
-    "legal_reference": "Ν. 2251/1994 (ΦΕΚ Α΄ 191), όπως τροποποιήθηκε μεταξύ άλλων με τους ν. 4512/2018 και 4967/2022",
-    "retrieved_at": "2026-12-24",
+    "title_el": "Ν. 2251/1994 — Προστασία των καταναλωτών (αρχικό ΦΕΚ)",
+    "title_en": "Greek Law 2251/1994 on consumer protection (original publication)",
+    "url": "https://api.et.gr/apiFEK/1/1994/191/pdf",
+    "legal_reference": "ΦΕΚ Α΄ 191/16.11.1994. Το αρχικό κείμενο δεν περιλαμβάνει τις μεταγενέστερες αλλαγές. Ελέγξτε ποια διάταξη ισχύει για την περίπτωσή σας.",
+    "retrieved_at": "2026-12-27",
     "effective_from": "1994-11-16",
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
-    "content_hash": "ref_only_law_2251_1994",
-    "legal_reference_en": "Law 2251/1994 (Government Gazette A 191), as amended, including by Laws 4512/2018 and 4967/2022"
+    "content_hash": "sha256:4f1d090b18ef270e53eeaeebe4c0f0571fde6c455f25aa7e021ad0f46113dae6",
+    "legal_reference_en": "Government Gazette A 191, 16 November 1994. This is the original text. Check later amendments to see which rules apply to you."
   },
   {
     "id": "src_law_4967_2022",
     "title_el": "Ν. 4967/2022 · Ψηφιακό περιεχόμενο και πώληση αγαθών",
     "title_en": "Greek Law 4967/2022 · Digital content and the sale of goods",
-    "url": "https://www.et.gr/",
+    "url": "https://api.et.gr/apiLAW/1/2022/4967/pdf",
     "legal_reference": "Ν. 4967/2022 (ΦΕΚ Α΄ 171) και οδηγίες (ΕΕ) 2019/770 και 2019/771",
-    "retrieved_at": "2026-12-24",
+    "retrieved_at": "2026-12-27",
     "effective_from": "2022-09-09",
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
-    "content_hash": "ref_only_law_4967_2022",
+    "content_hash": "sha256:024c7d66109a39985df0c1dcdeb49b61e5c713bed75bb40ba5165044ab51ec39",
     "legal_reference_en": "Law 4967/2022 (Government Gazette A 171) and Directives (EU) 2019/770 and 2019/771"
   },
   {

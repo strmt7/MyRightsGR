@@ -94,6 +94,33 @@ internal data class OfferQuote(
     val offerId: String?
 )
 
+/** One paywall instance. Closing the page cancels only a launch that has not reached Play yet. */
+internal class CheckoutConsent {
+    private var closed = false
+    private var quote: OfferQuote? = null
+
+    fun confirm(value: OfferQuote): Boolean {
+        if (closed) return false
+        quote = value
+        return true
+    }
+
+    fun take(fresh: OfferQuote): Boolean {
+        val accepted = quote
+        quote = null
+        return !closed && accepted == fresh
+    }
+
+    fun close() {
+        closed = true
+        quote = null
+    }
+}
+
+internal fun isOwnProProduct(packageName: String, owner: String?, id: String, type: String): Boolean =
+    packageName.isNotBlank() && packageName == owner && id == PlayBillingManager.PRO_SKU_ID &&
+        type == com.android.billingclient.api.BillingClient.ProductType.INAPP
+
 /** A listener reports changes. Only an authoritative inventory can establish absence. */
 internal fun resolveOwnership(
     packageName: String,

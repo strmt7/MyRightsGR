@@ -77,7 +77,7 @@ adb -s $qaSerial install -r apps/android/app/build/outputs/apk/androidTest/debug
 adb -s $qaSerial shell am instrument -w -e disposableVault true gr.myrights.app.debug.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-The expanded run combines AndroidX Compose UI Test and UI Automator. It contains 21 tests, including typing after launch, settings, report review, emergency overlay recreation and concurrent updates to the same case. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, all languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
+The expanded run combines AndroidX Compose UI Test and UI Automator. It contains 23 tests, including the offline privacy policy, licence navigation, typing after launch, settings, report review, emergency overlay recreation and concurrent updates to the same case. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, all languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
 
 ## Visual regression runs
 

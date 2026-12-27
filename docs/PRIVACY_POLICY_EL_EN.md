@@ -8,51 +8,47 @@
 
 ## Ελληνικά (Greek)
 
-### 1. Αρχή Μηδενικής Συλλογής Δεδομένων
-Η εφαρμογή **«Δικαιώματα» (MyRightsGR)** λειτουργεί **100% τοπικά στη συσκευή σας**.
-- **Δεν** διαθέτει διακομιστή (backend) του δημιουργού.
-- **Δεν** ζητά δημιουργία λογαριασμού.
-- **Δεν** χρησιμοποιεί analytics, telemetry, trackers, crash reporters ή διαφημίσεις.
-- **Δεν** ζητά καν το δικαίωμα `INTERNET` από το λειτουργικό σύστημα Android.
+### Πώς χρησιμοποιείτε την εφαρμογή
 
-### 2. Πού αποθηκεύονται τα δεδομένα σας
-Όλα τα στοιχεία υποθέσεων, τα συνημμένα και τα προσχέδια αποθηκεύονται **αποκλειστικά κρυπτογραφημένα (AES-256-GCM)** στη συσκευή σας με κλειδιά προστατευμένα από το **Android Keystore**. Τα αντίγραφα ασφαλείας cloud του λειτουργικού συστήματος (`allowBackup="false"`) είναι απενεργοποιημένα.
+Μπορείτε να αναζητήσετε έναν οδηγό και να συζητήσετε την υπόθεσή σας χωρίς να ανοίξετε λογαριασμό στην εφαρμογή. Η αναζήτηση και η συζήτηση γίνονται στη συσκευή σας. Στη μνήμη μένουν έως 48 μηνύματα. Μπορείτε να καθαρίσετε τη συζήτηση. Αποφύγετε τα ονόματα και τους αριθμούς ταυτότητας.
 
-### 3. Εξωτερικές Αλληλεπιδράσεις (Μόνο με δική σας ενέργεια)
-- **Google Play Billing:** Η εφάπαξ αγορά Pro (`myrights_pro_lifetime`) διεκπεραιώνεται απευθείας από την Google (Google Play Store) βάσει των δικών της όρων απορρήτου. Ο δημιουργός δεν λαμβάνει στοιχεία κάρτας ή πληρωμής.
-- **Ιστότοποι, τηλέφωνο και email** ανοίγουν με δική σας ενέργεια. Ένας σύνδεσμος καταλόγου ανοίγει μόνο τη διεύθυνση του ιστοτόπου. Σε επιλέξιμη μετάβαση μέσω email, το επιβεβαιωμένο κείμενο και ο παραλήπτης περνούν στην εφαρμογή email. Το άνοιγμα δεν επιβεβαιώνει υποβολή. Ισχύουν και οι όροι της εξωτερικής εφαρμογής.
-- **Αντιγραφή και εξαγωγή** τοποθετούν στοιχεία εκτός της κρυπτογραφημένης εφαρμογής. Ελέγχετε το πρόχειρο, το κείμενο και τα αντίγραφα εικόνων. Τα PDF και ZIP δεν κρυπτογραφούνται από την εφαρμογή. Αν απενεργοποιήσετε τη φραγή, μπορείτε να τραβήξετε στιγμιότυπα που ίσως περιέχουν προσωπικά στοιχεία. Η επιλογή σας διατηρείται και την επόμενη φορά που θα ανοίξετε την εφαρμογή. Τα στιγμιότυπα που έχετε ήδη τραβήξει παραμένουν στη συσκευή σας.
+### Τι αποθηκεύεται
 
-### 4. Τα Δικαιώματά σας (GDPR)
-Δεδομένου ότι δεν τηρούμε δεδομένα σε δικούς μας διακομιστές, έχετε πλήρη άμεσο έλεγχο μέσα από τις **Ρυθμίσεις**:
+Η εφαρμογή κρυπτογραφεί τους φακέλους και τα συνημμένα που αποθηκεύετε στη συσκευή με AES-256-GCM και προστατεύει τα κλειδιά μέσω Android Keystore. Οι φάκελοι μένουν στη συσκευή μέχρι να διαγραφούν. Δεν αποστέλλονται στον δημιουργό της εφαρμογής και δεν περιλαμβάνονται στα αυτόματα αντίγραφα ασφαλείας του Android. Η εφαρμογή θυμάται τις ρυθμίσεις σας, όπως τη γλώσσα και τη φραγή στιγμιότυπων. Δεν ζητά την τοποθεσία σας και δεν χρησιμοποιεί διαφημίσεις ή υπηρεσίες ανάλυσης της χρήσης σας.
+
+### Πότε επικοινωνεί με άλλες υπηρεσίες
+
+- Όταν ανοίγετε την εφαρμογή ή επιστρέφετε σε αυτή, γίνεται έλεγχος μέσω του Google Play για την πρόσβασή σας στο Pro. Το Google Play διεκπεραιώνει την πληρωμή με τους δικούς του όρους. Η εφαρμογή χρησιμοποιεί το αποδεικτικό αγοράς για την επιβεβαίωση και κρατά στη συσκευή την ένδειξη πρόσβασης. Δεν διαβιβάζει τους φακέλους σας στο Google Play. Ο δημιουργός της εφαρμογής δεν λαμβάνει στοιχεία κάρτας.
+- Εσείς επιλέγετε αν θα ανοίξετε έναν σύνδεσμο ή θα καλέσετε έναν αριθμό. Αν επιβεβαιώσετε ότι θέλετε να ανοίξει ένα προσχέδιο email, η εφαρμογή αλληλογραφίας λαμβάνει το κείμενο και τη διεύθυνση του παραλήπτη. Το άνοιγμα δεν σημαίνει ότι το μήνυμα έχει σταλεί. Ισχύουν οι όροι της άλλης εφαρμογής.
+- Τα στιγμιότυπα οθόνης, το πρόχειρο και τα αρχεία που εξάγετε μπορεί να περιέχουν προσωπικά στοιχεία. Η αναφορά προβλήματος αποθηκεύεται ως αρχείο κειμένου στο σημείο που θα επιλέξετε. Προαιρετικά περιλαμβάνει εκδόσεις λογισμικού, γλώσσα, διαστάσεις παραθύρου και κλίμακα γραμματοσειράς. Δεν αποστέλλεται αυτόματα. Ελέγξτε το κείμενο ακόμη κι αν έχουν καλυφθεί αριθμοί ή διευθύνσεις email. Η εφαρμογή δεν κρυπτογραφεί τα αρχεία αναφοράς, PDF ή ZIP. Αν επιλέξετε υπηρεσία αποθήκευσης στο διαδίκτυο, ισχύουν οι όροι της.
+
+### Πώς διαχειρίζεστε τα δεδομένα σας
+Στις Ρυθμίσεις μπορείτε να κρατήσετε αντίγραφο ή να διαγράψετε τα δεδομένα σας.
 - **Εξαγωγή:** Δημιουργία κρυπτογραφημένου αντιγράφου ασφαλείας (Pro).
-- **Διαγραφή (Άρθρο 17):** Κουμπί «Διαγραφή Όλων των Τοπικών Δεδομένων» που καταστρέφει άμεσα φακέλους και συνημμένα.
+- Η διαγραφή αφαιρεί τους φακέλους και τα συνημμένα τους και ακυρώνει τις υπενθυμίσεις. Οι αγορές στο Google Play και όσα αρχεία έχετε αποθηκεύσει χωριστά παραμένουν.
 - **Δικαίωμα καταγγελίας:** Μπορείτε να απευθυνθείτε στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (`https://www.dpa.gr/`).
 
 ---
 
 ## English
 
-### 1. Zero Developer Data Collection
-**MyRightsGR (Δικαιώματα)** operates **100% locally on your Android device**:
-- **No** developer backend server.
-- **No** user accounts.
-- **No** analytics, telemetry, ad SDKs, trackers, or cloud crash reporting.
-- **No** Android `INTERNET` permission requested.
+### Using the app
 
-### 2. Local Encrypted Storage
-All case records, drafts, and evidence files are encrypted on-device with **AES-256-GCM** using keys protected by **Android Keystore**. OS cloud backups are explicitly disabled (`android:allowBackup="false"` and `dataExtractionRules`).
+You can look up a guide and discuss a case without creating an account in MyRightsGR. Searches and chats run on your phone. The app keeps up to 48 messages in memory. You can clear the chat. Please leave out names and ID numbers.
 
-### 3. External Interactions (User-Initiated Only)
-- **Google Play Billing:** The optional one-time Pro purchase (`myrights_pro_lifetime`) is processed directly by Google Play under Google's privacy policy. The developer never receives payment card details.
-- **Websites, dialer and email** open at your request. Directory links pass the website address. For an eligible email handoff the mail app receives the confirmed recipient and body. Opening another app does not confirm delivery. Its own privacy terms apply.
-- **Copying and export** move selected content outside the encrypted vault. Review clipboard content, text and masked images before sharing. PDF and ZIP exports are unencrypted. If you turn off screenshot protection, your screenshots may contain personal details. The app remembers this choice when you reopen it. Screenshots you’ve already taken stay on your device.
+### What the app stores
 
-### 4. Your GDPR Rights
-Because we store zero personal data on remote servers, you exercise rights directly in **Settings**:
-- **Export:** Create an encrypted local backup (Pro).
-- **Erasure (Art. 17):** Tap *Delete All Local Data* to permanently destroy local cases and attachments.
-- **Supervisory authority:** Hellenic Data Protection Authority — `https://www.dpa.gr/`.
+The app encrypts saved cases and attachments on your device using AES-256-GCM with keys protected by Android Keystore. They remain there until deleted. They are excluded from Android’s automatic backups. The developer does not receive your cases. The app remembers preferences such as language and screenshot protection. It does not request location, show ads or track app usage.
+
+### When other services are involved
+
+- When you open or return to MyRightsGR, the app checks your access to Pro through Google Play. Play handles payments under its own terms. The app uses purchase tokens in memory to acknowledge purchases and stores an access flag on the device. It does not send case files to Play. The developer does not receive your card details.
+- You decide when to open a website or dial a number. When you confirm an eligible email handoff, your mail app receives the recipient and draft. Opening the draft does not confirm delivery. The other app’s terms apply.
+- Screenshots, clipboard content and exports may contain private information. A problem report is a text file saved where you choose. You can include software versions, language, window dimensions and font scale. The app does not send the report automatically. Check the preview even if some numbers and email addresses have been masked. The app does not encrypt report files or PDF and ZIP exports. If you choose a cloud provider, that provider’s terms apply.
+
+### Your choices
+
+In Settings you can export an encrypted backup with Pro or erase saved cases and attachments. Erasure cancels reminders. It leaves separate exports and your Play purchase history intact. You may contact the [Hellenic Data Protection Authority](https://www.dpa.gr/) about your data.
 
 ## Φορητά αντίγραφα ασφαλείας / Portable backups
 

@@ -21,6 +21,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import gr.myrights.app.MainActivity
 import gr.myrights.app.MyRightsApplication
 import gr.myrights.app.billing.PlayBillingManager
+import gr.myrights.app.billing.CheckoutConsent
 import gr.myrights.app.security.VaultChanged
 import gr.myrights.domain.*
 import gr.myrights.retrieval.LocalBm25Retriever
@@ -259,10 +260,14 @@ fun MyRightsAppRoot(
 
 
     if (showEmergencyDialog) EmergencyPage(isGreek, { showEmergencyDialog = false }) { openDialer(context, it) }
-    if (showProSheet) ProPage(
-        isGreek, billingState, { showProSheet = false },
-        { app.billingManager.restorePurchases() }, { app.billingManager.launchPurchaseFlow(activity) }
-    )
+    if (showProSheet) {
+        val consent = remember(activity) { CheckoutConsent() }
+        DisposableEffect(consent) { onDispose { consent.close() } }
+        ProPage(
+            isGreek, billingState, { consent.close(); showProSheet = false },
+            { app.billingManager.restorePurchases() }, { app.billingManager.launchPurchaseFlow(activity, consent) }
+        )
+    }
 }
 
 internal fun openDialer(context: android.content.Context, number: String) {

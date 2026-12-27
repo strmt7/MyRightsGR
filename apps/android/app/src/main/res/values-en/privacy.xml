@@ -1,0 +1,18 @@
+<resources>
+    <string name="privacy_title">Privacy policy</string>
+    <string name="privacy_preview">This preview is still under review. Please use made-up examples.</string>
+    <string name="privacy_device_title">What stays on your phone</string>
+    <string name="privacy_device_body">You don’t need an app account. Searches and chats run on your device. The app keeps up to 48 messages in memory. You can clear the chat whenever you like. Leave out names and ID numbers.</string>
+    <string name="privacy_cases_title">Your cases</string>
+    <string name="privacy_cases_body">When you save a case, the app encrypts its details and attachments on your device. It doesn’t send them to the developer. It doesn’t ask for your location, show ads or track how you use the app.</string>
+    <string name="privacy_billing_title">When the app contacts Google Play</string>
+    <string name="privacy_billing_body">When you open or return to the app, it checks with Google Play to see if you own Pro. The app remembers your access on this device. Google Play handles payment. We don’t send your case files to Google Play.</string>
+    <string name="privacy_sharing_title">What you share</string>
+    <string name="privacy_sharing_body">You choose when to open a link, dial a number or pass text to another app. That app’s own terms apply. Check what’s visible in screenshots, on your clipboard and in PDF or ZIP exports. These exports aren’t encrypted.</string>
+    <string name="privacy_report_title">Reporting a problem</string>
+    <string name="privacy_report_body">Read your report before saving it. Technical details are optional. The app saves a text file where you choose. It doesn’t send the report for you.</string>
+    <string name="privacy_erase_title">Backups and deletion</string>
+    <string name="privacy_erase_body">Cases stay on this device until deleted. You can erase cases and attachments in Settings. This also cancels reminders. Files saved elsewhere stay there. The app doesn’t back up cases to the cloud automatically. You need your password to open a Pro backup.</string>
+    <string name="privacy_authority_title">Where to raise a concern</string>
+    <string name="privacy_authority_body">You can contact the Hellenic Data Protection Authority at www.dpa.gr about your personal data.</string>
+</resources>

@@ -87,6 +87,13 @@ class RightsGraphEngineTest {
         assertFalse(resUnverified.isVerified)
 
         val verified = DeadlineRule("delivery_date", 14, "calendar_days", true, false, "", "")
+        for (unit in listOf("calendar_months", "calendar_years")) {
+            val unsupported = DeadlineCalculator.calculate(
+                verified.copy(unit = unit, amount = 1), LocalDate.of(2028, 2, 29), true
+            )
+            assertNull(unsupported.dueDate)
+            assertFalse(unsupported.isVerified)
+        }
         val resNoDate = DeadlineCalculator.calculate(verified, null, true)
         assertNull(resNoDate.dueDate)
 

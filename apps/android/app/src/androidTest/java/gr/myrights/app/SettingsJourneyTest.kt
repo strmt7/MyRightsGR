@@ -167,6 +167,19 @@ class SettingsJourneyTest {
         assertTrue(hidden.topics(emptyList(), true).any { it.key == "consumer" })
     }
 
+    @Test fun privacyIsAvailableOfflineWithoutOpeningPlayOrSendingAReport() = fixture { scenario ->
+        enterSettings()
+        tapSetting("Πολιτική απορρήτου")
+        compose.onNodeWithText("Τι μένει στο κινητό σας").assertIsDisplayed()
+        scenario.recreate()
+        compose.waitForIdle()
+        compose.onNodeWithText("Τι μένει στο κινητό σας").assertIsDisplayed()
+        device.pressBack()
+        compose.waitForIdle()
+        compose.onNodeWithText("Πολιτική απορρήτου").assertIsDisplayed()
+        scenario.onActivity { assertNull(ViewModelProvider(it)[ProblemDraft::class.java].pending) }
+    }
+
     @Test fun publisherNoticesOpenOfflineAndReturnToTheIndex() = fixture { scenario ->
         val documents = app.assets.open("notices/index.tsv").bufferedReader().use { it.readLines() }
         val components = documents.map { it.substringBefore('\t') }

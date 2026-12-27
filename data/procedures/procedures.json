@@ -164,8 +164,8 @@
     "evidence_checklist_en": ["Receipt or invoice", "Photos or video showing the fault", "Service and repair records", "Messages exchanged with the seller"],
     "deadline_rule": {
       "trigger_event": "delivery_date",
-      "amount": 730,
-      "unit": "calendar_days",
+      "amount": 2,
+      "unit": "calendar_years",
       "is_verified": false,
       "suspends_other_deadlines": false,
       "note_el": "Τουλάχιστον 2 έτη νόμιμη εγγύηση από την παράδοση (Ν. 4967/2022 / Οδηγία 2019/771).",
@@ -261,8 +261,8 @@
     "evidence_checklist_en": ["Business details, including the tax number (AFM) if known", "Receipt or contract", "Your written complaint and any reply", "A short timeline of events"],
     "deadline_rule": {
       "trigger_event": "knowledge_date",
-      "amount": 365,
-      "unit": "calendar_days",
+      "amount": 1,
+      "unit": "calendar_years",
       "is_verified": false,
       "suspends_other_deadlines": false,
       "note_el": "Εντός 1 έτους από την πλήρη γνώση της βλαπτικής πράξης ή παράλειψης.",
@@ -486,13 +486,13 @@
     "evidence_checklist_el": ["Αριθμός αποστολής (voucher)", "Φωτογραφίες της ζημιάς και της συσκευασίας", "Τιμολόγιο ή απόδειξη της αξίας του περιεχομένου", "Αντίγραφο της δήλωσης παραλαβής με επιφύλαξη"],
     "evidence_checklist_en": ["Tracking number or shipping voucher", "Photos of the damage and packaging", "Invoice or receipt showing what the contents were worth", "Delivery receipt showing any concerns you noted on arrival"],
     "deadline_rule": {
-      "trigger_event": "dispatch_or_delivery_date",
-      "amount": 180,
-      "unit": "calendar_days",
+      "trigger_event": "dispatch_date",
+      "amount": 6,
+      "unit": "calendar_months",
       "is_verified": false,
       "suspends_other_deadlines": false,
-      "note_el": "Έγγραφο παράπονο στην εταιρεία εντός 6 μηνών. Επίλυση εντός 15 εργάσιμων (ή έως 40 με επιπλέον στοιχεία).",
-      "note_en": "Written complaint to operator within 6 months. Resolution within 15 working days (or up to 40 with extra info).",
+      "note_el": "Στείλτε γραπτώς το παράπονό σας στην εταιρεία μέσα σε 6 μήνες από τότε που παρέλαβε το δέμα για αποστολή. Η εταιρεία έχει 15 εργάσιμες ημέρες για να λύσει το θέμα ή 40 αν χρειαστούν επιπλέον στοιχεία.",
+      "note_en": "Write to the company within 6 months of handing over the parcel for dispatch. It has 15 working days to resolve the issue, or 40 if it needs more information.",
       "source_ids": ["src_eett_postal"]
     },
     "channel": {
@@ -694,8 +694,8 @@
     "evidence_checklist_en": ["Your request and the relevant GDPR article", "Date and proof of sending", "Contact details for the data controller or data protection officer (DPO)"],
     "deadline_rule": {
       "trigger_event": "request_received_date",
-      "amount": 30,
-      "unit": "calendar_days",
+      "amount": 1,
+      "unit": "calendar_months",
       "is_verified": false,
       "suspends_other_deadlines": false,
       "note_el": "Άρθρο 12(3) GDPR: 1 μήνας από την παραλαβή (παρατάσιμος κατά 2 μήνες με ενημέρωση εντός του 1ου μήνα).",
@@ -827,8 +827,8 @@
     "evidence_checklist_en": ["Written complaint and the bank’s reply", "Agreements and account statements", "ID or proof you can act for a small or medium-sized business"],
     "deadline_rule": {
       "trigger_event": "complaint_submitted_date",
-      "amount": 365,
-      "unit": "calendar_days",
+      "amount": 1,
+      "unit": "calendar_years",
       "is_verified": false,
       "suspends_other_deadlines": false,
       "note_el": "Εντός 1 έτους από την ημερομηνία υποβολής του έγγραφου παραπόνου στον χρηματοπιστωτικό πάροχο.",
@@ -876,8 +876,8 @@
     "evidence_checklist_en": ["Insurance policy", "Claim notification or letter refusing the claim", "Receipts for expenses", "Earlier correspondence with your insurer"],
     "deadline_rule": {
       "trigger_event": "knowledge_date",
-      "amount": 365,
-      "unit": "calendar_days",
+      "amount": 1,
+      "unit": "calendar_years",
       "is_verified": false,
       "suspends_other_deadlines": false,
       "note_el": "1 έτος για αναφορά στον Συνήγορο του Καταναλωτή (ελέγξτε ξεχωριστά τυχόν παραγραφές ασφαλιστικής σύμβασης με δικηγόρο).",
@@ -1092,8 +1092,8 @@
     "evidence_checklist_en": ["Request to the public service and its reference number", "Decision or reply you disagree with", "Dates showing how long you’ve been waiting"],
     "deadline_rule": {
       "trigger_event": "knowledge_date",
-      "amount": 180,
-      "unit": "calendar_days",
+      "amount": 6,
+      "unit": "calendar_months",
       "is_verified": false,
       "suspends_other_deadlines": false,
       "note_el": "6 μήνες από την πλήρη γνώση (δεν αναστέλλει ένδικα μέσα!).",
@@ -1236,8 +1236,8 @@
       "unit": "calendar_days",
       "is_verified": false,
       "suspends_other_deadlines": false,
-      "note_el": "Αβέβαιη ενιαία προθεσμία (συχνά 60 ημέρες ανάλογα με την πράξη — ελέγξτε το κείμενο της απόφασης).",
-      "note_en": "Uniform deadline not asserted (commonly 60 days depending on act — verify directly on the decision).",
+      "note_el": "Δείτε στην απόφαση του e-ΕΦΚΑ μέχρι πότε μπορείτε να κάνετε ένσταση. Αν δεν είναι σαφές, ρωτήστε αμέσως την υπηρεσία που την εξέδωσε.",
+      "note_en": "Check the e-EFKA decision for the deadline to object. If it’s unclear, contact the office that issued it straight away.",
       "source_ids": ["src_efka_tde"]
     },
     "channel": {

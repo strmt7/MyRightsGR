@@ -1,38 +1,38 @@
 {
   "schema_version": "1.0.0",
-  "catalog_version": "2026.12.27.1",
+  "catalog_version": "2026.12.27.2",
   "created_at": "2026-12-27T00:00:00Z",
   "expires_at": "2027-03-27T00:00:00Z",
   "status": "draft",
   "sources": [
     {
       "id": "src_law_2251_1994",
-      "title_el": "Ν. 2251/1994 — Προστασία των καταναλωτών (όπως τροποποιήθηκε)",
-      "title_en": "Greek Law 2251/1994 — Consumer Protection (as amended)",
-      "url": "https://www.et.gr/",
-      "legal_reference": "Ν. 2251/1994 (ΦΕΚ Α΄ 191), όπως τροποποιήθηκε μεταξύ άλλων με τους ν. 4512/2018 και 4967/2022",
-      "retrieved_at": "2026-12-24",
+      "title_el": "Ν. 2251/1994 — Προστασία των καταναλωτών (αρχικό ΦΕΚ)",
+      "title_en": "Greek Law 2251/1994 on consumer protection (original publication)",
+      "url": "https://api.et.gr/apiFEK/1/1994/191/pdf",
+      "legal_reference": "ΦΕΚ Α΄ 191/16.11.1994. Το αρχικό κείμενο δεν περιλαμβάνει τις μεταγενέστερες αλλαγές. Ελέγξτε ποια διάταξη ισχύει για την περίπτωσή σας.",
+      "retrieved_at": "2026-12-27",
       "effective_from": "1994-11-16",
       "effective_to": null,
       "next_review": "2027-01-24",
       "reuse_status": "public_domain_statute_reference",
       "review_status": "draft_needs_legal_review",
-      "content_hash": "ref_only_law_2251_1994",
-      "legal_reference_en": "Law 2251/1994 (Government Gazette A 191), as amended, including by Laws 4512/2018 and 4967/2022"
+      "content_hash": "sha256:4f1d090b18ef270e53eeaeebe4c0f0571fde6c455f25aa7e021ad0f46113dae6",
+      "legal_reference_en": "Government Gazette A 191, 16 November 1994. This is the original text. Check later amendments to see which rules apply to you."
     },
     {
       "id": "src_law_4967_2022",
       "title_el": "Ν. 4967/2022 · Ψηφιακό περιεχόμενο και πώληση αγαθών",
       "title_en": "Greek Law 4967/2022 · Digital content and the sale of goods",
-      "url": "https://www.et.gr/",
+      "url": "https://api.et.gr/apiLAW/1/2022/4967/pdf",
       "legal_reference": "Ν. 4967/2022 (ΦΕΚ Α΄ 171) και οδηγίες (ΕΕ) 2019/770 και 2019/771",
-      "retrieved_at": "2026-12-24",
+      "retrieved_at": "2026-12-27",
       "effective_from": "2022-09-09",
       "effective_to": null,
       "next_review": "2027-01-24",
       "reuse_status": "public_domain_statute_reference",
       "review_status": "draft_needs_legal_review",
-      "content_hash": "ref_only_law_4967_2022",
+      "content_hash": "sha256:024c7d66109a39985df0c1dcdeb49b61e5c713bed75bb40ba5165044ab51ec39",
       "legal_reference_en": "Law 4967/2022 (Government Gazette A 171) and Directives (EU) 2019/770 and 2019/771"
     },
     {
@@ -1684,8 +1684,8 @@
       ],
       "deadline_rule": {
         "trigger_event": "delivery_date",
-        "amount": 730,
-        "unit": "calendar_days",
+        "amount": 2,
+        "unit": "calendar_years",
         "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "Τουλάχιστον 2 έτη νόμιμη εγγύηση από την παράδοση (Ν. 4967/2022 / Οδηγία 2019/771).",
@@ -1906,8 +1906,8 @@
       ],
       "deadline_rule": {
         "trigger_event": "knowledge_date",
-        "amount": 365,
-        "unit": "calendar_days",
+        "amount": 1,
+        "unit": "calendar_years",
         "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "Εντός 1 έτους από την πλήρη γνώση της βλαπτικής πράξης ή παράλειψης.",
@@ -2403,13 +2403,13 @@
         "Delivery receipt showing any concerns you noted on arrival"
       ],
       "deadline_rule": {
-        "trigger_event": "dispatch_or_delivery_date",
-        "amount": 180,
-        "unit": "calendar_days",
+        "trigger_event": "dispatch_date",
+        "amount": 6,
+        "unit": "calendar_months",
         "is_verified": false,
         "suspends_other_deadlines": false,
-        "note_el": "Έγγραφο παράπονο στην εταιρεία εντός 6 μηνών. Επίλυση εντός 15 εργάσιμων (ή έως 40 με επιπλέον στοιχεία).",
-        "note_en": "Written complaint to operator within 6 months. Resolution within 15 working days (or up to 40 with extra info).",
+        "note_el": "Στείλτε γραπτώς το παράπονό σας στην εταιρεία μέσα σε 6 μήνες από τότε που παρέλαβε το δέμα για αποστολή. Η εταιρεία έχει 15 εργάσιμες ημέρες για να λύσει το θέμα ή 40 αν χρειαστούν επιπλέον στοιχεία.",
+        "note_en": "Write to the company within 6 months of handing over the parcel for dispatch. It has 15 working days to resolve the issue, or 40 if it needs more information.",
         "source_ids": [
           "src_eett_postal"
         ]
@@ -2812,8 +2812,8 @@
       ],
       "deadline_rule": {
         "trigger_event": "request_received_date",
-        "amount": 30,
-        "unit": "calendar_days",
+        "amount": 1,
+        "unit": "calendar_months",
         "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "Άρθρο 12(3) GDPR: 1 μήνας από την παραλαβή (παρατάσιμος κατά 2 μήνες με ενημέρωση εντός του 1ου μήνα).",
@@ -3089,8 +3089,8 @@
       ],
       "deadline_rule": {
         "trigger_event": "complaint_submitted_date",
-        "amount": 365,
-        "unit": "calendar_days",
+        "amount": 1,
+        "unit": "calendar_years",
         "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "Εντός 1 έτους από την ημερομηνία υποβολής του έγγραφου παραπόνου στον χρηματοπιστωτικό πάροχο.",
@@ -3183,8 +3183,8 @@
       ],
       "deadline_rule": {
         "trigger_event": "knowledge_date",
-        "amount": 365,
-        "unit": "calendar_days",
+        "amount": 1,
+        "unit": "calendar_years",
         "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "1 έτος για αναφορά στον Συνήγορο του Καταναλωτή (ελέγξτε ξεχωριστά τυχόν παραγραφές ασφαλιστικής σύμβασης με δικηγόρο).",
@@ -3614,8 +3614,8 @@
       ],
       "deadline_rule": {
         "trigger_event": "knowledge_date",
-        "amount": 180,
-        "unit": "calendar_days",
+        "amount": 6,
+        "unit": "calendar_months",
         "is_verified": false,
         "suspends_other_deadlines": false,
         "note_el": "6 μήνες από την πλήρη γνώση (δεν αναστέλλει ένδικα μέσα!).",
@@ -3892,8 +3892,8 @@
         "unit": "calendar_days",
         "is_verified": false,
         "suspends_other_deadlines": false,
-        "note_el": "Αβέβαιη ενιαία προθεσμία (συχνά 60 ημέρες ανάλογα με την πράξη — ελέγξτε το κείμενο της απόφασης).",
-        "note_en": "Uniform deadline not asserted (commonly 60 days depending on act — verify directly on the decision).",
+        "note_el": "Δείτε στην απόφαση του e-ΕΦΚΑ μέχρι πότε μπορείτε να κάνετε ένσταση. Αν δεν είναι σαφές, ρωτήστε αμέσως την υπηρεσία που την εξέδωσε.",
+        "note_en": "Check the e-EFKA decision for the deadline to object. If it’s unclear, contact the office that issued it straight away.",
         "source_ids": [
           "src_efka_tde"
         ]

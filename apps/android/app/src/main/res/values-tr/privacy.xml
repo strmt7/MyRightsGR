@@ -1,0 +1,18 @@
+<resources>
+    <string name="privacy_title">Gizlilik politikası</string>
+    <string name="privacy_preview">Bu sürüm hâlâ inceleniyor. Lütfen yalnızca kurgusal örnekler kullanın.</string>
+    <string name="privacy_device_title">Telefonunuzda neler kalır?</string>
+    <string name="privacy_device_body">Uygulamada hesap açmanız gerekmez. Aramalar ve sohbetler cihazınızda işlenir. Bellekte en fazla 48 mesaj tutulur. Sohbeti istediğiniz zaman silebilirsiniz. İsim ve kimlik numarası yazmayın.</string>
+    <string name="privacy_cases_title">Dosyalarınız</string>
+    <string name="privacy_cases_body">Bir dosyayı kaydettiğinizde uygulama, içeriği ve ekleri cihazınızda şifreler. Bunları geliştiriciye göndermez. Konumunuzu istemez, reklam göstermez ve uygulamayı nasıl kullandığınızı takip etmez.</string>
+    <string name="privacy_billing_title">Google Play ile ne zaman bağlantı kurulur?</string>
+    <string name="privacy_billing_body">Uygulamayı açtığınızda veya uygulamaya döndüğünüzde Pro’yu satın alıp almadığınız Google Play üzerinden kontrol edilir. Pro erişiminizin olup olmadığı cihazınıza kaydedilir. Ödemeyi Google Play işler. Dosyalarınızın içeriğini Google Play’e göndermeyiz.</string>
+    <string name="privacy_sharing_title">Neleri paylaşırsınız?</string>
+    <string name="privacy_sharing_body">Bir bağlantıyı açmaya, bir numarayı aramaya veya başka bir uygulamaya metin aktarmaya siz karar verirsiniz. Diğer uygulamanın kendi koşulları geçerlidir. Ekran görüntülerini, kopyaladığınız metni ve dışa aktardığınız PDF veya ZIP dosyalarını kontrol edin. Bu dosyalar şifrelenmez.</string>
+    <string name="privacy_report_title">Sorun bildirirken</string>
+    <string name="privacy_report_body">Kaydetmeden önce bildirimi okuyun. İsterseniz teknik ayrıntıları ekleyebilirsiniz. Uygulama, seçtiğiniz konuma bir metin dosyası kaydeder. Bildirimi sizin adınıza göndermez.</string>
+    <string name="privacy_erase_title">Yedekleme ve silme</string>
+    <string name="privacy_erase_body">Dosyalar siz silene kadar cihazda kalır. Ayarlardan dosyaları ve eklerini silebilirsiniz. Hatırlatıcılar da iptal edilir. Başka bir yere kaydettiğiniz dosyalar orada kalır. Uygulama otomatik olarak buluta yedekleme yapmaz. Pro ile oluşturduğunuz yedeği açmak için parolanız gerekir.</string>
+    <string name="privacy_authority_title">Nereye başvurabilirsiniz?</string>
+    <string name="privacy_authority_body">Kişisel verilerinizle ilgili konularda www.dpa.gr adresinden Yunanistan Kişisel Verileri Koruma Kurumuna başvurabilirsiniz.</string>
+</resources>

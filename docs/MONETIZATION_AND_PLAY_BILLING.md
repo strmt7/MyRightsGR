@@ -43,7 +43,7 @@ The app uses [Play Billing Library 9.2.1](https://developer.android.com/google/p
 | An unavailable inventory or invalid Pro record | Preserve current access and hide stale prices. Manual restore reports that Play could not confirm ownership. |
 | An empty or unrelated purchase update, or an already-owned checkout response | Request a full inventory before deciding ownership. Never reopen checkout automatically. |
 
-Checkout requires a connected store, confirmed absence of Pro and one eligible lifetime offer. The app fetches fresh details on tap and passes the [selected offer token](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers) when supplied. A change to the amount, currency, displayed price, option or offer requires another tap. Cancellation returns to the store screen without a failed-payment message.
+Checkout requires a connected store, confirmed absence of Pro and one eligible lifetime offer. The app fetches fresh details on tap and passes the [selected offer token](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers) when supplied. The product must belong to this package, using the [Billing 9.2.1 ownership field](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails#getPackageName()). A change to the amount, currency, displayed price, option or offer requires another tap. Closing the Pro screen invalidates a request still waiting for the quote. It cannot reverse a payment already handed off to Play. Cancellation returns to the store screen without a failed-payment message.
 
 ## Recovery limits
 

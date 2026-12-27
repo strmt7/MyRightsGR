@@ -1,0 +1,18 @@
+<resources>
+    <string name="privacy_title">Politica de confidențialitate</string>
+    <string name="privacy_preview">Această versiune este în curs de verificare. Folosiți doar exemple fictive.</string>
+    <string name="privacy_device_title">Ce rămâne pe telefon</string>
+    <string name="privacy_device_body">Nu aveți nevoie de cont în aplicație. Căutările și conversațiile au loc pe dispozitiv. Aplicația păstrează în memorie cel mult 48 de mesaje. Puteți șterge conversația oricând. Nu introduceți nume sau numere de acte de identitate.</string>
+    <string name="privacy_cases_title">Dosarele dvs.</string>
+    <string name="privacy_cases_body">Când salvați un dosar, aplicația criptează datele și fișierele atașate pe dispozitiv. Nu le trimite dezvoltatorului. Nu vă cere locația, nu afișează reclame și nu urmărește cum folosiți aplicația.</string>
+    <string name="privacy_billing_title">Când este contactat Google Play</string>
+    <string name="privacy_billing_body">Când deschideți aplicația sau reveniți în ea, aceasta verifică prin Google Play dacă ați cumpărat versiunea Pro. Pe dispozitiv se păstrează informația privind accesul la Pro. Google Play se ocupă de plată. Nu îi trimitem dosarele dvs.</string>
+    <string name="privacy_sharing_title">Ce puteți trimite altor aplicații</string>
+    <string name="privacy_sharing_body">Dvs. alegeți când deschideți un link, apelați un număr sau trimiteți un text altei aplicații. Acolo se aplică termenii acesteia. Verificați capturile de ecran, textul copiat și fișierele PDF sau ZIP exportate. Aceste fișiere nu sunt criptate.</string>
+    <string name="privacy_report_title">Raportarea unei probleme</string>
+    <string name="privacy_report_body">Citiți raportul înainte de a-l salva. Detaliile tehnice sunt opționale. Aplicația salvează un fișier text în locul ales de dvs. Nu trimite raportul în numele dvs.</string>
+    <string name="privacy_erase_title">Copii de siguranță și ștergere</string>
+    <string name="privacy_erase_body">Dosarele rămân pe dispozitiv până le ștergeți. Din setări puteți șterge dosarele și atașamentele. Se anulează și mementourile. Fișierele salvate în altă parte rămân acolo. Aplicația nu face automat copii în cloud. Pentru a deschide o copie de siguranță creată cu Pro aveți nevoie de parolă.</string>
+    <string name="privacy_authority_title">Cui vă puteți adresa</string>
+    <string name="privacy_authority_body">Pentru chestiuni privind datele personale, puteți contacta Autoritatea elenă pentru protecția datelor la www.dpa.gr.</string>
+</resources>

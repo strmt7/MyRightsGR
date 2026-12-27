@@ -175,6 +175,8 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
             for sid in dr.get("source_ids", []):
                 if sid not in source_ids:
                     errors.append(f"Procedure {pid} deadline references unknown source_id: {sid}")
+            if dr.get("unit") not in {"calendar_days", "calendar_months", "calendar_years"}:
+                errors.append(f"Procedure {pid} needs a recognised calendar unit")
             if dr.get("is_verified"):
                 if not (type(dr.get("amount")) is int and dr["amount"] > 0 and dr.get("unit") == "calendar_days"):
                     errors.append(f"Procedure {pid} needs a supported positive calendar interval")
@@ -267,7 +269,7 @@ def make_manifest(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build & validate MyRightsGR catalog.")
-    parser.add_argument("--version", default="2026.12.27.1")
+    parser.add_argument("--version", default="2026.12.27.2")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--sign-key", type=Path, default=None, help="Offline Ed25519 PEM private key path")
     parser.add_argument("--key-id", default="unsigned-draft")

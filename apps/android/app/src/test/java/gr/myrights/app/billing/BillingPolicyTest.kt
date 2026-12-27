@@ -156,6 +156,33 @@ class BillingPolicyTest {
     }
 
     @Test
+    fun closingBeforeFreshDetailsArriveCancelsOnlyTheOldPaywall() {
+        val quote = OfferQuote("€1", "EUR", 1_000_000, "lifetime", null)
+        val old = CheckoutConsent()
+        assertTrue(old.confirm(quote))
+        old.close()
+        val current = CheckoutConsent()
+        assertTrue(current.confirm(quote))
+        assertFalse(old.take(quote))
+        assertFalse(old.confirm(quote))
+        assertTrue(current.take(quote))
+        assertFalse(current.take(quote))
+        assertTrue(current.confirm(quote))
+        assertFalse(current.take(quote.copy(amountMicros = 2_000_000)))
+        assertFalse(current.take(quote))
+    }
+
+    @Test
+    fun rejectForeignOrAmbiguousOffersWithTheSameProductId() {
+        assertTrue(isOwnProProduct(app, app, pro, "inapp"))
+        for (owner in listOf(null, "", "other.app")) {
+            assertFalse(isOwnProProduct(app, owner, pro, "inapp"))
+        }
+        assertFalse(isOwnProProduct(app, app, pro, "subs"))
+        assertFalse(isOwnProProduct(app, app, "different", "inapp"))
+    }
+
+    @Test
     fun quoteDistinguishesCurrencyAmountAndOfferEvenWhenLabelsMatch() {
         val quote = OfferQuote("1.00", "EUR", 1_000_000, "lifetime", null)
         assertNotEquals(quote, quote.copy(currency = "USD"))
