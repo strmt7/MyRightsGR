@@ -93,7 +93,7 @@ Check each linked source and each actual contact before review. Resolve old broa
     - Obtain qualified Greek attorney sign-off on all catalog rules, deadlines, `LICENSE`, `EULA_EL.md`, `EULA_EN.md`, `PRIVACY_POLICY_EL_EN.md`, GDPR DPIA screening, and EU AI Act Art. 50 assessment.
     - Revisit the [sample of products, research and patent publications](UNIQUE_01_COMPETITOR_LOG.md) if the sales model changes. Avoid claims of uniqueness or patent clearance.
 12. **Release Signing & Play Console Submission**
-    - Generate offline Android upload/release keystore (never commit!) and offline Ed25519 catalog-signing keypair (pin public key in `CatalogRepository.kt`).
+    - Generate offline Android upload/release keystore (never commit!) and offline Ed25519 catalog-signing keypair (pin the public verification key as `catalog_public.b64`).
     - Configure `myrights_pro_lifetime` SKU in Google Play Console, Data Safety form after verifying SDK behaviour and exports, tax/VAT compliance, and closed beta testing (20 citizens + 5 domain experts per spec B/19).
 
 ---

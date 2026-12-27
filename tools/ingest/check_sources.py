@@ -24,7 +24,7 @@ def main() -> int:
         nr = s.get("next_review")
         if nr:
             nr_date = date.fromisoformat(nr)
-            if nr_date < today:
+            if nr_date <= today:
                 overdue.append(f"{s['id']} (due {nr})")
 
     print(f"Checked {len(sources)} primary sources.")

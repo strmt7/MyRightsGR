@@ -19,6 +19,6 @@ The following items require **your explicit decision or action** before public c
    - EU AI Act Art. 50 & GDPR DPIA screening
 8. **Offline Cryptographic Keys:** Generate and store strictly offline (never in Git!):
    - Android App Upload/Release Keystore (Google Play App Signing)
-   - Ed25519 Catalog Signing Keypair (pin public key in `CatalogRepository.kt`)
+   - Ed25519 Catalog Signing Keypair (pin the public verification key as `catalog_public.b64`)
 9. **On-device AI.** The release build uses local topic matching and guided questions. No model weights ship with it. See the [debug trial](ANDROID_REVIEW.md#customisation-and-conversation-checks). Evaluate performance, quality and redistribution terms before proposing any model for release.
 10. **Development publication** uses the official GitHub CLI on the owner-authorized main branch with the authenticated account’s noreply identity. Publication of a release requires separate approval.

@@ -6,7 +6,7 @@
 - [x] Zero-leak / zero-cost / license compliance script (`tools/compliance/check_all.py`)
 - [x] Validated catalog structure with 42 directory entries, 61 draft procedures, 46 references and 50 templates
 - [x] Deterministic Rights Graph engine + golden test suite (332 synthetic scenarios)
-- [ ] Owner switches GitHub repo to **Private**
+- [ ] Owner decides on visibility after reviewing repository access and the [no-cost CI conditions](LAUNCH_EVIDENCE.md)
 - [ ] Owner confirms ADR-001 (Native Android Kotlin/Compose) and `applicationId`
 
 ## P1 — Case Management & Security
@@ -25,7 +25,7 @@
 - [ ] Review the Albanian, Romanian, Bulgarian, Serbian and Turkish drafts with native speakers and qualified reviewers, including procedural and emergency wording
 - [x] [Audit the seven original Google components](../licenses/GOOGLE_SDK_REVIEW.md), remove the unused Billing extension and verify embedded publisher notices
 - [ ] Publisher accepts the applicable distribution terms and confirms final attribution
-- [ ] Verify a clean build with the [bundle checker](../tools/compliance/check_release_bundle.py) against the production candidate
+- [ ] Verify a clean build with the [bundle checker](../tools/compliance/check_release_bundle.py) using `--production` against the signed candidate
 - [ ] Complete physical accessibility, resilience and performance qualification with [device procedures](ANDROID_REVIEW.md)
 
 ## P2 — Optional Local AI (Deferred Post-v1.0)
@@ -34,10 +34,12 @@
 - [ ] AI red-team test suite (PDF injection, fake citations, recipient spoofing)
 
 ## P3 — Production Launch
+- [x] Prepare the [offline legal review reader and launch checks](LAUNCH_EVIDENCE.md) and show the draft privacy policy in Settings in all seven languages
+- [ ] Publish the approved privacy policy at an accessible public URL and confirm the store listing, business contact and app agree
 - [ ] Independent Greek legal review & sign-off of all rules (`review_status = "reviewed"`)
 - [ ] Replace all `[LEGAL_ENTITY_OR_OWNER_NAME]` / email placeholders
 - [x] Extend the Product Hunt and CORDIS sample and check a bounded Espacenet sample in [UNIQUE-01](UNIQUE_01_COMPETITOR_LOG.md)
-- [ ] Provision offline Ed25519 catalog-signing keypair & pin public key in `CatalogRepository.kt`
+- [ ] Provision offline Ed25519 catalog-signing keypair & pin the public verification key as `catalog_public.b64`
 - [ ] Provision offline Android release keystore & enable Play App Signing
 - [ ] Create `myrights_pro_lifetime` in Google Play Console & complete Data Safety + Tax setup
 - [ ] Verify zero `INTERNET` permission in final merged release manifest AND test Play Billing IPC purchase/restore on a real device with `tools:node="remove"` active

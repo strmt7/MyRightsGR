@@ -88,7 +88,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundletool", required=True, type=Path, help="Local verified bundletool JAR")
     parser.add_argument("--bundle", type=Path, default=APP / "build/outputs/bundle/release/app-release.aab")
+    parser.add_argument("--production", action="store_true", help="Require additional launch evidence")
+    parser.add_argument("--upload-certificate-sha256", help="Expected Play upload certificate fingerprint")
+    parser.add_argument("--catalog-public-key", type=Path, help="Independent Ed25519 public key (PEM)")
     args = parser.parse_args()
+    if not args.production and (args.upload_certificate_sha256 or args.catalog_public_key):
+        parser.error("Use --production to check launch evidence")
     require(not subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT),
             "Check the release bundle from a clean working tree")
     head = subprocess.check_output(["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT).strip()
@@ -119,6 +124,14 @@ def main() -> None:
         require(meta["catalog_version"] == json.loads(catalog)["catalog_version"], "Catalog version mismatch")
     with args.bundle.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    if args.production:
+        if __package__:
+            from .production import check_production
+        else:
+            from production import check_production
+        issues = check_production(args, manifest, json.loads(catalog), meta)
+        if issues:
+            raise SystemExit("Production blocked\n" + "\n".join(f"- {item}" for item in issues))
     print(f"Bundle checks passed for {head.decode()}. SHA-256 {digest}")
     print(f"Catalog {meta['catalog_version']} ({json.loads(catalog)['status']}). Signing and legal approval are separate.")
 

@@ -29,6 +29,14 @@ class CatalogVerifierTest {
                 Ed25519Sign(keys.privateKey).sign(text.encodeToByteArray())))
         }
         val signed = sign(manifest)
+        val pin = Base64.getEncoder().encodeToString(keys.publicKey) + "\n"
+        assertArrayEquals(keys.publicKey, CatalogVerifier.importKey(pin, signed))
+        assertNull(CatalogVerifier.importKey(pin, signed.copy(keyId = "unsigned-draft")))
+        assertNull(CatalogVerifier.importKey("", signed))
+        assertNull(CatalogVerifier.importKey(pin + "extra", signed))
+        assertNull(CatalogVerifier.importKey(pin, signed.copy(sha256 = "0".repeat(64))))
+        val unrelated = Base64.getEncoder().encodeToString(Ed25519Sign.KeyPair.newKeyPair().publicKey)
+        assertNull(CatalogVerifier.importKey(unrelated, signed))
         fun check(m: CatalogManifest, data: ByteArray = bytes, floor: String = "2026.12.24.0") =
             CatalogVerifier.verify(data, m, keys.publicKey, floor, 2, Instant.parse(manifest.createdAt).plusSeconds(60))
         assertEquals(manifest.catalogVersion, check(signed).catalogVersion)

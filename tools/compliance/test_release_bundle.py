@@ -1,12 +1,15 @@
 """Exercise release checks with synthetic manifests and Android Gradle Plugin metadata."""
+from datetime import date, datetime, timezone
 import hashlib
 import unittest
 from xml.etree import ElementTree as ET
 
 if __package__:
     from . import check_release_bundle as check
+    from .production import review_gaps
 else:
     import check_release_bundle as check
+    from production import review_gaps
 
 
 def repository(revision):
@@ -57,6 +60,20 @@ class ReleaseBundleTest(unittest.TestCase):
         ET.SubElement(document.find("application"), "meta-data", {check.ANDROID + "name": "com.google.android.geo.API_KEY"})
         with self.assertRaises(SystemExit):
             check.verify_manifest(ET.tostring(document))
+
+    def test_only_current_reviewed_catalog_passes_production_metadata(self):
+        day = date(2026, 12, 27)
+        now = datetime(2026, 12, 26, 23, tzinfo=timezone.utc)
+        record = dict(id="fixture", review_status="reviewed", next_review="2026-12-28", source_ids=["fixture"])
+        catalog = dict(status="reviewed", created_at="2026-12-26T00:00:00Z", expires_at="2027-01-01T00:00:00Z",
+                       sources=[record], procedures=[record], templates=[record])
+        self.assertEqual(review_gaps(catalog, day, now), [])
+        for change in (dict(status="draft"), dict(templates=[dict(record, review_status="draft")]),
+                       dict(sources=[dict(record, effective_to=day.isoformat())]),
+                       dict(procedures=[dict(record, next_review=day.isoformat())]),
+                       dict(sources=[]), dict(expires_at=now.isoformat())):
+            with self.subTest(change=change):
+                self.assertTrue(review_gaps(catalog | change, day, now))
 
     def test_exact_permission_inventory(self):
         check.verify_manifest(ET.tostring(manifest(check.PERMISSIONS)))

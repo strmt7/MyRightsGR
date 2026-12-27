@@ -42,6 +42,24 @@ internal object CatalogVerifier {
         return a.indices.firstOrNull { a[it] != b[it] }?.let { a[it] > b[it] } ?: false
     }
 
+    private fun verifySignature(publicKey: ByteArray, manifest: CatalogManifest) {
+        require(manifest.keyId.matches(Regex("[a-zA-Z0-9_.-]{1,80}")))
+        val signed = listOf(manifest.schemaVersion, manifest.catalogVersion, manifest.sha256,
+            manifest.size, manifest.minAppVersion, manifest.keyId).joinToString("|")
+        Ed25519Verify(publicKey).verify(Base64.getDecoder().decode(manifest.signature), signed.encodeToByteArray())
+    }
+
+    // The pin comes only from the installed APK. An expired bundle must still
+    // allow its owner to import a fresh, signed replacement.
+    fun importKey(pin: String, manifest: CatalogManifest): ByteArray? = runCatching {
+        val encoded = pin.removeSuffix("\n")
+        val key = Base64.getDecoder().decode(encoded)
+        require(key.size == 32 && Base64.getEncoder().encodeToString(key) == encoded)
+        require(manifest.keyId != "unsigned-draft")
+        verifySignature(key, manifest)
+        key
+    }.getOrNull()
+
     fun verify(
         bytes: ByteArray, manifest: CatalogManifest, publicKey: ByteArray,
         minimum: String, appVersion: Int, now: Instant = Instant.now()
@@ -50,10 +68,7 @@ internal object CatalogVerifier {
         require(manifest.schemaVersion == "1.0.0" && manifest.minAppVersion in 1..appVersion)
         require(newer(manifest.catalogVersion, minimum))
         require(manifest.sha256 == VaultStore.sha256Hex(bytes))
-        require(manifest.keyId.matches(Regex("[a-zA-Z0-9_.-]{1,80}")))
-        val signed = listOf(manifest.schemaVersion, manifest.catalogVersion, manifest.sha256,
-            manifest.size, manifest.minAppVersion, manifest.keyId).joinToString("|")
-        Ed25519Verify(publicKey).verify(Base64.getDecoder().decode(manifest.signature), signed.encodeToByteArray())
+        verifySignature(publicKey, manifest)
         val catalog = json.decodeFromString<CatalogPackage>(bytes.decodeToString(throwOnInvalidSequence = true))
         require(catalog.catalogVersion == manifest.catalogVersion && catalog.schemaVersion == manifest.schemaVersion)
         require(catalog.createdAt == manifest.createdAt && catalog.expiresAt == manifest.expiresAt)
@@ -72,9 +87,15 @@ internal object CatalogVerifier {
 }
 
 class CatalogRepository(private val context: Context) {
-    // Pin only the owner's offline public verification key. Imports stay disabled until provisioned.
-    private val pinnedPublicKeyBase64: String? = null
-    val canImport get() = pinnedPublicKeyBase64 != null
+    private val importKey by lazy {
+        val pin = try {
+            context.assets.open("catalog_public.b64").bufferedReader(Charsets.US_ASCII).use { it.readText() }
+        } catch (_: java.io.IOException) {
+            return@lazy null
+        }
+        CatalogVerifier.importKey(pin, bundled.second)
+    }
+    val canImport get() = importKey != null
     private val installed = File(context.filesDir, "signed-catalog.bin")
     private val bundled by lazy {
         val manifest = context.assets.open("catalog_manifest.json").bufferedReader().use {
@@ -88,7 +109,7 @@ class CatalogRepository(private val context: Context) {
     }
 
     private fun verified(bytes: ByteArray, meta: ByteArray, minimum: String, appVersion: Int): Pair<CatalogPackage, CatalogManifest> {
-        val key = Base64.getDecoder().decode(requireNotNull(pinnedPublicKeyBase64))
+        val key = requireNotNull(importKey)
         val manifest = CatalogVerifier.json.decodeFromString<CatalogManifest>(meta.decodeToString())
         return CatalogVerifier.verify(bytes, manifest, key, minimum, appVersion) to manifest
     }

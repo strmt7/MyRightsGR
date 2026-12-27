@@ -30,6 +30,11 @@ class SigningTest(unittest.TestCase):
             target = root / "manifest.json"
             target.write_text(json.dumps(manifest), encoding="utf-8")
             self.assertTrue(verify(root / "catalog.json", target, public))
+            self.assertTrue(verify(root / "catalog.json", target, public, write_pin=True, require_pin=True))
+            with self.assertRaises(FileExistsError):
+                verify(root / "catalog.json", target, public, write_pin=True)
+            (root / "catalog_public.b64").write_bytes(b"wrong")
+            self.assertFalse(verify(root / "catalog.json", target, public, require_pin=True))
             target.write_text(json.dumps({**manifest, "min_app_version": 2}), encoding="utf-8")
             with self.assertRaises(InvalidSignature):
                 verify(root / "catalog.json", target, public)
