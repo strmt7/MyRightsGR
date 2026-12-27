@@ -122,7 +122,7 @@ internal fun ConversationPage(
         }
         if (activeReply != null && ready) {
             chat.turns.removeAt(chat.turns.lastIndex)
-            chat.add(activeReply, id = choice.id
+            chat.add(activeReply, id = choice.id)
             chat.add(message, true)
         }
         val normalized = GreekTextNormalizer.normalize(message)
