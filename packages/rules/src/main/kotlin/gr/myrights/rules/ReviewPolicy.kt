@@ -45,13 +45,22 @@ object ReviewPolicy {
             sources(catalog, p.sourceIds, today)
     }
 
+    /** A reviewed letter can be prepared privately even if there is no electronic filing route. */
+    fun draftTemplate(catalog: CatalogPackage, p: ProcedureRecord, now: Instant = Instant.now()): LetterTemplate? {
+        val id = p.templateId ?: return null
+        if (!procedure(catalog, p, now)) return null
+        val template = catalog.templates.singleOrNull { it.id == id } ?: return null
+        return template.takeIf {
+            it.reviewStatus == "reviewed" && it.bodyEl.isNotBlank() && it.bodyEn.isNotBlank() &&
+                p.sourceIds.containsAll(it.sourceIds) && sources(catalog, it.sourceIds, now.atZone(zone).toLocalDate())
+        }
+    }
+
     fun handoff(catalog: CatalogPackage, p: ProcedureRecord, now: Instant = Instant.now()): Boolean {
-        if (!procedure(catalog, p, now) || p.channel.autoSubmitSupported ||
+        if (p.channel.autoSubmitSupported ||
             p.channel.channelType !in setOf("web_handoff", "email_handoff", "manual_fallback")) return false
-        val id = p.templateId ?: return p.remedyType != "formal_appeal"
-        val template = catalog.templates.singleOrNull { it.id == id } ?: return false
-        return template.reviewStatus == "reviewed" && p.sourceIds.containsAll(template.sourceIds) &&
-            sources(catalog, template.sourceIds, now.atZone(zone).toLocalDate())
+        if (p.templateId == null) return p.remedyType != "formal_appeal" && procedure(catalog, p, now)
+        return draftTemplate(catalog, p, now) != null
     }
 
     fun deadline(catalog: CatalogPackage, p: ProcedureRecord, now: Instant = Instant.now()): DeadlineRule? =

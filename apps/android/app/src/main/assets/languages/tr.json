@@ -1223,5 +1223,8 @@
   "When the organisation received your request and any notice of an extension": "Talebinizin kuruluşa ulaştığı tarih ve varsa süre uzatma bildirimi",
   "For this type of complaint, exercise your right with the controller first. If the reply is unsatisfactory or the response period passes without a reply, see dpa.gr for how to proceed.": "Bu tür bir şikâyet için önce hakkınızı kullanmak üzere veri sorumlusuna başvurun. Yanıt yetersizse veya süresi içinde yanıt gelmezse nasıl ilerleyeceğinize dpa.gr adresinden bakın.",
   "Hellenic Data Protection Authority · Choosing the right complaint form": "Yunanistan Kişisel Verileri Koruma Kurumu · Şikâyet formu seçimi",
-  "When you need to contact the controller first and what to do if you’ve already had a reply.": "Hangi durumlarda önce veri sorumlusuna başvurmanız gerektiğini ve yanıt aldıysanız ne yapabileceğinizi öğrenin."
+  "When you need to contact the controller first and what to do if you’ve already had a reply.": "Hangi durumlarda önce veri sorumlusuna başvurmanız gerektiğini ve yanıt aldıysanız ne yapabileceğinizi öğrenin.",
+  "Some fields are still in brackets. Fill them in or remove the ones you don’t need.": "Köşeli parantez içinde kalan alanları doldurun veya gereksiz olanları silin.",
+  "Fill in the fields in brackets or remove the ones you don’t need before opening email.": "E-posta uygulamasını açmadan önce köşeli parantez içindeki alanları doldurun veya gereksiz olanları silin.",
+  "Write your email in the draft above.": "E-postanızı yukarıdaki taslak alanına yazın."
 }

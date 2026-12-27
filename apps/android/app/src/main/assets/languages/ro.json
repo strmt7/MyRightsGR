@@ -1223,5 +1223,8 @@
   "When the organisation received your request and any notice of an extension": "Data la care organizația a primit cererea și eventuala notificare de prelungire a termenului",
   "For this type of complaint, exercise your right with the controller first. If the reply is unsatisfactory or the response period passes without a reply, see dpa.gr for how to proceed.": "Pentru acest tip de plângere, adresați-vă întâi operatorului de date. Dacă răspunsul nu vă mulțumește sau termenul a trecut fără să primiți răspuns, consultați instrucțiunile de pe dpa.gr.",
   "Hellenic Data Protection Authority · Choosing the right complaint form": "Autoritatea elenă pentru protecția datelor · Alegerea formularului de plângere",
-  "When you need to contact the controller first and what to do if you’ve already had a reply.": "Când trebuie să vă adresați întâi operatorului și ce puteți face dacă ați primit deja un răspuns."
+  "When you need to contact the controller first and what to do if you’ve already had a reply.": "Când trebuie să vă adresați întâi operatorului și ce puteți face dacă ați primit deja un răspuns.",
+  "Some fields are still in brackets. Fill them in or remove the ones you don’t need.": "Mai sunt câmpuri între paranteze drepte. Completați-le sau eliminați-le pe cele de care nu aveți nevoie.",
+  "Fill in the fields in brackets or remove the ones you don’t need before opening email.": "Înainte să deschideți aplicația de e-mail, completați câmpurile dintre paranteze drepte sau eliminați-le pe cele inutile.",
+  "Write your email in the draft above.": "Scrieți mesajul în ciorna de mai sus."
 }

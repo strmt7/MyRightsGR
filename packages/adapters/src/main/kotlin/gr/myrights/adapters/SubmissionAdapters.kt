@@ -126,6 +126,9 @@ object SubmissionSafetyGate {
                 }
             }
             "email_handoff" -> {
+                if (!DraftFields.readyForEmail(request.body) || DraftFields.unfinished(request.subject)) {
+                    return HandoffDecision.Blocked("DRAFT_INCOMPLETE", "Complete the draft before opening email.")
+                }
                 val singleAddress = request.recipient.matches(Regex("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}"))
                 val allowed = singleAddress && (if (ch.officialEmail != null) {
                     request.recipient.equals(ch.officialEmail, ignoreCase = true) &&

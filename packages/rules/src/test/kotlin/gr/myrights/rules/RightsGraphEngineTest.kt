@@ -173,5 +173,18 @@ class RightsGraphEngineTest {
         val pending = procedure.copy(templateId = "pending")
         val tpl = LetterTemplate("pending", "", "", bodyEl = "", bodyEn = "", sourceIds = listOf(source.id))
         assertFalse(ReviewPolicy.handoff(cat.copy(procedures = listOf(pending), templates = listOf(tpl)), pending, now))
+        val local = pending.copy(channel = pending.channel.copy(channelType = "information_only"))
+        val letter = tpl.copy(reviewStatus = "reviewed", bodyEl = "Δοκιμή", bodyEn = "Sample")
+        val reviewed = cat.copy(procedures = listOf(local), templates = listOf(letter))
+        assertEquals(letter, ReviewPolicy.draftTemplate(reviewed, local, now))
+        assertFalse(ReviewPolicy.handoff(reviewed, local, now))
+        assertNull(ReviewPolicy.draftTemplate(reviewed.copy(templates = listOf(tpl)), local, now))
+        assertNull(ReviewPolicy.draftTemplate(reviewed.copy(templates = listOf(letter, letter)), local, now))
+        assertNull(ReviewPolicy.draftTemplate(reviewed.copy(templates = listOf(letter.copy(bodyEl = ""))), local, now))
+        assertNull(ReviewPolicy.draftTemplate(reviewed.copy(templates = listOf(
+            letter.copy(sourceIds = listOf("other")))), local, now))
+        assertNull(ReviewPolicy.draftTemplate(reviewed, local, Instant.parse("2027-01-16T00:00:00Z")))
+        assertNull(ReviewPolicy.draftTemplate(reviewed, pending, now))
+        assertTrue(ReviewPolicy.handoff(reviewed.copy(procedures = listOf(pending)), pending, now))
     }
 }

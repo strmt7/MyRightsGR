@@ -30,6 +30,26 @@ class SubmissionAdaptersTest {
     }
 
     @Test
+    fun savedDraftLabelsAreRecognisedAfterALanguageChange() {
+        val dir = listOf(File("../../apps/android/app/src/main/assets/languages"),
+            File("apps/android/app/src/main/assets/languages")).first { it.isDirectory }
+        val packs = dir.listFiles().orEmpty().filter { it.extension == "json" }
+        assertTrue(packs.isNotEmpty())
+        packs.forEach { pack ->
+            val markers = json.decodeFromString<Map<String, String>>(pack.readText()).filterKeys {
+                it.startsWith("[") && it.endsWith("]")
+            }
+            assertEquals(6, markers.size)
+            markers.forEach { (english, translated) ->
+                assertFalse(DraftFields.readyForEmail("Sample $translated."))
+                assertFalse(DraftFields.readyForEmail("Sample $english."))
+            }
+        }
+        assertTrue(DraftFields.readyForEmail("Article [12] of the regulation [EU]."))
+        assertTrue(DraftFields.readyForEmail("A note [see invoice] and {{literal}}."))
+    }
+
+    @Test
     fun safetyGateEnforcesConsentUnknownRetryAndFreshness() {
         val draft = loadRealCatalog()
         val p = draft.procedures.first { it.channel.channelType == "web_handoff" }
@@ -60,6 +80,15 @@ class SubmissionAdaptersTest {
             now
         )
         assertTrue(ok is HandoffDecision.Approved)
+
+        for (body in listOf(" ", "Request [FULL NAME]", "[ΟΝΟΜΑΤΕΠΩΝΥΜΟ]", "{{order_ref}}", "[summary]")) {
+            val agreed = ConsentToken.issue("test@example.invalid", body, emptyList(), catalog.catalogVersion, now.toString())
+            val result = SubmissionSafetyGate.evaluate(
+                HandoffRequest(proc, auth, "test@example.invalid", "Subject", body, emptyList(), agreed, CaseState.APPROVED),
+                catalog, now
+            )
+            assertEquals("DRAFT_INCOMPLETE", (result as HandoffDecision.Blocked).reasonCode)
+        }
 
         val unknownRetry = SubmissionSafetyGate.evaluate(
             HandoffRequest(proc, auth, "test@example.invalid", "Subject", "Sample body", listOf("h1"), consent, CaseState.APPROVED, CaseState.UNKNOWN),

@@ -8,6 +8,12 @@ In the directory, open Sources. The guide view lists all 61 procedures without a
 
 For each guide, compare its title, initial action, exceptions, evidence, next step or time limit, precise reading link and any template. Open the source in its own browser before acting. A source may be an explanatory document. The filing method, recipient, form, authentication and evidence must be verified separately. A guide remaining readable after expiry does not authorise a deadline or a submission. The app suppresses additional timing advice and follow-up instructions when the underlying review date passes.
 
+## Letters and external actions
+
+A reviewed guide can offer a local letter only when its own template and cited sources pass review. An information-only guide has no electronic submission route. A user can still work on notes while a letter is unavailable. A published catalogue must pass independent review and signature checks before any of these letters can be relied on.
+
+For each language compare the letter and subject with the guide, recipient, actual role of the sender and intended remedy. The test suite fills the fields with artificial values and removes each one in turn. It also checks field labels left in a saved draft after a language change. The editor flags unfinished fields and blocks email until they are addressed. The user can save a work in progress. A browser action opens a website without sending the draft. Neither action establishes that a complaint was filed.
+
 ## Findings to reconcile with a qualified reviewer
 
 | Topic | What changed and what to verify |

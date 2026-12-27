@@ -30,4 +30,5 @@ internal object Translations {
 }
 
 internal fun tr(original: String, vararg args: Any?) = Translations.render(original, args)
-internal fun translatedLines(original: String) = original.lines().joinToString("\n") { tr(it) }
+internal fun translatedLines(original: String, translate: (String) -> String = { tr(it) }) =
+    original.lines().joinToString("\n", transform = translate)

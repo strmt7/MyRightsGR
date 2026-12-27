@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import gr.myrights.adapters.DomainAllowlistValidator
+import gr.myrights.adapters.DraftFields
 import gr.myrights.adapters.HandoffDecision
 import gr.myrights.adapters.HandoffRequest
 import gr.myrights.adapters.SubmissionSafetyGate
@@ -61,6 +62,9 @@ private fun handoffProblem(code: String, greek: Boolean): String = when (code) {
     "DOMAIN_NOT_ALLOWLISTED" ->
         if (greek) "Η διεύθυνση δεν έγινε δεκτή. Ελέγξτε τον επίσημο σύνδεσμο του φορέα."
         else tr("This link could not be verified. Check the authority’s official web address.")
+    "DRAFT_INCOMPLETE" -> if (greek)
+        "Συμπληρώστε τα πεδία σε αγκύλες ή αφαιρέστε όσα δεν χρειάζονται πριν ανοίξετε το email."
+        else tr("Fill in the fields in brackets or remove the ones you don’t need before opening email.")
     "EMAIL_NOT_ALLOWLISTED" ->
         if (greek) "Ελέγξτε το email του παραλήπτη. Συμπληρώστε μόνο μία διεύθυνση."
         else tr("Check the email address. You can enter only one recipient.")
@@ -88,7 +92,7 @@ internal fun CaseDetailDialog(
     val authority = catalog.authorityById(caseRecord.authorityId)?.takeIf { procedure != null }
     val reviewed = procedure != null && authority != null && ReviewPolicy.procedure(catalog, procedure)
     val canHandOff = reviewed && ReviewPolicy.handoff(catalog, procedure)
-    val template = procedure?.templateId?.takeIf { canHandOff }?.let { catalog.templateById(it) }
+    val template = if (reviewed) ReviewPolicy.draftTemplate(catalog, procedure) else null
     var confirmDelete by remember(caseRecord) { mutableStateOf(false) }
     val engine = remember { DeterministicFallbackEngine() }
 
@@ -116,6 +120,7 @@ internal fun CaseDetailDialog(
         caseRecord.savedDraft ?: base
     }
     val draftText = session.editing ?: original
+    val unfinished = remember(draftText) { DraftFields.unfinished(draftText) }
     var confirmLeave by remember { mutableStateOf(false) }
     var confirmClose by remember(caseRecord) { mutableStateOf(false) }
     val leave = { if (draftText != original) confirmLeave = true else onDismiss() }
@@ -305,6 +310,11 @@ internal fun CaseDetailDialog(
                 Text(if (isGreek) "Αν αποθηκεύσετε PDF ή ZIP, το αρχείο θα περιέχει ό,τι γράψετε εδώ."
                     else tr("Anything you write here will appear in the PDF or ZIP you save."), style = fonts.bodySmall)
 
+                if (unfinished) {
+                    Notice(if (isGreek) "Υπάρχουν ακόμη πεδία σε αγκύλες. Συμπληρώστε τα ή αφαιρέστε όσα δεν χρειάζονται."
+                        else tr("Some fields are still in brackets. Fill them in or remove the ones you don’t need."))
+                }
+
                 // Copy / PDF export / Reminder actions
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
@@ -364,10 +374,15 @@ internal fun CaseDetailDialog(
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true
                     )
+                    if (email && draftText.isBlank()) {
+                        Text(if (isGreek) "Γράψτε το κείμενο του email στο προσχέδιο." else tr("Write your email in the draft above."),
+                            style = fonts.bodySmall)
+                    }
                     Button(
                         onClick = { showConsentPreview = true },
                         modifier = Modifier.fillMaxWidth(),
                         enabled = canHandOff && recipientInput.isNotBlank() && !caseRecord.awaitingReconciliation &&
+                            (!email || (draftText.isNotBlank() && !unfinished)) &&
                             caseRecord.state in setOf(CaseState.DRAFT, CaseState.READY, CaseState.FAILED, CaseState.APPROVED)
                     ) {
                         Text(if (isGreek) "Έλεγχος στοιχείων" else tr("Review details"))

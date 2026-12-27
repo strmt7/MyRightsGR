@@ -1223,5 +1223,8 @@
   "When the organisation received your request and any notice of an extension": "Кога организацията е получила искането и дали ви е уведомила за удължаване на срока",
   "For this type of complaint, exercise your right with the controller first. If the reply is unsatisfactory or the response period passes without a reply, see dpa.gr for how to proceed.": "За този вид жалба първо упражнете правото си пред администратора. Ако отговорът не ви удовлетворява или срокът изтече без отговор, вижте как да продължите на dpa.gr.",
   "Hellenic Data Protection Authority · Choosing the right complaint form": "Гръцки орган за защита на личните данни · Кой формуляр да изберете",
-  "When you need to contact the controller first and what to do if you’ve already had a reply.": "Кога първо да се обърнете към администратора и как да постъпите, ако вече имате отговор."
+  "When you need to contact the controller first and what to do if you’ve already had a reply.": "Кога първо да се обърнете към администратора и как да постъпите, ако вече имате отговор.",
+  "Some fields are still in brackets. Fill them in or remove the ones you don’t need.": "Остават полета в квадратни скоби. Попълнете ги или изтрийте ненужните.",
+  "Fill in the fields in brackets or remove the ones you don’t need before opening email.": "Преди да отворите пощата, попълнете полетата в квадратни скоби или изтрийте ненужните.",
+  "Write your email in the draft above.": "Напишете текста на имейла в черновата по-горе."
 }
