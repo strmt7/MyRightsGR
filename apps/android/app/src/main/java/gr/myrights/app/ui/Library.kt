@@ -8,6 +8,8 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
@@ -241,9 +243,9 @@ internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Se
 internal enum class SettingsSection(val title: Int, val icon: ImageVector) {
     Appearance(R.string.appearance, Icons.Outlined.Palette),
     Home(R.string.menu_home, Icons.Outlined.Widgets),
-    Guides(R.string.menu_guides, Icons.Outlined.MenuBook),
+    Guides(R.string.menu_guides, Icons.AutoMirrored.Outlined.MenuBook),
     Privacy(R.string.menu_privacy, Icons.Outlined.Lock),
-    Support(R.string.menu_support, Icons.Outlined.HelpOutline),
+    Support(R.string.menu_support, Icons.AutoMirrored.Outlined.HelpOutline),
     Storage(R.string.menu_storage, Icons.Outlined.Backup),
     About(R.string.menu_about, Icons.Outlined.Info)
 }
