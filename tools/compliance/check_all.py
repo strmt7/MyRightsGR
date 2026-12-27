@@ -201,8 +201,15 @@ def check_languages() -> list[str]:
             if found != names:
                 issues.append(f"{lang}/{base.name}: mismatched Android string resources")
 
+    # Preserve the names people need to recognise on official forms and sites.
+    identifiers = re.compile(
+        r"(?<![\w.])(?:[\w-]+\.)+gr\b|\b(?:EETT|AADE|EFET|TAXISnet|HCAA|RAAEY|HOBIS|MyRAE|"
+        r"MyCoast|MyStreet|e-EFKA|SOLVIT|HEDNO|EYDAP|EYATH|TDE|DEYA|Google Play|ADAE|ESY|"
+        r"DED|ECC|HLI|EOF|NTA)\b"
+    )
+
     def tokens(value):
-        return sorted(re.findall(r"\{\{\w+}}|\{\d+}|\d+|[{}]", value))
+        return sorted(re.findall(r"\{\{\w+}}|\{\d+}|\d+|[{}]", value) + identifiers.findall(value))
 
     def unique(pairs):
         if len(pairs) != len(dict(pairs)):
@@ -218,7 +225,7 @@ def check_languages() -> list[str]:
             if not isinstance(text, str) or not text.strip():
                 issues.append(f"{lang}: missing translation for {key[:60]!r}")
             elif tokens(key) != tokens(text):
-                issues.append(f"{lang}: changed placeholders or numbers for {key[:60]!r}")
+                issues.append(f"{lang}: changed references, placeholders or numbers for {key[:60]!r}")
             elif re.search(r"@|://|[\x00-\x08\u202a-\u202e]|&\w+;|\b(\w+)(?:\s+\1){2}\b", text, re.I):
                 issues.append(f"{lang}: unexpected content for {key[:60]!r}")
     return issues
