@@ -619,11 +619,6 @@
     "pom_sha256": "68544d4ed7062252edc5cbc2540b3e071a31ab045baea017c6684c150d357379",
     "url": "https://dl.google.com/dl/android/maven2/androidx/work/work-runtime/2.12.0/work-runtime-2.12.0.pom"
   },
-  "com.android.billingclient:billing-ktx:9.2.1": {
-    "declared": "LicenseRef-Android-SDK-License-Agreement",
-    "pom_sha256": "91040c7ffda41888ec60952951763353888e2a2832de5459d1d3cc928bd58745",
-    "url": "https://dl.google.com/dl/android/maven2/com/android/billingclient/billing-ktx/9.2.1/billing-ktx-9.2.1.pom"
-  },
   "com.android.billingclient:billing:9.2.1": {
     "declared": "LicenseRef-Android-SDK-License-Agreement",
     "pom_sha256": "726289711d62f2372f881b3e82e3f3a81d25302cfe836fb0eaf6c31ff58b7977",

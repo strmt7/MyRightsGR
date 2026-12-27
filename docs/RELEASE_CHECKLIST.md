@@ -23,7 +23,8 @@
 - [x] Exercise the original five instrumentation tests on disposable API 26, 36 and 37.2 emulators and inspect the alpha bundle locally
 - [x] Run the original twelve checks per emulator on APIs 26, 36 and 37.2 with synthetic data, including stale edits, export selection and the seller picker. The checklist test uses the toolbar to avoid the soft keyboard consuming system Back. The expanded suite adds an image editing recreation check, first verified on API 26.
 - [ ] Review the Albanian, Romanian, Bulgarian, Serbian and Turkish drafts with native speakers and qualified reviewers, including procedural and emergency wording
-- [ ] Resolve Android SDK distribution exceptions and complete a human review of shipped notices
+- [x] [Audit the seven original Google components](../licenses/GOOGLE_SDK_REVIEW.md), remove the unused Billing extension and verify embedded publisher notices
+- [ ] Publisher accepts the applicable distribution terms and confirms final attribution
 - [ ] Verify a clean build with the [bundle checker](../tools/compliance/check_release_bundle.py) against the production candidate
 - [ ] Complete physical accessibility, resilience and performance qualification with [device procedures](ANDROID_REVIEW.md)
 
@@ -35,7 +36,7 @@
 ## P3 — Production Launch
 - [ ] Independent Greek legal review & sign-off of all rules (`review_status = "reviewed"`)
 - [ ] Replace all `[LEGAL_ENTITY_OR_OWNER_NAME]` / email placeholders
-- [ ] Extend the Product Hunt and CORDIS sample and complete the outstanding Espacenet review in [UNIQUE-01](UNIQUE_01_COMPETITOR_LOG.md)
+- [x] Extend the Product Hunt and CORDIS sample and check a bounded Espacenet sample in [UNIQUE-01](UNIQUE_01_COMPETITOR_LOG.md)
 - [ ] Provision offline Ed25519 catalog-signing keypair & pin public key in `CatalogRepository.kt`
 - [ ] Provision offline Android release keystore & enable Play App Signing
 - [ ] Create `myrights_pro_lifetime` in Google Play Console & complete Data Safety + Tax setup

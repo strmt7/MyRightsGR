@@ -1152,5 +1152,7 @@
   "The directory is out of date or unavailable. You can’t send a draft or calculate deadlines right now.": "Rehber güncel değil veya şu anda açılamıyor. Şimdilik taslak gönderemez veya süre hesaplayamazsınız.",
   "Search by topic, law or source": "Konu, kanun veya kaynak arayın",
   "Related guides": "İlgili rehberler",
-  "I can’t confirm which exceptions apply. Check the original source.": "Hangi istisnaların geçerli olduğunu doğrulayamıyorum. Asıl kaynağı kontrol edin."
+  "I can’t confirm which exceptions apply. Check the original source.": "Hangi istisnaların geçerli olduğunu doğrulayamıyorum. Asıl kaynağı kontrol edin.",
+  "Libraries in this app": "Uygulamada kullanılan kitaplıklar",
+  "You can read each license in its original language.": "Lisans metinlerini yazıldıkları dilde okuyabilirsiniz."
 }

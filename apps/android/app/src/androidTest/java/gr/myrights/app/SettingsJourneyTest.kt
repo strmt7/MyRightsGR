@@ -167,6 +167,33 @@ class SettingsJourneyTest {
         assertTrue(hidden.topics(emptyList(), true).any { it.key == "consumer" })
     }
 
+    @Test fun publisherNoticesOpenOfflineAndReturnToTheIndex() = fixture { scenario ->
+        val documents = app.assets.open("notices/index.tsv").bufferedReader().use { it.readLines() }
+        val components = documents.map { it.substringBefore('\t') }
+        assertEquals(components.distinct().sorted(), components)
+        val client = components.single { it.startsWith("com.android.billingclient:billing:") }
+        val label = "billing · " + client.substringAfterLast(':')
+        documents.forEach { line ->
+            val file = line.substringAfter('\t')
+            val bytes = app.assets.open("notices/$file").use { it.readBytes() }
+            assertEquals(file, gr.myrights.app.security.VaultStore.sha256Hex(bytes) + ".txt")
+        }
+        enterSettings()
+        tapSetting("Άδειες λογισμικού")
+        compose.onNodeWithText(label).assertIsDisplayed().performClick()
+        compose.waitForIdle()
+        assertTrue(device.wait(Until.hasObject(By.text("ANDROID SOFTWARE DEVELOPMENT KIT")), 8000))
+        scenario.recreate()
+        compose.waitForIdle()
+        assertTrue(device.wait(Until.hasObject(By.text("ANDROID SOFTWARE DEVELOPMENT KIT")), 8000))
+        device.pressBack()
+        compose.waitForIdle()
+        compose.onNodeWithText("Βιβλιοθήκες της εφαρμογής").assertIsDisplayed()
+        device.pressBack()
+        compose.waitForIdle()
+        compose.onNodeWithText("Άδειες λογισμικού").assertIsDisplayed()
+    }
+
     @Test fun reportDraftSurvivesRotationAndDiscardRequiresConfirmation() = fixture { scenario ->
         enterSettings()
         tap("Αναφορά προβλήματος")

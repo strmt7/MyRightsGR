@@ -1152,5 +1152,7 @@
   "The directory is out of date or unavailable. You can’t send a draft or calculate deadlines right now.": "Lista e institucioneve është e vjetruar ose nuk hapet. Tani për tani nuk mund të dërgoni një draft ose të llogaritni afatet.",
   "Search by topic, law or source": "Kërkoni sipas temës, ligjit ose burimit",
   "Related guides": "Udhëzues të ngjashëm",
-  "I can’t confirm which exceptions apply. Check the original source.": "Nuk mund të konfirmoj cilat përjashtime vlejnë për ju. Kontrolloni burimin origjinal."
+  "I can’t confirm which exceptions apply. Check the original source.": "Nuk mund të konfirmoj cilat përjashtime vlejnë për ju. Kontrolloni burimin origjinal.",
+  "Libraries in this app": "Bibliotekat që përdor aplikacioni",
+  "You can read each license in its original language.": "Licencat mund t’i lexoni në gjuhën e tyre origjinale."
 }

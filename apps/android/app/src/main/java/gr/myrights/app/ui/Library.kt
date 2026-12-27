@@ -244,7 +244,6 @@ internal fun SettingsTab(
     flagSecure: Boolean, onFlagSecureChanged: (Boolean) -> Unit, onLanguageChanged: (String) -> Unit, onOpenPro: () -> Unit,
     onCatalogUpdated: (CatalogPackage) -> Unit, onRestore: (List<CaseRecord>) -> Unit, onDeleteAllData: () -> Unit
 ) {
-    val context = LocalContext.current
     var tiles by rememberSaveable { mutableStateOf(false) }
     var report by rememberSaveable { mutableStateOf(false) }
     var showLicenses by rememberSaveable { mutableStateOf(false) }
@@ -309,12 +308,7 @@ internal fun SettingsTab(
     }
     if (tiles) TileEditor(isGreek) { tiles = false }
     if (report) ProblemReport(isGreek, catalog.catalogVersion) { report = false }
-    if (showLicenses) {
-        val lines = remember { context.assets.open("open_source_licenses.txt").bufferedReader().use { it.readLines() } }
-        PageDialog(if (isGreek) "Άδειες λογισμικού" else tr("Software licenses"), isGreek, { showLicenses = false }) {
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets) { items(lines) { Text(it, style = fonts.bodySmall) } }
-        }
-    }
+    if (showLicenses) LicenseReader(isGreek) { showLicenses = false }
     if (confirmErase) AlertDialog(
         onDismissRequest = { confirmErase = false },
         title = { Text(if (isGreek) "Να διαγραφούν όλα τα δεδομένα;" else tr("Delete all app data?")) },

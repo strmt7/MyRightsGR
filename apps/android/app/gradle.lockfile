@@ -126,7 +126,6 @@ androidx.window:window-core:1.5.0=releaseRuntimeClasspath
 androidx.window:window:1.5.0=releaseRuntimeClasspath
 androidx.work:work-runtime-ktx:2.12.0=releaseRuntimeClasspath
 androidx.work:work-runtime:2.12.0=releaseRuntimeClasspath
-com.android.billingclient:billing-ktx:9.2.1=releaseRuntimeClasspath
 com.android.billingclient:billing:9.2.1=releaseRuntimeClasspath
 com.google.android.datatransport:transport-api:3.0.0=releaseRuntimeClasspath
 com.google.android.datatransport:transport-backend-cct:3.1.8=releaseRuntimeClasspath

@@ -1,3 +1,9 @@
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+import java.util.HexFormat
+import java.util.zip.ZipFile
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -103,7 +109,7 @@ dependencies {
     implementation(libs.tink.android)
 
     // Google Play Billing Library (Android SDK License Agreement — explicit policy exception)
-    implementation(libs.play.billing.ktx)
+    implementation(libs.play.billing)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.runner)
@@ -123,4 +129,65 @@ tasks.withType<Test>().configureEach {
     val assets = rootProject.layout.projectDirectory.dir("apps/android/app/src/main/assets")
     inputs.files(assets.file("catalog.json"), assets.file("catalog_manifest.json"))
         .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
+// Extract publisher text from the same locked AARs as the release app. Never
+// check third-party attribution text or machine-specific cache paths into Git.
+@CacheableTask
+abstract class CollectEmbeddedNotices : DefaultTask() {
+    @get:InputFiles @get:PathSensitive(PathSensitivity.NONE)
+    abstract val archives: ConfigurableFileCollection
+
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val inventory: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val destination: DirectoryProperty
+
+    @TaskAction
+    fun collect() {
+        val expected = JsonSlurper().parse(inventory.get().asFile) as Map<*, *>
+        val remaining = expected.entries.associateBy {
+            (it.value as Map<*, *>)["archive_sha256"] as String
+        }.toMutableMap()
+        check(remaining.isNotEmpty() && remaining.size == expected.size)
+        val output = destination.dir("notices").get().asFile
+        output.mkdirs()
+        val lines = mutableListOf<String>()
+        val written = mutableSetOf<String>()
+        val digest = MessageDigest.getInstance("SHA-256")
+        fun hash(bytes: ByteArray) = HexFormat.of().formatHex(digest.digest(bytes))
+        for (archive in archives.files) {
+            ZipFile(archive).use { zip ->
+                val entry = zip.getEntry("third_party_licenses.txt") ?: return@use
+                if (entry.size == 0L) return@use
+                val record = checkNotNull(remaining.remove(hash(archive.readBytes()))) {
+                    "Review publisher notices for ${archive.name}"
+                }
+                val bytes = zip.getInputStream(entry).use { it.readBytes() }
+                val id = hash(bytes)
+                check(id == (record.value as Map<*, *>)["notice_sha256"])
+                val name = "$id.txt"
+                if (written.add(name)) output.resolve(name).writeBytes(bytes)
+                lines += "${record.key}\t$name\n"
+            }
+        }
+        check(remaining.isEmpty()) { "Missing reviewed release archives" }
+        output.resolve("index.tsv").writeText(lines.sorted().joinToString(""))
+        output.listFiles()?.filter { it.name != "index.tsv" && it.name !in written }?.forEach {
+            check(it.isFile && it.delete())
+        }
+    }
+}
+
+val collectEmbeddedNotices = tasks.register<CollectEmbeddedNotices>("collectEmbeddedNotices") {
+    inventory.set(rootProject.layout.projectDirectory.file("licenses/embedded-notices.json"))
+    destination.set(layout.buildDirectory.dir("generated/thirdPartyAssets"))
+    archives.from(configurations.named("releaseRuntimeClasspath").map { runtime ->
+        runtime.incoming.artifactView { componentFilter { it is ModuleComponentIdentifier } }.files
+    })
+}
+
+androidComponents.onVariants { variant ->
+    variant.sources.assets?.addGeneratedSourceDirectory(collectEmbeddedNotices, CollectEmbeddedNotices::destination)
 }

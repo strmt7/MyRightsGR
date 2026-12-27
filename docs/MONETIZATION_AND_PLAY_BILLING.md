@@ -10,7 +10,7 @@
 
 The owner pays the [one-time Play Console registration fee](https://support.google.com/googleplay/android-developer/answer/6112435) and accepts [Google Play Billing commissions](https://support.google.com/googleplay/android-developer/answer/112622) on purchases. These are the only approved fees. Do not sign up for metered APIs, paid runners, hosted device farms, paid storage, subscriptions or model royalties. Reassess the cost of Actions before any visibility change. Standard runners for this public repository fall under [GitHub’s public repository terms](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
 
-The app must remain usable without a paid service. Pro uses the price displayed by Play. Check the effective fee schedule and any other applicable obligations before launch. The cost decision does not authorize checkout, registration, publication or approval of third-party distribution terms.
+Read the [component and transaction fee review](../licenses/GOOGLE_SDK_REVIEW.md) for the applicable scope and regional pricing. The app must remain usable without a paid service. Pro uses the price displayed by Play. Check the effective fee schedule and any other applicable obligations before launch. The cost decision does not authorize checkout, registration, publication or approval of third-party distribution terms.
 
 ## Free vs Pro Feature Matrix
 

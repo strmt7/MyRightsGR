@@ -1152,5 +1152,7 @@
   "The directory is out of date or unavailable. You can’t send a draft or calculate deadlines right now.": "Lista instituțiilor nu mai este la zi sau nu este disponibilă. Momentan nu puteți trimite o ciornă sau calcula termene.",
   "Search by topic, law or source": "Căutați după subiect, lege sau sursă",
   "Related guides": "Ghiduri pe această temă",
-  "I can’t confirm which exceptions apply. Check the original source.": "Nu pot confirma ce excepții se aplică. Consultați sursa originală."
+  "I can’t confirm which exceptions apply. Check the original source.": "Nu pot confirma ce excepții se aplică. Consultați sursa originală.",
+  "Libraries in this app": "Bibliotecile folosite de aplicație",
+  "You can read each license in its original language.": "Puteți citi fiecare licență în limba în care a fost redactată."
 }

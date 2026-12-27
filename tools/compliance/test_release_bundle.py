@@ -1,4 +1,5 @@
 """Exercise release checks with synthetic manifests and Android Gradle Plugin metadata."""
+import hashlib
 import unittest
 from xml.etree import ElementTree as ET
 
@@ -34,6 +35,28 @@ class ReleaseBundleTest(unittest.TestCase):
                     check.verify_revision(stale, revision)
         with self.assertRaises(SystemExit):
             check.verify_revision(repository(b"abc"), b"abc")
+
+    def test_publisher_text_and_menu_must_match(self):
+        digest = hashlib.sha256(b"example").hexdigest()
+        records = {name: {"notice_sha256": digest} for name in ("b", "a")}
+        index = f"a\t{digest}.txt\nb\t{digest}.txt\n".encode()
+
+        class Files(dict):
+            namelist = dict.keys
+            read = dict.__getitem__
+
+        data = Files({"index.tsv": index, digest + ".txt": b"example"})
+        self.assertEqual(len(check.verify_notices(data, records, "")), 2)
+        for files in (Files(), Files(data, extra=b""), Files(data, **{"index.tsv": index[:-1]}),
+                      Files(data, **{digest + ".txt": b"incomplete"})):
+            with self.assertRaises(SystemExit):
+                check.verify_notices(files, records, "")
+
+    def test_maps_configuration_requires_review(self):
+        document = manifest(check.PERMISSIONS)
+        ET.SubElement(document.find("application"), "meta-data", {check.ANDROID + "name": "com.google.android.geo.API_KEY"})
+        with self.assertRaises(SystemExit):
+            check.verify_manifest(ET.tostring(document))
 
     def test_exact_permission_inventory(self):
         check.verify_manifest(ET.tostring(manifest(check.PERMISSIONS)))

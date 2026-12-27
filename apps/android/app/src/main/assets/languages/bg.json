@@ -1152,5 +1152,7 @@
   "The directory is out of date or unavailable. You can’t send a draft or calculate deadlines right now.": "Указателят е остарял или не е достъпен. В момента не можете да изпратите чернова или да изчислите срокове.",
   "Search by topic, law or source": "Търсене по тема, закон или източник",
   "Related guides": "Свързани ръководства",
-  "I can’t confirm which exceptions apply. Check the original source.": "Не мога да потвърдя кои изключения важат за вас. Проверете оригиналния източник."
+  "I can’t confirm which exceptions apply. Check the original source.": "Не мога да потвърдя кои изключения важат за вас. Проверете оригиналния източник.",
+  "Libraries in this app": "Библиотеки, използвани в приложението",
+  "You can read each license in its original language.": "Всяка лицензия е на езика, на който е написана."
 }

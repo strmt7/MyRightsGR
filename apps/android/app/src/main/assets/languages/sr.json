@@ -1152,5 +1152,7 @@
   "The directory is out of date or unavailable. You can’t send a draft or calculate deadlines right now.": "Именик је застарео или недоступан. Тренутно не можете да пошаљете нацрт или израчунате рокове.",
   "Search by topic, law or source": "Претрага по теми, закону или извору",
   "Related guides": "Повезани водичи",
-  "I can’t confirm which exceptions apply. Check the original source.": "Не могу да потврдим који изузеци важе за вас. Проверите изворни текст."
+  "I can’t confirm which exceptions apply. Check the original source.": "Не могу да потврдим који изузеци важе за вас. Проверите изворни текст.",
+  "Libraries in this app": "Библиотеке које апликација користи",
+  "You can read each license in its original language.": "Сваку лиценцу можете прочитати на језику на којем је написана."
 }

@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "MyRightsGR-SBOM",
-  "documentNamespace": "https://myrights.gr/spdx/108f9d8d79182eb690eb1b547feb4f35ee1a3eb5f55b28eab4cb64257a7d724b",
+  "documentNamespace": "https://myrights.gr/spdx/6ca25e735a588e4ee6a82211145e2b5805afab9e3fd228352d6da0c1d84b785f",
   "creationInfo": {
-    "created": "2026-12-27T07:03:34Z",
+    "created": "2026-12-27T08:38:12Z",
     "creators": [
       "Tool: myrightsgr-generate-sbom-2.0"
     ],
@@ -2274,24 +2274,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-Module-73344ab55fd52adc",
-      "name": "com.android.billingclient:billing-ktx",
-      "versionInfo": "9.2.1",
-      "filesAnalyzed": false,
-      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/android/billingclient/billing-ktx/9.2.1/",
-      "licenseDeclared": "LicenseRef-Android-SDK-License-Agreement",
-      "licenseConcluded": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "sourceInfo": "POM SHA256 91040c7ffda41888ec60952951763353888e2a2832de5459d1d3cc928bd58745. See runtime-metadata.json for provenance.",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:maven/com.android.billingclient/billing-ktx@9.2.1"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-Module-8c11c543db610136",
       "name": "com.android.billingclient:billing",
       "versionInfo": "9.2.1",
@@ -3475,11 +3457,6 @@
       "spdxElementId": "SPDXRef-App",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Module-72c6bca2caa021e9"
-    },
-    {
-      "spdxElementId": "SPDXRef-App",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Module-73344ab55fd52adc"
     },
     {
       "spdxElementId": "SPDXRef-App",

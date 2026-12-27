@@ -55,6 +55,10 @@ def verify_manifest(document: bytes) -> None:
     require(sdk.get(ANDROID + "targetSdkVersion") == "37", "Target SDK changed")
     require(application.get(ANDROID + "allowBackup") == "false", "Backup must be explicitly disabled")
     require(application.get(ANDROID + "debuggable", "false") == "false", "Debuggable release")
+    for element in application.iter("meta-data"):
+        require(element.get(ANDROID + "name") not in {"com.google.android.geo.API_KEY",
+                                                     "com.google.android.maps.v2.API_KEY"},
+                "Review Google Maps billing before configuring a key")
     permissions = set()
     for item in root:
         if item.tag.startswith("uses-permission"):
@@ -63,6 +67,21 @@ def verify_manifest(document: bytes) -> None:
             require(name in PERMISSIONS, "Review unexpected permission")
             permissions.add(name)
     require(permissions == PERMISSIONS, "Expected release permissions changed")
+
+
+def verify_notices(bundle, records: dict, prefix: str = "base/assets/notices/") -> set[str]:
+    """Bind the on-device document menu and the complete notice bytes to publisher evidence."""
+    index = "".join(f"{coordinate}\t{item['notice_sha256']}.txt\n"
+                    for coordinate, item in sorted(records.items()))
+    paths = {f"{item['notice_sha256']}.txt" for item in records.values()}
+    require(bool(paths), "Publisher notices missing")
+    names = {path.removeprefix(prefix) for path in bundle.namelist() if path.startswith(prefix)}
+    require(names == paths | {"index.tsv"}, "Missing or unexpected publisher notices")
+    require(bundle.read(prefix + "index.tsv") == index.encode(), "Notice menu differs from inventory")
+    for path in paths:
+        require(hashlib.sha256(bundle.read(prefix + path)).hexdigest() == path[:-4],
+                "Publisher notice text changed")
+    return {"notices/" + path for path in names}
 
 
 def main() -> None:
@@ -88,7 +107,8 @@ def main() -> None:
                     for p in (APP / "src/main/assets").rglob("*") if p.is_file()}
         packaged = {name.removeprefix("base/assets/") for name in names
                     if name.startswith("base/assets/") and not name.endswith("/")}
-        require(packaged == expected, "Review missing or unexpected release assets")
+        notices = verify_notices(bundle, json.loads((ROOT / "licenses/embedded-notices.json").read_bytes()))
+        require(packaged == expected | notices, "Review missing or unexpected release assets")
         for filename in sorted(expected):
             data = bundle.read("base/assets/" + filename)
             require(data == (APP / "src/main/assets" / filename).read_bytes(), "Asset differs: " + filename)

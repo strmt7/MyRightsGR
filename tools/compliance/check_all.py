@@ -134,6 +134,23 @@ def check_license_policy() -> list[str]:
               if metadata["declared"] == "LicenseRef-Android-SDK-License-Agreement"}
     if actual != expected:
         issues.append("[sdk_inventory] Review changed Android SDK terms and versions")
+    notices = json.loads((POLICY_PATH.parent / "embedded-notices.json").read_bytes())
+    if not actual.issubset(notices) or not notices.keys() <= inventory.keys():
+        issues.append("[sdk_notices] Missing or stale publisher attribution")
+    for record in notices.values():
+        if set(record) != {"archive_sha256", "notice_sha256"} or not all(
+                re.fullmatch(r"[a-f0-9]{64}", digest) for digest in record.values()):
+            issues.append("[sdk_notices] Invalid publisher evidence")
+    if len(expected) != len(policy["explicit_platform_exceptions"]):
+        issues.append("[sdk_inventory] Duplicate or unrecognised platform exception")
+    for coord in inventory:
+        if coord.startswith(("com.google.android.libraries.places:", "com.google.maps:", "com.google.maps.android:",
+                             "com.google.android.gms:play-services-maps:")):
+            issues.append("[fee_policy] Paid location service requires review")
+    for path in (ROOT / "apps/android/app/src/main/java").rglob("*.kt"):
+        if re.search(r"com\.google\.android\.(?:gms\.(?:location|maps)|libraries\.places)\.",
+                     path.read_text(encoding="utf-8")):
+            issues.append("[fee_policy] Unexpected location service use")
     for metadata in inventory.values():
         if metadata["declared"] not in {*policy["allowlist_spdx"], "LicenseRef-Android-SDK-License-Agreement"}:
             issues.append("[license] Unapproved runtime license")

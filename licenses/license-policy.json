@@ -1,5 +1,5 @@
 {
-  "policy_version": "1.0.0",
+  "policy_version": "1.1.0",
   "owner_license": "Proprietary-All-Rights-Reserved",
   "allowlist_spdx": [
     "MIT",
@@ -13,53 +13,52 @@
   ],
   "explicit_platform_exceptions": [
     {
-      "artifact": "com.android.billingclient:billing-ktx",
-      "version": "9.2.1",
-      "license": "Android-SDK-License-Agreement",
-      "justification": "Mandatory official SDK for Google Play Store in-app purchases in commercial proprietary Android apps; does not require disclosing proprietary source code.",
-      "approved_by": "pending_owner_legal_review"
-    },
-    {
       "artifact": "com.android.billingclient:billing",
       "version": "9.2.1",
       "license": "Android-SDK-License-Agreement",
-      "justification": "Transitive artifact of billing-ktx.",
-      "approved_by": "pending_owner_legal_review"
+      "justification": "Direct client for the non-consumable Pro purchase, ownership checks and acknowledgement.",
+      "commercial_review": "reviewed_for_play_billing_only",
+      "distribution_review": "owner_acceptance_pending"
     },
     {
       "artifact": "com.google.android.gms:play-services-base",
       "version": "18.5.0",
       "license": "Android-SDK-License-Agreement",
-      "justification": "Transitive Google Play Billing dependency. No separate paid service is authorized.",
-      "approved_by": "pending_owner_legal_review"
+      "justification": "Common Google Play client facilities required by Billing.",
+      "commercial_review": "reviewed_for_play_billing_only",
+      "distribution_review": "owner_acceptance_pending"
     },
     {
       "artifact": "com.google.android.gms:play-services-basement",
       "version": "18.9.0",
       "license": "Android-SDK-License-Agreement",
-      "justification": "Transitive Google Play Billing dependency. No separate paid service is authorized.",
-      "approved_by": "pending_owner_legal_review"
+      "justification": "Shared Play services infrastructure required by Billing and its dependencies.",
+      "commercial_review": "reviewed_for_play_billing_only",
+      "distribution_review": "owner_acceptance_pending"
     },
     {
       "artifact": "com.google.android.gms:play-services-location",
       "version": "19.0.0",
       "license": "Android-SDK-License-Agreement",
-      "justification": "Transitive Google Play Billing dependency. No separate paid service is authorized.",
-      "approved_by": "pending_owner_legal_review"
+      "justification": "Required by Billing. App code does not request location or use a location API.",
+      "commercial_review": "reviewed_for_play_billing_only",
+      "distribution_review": "owner_acceptance_pending"
     },
     {
       "artifact": "com.google.android.gms:play-services-places-placereport",
       "version": "17.0.0",
       "license": "Android-SDK-License-Agreement",
-      "justification": "Transitive Google Play Billing dependency. No separate paid service is authorized.",
-      "approved_by": "pending_owner_legal_review"
+      "justification": "Dependency of play-services-location. No Places SDK, Maps project or Places request.",
+      "commercial_review": "reviewed_for_play_billing_only",
+      "distribution_review": "owner_acceptance_pending"
     },
     {
       "artifact": "com.google.android.gms:play-services-tasks",
       "version": "18.2.0",
       "license": "Android-SDK-License-Agreement",
-      "justification": "Transitive Google Play Billing dependency. No separate paid service is authorized.",
-      "approved_by": "pending_owner_legal_review"
+      "justification": "Task support required by Billing and Google Play services.",
+      "commercial_review": "reviewed_for_play_billing_only",
+      "distribution_review": "owner_acceptance_pending"
     }
   ],
   "denylist_patterns": [
