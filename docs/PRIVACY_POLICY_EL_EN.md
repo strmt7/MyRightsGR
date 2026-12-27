@@ -34,11 +34,18 @@
 - Εσείς επιλέγετε αν θα ανοίξετε έναν σύνδεσμο ή θα καλέσετε έναν αριθμό. Αν επιβεβαιώσετε ότι θέλετε να ανοίξει ένα προσχέδιο email, η εφαρμογή αλληλογραφίας λαμβάνει το κείμενο και τη διεύθυνση του παραλήπτη. Το άνοιγμα δεν σημαίνει ότι το μήνυμα έχει σταλεί. Ισχύουν οι όροι της άλλης εφαρμογής.
 - Τα στιγμιότυπα οθόνης, το πρόχειρο και τα αρχεία που εξάγετε μπορεί να περιέχουν προσωπικά στοιχεία. Η αναφορά προβλήματος αποθηκεύεται ως αρχείο κειμένου στο σημείο που θα επιλέξετε. Προαιρετικά περιλαμβάνει εκδόσεις λογισμικού, γλώσσα, διαστάσεις παραθύρου και κλίμακα γραμματοσειράς. Δεν αποστέλλεται αυτόματα. Ελέγξτε το κείμενο ακόμη κι αν έχουν καλυφθεί αριθμοί ή διευθύνσεις email. Η εφαρμογή δεν κρυπτογραφεί τα αρχεία αναφοράς, PDF ή ZIP. Αν επιλέξετε υπηρεσία αποθήκευσης στο διαδίκτυο, ισχύουν οι όροι της.
 
+### Γιατί χρησιμοποιούνται τα στοιχεία και ποια δικαιώματα έχετε
+
+Όταν ζητάτε να τηρήσετε φάκελο ή να χρησιμοποιήσετε λειτουργία που αγοράσατε, η εφαρμογή χρειάζεται τα στοιχεία που επιλέγετε να αποθηκεύσετε ή την επιβεβαίωση της αγοράς αντίστοιχα. Η προτεινόμενη βάση για την απολύτως αναγκαία επεξεργασία από τον εκδότη είναι η εκτέλεση της σύμβασης (άρθρο 6 παρ. 1 στοιχ. β΄ ΓΚΠΔ). Για την προαιρετική κοινοποίηση διαγνωστικών στοιχείων, όπου προσφέρεται, η βάση είναι η συγκατάθεσή σας (στοιχ. α΄). Μπορείτε να την ανακαλέσετε χωρίς να χάσετε την πρόσβαση στις άλλες λειτουργίες. Η ανάκληση δεν επηρεάζει τη νομιμότητα της επεξεργασίας που έγινε προηγουμένως. Η εφαρμογή δεν αποφασίζει αν δικαιούστε παροχή ή αποζημίωση.
+
+Η αναζήτηση δεν απαιτεί πραγματικά στοιχεία ταυτότητας. Χρησιμοποιήστε περιγραφή χωρίς ονόματα, στοιχεία υγείας ή πληροφορίες για ποινικές υποθέσεις. Αν δεν αποθηκεύσετε φάκελο, μπορείτε και πάλι να διαβάσετε τους οδηγούς. Αν δεν επιβεβαιωθεί η αγορά, δεν μπορούμε να ενεργοποιήσουμε το Pro.
+
+Μπορείτε να επικοινωνήσετε με τον υπεύθυνο επεξεργασίας για πρόσβαση, διόρθωση, διαγραφή, περιορισμό, φορητότητα ή εναντίωση, ανάλογα με τη νομική βάση και τις προϋποθέσεις που ισχύουν. Αρκεί μια σύντομη περιγραφή του αιτήματος. Μην επισυνάπτετε τον φάκελό σας. Ο εκδότης δεν έχει απομακρυσμένη πρόσβαση στα τοπικά αρχεία. Μπορείτε επίσης να απευθυνθείτε στην [Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα](https://www.dpa.gr/el/polites/katagelia_stin_arxi).
+
 ### Πώς διαχειρίζεστε τα δεδομένα σας
 Στις Ρυθμίσεις μπορείτε να κρατήσετε αντίγραφο ή να διαγράψετε τα δεδομένα σας.
 - **Εξαγωγή:** Δημιουργία κρυπτογραφημένου αντιγράφου ασφαλείας (Pro).
 - Η διαγραφή αφαιρεί τους φακέλους και τα συνημμένα τους και ακυρώνει τις υπενθυμίσεις. Οι αγορές στο Google Play και όσα αρχεία έχετε αποθηκεύσει χωριστά παραμένουν.
-- **Δικαίωμα καταγγελίας:** Μπορείτε να απευθυνθείτε στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (`https://www.dpa.gr/`).
 
 ---
 
@@ -70,9 +77,17 @@ The standard preview sends no Firebase reports. In a version that offers crash r
 - You decide when to open a website or dial a number. When you confirm an eligible email handoff, your mail app receives the recipient and draft. Opening the draft does not confirm delivery. The other app’s terms apply.
 - Screenshots, clipboard content and exports may contain private information. A problem report is a text file saved where you choose. You can include software versions, language, window dimensions and font scale. The app does not send the report automatically. Check the preview even if some numbers and email addresses have been masked. The app does not encrypt report files or PDF and ZIP exports. If you choose a cloud provider, that provider’s terms apply.
 
+### Why information is used and what you can request
+
+If you choose to keep a case, the app needs the details you decide to save. To unlock Pro, the app needs confirmation of your purchase. The proposed basis for any processing by the publisher strictly necessary to deliver these requests is performance of the contract (GDPR Article 6(1)(b)). Where optional diagnostic sharing is offered, the basis is your consent (Article 6(1)(a)). You can withdraw consent without losing other features. Withdrawal does not affect the lawfulness of processing before withdrawal. The app makes no decision about your entitlement to a benefit or compensation.
+
+You can search without identifying yourself. Leave out names, health details and information about criminal proceedings. You can read guides without saving a case. Without purchase confirmation we cannot activate Pro.
+
+You can contact the controller to ask about access, correction, erasure, restriction, portability or objection, subject to the applicable legal basis and conditions. Start with a brief description of your request. Please leave out your case file. The publisher has no remote access to files stored only on your phone. You can also [raise a concern with the Hellenic Data Protection Authority](https://www.dpa.gr/el/polites/katagelia_stin_arxi).
+
 ### Your choices
 
-In Settings you can export an encrypted backup with Pro or erase saved cases and attachments. Erasure cancels reminders. It leaves separate exports and your Play purchase history intact. You may contact the [Hellenic Data Protection Authority](https://www.dpa.gr/) about your data.
+In Settings you can export an encrypted backup with Pro or erase saved cases and attachments. Erasure cancels reminders. It leaves separate exports and your Play purchase history intact.
 
 ## Φορητά αντίγραφα ασφαλείας / Portable backups
 

@@ -77,7 +77,15 @@ internal object CatalogVerifier {
         require(catalog.procedures.all { p ->
             catalog.authorityById(p.authorityId) != null && p.sourceIds.isNotEmpty() &&
                 p.sourceIds.all { catalog.sourceById(it) != null } &&
-                (p.templateId?.let { catalog.templateById(it) != null } ?: true)
+                p.readingSourceId in p.sourceIds &&
+                (p.nextStepEl.isNullOrBlank() == p.nextStepEn.isNullOrBlank()) &&
+                (!p.nextStepEn.isNullOrBlank() || p.deadlineRule != null) &&
+                (p.deadlineRule?.let { it.sourceIds.isNotEmpty() && p.sourceIds.containsAll(it.sourceIds) } ?: true) &&
+                (p.templateId?.let { id ->
+                    catalog.templates.singleOrNull { it.id == id }?.sourceIds?.let {
+                        it.isNotEmpty() && p.sourceIds.containsAll(it)
+                    } == true
+                } ?: true)
         })
         return catalog
     }

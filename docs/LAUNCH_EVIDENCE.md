@@ -4,6 +4,8 @@ The current build is a preview. A successful CI run verifies the build, selected
 
 ## Review the exact draft
 
+See the [guide and consumer review](GUIDE_REVIEW.md) for what changed, the legal references and the checks still needed.
+
 Run `python tools/catalog_build/review_reader.py --out <new-local-file.html>` on main. The reader uses committed data only and refuses to replace an existing file. It links procedures to their evidence, institutions and templates, includes every graph connection and shows each record in full. Compare the language panels, particularly warnings, eligibility, exclusions, dates and terms in draft letters. An official link opens a separate site on request. The reader itself makes no requests.
 
 Record decisions privately against the revision and catalog digest shown in the reader. A qualified Greek reviewer must check each procedure, cited source and template, including the correct destination and legal effect. For each deadline confirm the trigger, exceptions, suspensions, unit and counting method. Month and year intervals are preserved as such. The app deliberately leaves them uncalculated. Check the original [1994 publication](https://api.et.gr/apiFEK/1/1994/191/pdf) against later amendments, including the [2022 law](https://api.et.gr/apiLAW/1/2022/4967/pdf) and [online withdrawal amendment](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=63). No single publication is a current consolidation. Recheck the [postal regulator's complaint process](https://www.eett.gr/katanalotes/tachydromikes-ypiresies/diacheirisi-kataggelion/) before relying on any time limit.

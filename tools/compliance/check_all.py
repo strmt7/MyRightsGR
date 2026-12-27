@@ -262,25 +262,44 @@ def check_languages() -> list[str]:
             for part in value:
                 collect(part)
 
-    collect(json.loads((assets / "catalog.json").read_text(encoding="utf-8")))
+    catalog = json.loads((assets / "catalog.json").read_text(encoding="utf-8"))
+    collect(catalog)
     for path in (main / "java").rglob("*.kt"):
         for literal in re.findall(r'\btr\(("(?:[^"\\]|\\.)*")', path.read_text(encoding="utf-8")):
             required.add(json.loads(literal))
 
+    def android_copy(path):
+        result = {}
+        if path.exists():
+            for node in ElementTree.parse(path).findall("string"):
+                key = node.attrib["name"]
+                value = "".join(node.itertext()).strip()
+                if not value or key in result:
+                    issues.append(f"{path.parent.name}/{path.name}: empty or duplicate string {key}")
+                result[key] = value
+        return result
+
+    def markers(value):
+        placeholders = re.findall(r"%(?:\d+\$)?[sdf]|(?<!\w)\d+(?!\w)", value)
+        services = set(re.findall(r"\b(?:Google Play|Crashlytics|Firebase)\b", value))
+        return sorted(placeholders), services
+
     for base in (main / "res/values").glob("*.xml"):
-        names = {node.attrib["name"] for node in ElementTree.parse(base).findall("string")}
+        names = android_copy(base)
         if not names:
             continue
         for lang in ("el", "en", *languages):
             resource = main / "res" / ("values-" + lang) / base.name
-            found = {node.attrib["name"] for node in ElementTree.parse(resource).findall("string")
-                     if node.text and node.text.strip()} if resource.exists() else set()
-            if found != names:
+            found = android_copy(resource)
+            for key in found.keys() & names.keys():
+                if markers(names[key]) != markers(found[key]):
+                    issues.append(f"{lang}/{base.name}: verify placeholders, service names or numbers in {key}")
+            if found.keys() != names.keys():
                 issues.append(f"{lang}/{base.name}: mismatched Android string resources")
 
     # Preserve the names people need to recognise on official forms and sites.
     identifiers = re.compile(
-        r"(?<![\w.])(?:[\w-]+\.)+gr\b|\b(?:EETT|AADE|EFET|TAXISnet|HCAA|RAAEY|HOBIS|MyRAE|"
+        r"(?<![\w.])(?:[\w-]+\.)+gr\b|\b(?:EETT|AADE|EFET|TAXISnet|HCAA|RAAEY|HOBIS|MyRAE|MyRAAEY|"
         r"MyCoast|MyStreet|e-EFKA|SOLVIT|HEDNO|EYDAP|EYATH|TDE|DEYA|Google Play|ADAE|ESY|"
         r"DED|ECC|HLI|EOF|NTA)\b"
     )
@@ -295,6 +314,33 @@ def check_languages() -> list[str]:
 
     copies = {lang: json.loads((assets / "languages" / f"{lang}.json").read_text(encoding="utf-8"),
                                object_pairs_hook=unique) for lang in languages}
+    # A missing negative can reverse a privacy instruction while preserving every token.
+    # Require deliberate re-review if either warning changes in any supported language.
+    privacy_clauses = {
+        ("proc_debt_third", "summary"): (
+            "Μην καταχωρίσετε προσωπικά του στοιχεία.", "Leave out their personal details.",
+            "Mos përfshini të dhënat personale të atij personi.", "Nu includeți datele personale ale destinatarului.",
+            "Не включвайте личните данни на получателя.", "Не наводите личне податке те особе.",
+            "Bilgileri alan kişinin kişisel bilgilerini yazmayın.",
+        ),
+        ("proc_health_complaint", "exclusions"): (
+            "Μη γράφετε ιατρικά στοιχεία στην εφαρμογή.", "Keep medical details out of the app.",
+            "Mos shkruani të dhëna mjekësore në aplikacion.", "Nu introduceți date medicale în aplicație.",
+            "Не въвеждайте медицински данни в приложението.", "Не уносите медицинске податке у апликацију.",
+            "Uygulamaya sağlık bilgilerinizi yazmayın.",
+        ),
+    }
+    procedures = {p["id"]: p for p in catalog["procedures"]}
+    for (pid, field), clauses in privacy_clauses.items():
+        targets = [pid] if field == "summary" else [p for p in procedures if p.startswith("proc_health_")]
+        for target in targets:
+            p = procedures[target]
+            for lang, phrase in zip(("el", "en", *languages), clauses, strict=True):
+                value = p[field + ("_el" if lang == "el" else "_en")]
+                values = [value] if isinstance(value, str) else value
+                rendered = [copies[lang].get(v, "") if lang in copies else v for v in values]
+                if not any(phrase in v for v in rendered):
+                    issues.append(f"{lang}/{target}: recheck the privacy instruction before changing its wording")
     required.update(key for table in copies.values() for key in table)
     for lang, table in copies.items():
         for key in sorted(required):

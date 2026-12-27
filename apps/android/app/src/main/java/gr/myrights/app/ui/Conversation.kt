@@ -28,6 +28,22 @@ import kotlinx.coroutines.launch
 
 internal enum class Request { Topic, Evidence, Source, Deadline, Next, Limits, Urgent }
 
+internal fun guideReply(choice: gr.myrights.domain.ProcedureRecord, catalog: CatalogPackage, greek: Boolean, request: Request): String = when (request) {
+    Request.Next -> readingAdvice(choice, catalog, greek, timing = false)
+        ?: readingAdvice(choice, catalog, greek, timing = true)
+        ?: if (greek) "Ελέγξτε την επίσημη πηγή πριν προχωρήσετε." else tr("Check the official source before acting.")
+    Request.Deadline -> readingAdvice(choice, catalog, greek, timing = true)?.let {
+        it + "\n\n" + if (greek) "Οι χρόνοι είναι γενικοί. Επιβεβαιώστε την προθεσμία της υπόθεσής σας με την αρμόδια υπηρεσία."
+        else tr("These are general rules. Confirm the deadline for your case with the relevant office.")
+    } ?: if (greek) "Δεν μπορώ να επιβεβαιώσω προθεσμία για την υπόθεσή σας. Ελέγξτε την πηγή πριν περιμένετε απάντηση." else tr("I can’t confirm a deadline for your case. Check the source before waiting for a reply.")
+    Request.Evidence -> (if (greek) choice.evidenceChecklistEl else choice.evidenceChecklistEn.map { tr(it) }).joinToString("\n") { "• $it" }
+    Request.Limits -> (if (greek) choice.exclusionsEl else choice.exclusionsEn.map { tr(it) }).joinToString("\n")
+        .ifBlank { if (greek) "Δεν μπορώ να επιβεβαιώσω ποιες εξαιρέσεις ισχύουν για εσάς. Δείτε την αρχική πηγή."
+            else tr("I can’t confirm which exceptions apply. Check the original source.") }
+    Request.Source -> ""
+    else -> if (greek) choice.summaryEl else tr(choice.summaryEn)
+}
+
 internal fun requestFor(raw: String): Request {
     if (EmergencyDetector.isEmergency(raw)) return Request.Urgent
     val tokens = GreekTextNormalizer.normalize(raw).split(' ')
@@ -119,13 +135,7 @@ internal fun ConversationPage(
         chat.urgent = intent == Request.Urgent
         if (chat.urgent) return
         val found = suggestions(message, retriever, catalog, engine, labels, language)
-        val activeReply = choice?.let { p ->
-            when (chat.request) {
-                Request.Evidence -> (if (greek) p.evidenceChecklistEl else p.evidenceChecklistEn.map { tr(it) }).joinToString("\n")
-                Request.Next, Request.Topic -> if (greek) p.summaryEl else tr(p.summaryEn)
-                else -> null
-            }
-        }
+        val activeReply = choice?.let { guideReply(it, catalog, greek, chat.request) }?.takeIf { it.isNotBlank() }
         if (activeReply != null && ready) {
             chat.turns.removeAt(chat.turns.lastIndex)
             chat.add(activeReply, id = choice.id)
@@ -230,15 +240,7 @@ internal fun ConversationPage(
                         }
                         ready && choice != null -> {
                             Text(if (greek) choice.titleEl else tr(choice.titleEn), style = fonts.titleMedium)
-                            val reply = when (chat.request) {
-                                Request.Deadline -> if (greek) "Δεν μπορώ να επιβεβαιώσω προθεσμία για την υπόθεσή σας. Ελέγξτε την πηγή πριν περιμένετε απάντηση." else tr("I can’t confirm a deadline for your case. Check the source before waiting for a reply.")
-                                Request.Evidence -> (if (greek) choice.evidenceChecklistEl else choice.evidenceChecklistEn.map { tr(it) }).joinToString("\n") { "• $it" }
-                                Request.Limits -> (if (greek) choice.exclusionsEl else choice.exclusionsEn.map { tr(it) }).joinToString("\n")
-                                    .ifBlank { if (greek) "Δεν μπορώ να επιβεβαιώσω ποιες εξαιρέσεις ισχύουν για εσάς. Δείτε την αρχική πηγή."
-                                        else tr("I can’t confirm which exceptions apply. Check the original source.") }
-                                Request.Source -> ""
-                                else -> if (greek) choice.summaryEl else tr(choice.summaryEn)
-                            }
+                            val reply = guideReply(choice, catalog, greek, chat.request)
                             if (reply.isNotBlank()) Text(reply)
                             if (matches.size > 1) Text(if (greek) "Υπάρχουν κι άλλες επιλογές στον οδηγό." else tr("You’ll find more options in the guide."))
                             Text(stringResource(R.string.unreviewed), style = fonts.bodySmall, color = colors.tertiary)

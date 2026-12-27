@@ -32,11 +32,14 @@
     },
     "lawyer_recommended": false,
     "template_id": null,
-    "source_ids": ["src_emergency_112"],
-    "version": "1.0.0",
+    "source_ids": ["src_emergency_112", "src_emergency_numbers"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-06-24"
+    "next_review": "2027-06-24",
+    "next_step_el": "Πείτε πού βρίσκεστε, τι συνέβη, πότε και αν υπάρχουν τραυματίες. Αν δεν μπορείτε να μιλήσετε, στείλτε SMS στο 112.",
+    "next_step_en": "Give your location, what happened, when and whether anyone is hurt. If you can’t speak, text 112.",
+    "reading_source_id": "src_emergency_112"
   },
   {
     "id": "proc_consumer_merchant_step1",
@@ -74,11 +77,14 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_merchant_step1",
-    "source_ids": ["src_law_2251_1994", "src_synigoros_katanaloti"],
-    "version": "1.0.0",
+    "source_ids": ["src_law_2251_1994", "src_synigoros_katanaloti", "src_ecc_scope"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Αν δεν βρεθεί λύση, ελέγξτε σε ποια χώρα έχει έδρα η επιχείρηση. Για την Ελλάδα δείτε τον Συνήγορο του Καταναλωτή. Για διασυνοριακή αγορά δείτε αν μπορεί να βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή.",
+    "next_step_en": "If you reach an impasse, check where the business is based. For Greece, see the Consumer Ombudsman. For a cross-border purchase, check whether the European Consumer Centre can help.",
+    "reading_source_id": "src_synigoros_katanaloti"
   },
   {
     "id": "proc_consumer_withdrawal_14d",
@@ -99,12 +105,12 @@
       { "fact_key": "event_date", "op": "exists", "value": true, "critical": true }
     ],
     "exclusions_el": [
-      "Εξαιρέσεις μπορεί να ισχύουν για ευπαθή προϊόντα, είδη υγιεινής που αποσφραγίσατε, είδη που φτιάχτηκαν ειδικά για εσάς ή υπηρεσίες που ολοκληρώθηκαν.",
-      "Για ψηφιακό περιεχόμενο χωρίς υλικό μέσο, όπως μια εφαρμογή, δείτε τι αποδεχτήκατε πριν αρχίσει η παροχή. Ελέγξτε αν δώσατε ρητή συγκατάθεση για άμεση έναρξη και αν αναγνωρίσατε ότι έτσι χάνετε το δικαίωμα υπαναχώρησης (άρθρο 16 στοιχείο ιγ΄ της Οδηγίας 2011/83/ΕΕ)."
+      "Ελέγξτε αν το προϊόν αλλοιώνεται γρήγορα, φτιάχτηκε στα μέτρα σας ή δεν επιστρέφεται για λόγους υγιεινής μετά την αποσφράγιση. Για ολοκληρωμένη υπηρεσία με χρέωση, δείτε αν συναινέσατε ρητά εκ των προτέρων και αναγνωρίσατε ότι με την ολοκλήρωσή της χάνετε το δικαίωμα υπαναχώρησης.",
+      "Για ψηφιακό περιεχόμενο που αγοράσατε χωρίς υλικό μέσο, ελέγξτε αν άρχισε η παροχή. Χρειάζεται να είχατε συναινέσει ρητά να αρχίσει νωρίτερα, να είχατε αποδεχτεί ότι χάνετε το δικαίωμα υπαναχώρησης και να σας έχει δοθεί επιβεβαίωση που μπορείτε να αποθηκεύσετε."
     ],
     "exclusions_en": [
-      "Exceptions can apply to perishable goods, hygiene products you’ve unsealed, items made to your specifications and services already completed.",
-      "For digital content supplied without a physical copy, check whether you expressly agreed in advance to immediate access and acknowledged that you would lose the right to withdraw. See Article 16(m) of Directive 2011/83/EU."
+      "Check for perishable goods, custom orders or sealed items that can’t be returned for hygiene reasons once opened. For a fully delivered paid service, check whether you expressly agreed in advance and acknowledged you’d lose the right to withdraw on completion.",
+      "For a paid download, check that supply actually began. The trader must also have obtained your express consent to start early and your acknowledgement that you’d lose the right to withdraw, and given you confirmation you can keep."
     ],
     "warnings_el": ["Πριν στείλετε το προϊόν πίσω, βεβαιωθείτε ότι δεν ανήκει στις εξαιρέσεις που προβλέπει ο νόμος."],
     "warnings_en": ["Check the exceptions before you send the item back."],
@@ -112,13 +118,18 @@
     "evidence_checklist_en": ["Delivery date", "Order number or receipt", "Written notice that you’re withdrawing from the purchase", "Proof of return postage"],
     "deadline_rule": {
       "trigger_event": "delivery_date",
-      "amount": 14,
+      "amount": null,
       "unit": "calendar_days",
       "is_verified": false,
       "suspends_other_deadlines": false,
-      "note_el": "14 ημερολογιακές ημέρες από την παραλαβή του αγαθού (ή τη σύναψη για υπηρεσίες).",
-      "note_en": "14 calendar days from delivery of goods (or contract conclusion for services).",
-      "source_ids": ["src_law_2251_1994", "src_eu_2011_83"]
+      "note_el": "Συνήθως έχετε 14 ημερολογιακές ημέρες από την παραλαβή του προϊόντος ή τη σύναψη της σύμβασης υπηρεσιών. Για απρογραμμάτιστη επίσκεψη πωλητή στο σπίτι ή εκδρομή που οργανώνει για πωλήσεις, η προθεσμία είναι 30 ημέρες. Ελέγξτε τυχόν εξαιρέσεις.",
+      "note_en": "You usually have 14 calendar days from receiving the goods or agreeing to the service contract. For an unsolicited sales visit at home or a sales trip organised by the trader, the period is 30 days. Check the exceptions.",
+      "source_ids": [
+        "src_law_2251_1994",
+        "src_eu_2011_83",
+        "src_law_4933_2022",
+        "src_law_5317_2026"
+      ]
     },
     "channel": {
       "channel_type": "email_handoff",
@@ -132,11 +143,14 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_withdrawal_14d",
-    "source_ids": ["src_law_2251_1994", "src_eu_2011_83", "src_law_5317_2026"],
-    "version": "1.0.0",
+    "source_ids": ["src_law_2251_1994", "src_eu_2011_83", "src_law_5317_2026", "src_law_4933_2022"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Δηλώστε ξεκάθαρα στον πωλητή ότι υπαναχωρείτε. Αν επιστρέψετε δέμα, κρατήστε και την απόδειξη αποστολής με τον αριθμό παρακολούθησης.",
+    "next_step_en": "Tell the seller clearly that you’re withdrawing. If you send a parcel back, keep the shipping receipt and tracking number too.",
+    "reading_source_id": "src_law_4933_2022"
   },
   {
     "id": "proc_consumer_warranty_2y",
@@ -146,8 +160,8 @@
     "territorial_scope": "GR_EU",
     "title_el": "Ελαττωματικό προϊόν και νόμιμη εγγύηση",
     "title_en": "Faulty goods and your legal guarantee",
-    "summary_el": "Εξηγήστε στον πωλητή τι ελάττωμα έχει το προϊόν ή σε τι διαφέρει από αυτό που συμφωνήσατε. Ζητήστε του να σας προτείνει γραπτώς μια λύση.",
-    "summary_en": "Tell the seller what’s wrong with the item or how it differs from what you agreed to buy. Ask for a written response explaining how they can put it right.",
+    "summary_el": "Εξηγήστε στον πωλητή τι πρόβλημα έχει το προϊόν ή σε τι διαφέρει από αυτό που παραγγείλατε. Ζητήστε γραπτώς επισκευή ή αντικατάσταση και κρατήστε την απάντηση.",
+    "summary_en": "Tell the seller what’s wrong or how the item differs from your order. Ask in writing for a repair or replacement and keep the reply.",
     "keywords": ["ελαττωματικο", "χαλασε", "εγγυηση", "2 χρονια", "επισκευη", "αντικατασταση", "warranty", "defective", "broken", "repair", "replacement", "guarantee", "elattomatiko", "eggyisi", "xalase"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "consumer", "critical": true },
@@ -158,19 +172,23 @@
     ],
     "exclusions_el": ["Η νόμιμη εγγύηση δεν καλύπτει ζημιές από κακή χρήση ή φυσιολογική φθορά.", "Για τη νόμιμη εγγύηση απευθυνθείτε στον πωλητή, ανεξάρτητα από τυχόν εμπορική εγγύηση του κατασκευαστή."],
     "exclusions_en": ["The guarantee doesn’t cover misuse or normal wear and tear.", "The seller is responsible for the legal guarantee, regardless of any separate commercial warranty."],
-    "warnings_el": ["Αν το προϊόν ήταν μεταχειρισμένο, ελέγξτε τους όρους της αγοράς και τι προβλέπει ο νόμος για την περίπτωσή σας."],
-    "warnings_en": ["For second-hand goods, check the terms of sale and the rules that apply to used items."],
+    "warnings_el": ["Αν το προϊόν ήταν μεταχειρισμένο, ελέγξτε τους όρους της αγοράς και τι προβλέπει ο νόμος για την περίπτωσή σας.", "Αν το πρόβλημα φάνηκε μέσα σε 30 ημέρες από την παράδοση, ειδοποιήστε τον πωλητή χωρίς υπαίτια καθυστέρηση. Εξετάστε αν μπορείτε να ζητήσετε μείωση του τιμήματος ή, αν το πρόβλημα είναι ουσιώδες, να υπαναχωρήσετε."],
+    "warnings_en": ["For second-hand goods, check the terms of sale and the rules that apply to used items.", "If the fault appeared within 30 days of delivery, notify the seller without undue delay. Check whether you can reduce the price or, for a substantial fault, withdraw from the contract."],
     "evidence_checklist_el": ["Απόδειξη αγοράς ή τιμολόγιο", "Φωτογραφίες ή βίντεο που δείχνουν το ελάττωμα", "Ιστορικό συντήρησης και επισκευών", "Αλληλογραφία με τον πωλητή"],
     "evidence_checklist_en": ["Receipt or invoice", "Photos or video showing the fault", "Service and repair records", "Messages exchanged with the seller"],
     "deadline_rule": {
       "trigger_event": "delivery_date",
-      "amount": 2,
+      "amount": null,
       "unit": "calendar_years",
       "is_verified": false,
       "suspends_other_deadlines": false,
-      "note_el": "Τουλάχιστον 2 έτη νόμιμη εγγύηση από την παράδοση (Ν. 4967/2022 / Οδηγία 2019/771).",
-      "note_en": "Minimum 2-year legal guarantee from delivery (Law 4967/2022 / Directive 2019/771).",
-      "source_ids": ["src_law_4967_2022", "src_law_2251_1994"]
+      "note_el": "Για κινητά πράγματα, η παραγραφή είναι κατά κανόνα 2 έτη από την παράδοση. Σε καταναλωτικές πωλήσεις από 31 Ιουλίου 2026, αν επιλέχθηκε επισκευή για να διορθωθεί το πρόβλημα, η παραγραφή είναι 3 έτη. Δεν ξεκινά νέα τριετία με την επισκευή.",
+      "note_en": "For goods, the usual limitation period is 2 years from delivery. For consumer sales agreed on or after 31 July 2026, it’s 3 years if repair was chosen as the remedy. The repair doesn’t start a new three-year period.",
+      "source_ids": [
+        "src_law_4967_2022",
+        "src_law_2251_1994",
+        "src_repair_5317_2026"
+      ]
     },
     "channel": {
       "channel_type": "email_handoff",
@@ -184,11 +202,14 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_defect_warranty",
-    "source_ids": ["src_law_4967_2022", "src_law_2251_1994"],
-    "version": "1.0.0",
+    "source_ids": ["src_law_4967_2022", "src_law_2251_1994", "src_repair_5317_2026", "src_synigoros_katanaloti", "src_ecc_scope"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Αν δεν βρεθεί λύση, ελέγξτε σε ποια χώρα έχει έδρα η επιχείρηση. Για την Ελλάδα δείτε τον Συνήγορο του Καταναλωτή. Για διασυνοριακή αγορά δείτε αν μπορεί να βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή.",
+    "next_step_en": "If you reach an impasse, check where the business is based. For Greece, see the Consumer Ombudsman. For a cross-border purchase, check whether the European Consumer Centre can help.",
+    "reading_source_id": "src_repair_5317_2026"
   },
   {
     "id": "proc_consumer_digital_content",
@@ -226,11 +247,14 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_digital_content",
-    "source_ids": ["src_law_4967_2022"],
-    "version": "1.0.0",
+    "source_ids": ["src_law_4967_2022", "src_synigoros_katanaloti", "src_ecc_scope"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Αν δεν βρεθεί λύση, ελέγξτε σε ποια χώρα έχει έδρα η επιχείρηση. Για την Ελλάδα δείτε τον Συνήγορο του Καταναλωτή. Για διασυνοριακή αγορά δείτε αν μπορεί να βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή.",
+    "next_step_en": "If you reach an impasse, check where the business is based. For Greece, see the Consumer Ombudsman. For a cross-border purchase, check whether the European Consumer Centre can help.",
+    "reading_source_id": "src_law_4967_2022"
   },
   {
     "id": "proc_synigoros_katanaloti_adr",
@@ -265,27 +289,32 @@
       "unit": "calendar_years",
       "is_verified": false,
       "suspends_other_deadlines": false,
-      "note_el": "Εντός 1 έτους από την πλήρη γνώση της βλαπτικής πράξης ή παράλειψης.",
-      "note_en": "Within 1 year of full knowledge of the harmful act or omission.",
-      "source_ids": ["src_synigoros_katanaloti"]
+      "note_el": "Υποβάλετε την αναφορά μέσα σε 1 έτος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε να κάνει η επιχείρηση σε βάρος σας.",
+      "note_en": "File within 1 year of learning the full facts about what the business did or failed to do that harmed you.",
+      "source_ids": [
+        "src_synigoros_katanaloti"
+      ]
     },
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://www.synigoroskatanaloti.gr/",
+      "official_url": "https://www.synigoroskatanaloti.gr/el/ypoboli-anaforas",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": true,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_ombudsman_adr",
     "source_ids": ["src_synigoros_katanaloti", "src_law_2251_1994"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Στείλτε με τη σειρά την παραγγελία, το παράπονο και την απάντηση που λάβατε. Εξηγήστε ποιο μέρος της διαφοράς μένει ανοιχτό.",
+    "next_step_en": "Put the order, your complaint and any reply in date order. Explain what you still need the business to resolve.",
+    "reading_source_id": "src_synigoros_katanaloti"
   },
   {
     "id": "proc_mykataggelies_supervisory",
@@ -324,10 +353,13 @@
     "lawyer_recommended": false,
     "template_id": null,
     "source_ids": ["src_aaeapk_mykataggelies"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Για διαφορά στην τιμή, κρατήστε μαζί τη διαφήμιση ή τη φωτογραφία στο ράφι και την απόδειξη με τη χρέωση.",
+    "next_step_en": "For a price discrepancy, keep the advert or a photo of the shelf price alongside the receipt showing what you paid.",
+    "reading_source_id": "src_aaeapk_mykataggelies"
   },
   {
     "id": "proc_ecc_greece_cross_border",
@@ -360,21 +392,24 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://www.eccgreece.gr/",
+      "official_url": "https://www.eccgreece.gr/about-us/complaint-submission",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_ecc_request",
     "source_ids": ["src_ecc_greece", "src_ecc_scope"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Στείλτε με τη σειρά την παραγγελία, το παράπονο και την απάντηση που λάβατε. Εξηγήστε ποιο μέρος της διαφοράς μένει ανοιχτό.",
+    "next_step_en": "Put the order, your complaint and any reply in date order. Explain what you still need the business to resolve.",
+    "reading_source_id": "src_ecc_greece"
   },
   {
     "id": "proc_telecom_provider_step1",
@@ -402,9 +437,12 @@
       "unit": "calendar_days",
       "is_verified": false,
       "suspends_other_deadlines": false,
-      "note_el": "20 ημερολογιακές ημέρες προθεσμία έγγραφης απάντησης από τον πάροχο τηλεπικοινωνιών.",
-      "note_en": "20 calendar days for the telecom provider's written response.",
-      "source_ids": ["src_eett_telecom"]
+      "note_el": "Ο πάροχος οφείλει να απαντήσει γραπτώς στο παράπονό σας μέσα σε 20 ημερολογιακές ημέρες.",
+      "note_en": "Your provider has 20 calendar days to reply in writing to your complaint.",
+      "source_ids": [
+        "src_eett_telecom",
+        "src_telecom_form"
+      ]
     },
     "channel": {
       "channel_type": "email_handoff",
@@ -419,10 +457,13 @@
     "lawyer_recommended": false,
     "template_id": "tpl_telecom_dispute",
     "source_ids": ["src_eett_telecom", "src_telecom_form"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Αν το πρόβλημα παραμένει, σημειώστε στη φόρμα της ΕΕΤΤ ποια χρέωση ή βλάβη δεν λύθηκε και τι σας απάντησε ο πάροχος.",
+    "next_step_en": "If the issue persists, specify the unresolved charge or fault on the EETT form and include any reply from the provider.",
+    "reading_source_id": "src_eett_telecom"
   },
   {
     "id": "proc_eett_telecom_escalation",
@@ -445,24 +486,27 @@
     "warnings_en": ["You’ll need the unique reference number the provider gave you when you first complained."],
     "evidence_checklist_el": ["Μοναδικός αριθμός αναφοράς του παραπόνου", "Αντίγραφο του αρχικού παραπόνου", "Τυχόν απάντηση του παρόχου", "Λογαριασμοί ή σύμβαση"],
     "evidence_checklist_en": ["Provider’s complaint reference number", "Copy of your original complaint", "Provider’s reply, if any", "Bills or contract"],
-    "deadline_rule": null,
+    "deadline_rule": {"trigger_event": "complaint_submitted_date", "amount": 20, "unit": "calendar_days", "is_verified": false, "suspends_other_deadlines": false, "note_el": "Ο πάροχος οφείλει να απαντήσει γραπτώς στο παράπονό σας μέσα σε 20 ημερολογιακές ημέρες.", "note_en": "Your provider has 20 calendar days to reply in writing to your complaint.", "source_ids": ["src_eett_telecom", "src_telecom_form"]},
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://www.eett.gr/",
+      "official_url": "https://www.eett.gr/katanalotes/tilefonia-amp-diadiktyo/diacheirisi-kataggelion/ypovoli-kataggelias-gia-tilefonia-amp-diadiktyo/",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_eett_telecom_escalation",
     "source_ids": ["src_eett_telecom", "src_telecom_form"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Αν το πρόβλημα παραμένει, σημειώστε στη φόρμα της ΕΕΤΤ ποια χρέωση ή βλάβη δεν λύθηκε και τι σας απάντησε ο πάροχος.",
+    "next_step_en": "If the issue persists, specify the unresolved charge or fault on the EETT form and include any reply from the provider.",
+    "reading_source_id": "src_telecom_form"
   },
   {
     "id": "proc_courier_company_step1",
@@ -493,7 +537,10 @@
       "suspends_other_deadlines": false,
       "note_el": "Στείλτε γραπτώς το παράπονό σας στην εταιρεία μέσα σε 6 μήνες από τότε που παρέλαβε το δέμα για αποστολή. Η εταιρεία έχει 15 εργάσιμες ημέρες για να λύσει το θέμα ή 40 αν χρειαστούν επιπλέον στοιχεία.",
       "note_en": "Write to the company within 6 months of handing over the parcel for dispatch. It has 15 working days to resolve the issue, or 40 if it needs more information.",
-      "source_ids": ["src_eett_postal"]
+      "source_ids": [
+        "src_eett_postal",
+        "src_postal_steps"
+      ]
     },
     "channel": {
       "channel_type": "email_handoff",
@@ -508,10 +555,13 @@
     "lawyer_recommended": false,
     "template_id": "tpl_courier_damaged_parcel",
     "source_ids": ["src_eett_postal", "src_postal_steps"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Πριν απευθυνθείτε στην ΕΕΤΤ, κρατήστε το αρχικό παράπονο και το αίτημα να εξετάσει το θέμα η επιτροπή της εταιρείας. Επισυνάψτε και το πόρισμα, αν το έχετε.",
+    "next_step_en": "Before contacting EETT, gather your original complaint and your request for the company’s committee to hear the dispute. Include its findings if available.",
+    "reading_source_id": "src_postal_steps"
   },
   {
     "id": "proc_eett_courier_escalation",
@@ -534,24 +584,27 @@
     "warnings_en": ["On the EETT form, include your tracking number and the steps you took to resolve the problem. Keep a copy of the submission."],
     "evidence_checklist_el": ["Αριθμός αποστολής (voucher)", "Αριθμός αναφοράς του παραπόνου στην εταιρεία", "Αποδείξεις ή φωτογραφίες"],
     "evidence_checklist_en": ["Tracking number", "Company’s complaint reference number", "Receipts or photos"],
-    "deadline_rule": null,
+    "deadline_rule": {"trigger_event": "dispatch_date", "amount": 6, "unit": "calendar_months", "is_verified": false, "suspends_other_deadlines": false, "note_el": "Στείλτε γραπτώς το παράπονό σας στην εταιρεία μέσα σε 6 μήνες από τότε που παρέλαβε το δέμα για αποστολή. Η εταιρεία έχει 15 εργάσιμες ημέρες για να λύσει το θέμα ή 40 αν χρειαστούν επιπλέον στοιχεία.", "note_en": "Write to the company within 6 months of handing over the parcel for dispatch. It has 15 working days to resolve the issue, or 40 if it needs more information.", "source_ids": ["src_eett_postal", "src_postal_steps"]},
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://www.eett.gr/",
+      "official_url": "https://www.eett.gr/katanalotes/tachydromikes-ypiresies/diacheirisi-kataggelion/ypovoli-kataggelias-tachydromikon-ypiresion/",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_eett_courier_escalation",
     "source_ids": ["src_eett_postal", "src_postal_steps"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Πριν απευθυνθείτε στην ΕΕΤΤ, κρατήστε το αρχικό παράπονο και το αίτημα να εξετάσει το θέμα η επιτροπή της εταιρείας. Επισυνάψτε και το πόρισμα, αν το έχετε.",
+    "next_step_en": "Before contacting EETT, gather your original complaint and your request for the company’s committee to hear the dispute. Include its findings if available.",
+    "reading_source_id": "src_eett_postal"
   },
   {
     "id": "proc_energy_provider_step1",
@@ -586,11 +639,14 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_energy_billing_dispute",
-    "source_ids": ["src_raaey", "src_energy_myrae"],
-    "version": "1.0.0",
+    "source_ids": ["src_raaey", "src_energy_myrae", "src_energy_mediation", "src_energy_portal"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Αν η απάντηση στο MyRAAEY δεν λύνει το θέμα, κρατήστε τον αριθμό του παραπόνου και την απάντηση για τυχόν αίτηση διαμεσολάβησης.",
+    "next_step_en": "If the reply in MyRAAEY leaves the issue unresolved, keep the complaint number and reply in case you request mediation.",
+    "reading_source_id": "src_energy_portal"
   },
   {
     "id": "proc_raaey_energy_complaint",
@@ -598,10 +654,10 @@
     "category": "energy_water",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
-    "title_el": "Παρακολουθήστε το παράπονο στο MyRAE",
-    "title_en": "Follow up through MyRAE",
-    "summary_el": "Στο MyRAE επιλέξτε τον προμηθευτή ή τον διαχειριστή του δικτύου που αφορά το πρόβλημα. Εξηγήστε τι έχετε ζητήσει και επισυνάψτε τα σχετικά έγγραφα. Αν δεν βρεθεί λύση, ελέγξτε αν η διαφορά σας καλύπτεται από τον Ελληνικό Ενεργειακό Διαμεσολαβητή.",
-    "summary_en": "In MyRAE, choose the supplier or network operator involved. Explain what you asked for and add the relevant documents. If the issue remains unresolved, check whether the Hellenic Energy Ombudsman can consider it.",
+    "title_el": "Παρακολουθήστε το παράπονο στο MyRAAEY",
+    "title_en": "Follow up through MyRAAEY",
+    "summary_el": "Στο MyRAAEY επιλέξτε τον προμηθευτή ή τον διαχειριστή του δικτύου που αφορά το πρόβλημα. Εξηγήστε τι έχετε ζητήσει και επισυνάψτε τα σχετικά έγγραφα. Αν δεν βρεθεί λύση, ελέγξτε αν η διαφορά σας καλύπτεται από τον Ελληνικό Ενεργειακό Διαμεσολαβητή.",
+    "summary_en": "In MyRAAEY, choose the supplier or network operator involved. Explain what you asked for and add the relevant documents. If the issue remains unresolved, check whether the Hellenic Energy Ombudsman can consider it.",
     "keywords": ["ρααευ", "ραε", "ρευμα", "αεριο", "my.rae.gr", "raaey", "energy regulator"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "energy", "critical": true },
@@ -609,28 +665,31 @@
     ],
     "exclusions_el": ["Αν ζητάτε αποζημίωση, ελέγξτε αν χρειάζεται και διαμεσολάβηση, για παράδειγμα από τον Συνήγορο του Καταναλωτή."],
     "exclusions_en": ["If you’re seeking compensation, check whether you also need mediation, for example through the Consumer Ombudsman."],
-    "warnings_el": ["Η πλατφόρμα my.rae.gr ανοίγει στο πρόγραμμα περιήγησης της συσκευής σας."],
-    "warnings_en": ["The official MyRAE site (my.rae.gr) opens in your browser."],
+    "warnings_el": [],
+    "warnings_en": [],
     "evidence_checklist_el": ["Αριθμός παροχής", "Αντίγραφα των λογαριασμών", "Αλληλογραφία με τον προμηθευτή ή τον διαχειριστή του δικτύου"],
     "evidence_checklist_en": ["Supply number", "Copies of your bills", "Previous correspondence with the supplier or network operator"],
     "deadline_rule": null,
     "channel": {
-      "channel_type": "web_handoff",
-      "official_url": "https://www.raaey.gr/",
+      "channel_type": "information_only",
+      "official_url": "https://my.rae.gr/",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_raaey_energy_complaint",
-    "source_ids": ["src_raaey", "src_energy_myrae", "src_energy_mediation"],
-    "version": "1.0.0",
+    "source_ids": ["src_raaey", "src_energy_myrae", "src_energy_mediation", "src_energy_portal"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Αν η απάντηση στο MyRAAEY δεν λύνει το θέμα, κρατήστε τον αριθμό του παραπόνου και την απάντηση για τυχόν αίτηση διαμεσολάβησης.",
+    "next_step_en": "If the reply in MyRAAEY leaves the issue unresolved, keep the complaint number and reply in case you request mediation.",
+    "reading_source_id": "src_energy_portal"
   },
   {
     "id": "proc_water_utility_raaey",
@@ -655,7 +714,7 @@
     "evidence_checklist_en": ["Water bill", "Photo of the water meter", "Area or municipality where the property is located"],
     "deadline_rule": null,
     "channel": {
-      "channel_type": "web_handoff",
+      "channel_type": "information_only",
       "official_url": "https://www.raaey.gr/",
       "official_email": null,
       "phone": null,
@@ -666,11 +725,14 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_water_utility_raaey",
-    "source_ids": ["src_raaey", "src_synigoros_politi"],
-    "version": "1.0.0",
+    "source_ids": ["src_raaey", "src_synigoros_politi", "src_eyath_bills"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Για ασυνήθιστα υψηλό λογαριασμό νερού, ζητήστε να ελεγχθούν ο αριθμός του υδρομετρητή, οι ενδείξεις και οι ημερομηνίες καταμέτρησης.",
+    "next_step_en": "For an unusually high water bill, ask the supplier to check the meter number, readings and dates they were taken.",
+    "reading_source_id": "src_synigoros_politi"
   },
   {
     "id": "proc_gdpr_dsr_controller",
@@ -688,7 +750,7 @@
     ],
     "exclusions_el": ["Αν ο φορέας οφείλει βάσει νόμου να διατηρήσει ορισμένα δεδομένα, μπορεί να μην ικανοποιήσει πλήρως το αίτημά σας."],
     "exclusions_en": ["The organisation may have a legal duty to keep certain records. This can limit what it can do in response to your request."],
-    "warnings_el": ["Για την ταυτοποίησή σας στείλτε μόνο όσα είναι απαραίτητα. Αποφύγετε να αναφέρετε ολόκληρο τον ΑΜΚΑ σας ή να στείλετε αντίγραφο ταυτότητας με όλα τα στοιχεία ορατά."],
+    "warnings_el": ["Δώστε μόνο όσα στοιχεία χρειάζονται για την ταυτοποίησή σας. Αποφύγετε να στείλετε ολόκληρο τον ΑΜΚΑ ή φωτοτυπία ταυτότητας με περιττά στοιχεία."],
     "warnings_en": ["Share only what’s needed to verify your identity. Avoid sending your full social security number (AMKA) or a copy of your ID with unnecessary details visible."],
     "evidence_checklist_el": ["Το αίτημά σας με αναφορά στο σχετικό άρθρο του ΓΚΠΔ (GDPR)", "Ημερομηνία και αποδεικτικό αποστολής", "Στοιχεία του υπευθύνου επεξεργασίας ή του υπευθύνου προστασίας δεδομένων (DPO)"],
     "evidence_checklist_en": ["Your request and the relevant GDPR article", "Date and proof of sending", "Contact details for the data controller or data protection officer (DPO)"],
@@ -698,9 +760,12 @@
       "unit": "calendar_months",
       "is_verified": false,
       "suspends_other_deadlines": false,
-      "note_el": "Άρθρο 12(3) GDPR: 1 μήνας από την παραλαβή (παρατάσιμος κατά 2 μήνες με ενημέρωση εντός του 1ου μήνα).",
-      "note_en": "GDPR Art. 12(3): 1 month from receipt (extendable by up to 2 more months with notice within month 1).",
-      "source_ids": ["src_gdpr_2016_679", "src_dpa_gr"]
+      "note_el": "Ο φορέας οφείλει να απαντήσει χωρίς καθυστέρηση, το αργότερο σε 1 μήνα από την παραλαβή. Αν ο αριθμός ή η πολυπλοκότητα των αιτημάτων επιβάλλει παράταση έως 2 ακόμη μηνών, πρέπει να σας εξηγήσει τον λόγο μέσα στον πρώτο μήνα.",
+      "note_en": "Expect a reply without undue delay, within 1 month of receipt. If the number or complexity of requests calls for up to 2 more months, the organisation must explain why within the first month.",
+      "source_ids": [
+        "src_gdpr_2016_679",
+        "src_dpa_gr"
+      ]
     },
     "channel": {
       "channel_type": "email_handoff",
@@ -714,11 +779,14 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_gdpr_request",
-    "source_ids": ["src_gdpr_2016_679", "src_dpa_gr"],
-    "version": "1.0.0",
+    "source_ids": ["src_gdpr_2016_679", "src_dpa_gr", "src_dpa_kinds"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Για καταγγελία παραβίασης δικαιώματος, δείξτε πότε και πώς ασκήσατε πρώτα το δικαίωμα στον φορέα. Εξηγήστε τι έμεινε αναπάντητο.",
+    "next_step_en": "For a complaint about a data right, show when and how you first exercised it with the organisation. Explain what it left unanswered.",
+    "reading_source_id": "src_dpa_kinds"
   },
   {
     "id": "proc_dpa_complaint",
@@ -735,30 +803,33 @@
       { "fact_key": "sector", "op": "equals", "value": "privacy", "critical": true },
       { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true }
     ],
-    "exclusions_el": ["Πριν προχωρήσετε, χρησιμοποιήστε τον ψηφιακό βοηθό στο dpa.gr για να δείτε αν η Αρχή μπορεί να εξετάσει το θέμα σας."],
-    "exclusions_en": ["Before you file, use the online assistant at dpa.gr to see whether the authority can consider your complaint."],
+    "exclusions_el": ["Για τη συγκεκριμένη καταγγελία απευθυνθείτε πρώτα στον υπεύθυνο επεξεργασίας. Αν η απάντηση δεν σας καλύπτει ή περάσει η προθεσμία χωρίς απάντηση, δείτε στο dpa.gr πώς να προχωρήσετε."],
+    "exclusions_en": ["For this type of complaint, exercise your right with the controller first. If the reply is unsatisfactory or the response period passes without a reply, see dpa.gr for how to proceed."],
     "warnings_el": ["Η Αρχή δεν επιδικάζει χρηματική αποζημίωση για τη ζημιά που υποστήκατε (άρθρο 82 του ΓΚΠΔ)."],
     "warnings_en": ["The authority cannot award you damages under Article 82 of the GDPR."],
-    "evidence_checklist_el": ["Αντίγραφο του αιτήματός σας βάσει του ΓΚΠΔ", "Αποδεικτικό αποστολής και στοιχεία που δείχνουν ότι πέρασε ένας μήνας", "Απάντηση του υπευθύνου επεξεργασίας, αν υπάρχει"],
-    "evidence_checklist_en": ["Copy of your GDPR request", "Proof of sending and evidence that a month has passed", "Reply from the data controller, if any"],
+    "evidence_checklist_el": ["Αντίγραφο του αιτήματός σας βάσει του ΓΚΠΔ", "Πότε παρέλαβε ο φορέας το αίτημα και αν σας ενημέρωσε για παράταση", "Απάντηση του υπευθύνου επεξεργασίας, αν υπάρχει"],
+    "evidence_checklist_en": ["Copy of your GDPR request", "When the organisation received your request and any notice of an extension", "Reply from the data controller, if any"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://www.dpa.gr/",
+      "official_url": "https://www.dpa.gr/el/syndesi/polites/kataggelia/paraviasis_dikaiomatos",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": true,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_dpa_complaint",
-    "source_ids": ["src_dpa_gr", "src_gdpr_2016_679"],
-    "version": "1.0.0",
+    "source_ids": ["src_dpa_gr", "src_gdpr_2016_679", "src_dpa_kinds"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Για καταγγελία παραβίασης δικαιώματος, δείξτε πότε και πώς ασκήσατε πρώτα το δικαίωμα στον φορέα. Εξηγήστε τι έμεινε αναπάντητο.",
+    "next_step_en": "For a complaint about a data right, show when and how you first exercised it with the organisation. Explain what it left unanswered.",
+    "reading_source_id": "src_dpa_gr"
   },
   {
     "id": "proc_bank_complaint_step1",
@@ -782,7 +853,7 @@
     "warnings_en": ["Note the date you sent your complaint. Check the deadline for requesting mediation separately."],
     "evidence_checklist_el": ["Κίνηση λογαριασμού όπου φαίνεται η χρέωση", "Σύμβαση δανείου ή κάρτας", "Αριθμός πρωτοκόλλου του παραπόνου"],
     "evidence_checklist_en": ["Statement showing the charge", "Loan or card agreement", "Complaint reference number"],
-    "deadline_rule": null,
+    "deadline_rule": {"trigger_event": "complaint_submitted_date", "amount": 1, "unit": "calendar_years", "is_verified": false, "suspends_other_deadlines": false, "note_el": "Η προθεσμία για να ζητήσετε μεσολάβηση είναι 1 έτος από τότε που υποβάλατε το παράπονο στον πάροχο. Μετρά η ημερομηνία του παραπόνου σας, όχι της απάντησης.", "note_en": "You have 1 year to request mediation, counted from the date you complained to the provider. Use the date of your complaint, even if the reply came later.", "source_ids": ["src_hobis", "src_hobis_scope"]},
     "channel": {
       "channel_type": "email_handoff",
       "official_url": "https://hobis.gr/",
@@ -795,11 +866,14 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_bank_written_complaint",
-    "source_ids": ["src_hobis"],
-    "version": "1.0.0",
+    "source_ids": ["src_hobis", "src_hobis_scope"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Για μεσολάβηση, ελέγξτε τον κατάλογο των παρόχων που συμμετέχουν. Κρατήστε το αποδεικτικό του πρώτου παραπόνου και εξηγήστε ποιο ποσό ή ποια ενέργεια αμφισβητείτε.",
+    "next_step_en": "For mediation, check the list of participating providers. Keep proof of your first complaint and specify the amount or action you dispute.",
+    "reading_source_id": "src_hobis_scope"
   },
   {
     "id": "proc_hobis_mediation",
@@ -831,27 +905,33 @@
       "unit": "calendar_years",
       "is_verified": false,
       "suspends_other_deadlines": false,
-      "note_el": "Εντός 1 έτους από την ημερομηνία υποβολής του έγγραφου παραπόνου στον χρηματοπιστωτικό πάροχο.",
-      "note_en": "Within 1 year of submitting the written complaint to the financial provider.",
-      "source_ids": ["src_hobis", "src_hobis_scope"]
+      "note_el": "Η προθεσμία για να ζητήσετε μεσολάβηση είναι 1 έτος από τότε που υποβάλατε το παράπονο στον πάροχο. Μετρά η ημερομηνία του παραπόνου σας, όχι της απάντησης.",
+      "note_en": "You have 1 year to request mediation, counted from the date you complained to the provider. Use the date of your complaint, even if the reply came later.",
+      "source_ids": [
+        "src_hobis",
+        "src_hobis_scope"
+      ]
     },
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://hobis.gr/",
+      "official_url": "https://hobis.gr/ombudsman/",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": true,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_hobis_request",
     "source_ids": ["src_hobis", "src_hobis_scope"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Για μεσολάβηση, ελέγξτε τον κατάλογο των παρόχων που συμμετέχουν. Κρατήστε το αποδεικτικό του πρώτου παραπόνου και εξηγήστε ποιο ποσό ή ποια ενέργεια αμφισβητείτε.",
+    "next_step_en": "For mediation, check the list of participating providers. Keep proof of your first complaint and specify the amount or action you dispute.",
+    "reading_source_id": "src_hobis"
   },
   {
     "id": "proc_insurance_dispute",
@@ -876,31 +956,37 @@
     "evidence_checklist_en": ["Insurance policy", "Claim notification or letter refusing the claim", "Receipts for expenses", "Earlier correspondence with your insurer"],
     "deadline_rule": {
       "trigger_event": "knowledge_date",
-      "amount": 1,
+      "amount": null,
       "unit": "calendar_years",
       "is_verified": false,
       "suspends_other_deadlines": false,
-      "note_el": "1 έτος για αναφορά στον Συνήγορο του Καταναλωτή (ελέγξτε ξεχωριστά τυχόν παραγραφές ασφαλιστικής σύμβασης με δικηγόρο).",
-      "note_en": "1 year for Consumer Ombudsman filing (check policy limitation periods separately with a lawyer).",
-      "source_ids": ["src_synigoros_katanaloti"]
+      "note_el": "Η ασφαλιστική έχει 50 ημερολογιακές ημέρες από την υποβολή της αιτίασης για αιτιολογημένη γραπτή απάντηση. Για τον Συνήγορο του Καταναλωτή ισχύει χωριστή προθεσμία 1 έτους από την πλήρη γνώση της βλαπτικής πράξης ή παράλειψης. Ελέγξτε χωριστά την παραγραφή της αξίωσής σας.",
+      "note_en": "The insurer has 50 calendar days from your formal complaint to give a reasoned written reply. The Consumer Ombudsman has a separate filing limit of 1 year from full knowledge of the harmful act or omission. Check the limitation period for your insurance claim separately.",
+      "source_ids": [
+        "src_synigoros_katanaloti",
+        "src_insurer_complaints"
+      ]
     },
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://www.synigoroskatanaloti.gr/",
+      "official_url": "https://www.synigoroskatanaloti.gr/el/ypoboli-anaforas",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": true,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": true,
     "template_id": "tpl_consumer_ombudsman_adr",
-    "source_ids": ["src_synigoros_katanaloti"],
-    "version": "1.0.0",
+    "source_ids": ["src_synigoros_katanaloti", "src_insurer_complaints"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Αν διαφωνείτε με τον χειρισμό της ζημιάς, στείλτε χωριστή γραπτή αιτίαση στην ασφαλιστική. Η αναγγελία ζημιάς από μόνη της δεν αρκεί.",
+    "next_step_en": "If you disagree with how the insurer handled your claim, send a separate written complaint. Reporting the loss alone doesn’t count as a complaint.",
+    "reading_source_id": "src_insurer_complaints"
   },
   {
     "id": "proc_airline_eu261_step1",
@@ -937,10 +1023,13 @@
     "lawyer_recommended": false,
     "template_id": "tpl_flight_eu261",
     "source_ids": ["src_eu261_hcaa"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Για την Αρχή Πολιτικής Αεροπορίας ετοιμάστε τον αριθμό κράτησης, την αλληλογραφία με την εταιρεία και τις αποδείξεις των εξόδων που ζητάτε να καλυφθούν.",
+    "next_step_en": "For HCAA, gather your booking reference, correspondence with the airline and receipts for any expenses you want reimbursed.",
+    "reading_source_id": "src_eu261_hcaa"
   },
   {
     "id": "proc_hcaa_eu261_escalation",
@@ -959,8 +1048,8 @@
     ],
     "exclusions_el": ["Αν η πτήση σας δεν εμπίπτει στην αρμοδιότητα της ΑΠΑ, αναζητήστε τον αρμόδιο εθνικό φορέα στην ΕΕ."],
     "exclusions_en": ["If your flight falls outside HCAA’s remit, check which national authority in the EU handles it."],
-    "warnings_el": ["Μόνο αν συμφωνήσετε, θα ανοίξει ένα προσχέδιο στην εφαρμογή email. Εσείς επιλέγετε αν θα το στείλετε. Το άνοιγμα του μηνύματος δεν επιβεβαιώνει την παραλαβή του από την ΑΠΑ."],
-    "warnings_en": ["With your permission, a draft opens in your email app. You decide whether to send it. Opening the draft doesn’t confirm delivery."],
+    "warnings_el": ["Πριν στείλετε έγγραφα, ελέγξτε τα στοιχεία του παραλήπτη στις οδηγίες της Αρχής και αφαιρέστε όσα προσωπικά δεδομένα δεν χρειάζονται."],
+    "warnings_en": ["Before sending documents, check the recipient against the authority’s instructions and remove any unnecessary personal details."],
     "evidence_checklist_el": ["Έντυπο καταγγελίας για τον Κανονισμό (ΕΚ) 261/2004", "Εισιτήριο και κάρτα επιβίβασης", "Αποδείξεις εξόδων", "Αλληλογραφία με την αεροπορική εταιρεία"],
     "evidence_checklist_en": ["EU flight complaint form for Regulation (EC) No 261/2004", "Ticket and boarding pass", "Expense receipts", "Correspondence with the airline"],
     "deadline_rule": null,
@@ -977,10 +1066,13 @@
     "lawyer_recommended": false,
     "template_id": "tpl_hcaa_eu261_escalation",
     "source_ids": ["src_eu261_hcaa"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Για την Αρχή Πολιτικής Αεροπορίας ετοιμάστε τον αριθμό κράτησης, την αλληλογραφία με την εταιρεία και τις αποδείξεις των εξόδων που ζητάτε να καλυφθούν.",
+    "next_step_en": "For HCAA, gather your booking reference, correspondence with the airline and receipts for any expenses you want reimbursed.",
+    "reading_source_id": "src_eu261_hcaa"
   },
   {
     "id": "proc_hli_named_dispute",
@@ -1006,13 +1098,13 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://www.hli.gov.gr/",
+      "official_url": "https://www.hli.gov.gr/ergasiakes-scheseis/ergazomenoi-ergasiakes-scheseis/ergatiki-diafora/ergatiki-diafora-2/",
       "official_email": "helpdesk@hli.gov.gr",
       "phone": "1555",
       "requires_taxisnet": true,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": true,
     "template_id": "tpl_labour_dispute_summary",
@@ -1020,7 +1112,10 @@
     "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Για την τριμερή συνάντηση στην Επιθεώρηση Εργασίας, βάλτε σε σειρά τις ημερομηνίες, τις ώρες εργασίας και τα ποσά που διεκδικείτε.",
+    "next_step_en": "For the meeting with your employer and the labour inspector, list the dates, hours worked and amounts you’re claiming.",
+    "reading_source_id": "src_hli_dispute"
   },
   {
     "id": "proc_hli_anonymous_report",
@@ -1039,20 +1134,20 @@
     ],
     "exclusions_el": ["Με την ανώνυμη καταγγελία δεν ξεκινά διαδικασία επίλυσης της δικής σας εργατικής διαφοράς ούτε επιδικάζονται δεδουλευμένα."],
     "exclusions_en": ["An anonymous report won’t start a conciliation process for your own dispute or recover unpaid wages for you."],
-    "warnings_el": ["Για να προστατεύσετε την ανωνυμία σας, αφαιρέστε από την περιγραφή κάθε λεπτομέρεια που μπορεί να αποκαλύψει την ταυτότητά σας."],
+    "warnings_el": ["Πριν υποβάλετε την καταγγελία, αφαιρέστε ό,τι μπορεί να αποκαλύψει την ταυτότητά σας."],
     "warnings_en": ["Before submitting the report, remove details that could give away your identity."],
     "evidence_checklist_el": ["Επωνυμία και διεύθυνση της επιχείρησης", "Ώρες ή βάρδιες κατά τις οποίες παρατηρείται η παράβαση", "Περιγραφή του κινδύνου για την υγεία ή την ασφάλεια"],
     "evidence_checklist_en": ["Employer’s business name and address", "Times or shifts when the problem occurs", "Description of the health or safety risk"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://www.hli.gov.gr/",
+      "official_url": "https://www.hli.gov.gr/odigies-ilektronikon-ypiresion/asfaleia-kai-ygeia-ilektronikes-ypiresies/anonymi-katangelia-3/",
       "official_email": null,
       "phone": "1555",
       "requires_taxisnet": false,
       "allows_anonymous": true,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": false,
     "template_id": null,
@@ -1060,7 +1155,10 @@
     "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Περιγράψτε πού και ποιες ώρες μπορεί να διαπιστωθεί η παράβαση. Ελέγξτε αν το κείμενο ή τα συνημμένα αποκαλύπτουν ποιος κάνει την καταγγελία.",
+    "next_step_en": "Say where and at what times an inspector could observe the problem. Check that the text and attachments don’t identify you.",
+    "reading_source_id": "src_hli_anonymous"
   },
   {
     "id": "proc_synigoros_politi",
@@ -1092,31 +1190,37 @@
     "evidence_checklist_en": ["Request to the public service and its reference number", "Decision or reply you disagree with", "Dates showing how long you’ve been waiting"],
     "deadline_rule": {
       "trigger_event": "knowledge_date",
-      "amount": 6,
+      "amount": null,
       "unit": "calendar_months",
       "is_verified": false,
       "suspends_other_deadlines": false,
-      "note_el": "6 μήνες από την πλήρη γνώση (δεν αναστέλλει ένδικα μέσα!).",
-      "note_en": "6 months from full knowledge (does NOT suspend judicial deadlines!).",
-      "source_ids": ["src_synigoros_politi"]
+      "note_el": "Κατά κανόνα έχετε 6 μήνες από τότε που λάβατε πλήρη γνώση της πράξης ή της παράλειψης. Για θέματα ίσης μεταχείρισης ελέγξτε την ειδική προθεσμία. Οι δικαστικές προθεσμίες συνεχίζουν να τρέχουν.",
+      "note_en": "You generally have 6 months from learning the full facts about the act or omission. Check the special rules for equal treatment complaints. Court deadlines keep running.",
+      "source_ids": [
+        "src_synigoros_politi",
+        "src_ombudsman_law"
+      ]
     },
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://www.synigoros.gr/",
+      "official_url": "https://www.synigoros.gr/el/anafora/ipovoli-anaforas",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": true,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_public_authority_petition",
-    "source_ids": ["src_synigoros_politi"],
+    "source_ids": ["src_synigoros_politi", "src_ombudsman_law"],
     "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Στην αναφορά γράψτε σε ποια υπηρεσία απευθυνθήκατε, τον αριθμό πρωτοκόλλου και τι ζητάτε να διορθωθεί.",
+    "next_step_en": "Name the public office you contacted, give the registration number and say what you want the office to correct.",
+    "reading_source_id": "src_synigoros_politi"
   },
   {
     "id": "proc_aead_transparency",
@@ -1144,13 +1248,13 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://aead.gr/",
+      "official_url": "https://aead.gr/kataggelies/ti-eidos-kataggelias",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": true,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": false,
     "template_id": null,
@@ -1158,7 +1262,10 @@
     "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Ξεχωρίστε όσα είδατε από όσα σας μετέφεραν. Ελέγξτε ποια διαδικασία της Αρχής ταιριάζει στην αναφορά σας πριν δώσετε στοιχεία ταυτότητας.",
+    "next_step_en": "Distinguish what you witnessed from what others told you. Check which reporting procedure applies before giving identifying details.",
+    "reading_source_id": "src_aead"
   },
   {
     "id": "proc_aade_ded_appeal",
@@ -1183,31 +1290,37 @@
     "evidence_checklist_en": ["Tax decision you received", "Date of formal notification", "Supporting records and receipts"],
     "deadline_rule": {
       "trigger_event": "notification_date",
-      "amount": 30,
+      "amount": null,
       "unit": "calendar_days",
       "is_verified": false,
       "suspends_other_deadlines": false,
-      "note_el": "30 ημέρες από την κοινοποίηση (κάτοικοι εσωτερικού). Επαληθεύστε την ακριβή ημερομηνία κοινοποίησης με ειδικό.",
-      "note_en": "30 days from notification (domestic residents). Confirm exact date and non-resident rules with a specialist.",
-      "source_ids": ["src_aade_ded"]
+      "note_el": "Κατά κανόνα έχετε 30 ημέρες από την κοινοποίηση της πράξης ή τη συντέλεση της παράλειψης. Για φορολογικούς κατοίκους εξωτερικού ισχύουν 60 ημέρες. Η προθεσμία αναστέλλεται από 1 έως και 31 Αυγούστου. Ελέγξτε αμέσως αν η υπόθεσή σας υπάγεται στη διαδικασία.",
+      "note_en": "The usual period is 30 days from formal notice or the date the authority’s failure to act took legal effect. Tax residents abroad have 60 days. The clock stops from 1 to 31 August inclusive. Check immediately whether this procedure applies.",
+      "source_ids": [
+        "src_aade_ded",
+        "src_law_5104_2024"
+      ]
     },
     "channel": {
-      "channel_type": "web_handoff",
-      "official_url": "https://www.aade.gr/",
+      "channel_type": "information_only",
+      "official_url": "https://www.aade.gr/endikofaneis-prosfyges",
       "official_email": null,
       "phone": null,
-      "requires_taxisnet": true,
+      "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": true,
-    "template_id": "tpl_public_authority_petition",
-    "source_ids": ["src_aade_ded"],
-    "version": "1.0.0",
+    "template_id": null,
+    "source_ids": ["src_aade_ded", "src_law_5104_2024"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Για κάθε λόγο προσφυγής σημειώστε ποιο έγγραφο τον στηρίζει. Ελέγξτε πώς θα καταθέσετε την προσφυγή στην υπηρεσία που εξέδωσε ή παρέλειψε να εκδώσει την πράξη και φυλάξτε το αποδεικτικό υποβολής.",
+    "next_step_en": "Match each ground of appeal to its supporting document. Check how to file with the office that issued or failed to issue the decision. Keep the filing receipt.",
+    "reading_source_id": "src_aade_ded"
   },
   {
     "id": "proc_efka_tde_objection",
@@ -1241,22 +1354,25 @@
       "source_ids": ["src_efka_tde"]
     },
     "channel": {
-      "channel_type": "web_handoff",
-      "official_url": "https://www.efka.gov.gr/",
+      "channel_type": "information_only",
+      "official_url": "https://www.gov.gr/el/services/1001392/mathe-pou-anekeis-e-ephka",
       "official_email": null,
       "phone": "1555",
-      "requires_taxisnet": true,
+      "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": true,
-    "template_id": "tpl_public_authority_petition",
+    "template_id": null,
     "source_ids": ["src_efka_tde"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Ζητήστε το έντυπο που αντιστοιχεί στη συγκεκριμένη απόφαση. Μετά την κατάθεση, κρατήστε αντίγραφο με ημερομηνία και αριθμό πρωτοκόλλου.",
+    "next_step_en": "Ask for the form that applies to your decision. After filing, keep a dated copy with the registration number.",
+    "reading_source_id": "src_efka_tde"
   },
   {
     "id": "proc_efet_food_safety",
@@ -1281,21 +1397,24 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://www.efet.gr/",
+      "official_url": "https://www.efet.gr/index.php/el/consumers/ilektroniki-ypovoli",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": true,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": false,
     "template_id": null,
     "source_ids": ["src_efet"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Σημειώστε την ακριβή διεύθυνση του καταστήματος, την ημερομηνία αγοράς και ποιο προϊόν ή πιάτο αφορά η αναφορά.",
+    "next_step_en": "Note the exact address of the shop or restaurant, when you bought the food and which product or dish was involved.",
+    "reading_source_id": "src_efet"
   },
   {
     "id": "proc_ydom_municipality_env",
@@ -1305,8 +1424,8 @@
     "territorial_scope": "GR_LOCAL",
     "title_el": "Αυθαίρετα, κοινόχρηστοι χώροι και ρύπανση",
     "title_en": "Report building, public space or pollution problems",
-    "summary_el": "Για αυθαίρετα, πολεοδομικές παραβάσεις, θόρυβο, προβλήματα σε κοινόχρηστους χώρους ή ρύπανση, ελέγξτε πού πρέπει να απευθυνθείτε. Αρμόδιος φορέας μπορεί να είναι ο δήμος, η Υπηρεσία Δόμησης (ΥΔΟΜ) ή η περιφέρεια.",
-    "summary_en": "For unauthorised construction, planning breaches, noise, misuse of public space or pollution, check whether to contact the municipality, the local building authority (YDOM) or the regional authority.",
+    "summary_el": "Σημειώστε τον δήμο, την ακριβή τοποθεσία και τι παρατηρήσατε. Για θόρυβο ή ρύπανση αναφέρετε πότε ξεκίνησε και αν επαναλαμβάνεται.",
+    "summary_en": "Note the municipality, exact location and what you saw. For noise or pollution, say when it started and whether it keeps happening.",
     "keywords": ["πολεοδομια", "υδομ", "αυθαιρετο", "δημος", "περιβαλλον", "ρυπανση", "τραπεζοκαθισματα", "ακινητο", "building", "ydom", "municipality", "environment", "pollution", "akinito"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "property_environment", "critical": true },
@@ -1314,28 +1433,31 @@
     ],
     "exclusions_el": ["Η αρμοδιότητα εξαρτάται από το είδος της παράβασης και την περιοχή. Αν λείπει η τοποθεσία, η εφαρμογή θα σας τη ζητήσει."],
     "exclusions_en": ["The right office depends on the issue and where it happened. The app will ask for the location if it’s missing."],
-    "warnings_el": ["Για παράνομη κατάληψη κοινόχρηστου χώρου από τραπεζοκαθίσματα δείτε και το MyStreet. Για παραβάσεις στον αιγιαλό δείτε το MyCoast."],
-    "warnings_en": ["Check MyStreet for tables and chairs occupying public space without permission. For unlawful use of the seashore, see MyCoast."],
+    "warnings_el": [],
+    "warnings_en": [],
     "evidence_checklist_el": ["Ακριβής διεύθυνση ή συντεταγμένες", "Φωτογραφίες με ημερομηνία", "Είδος της παράβασης"],
     "evidence_checklist_en": ["Exact address or coordinates", "Dated photos", "Type of problem"],
     "deadline_rule": null,
     "channel": {
-      "channel_type": "web_handoff",
-      "official_url": "https://www.gov.gr/",
+      "channel_type": "information_only",
+      "official_url": "https://mitos.gov.gr/index.php/%CE%94%CE%94%3A%CE%95%CE%BE%CE%AD%CF%84%CE%B1%CF%83%CE%B7_%CE%BA%CE%B1%CF%84%CE%B1%CE%B3%CE%B3%CE%B5%CE%BB%CE%AF%CE%B1%CF%82_%CE%B3%CE%B9%CE%B1_%CE%B1%CF%85%CE%B8%CE%B1%CE%AF%CF%81%CE%B5%CF%84%CE%B5%CF%82_%CE%BA%CE%B1%CF%84%CE%B1%CF%83%CE%BA%CE%B5%CF%85%CE%AD%CF%82_-_%CE%B5%CF%80%CE%B5%CE%BC%CE%B2%CE%AC%CF%83%CE%B5%CE%B9%CF%82%2C_%CE%BA%CE%B1%CE%B8%CF%8E%CF%82_%CE%BA%CE%B1%CE%B9_%CE%B3%CE%B9%CE%B1_%CF%84%CE%BF_%CE%B4%CE%BF%CE%BC%CE%B7%CE%BC%CE%AD%CE%BD%CE%BF_%CF%80%CE%B5%CF%81%CE%B9%CE%B2%CE%AC%CE%BB%CE%BB%CE%BF%CE%BD",
       "official_email": null,
       "phone": null,
-      "requires_taxisnet": true,
+      "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": false,
-    "template_id": "tpl_public_authority_petition",
-    "source_ids": ["src_gov_gr", "src_mitos_info"],
-    "version": "1.0.0",
+    "template_id": null,
+    "source_ids": ["src_gov_gr", "src_mitos_info", "src_construction_reports", "src_mystreet", "src_mycoast"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Για αυθαίρετο δείτε τη διαδικασία στο Μίτος. Για τραπεζοκαθίσματα δείτε το MyStreet και για παραλία το MyCoast. Για άλλο θέμα ρωτήστε τον δήμο ποια υπηρεσία καλύπτει το συγκεκριμένο σημείο.",
+    "next_step_en": "For building work, see Mitos. For outdoor tables and chairs use MyStreet, and for beach access see MyCoast. For other issues, ask the municipality which office covers the location.",
+    "reading_source_id": "src_construction_reports"
   },
   {
     "id": "proc_cybercrime_fraud",
@@ -1360,21 +1482,24 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "manual_fallback",
-      "official_url": "https://www.astynomia.gr/",
+      "official_url": "https://www.astynomia.gr/elliniki-astynomia/eidikes-ypiresies/diefthynsi-dioxis-kyvernoegklimatos/",
       "official_email": null,
       "phone": "100",
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": true,
     "template_id": null,
-    "source_ids": ["src_police_cybercrime"],
-    "version": "1.0.0",
+    "source_ids": ["src_police_cybercrime", "src_cybercrime_instructions"],
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Κρατήστε τα πρωτότυπα μηνύματα. Ρωτήστε την Αστυνομία αν χρειάζεται να πάτε στο τμήμα ή να υποβάλετε έγκληση και μέχρι πότε.",
+    "next_step_en": "Keep the original messages. Ask the police whether you need to attend in person or lodge a formal criminal complaint and what time limit applies.",
+    "reading_source_id": "src_cybercrime_instructions"
   },
   {
     "id": "proc_solvit_eu_public",
@@ -1402,13 +1527,13 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://ec.europa.eu/solvit",
+      "official_url": "https://ec.europa.eu/solvit/what-is-solvit/index_el.htm",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-27"
     },
     "lawyer_recommended": false,
     "template_id": null,
@@ -1416,7 +1541,10 @@
     "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Εξηγήστε ποιες χώρες εμπλέκονται και επισυνάψτε την απόφαση της αρχής. Ελέγξτε χωριστά τις προθεσμίες προσφυγής όσο περιμένετε απάντηση.",
+    "next_step_en": "Identify the countries involved and attach the authority’s decision. Track appeal deadlines separately while you wait for a reply.",
+    "reading_source_id": "src_solvit"
   },
   {
     "id": "proc_ferry_cancel",
@@ -1468,7 +1596,7 @@
       "Ferry ticket",
       "Cancellation notice"
     ],
-    "deadline_rule": null,
+    "deadline_rule": {"trigger_event": "sailing_date", "amount": null, "unit": "calendar_months", "is_verified": false, "suspends_other_deadlines": false, "source_ids": ["src_ferrygr"], "note_el": "Για παράπονο σχετικά με το δρομολόγιο, στείλτε πρώτα το ειδικό έντυπο στην εταιρεία ή στον εκδότη του εισιτηρίου μέσα σε 2 μήνες από τότε που έγινε ή έπρεπε να γίνει το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.", "note_en": "For a sailing complaint, first send the official form to the ferry company or ticket issuer within 2 months of the actual or scheduled service. Keep proof of receipt."},
     "channel": {
       "channel_type": "information_only",
       "official_url": "https://passengersynanp.yna.gov.gr/parapona/",
@@ -1485,10 +1613,11 @@
       "src_ferry",
       "src_ferrygr"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "reading_source_id": "src_ferrygr"
   },
   {
     "id": "proc_ferry_departure",
@@ -1540,7 +1669,7 @@
       "Scheduled sailing time",
       "Receipts for expenses while waiting"
     ],
-    "deadline_rule": null,
+    "deadline_rule": {"trigger_event": "sailing_date", "amount": null, "unit": "calendar_months", "is_verified": false, "suspends_other_deadlines": false, "source_ids": ["src_ferrygr"], "note_el": "Για παράπονο σχετικά με το δρομολόγιο, στείλτε πρώτα το ειδικό έντυπο στην εταιρεία ή στον εκδότη του εισιτηρίου μέσα σε 2 μήνες από τότε που έγινε ή έπρεπε να γίνει το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.", "note_en": "For a sailing complaint, first send the official form to the ferry company or ticket issuer within 2 months of the actual or scheduled service. Keep proof of receipt."},
     "channel": {
       "channel_type": "information_only",
       "official_url": "https://passengersynanp.yna.gov.gr/parapona/",
@@ -1557,10 +1686,11 @@
       "src_ferry",
       "src_ferrygr"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "reading_source_id": "src_ferrygr"
   },
   {
     "id": "proc_ferry_arrival",
@@ -1612,7 +1742,7 @@
       "Scheduled journey time",
       "Actual arrival time and the operator’s explanation for the delay"
     ],
-    "deadline_rule": null,
+    "deadline_rule": {"trigger_event": "sailing_date", "amount": null, "unit": "calendar_months", "is_verified": false, "suspends_other_deadlines": false, "source_ids": ["src_ferrygr"], "note_el": "Για παράπονο σχετικά με το δρομολόγιο, στείλτε πρώτα το ειδικό έντυπο στην εταιρεία ή στον εκδότη του εισιτηρίου μέσα σε 2 μήνες από τότε που έγινε ή έπρεπε να γίνει το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.", "note_en": "For a sailing complaint, first send the official form to the ferry company or ticket issuer within 2 months of the actual or scheduled service. Keep proof of receipt."},
     "channel": {
       "channel_type": "information_only",
       "official_url": "https://passengersynanp.yna.gov.gr/parapona/",
@@ -1629,10 +1759,11 @@
       "src_ferry",
       "src_ferrygr"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "reading_source_id": "src_ferrygr"
   },
   {
     "id": "proc_rail_cancel",
@@ -1684,7 +1815,7 @@
       "Train ticket",
       "Cancellation notice and any alternatives offered"
     ],
-    "deadline_rule": null,
+    "deadline_rule": {"trigger_event": "incident_date", "amount": null, "unit": "calendar_months", "is_verified": false, "suspends_other_deadlines": false, "source_ids": ["src_rail"], "note_el": "Αν ισχύουν οι ευρωπαϊκοί κανόνες, υποβάλετε πρώτα το παράπονο στη σιδηροδρομική εταιρεία μέσα σε 3 μήνες από το περιστατικό. Αν δεν απαντήσει ή διαφωνείτε με την απάντηση, δείτε πώς θα απευθυνθείτε στη ΡΑΣ.", "note_en": "Where EU rules apply, complain first to the rail operator within 3 months of the incident. If you get no reply or disagree with it, check how to contact the Greek rail regulator."},
     "channel": {
       "channel_type": "information_only",
       "official_url": "https://ras-el.gr/epivates/",
@@ -1701,10 +1832,11 @@
       "src_rail",
       "src_railgr"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "reading_source_id": "src_railgr"
   },
   {
     "id": "proc_rail_delay",
@@ -1756,7 +1888,7 @@
       "Journey details",
       "Written confirmation of the delay"
     ],
-    "deadline_rule": null,
+    "deadline_rule": {"trigger_event": "incident_date", "amount": null, "unit": "calendar_months", "is_verified": false, "suspends_other_deadlines": false, "source_ids": ["src_rail"], "note_el": "Αν ισχύουν οι ευρωπαϊκοί κανόνες, υποβάλετε πρώτα το παράπονο στη σιδηροδρομική εταιρεία μέσα σε 3 μήνες από το περιστατικό. Αν δεν απαντήσει ή διαφωνείτε με την απάντηση, δείτε πώς θα απευθυνθείτε στη ΡΑΣ.", "note_en": "Where EU rules apply, complain first to the rail operator within 3 months of the incident. If you get no reply or disagree with it, check how to contact the Greek rail regulator."},
     "channel": {
       "channel_type": "information_only",
       "official_url": "https://ras-el.gr/epivates/",
@@ -1773,10 +1905,11 @@
       "src_rail",
       "src_railgr"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "reading_source_id": "src_railgr"
   },
   {
     "id": "proc_rail_connection",
@@ -1828,7 +1961,7 @@
       "Route and reservations for each part of the journey",
       "Information you received before buying the ticket"
     ],
-    "deadline_rule": null,
+    "deadline_rule": {"trigger_event": "incident_date", "amount": null, "unit": "calendar_months", "is_verified": false, "suspends_other_deadlines": false, "source_ids": ["src_rail"], "note_el": "Αν ισχύουν οι ευρωπαϊκοί κανόνες, υποβάλετε πρώτα το παράπονο στη σιδηροδρομική εταιρεία μέσα σε 3 μήνες από το περιστατικό. Αν δεν απαντήσει ή διαφωνείτε με την απάντηση, δείτε πώς θα απευθυνθείτε στη ΡΑΣ.", "note_en": "Where EU rules apply, complain first to the rail operator within 3 months of the incident. If you get no reply or disagree with it, check how to contact the Greek rail regulator."},
     "channel": {
       "channel_type": "information_only",
       "official_url": "https://ras-el.gr/epivates/",
@@ -1845,10 +1978,11 @@
       "src_rail",
       "src_railgr"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "reading_source_id": "src_railgr"
   },
   {
     "id": "proc_bus_cancel",
@@ -1900,7 +2034,7 @@
       "Booking confirmation",
       "Total distance from the first stop to the last"
     ],
-    "deadline_rule": null,
+    "deadline_rule": {"trigger_event": "scheduled_service_date", "amount": null, "unit": "calendar_months", "is_verified": false, "suspends_other_deadlines": false, "source_ids": ["src_bus"], "note_el": "Αν ισχύουν οι ευρωπαϊκοί κανόνες, στείλτε το παράπονο στην εταιρεία εντός 3 μηνών από την ημερομηνία του προγραμματισμένου δρομολογίου. Κρατήστε αντίγραφο με την ημερομηνία αποστολής.", "note_en": "Where EU rules apply, send the complaint to the bus company within 3 months of the scheduled service. Keep a dated copy."},
     "channel": {
       "channel_type": "information_only",
       "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_en.htm",
@@ -1916,10 +2050,11 @@
     "source_ids": [
       "src_bus"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "reading_source_id": "src_bus"
   },
   {
     "id": "proc_bus_delay",
@@ -1971,7 +2106,7 @@
       "Scheduled departure time",
       "Announcements at the station"
     ],
-    "deadline_rule": null,
+    "deadline_rule": {"trigger_event": "scheduled_service_date", "amount": null, "unit": "calendar_months", "is_verified": false, "suspends_other_deadlines": false, "source_ids": ["src_bus"], "note_el": "Αν ισχύουν οι ευρωπαϊκοί κανόνες, στείλτε το παράπονο στην εταιρεία εντός 3 μηνών από την ημερομηνία του προγραμματισμένου δρομολογίου. Κρατήστε αντίγραφο με την ημερομηνία αποστολής.", "note_en": "Where EU rules apply, send the complaint to the bus company within 3 months of the scheduled service. Keep a dated copy."},
     "channel": {
       "channel_type": "information_only",
       "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_en.htm",
@@ -1987,10 +2122,11 @@
     "source_ids": [
       "src_bus"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "reading_source_id": "src_bus"
   },
   {
     "id": "proc_bus_early",
@@ -2042,7 +2178,7 @@
       "Ticket showing the departure time",
       "Stop location and any notices you received"
     ],
-    "deadline_rule": null,
+    "deadline_rule": {"trigger_event": "scheduled_service_date", "amount": null, "unit": "calendar_months", "is_verified": false, "suspends_other_deadlines": false, "source_ids": ["src_bus"], "note_el": "Αν ισχύουν οι ευρωπαϊκοί κανόνες, στείλτε το παράπονο στην εταιρεία εντός 3 μηνών από την ημερομηνία του προγραμματισμένου δρομολογίου. Κρατήστε αντίγραφο με την ημερομηνία αποστολής.", "note_en": "Where EU rules apply, send the complaint to the bus company within 3 months of the scheduled service. Keep a dated copy."},
     "channel": {
       "channel_type": "information_only",
       "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_en.htm",
@@ -2058,10 +2194,11 @@
     "source_ids": [
       "src_bus"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "reading_source_id": "src_bus"
   },
   {
     "id": "proc_tour_info",
@@ -2130,10 +2267,13 @@
     "source_ids": [
       "src_tour"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Πριν πληρώσετε, ζητήστε να δείτε γραπτώς τι ισχύει για ακύρωση και ποιος θα σας βοηθήσει αν προκύψει πρόβλημα στο ταξίδι.",
+    "next_step_en": "Before paying, ask for the cancellation terms in writing and find out who can help during the trip.",
+    "reading_source_id": "src_tour"
   },
   {
     "id": "proc_tour_change",
@@ -2202,10 +2342,13 @@
     "source_ids": [
       "src_tour"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Στείλτε στον διοργανωτή τους όρους της κράτησης. Επισημάνετε τη συγκεκριμένη παροχή ή αλλαγή και ζητήστε γραπτή απάντηση πριν δεχτείτε άλλη πρόταση.",
+    "next_step_en": "Send the organiser the booking terms. Highlight the service or change in question and ask for a written answer before accepting an alternative.",
+    "reading_source_id": "src_tour"
   },
   {
     "id": "proc_tour_service",
@@ -2274,10 +2417,13 @@
     "source_ids": [
       "src_tour"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Στείλτε στον διοργανωτή τους όρους της κράτησης. Επισημάνετε τη συγκεκριμένη παροχή ή αλλαγή και ζητήστε γραπτή απάντηση πριν δεχτείτε άλλη πρόταση.",
+    "next_step_en": "Send the organiser the booking terms. Highlight the service or change in question and ask for a written answer before accepting an alternative.",
+    "reading_source_id": "src_tour"
   },
   {
     "id": "proc_lease_defect",
@@ -2348,10 +2494,13 @@
     "source_ids": [
       "src_lease"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Ενημερώστε άμεσα τον ιδιοκτήτη. Προτείνετε ώρες για αυτοψία και κρατήστε την ημερομηνία που συμφωνήσατε για την επισκευή.",
+    "next_step_en": "Notify the landlord promptly. Suggest times for an inspection and record the agreed repair date.",
+    "reading_source_id": "src_lease"
   },
   {
     "id": "proc_lease_return",
@@ -2422,10 +2571,13 @@
     "source_ids": [
       "src_lease"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Στην παράδοση καταγράψτε μαζί την κατάσταση του ακινήτου και τις ενδείξεις των μετρητών. Σημειώστε χωριστά ό,τι αμφισβητεί ο καθένας.",
+    "next_step_en": "At handover, record the condition of the property and meter readings together. List any points you disagree on separately.",
+    "reading_source_id": "src_lease"
   },
   {
     "id": "proc_lease_deposit",
@@ -2497,10 +2649,13 @@
       "src_lease",
       "src_deposit"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Στην παράδοση καταγράψτε μαζί την κατάσταση του ακινήτου και τις ενδείξεις των μετρητών. Σημειώστε χωριστά ό,τι αμφισβητεί ο καθένας.",
+    "next_step_en": "At handover, record the condition of the property and meter readings together. List any points you disagree on separately.",
+    "reading_source_id": "src_lease"
   },
   {
     "id": "proc_health_complaint",
@@ -2539,7 +2694,7 @@
       }
     ],
     "exclusions_el": [
-      "Οι πληροφορίες αφορούν νοσοκομεία του ΕΣΥ. Μην καταχωρίζετε ιατρικά δεδομένα στην εφαρμογή. Σε άμεσο κίνδυνο καλέστε το 112."
+      "Ο οδηγός αφορά τα δημόσια νοσοκομεία του ΕΣΥ. Μη γράφετε ιατρικά στοιχεία στην εφαρμογή. Σε άμεσο κίνδυνο καλέστε το 112."
     ],
     "exclusions_en": [
       "This guidance covers public hospitals in Greece’s national health system (ESY). Keep medical details out of the app. In immediate danger, call 112."
@@ -2570,10 +2725,13 @@
     "source_ids": [
       "src_health"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Ζητήστε το όνομα του αρμόδιου γραφείου και ασφαλή τρόπο επικοινωνίας. Αν καταθέσετε αίτημα, κρατήστε τον αριθμό πρωτοκόλλου για να μάθετε την πορεία του.",
+    "next_step_en": "Ask which hospital office can help and how to reach it securely. If you file a request, keep the reference number to check progress.",
+    "reading_source_id": "src_health"
   },
   {
     "id": "proc_health_guidance",
@@ -2612,7 +2770,7 @@
       }
     ],
     "exclusions_el": [
-      "Οι πληροφορίες αφορούν νοσοκομεία του ΕΣΥ. Μην καταχωρίζετε ιατρικά δεδομένα στην εφαρμογή. Σε άμεσο κίνδυνο καλέστε το 112."
+      "Ο οδηγός αφορά τα δημόσια νοσοκομεία του ΕΣΥ. Μη γράφετε ιατρικά στοιχεία στην εφαρμογή. Σε άμεσο κίνδυνο καλέστε το 112."
     ],
     "exclusions_en": [
       "This guidance covers public hospitals in Greece’s national health system (ESY). Keep medical details out of the app. In immediate danger, call 112."
@@ -2643,10 +2801,13 @@
     "source_ids": [
       "src_health"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Ζητήστε το όνομα του αρμόδιου γραφείου και ασφαλή τρόπο επικοινωνίας. Αν καταθέσετε αίτημα, κρατήστε τον αριθμό πρωτοκόλλου για να μάθετε την πορεία του.",
+    "next_step_en": "Ask which hospital office can help and how to reach it securely. If you file a request, keep the reference number to check progress.",
+    "reading_source_id": "src_health"
   },
   {
     "id": "proc_health_access",
@@ -2685,7 +2846,7 @@
       }
     ],
     "exclusions_el": [
-      "Οι πληροφορίες αφορούν νοσοκομεία του ΕΣΥ. Μην καταχωρίζετε ιατρικά δεδομένα στην εφαρμογή. Σε άμεσο κίνδυνο καλέστε το 112."
+      "Ο οδηγός αφορά τα δημόσια νοσοκομεία του ΕΣΥ. Μη γράφετε ιατρικά στοιχεία στην εφαρμογή. Σε άμεσο κίνδυνο καλέστε το 112."
     ],
     "exclusions_en": [
       "This guidance covers public hospitals in Greece’s national health system (ESY). Keep medical details out of the app. In immediate danger, call 112."
@@ -2716,10 +2877,13 @@
     "source_ids": [
       "src_health"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Ζητήστε το όνομα του αρμόδιου γραφείου και ασφαλή τρόπο επικοινωνίας. Αν καταθέσετε αίτημα, κρατήστε τον αριθμό πρωτοκόλλου για να μάθετε την πορεία του.",
+    "next_step_en": "Ask which hospital office can help and how to reach it securely. If you file a request, keep the reference number to check progress.",
+    "reading_source_id": "src_health"
   },
   {
     "id": "proc_terms_renew",
@@ -2788,10 +2952,13 @@
     "source_ids": [
       "src_terms"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Αντιγράψτε τον συγκεκριμένο όρο στο μήνυμά σας. Ζητήστε να σας εξηγήσουν πώς εφαρμόστηκε στη δική σας σύμβαση και τι μπορεί να διορθωθεί.",
+    "next_step_en": "Quote the exact clause in your message. Ask how it was applied to your contract and what the business can do to put things right.",
+    "reading_source_id": "src_terms"
   },
   {
     "id": "proc_terms_penalty",
@@ -2860,10 +3027,13 @@
     "source_ids": [
       "src_terms"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Αντιγράψτε τον συγκεκριμένο όρο στο μήνυμά σας. Ζητήστε να σας εξηγήσουν πώς εφαρμόστηκε στη δική σας σύμβαση και τι μπορεί να διορθωθεί.",
+    "next_step_en": "Quote the exact clause in your message. Ask how it was applied to your contract and what the business can do to put things right.",
+    "reading_source_id": "src_terms"
   },
   {
     "id": "proc_terms_unilateral",
@@ -2932,10 +3102,13 @@
     "source_ids": [
       "src_terms"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Αντιγράψτε τον συγκεκριμένο όρο στο μήνυμά σας. Ζητήστε να σας εξηγήσουν πώς εφαρμόστηκε στη δική σας σύμβαση και τι μπορεί να διορθωθεί.",
+    "next_step_en": "Quote the exact clause in your message. Ask how it was applied to your contract and what the business can do to put things right.",
+    "reading_source_id": "src_terms"
   },
   {
     "id": "proc_geo_redirect",
@@ -3002,12 +3175,16 @@
     "lawyer_recommended": false,
     "template_id": "tpl_geo_redirect",
     "source_ids": [
-      "src_geo"
+      "src_geo",
+      "src_ecc_scope"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Κρατήστε στιγμιότυπα των διαθέσιμων επιλογών πριν και μετά την αλλαγή χώρας, χωρίς στοιχεία πληρωμής. Για αγορά από άλλη χώρα δείτε αν μπορεί να βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή.",
+    "next_step_en": "Save screenshots of the options before and after changing country, leaving out payment details. For a cross-border purchase, check whether the European Consumer Centre can help.",
+    "reading_source_id": "src_geo"
   },
   {
     "id": "proc_geo_payment",
@@ -3074,12 +3251,16 @@
     "lawyer_recommended": false,
     "template_id": "tpl_geo_payment",
     "source_ids": [
-      "src_geo"
+      "src_geo",
+      "src_ecc_scope"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Κρατήστε στιγμιότυπα των διαθέσιμων επιλογών πριν και μετά την αλλαγή χώρας, χωρίς στοιχεία πληρωμής. Για αγορά από άλλη χώρα δείτε αν μπορεί να βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή.",
+    "next_step_en": "Save screenshots of the options before and after changing country, leaving out payment details. For a cross-border purchase, check whether the European Consumer Centre can help.",
+    "reading_source_id": "src_geo"
   },
   {
     "id": "proc_geo_pickup",
@@ -3146,12 +3327,16 @@
     "lawyer_recommended": false,
     "template_id": "tpl_geo_pickup",
     "source_ids": [
-      "src_geo"
+      "src_geo",
+      "src_ecc_scope"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Κρατήστε στιγμιότυπα των διαθέσιμων επιλογών πριν και μετά την αλλαγή χώρας, χωρίς στοιχεία πληρωμής. Για αγορά από άλλη χώρα δείτε αν μπορεί να βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή.",
+    "next_step_en": "Save screenshots of the options before and after changing country, leaving out payment details. For a cross-border purchase, check whether the European Consumer Centre can help.",
+    "reading_source_id": "src_geo"
   },
   {
     "id": "proc_debt_frequency",
@@ -3221,10 +3406,13 @@
     "source_ids": [
       "src_debt"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Ζητήστε γραπτώς από τον πιστωτή να σας πει ποια εταιρεία ανέλαβε την ενημέρωση. Συγκρίνετε τις ημερομηνίες με το ιστορικό κλήσεων.",
+    "next_step_en": "Ask the creditor in writing which company it asked to contact you. Compare the dates with your call history.",
+    "reading_source_id": "src_debt"
   },
   {
     "id": "proc_debt_third",
@@ -3294,10 +3482,13 @@
     "source_ids": [
       "src_debt"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Ζητήστε γραπτώς από τον πιστωτή να σας πει ποια εταιρεία ανέλαβε την ενημέρωση. Συγκρίνετε τις ημερομηνίες με το ιστορικό κλήσεων.",
+    "next_step_en": "Ask the creditor in writing which company it asked to contact you. Compare the dates with your call history.",
+    "reading_source_id": "src_debt"
   },
   {
     "id": "proc_debt_hidden",
@@ -3367,10 +3558,13 @@
     "source_ids": [
       "src_debt"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Ζητήστε γραπτώς από τον πιστωτή να σας πει ποια εταιρεία ανέλαβε την ενημέρωση. Συγκρίνετε τις ημερομηνίες με το ιστορικό κλήσεων.",
+    "next_step_en": "Ask the creditor in writing which company it asked to contact you. Compare the dates with your call history.",
+    "reading_source_id": "src_debt"
   },
   {
     "id": "proc_bank_report",
@@ -3441,10 +3635,13 @@
       "src_bank",
       "src_hobis_scope"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Για προσωπική διαφορά, απευθυνθείτε χωριστά στην τράπεζα. Κρατήστε την απάντηση για τυχόν αίτημα μεσολάβησης.",
+    "next_step_en": "For an individual dispute, contact the bank separately. Keep its reply in case you request mediation.",
+    "reading_source_id": "src_bank"
   },
   {
     "id": "proc_bank_mediation",
@@ -3498,7 +3695,7 @@
       "Written complaint you sent the bank",
       "The bank’s reply"
     ],
-    "deadline_rule": null,
+    "deadline_rule": {"trigger_event": "complaint_submitted_date", "amount": 1, "unit": "calendar_years", "is_verified": false, "suspends_other_deadlines": false, "note_el": "Η προθεσμία για να ζητήσετε μεσολάβηση είναι 1 έτος από τότε που υποβάλατε το παράπονο στον πάροχο. Μετρά η ημερομηνία του παραπόνου σας, όχι της απάντησης.", "note_en": "You have 1 year to request mediation, counted from the date you complained to the provider. Use the date of your complaint, even if the reply came later.", "source_ids": ["src_hobis", "src_hobis_scope"]},
     "channel": {
       "channel_type": "information_only",
       "official_url": "https://hobis.gr/ombudsman/",
@@ -3513,11 +3710,15 @@
     "template_id": "tpl_bank_mediation",
     "source_ids": [
       "src_bank",
-      "src_hobis_scope"
+      "src_hobis_scope",
+      "src_hobis"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
-    "next_review": "2027-01-24"
+    "next_review": "2027-01-24",
+    "next_step_el": "Για μεσολάβηση, ελέγξτε τον κατάλογο των παρόχων που συμμετέχουν. Κρατήστε το αποδεικτικό του πρώτου παραπόνου και εξηγήστε ποιο ποσό ή ποια ενέργεια αμφισβητείτε.",
+    "next_step_en": "For mediation, check the list of participating providers. Keep proof of your first complaint and specify the amount or action you dispute.",
+    "reading_source_id": "src_hobis"
   }
 ]

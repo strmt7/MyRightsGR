@@ -4,7 +4,7 @@
 - [x] Monorepo layout mirroring PDF B/17 (no `services/api`)
 - [x] Proprietary `LICENSE`, bilingual EULAs, `license-policy.json`, `THIRD_PARTY_NOTICES.md`
 - [x] Zero-leak / zero-cost / license compliance script (`tools/compliance/check_all.py`)
-- [x] Validated catalog structure with 42 directory entries, 61 draft procedures, 47 references and 50 templates
+- [x] Validated catalog structure with 42 directory entries, 61 draft procedures, 60 references and 50 templates
 - [x] Deterministic Rights Graph engine + golden test suite (332 synthetic scenarios)
 - [ ] Owner decides on visibility after reviewing repository access and the [no-cost CI conditions](LAUNCH_EVIDENCE.md)
 - [ ] Owner confirms ADR-001 (Native Android Kotlin/Compose) and `applicationId`

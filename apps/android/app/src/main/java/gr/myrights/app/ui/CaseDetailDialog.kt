@@ -123,7 +123,7 @@ internal fun CaseDetailDialog(
     var recipientInput by remember(caseRecord.id) {
         val defaultRec = when (procedure?.channel?.channelType) {
             "email_handoff" -> procedure.channel.officialEmail ?: ""
-            else -> authority?.officialUrl ?: ""
+            else -> procedure?.channel?.officialUrl.orEmpty()
         }
         mutableStateOf(defaultRec)
     }
@@ -279,7 +279,10 @@ internal fun CaseDetailDialog(
                         Text(if (isGreek) "Πηγές για τη διαδικασία" else tr("Sources for this procedure"))
                         Icon(if (sources) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null)
                     }
-                    if (sources) References(procedure, catalog, isGreek)
+                    if (sources) {
+                        GuideAdvice(procedure, catalog, isGreek)
+                        References(procedure, catalog, isGreek)
+                    }
                 }
             }
             Panel {
@@ -353,6 +356,7 @@ internal fun CaseDetailDialog(
                         else tr("Only the website will open. Copy your draft first if you need it there."), style = fonts.bodySmall)
                     OutlinedTextField(
                         value = recipientInput,
+                        readOnly = !email,
                         onValueChange = { recipientInput = it },
                         label = { Text(if (email) {
                             if (isGreek) "Email παραλήπτη" else tr("Recipient email")

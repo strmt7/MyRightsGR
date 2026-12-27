@@ -112,6 +112,20 @@ internal fun ProPage(greek: Boolean, billing: BillingState, close: () -> Unit, r
             Text(if (greek) "Η αναζήτηση, ο κατάλογος φορέων και οι αριθμοί έκτακτης ανάγκης είναι δωρεάν. Μπορείτε να έχετε έως δύο ενεργούς φακέλους."
                 else tr("Search, the directory and emergency numbers are free. You can keep up to two cases active at a time."), style = fonts.bodyMedium)
             Text(stringResource(R.string.pro_terms), style = fonts.bodyMedium)
+            var rights by remember { mutableStateOf(false) }
+            Column(Modifier.fillMaxWidth()) {
+                OutlinedButton({ rights = !rights }, Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.pro_rights), Modifier.weight(1f, fill = false))
+                    Icon(if (rights) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
+                }
+                AnimatedVisibility(rights) {
+                    Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(stringResource(R.string.pro_restore_scope), style = fonts.bodyMedium)
+                        Text(stringResource(R.string.pro_withdrawal), style = fonts.bodyMedium)
+                        Text(stringResource(R.string.pro_remedies), style = fonts.bodyMedium)
+                    }
+                }
+            }
             val offer = billing.paywall()
             offer.price?.let { price ->
                 Primary(if (greek) "Αγορά Pro · $price" else tr("Buy Pro · {0}", price), onClick = purchase)

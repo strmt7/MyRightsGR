@@ -158,6 +158,7 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
                 f"Authority {auth['id']} domain '{domain}' not found in official_url '{auth['official_url']}'"
             )
 
+    templates = {t["id"]: t for t in catalog["templates"]}
     for proc in catalog["procedures"]:
         pid = proc["id"]
         if proc["authority_id"] not in authority_ids:
@@ -167,11 +168,28 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
         for sid in proc.get("source_ids", []):
             if sid not in source_ids:
                 errors.append(f"Procedure {pid} references unknown source_id: {sid}")
+        cited = set(proc.get("source_ids", []))
+        if proc.get("reading_source_id") not in cited:
+            errors.append(f"Procedure {pid} needs a cited reading link")
+        steps = [bool((proc.get(f"next_step_{lang}") or "").strip()) for lang in ("el", "en")]
+        if steps[0] != steps[1] or (not steps[0] and not proc.get("deadline_rule")):
+            errors.append(f"Procedure {pid} needs a follow-up in both languages")
+        if not proc.get("evidence_checklist_el") or not proc.get("evidence_checklist_en"):
+            errors.append(f"Procedure {pid} needs a checklist")
         tid = proc.get("template_id")
+        if tid in templates and not set(templates[tid]["source_ids"]) <= cited:
+            errors.append(f"Procedure {pid} does not cite its template sources")
+        if (proc.get("remedy_type") == "formal_appeal" and not tid
+                and proc["channel"]["channel_type"] != "information_only"):
+            errors.append(f"Procedure {pid} has no dedicated appeal form")
         if tid is not None and tid not in template_ids:
             errors.append(f"Procedure {pid} references unknown template_id: {tid}")
         dr = proc.get("deadline_rule")
         if dr:
+            if not dr.get("source_ids") or not set(dr["source_ids"]) <= cited:
+                errors.append(f"Procedure {pid} must cite the time limit sources")
+            if not all((dr.get(f"note_{lang}") or "").strip() for lang in ("el", "en")):
+                errors.append(f"Procedure {pid} missing timing explanation")
             for sid in dr.get("source_ids", []):
                 if sid not in source_ids:
                     errors.append(f"Procedure {pid} deadline references unknown source_id: {sid}")
@@ -269,7 +287,7 @@ def make_manifest(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build & validate MyRightsGR catalog.")
-    parser.add_argument("--version", default="2026.12.27.3")
+    parser.add_argument("--version", default="2026.12.27.4")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--sign-key", type=Path, default=None, help="Offline Ed25519 PEM private key path")
     parser.add_argument("--key-id", default="unsigned-draft")

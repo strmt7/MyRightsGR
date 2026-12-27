@@ -14,4 +14,8 @@
     <string name="report_android">Android diagnostics</string>
     <string name="report_include">Include error counts in the report</string>
     <string name="pro_terms">Pro is a one-time purchase with no automatic renewal. Check the price and terms in Google Play before paying. No deadlines have been verified for reminders yet.</string>
+    <string name="pro_rights">Your rights when buying Pro</string>
+    <string name="pro_restore_scope">Check who sells Pro before you pay and keep the purchase confirmation. Restoring your purchase through Google Play restores access to Pro. You need a separate backup to recover your cases.</string>
+    <string name="pro_withdrawal">For paid digital content supplied without a physical copy, you usually have 14 days from entering the contract to withdraw. The right can end early only if supply has begun, you expressly agreed in advance to an early start, you acknowledged losing the right and you received confirmation in a form you can keep, such as an email.</string>
+    <string name="pro_remedies">To withdraw, tell the seller in time and keep proof. If Pro doesn’t work as described, ask the seller to fix it. Depending on the circumstances, you may be entitled to a price reduction or to end the contract.</string>
 </resources>

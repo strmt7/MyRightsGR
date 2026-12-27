@@ -4,6 +4,10 @@ import com.google.crypto.tink.subtle.Ed25519Sign
 import gr.myrights.app.security.VaultStore
 import gr.myrights.domain.CatalogManifest
 import org.junit.Assert.*
+import gr.myrights.app.ui.Request
+import gr.myrights.app.ui.guideReply
+import gr.myrights.domain.CatalogPackage
+import gr.myrights.rules.ReviewPolicy
 import org.junit.Test
 import java.io.File
 import java.time.Instant
@@ -47,9 +51,53 @@ class CatalogVerifierTest {
         assertThrows(Exception::class.java) { check(sign(manifest.copy(catalogVersion = "2026.12.24.2"))) }
     }
 
+    private val catalog by lazy {
+        CatalogVerifier.json.decodeFromString<CatalogPackage>(File("src/main/assets/catalog.json").readText())
+    }
+
+    @Test fun everyGuideHasFollowUpReadingAndConsistentEvidence() {
+        val now = Instant.parse(catalog.createdAt).plusSeconds(120)
+        catalog.procedures.forEach { p ->
+            assertTrue(p.id, ReviewPolicy.currentGuidance(catalog, p, now))
+            assertTrue(p.id, p.readingSourceId in p.sourceIds)
+            assertNotNull(p.id, catalog.sourceById(requireNotNull(p.readingSourceId)))
+            assertTrue(p.id, p.evidenceChecklistEn.isNotEmpty() && p.evidenceChecklistEl.isNotEmpty())
+            assertTrue(p.id, p.nextStepEn != null && p.nextStepEl != null || p.deadlineRule != null)
+            p.templateId?.let { assertTrue(p.id, p.sourceIds.containsAll(requireNotNull(catalog.templateById(it)).sourceIds)) }
+            p.deadlineRule?.let { assertTrue(p.id, it.sourceIds.isNotEmpty() && p.sourceIds.containsAll(it.sourceIds)) }
+            if (catalog.status.name == "draft") {
+                assertNull(p.id, ReviewPolicy.deadline(catalog, p, now))
+                assertFalse(p.id, ReviewPolicy.handoff(catalog, p, now))
+            }
+        }
+    }
+
+    @Test fun appealInformationNeverUsesAGenericLetterOrASingleFixedInterval() {
+        for (id in listOf("proc_aade_ded_appeal", "proc_efka_tde_objection")) {
+            val p = requireNotNull(catalog.procedureById(id))
+            assertNull(p.templateId)
+            assertEquals("information_only", p.channel.channelType)
+            assertNull(requireNotNull(p.deadlineRule).amount)
+        }
+    }
+
+    @Test fun followUpDiffersFromSummaryAndStaleGuidanceDoesNotQuoteTimeLimits() {
+        val now = Instant.now()
+        val p = requireNotNull(catalog.procedureById("proc_aade_ded_appeal")).copy(nextReview = "2099-01-01")
+        val fresh = catalog.copy(procedures = listOf(p), createdAt = now.minusSeconds(30).toString(),
+            expiresAt = now.plusSeconds(600).toString(),
+            sources = catalog.sources.map { it.copy(nextReview = "2099-01-01", effectiveFrom = null) })
+        assertEquals(p.nextStepEl, guideReply(p, fresh, true, Request.Next))
+        assertEquals(p.nextStepEn, guideReply(p, fresh, false, Request.Next))
+        assertNotEquals(p.summaryEl, guideReply(p, fresh, true, Request.Next))
+        assertTrue(guideReply(p, fresh, true, Request.Deadline).contains("31 Αυγούστου"))
+        val expired = fresh.copy(expiresAt = now.minusSeconds(1).toString())
+        assertFalse(guideReply(p, expired, true, Request.Deadline).contains("31 Αυγούστου"))
+        val overdue = fresh.copy(sources = fresh.sources.map { it.copy(nextReview = "2001-01-01") })
+        assertFalse(guideReply(p, overdue, false, Request.Deadline).contains("60 days"))
+    }
+
     @Test fun onlyUnchangedPackagedReferencesOpen() {
-        val catalog = CatalogVerifier.json.decodeFromString<gr.myrights.domain.CatalogPackage>(
-            File("src/main/assets/catalog.json").readText())
         for (source in catalog.sources) {
             assertEquals(source.id, source.url, CatalogVerifier.readingLink(source, catalog)?.toASCIIString())
             assertNull(CatalogVerifier.readingLink(source.copy(url = source.url + "different"), catalog))

@@ -8,7 +8,6 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -23,7 +22,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.ui.platform.LocalContext
 import gr.myrights.domain.*
 import gr.myrights.retrieval.LocalBm25Retriever
 import gr.myrights.rules.*
@@ -291,7 +289,6 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
     val expand = LocalOptions.current.details
     val facts = state.facts()
     val result = remember(facts, state.query, catalog, greek) { engine.route(facts, retriever.search(state.query), isGreek = greek) }
-    val context = LocalContext.current
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
             StepBack(if (!state.hasQuestions()) stringResource(R.string.all_topics) else if (greek) "Αλλαγή απαντήσεων" else tr("Change answers"), back)
@@ -356,10 +353,8 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                     }
                     if (p.reviewStatus != "reviewed" && catalog.status != CatalogStatus.draft) Text(if (greek) "Εκκρεμεί νομικός έλεγχος" else tr("Awaiting legal review"),
                         color = colors.tertiary, style = fonts.labelMedium)
-                    ReviewPolicy.deadline(catalog, p)?.let {
-                        Text(if (greek) it.noteEl else tr(it.noteEn), style = fonts.labelLarge)
-                    }
                     match.warnings.filterNot { it == result.freshnessWarning }.forEach { Notice(if (greek) it else tr(it)) }
+                    GuideAdvice(p, catalog, greek)
                     val expandedLabel = if (greek) "Οι λεπτομέρειες εμφανίζονται" else tr("Expanded")
                     val collapsedLabel = if (greek) "Οι λεπτομέρειες είναι κρυμμένες" else tr("Collapsed")
                     TextButton({ more = !more }, modifier = Modifier.semantics {
@@ -377,12 +372,11 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                         }
                     }
                     Primary(if (greek) "Άνοιγμα φακέλου" else tr("Open a case")) { create(match, state.query, facts) }
-                    if (referenceOnly) Text(if (greek) "Πληροφορίες από τον φορέα" else tr("Further information from"), style = fonts.labelMedium)
-                    if (referenceOnly) Text(if (greek) authority.nameEl else tr(authority.nameEn), style = fonts.bodyMedium)
-                    OutlinedButton({ openVerifiedUrl(context, authority.officialUrl, authority) }, Modifier.fillMaxWidth()) {
-                        Text(authority.officialDomain, Modifier.weight(1f, fill = false))
-                        Spacer(Modifier.width(8.dp))
-                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(18.dp))
+                    if (!more) p.readingSourceId?.takeIf { it in p.sourceIds }?.let { id ->
+                        catalog.sourceById(id)?.let { source ->
+                            Text(if (greek) source.titleEl else tr(source.titleEn), style = fonts.labelLarge)
+                            ReferenceLink(id, catalog, greek)
+                        }
                     }
                 }
             }

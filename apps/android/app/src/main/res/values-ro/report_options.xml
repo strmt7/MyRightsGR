@@ -14,4 +14,8 @@
     <string name="report_android">Diagnosticare Android</string>
     <string name="report_include">Includeți numărul de erori în raport</string>
     <string name="pro_terms">Plătiți pentru Pro o singură dată. Nu există reînnoire automată. Verificați prețul și condițiile în Google Play înainte de plată. Încă nu există termene verificate pentru mementouri.</string>
+    <string name="pro_rights">Drepturile dumneavoastră la cumpărarea Pro</string>
+    <string name="pro_restore_scope">Verificați cine vinde Pro înainte de a plăti și păstrați confirmarea cumpărării. Restabilirea achiziției prin Google Play vă redă accesul la Pro. Pentru a recupera dosarele, aveți nevoie de o copie de siguranță separată.</string>
+    <string name="pro_withdrawal">Pentru conținut digital plătit, furnizat fără suport material, vă puteți retrage de regulă în 14 zile de la încheierea contractului. Puteți pierde acest drept mai devreme numai dacă furnizarea a început, v-ați dat în prealabil acordul expres pentru începerea ei înainte de termen, ați recunoscut că pierdeți dreptul și ați primit o confirmare pe care o puteți păstra, de exemplu prin e-mail.</string>
+    <string name="pro_remedies">Pentru a vă retrage, anunțați vânzătorul în termen și păstrați dovada. Dacă Pro nu funcționează conform descrierii, cereți vânzătorului să remedieze problema. După caz, puteți avea dreptul la o reducere de preț sau la încetarea contractului.</string>
 </resources>

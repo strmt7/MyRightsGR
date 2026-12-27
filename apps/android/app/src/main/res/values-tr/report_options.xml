@@ -14,4 +14,8 @@
     <string name="report_android">Android tanılama verileri</string>
     <string name="report_include">Hata sayılarını rapora ekle</string>
     <string name="pro_terms">Pro için yalnızca bir kez ödeme yaparsınız. Otomatik yenileme yoktur. Ödemeden önce Google Play’de fiyatı ve koşulları kontrol edin. Hatırlatıcılar için henüz doğrulanmış bir süre yok.</string>
+    <string name="pro_rights">Pro satın alırken haklarınız</string>
+    <string name="pro_restore_scope">Ödeme yapmadan önce satıcının kim olduğunu kontrol edin ve satın alma onayını saklayın. Satın alma işlemini Google Play üzerinden geri yüklediğinizde Pro erişiminiz geri gelir. Dosyalarınızı geri almak için ayrı bir yedek gerekir.</string>
+    <string name="pro_withdrawal">Fiziksel ortamda sunulmayan ücretli dijital içeriklerde cayma süresi genellikle sözleşme tarihinden itibaren 14 gündür. Bu hakkı daha erken kaybetmeniz için teslimin başlamış olması, erken teslime önceden açıkça onay vermeniz, cayma hakkınızı kaybedeceğinizi kabul etmeniz ve e-posta gibi saklayabileceğiniz bir teyit almanız gerekir.</string>
+    <string name="pro_remedies">Caymak istiyorsanız süresi içinde satıcıya bildirin ve bildirim belgesini saklayın. Pro açıklandığı gibi çalışmıyorsa satıcıdan sorunu gidermesini isteyin. Duruma göre bedelde indirim veya sözleşmeyi sona erdirme hakkınız olabilir.</string>
 </resources>

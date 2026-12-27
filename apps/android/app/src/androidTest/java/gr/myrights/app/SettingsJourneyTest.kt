@@ -10,6 +10,7 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -507,6 +508,37 @@ class SettingsJourneyTest {
         device.pressBack()
         compose.waitForIdle()
         assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 8000))
+    }
+
+    @Test fun proRightsExpandAndCollapseWithoutStartingCheckout() = fixture {
+        enterSettings()
+        tapSetting("Δικαιώματα Pro")
+        val rights = "Τα δικαιώματά σας με το Pro"
+        tapSetting(rights)
+        compose.onNodeWithText("14 ημέρες", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Αν θέλετε να υπαναχωρήσετε", substring = true).performScrollTo().assertIsDisplayed()
+        tapSetting(rights)
+        compose.onNodeWithText("14 ημέρες", substring = true).assertDoesNotExist()
+    }
+
+    @Test fun findAGuideByLawWithoutStartingACase() = fixture {
+        compose.onNodeWithText("Φορείς").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("source-library").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("library-TimeLimits").performScrollTo().performClick().assertIsSelected()
+        compose.onNodeWithText("Θέμα, νόμος ή πηγή").performTextInput("5104")
+        compose.waitForIdle()
+        val title = "Ενδικοφανής προσφυγή για φορολογική πράξη"
+        compose.onNodeWithText(title).performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Για κάθε λόγο προσφυγής", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Ν. 5104/2024 · Ενδικοφανής προσφυγή").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(title).performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("library-Guides").performScrollTo().performClick().assertIsSelected()
+        compose.onNodeWithText(title).performScrollTo().assertIsDisplayed()
+        assertTrue(app.vaultStore.loadCases().isEmpty())
     }
 
     @Test fun fastTabChangesEndOnOnePageAndBackReturnsHome() = fixture { scenario ->

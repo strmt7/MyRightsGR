@@ -96,7 +96,10 @@ data class ProcedureRecord(
     val version: String,
     val status: String,
     @SerialName("review_status") val reviewStatus: String,
-    @SerialName("next_review") val nextReview: String? = null
+    @SerialName("next_review") val nextReview: String? = null,
+    @SerialName("reading_source_id") val readingSourceId: String? = null,
+    @SerialName("next_step_el") val nextStepEl: String? = null,
+    @SerialName("next_step_en") val nextStepEn: String? = null
 )
 
 @Serializable

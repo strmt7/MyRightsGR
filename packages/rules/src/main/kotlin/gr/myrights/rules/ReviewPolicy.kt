@@ -15,12 +15,25 @@ object ReviewPolicy {
     private fun sources(catalog: CatalogPackage, ids: List<String>, today: LocalDate): Boolean =
         ids.isNotEmpty() && ids.all { id ->
             val source = catalog.sources.singleOrNull { it.id == id } ?: return@all false
-            source.reviewStatus == "reviewed" && current(source.nextReview, today) && runCatching {
-                val begins = source.effectiveFrom?.let(LocalDate::parse)
-                val ends = source.effectiveTo?.let(LocalDate::parse)
-                (begins == null || !begins.isAfter(today)) && (ends == null || today.isBefore(ends))
-            }.getOrDefault(false)
+            source.reviewStatus == "reviewed" && current(source.nextReview, today) && effective(source, today)
         }
+
+    /** Reading a draft is distinct from relying on it to calculate a date or file a case. */
+    fun currentGuidance(catalog: CatalogPackage, p: ProcedureRecord, now: Instant = Instant.now()): Boolean {
+        val today = now.atZone(zone).toLocalDate()
+        if (!CatalogFreshnessGuard.isFresh(catalog, now) || !current(p.nextReview, today) ||
+            catalog.procedures.singleOrNull { it.id == p.id } != p || p.sourceIds.isEmpty()) return false
+        return p.sourceIds.all { id ->
+            val source = catalog.sources.singleOrNull { it.id == id } ?: return@all false
+            current(source.nextReview, today) && effective(source, today)
+        }
+    }
+
+    private fun effective(source: SourceRecord, today: LocalDate): Boolean = runCatching {
+        val begins = source.effectiveFrom?.let(LocalDate::parse)
+        val ends = source.effectiveTo?.let(LocalDate::parse)
+        (begins == null || !begins.isAfter(today)) && (ends == null || today.isBefore(ends))
+    }.getOrDefault(false)
 
     fun procedure(catalog: CatalogPackage, p: ProcedureRecord, now: Instant = Instant.now()): Boolean {
         val today = now.atZone(zone).toLocalDate()
@@ -35,15 +48,16 @@ object ReviewPolicy {
     fun handoff(catalog: CatalogPackage, p: ProcedureRecord, now: Instant = Instant.now()): Boolean {
         if (!procedure(catalog, p, now) || p.channel.autoSubmitSupported ||
             p.channel.channelType !in setOf("web_handoff", "email_handoff", "manual_fallback")) return false
-        val id = p.templateId ?: return true
+        val id = p.templateId ?: return p.remedyType != "formal_appeal"
         val template = catalog.templates.singleOrNull { it.id == id } ?: return false
-        return template.reviewStatus == "reviewed" && sources(catalog, template.sourceIds, now.atZone(zone).toLocalDate())
+        return template.reviewStatus == "reviewed" && p.sourceIds.containsAll(template.sourceIds) &&
+            sources(catalog, template.sourceIds, now.atZone(zone).toLocalDate())
     }
 
     fun deadline(catalog: CatalogPackage, p: ProcedureRecord, now: Instant = Instant.now()): DeadlineRule? =
         p.deadlineRule?.takeIf {
             it.isVerified && it.unit == "calendar_days" && (it.amount ?: 0) > 0 &&
-                it.triggerEvent.isNotBlank() && procedure(catalog, p, now) &&
+                it.triggerEvent.isNotBlank() && p.sourceIds.containsAll(it.sourceIds) && procedure(catalog, p, now) &&
                 sources(catalog, it.sourceIds, now.atZone(zone).toLocalDate())
         }
 

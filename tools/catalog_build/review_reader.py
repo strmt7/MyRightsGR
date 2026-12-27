@@ -82,7 +82,7 @@ def render(revision):
                 out.append(f'<h3>{link(item["from"])} → {link(item["to"])}</h3>')
             else:
                 out.append(f"<h3>{escape(title(item))}</h3>")
-            for field in ("summary_el", "body_el", "legal_reference"):
+            for field in ("summary_el", "next_step_el", "body_el", "legal_reference"):
                 if item.get(field):
                     out.append(f'<pre>{escape(item[field])}</pre>')
             if group == "procedures":

@@ -6,16 +6,16 @@
     "required_facts": ["sender_name", "recipient_name", "order_ref", "event_date"],
     "body_el": "Προς: {{recipient_name}}\nΘέμα: Δήλωση υπαναχώρησης (παραγγελία {{order_ref}})\n\nΔηλώνω ότι υπαναχωρώ από τη σύμβαση που αφορά την παραγγελία {{order_ref}}, σύμφωνα με τον ν. 2251/1994 και την Οδηγία 2011/83/ΕΕ.\n\nΗμερομηνία παραλαβής ή σύναψης της σύμβασης: {{event_date}}\n\n{{summary}}\n\nΠαρακαλώ να επιβεβαιώσετε γραπτώς ότι λάβατε τη δήλωσή μου και να μου επιστρέψετε το ποσό που δικαιούμαι εντός της νόμιμης προθεσμίας. Αν χρειάζεται να επιστρέψω το προϊόν, ενημερώστε με σε ποια διεύθυνση να το στείλω.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
     "body_en": "To: {{recipient_name}}\nSubject: Notice of withdrawal for order {{order_ref}}\n\nI am withdrawing from the contract for order {{order_ref}} under Greek Law 2251/1994 and Directive 2011/83/EU.\n\nDate I received the goods or entered into the service contract: {{event_date}}\n\n{{summary}}\n\nPlease confirm in writing that you have received this notice and issue any refund due within the time allowed by law. If I need to return an item, please let me know where to send it.\n\nKind regards,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
-    "source_ids": ["src_law_2251_1994", "src_eu_2011_83"]
+    "source_ids": ["src_law_2251_1994", "src_eu_2011_83", "src_law_4933_2022", "src_law_5317_2026"]
   },
   {
     "id": "tpl_consumer_defect_warranty",
     "title_el": "Αίτημα αποκατάστασης βάσει της νόμιμης εγγύησης",
     "title_en": "Claim under the legal guarantee",
     "required_facts": ["sender_name", "recipient_name", "order_ref", "event_date", "summary"],
-    "body_el": "Προς: {{recipient_name}}\nΘέμα: Πρόβλημα με την αγορά μου (αρ. {{order_ref}})\n\nΗμερομηνία αγοράς ή παράδοσης: {{event_date}}\n\n{{summary}}\n\nΖητώ να εξετάσετε το πρόβλημα βάσει των νόμων 4967/2022 και 2251/1994. Θα ήθελα να μου εξηγήσετε γραπτώς αν προτείνετε επισκευή, αντικατάσταση, αποκατάσταση της υπηρεσίας, μείωση του τιμήματος ή επιστροφή χρημάτων.\n\nΠαρακαλώ να μου δώσετε αριθμό αναφοράς και να με ενημερώσετε αν χρειάζεστε άλλα στοιχεία για την αγορά με αριθμό {{order_ref}}.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
-    "body_en": "To: {{recipient_name}}\nSubject: Problem with my purchase (reference {{order_ref}})\n\nDate of purchase or delivery: {{event_date}}\n\n{{summary}}\n\nPlease explain in writing how you propose to put this right under Greek Laws 4967/2022 and 2251/1994. Depending on the circumstances, this could involve a repair, a replacement, restoring the service, a price reduction or a refund.\n\nPlease give me a reference number for this claim and let me know if you need any further details about purchase {{order_ref}}.\n\nKind regards,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
-    "source_ids": ["src_law_4967_2022", "src_law_2251_1994"]
+    "body_el": "Προς: {{recipient_name}}\nΘέμα: Πρόβλημα με την αγορά μου (αρ. {{order_ref}})\n\nΗμερομηνία αγοράς ή παράδοσης: {{event_date}}\n\n{{summary}}\n\nΖητώ να εξετάσετε το πρόβλημα και να με ενημερώσετε γραπτώς αν είναι δυνατή η επισκευή ή η αντικατάσταση του προϊόντος και πότε μπορεί να γίνει. Αν καμία από τις δύο λύσεις δεν είναι εφικτή, παρακαλώ εξηγήστε μου τον λόγο.\n\nΠαρακαλώ να μου δώσετε αριθμό αναφοράς και να με ενημερώσετε αν χρειάζεστε άλλα στοιχεία για την αγορά με αριθμό {{order_ref}}.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
+    "body_en": "To: {{recipient_name}}\nSubject: Problem with my purchase (reference {{order_ref}})\n\nDate of purchase or delivery: {{event_date}}\n\n{{summary}}\n\nPlease let me know in writing whether you can repair or replace the item and how long it would take. If neither is possible, please explain why.\n\nPlease give me a reference number for this claim and let me know if you need any further details about purchase {{order_ref}}.\n\nKind regards,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_law_4967_2022", "src_law_2251_1994", "src_repair_5317_2026"]
   },
   {
     "id": "tpl_consumer_ombudsman_adr",
@@ -96,7 +96,7 @@
     "required_facts": ["sender_name", "recipient_name", "summary"],
     "body_el": "Προς: {{recipient_name}}\nΘέμα: Αίτημα για την υπόθεση με αριθμό {{order_ref}}\n\nΗμερομηνία περιστατικού: {{event_date}}\n\n{{summary}}\n\nΠαρακαλώ να πρωτοκολλήσετε το αίτημά μου, να μου γνωστοποιήσετε τον αριθμό πρωτοκόλλου και να μου απαντήσετε γραπτώς. Αν χρειάζονται συμπληρωματικά δικαιολογητικά, ενημερώστε με πώς μπορώ να τα υποβάλω.\n\nΠαρακαλώ να διευκρινίσετε αν απαιτείται χωριστή ένσταση ή προσφυγή και ποια διαδικασία ισχύει. Χρειάζεται να ελέγξω τις προθεσμίες για τυχόν διοικητική ή δικαστική προσφυγή ανεξάρτητα από το αίτημα αυτό.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
     "body_en": "To: {{recipient_name}}\nSubject: Request concerning case {{order_ref}}\n\nDate of incident: {{event_date}}\n\n{{summary}}\n\nPlease register my request, send me the registration number and respond in writing. If you need any further documents, please let me know how to submit them.\n\nPlease tell me whether I need to file a separate objection or appeal and how to do so. I need to check any administrative or court deadlines independently of this request.\n\nKind regards,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
-    "source_ids": ["src_synigoros_politi", "src_gov_gr"]
+    "source_ids": ["src_synigoros_politi", "src_ombudsman_law"]
   },
   {
     "id": "tpl_ferry_cancel",
@@ -556,11 +556,11 @@
   },
   {
     "id": "tpl_raaey_energy_complaint",
-    "title_el": "Παράπονο για παροχή ενέργειας μέσω MyRAE",
-    "title_en": "Energy service complaint through MyRAE",
+    "title_el": "Παράπονο για παροχή ενέργειας μέσω MyRAAEY",
+    "title_en": "Energy service complaint through MyRAAEY",
     "required_facts": ["sender_name", "order_ref", "summary"],
-    "body_el": "Παράπονο για παροχή ενέργειας μέσω MyRAE\n\nΓια την παροχή {{order_ref}} θα ήθελα να εξετάσετε το παρακάτω ζήτημα και να μου απαντήσετε γραπτώς.\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
-    "body_en": "Energy service complaint through MyRAE\n\nPlease look into the issue below with supply {{order_ref}} and reply in writing.\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
+    "body_el": "Παράπονο για παροχή ενέργειας μέσω MyRAAEY\n\nΓια την παροχή {{order_ref}} θα ήθελα να εξετάσετε το παρακάτω ζήτημα και να μου απαντήσετε γραπτώς.\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
+    "body_en": "Energy service complaint through MyRAAEY\n\nPlease look into the issue below with supply {{order_ref}} and reply in writing.\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
     "source_ids": ["src_raaey", "src_energy_myrae", "src_energy_mediation"]
   },
   {

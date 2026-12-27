@@ -14,4 +14,8 @@
     <string name="report_android">Diagnostikimi në Android</string>
     <string name="report_include">Shtoni numrin e gabimeve në raport</string>
     <string name="pro_terms">Për Pro paguani vetëm një herë. Nuk ka rinovim automatik. Kontrolloni çmimin dhe kushtet në Google Play para pagesës. Ende nuk ka afate të verifikuara për kujtesat.</string>
+    <string name="pro_rights">Të drejtat tuaja kur blini Pro</string>
+    <string name="pro_restore_scope">Para pagesës, kontrolloni kush e shet Pro dhe ruani konfirmimin e blerjes. Rikthimi i blerjes përmes Google Play ju jep sërish qasje në Pro. Për të rikthyer dosjet ju duhet një kopje rezervë më vete.</string>
+    <string name="pro_withdrawal">Për përmbajtjen digjitale me pagesë që ofrohet pa një kopje fizike, zakonisht keni 14 ditë nga lidhja e kontratës për t’u tërhequr. E drejta mund të shuhet më herët vetëm nëse ofrimi ka filluar, keni dhënë paraprakisht pëlqimin e shprehur për fillimin e hershëm, keni pranuar se e humbni këtë të drejtë dhe keni marrë konfirmim që mund ta ruani, për shembull me email.</string>
+    <string name="pro_remedies">Për t’u tërhequr, njoftoni shitësin brenda afatit dhe ruani dëshminë. Nëse Pro nuk funksionon siç përshkruhet, kërkojini shitësit ta ndreqë problemin. Sipas rastit, mund të keni të drejtë për ulje çmimi ose zgjidhje të kontratës.</string>
 </resources>
