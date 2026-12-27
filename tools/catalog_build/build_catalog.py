@@ -123,6 +123,8 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
     procedure_ids = {p["id"] for p in catalog["procedures"]}
     template_ids = {t["id"] for t in catalog["templates"]}
 
+    statute_ids = {s["id"] for s in catalog["sources"]
+                   if s.get("reuse_status") == "public_domain_statute_reference"}
     reviewed_ids = {s["id"] for s in catalog["sources"] if s.get("review_status") == "reviewed"}
 
     # Duplicate checks
@@ -171,11 +173,15 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
         cited = set(proc.get("source_ids", []))
         if proc.get("reading_source_id") not in cited:
             errors.append(f"Procedure {pid} needs a cited reading link")
-        steps = [bool((proc.get(f"next_step_{lang}") or "").strip()) for lang in ("el", "en")]
-        if steps[0] != steps[1] or (not steps[0] and not proc.get("deadline_rule")):
-            errors.append(f"Procedure {pid} needs a follow-up in both languages")
-        if not proc.get("evidence_checklist_el") or not proc.get("evidence_checklist_en"):
-            errors.append(f"Procedure {pid} needs a checklist")
+        if not cited.intersection(statute_ids):
+            errors.append(f"Procedure {pid} needs a direct legal reference")
+        for lang in ("el", "en"):
+            step = (proc.get(f"next_step_{lang}") or "").strip()
+            if not step or step == (proc.get(f"summary_{lang}") or "").strip():
+                errors.append(f"Procedure {pid} needs a distinct next step in {lang}")
+            checklist = proc.get(f"evidence_checklist_{lang}") or []
+            if not checklist or not all(item.strip() for item in checklist):
+                errors.append(f"Procedure {pid} needs a non-empty checklist in {lang}")
         tid = proc.get("template_id")
         if tid in templates and not set(templates[tid]["source_ids"]) <= cited:
             errors.append(f"Procedure {pid} does not cite its template sources")
@@ -287,7 +293,7 @@ def make_manifest(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build & validate MyRightsGR catalog.")
-    parser.add_argument("--version", default="2026.12.27.4")
+    parser.add_argument("--version", default="2026.12.27.5")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--sign-key", type=Path, default=None, help="Offline Ed25519 PEM private key path")
     parser.add_argument("--key-id", default="unsigned-draft")

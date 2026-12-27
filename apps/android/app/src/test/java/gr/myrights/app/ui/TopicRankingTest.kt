@@ -15,6 +15,32 @@ class TopicRankingTest {
     private val engine = RightsGraphEngine(catalog)
     private val retriever = LocalBm25Retriever(catalog)
 
+    @Test fun everyGuideHasAReachableTopicAndPackagedReadingDestination() {
+        val reachable = sectors.flatMap { sector ->
+            val guides = topicGuides(sector.key, catalog, engine)
+            assertTrue(sector.key, guides.isNotEmpty())
+            val fields = relevantQuestions(sector.key, catalog, engine).map { it.key }.toSet()
+            for (p in guides) {
+                val asked = p.predicates.filter { it.factKey != "sector" }.map { it.factKey }
+                assertTrue(p.id + " " + (asked - fields), fields.containsAll(asked))
+            }
+            guides
+        }.map { it.id }.toSet()
+        assertEquals(catalog.procedures.filterNot { it.channel.channelType == "phone_emergency" }
+            .map { it.id }.toSet(), reachable)
+        for (p in catalog.procedures) {
+            assertTrue(p.id, p.readingSourceId in p.sourceIds)
+            assertTrue(p.id, !p.nextStepEl.isNullOrBlank() && !p.nextStepEn.isNullOrBlank())
+            assertTrue(p.id, p.sourceIds.any { catalog.sourceById(it)?.reuseStatus == "public_domain_statute_reference" })
+            assertTrue(p.id, p.evidenceChecklistEn.isNotEmpty() && p.evidenceChecklistEl.isNotEmpty())
+            for (id in p.sourceIds) {
+                val source = checkNotNull(catalog.sourceById(id))
+                assertNotNull(id, CatalogVerifier.readingLink(source, catalog))
+                assertTrue(id, source.legalReference.isNotBlank() && !source.legalReferenceEn.isNullOrBlank())
+            }
+        }
+    }
+
     @Test fun everydayDescriptionsRankTheRightTopicButNeverSupplyFacts() {
         // Synthetic examples use the actual packaged catalog and UI ordering.
         val examples = mapOf(

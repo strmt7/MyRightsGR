@@ -35,7 +35,16 @@ class DialogueDeviceTest {
             "el" to listOf("Agorasa ena vivlio kai mia omprela. To vivlio einai entaxei alla i omprela exei tripa.",
                 "Poio apo ta dyo exei provlima?"),
             "en" to listOf("I contacted the hotel by email. The reply was a voicemail. Give me the events in order.",
-                "Which channel did they use?")
+                "Which channel did they use?"),
+            "el" to listOf(
+                "Έστειλα το αίτημα με email. Μου απάντησαν με επιστολή. Με ποιον τρόπο επικοινώνησα;",
+                "Τελικά θυμήθηκα ότι μου απάντησαν τηλεφωνικά. Πώς μου απάντησαν;"
+            ),
+            "en" to listOf(
+                "The parcel included a cup and a plate. The plate was cracked. Which one was damaged?",
+                "I made a mistake. The cup was cracked instead. What was damaged?",
+                "And which one was fine?"
+            )
         )
         val answers = mutableListOf<String?>()
         for ((language, messages) in scripts) {
@@ -63,6 +72,16 @@ class DialogueDeviceTest {
         assertTrue("Lost the reply channel", answers[12]!!.contains("voice", true))
         assertTrue("Expected Greek replies", answers.subList(3, 11).all { Regex("[Α-ω]").containsMatchIn(it!!) })
         assertTrue("Lost a second object", answers[8]!!.contains("πράσιν", true))
+        assertTrue("Draft omitted the damaged appliance", answers[3]!!.contains("πλυντήρ", true))
+        assertTrue("Rewrite lost the request", Regex("αντικατ|αλλαγ|αλλάξ", RegexOption.IGNORE_CASE)
+            .containsMatchIn(answers[4]!!))
+        assertTrue("Draft omitted the missing part", answers[5]!!.contains("σέλ", true))
         assertTrue("Lost the missing part", answers[6]!!.contains("σέλ", true))
+        assertTrue("Mixed up the original channel", Regex("email|e-mail|ηλεκτρον", RegexOption.IGNORE_CASE)
+            .containsMatchIn(answers[13]!!))
+        assertTrue("Lost the corrected channel", answers[14]!!.contains("τηλεφ", true))
+        assertTrue("Lost the first item", answers[15]!!.contains("plate", true))
+        assertTrue("Did not update the damaged item", answers[16]!!.contains("cup", true))
+        assertTrue("Did not retain the corrected pair", answers[17]!!.contains("plate", true))
     }
 }

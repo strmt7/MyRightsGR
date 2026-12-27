@@ -52,7 +52,9 @@ internal val needsTextSpace: Boolean
 
 @Composable
 internal fun Heading(title: String, subtitle: String? = null) {
-    Text(title, style = fonts.headlineLarge, modifier = Modifier.semantics { heading() })
+    val type = if (needsTextSpace || title.length > 22) fonts.headlineMedium else fonts.headlineLarge
+    Text(title, style = type.copy(lineBreak = androidx.compose.ui.text.style.LineBreak.Heading),
+        modifier = Modifier.fillMaxWidth().semantics { heading() })
     if (subtitle != null) {
         Spacer(Modifier.height(6.dp))
         Text(subtitle, style = fonts.bodyLarge, color = colors.onSurfaceVariant)
@@ -78,7 +80,7 @@ internal fun Token(icon: ImageVector, tint: Color = colors.primary, fill: Color 
 @Composable
 internal fun Primary(label: String, enabled: Boolean = true, onClick: () -> Unit) {
     Button(onClick, Modifier.fillMaxWidth().heightIn(min = 56.dp), enabled = enabled, shape = MaterialTheme.shapes.medium) {
-        Text(label, Modifier.weight(1f, fill = false), textAlign = TextAlign.Center)
+        Text(label, Modifier.weight(1f), textAlign = TextAlign.Start)
         if (!needsTextSpace) {
             Spacer(Modifier.width(10.dp))
             Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(20.dp))
@@ -112,7 +114,10 @@ internal fun Notice(text: String, urgent: Boolean = false) {
 }
 
 @Composable
-internal fun PageDialog(title: String, greek: Boolean, close: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+internal fun PageDialog(
+    title: String, greek: Boolean, close: () -> Unit,
+    actions: @Composable RowScope.() -> Unit = {}, content: @Composable ColumnScope.() -> Unit
+) {
     Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         val view = LocalView.current
         val darkIcons = colors.background.luminance() > 0.5f
@@ -129,7 +134,8 @@ internal fun PageDialog(title: String, greek: Boolean, close: () -> Unit, conten
                 Column(Modifier.widthIn(max = 680.dp).fillMaxHeight()) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         IconButton(close) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, if (greek) "Πίσω" else tr("Back")) }
-                        Text(title, style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
+                        Text(title, style = fonts.titleMedium, modifier = Modifier.weight(1f).semantics { heading() })
+                        actions()
                     }
                     content()
                 }

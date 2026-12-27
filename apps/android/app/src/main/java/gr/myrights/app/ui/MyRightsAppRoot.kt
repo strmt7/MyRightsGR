@@ -164,7 +164,7 @@ fun MyRightsAppRoot(
                         preparation = match.procedure.preparationItems(),
                         facts = factsMap.mapValues { (k, v) -> UserFact(k, v) },
                         timeline = listOf(
-                            TimelineEntry(UUID.randomUUID().toString(), now, if (isGreek) "Άνοιγμα φακέλου" else tr("Case opened"),
+                            TimelineEntry(UUID.randomUUID().toString(), now, if (isGreek) "Δημιουργία φακέλου" else tr("Case opened"),
                                 match.procedure.id, provenance = "case_created")
                         ),
                         createdAtIso = now,

@@ -12,13 +12,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.platform.testTag
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import gr.myrights.app.R
 import gr.myrights.domain.CatalogPackage
 import gr.myrights.domain.ProcedureRecord
-import gr.myrights.retrieval.GreekTextNormalizer
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.*
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
 
 private enum class LibraryView { Sources, Guides, TimeLimits }
 
@@ -34,66 +41,56 @@ internal fun SourceLibrary(catalog: CatalogPackage, greek: Boolean) {
     }
     if (!visible) return
     val lang = LocalLanguage.current
-    val related = remember(catalog) {
-        catalog.procedures.flatMap { p -> p.sourceIds.map { it to p } }.groupBy({ it.first }, { it.second })
-    }
-    val index = remember(catalog, lang) {
-        catalog.sources.associateWith { s ->
-            val titles = related[s.id].orEmpty().joinToString(" ") { p ->
-                listOf(p.titleEl, p.titleEn, tr(p.titleEn)).joinToString(" ")
-            }
-            GreekTextNormalizer.normalize(listOfNotNull(s.titleEl, s.titleEn, tr(s.titleEn), s.legalReference,
-                s.legalReferenceEn, s.legalReferenceEn?.let { tr(it) }, titles, s.id).joinToString(" "))
-        }
-    }
+    val index = remember(catalog, lang) { LibraryIndex(catalog) }
     var view by remember { mutableStateOf(LibraryView.Sources) }
-    val guideIndex = remember(catalog, lang) {
-        catalog.procedures.associateWith { p ->
-            val names = p.sourceIds.mapNotNull { catalog.sourceById(it) }
-                .joinToString(" ") { it.titleEl + " " + it.titleEn + " " + tr(it.titleEn) }
-            val rule = p.deadlineRule
-            GreekTextNormalizer.normalize(listOfNotNull(
-                p.titleEl, p.titleEn, tr(p.titleEn), p.summaryEl, p.summaryEn, tr(p.summaryEn),
-                p.nextStepEl, p.nextStepEn?.let { tr(it) }, rule?.noteEl, rule?.noteEn?.let { tr(it) },
-                p.keywords.joinToString(" "), names, p.id
-            ).joinToString(" "))
-        }
-    }
-    var query by remember { mutableStateOf("") }
+    val field = remember { TextFieldState() }
+    val query = remember(field.text) { LibraryQuery(field.text.toString()) }
     val results = remember(query, index) {
-        val words = GreekTextNormalizer.normalize(query).split(' ')
-        index.filterValues { GreekTextNormalizer.matchesDirectory(it, words) }.keys.toList()
+        index.sources.filterValues { it.matches(query) }.keys.toList()
     }
-    val guides = remember(query, guideIndex, view) {
-        val words = GreekTextNormalizer.normalize(query).split(' ')
-        guideIndex.filter { (p, text) ->
-            (view != LibraryView.TimeLimits || p.deadlineRule != null) &&
-                GreekTextNormalizer.matchesDirectory(text, words)
-        }.keys.toList()
+    val guides = remember(query, index) {
+        index.guides.filterValues { it.matches(query) }.keys.toList()
     }
+    val timed = remember(guides) { guides.filter { it.deadlineRule != null } }
     PageDialog(title, greek, { visible = false }) {
+        val focus = LocalFocusManager.current
         LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
-                OutlinedTextField(query, { query = it.take(160) }, Modifier.fillMaxWidth(), singleLine = true,
+                OutlinedTextField(state = field, modifier = Modifier.fillMaxWidth(),
+                    inputTransformation = InputTransformation.maxLengthReject(160),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    onKeyboardAction = { focus.clearFocus() },
+                    lineLimits = TextFieldLineLimits.SingleLine,
                     leadingIcon = { Icon(Icons.Outlined.Search, null) },
-                    label = { Text(if (greek) "Θέμα, νόμος ή πηγή" else tr("Search by topic, law or source")) })
+                    trailingIcon = if (field.text.isEmpty()) null else {
+                        { IconButton({ field.clearText() }) {
+                            Icon(Icons.Outlined.Close, if (greek) "Εκκαθάριση αναζήτησης" else tr("Clear"))
+                        } }
+                    },
+                    label = { Text(if (greek) "Αναζήτηση θέματος, νόμου ή πηγής" else tr("Search by topic, law or source")) })
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     LibraryView.entries.forEach { option ->
                         val label = when (option) {
-                            LibraryView.Sources -> if (greek) "Όλες οι πηγές" else tr("All sources")
+                            LibraryView.Sources -> title
                             LibraryView.Guides -> if (greek) "Οδηγοί" else tr("Guides")
                             LibraryView.TimeLimits -> if (greek) "Προθεσμίες" else tr("Time limits")
                         }
-                        FilterChip(selected = view == option, onClick = { view = option },
-                            label = { Text(label) }, modifier = Modifier.testTag("library-" + option.name))
+                        val count = when (option) {
+                            LibraryView.Sources -> results.size
+                            LibraryView.Guides -> guides.size
+                            LibraryView.TimeLimits -> timed.size
+                        }
+                        FilterChip(selected = view == option, onClick = { focus.clearFocus(); view = option },
+                            label = { Text("$label · $count") }, modifier = Modifier.testTag("library-" + option.name))
                     }
                 }
                 Text(stringResource(R.string.unreviewed), Modifier.padding(top = 12.dp), style = fonts.bodySmall)
                 if (lang !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
             }
             if (view != LibraryView.Sources) {
-                if (guides.isEmpty()) item { Text(if (greek) "Δεν βρέθηκε οδηγός" else tr("No matches")) }
-                items(guides, key = { it.id }) { p -> Panel { GuideExcerpt(p, catalog, greek) } }
+                val visibleGuides = if (view == LibraryView.TimeLimits) timed else guides
+                if (visibleGuides.isEmpty()) item { Text(if (greek) "Δεν βρέθηκε οδηγός" else tr("No matches")) }
+                items(visibleGuides, key = { it.id }) { p -> Panel { GuideExcerpt(p, catalog, greek) } }
                 return@LazyColumn
             }
             if (results.isEmpty()) item { Text(if (greek) "Δεν βρέθηκε πηγή" else tr("No matches")) }
@@ -105,7 +102,7 @@ internal fun SourceLibrary(catalog: CatalogPackage, greek: Boolean) {
                     Text((if (greek) "Τελευταία πρόσβαση στις " else tr("Accessed on ")) +
                         displayDate(source.retrievedAt, greek), style = fonts.bodySmall)
                     ReferenceLink(source.id, catalog, greek)
-                    val guides = related[source.id].orEmpty()
+                    val guides = index.related[source.id].orEmpty()
                     if (guides.isNotEmpty()) {
                         Text(if (greek) "Σχετικοί οδηγοί" else tr("Related guides"), style = fonts.titleSmall)
                         guides.forEach { GuideExcerpt(it, catalog, greek) }
@@ -119,24 +116,60 @@ internal fun SourceLibrary(catalog: CatalogPackage, greek: Boolean) {
 @Composable
 private fun GuideExcerpt(p: ProcedureRecord, catalog: CatalogPackage, greek: Boolean) {
     var expanded by remember(p.id) { mutableStateOf(false) }
-    val state = if (expanded) (if (greek) "Οι λεπτομέρειες εμφανίζονται" else tr("Expanded"))
-        else (if (greek) "Οι λεπτομέρειες είναι κρυμμένες" else tr("Collapsed"))
+    val state = if (expanded) (if (greek) "Αναπτυγμένο" else tr("Expanded"))
+        else (if (greek) "Συμπτυγμένο" else tr("Collapsed"))
     TextButton({ expanded = !expanded }, Modifier.semantics { stateDescription = state }.fillMaxWidth().heightIn(min = 48.dp)) {
-        Text(if (greek) p.titleEl else tr(p.titleEn), Modifier.weight(1f))
-        Text(if (expanded) "−" else "+")
+        Text(if (greek) p.titleEl else tr(p.titleEn), Modifier.weight(1f), style = fonts.titleMedium)
+        Icon(if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
     }
-    AnimatedVisibility(expanded) {
+    val reduced = LocalOptions.current.reduceMotion
+    AnimatedVisibility(expanded,
+        enter = if (reduced) EnterTransition.None else expandVertically(tween(160)) + fadeIn(tween(130)),
+        exit = if (reduced) ExitTransition.None else shrinkVertically(tween(135)) + fadeOut(tween(90))) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(if (greek) p.summaryEl else tr(p.summaryEn))
             val warnings = if (greek) p.warningsEl + p.exclusionsEl else (p.warningsEn + p.exclusionsEn).map { tr(it) }
             warnings.distinct().forEach { Notice(it) }
             val evidence = if (greek) p.evidenceChecklistEl else p.evidenceChecklistEn.map { tr(it) }
             if (evidence.isNotEmpty()) {
-                Text(if (greek) "Τι θα σας χρειαστεί" else tr("What to gather"), style = fonts.titleSmall)
+                Text(if (greek) "Έγγραφα και αποδεικτικά στοιχεία" else tr("What to gather"), style = fonts.titleSmall)
                 evidence.forEach { Text("• $it", style = fonts.bodyMedium) }
             }
             GuideAdvice(p, catalog, greek)
             References(p, catalog, greek)
+        }
+    }
+}
+
+// Read-only access is deliberately separate from a positive routing decision.
+// No case, confirmed facts, calculated date or recipient can be created from this list.
+@Composable
+internal fun BrowseCategory(
+    sector: Sector, catalog: CatalogPackage, engine: gr.myrights.rules.RightsGraphEngine, greek: Boolean
+) {
+    val guides = remember(catalog, sector, engine) { topicGuides(sector.key, catalog, engine) }
+    if (guides.isEmpty()) return
+    var show by remember(sector, catalog) { mutableStateOf(false) }
+    FilledTonalButton({ show = true }, Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("category-guides"),
+        shape = MaterialTheme.shapes.medium) {
+        Icon(Icons.AutoMirrored.Outlined.MenuBook, null, Modifier.size(20.dp))
+        Spacer(Modifier.width(10.dp))
+        Text(if (greek) "Οδηγοί κατηγορίας" else tr("Category guides"), Modifier.weight(1f))
+        Text(guides.size.toString())
+    }
+    if (!show) return
+    PageDialog(sector.localized(), greek, { show = false }) {
+        LazyColumn(Modifier.fillMaxSize().testTag("category-guide-list"), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item {
+                Text(if (greek) "Οι οδηγοί καλύπτουν διαφορετικές περιπτώσεις. Ελέγξτε τις προϋποθέσεις πριν επιλέξετε πώς θα προχωρήσετε."
+                    else tr("These guides cover different situations. Check the conditions before deciding how to proceed."))
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.unreviewed), style = fonts.bodySmall, color = colors.onSurfaceVariant)
+                if (LocalLanguage.current !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
+            }
+            items(guides, key = { it.id }) { p ->
+                Panel(Modifier.testTag("read-" + p.id)) { GuideExcerpt(p, catalog, greek) }
+            }
         }
     }
 }

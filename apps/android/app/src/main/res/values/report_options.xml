@@ -1,5 +1,5 @@
 <resources>
-    <string name="report_choices">Στοιχεία αναφοράς</string>
+    <string name="report_choices">Περιεχόμενο αναφοράς</string>
     <string name="report_local">Επιλέξτε τι θα περιλαμβάνει η αναφορά σας. Θα τη δείτε πριν την αποθηκεύσετε. Αν επιλέξετε φάκελο που συγχρονίζεται, το αρχείο μπορεί να ανέβει στο cloud.</string>
     <string name="report_versions">Έκδοση εφαρμογής και οδηγών</string>
     <string name="report_device">Στοιχεία οθόνης, γλώσσα και έκδοση Android</string>
@@ -7,7 +7,7 @@
     <string name="report_count_info">Η εφαρμογή μετρά μόνο πόσες φορές δεν ολοκληρώθηκε η υπαγόρευση ή η αποθήκευση. Δεν κρατά κείμενο, ήχο ή στοιχεία ταυτότητας. Οι μετρήσεις μηδενίζονται όταν απενεργοποιήσετε την επιλογή ή το Android τερματίσει την εφαρμογή.</string>
     <string name="report_voice">Υπαγόρευση</string>
     <string name="report_storage">Αποθήκευση</string>
-    <string name="report_clear">Μηδενισμός</string>
+    <string name="report_clear">Εκκαθάριση μετρήσεων</string>
     <string name="report_play">Αν έχετε επιλέξει κοινή χρήση διαγνωστικών στο Android, η Google μπορεί να ενημερώνει τον δημιουργό για σφάλματα και κολλήματα. Αυτό ρυθμίζεται ξεχωριστά στο Android.</string>
     <string name="report_no">Χωρίς προαιρετικά στοιχεία</string>
     <string name="report_save">Αποθήκευση επιλογών</string>

@@ -7,14 +7,17 @@ internal object Greeklish {
     private val words = Regex("""(?<![\p{L}\d@./])[a-zA-Z]+(?![\p{L}\d@/]|[.]\w)""")
     private val cues = setOf("mou", "sou", "mas", "sas", "kai", "alla", "apo", "pou", "gia", "den", "tha",
         "exw", "exo", "thelw", "thelo", "mporo", "mporw", "eimai", "einai", "eixa", "eipa", "itan", "pira",
-        "egine", "pos", "pws", "ti", "poios", "poia", "mipos", "pote", "etsi", "se", "na", "sta", "ston",
+        "pio", "ksana", "apla", "syntomo", "sintomo", "alliws", "allios", "egine", "pos", "pws", "ti", "poios", "poia", "mipos", "pote", "etsi", "se", "na", "sta", "ston",
         "stin", "sto", "ton", "tin", "tou", "tis", "ena", "mia", "oxi", "nai", "epeidi", "otan", "meta")
     private val english = setOf("the", "and", "can", "my", "please", "this", "you", "your", "what", "when",
         "where", "why", "how", "was", "have", "want", "is", "are", "for", "do", "did", "with", "here")
     private val keep = setOf("email", "mail", "sms", "online", "courier", "refund", "chat", "app", "bank",
         "wifi", "internet", "pdf", "pin", "delivery", "tracking", "support", "ticket", "service")
     // Frequent non-phonetic spellings that change the meaning of common requests.
-    private val forms = mapOf("minima" to "μήνυμα", "mhnyma" to "μήνυμα", "minymata" to "μηνύματα",
+    private val forms = mapOf("pio" to "πιο", "syntoma" to "σύντομα", "sintoma" to "σύντομα",
+        "ksana" to "ξανά", "kane" to "κάνε", "grapsto" to "γράψ’ το", "allios" to "αλλιώς",
+        "alliws" to "αλλιώς", "epishmo" to "επίσημο", "euxaristo" to "ευχαριστώ",
+        "minima" to "μήνυμα", "mhnyma" to "μήνυμα", "minymata" to "μηνύματα",
         "aitisi" to "αίτηση", "aitima" to "αίτημα", "grapse" to "γράψε", "grapso" to "γράψω",
         "steilo" to "στείλω", "esteila" to "έστειλα", "thelo" to "θέλω", "thelw" to "θέλω",
         "exw" to "έχω", "exo" to "έχω", "mporo" to "μπορώ", "pws" to "πώς", "pos" to "πώς",

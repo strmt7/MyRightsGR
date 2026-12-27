@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "catalog_version": "2026.12.27.4",
+  "catalog_version": "2026.12.27.5",
   "created_at": "2026-12-27T00:00:00Z",
   "expires_at": "2027-03-27T00:00:00Z",
   "status": "draft",
@@ -39,9 +39,9 @@
       "id": "src_eu_2011_83",
       "title_el": "Οδηγία 2011/83/ΕΕ — Δικαιώματα των καταναλωτών",
       "title_en": "Directive 2011/83/EU on Consumer Rights",
-      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/?uri=CELEX%3A02011L0083-20260927",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/PDF/?uri=CELEX:02011L0083-20260927",
       "legal_reference": "Οδηγία 2011/83/ΕΕ, άρθρα 9 έως 16 για την υπαναχώρηση και άρθρο 16 στοιχείο ιγ΄ για το ψηφιακό περιεχόμενο",
-      "retrieved_at": "2026-12-26",
+      "retrieved_at": "2026-12-27",
       "effective_from": "2014-06-13",
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -144,9 +144,9 @@
       "id": "src_gdpr_2016_679",
       "title_el": "Γενικός Κανονισμός για την Προστασία Δεδομένων (ΕΕ) 2016/679",
       "title_en": "General Data Protection Regulation (EU) 2016/679",
-      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/ell",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/PDF/?uri=CELEX:32016R0679",
       "legal_reference": "Κανονισμός (ΕΕ) 2016/679, άρθρα 12, 15 έως 22 και 77",
-      "retrieved_at": "2026-12-26",
+      "retrieved_at": "2026-12-27",
       "effective_from": "2018-05-25",
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -369,9 +369,9 @@
       "id": "src_eu_ai_act",
       "title_el": "Κανονισμός (ΕΕ) 2024/1689 — Πράξη για την Τεχνητή Νοημοσύνη (Άρθρο 50)",
       "title_en": "Regulation (EU) 2024/1689 — EU AI Act (Article 50 Transparency)",
-      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/ell",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/PDF/?uri=CELEX:32024R1689",
       "legal_reference": "Κανονισμός (ΕΕ) 2024/1689, άρθρο 50",
-      "retrieved_at": "2026-12-26",
+      "retrieved_at": "2026-12-27",
       "effective_from": "2026-08-02",
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -384,9 +384,9 @@
       "id": "src_ferry",
       "title_el": "Ταξίδι με πλοίο",
       "title_en": "Ship passenger rights",
-      "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/ship/",
+      "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/ship/index_el.htm",
       "legal_reference": "Κανονισμός (ΕΕ) 1177/2010",
-      "retrieved_at": "2026-12-26",
+      "retrieved_at": "2026-12-27",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -414,9 +414,9 @@
       "id": "src_rail",
       "title_el": "Ταξίδι με τρένο",
       "title_en": "Rail passenger rights",
-      "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/rail/",
+      "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/rail/index_el.htm",
       "legal_reference": "Κανονισμός (ΕΕ) 2021/782",
-      "retrieved_at": "2026-12-26",
+      "retrieved_at": "2026-12-27",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -444,9 +444,9 @@
       "id": "src_bus",
       "title_el": "Λεωφορεία και πούλμαν",
       "title_en": "Bus and coach passenger rights",
-      "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_en.htm",
+      "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_el.htm",
       "legal_reference": "Κανονισμός (ΕΕ) 181/2011",
-      "retrieved_at": "2026-12-26",
+      "retrieved_at": "2026-12-27",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -459,9 +459,9 @@
       "id": "src_tour",
       "title_el": "Οργανωμένα ταξίδια",
       "title_en": "Package travel",
-      "url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_en.htm",
+      "url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_el.htm",
       "legal_reference": "Οδηγία (ΕΕ) 2015/2302",
-      "retrieved_at": "2026-12-26",
+      "retrieved_at": "2026-12-27",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -474,9 +474,9 @@
       "id": "src_terms",
       "title_el": "Καταχρηστικοί όροι σε συμβάσεις καταναλωτών",
       "title_en": "Unfair consumer contract terms",
-      "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-contract-terms/",
+      "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-contract-terms/index_el.htm",
       "legal_reference": "Οδηγία 93/13/ΕΟΚ",
-      "retrieved_at": "2026-12-26",
+      "retrieved_at": "2026-12-27",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -489,9 +489,9 @@
       "id": "src_geo",
       "title_el": "Γεωγραφικός αποκλεισμός στο ηλεκτρονικό εμπόριο",
       "title_en": "Online geo-blocking",
-      "url": "https://www.consilium.europa.eu/en/policies/geo-blocking/",
+      "url": "https://eur-lex.europa.eu/EL/legal-content/glossary/geoblocking.html",
       "legal_reference": "Κανονισμός (ΕΕ) 2018/302",
-      "retrieved_at": "2026-12-26",
+      "retrieved_at": "2026-12-27",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -510,7 +510,7 @@
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
-      "reuse_status": "original_summary_link_only",
+      "reuse_status": "public_domain_statute_reference",
       "review_status": "draft_needs_legal_review",
       "content_hash": "ref_only_lease",
       "legal_reference_en": "Greek Civil Code, Articles 574–576 and 599"
@@ -519,9 +519,9 @@
       "id": "src_deposit",
       "title_el": "Τι προβλέπει η σύμβαση για την εγγύηση",
       "title_en": "How a rental agreement treats a deposit",
-      "url": "https://www.efeteio-peir.gr/?p=8361",
+      "url": "https://www.efeteio-peir.gr/wordpress/?p=8361",
       "legal_reference": "Εφετείο Πειραιώς, απόφαση 35/2022 · Η κρίση αφορά τη συγκεκριμένη υπόθεση",
-      "retrieved_at": "2026-12-26",
+      "retrieved_at": "2026-12-27",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -904,6 +904,441 @@
       "review_status": "draft_needs_legal_review",
       "content_hash": "ref_only_dpa_kinds",
       "legal_reference_en": "When you need to contact the controller first and what to do if you’ve already had a reply."
+    },
+    {
+      "id": "src_gr_postal",
+      "title_el": "Ν. 4053/2012 · Άρθρο 14",
+      "title_en": "Greek Law 4053/2012 · Article 14",
+      "url": "https://api.et.gr/apiLAW/1/2012/4053/pdf#page=8",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:1809f3390ef79d0f01f48c6e8f5b4f1b78f1fd37a504d1502125e931f15eb742",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_telecom",
+      "title_el": "Ν. 4727/2020 · Άρθρο 133",
+      "title_en": "Greek Law 4727/2020 · Article 133",
+      "url": "https://api.et.gr/apiLAW/1/2020/4727/pdf#page=78",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:59bf8a3910cc9288d287e45d6e6d92daed5b19af13398ea042a90b59c84327a6",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_emergency",
+      "title_el": "Ν. 4727/2020 · Άρθρο 217",
+      "title_en": "Greek Law 4727/2020 · Article 217",
+      "url": "https://api.et.gr/apiLAW/1/2020/4727/pdf#page=122",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:59bf8a3910cc9288d287e45d6e6d92daed5b19af13398ea042a90b59c84327a6",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_energy",
+      "title_el": "Ν. 4001/2011 · Άρθρο 34",
+      "title_en": "Greek Law 4001/2011 · Article 34",
+      "url": "https://api.et.gr/apiLAW/1/2011/4001/pdf#page=16",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:f5ada97b242a2f30860ab9ca43ec7f8518b04ecda1f0b7d293c1cbc8c7f9ecb3",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_regulator",
+      "title_el": "Ν. 5037/2023",
+      "title_en": "Greek Law 5037/2023",
+      "url": "https://api.et.gr/apiFEK/1/2023/78/pdf#page=1",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:bb424db204127ba929ae37cf5909449b378a71636e5c5e8abbf9bf176b366519",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_labour",
+      "title_el": "Ν. 4808/2021 · Άρθρα 102–103",
+      "title_en": "Greek Law 4808/2021 · Articles 102–103",
+      "url": "https://api.et.gr/apiLAW/1/2021/4808/pdf#page=48",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:e43d4f814260ee4933c4c224c161b25c82d26e949f17ba5189761e021ba03d92",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_disputes",
+      "title_el": "Ν. 4808/2021 · Άρθρο 122",
+      "title_en": "Greek Law 4808/2021 · Article 122",
+      "url": "https://api.et.gr/apiLAW/1/2021/4808/pdf#page=58",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:e43d4f814260ee4933c4c224c161b25c82d26e949f17ba5189761e021ba03d92",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_transparency",
+      "title_el": "Ν. 4622/2019 · Άρθρα 82–83",
+      "title_en": "Greek Law 4622/2019 · Articles 82–83",
+      "url": "https://api.et.gr/apiLAW/1/2019/4622/pdf#page=37",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:6f1f56801c4f57aa9fce1d99c3eca9bdb59a6b204416abd467e7601946327fca",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_patients",
+      "title_el": "Ν. 4368/2016 · Άρθρο 60",
+      "title_en": "Greek Law 4368/2016 · Article 60",
+      "url": "https://api.et.gr/apiLAW/1/2016/4368/pdf#page=29",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:31e222fc403c941f241737492a3357f5b7d7476e32d5206ccdfbb53c45dcb0ff",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_uninsured",
+      "title_el": "Ν. 4368/2016 · Άρθρο 33",
+      "title_en": "Greek Law 4368/2016 · Article 33",
+      "url": "https://api.et.gr/apiLAW/1/2016/4368/pdf#page=16",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:31e222fc403c941f241737492a3357f5b7d7476e32d5206ccdfbb53c45dcb0ff",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_construction",
+      "title_el": "Ν. 4495/2017 · Άρθρο 81",
+      "title_en": "Greek Law 4495/2017 · Article 81",
+      "url": "https://api.et.gr/apiLAW/1/2017/4495/pdf#page=42",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:225ef37d29a1ca171aef2c18f354a28bf048d71ba15a51669179b6c5ff6c80ab",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_efka",
+      "title_el": "Ν. 4756/2020 · Άρθρο 53",
+      "title_en": "Greek Law 4756/2020 · Article 53",
+      "url": "https://api.et.gr/apiLAW/1/2020/4756/pdf#page=27",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:b6d8f11095943eef29bce3efc828821818101164311aba3d8a2824f6408a4a95",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_debt",
+      "title_el": "Ν. 3758/2009 · Άρθρα 4–6",
+      "title_en": "Greek Law 3758/2009 · Articles 4–6",
+      "url": "https://api.et.gr/apiLAW/1/2009/3758/pdf#page=1",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:480e4f3d38478303eb1677c0d01cd5181d35a8b46ad08979fe9dc0ba6bdd63b4",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_supervision",
+      "title_el": "Ν. 4261/2014 · Άρθρο 4",
+      "title_en": "Greek Law 4261/2014 · Article 4",
+      "url": "https://api.et.gr/apiLAW/1/2014/4261/pdf#page=4",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:3ee9b642ec902e2066f4b178f95a41c8f5b56fb65c84ad5abaa52639178388d2",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_fraud",
+      "title_el": "Ν. 4619/2019 · Άρθρα 386, 386Α",
+      "title_en": "Greek Law 4619/2019 · Articles 386, 386Α",
+      "url": "https://api.et.gr/apiLAW/1/2019/4619/pdf#page=54",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:57440f42e912f6cd15f099cdae11349bf134caa614fd747c2d7ef0f2b03c01d2",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_ombudsman",
+      "title_el": "Ν. 3094/2003 · Άρθρο 4",
+      "title_en": "Greek Law 3094/2003 · Article 4",
+      "url": "https://api.et.gr/apiLAW/1/2003/3094/pdf#page=1",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:05e5e482418ab67a234614f16e62a8af645b893715ec8763c794c699c11dfa57",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_consumer",
+      "title_el": "Ν. 3297/2004",
+      "title_en": "Greek Law 3297/2004",
+      "url": "https://api.et.gr/apiLAW/1/2004/3297/pdf#page=1",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:23e4de22bc7fbfeba71dfd07ab095958ac4d141b8ab62c79b3932c915b2a1c5c",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_eu_ferry",
+      "title_el": "Κανονισμός 1177/2010 · Άρθρα 16–19, 24–25",
+      "title_en": "Regulation 1177/2010 · Articles 16–19, 24–25",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/?uri=CELEX%3A32010R1177",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eu_ferry",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date."
+    },
+    {
+      "id": "src_eu_rail",
+      "title_el": "Κανονισμός 2021/782 · Άρθρα 18–20, 28, 33",
+      "title_en": "Regulation 2021/782 · Articles 18–20, 28, 33",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/?uri=CELEX%3A32021R0782",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eu_rail",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date."
+    },
+    {
+      "id": "src_eu_bus",
+      "title_el": "Κανονισμός 181/2011 · Άρθρα 19–21, 26–28",
+      "title_en": "Regulation 181/2011 · Articles 19–21, 26–28",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/?uri=CELEX%3A32011R0181",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eu_bus",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date."
+    },
+    {
+      "id": "src_eu_tour",
+      "title_el": "Οδηγία 2015/2302 · Άρθρα 5, 10–11, 13–14",
+      "title_en": "Directive 2015/2302 · Articles 5, 10–11, 13–14",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/?uri=CELEX%3A32015L2302",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eu_tour",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date."
+    },
+    {
+      "id": "src_eu_terms",
+      "title_el": "Οδηγία 93/13 · Άρθρα 3–6",
+      "title_en": "Directive 93/13 · Articles 3–6",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/?uri=CELEX%3A31993L0013",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eu_terms",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date."
+    },
+    {
+      "id": "src_eu_geo",
+      "title_el": "Κανονισμός 2018/302 · Άρθρα 3–5",
+      "title_en": "Regulation 2018/302 · Articles 3–5",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/?uri=CELEX%3A32018R0302",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eu_geo",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date."
+    },
+    {
+      "id": "src_eu_flight",
+      "title_el": "Κανονισμός 261/2004 · Άρθρα 4–9, 16",
+      "title_en": "Regulation 261/2004 · Articles 4–9, 16",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/?uri=CELEX%3A32004R0261",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eu_flight",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date."
+    },
+    {
+      "id": "src_eu_adr",
+      "title_el": "Οδηγία 2013/11 · Άρθρα 5–9",
+      "title_en": "Directive 2013/11 · Articles 5–9",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/?uri=CELEX%3A32013L0011",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eu_adr",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date."
+    },
+    {
+      "id": "src_eu_practices",
+      "title_el": "Οδηγία 2005/29 · Άρθρα 5–9",
+      "title_en": "Directive 2005/29 · Articles 5–9",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/?uri=CELEX%3A32005L0029",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eu_practices",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date."
+    },
+    {
+      "id": "src_eu_food",
+      "title_el": "Κανονισμός 2017/625 · Άρθρο 9",
+      "title_en": "Regulation 2017/625 · Article 9",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/?uri=CELEX%3A32017R0625",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eu_food",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date."
+    },
+    {
+      "id": "src_eu_solvit",
+      "title_el": "Σύσταση 2013/461",
+      "title_en": "Recommendation 2013/461",
+      "url": "https://eur-lex.europa.eu/legal-content/EL/TXT/?uri=CELEX%3A32013H0461",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eu_solvit",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date."
+    },
+    {
+      "id": "src_efka_pension",
+      "title_el": "e-ΕΦΚΑ · Ένσταση για σύνταξη ή εφάπαξ",
+      "title_en": "e-EFKA · Objections concerning pensions or lump sums",
+      "url": "https://mitos.gov.gr/index.php/%CE%94%CE%94%3A%CE%88%CE%BD%CF%84%CE%B1%CF%83%CE%B7_/%CE%A0%CF%81%CE%BF%CF%83%CF%86%CF%85%CE%B3%CE%AE_%CE%BA%CE%B1%CF%84%CE%AC_%CE%94%CE%B9%CE%BF%CE%B9%CE%BA%CE%B7%CF%84%CE%B9%CE%BA%CE%AE%CF%82_%CE%91%CF%80%CF%8C%CF%86%CE%B1%CF%83%CE%B7%CF%82_%CE%9A%CF%8D%CF%81%CE%B9%CE%B1%CF%82_/_%CE%95%CF%80%CE%B9%CE%BA%CE%BF%CF%85%CF%81%CE%B9%CE%BA%CE%AE%CF%82_%CE%A3%CF%8D%CE%BD%CF%84%CE%B1%CE%BE%CE%B7%CF%82_%26_%CE%95%CF%86%CE%AC%CF%80%CE%B1%CE%BE_%CE%A0%CE%B1%CF%81%CE%BF%CF%87%CE%AE%CF%82_e%CE%95%CE%A6%CE%9A%CE%91",
+      "legal_reference": "Η διαδικασία στον Μίτο αφορά αποφάσεις για κύρια ή επικουρική σύνταξη και εφάπαξ παροχή. Για άλλες αποφάσεις, ελέγξτε τις οδηγίες που σας κοινοποιήθηκαν.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_efka_pension",
+      "legal_reference_en": "The registry describes decisions about main or supplementary pensions and lump sums. For other decisions, check the instructions in your notice."
     }
   ],
   "authorities": [
@@ -1138,7 +1573,7 @@
       "jurisdiction": "EU_CROSS_BORDER",
       "sector": "eu_cross_border",
       "official_domain": "ec.europa.eu",
-      "official_url": "https://ec.europa.eu/solvit",
+      "official_url": "https://ec.europa.eu/solvit/what-is-solvit/index_el.htm",
       "official_email": null,
       "hotline": null,
       "requires_taxisnet": false,
@@ -1194,7 +1629,7 @@
       "jurisdiction": "EU",
       "sector": "bus",
       "official_domain": "europa.eu",
-      "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_en.htm",
+      "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_el.htm",
       "official_email": null,
       "hotline": null,
       "requires_taxisnet": false,
@@ -1208,7 +1643,7 @@
       "jurisdiction": "EU",
       "sector": "tour",
       "official_domain": "europa.eu",
-      "official_url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_en.htm",
+      "official_url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_el.htm",
       "official_email": null,
       "hotline": null,
       "requires_taxisnet": false,
@@ -1222,7 +1657,7 @@
       "jurisdiction": "EU",
       "sector": "terms",
       "official_domain": "europa.eu",
-      "official_url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-contract-terms/",
+      "official_url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-contract-terms/index_el.htm",
       "official_email": null,
       "hotline": null,
       "requires_taxisnet": false,
@@ -1231,17 +1666,17 @@
     },
     {
       "id": "guide_geo",
-      "name_el": "Συμβούλιο της ΕΕ · Γεωγραφικός αποκλεισμός",
-      "name_en": "Council of the EU · Geo-blocking",
+      "name_el": "EUR-Lex · Γεωγραφικός αποκλεισμός",
+      "name_en": "EUR-Lex · Geo-blocking",
       "jurisdiction": "EU",
       "sector": "geo",
-      "official_domain": "www.consilium.europa.eu",
-      "official_url": "https://www.consilium.europa.eu/en/policies/geo-blocking/",
+      "official_domain": "eur-lex.europa.eu",
+      "official_url": "https://eur-lex.europa.eu/EL/legal-content/glossary/geoblocking.html",
       "official_email": null,
       "hotline": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
-      "verified_at": "2026-12-26"
+      "verified_at": "2026-12-27"
     },
     {
       "id": "guide_lease",
@@ -1571,7 +2006,8 @@
       "template_id": null,
       "source_ids": [
         "src_emergency_112",
-        "src_emergency_numbers"
+        "src_emergency_numbers",
+        "src_gr_emergency"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -1587,9 +2023,9 @@
       "category": "consumer",
       "remedy_type": "individual_redress",
       "territorial_scope": "GR",
-      "title_el": "Γράψτε στον πωλητή",
+      "title_el": "Γραπτό αίτημα προς τον πωλητή",
       "title_en": "Write to the seller",
-      "summary_el": "Πείτε τι αγοράσατε, πότε και τι πήγε στραβά. Εξηγήστε τι θα θέλατε να κάνει ο πωλητής. Κρατήστε το μήνυμα μαζί με την απόδειξη ή την επιβεβαίωση της παραγγελίας.",
+      "summary_el": "Αναφέρετε στον πωλητή τι αγοράσατε, την ημερομηνία της αγοράς και το πρόβλημα που διαπιστώσατε. Εξηγήστε ποια λύση ζητάτε. Φυλάξτε αντίγραφο του μηνύματος μαζί με την απόδειξη ή την επιβεβαίωση της παραγγελίας.",
       "summary_en": "Describe what you bought, when you bought it and what went wrong. Tell the seller how you’d like them to put it right. Save the message with your receipt or order confirmation.",
       "keywords": [
         "καταστημα",
@@ -2169,7 +2605,8 @@
       "template_id": "tpl_consumer_ombudsman_adr",
       "source_ids": [
         "src_synigoros_katanaloti",
-        "src_law_2251_1994"
+        "src_law_2251_1994",
+        "src_gr_consumer"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -2270,7 +2707,8 @@
       "lawyer_recommended": false,
       "template_id": null,
       "source_ids": [
-        "src_aaeapk_mykataggelies"
+        "src_aaeapk_mykataggelies",
+        "src_eu_practices"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -2286,7 +2724,7 @@
       "category": "consumer",
       "remedy_type": "mediation_adr",
       "territorial_scope": "EU_CROSS_BORDER",
-      "title_el": "Βοήθεια από το ΕΚΚ Ελλάδας για αγορά στο εξωτερικό",
+      "title_el": "Διασυνοριακή αγορά και Ευρωπαϊκό Κέντρο Καταναλωτή",
       "title_en": "Help from ECC Greece with a purchase abroad",
       "summary_el": "Αν μένετε στην Ελλάδα, το Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας μπορεί να σας βοηθήσει δωρεάν για αγορά από επιχείρηση με έδρα σε άλλη χώρα της ΕΕ, στη Νορβηγία, στην Ισλανδία ή στο Ηνωμένο Βασίλειο.",
       "summary_en": "If you live in Greece and bought from a business based in another EU country, Norway, Iceland or the UK, the European Consumer Centre in Greece can help free of charge.",
@@ -2401,7 +2839,8 @@
       "template_id": "tpl_ecc_request",
       "source_ids": [
         "src_ecc_greece",
-        "src_ecc_scope"
+        "src_ecc_scope",
+        "src_eu_adr"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -2417,9 +2856,9 @@
       "category": "telecom_postal",
       "remedy_type": "individual_redress",
       "territorial_scope": "GR",
-      "title_el": "Ζητήστε απάντηση από τον πάροχο",
+      "title_el": "Γραπτό παράπονο στον πάροχο τηλεφωνίας ή διαδικτύου",
       "title_en": "Ask your provider for a written reply",
-      "summary_el": "Για λάθος χρέωση, σημειώστε τον λογαριασμό και το ποσό. Για βλάβη, γράψτε πότε άρχισε και πόσο κράτησε. Στείλτε το παράπονο γραπτώς και κρατήστε τον αριθμό αναφοράς.",
+      "summary_el": "Για αμφισβήτηση χρέωσης, αναφέρετε τον λογαριασμό και το ποσό. Για βλάβη, σημειώστε πότε ξεκίνησε και πόσο διήρκεσε. Υποβάλετε γραπτώς το παράπονο και κρατήστε τον αριθμό αναφοράς.",
       "summary_en": "For a billing problem, identify the bill and amount. For a service outage, note when it started and how long it lasted. Send the complaint in writing and keep the reference number.",
       "keywords": [
         "τηλεπικοινωνιες",
@@ -2498,7 +2937,8 @@
       "template_id": "tpl_telecom_dispute",
       "source_ids": [
         "src_eett_telecom",
-        "src_telecom_form"
+        "src_telecom_form",
+        "src_gr_telecom"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -2514,9 +2954,9 @@
       "category": "telecom_postal",
       "remedy_type": "supervisory_complaint",
       "territorial_scope": "GR",
-      "title_el": "Αν δεν βρέθηκε λύση με τον πάροχο",
+      "title_el": "Καταγγελία στην ΕΕΤΤ για τηλεφωνία ή διαδίκτυο",
       "title_en": "If your provider hasn’t resolved it",
-      "summary_el": "Βρείτε την ημερομηνία που γράψατε στον πάροχο και τον αριθμό αναφοράς. Ελέγξτε στη φόρμα της ΕΕΤΤ αν έχει περάσει ο χρόνος που έχει ο πάροχος για να απαντήσει. Επισυνάψτε το παράπονο και τυχόν απάντηση. Κρατήστε το αποδεικτικό υποβολής.",
+      "summary_el": "Εντοπίστε την ημερομηνία υποβολής και τον αριθμό αναφοράς του αρχικού παραπόνου. Στη φόρμα της ΕΕΤΤ ελέγξτε αν έχει παρέλθει η προθεσμία απάντησης του παρόχου. Επισυνάψτε το παράπονο και τυχόν απάντηση. Κρατήστε το αποδεικτικό υποβολής.",
       "summary_en": "Find the date and reference of your complaint. Check the EETT form for how long the provider has to reply. Include your original complaint and any response. If you submit the form, keep the confirmation.",
       "keywords": [
         "εεττ",
@@ -2593,7 +3033,8 @@
       "template_id": "tpl_eett_telecom_escalation",
       "source_ids": [
         "src_eett_telecom",
-        "src_telecom_form"
+        "src_telecom_form",
+        "src_gr_telecom"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -2609,9 +3050,9 @@
       "category": "telecom_postal",
       "remedy_type": "individual_redress",
       "territorial_scope": "GR",
-      "title_el": "Γράψτε στην εταιρεία που ανέλαβε το δέμα",
+      "title_el": "Υποβολή παραπόνου στην εταιρεία ταχυμεταφορών",
       "title_en": "Contact the company handling the parcel",
-      "summary_el": "Βρείτε τον αριθμό αποστολής. Γράψτε στην εταιρεία τι συνέβη και τι ζητάτε. Αν το δέμα έφτασε χτυπημένο, κρατήστε τη συσκευασία και φωτογραφίστε τη ζημιά. Ζητήστε αριθμό αναφοράς για το παράπονο.",
+      "summary_el": "Αναφέρετε στην εταιρεία τον αριθμό αποστολής, περιγράψτε το περιστατικό και εξηγήστε τι ζητάτε. Αν διαπιστώσατε ζημιά κατά την παραλαβή, φωτογραφίστε τη και κρατήστε τη συσκευασία. Ζητήστε αριθμό αναφοράς.",
       "summary_en": "Find the tracking number and tell the company what happened and what you want it to do. If the parcel arrived damaged, keep the packaging and take photos. Ask for a complaint reference.",
       "keywords": [
         "courier",
@@ -2696,7 +3137,8 @@
       "template_id": "tpl_courier_damaged_parcel",
       "source_ids": [
         "src_eett_postal",
-        "src_postal_steps"
+        "src_postal_steps",
+        "src_gr_postal"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -2712,9 +3154,9 @@
       "category": "telecom_postal",
       "remedy_type": "supervisory_complaint",
       "territorial_scope": "GR",
-      "title_el": "Αν η εταιρεία δεν σας κάλυψε",
+      "title_el": "Επίλυση διαφοράς με την εταιρεία και προσφυγή στην ΕΕΤΤ",
       "title_en": "If the parcel company hasn’t put things right",
-      "summary_el": "Αν δεν πήρατε απάντηση ή το πρόβλημα παραμένει, μπορείτε να ζητήσετε από την εταιρεία να συγκαλέσει την Επιτροπή Επίλυσης Διαφορών. Δείτε πώς γίνεται στον Χάρτη Υποχρεώσεων προς τον Καταναλωτή της εταιρείας. Αν δεν βρεθεί λύση ή διαφωνείτε με την απόφαση, υπάρχει και η φόρμα παραπόνων της ΕΕΤΤ.",
+      "summary_el": "Αν η εταιρεία δεν απάντησε ή το πρόβλημα παραμένει, μπορείτε να ζητήσετε τη σύγκληση της Επιτροπής Επίλυσης Διαφορών. Η διαδικασία περιγράφεται στον Χάρτη Υποχρεώσεων προς τον Καταναλωτή της εταιρείας. Αν η διαφορά δεν επιλυθεί ή διαφωνείτε με το πόρισμα, δείτε τη φόρμα καταγγελιών της ΕΕΤΤ.",
       "summary_en": "If the company hasn’t replied or the problem continues, you can ask it to convene its dispute resolution committee. The company’s consumer charter explains how. If the issue remains unresolved or you disagree with the decision, you can use the EETT postal complaints form.",
       "keywords": [
         "εεττ",
@@ -2789,7 +3231,8 @@
       "template_id": "tpl_eett_courier_escalation",
       "source_ids": [
         "src_eett_postal",
-        "src_postal_steps"
+        "src_postal_steps",
+        "src_gr_postal"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -2805,7 +3248,7 @@
       "category": "energy_water",
       "remedy_type": "individual_redress",
       "territorial_scope": "GR",
-      "title_el": "Παράπονο για το ρεύμα ή το φυσικό αέριο",
+      "title_el": "Παράπονο στον πάροχο ενέργειας ή στον διαχειριστή δικτύου",
       "title_en": "Report an electricity or gas problem",
       "summary_el": "Πριν απευθυνθείτε στη ΡΑΑΕΥ, γράψτε στον προμηθευτή ή στον διαχειριστή του δικτύου (ΔΕΔΔΗΕ για το ρεύμα). Εξηγήστε το πρόβλημα με τη μέτρηση, τον λογαριασμό ή τη διακοπή της παροχής.",
       "summary_en": "For a disputed meter reading, billing error or disconnection, write to your supplier or network operator (HEDNO for electricity) before contacting RAAEY.",
@@ -2875,7 +3318,9 @@
         "src_raaey",
         "src_energy_myrae",
         "src_energy_mediation",
-        "src_energy_portal"
+        "src_energy_portal",
+        "src_gr_energy",
+        "src_gr_regulator"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -2891,7 +3336,7 @@
       "category": "energy_water",
       "remedy_type": "supervisory_complaint",
       "territorial_scope": "GR",
-      "title_el": "Παρακολουθήστε το παράπονο στο MyRAAEY",
+      "title_el": "Παρακολούθηση αιτήματος στην πλατφόρμα MyRAAEY",
       "title_en": "Follow up through MyRAAEY",
       "summary_el": "Στο MyRAAEY επιλέξτε τον προμηθευτή ή τον διαχειριστή του δικτύου που αφορά το πρόβλημα. Εξηγήστε τι έχετε ζητήσει και επισυνάψτε τα σχετικά έγγραφα. Αν δεν βρεθεί λύση, ελέγξτε αν η διαφορά σας καλύπτεται από τον Ελληνικό Ενεργειακό Διαμεσολαβητή.",
       "summary_en": "In MyRAAEY, choose the supplier or network operator involved. Explain what you asked for and add the relevant documents. If the issue remains unresolved, check whether the Hellenic Energy Ombudsman can consider it.",
@@ -2953,7 +3398,9 @@
         "src_raaey",
         "src_energy_myrae",
         "src_energy_mediation",
-        "src_energy_portal"
+        "src_energy_portal",
+        "src_gr_energy",
+        "src_gr_regulator"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -2969,7 +3416,7 @@
       "category": "energy_water",
       "remedy_type": "supervisory_complaint",
       "territorial_scope": "GR_LOCAL",
-      "title_el": "Πού να απευθυνθείτε για πρόβλημα με το νερό",
+      "title_el": "Υποβολή παραπόνου για υπηρεσίες ύδρευσης",
       "title_en": "Where to take a water supply complaint",
       "summary_el": "Υποβάλετε πρώτα το παράπονό σας στην τοπική υπηρεσία ύδρευσης, όπως η ΕΥΔΑΠ, η ΕΥΑΘ ή η ΔΕΥΑ της περιοχής σας. Αν δεν βρεθεί λύση, ελέγξτε αν μπορεί να παρέμβει η ΡΑΑΕΥ ή ο Συνήγορος του Πολίτη.",
       "summary_en": "Start with your local water supplier, such as EYDAP, EYATH or a municipal water company (DEYA). If the issue remains unresolved, check whether RAAEY or the Greek Ombudsman can help.",
@@ -3039,7 +3486,8 @@
       "source_ids": [
         "src_raaey",
         "src_synigoros_politi",
-        "src_eyath_bills"
+        "src_eyath_bills",
+        "src_gr_regulator"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -3149,7 +3597,7 @@
       "category": "privacy",
       "remedy_type": "supervisory_complaint",
       "territorial_scope": "GR",
-      "title_el": "Καταγγελία στην Αρχή Προστασίας Δεδομένων",
+      "title_el": "Καταγγελία στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα",
       "title_en": "Complain to the Hellenic Data Protection Authority",
       "summary_el": "Αν θεωρείτε ότι παραβιάστηκε δικαίωμά σας, διαβάστε τις οδηγίες της Αρχής Προστασίας Δεδομένων Προσωπικού Χαρακτήρα. Κρατήστε το αρχικό σας αίτημα και τυχόν απάντηση.",
       "summary_en": "If you believe an organisation has infringed your data rights, check the authority’s guidance. Keep a copy of your original request and any reply.",
@@ -3321,7 +3769,8 @@
       "template_id": "tpl_bank_written_complaint",
       "source_ids": [
         "src_hobis",
-        "src_hobis_scope"
+        "src_hobis_scope",
+        "src_eu_adr"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -3337,9 +3786,9 @@
       "category": "banking_finance",
       "remedy_type": "mediation_adr",
       "territorial_scope": "GR",
-      "title_el": "Μπορεί να βοηθήσει ο Μεσολαβητής;",
+      "title_el": "Προσφυγή στον Ελληνικό Χρηματοοικονομικό Μεσολαβητή",
       "title_en": "Can the Financial Ombudsman help?",
-      "summary_el": "Ελέγξτε αν ο πάροχος συμμετέχει στη διαδικασία. Βρείτε πότε υποβάλατε το πρώτο παράπονο και συγκρίνετε την ημερομηνία με την προθεσμία που αναφέρει ο Μεσολαβητής. Πριν προχωρήσετε, δείτε τους περιορισμούς για υποθέσεις που έχουν φτάσει σε δικαστήριο ή σε άλλον φορέα επίλυσης διαφορών.",
+      "summary_el": "Ελέγξτε αν το ίδρυμα συμμετέχει στη διαδικασία και αν τηρείτε την προθεσμία που αναφέρει ο Μεσολαβητής. Θα χρειαστείτε την ημερομηνία του αρχικού παραπόνου. Δείτε τους περιορισμούς για υποθέσεις που έχουν ήδη παραπεμφθεί σε δικαστήριο ή σε άλλον φορέα επίλυσης διαφορών.",
       "summary_en": "Check whether your provider participates. Find the date of your first complaint and compare it with the time limit on the Ombudsman’s website. Check the exclusions for cases already considered by a court or another dispute resolution body.",
       "keywords": [
         "χρηματοοικονομικος μεσολαβητης",
@@ -3433,7 +3882,8 @@
       "template_id": "tpl_hobis_request",
       "source_ids": [
         "src_hobis",
-        "src_hobis_scope"
+        "src_hobis_scope",
+        "src_eu_adr"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -3530,7 +3980,8 @@
       "template_id": "tpl_consumer_ombudsman_adr",
       "source_ids": [
         "src_synigoros_katanaloti",
-        "src_insurer_complaints"
+        "src_insurer_complaints",
+        "src_eu_adr"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -3617,7 +4068,8 @@
       "lawyer_recommended": false,
       "template_id": "tpl_flight_eu261",
       "source_ids": [
-        "src_eu261_hcaa"
+        "src_eu261_hcaa",
+        "src_eu_flight"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -3698,7 +4150,8 @@
       "lawyer_recommended": false,
       "template_id": "tpl_hcaa_eu261_escalation",
       "source_ids": [
-        "src_eu261_hcaa"
+        "src_eu261_hcaa",
+        "src_eu_flight"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -3788,7 +4241,9 @@
       "template_id": "tpl_labour_dispute_summary",
       "source_ids": [
         "src_hli",
-        "src_hli_dispute"
+        "src_hli_dispute",
+        "src_gr_labour",
+        "src_gr_disputes"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -3869,7 +4324,8 @@
       "template_id": null,
       "source_ids": [
         "src_hli",
-        "src_hli_anonymous"
+        "src_hli_anonymous",
+        "src_gr_labour"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -3978,7 +4434,8 @@
       "template_id": "tpl_public_authority_petition",
       "source_ids": [
         "src_synigoros_politi",
-        "src_ombudsman_law"
+        "src_ombudsman_law",
+        "src_gr_ombudsman"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -4072,7 +4529,8 @@
       "lawyer_recommended": false,
       "template_id": null,
       "source_ids": [
-        "src_aead"
+        "src_aead",
+        "src_gr_transparency"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -4187,7 +4645,7 @@
       "territorial_scope": "GR",
       "title_el": "Ένσταση κατά απόφασης του e-ΕΦΚΑ",
       "title_en": "Object to an e-EFKA decision",
-      "summary_el": "Διαβάστε τις οδηγίες στην απόφαση του e-ΕΦΚΑ. Ελέγξτε αν η ένστασή σας εξετάζεται από Τοπική Διοικητική Επιτροπή (ΤΔΕ), πού υποβάλλεται και πότε λήγει η προθεσμία.",
+      "summary_el": "Στην απόφαση του e-ΕΦΚΑ αναζητήστε το αρμόδιο όργανο, τον τρόπο υποβολής της ένστασης και την προθεσμία. Ελέγξτε αν αρμόδια είναι η Τοπική Διοικητική Επιτροπή (ΤΔΕ).",
       "summary_en": "Read the instructions in the e-EFKA decision. Check whether a Local Administrative Committee (TDE) handles your objection, where to file it and when it’s due.",
       "keywords": [
         "εφκα",
@@ -4263,7 +4721,9 @@
       "lawyer_recommended": true,
       "template_id": null,
       "source_ids": [
-        "src_efka_tde"
+        "src_efka_tde",
+        "src_gr_efka",
+        "src_efka_pension"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -4271,7 +4731,7 @@
       "next_review": "2027-01-24",
       "next_step_el": "Ζητήστε το έντυπο που αντιστοιχεί στη συγκεκριμένη απόφαση. Μετά την κατάθεση, κρατήστε αντίγραφο με ημερομηνία και αριθμό πρωτοκόλλου.",
       "next_step_en": "Ask for the form that applies to your decision. After filing, keep a dated copy with the registration number.",
-      "reading_source_id": "src_efka_tde"
+      "reading_source_id": "src_efka_pension"
     },
     {
       "id": "proc_efet_food_safety",
@@ -4342,7 +4802,8 @@
       "lawyer_recommended": false,
       "template_id": null,
       "source_ids": [
-        "src_efet"
+        "src_efet",
+        "src_eu_food"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -4428,7 +4889,8 @@
         "src_mitos_info",
         "src_construction_reports",
         "src_mystreet",
-        "src_mycoast"
+        "src_mycoast",
+        "src_gr_construction"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -4507,7 +4969,8 @@
       "template_id": null,
       "source_ids": [
         "src_police_cybercrime",
-        "src_cybercrime_instructions"
+        "src_cybercrime_instructions",
+        "src_gr_fraud"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -4596,7 +5059,8 @@
       "lawyer_recommended": false,
       "template_id": null,
       "source_ids": [
-        "src_solvit"
+        "src_solvit",
+        "src_eu_solvit"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -4612,7 +5076,7 @@
       "category": "ferry",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Ματαίωση δρομολογίου",
+      "title_el": "Ματαίωση ακτοπλοϊκού δρομολογίου",
       "title_en": "When your ferry is cancelled",
       "summary_el": "Ζητήστε από την ακτοπλοϊκή εταιρεία να σας εξηγήσει γραπτώς αν μπορείτε να πάρετε τα χρήματά σας πίσω ή να ταξιδέψετε με άλλο δρομολόγιο.",
       "summary_en": "Ask the ferry operator to confirm in writing whether you can get a refund or travel on another sailing.",
@@ -4682,13 +5146,16 @@
       "template_id": "tpl_ferry_cancel",
       "source_ids": [
         "src_ferry",
-        "src_ferrygr"
+        "src_ferrygr",
+        "src_eu_ferry"
       ],
       "version": "1.1.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "reading_source_id": "src_ferrygr"
+      "reading_source_id": "src_ferrygr",
+      "next_step_el": "Συμπληρώστε το έντυπο παραπόνων με το δρομολόγιο, το περιστατικό και το αίτημά σας. Αν το ζήτημα δεν επιλυθεί, δείτε στη σελίδα του Υπουργείου Ναυτιλίας πώς να προωθήσετε το παράπονο και την αρχική αλληλογραφία.",
+      "next_step_en": "Fill in the complaint form with the sailing details, what happened and what you are asking for. If the matter remains unresolved, see the Ministry of Maritime Affairs page for how to forward the complaint and your correspondence."
     },
     {
       "id": "proc_ferry_departure",
@@ -4696,7 +5163,7 @@
       "category": "ferry",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Καθυστέρηση αναχώρησης",
+      "title_el": "Καθυστέρηση αναχώρησης πλοίου",
       "title_en": "Departure delay",
       "summary_el": "Σημειώστε πόση ώρα περιμένατε στο λιμάνι. Ρωτήστε την ακτοπλοϊκή εταιρεία τι βοήθεια μπορεί να σας προσφέρει και με ποιο άλλο δρομολόγιο μπορείτε να ταξιδέψετε.",
       "summary_en": "Note how long you waited at the port. Ask the ferry operator what help is available and whether there’s another way to reach your destination.",
@@ -4766,13 +5233,16 @@
       "template_id": "tpl_ferry_departure",
       "source_ids": [
         "src_ferry",
-        "src_ferrygr"
+        "src_ferrygr",
+        "src_eu_ferry"
       ],
       "version": "1.1.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "reading_source_id": "src_ferrygr"
+      "reading_source_id": "src_ferrygr",
+      "next_step_el": "Συμπληρώστε το έντυπο παραπόνων με το δρομολόγιο, το περιστατικό και το αίτημά σας. Αν το ζήτημα δεν επιλυθεί, δείτε στη σελίδα του Υπουργείου Ναυτιλίας πώς να προωθήσετε το παράπονο και την αρχική αλληλογραφία.",
+      "next_step_en": "Fill in the complaint form with the sailing details, what happened and what you are asking for. If the matter remains unresolved, see the Ministry of Maritime Affairs page for how to forward the complaint and your correspondence."
     },
     {
       "id": "proc_ferry_arrival",
@@ -4780,7 +5250,7 @@
       "category": "ferry",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Καθυστερημένη άφιξη",
+      "title_el": "Καθυστέρηση άφιξης πλοίου",
       "title_en": "When your ferry arrives late",
       "summary_el": "Συγκρίνετε την πραγματική ώρα άφιξης με την προγραμματισμένη. Ρωτήστε την ακτοπλοϊκή εταιρεία αν πληροίτε τις προϋποθέσεις για αποζημίωση.",
       "summary_en": "Compare the scheduled arrival time with the time your ferry actually arrived. Ask the operator to check whether you qualify for compensation.",
@@ -4850,13 +5320,16 @@
       "template_id": "tpl_ferry_arrival",
       "source_ids": [
         "src_ferry",
-        "src_ferrygr"
+        "src_ferrygr",
+        "src_eu_ferry"
       ],
       "version": "1.1.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "reading_source_id": "src_ferrygr"
+      "reading_source_id": "src_ferrygr",
+      "next_step_el": "Συμπληρώστε το έντυπο παραπόνων με το δρομολόγιο, το περιστατικό και το αίτημά σας. Αν το ζήτημα δεν επιλυθεί, δείτε στη σελίδα του Υπουργείου Ναυτιλίας πώς να προωθήσετε το παράπονο και την αρχική αλληλογραφία.",
+      "next_step_en": "Fill in the complaint form with the sailing details, what happened and what you are asking for. If the matter remains unresolved, see the Ministry of Maritime Affairs page for how to forward the complaint and your correspondence."
     },
     {
       "id": "proc_rail_cancel",
@@ -4934,13 +5407,16 @@
       "template_id": "tpl_rail_cancel",
       "source_ids": [
         "src_rail",
-        "src_railgr"
+        "src_railgr",
+        "src_eu_rail"
       ],
       "version": "1.1.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "reading_source_id": "src_railgr"
+      "reading_source_id": "src_railgr",
+      "next_step_el": "Στο γραπτό παράπονο αναφέρετε τον αριθμό του τρένου, τη διαδρομή και το αίτημά σας. Κρατήστε το εισιτήριο, το αποδεικτικό υποβολής και τυχόν απάντηση για την περίπτωση που χρειαστεί να απευθυνθείτε στη Ρυθμιστική Αρχή Σιδηροδρόμων.",
+      "next_step_en": "Include the train number, journey and requested outcome in your written complaint. Keep the ticket, proof of filing and any reply in case you need to contact the Greek railway regulator."
     },
     {
       "id": "proc_rail_delay",
@@ -5018,13 +5494,16 @@
       "template_id": "tpl_rail_delay",
       "source_ids": [
         "src_rail",
-        "src_railgr"
+        "src_railgr",
+        "src_eu_rail"
       ],
       "version": "1.1.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "reading_source_id": "src_railgr"
+      "reading_source_id": "src_railgr",
+      "next_step_el": "Στο γραπτό παράπονο αναφέρετε τον αριθμό του τρένου, τη διαδρομή και το αίτημά σας. Κρατήστε το εισιτήριο, το αποδεικτικό υποβολής και τυχόν απάντηση για την περίπτωση που χρειαστεί να απευθυνθείτε στη Ρυθμιστική Αρχή Σιδηροδρόμων.",
+      "next_step_en": "Include the train number, journey and requested outcome in your written complaint. Keep the ticket, proof of filing and any reply in case you need to contact the Greek railway regulator."
     },
     {
       "id": "proc_rail_connection",
@@ -5032,7 +5511,7 @@
       "category": "rail",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Χαμένη ανταπόκριση με άλλο τρένο",
+      "title_el": "Απώλεια σιδηροδρομικής ανταπόκρισης",
       "title_en": "Missed train connection",
       "summary_el": "Δείτε αν έχετε ενιαίο εισιτήριο για όλη τη διαδρομή. Σημειώστε ποιες ανταποκρίσεις χάσατε και ρωτήστε τη σιδηροδρομική εταιρεία πώς μπορείτε να συνεχίσετε το ταξίδι σας.",
       "summary_en": "Check whether one through-ticket covers your whole journey. Note which connections you missed and ask the train operator how you can continue your trip.",
@@ -5102,13 +5581,16 @@
       "template_id": "tpl_rail_connection",
       "source_ids": [
         "src_rail",
-        "src_railgr"
+        "src_railgr",
+        "src_eu_rail"
       ],
       "version": "1.1.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "reading_source_id": "src_railgr"
+      "reading_source_id": "src_railgr",
+      "next_step_el": "Στο γραπτό παράπονο αναφέρετε τον αριθμό του τρένου, τη διαδρομή και το αίτημά σας. Κρατήστε το εισιτήριο, το αποδεικτικό υποβολής και τυχόν απάντηση για την περίπτωση που χρειαστεί να απευθυνθείτε στη Ρυθμιστική Αρχή Σιδηροδρόμων.",
+      "next_step_en": "Include the train number, journey and requested outcome in your written complaint. Keep the ticket, proof of filing and any reply in case you need to contact the Greek railway regulator."
     },
     {
       "id": "proc_bus_cancel",
@@ -5174,7 +5656,7 @@
       },
       "channel": {
         "channel_type": "information_only",
-        "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_en.htm",
+        "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_el.htm",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
@@ -5185,13 +5667,16 @@
       "lawyer_recommended": false,
       "template_id": "tpl_bus_cancel",
       "source_ids": [
-        "src_bus"
+        "src_bus",
+        "src_eu_bus"
       ],
       "version": "1.1.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "reading_source_id": "src_bus"
+      "reading_source_id": "src_bus",
+      "next_step_el": "Στείλτε στην εταιρεία τα στοιχεία του δρομολογίου, αντίγραφο του εισιτηρίου και το αίτημά σας. Αν δεν υπάρξει λύση, αναζητήστε τον αρμόδιο εθνικό φορέα στη σελίδα της ΕΕ για τα δικαιώματα των επιβατών λεωφορείων.",
+      "next_step_en": "Send the operator the journey details, a copy of the ticket and your request. If the issue remains unresolved, use the EU bus passenger rights page to find the national enforcement body."
     },
     {
       "id": "proc_bus_delay",
@@ -5199,7 +5684,7 @@
       "category": "bus",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Αναμονή στον σταθμό λεωφορείων",
+      "title_el": "Καθυστέρηση αναχώρησης λεωφορείου",
       "title_en": "Waiting at the bus or coach station",
       "summary_el": "Σημειώστε πόση ώρα περιμένατε στον σταθμό. Ρωτήστε την εταιρεία τι βοήθεια προβλέπεται σε περίπτωση καθυστέρησης.",
       "summary_en": "Keep a record of how long you waited. Ask the operator what help is available at the station during the delay.",
@@ -5257,7 +5742,7 @@
       },
       "channel": {
         "channel_type": "information_only",
-        "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_en.htm",
+        "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_el.htm",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
@@ -5268,13 +5753,16 @@
       "lawyer_recommended": false,
       "template_id": "tpl_bus_delay",
       "source_ids": [
-        "src_bus"
+        "src_bus",
+        "src_eu_bus"
       ],
       "version": "1.1.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "reading_source_id": "src_bus"
+      "reading_source_id": "src_bus",
+      "next_step_el": "Στείλτε στην εταιρεία τα στοιχεία του δρομολογίου, αντίγραφο του εισιτηρίου και το αίτημά σας. Αν δεν υπάρξει λύση, αναζητήστε τον αρμόδιο εθνικό φορέα στη σελίδα της ΕΕ για τα δικαιώματα των επιβατών λεωφορείων.",
+      "next_step_en": "Send the operator the journey details, a copy of the ticket and your request. If the issue remains unresolved, use the EU bus passenger rights page to find the national enforcement body."
     },
     {
       "id": "proc_bus_early",
@@ -5282,7 +5770,7 @@
       "category": "bus",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Πρόωρη αναχώρηση",
+      "title_el": "Αναχώρηση λεωφορείου πριν από την προγραμματισμένη ώρα",
       "title_en": "Early departure",
       "summary_el": "Συγκρίνετε την ώρα που έφυγε το λεωφορείο με την ώρα που αναγράφει το εισιτήριο. Ζητήστε από την εταιρεία να σας εξηγήσει γραπτώς γιατί έφυγε νωρίτερα.",
       "summary_en": "Compare the departure time on your ticket with the time the bus or coach left. Ask the operator for a written explanation of the early departure.",
@@ -5340,7 +5828,7 @@
       },
       "channel": {
         "channel_type": "information_only",
-        "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_en.htm",
+        "official_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_el.htm",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
@@ -5351,13 +5839,16 @@
       "lawyer_recommended": false,
       "template_id": "tpl_bus_early",
       "source_ids": [
-        "src_bus"
+        "src_bus",
+        "src_eu_bus"
       ],
       "version": "1.1.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "reading_source_id": "src_bus"
+      "reading_source_id": "src_bus",
+      "next_step_el": "Στείλτε στην εταιρεία τα στοιχεία του δρομολογίου, αντίγραφο του εισιτηρίου και το αίτημά σας. Αν δεν υπάρξει λύση, αναζητήστε τον αρμόδιο εθνικό φορέα στη σελίδα της ΕΕ για τα δικαιώματα των επιβατών λεωφορείων.",
+      "next_step_en": "Send the operator the journey details, a copy of the ticket and your request. If the issue remains unresolved, use the EU bus passenger rights page to find the national enforcement body."
     },
     {
       "id": "proc_tour_info",
@@ -5365,7 +5856,7 @@
       "category": "tour",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Τι περιλαμβάνει το ταξιδιωτικό πακέτο",
+      "title_el": "Παροχές που περιλαμβάνονται στο ταξιδιωτικό πακέτο",
       "title_en": "What’s included in a package holiday",
       "summary_el": "Πριν δεσμευτείτε, ζητήστε να σας εξηγήσουν αναλυτικά τι περιλαμβάνει το πακέτο, πόσο θα πληρώσετε συνολικά και ποιος διοργανώνει το ταξίδι.",
       "summary_en": "Before you commit, ask for a list of everything included in the trip, the total price and the organiser’s details.",
@@ -5413,7 +5904,7 @@
       "deadline_rule": null,
       "channel": {
         "channel_type": "information_only",
-        "official_url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_en.htm",
+        "official_url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_el.htm",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
@@ -5424,7 +5915,8 @@
       "lawyer_recommended": false,
       "template_id": "tpl_tour_info",
       "source_ids": [
-        "src_tour"
+        "src_tour",
+        "src_eu_tour"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -5488,7 +5980,7 @@
       "deadline_rule": null,
       "channel": {
         "channel_type": "information_only",
-        "official_url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_en.htm",
+        "official_url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_el.htm",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
@@ -5499,7 +5991,8 @@
       "lawyer_recommended": false,
       "template_id": "tpl_tour_change",
       "source_ids": [
-        "src_tour"
+        "src_tour",
+        "src_eu_tour"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -5515,9 +6008,9 @@
       "category": "tour",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Υπηρεσία που έλειπε από το ταξίδι",
+      "title_el": "Υπηρεσία που περιλαμβανόταν στο πακέτο αλλά δεν παρασχέθηκε",
       "title_en": "A service missing from your package holiday",
-      "summary_el": "Ενημερώστε τον διοργανωτή για την υπηρεσία που περιλαμβανόταν στο πακέτο αλλά δεν σας προσφέρθηκε. Σημειώστε τι λύση πρότεινε.",
+      "summary_el": "Ενημερώστε τον διοργανωτή ποια υπηρεσία περιλαμβανόταν στο ταξιδιωτικό πακέτο αλλά δεν σας προσφέρθηκε. Καταγράψτε τη λύση που σας πρότεινε.",
       "summary_en": "Tell the organiser which part of the package you didn’t receive. Keep a record of any solution they offered.",
       "keywords": [
         "διακοπές",
@@ -5563,7 +6056,7 @@
       "deadline_rule": null,
       "channel": {
         "channel_type": "information_only",
-        "official_url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_en.htm",
+        "official_url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_el.htm",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
@@ -5574,7 +6067,8 @@
       "lawyer_recommended": false,
       "template_id": "tpl_tour_service",
       "source_ids": [
-        "src_tour"
+        "src_tour",
+        "src_eu_tour"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -5590,7 +6084,7 @@
       "category": "lease",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Πρόβλημα στο ακίνητο που νοικιάζετε",
+      "title_el": "Ελαττώματα του μισθωμένου ακινήτου",
       "title_en": "A fault in the property you rent",
       "summary_el": "Εξηγήστε πώς το πρόβλημα σάς εμποδίζει να χρησιμοποιήσετε το ακίνητο όπως προβλέπει το μισθωτήριο. Ζητήστε από τον ιδιοκτήτη γραπτή απάντηση για την επισκευή.",
       "summary_en": "Describe how the fault limits your use of the property under the lease. Ask the landlord for a written response about repairs.",
@@ -5744,7 +6238,7 @@
       "category": "lease",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Επιστροφή της εγγύησης για το ενοίκιο",
+      "title_el": "Επιστροφή εγγύησης μετά τη λήξη της μίσθωσης",
       "title_en": "Getting your rental deposit back",
       "summary_el": "Δείτε τι λέει το μισθωτήριο για την εγγύηση. Για κάθε ποσό που κράτησε ο ιδιοκτήτης, ζητήστε εξήγηση και παραστατικά. Μη θεωρήσετε δεδομένο ότι η εγγύηση συμψηφίζεται με ενοίκια.",
       "summary_en": "Check the deposit clause in your lease. Ask the landlord to explain each deduction and provide receipts. Don’t assume you can use the deposit to cover rent.",
@@ -5822,7 +6316,7 @@
       "category": "health",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Παράπονο για νοσοκομείο του ΕΣΥ",
+      "title_el": "Υποβολή παραπόνου σε νοσοκομείο του ΕΣΥ",
       "title_en": "Make a complaint about a public hospital",
       "summary_el": "Απευθυνθείτε στο Γραφείο Προστασίας Δικαιωμάτων Ληπτών Υπηρεσιών Υγείας του νοσοκομείου. Ρωτήστε πώς μπορείτε να καταθέσετε το παράπονό σας.",
       "summary_en": "Contact the hospital’s patient rights office and ask how to register your complaint.",
@@ -5882,7 +6376,8 @@
       "lawyer_recommended": false,
       "template_id": "tpl_health_complaint",
       "source_ids": [
-        "src_health"
+        "src_health",
+        "src_gr_patients"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -5958,7 +6453,8 @@
       "lawyer_recommended": false,
       "template_id": "tpl_health_guidance",
       "source_ids": [
-        "src_health"
+        "src_health",
+        "src_gr_patients"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -5974,7 +6470,7 @@
       "category": "health",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Περίθαλψη αν δεν έχετε ασφάλιση",
+      "title_el": "Πρόσβαση ανασφάλιστων πολιτών σε περίθαλψη",
       "title_en": "Getting hospital care without insurance",
       "summary_el": "Διαβάστε τις οδηγίες του Υπουργείου Υγείας για τους ανασφάλιστους και ρωτήστε το δημόσιο νοσοκομείο ποια δικαιολογητικά χρειάζεται να έχετε μαζί σας.",
       "summary_en": "Read the Ministry of Health guidance for people without insurance. Ask the public hospital which documents to bring.",
@@ -6034,7 +6530,8 @@
       "lawyer_recommended": false,
       "template_id": "tpl_health_access",
       "source_ids": [
-        "src_health"
+        "src_health",
+        "src_gr_uninsured"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -6098,7 +6595,7 @@
       "deadline_rule": null,
       "channel": {
         "channel_type": "information_only",
-        "official_url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-contract-terms/",
+        "official_url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-contract-terms/index_el.htm",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
@@ -6109,7 +6606,8 @@
       "lawyer_recommended": true,
       "template_id": "tpl_terms_renew",
       "source_ids": [
-        "src_terms"
+        "src_terms",
+        "src_eu_terms"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -6125,7 +6623,7 @@
       "category": "terms",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Υψηλή χρέωση για ακύρωση",
+      "title_el": "Αμφισβήτηση χρέωσης για ακύρωση σύμβασης",
       "title_en": "A high cancellation fee",
       "summary_el": "Ζητήστε να σας εξηγήσουν πώς υπολόγισαν τη χρέωση. Δείτε τι προβλέπει η σύμβαση για την περίπτωση που ακυρώνει η επιχείρηση.",
       "summary_en": "Ask the business to show how it calculated the fee. Check what the contract says would happen if the business cancelled instead.",
@@ -6173,7 +6671,7 @@
       "deadline_rule": null,
       "channel": {
         "channel_type": "information_only",
-        "official_url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-contract-terms/",
+        "official_url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-contract-terms/index_el.htm",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
@@ -6184,7 +6682,8 @@
       "lawyer_recommended": true,
       "template_id": "tpl_terms_penalty",
       "source_ids": [
-        "src_terms"
+        "src_terms",
+        "src_eu_terms"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -6200,7 +6699,7 @@
       "category": "terms",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Αλλαγή των όρων από την επιχείρηση",
+      "title_el": "Μονομερής αλλαγή των όρων της σύμβασης",
       "title_en": "When a business changes the terms on its own",
       "summary_el": "Συγκρίνετε τους παλιούς όρους με τους νέους. Ζητήστε από την επιχείρηση να εξηγήσει γιατί άλλαξε τους όρους χωρίς τη συμφωνία σας και πώς μπορείτε να λύσετε τη σύμβαση.",
       "summary_en": "Compare the old and new terms. Ask the business what allows it to make the change without your agreement and what options you have to end the contract.",
@@ -6248,7 +6747,7 @@
       "deadline_rule": null,
       "channel": {
         "channel_type": "information_only",
-        "official_url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-contract-terms/",
+        "official_url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-contract-terms/index_el.htm",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
@@ -6259,7 +6758,8 @@
       "lawyer_recommended": true,
       "template_id": "tpl_terms_unilateral",
       "source_ids": [
-        "src_terms"
+        "src_terms",
+        "src_eu_terms"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -6275,7 +6775,7 @@
       "category": "geo",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Ανακατεύθυνση σε άλλη σελίδα και γεωγραφικός αποκλεισμός",
+      "title_el": "Γεωγραφικός αποκλεισμός και ανακατεύθυνση σε άλλο ιστότοπο",
       "title_en": "Website redirects and geoblocking",
       "summary_el": "Σημειώστε ποια σελίδα ανοίξατε, πού σας μετέφερε το κατάστημα και αν σας έδωσε την επιλογή να συμφωνήσετε ή να αρνηθείτε. Ζητήστε να σας εξηγήσουν γιατί έγινε η ανακατεύθυνση.",
       "summary_en": "Note which page you tried to open, where the shop sent you and whether you could accept or decline the redirect. Ask the shop why it happened.",
@@ -6323,7 +6823,7 @@
       "deadline_rule": null,
       "channel": {
         "channel_type": "information_only",
-        "official_url": "https://www.consilium.europa.eu/en/policies/geo-blocking/",
+        "official_url": "https://eur-lex.europa.eu/EL/legal-content/glossary/geoblocking.html",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
@@ -6335,7 +6835,8 @@
       "template_id": "tpl_geo_redirect",
       "source_ids": [
         "src_geo",
-        "src_ecc_scope"
+        "src_ecc_scope",
+        "src_eu_geo"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -6351,7 +6852,7 @@
       "category": "geo",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Το κατάστημα δεν δέχτηκε τον τρόπο πληρωμής",
+      "title_el": "Απόρριψη τρόπου πληρωμής σε διασυνοριακή αγορά",
       "title_en": "When a shop refuses your payment method",
       "summary_el": "Ελέγξτε αν το κατάστημα δέχεται την κατηγορία της κάρτας σας, το νόμισμα και τον τρόπο πληρωμής που επιλέξατε. Ρωτήστε γιατί απορρίφθηκε η πληρωμή χωρίς να δώσετε στοιχεία της κάρτας.",
       "summary_en": "Compare your card type and currency with the payment methods the shop says it accepts. Ask why the payment was refused without sharing your card details.",
@@ -6399,7 +6900,7 @@
       "deadline_rule": null,
       "channel": {
         "channel_type": "information_only",
-        "official_url": "https://www.consilium.europa.eu/en/policies/geo-blocking/",
+        "official_url": "https://eur-lex.europa.eu/EL/legal-content/glossary/geoblocking.html",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
@@ -6411,7 +6912,8 @@
       "template_id": "tpl_geo_payment",
       "source_ids": [
         "src_geo",
-        "src_ecc_scope"
+        "src_ecc_scope",
+        "src_eu_geo"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -6427,7 +6929,7 @@
       "category": "geo",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Πρόβλημα με το σημείο παραλαβής",
+      "title_el": "Περιορισμοί στην παραλαβή προϊόντος από κατάστημα",
       "title_en": "When a shop won’t let you collect an order",
       "summary_el": "Δείτε αν το κατάστημα προσφέρει ήδη παραλαβή από το συγκεκριμένο σημείο. Αν την προσφέρει, ρωτήστε γιατί δεν ήταν διαθέσιμη για τη δική σας παραγγελία.",
       "summary_en": "Check whether the shop already offers collection at the location you chose. If it does, ask why that option wasn’t available for your order.",
@@ -6475,7 +6977,7 @@
       "deadline_rule": null,
       "channel": {
         "channel_type": "information_only",
-        "official_url": "https://www.consilium.europa.eu/en/policies/geo-blocking/",
+        "official_url": "https://eur-lex.europa.eu/EL/legal-content/glossary/geoblocking.html",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
@@ -6487,7 +6989,8 @@
       "template_id": "tpl_geo_pickup",
       "source_ids": [
         "src_geo",
-        "src_ecc_scope"
+        "src_ecc_scope",
+        "src_eu_geo"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -6503,7 +7006,7 @@
       "category": "debt",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Συχνά τηλεφωνήματα για οφειλή",
+      "title_el": "Επανειλημμένες κλήσεις για ληξιπρόθεσμη οφειλή",
       "title_en": "Repeated calls about a debt",
       "summary_el": "Σημειώστε την ημερομηνία και την ώρα κάθε κλήσης. Δείτε στις επίσημες οδηγίες πόσο συχνά επιτρέπεται η επικοινωνία, ανάλογα με το ποιος σας καλεί.",
       "summary_en": "Write down the date and time of each call. Check the official guidance on how often you can be contacted and how the caller’s role affects the rules.",
@@ -6563,7 +7066,8 @@
       "lawyer_recommended": true,
       "template_id": "tpl_debt_frequency",
       "source_ids": [
-        "src_debt"
+        "src_debt",
+        "src_gr_debt"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -6579,7 +7083,7 @@
       "category": "debt",
       "remedy_type": "information",
       "territorial_scope": "GR",
-      "title_el": "Ενημέρωση άλλου προσώπου για την οφειλή σας",
+      "title_el": "Γνωστοποίηση οφειλής σε τρίτο πρόσωπο",
       "title_en": "When someone else is told about your debt",
       "summary_el": "Σημειώστε ποιες πληροφορίες δόθηκαν και αν το πρόσωπο που ενημερώθηκε ήταν συνοφειλέτης ή εγγυητής. Μην καταχωρίσετε προσωπικά του στοιχεία.",
       "summary_en": "Record what the caller disclosed and whether the person who received the information was a co-debtor or guarantor. Leave out their personal details.",
@@ -6639,7 +7143,8 @@
       "lawyer_recommended": true,
       "template_id": "tpl_debt_third",
       "source_ids": [
-        "src_debt"
+        "src_debt",
+        "src_gr_debt"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -6715,7 +7220,8 @@
       "lawyer_recommended": true,
       "template_id": "tpl_debt_hidden",
       "source_ids": [
-        "src_debt"
+        "src_debt",
+        "src_gr_debt"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -6792,7 +7298,8 @@
       "template_id": "tpl_bank_report",
       "source_ids": [
         "src_bank",
-        "src_hobis_scope"
+        "src_hobis_scope",
+        "src_gr_supervision"
       ],
       "version": "1.1.0",
       "status": "candidate",
@@ -6882,7 +7389,8 @@
       "source_ids": [
         "src_bank",
         "src_hobis_scope",
-        "src_hobis"
+        "src_hobis",
+        "src_eu_adr"
       ],
       "version": "1.1.0",
       "status": "candidate",

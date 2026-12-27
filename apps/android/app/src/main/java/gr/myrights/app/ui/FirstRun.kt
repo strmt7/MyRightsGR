@@ -39,14 +39,14 @@ internal fun Welcome(greek: Boolean, accept: () -> Unit) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Illustration()
-            Heading(if (greek) "Πού να απευθυνθώ;" else tr("Who can help?"))
-            DetailLine(Icons.AutoMirrored.Outlined.FactCheck, if (greek) "Για παράδειγμα, αν χάθηκε ένα δέμα" else tr("Say your parcel never arrived"),
-                if (greek) "Διαλέξτε «Δέματα». Θα δείτε σε ποιον να γράψετε, τι να κρατήσετε και πού να απευθυνθείτε αν δεν βρεθεί λύση."
+            Heading(if (greek) "Βρείτε την αρμόδια υπηρεσία" else tr("Who can help?"))
+            DetailLine(Icons.AutoMirrored.Outlined.FactCheck, if (greek) "Δεν παραλάβατε το δέμα σας;" else tr("Say your parcel never arrived"),
+                if (greek) "Στην κατηγορία «Αποστολές δεμάτων» θα δείτε πώς να απευθυνθείτε στην εταιρεία, ποια αποδεικτικά να κρατήσετε και τι μπορείτε να κάνετε αν το πρόβλημα παραμένει."
                 else tr("Choose “Parcels” to see who to contact, what to keep and where to turn if you’re still waiting."))
-            DetailLine(Icons.Outlined.Lock, if (greek) "Χωρίς λογαριασμό" else tr("Your cases stay on this device"),
+            DetailLine(Icons.Outlined.Lock, if (greek) "Προστασία των δεδομένων σας" else tr("Your cases stay on this device"),
                 if (greek) "Οι φάκελοι αποθηκεύονται κρυπτογραφημένοι. Αν χάσετε τη συσκευή, θα τους ανακτήσετε μόνο από αντίγραφο ασφαλείας."
                 else tr("Your cases are encrypted on this device. You don’t need an account. If you lose the device, you’ll need a backup to recover them."))
-            Notice(if (greek) "Η εφαρμογή δεν είναι δημόσια υπηρεσία. Οι οδηγοί περιμένουν νομικό έλεγχο. Για συμβουλή σχετικά με τη δική σας υπόθεση, μιλήστε με δικηγόρο."
+            Notice(if (greek) "Η εφαρμογή είναι ανεξάρτητη από το Δημόσιο. Οι οδηγοί δεν έχουν ακόμη ελεγχθεί από νομικό. Για συμβουλές σχετικά με την υπόθεσή σας, απευθυνθείτε σε δικηγόρο."
                 else tr("This preview is awaiting legal review. MyRightsGR is independent of the government and does not provide legal advice. For advice about your case, speak to a lawyer."))
             Text(stringResource(R.string.urgent_text),
                 style = fonts.labelLarge, color = colors.error)
@@ -100,7 +100,7 @@ internal fun ProPage(greek: Boolean, billing: BillingState, close: () -> Unit, r
     PageDialog(if (greek) "Τι περιλαμβάνει το Pro" else tr("What’s included in Pro"), greek, close) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(pageInsets), verticalArrangement = Arrangement.spacedBy(18.dp)) {
             ProBanner(greek, billing.isProUnlocked)
-            DetailLine(Icons.Outlined.Folder, if (greek) "Όσοι φάκελοι χρειάζεστε" else tr("Unlimited cases"),
+            DetailLine(Icons.Outlined.Folder, if (greek) "Απεριόριστοι φάκελοι υποθέσεων" else tr("Unlimited cases"),
                 if (greek) "Κρατήστε το ιστορικό κάθε υπόθεσης και δείτε τις σχετικές διαδικασίες. Οι υπενθυμίσεις αφορούν μόνο επαληθευμένες προθεσμίες."
                 else tr("Keep a timeline for each case and explore related options. Reminders are available only for verified deadlines."))
             DetailLine(Icons.Outlined.Image, if (greek) "Έγγραφα και φωτογραφίες" else tr("Documents and photos"),

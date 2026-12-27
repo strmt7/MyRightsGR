@@ -4,7 +4,10 @@ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.onAllNodesWithText
@@ -14,6 +17,10 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.hasAnyAncestor
 import org.junit.Rule
 import androidx.core.content.ContextCompat
 import androidx.activity.compose.setContent
@@ -76,7 +83,7 @@ class SettingsJourneyTest {
             instrumentation.runOnMainSync { app.changeDisplay(DisplayOptions()) }
             greekScenario { scenario ->
                 compose.waitForIdle()
-                assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 15000))
+                assertTrue(device.wait(Until.hasObject(By.text("Τι χρειάζεστε;")), 15000))
                 block(scenario)
             }
         } finally {
@@ -117,7 +124,7 @@ class SettingsJourneyTest {
         compose.waitForIdle()
         compose.onNodeWithContentDescription("Φωνητική εισαγωγή").performClick()
         compose.onNodeWithText("Κλείσιμο").assertIsDisplayed().performClick()
-        compose.onNodeWithText("Συζήτηση").performClick()
+        compose.onNodeWithText("Βοηθός").performClick()
         compose.waitForIdle()
         requireNotNull(device.wait(Until.findObject(By.desc("Φωνητική εισαγωγή")), 8000)).click()
         compose.onNodeWithText("Κλείσιμο").assertIsDisplayed().performClick()
@@ -139,7 +146,7 @@ class SettingsJourneyTest {
             vault.setOnboardingAccepted(false)
             scenario.recreate()
             compose.waitForIdle()
-            tapSetting("Στοιχεία αναφοράς")
+            tapSetting("Περιεχόμενο αναφοράς")
             tapSetting("Χωρίς προαιρετικά στοιχεία")
             scenario.recreate()
             compose.waitForIdle()
@@ -171,8 +178,8 @@ class SettingsJourneyTest {
                 }
             }
             enterSettings()
-            tapSetting("Αναφορές προβλημάτων")
-            tapSetting("Στοιχεία αναφοράς")
+            tapSetting("Τεχνική υποστήριξη")
+            tapSetting("Περιεχόμενο αναφοράς")
             tapSetting(ContextCompat.getString(app, R.string.report_count))
             tapSetting("Στοιχεία οθόνης, γλώσσα και έκδοση Android")
             tapSetting("Αποθήκευση επιλογών")
@@ -181,7 +188,7 @@ class SettingsJourneyTest {
             scenario.onActivity { app.diagnostics.voiceFailed() }
             scenario.recreate()
             compose.waitForIdle()
-            tapSetting("Στοιχεία αναφοράς")
+            tapSetting("Περιεχόμενο αναφοράς")
             tapSetting("Χωρίς προαιρετικά στοιχεία")
             val declined = defaults.copy(version = false)
             assertEquals(declined, gr.myrights.app.ui.ReportOptions.read(vault.reportOptions()))
@@ -217,28 +224,28 @@ class SettingsJourneyTest {
         tapSetting("Εμφάνιση")
         press("Φωτεινό", expected.copy(theme = 1))
         press("Σκούρο", expected.copy(theme = 2))
-        press("Αιγαίο", expected.copy(palette = 1))
-        press("Δαμασκηνί", expected.copy(palette = 2))
-        press("Μεγαλύτερα γράμματα", expected.copy(large = true))
-        press("Λιγότερη κίνηση", expected.copy(reduceMotion = true))
+        press("Μπλε", expected.copy(palette = 1))
+        press("Μωβ", expected.copy(palette = 2))
+        press("Μεγαλύτερο κείμενο", expected.copy(large = true))
+        press("Περιορισμός κίνησης", expected.copy(reduceMotion = true))
         device.pressBack()
         compose.waitForIdle()
         tapSetting("Αρχική οθόνη")
-        press("Θέματα σε λίστα", expected.copy(list = true))
-        press("Εικονίδια στα θέματα", expected.copy(icons = false))
-        press("Παράδειγμα αναζήτησης", expected.copy(examples = false))
+        press("Προβολή κατηγοριών σε λίστα", expected.copy(list = true))
+        press("Εικονίδια κατηγοριών", expected.copy(icons = false))
+        press("Παράδειγμα στο πεδίο αναζήτησης", expected.copy(examples = false))
         press("Πεδίο αναζήτησης", expected.copy(showSearch = false))
-        assertTrue(device.wait(Until.gone(By.text("Παράδειγμα αναζήτησης")), 5000))
-        press("Συζήτηση", expected.copy(showChat = false))
+        assertTrue(device.wait(Until.gone(By.text("Παράδειγμα στο πεδίο αναζήτησης")), 5000))
+        press("Βοηθός", expected.copy(showChat = false))
         device.pressBack()
         compose.waitForIdle()
-        tapSetting("Οδηγοί και φάκελοι")
-        press("Ανοιχτές λίστες εγγράφων και πηγών", expected.copy(details = true))
-        press("Φορείς με αλφαβητική σειρά", expected.copy(alphabetical = true))
-        press("Πρώτα οι πρόσφατες αλλαγές", expected.copy(newest = false))
-        press("Ονόματα φακέλων στη λίστα", expected.copy(showLabels = false))
-        press("Πρόοδος συλλογής εγγράφων", expected.copy(showProgress = false))
-        tapSetting("Αρχικές ρυθμίσεις εμφάνισης")
+        tapSetting("Οδηγοί και υποθέσεις")
+        press("Αυτόματη εμφάνιση εγγράφων και πηγών", expected.copy(details = true))
+        press("Αλφαβητική ταξινόμηση φορέων", expected.copy(alphabetical = true))
+        press("Πρώτα οι πρόσφατα ενημερωμένες υποθέσεις", expected.copy(newest = false))
+        press("Εμφάνιση τίτλων στη λίστα υποθέσεων", expected.copy(showLabels = false))
+        press("Πρόοδος συγκέντρωσης εγγράφων", expected.copy(showProgress = false))
+        tapSetting("Επαναφορά εμφάνισης")
         tap("Άκυρο")
         verify(expected)
         scenario.recreate()
@@ -248,20 +255,20 @@ class SettingsJourneyTest {
         compose.waitForIdle()
         device.pressBack()
         compose.waitForIdle()
-        assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 8000))
-        assertFalse(device.hasObject(By.text("Συζήτηση")))
-        assertFalse(device.hasObject(By.text("Χωρίς ονόματα ή τηλέφωνα")))
+        assertTrue(device.wait(Until.hasObject(By.text("Τι χρειάζεστε;")), 8000))
+        assertFalse(device.hasObject(By.text("Βοηθός")))
+        assertFalse(device.hasObject(By.text("Χωρίς προσωπικά στοιχεία")))
         enterSettings()
         tapSetting("Εμφάνιση")
-        tapSetting("Αρχικές ρυθμίσεις εμφάνισης")
+        tapSetting("Επαναφορά εμφάνισης")
         tap("Επαναφορά")
         verify(DisplayOptions())
         device.pressBack()
         compose.waitForIdle()
         device.pressBack()
         compose.waitForIdle()
-        assertTrue(device.wait(Until.hasObject(By.text("Συζήτηση")), 8000))
-        assertTrue(device.hasObject(By.text("Χωρίς ονόματα ή τηλέφωνα")))
+        assertTrue(device.wait(Until.hasObject(By.text("Βοηθός")), 8000))
+        assertTrue(device.hasObject(By.text("Χωρίς προσωπικά στοιχεία")))
     }
 
     @Test fun privacyChoicesSurviveRecreationAndDisplayReset() = fixture { scenario ->
@@ -279,12 +286,12 @@ class SettingsJourneyTest {
         device.pressBack()
         compose.waitForIdle()
         tapSetting("Εμφάνιση")
-        tapSetting("Αρχικές ρυθμίσεις εμφάνισης")
+        tapSetting("Επαναφορά εμφάνισης")
         tap("Επαναφορά")
         verify(choices)
         device.pressBack()
         compose.waitForIdle()
-        tapSetting("Αντίγραφα και διαγραφή")
+        tapSetting("Διαχείριση δεδομένων")
         compose.onNodeWithText("Διαγραφή δεδομένων από τη συσκευή").performScrollTo().assertIsDisplayed()
         assertTrue(com.google.firebase.FirebaseApp.getApps(app).isEmpty())
     }
@@ -312,7 +319,7 @@ class SettingsJourneyTest {
         }
         compose.waitForIdle()
         tapSetting(ContextCompat.getString(app, R.string.crash_learn))
-        compose.onNodeWithText("Τι μένει στο κινητό σας").assertIsDisplayed()
+        compose.onNodeWithText("Δεδομένα που αποθηκεύονται στη συσκευή").assertIsDisplayed()
         device.pressBack()
         compose.waitForIdle()
         assertNull(saved)
@@ -328,14 +335,45 @@ class SettingsJourneyTest {
         assertTrue(com.google.firebase.FirebaseApp.getApps(app).isEmpty())
     }
 
+    @Test fun editAndClearRequireAnExplicitChoice() = fixture { scenario ->
+        lateinit var chat: gr.myrights.app.ui.ConversationState
+        scenario.onActivity {
+            chat = ViewModelProvider(it)[Session::class.java].intake.chat
+            chat.assistantEnabled = false
+        }
+        compose.onNodeWithText("Βοηθός").performClick()
+        compose.onNodeWithText("Μήνυμα").performTextInput("Χάθηκε το δέμα")
+        compose.onNodeWithText("Μήνυμα").performImeAction()
+        compose.onNodeWithContentDescription("Διόρθωση μηνύματος").performScrollTo().performClick()
+        compose.onNodeWithText("Άκυρο").performClick()
+        compose.waitForIdle()
+        assertEquals("Χάθηκε το δέμα", chat.turns.first().text)
+        compose.onNodeWithContentDescription("Διόρθωση μηνύματος").performClick()
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction() and
+            androidx.compose.ui.test.hasText("Χάθηκε το δέμα")).performTextReplacement("Δεν πήρα τον μισθό μου")
+        compose.onNodeWithText("Αποστολή ξανά").performClick()
+        compose.waitForIdle()
+        assertEquals("Δεν πήρα τον μισθό μου", chat.turns.first().text)
+        assertEquals(1, chat.turns.count { it.mine })
+        compose.onNodeWithText("Μήνυμα").performTextInput("δοκιμή")
+        compose.onNodeWithContentDescription("Διαγραφή συνομιλίας").performClick()
+        compose.onNodeWithText("Άκυρο").performClick()
+        compose.waitForIdle()
+        assertEquals("δοκιμή", chat.draft)
+        compose.onNodeWithContentDescription("Διαγραφή συνομιλίας").performClick()
+        compose.onNodeWithText("Διαγραφή").performClick()
+        compose.waitForIdle()
+        assertTrue(chat.draft.isEmpty() && chat.turns.isEmpty() && chat.proposals.isEmpty())
+    }
+
     @Test fun conversationRunsOnDeviceAndCanBeInterruptedAndCleared() = fixture { scenario ->
         assumeTrue(InstrumentationRegistry.getArguments().getString("syntheticDialogue") == "true")
         lateinit var chat: gr.myrights.app.ui.ConversationState
         scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }
-        compose.onNodeWithText("Συζήτηση").performClick()
+        compose.onNodeWithText("Βοηθός").performClick()
         compose.waitForIdle()
         fun send(text: String) {
-            compose.onNodeWithText("Το μήνυμά σας").performTextInput(text)
+            compose.onNodeWithText("Μήνυμα").performTextInput(text)
             compose.onNodeWithContentDescription("Αποστολή").performClick()
         }
         fun awaitReply(count: Int) {
@@ -352,8 +390,12 @@ class SettingsJourneyTest {
         awaitReply(4)
         assertTrue(chat.turns.last().text.contains("ρολόι", ignoreCase = true))
         send("Δώσε μου μια αναλυτική περιγραφή.")
-        compose.onNodeWithText("Διακοπή").performScrollTo().performClick()
-        compose.onNodeWithContentDescription("Διαγραφή συζήτησης").performClick()
+        compose.onNodeWithText("Διακοπή").performClick()
+        compose.waitForIdle()
+        assertEquals("Δώσε μου μια αναλυτική περιγραφή.", chat.draft)
+        assertEquals(4, chat.turns.size)
+        compose.onNodeWithContentDescription("Διαγραφή συνομιλίας").performClick()
+        compose.onNodeWithText("Διαγραφή").performClick()
         compose.waitForIdle()
         assertTrue(chat.turns.isEmpty())
         send("κινδυνεύω τώρα")
@@ -368,7 +410,7 @@ class SettingsJourneyTest {
         instrumentation.runOnMainSync { app.changeDisplay(DisplayOptions(voice = false, clearChat = true)) }
         compose.waitForIdle()
         compose.onNodeWithContentDescription("Φωνητική εισαγωγή").assertDoesNotExist()
-        compose.onNodeWithText("Συζήτηση").performClick()
+        compose.onNodeWithText("Βοηθός").performClick()
         compose.waitForIdle()
         compose.onNodeWithContentDescription("Φωνητική εισαγωγή").assertDoesNotExist()
         scenario.onActivity {
@@ -381,7 +423,7 @@ class SettingsJourneyTest {
         // Leave the conversation through its own navigation control.
         compose.onNodeWithText("δοκιμή").assertIsDisplayed()
         compose.onNodeWithContentDescription("Πίσω").assertIsDisplayed().performClick()
-        compose.onNodeWithText("Τι σας απασχολεί;").assertIsDisplayed()
+        compose.onNodeWithText("Τι χρειάζεστε;").assertIsDisplayed()
         compose.waitForIdle()
         scenario.onActivity {
             val chat = ViewModelProvider(it)[Session::class.java].intake.chat
@@ -394,15 +436,15 @@ class SettingsJourneyTest {
         enterSettings()
         assertTrue(device.wait(Until.hasObject(By.text("Εμφάνιση")), 8000))
         tapSetting("Αρχική οθόνη")
-        tapSetting("Επιλογή και σειρά θεμάτων")
-        val move = By.desc("Πιο πάνω · Δέματα")
-        assertTrue(device.wait(Until.hasObject(By.text("Αρχική σειρά και επιλογή")), 6000))
+        tapSetting("Οργάνωση κατηγοριών")
+        val move = By.desc("Μετακίνηση πάνω · Αποστολές δεμάτων")
+        assertTrue(device.wait(Until.hasObject(By.text("Επαναφορά προεπιλεγμένων κατηγοριών")), 6000))
         requireNotNull(device.wait(Until.findObject(move), 8000)) { "Parcel move control" }.click()
         compose.waitForIdle()
         val moved = DisplayOptions().move("courier", -1)
         verify(moved)
         device.waitForIdle(2000)
-        tap("Αγορές")
+        tap("Αγορές και εγγυήσεις")
         val hidden = moved.copy(shortcuts = moved.shortcuts - "consumer")
         verify(hidden)
         device.pressBack()
@@ -412,12 +454,12 @@ class SettingsJourneyTest {
         assertTrue(device.wait(Until.hasObject(By.text("Ρυθμίσεις")), 8000))
         device.pressBack()
         compose.waitForIdle()
-        assertTrue(device.wait(Until.hasObject(By.text("Δέματα")), 8000))
-        assertFalse(device.hasObject(By.text("Αγορές")))
+        assertTrue(device.wait(Until.hasObject(By.text("Αποστολές δεμάτων")), 8000))
+        assertFalse(device.hasObject(By.text("Αγορές και εγγυήσεις")))
         scenario.recreate()
         compose.waitForIdle()
         verify(hidden)
-        tap("Όλα τα θέματα")
+        tap("Όλες οι κατηγορίες")
         scenario.onActivity { assertTrue(ViewModelProvider(it)[Session::class.java].intake.expanded) }
         assertTrue(hidden.topics(emptyList(), true).any { it.key == "consumer" })
     }
@@ -426,10 +468,10 @@ class SettingsJourneyTest {
         enterSettings()
         tapSetting("Απόρρητο και διαγνωστικά")
         tapSetting("Πολιτική απορρήτου")
-        compose.onNodeWithText("Τι μένει στο κινητό σας").assertIsDisplayed()
+        compose.onNodeWithText("Δεδομένα που αποθηκεύονται στη συσκευή").assertIsDisplayed()
         scenario.recreate()
         compose.waitForIdle()
-        compose.onNodeWithText("Τι μένει στο κινητό σας").assertIsDisplayed()
+        compose.onNodeWithText("Δεδομένα που αποθηκεύονται στη συσκευή").assertIsDisplayed()
         device.pressBack()
         compose.waitForIdle()
         compose.onNodeWithText("Πολιτική απορρήτου").assertIsDisplayed()
@@ -474,9 +516,9 @@ class SettingsJourneyTest {
 
     @Test fun reportDraftSurvivesRotationAndDiscardRequiresConfirmation() = fixture { scenario ->
         enterSettings()
-        tapSetting("Αναφορές προβλημάτων")
+        tapSetting("Τεχνική υποστήριξη")
         tap("Αναφορά προβλήματος")
-        assertTrue(device.wait(Until.hasObject(By.text("Πού είναι το πρόβλημα;")), 8000))
+        assertTrue(device.wait(Until.hasObject(By.text("Τι αφορά το πρόβλημα;")), 8000))
         tap("Γλώσσα")
         tap("Κάθε φορά")
         val field = requireNotNull(device.wait(Until.findObject(By.clazz("android.widget.EditText")), 7000))
@@ -495,7 +537,7 @@ class SettingsJourneyTest {
         tapSetting("Προσθήκη τεχνικών στοιχείων")
         scenario.onActivity { assertTrue(ViewModelProvider(it)[ProblemDraft::class.java].problem.diagnostics) }
         device.waitForIdle(2000)
-        tapSetting("Έλεγχος αναφοράς")
+        tapSetting("Προεπισκόπηση αναφοράς")
         scenario.onActivity { assertNotNull(ViewModelProvider(it)[ProblemDraft::class.java].preview) }
         assertTrue(device.wait(Until.hasObject(By.textContains("Sample message […]")), 8000))
         scenario.onActivity {
@@ -523,7 +565,7 @@ class SettingsJourneyTest {
     }
 
     @Test fun guideRetainsAnswersAcrossEveryTabAndEmergencyOverlay() = fixture { scenario ->
-        tap("Δέματα")
+        tap("Αποστολές δεμάτων")
         val yes = compose.onNodeWithText("Ναι")
         yes.assertIsDisplayed().performTouchInput { click() }
         compose.waitForIdle()
@@ -541,7 +583,7 @@ class SettingsJourneyTest {
         assertTrue(device.wait(Until.hasObject(By.text("Άμεση βοήθεια")), 8000))
         device.pressBack()
         compose.waitForIdle()
-        for ((target, title) in listOf("Φάκελοι" to "Οι φάκελοί μου", "Φορείς" to "Φορείς και υπηρεσίες",
+        for ((target, title) in listOf("Υποθέσεις" to "Οι υποθέσεις μου", "Φορείς" to "Φορείς και υπηρεσίες",
             "Ρυθμίσεις" to "Δικαιώματα Pro", "Αρχική" to "Αλλαγή απαντήσεων")) {
             tap(target)
             assertTrue(target, device.wait(Until.hasObject(By.text(title)), 8000))
@@ -557,7 +599,7 @@ class SettingsJourneyTest {
         compose.onNodeWithText("Ναι").assertIsSelected()
         device.pressBack()
         compose.waitForIdle()
-        assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 8000))
+        assertTrue(device.wait(Until.hasObject(By.text("Τι χρειάζεστε;")), 8000))
     }
 
     @Test fun languageControlKeepsWordsWholeInNarrowPanels() = fixture { scenario ->
@@ -591,7 +633,7 @@ class SettingsJourneyTest {
             if (code == "el") assertTrue(labels.fetchSemanticsNodes().isNotEmpty())
             for (i in labels.fetchSemanticsNodes().indices) {
                 val layouts = mutableListOf<TextLayoutResult>()
-                labels[i].performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+                labels[i].performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
                 assertEquals(1, layouts.single().lineCount)
                 val result = layouts.single()
                 assertFalse("$code $i size=${result.size} width=${result.didOverflowWidth} height=${result.didOverflowHeight} " +
@@ -614,7 +656,7 @@ class SettingsJourneyTest {
     @Test fun searchingForOneDivisionKeepsBothRevenueLinksInsideOneCard() = fixture {
         compose.onNodeWithText("Φορείς").performClick()
         compose.onNodeWithText("Φορείς · 31").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Όνομα φορέα ή ιστοσελίδα").performTextInput("ΔΕΔ")
+        compose.onNodeWithText("Αναζήτηση φορέα ή ιστοτόπου").performTextInput("ΔΕΔ")
         compose.onNodeWithText("Φορείς · 1").performScrollTo().assertIsDisplayed()
         val title = "Ανεξάρτητη Αρχή Δημοσίων Εσόδων (ΑΑΔΕ)"
         compose.onNodeWithText(title).performScrollTo().performClick()
@@ -627,13 +669,78 @@ class SettingsJourneyTest {
         compose.onNodeWithText("Άνοιγμα ιστοσελίδας").assertDoesNotExist()
     }
 
+    @Test fun completeAMissingDateAndReachTheLawWithoutRestarting() = fixture { scenario ->
+        tap("Αποστολές δεμάτων")
+        compose.onNodeWithText("Όχι").performClick()
+        tapSetting("Συνέχεια")
+        val page = compose.onNodeWithTag("guide-page")
+        val date = compose.onNodeWithTag("detail-event_date")
+        page.performScrollToNode(hasTestTag("detail-event_date"))
+        date.performTextReplacement("31/2/2026")
+        compose.onNodeWithText("Συνέχεια").assertIsNotEnabled()
+        date.performTextReplacement("21/3/2026")
+        scenario.onActivity {
+            assertNull(ViewModelProvider(it)[Session::class.java].intake.facts()["event_date"])
+        }
+        tapSetting("Συνέχεια")
+        scenario.onActivity {
+            assertEquals("2026-03-21", ViewModelProvider(it)[Session::class.java].intake.facts()["event_date"])
+        }
+        val link = "source-src_gr_postal"
+        page.performScrollToNode(hasTestTag(link))
+        compose.onNodeWithTag(link).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        val toggle = "Προϋποθέσεις, έγγραφα και πηγές"
+        tapSetting(toggle)
+        compose.onNodeWithText("Έγγραφα και αποδεικτικά στοιχεία").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag(link).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
+    @Test fun everyCategoryOffersReadingEvenWithoutAnswers() = fixture { scenario ->
+        val catalog = app.catalogRepository.loadActiveCatalog()
+        val engine = gr.myrights.rules.RightsGraphEngine(catalog)
+        val seen = mutableSetOf<String>()
+        instrumentation.runOnMainSync { app.changeDisplay(DisplayOptions(reduceMotion = true)) }
+        for (sector in gr.myrights.app.ui.sectors) {
+            val guides = gr.myrights.app.ui.topicGuides(sector.key, catalog, engine)
+            assertTrue(sector.key, guides.isNotEmpty())
+            scenario.onActivity { activity ->
+                val home = ViewModelProvider(activity)[Session::class.java].intake
+                home.choose(sector)
+                home.stage = Stage.Results
+            }
+            compose.waitForIdle()
+            compose.onNodeWithTag("guide-page").performScrollToNode(hasTestTag("category-guides"))
+            compose.onNodeWithTag("category-guides").performClick()
+            for (p in guides) {
+                val list = compose.onNodeWithTag("category-guide-list")
+                val card = hasTestTag("read-" + p.id)
+                list.performScrollToNode(card)
+                val title = compose.onNode(androidx.compose.ui.test.hasText(p.titleEl) and hasAnyAncestor(card))
+                title.performClick()
+                compose.waitForIdle()
+                compose.onNode(androidx.compose.ui.test.hasText(p.summaryEl) and hasAnyAncestor(card)).assertExists()
+                for (id in p.sourceIds) {
+                    compose.onNode(hasTestTag("source-" + id) and hasAnyAncestor(card)).assertHasClickAction()
+                }
+                title.performClick()
+                seen += p.id
+            }
+            device.pressBack()
+            compose.waitForIdle()
+        }
+        assertEquals(catalog.procedures.filterNot { it.channel.channelType == "phone_emergency" }
+            .map { it.id }.toSet(), seen)
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
     @Test fun findAGuideByLawWithoutStartingACase() = fixture {
         compose.onNodeWithText("Φορείς").performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("source-library").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("library-TimeLimits").performScrollTo().performClick().assertIsSelected()
-        compose.onNodeWithText("Θέμα, νόμος ή πηγή").performTextInput("5104")
+        compose.onNodeWithText("Αναζήτηση θέματος, νόμου ή πηγής").performTextInput("Ν. 5104/2024")
         compose.waitForIdle()
         val title = "Ενδικοφανής προσφυγή για φορολογική πράξη"
         compose.onNodeWithText(title).performScrollTo().performClick()
@@ -644,11 +751,15 @@ class SettingsJourneyTest {
         compose.waitForIdle()
         compose.onNodeWithTag("library-Guides").performScrollTo().performClick().assertIsSelected()
         compose.onNodeWithText(title).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Αναζήτηση θέματος, νόμου ή πηγής").performScrollTo().performTextReplacement("Ν. 5104/1994")
+        compose.onNodeWithText("Δεν βρέθηκε οδηγός").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithContentDescription("Εκκαθάριση αναζήτησης").performScrollTo().performClick()
+        compose.onNodeWithText("Δεν βρέθηκε οδηγός").assertDoesNotExist()
         assertTrue(app.vaultStore.loadCases().isEmpty())
     }
 
     @Test fun fastTabChangesEndOnOnePageAndBackReturnsHome() = fixture { scenario ->
-        val positions = listOf("Αρχική", "Φάκελοι", "Φορείς", "Ρυθμίσεις").map {
+        val positions = listOf("Αρχική", "Υποθέσεις", "Φορείς", "Ρυθμίσεις").map {
             compose.onNodeWithText(it).assertIsDisplayed().fetchSemanticsNode().boundsInRoot.center
         }
         // Send one burst to the same Compose root, without waiting for animations
@@ -666,6 +777,6 @@ class SettingsJourneyTest {
         scenario.onActivity { assertEquals(3, ViewModelProvider(it)[Session::class.java].tab) }
         device.pressBack()
         compose.waitForIdle()
-        assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 8000))
+        assertTrue(device.wait(Until.hasObject(By.text("Τι χρειάζεστε;")), 8000))
     }
 }

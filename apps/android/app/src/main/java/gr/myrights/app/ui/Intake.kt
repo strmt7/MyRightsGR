@@ -31,6 +31,8 @@ import androidx.compose.ui.unit.sp
 import gr.myrights.app.ui.theme.Glass
 import gr.myrights.app.ui.theme.Pine
 import androidx.activity.compose.BackHandler
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.*
@@ -49,32 +51,32 @@ internal data class Sector(val key: String, val el: String, val en: String, val 
 }
 
 internal val sectors = listOf(
-    Sector("consumer", "Αγορές", "Shopping", Icons.Outlined.ShoppingBag),
-    Sector("courier", "Δέματα", "Parcels", Icons.Outlined.LocalShipping),
-    Sector("telecom", "Τηλέφωνο και ίντερνετ", "Phone and internet", Icons.Outlined.CellTower),
-    Sector("energy", "Ρεύμα και αέριο", "Gas and electricity", Icons.Outlined.Bolt),
-    Sector("banking", "Τράπεζες", "Banking", Icons.Outlined.AccountBalance),
-    Sector("labour", "Εργασία", "Work", Icons.Outlined.WorkOutline),
-    Sector("water", "Νερό", "Water", Icons.Outlined.WaterDrop),
+    Sector("consumer", "Αγορές και εγγυήσεις", "Shopping", Icons.Outlined.ShoppingBag),
+    Sector("courier", "Αποστολές δεμάτων", "Parcels", Icons.Outlined.LocalShipping),
+    Sector("telecom", "Τηλεφωνία και διαδίκτυο", "Phone and internet", Icons.Outlined.CellTower),
+    Sector("energy", "Ηλεκτρικό ρεύμα και φυσικό αέριο", "Gas and electricity", Icons.Outlined.Bolt),
+    Sector("banking", "Τράπεζες και δάνεια", "Banking", Icons.Outlined.AccountBalance),
+    Sector("labour", "Εργασιακές σχέσεις", "Work", Icons.Outlined.WorkOutline),
+    Sector("water", "Ύδρευση", "Water", Icons.Outlined.WaterDrop),
     Sector("privacy", "Προσωπικά δεδομένα", "Personal data", Icons.Outlined.Lock),
     Sector("insurance", "Ιδιωτική ασφάλιση", "Private insurance", Icons.Outlined.HealthAndSafety),
-    Sector("flight", "Πτήσεις", "Flights", Icons.Outlined.Flight),
-    Sector("public_admin", "Δημόσιο", "Public services", Icons.Outlined.Apartment),
-    Sector("tax", "Φόροι", "Tax", Icons.AutoMirrored.Outlined.ReceiptLong),
+    Sector("flight", "Αεροπορικά ταξίδια", "Flights", Icons.Outlined.Flight),
+    Sector("public_admin", "Δημόσιες υπηρεσίες", "Public services", Icons.Outlined.Apartment),
+    Sector("tax", "Φορολογικές διαφορές", "Tax", Icons.AutoMirrored.Outlined.ReceiptLong),
     Sector("social_security", "e-ΕΦΚΑ", "e-EFKA", Icons.Outlined.Badge),
-    Sector("food_health", "Τρόφιμα", "Food safety", Icons.Outlined.Restaurant),
-    Sector("property_environment", "Πολεοδομία", "Building permits", Icons.Outlined.HomeWork),
-    Sector("fraud_criminal", "Διαδικτυακή απάτη", "Online fraud", Icons.Outlined.GppBad),
-    Sector("ferry", "Πλοία", "Ferries", Icons.Outlined.DirectionsBoat),
-    Sector("rail", "Τρένα", "Trains", Icons.Outlined.Train),
+    Sector("food_health", "Ασφάλεια τροφίμων", "Food safety", Icons.Outlined.Restaurant),
+    Sector("property_environment", "Δόμηση και περιβάλλον", "Building permits", Icons.Outlined.HomeWork),
+    Sector("fraud_criminal", "Ηλεκτρονικό έγκλημα", "Online fraud", Icons.Outlined.GppBad),
+    Sector("ferry", "Ακτοπλοΐα", "Ferries", Icons.Outlined.DirectionsBoat),
+    Sector("rail", "Σιδηροδρομικά ταξίδια", "Trains", Icons.Outlined.Train),
     Sector("bus", "Λεωφορεία", "Bus and coach", Icons.Outlined.DirectionsBus),
     Sector("tour", "Οργανωμένα ταξίδια", "Package holidays", Icons.Outlined.Luggage),
-    Sector("lease", "Ενοίκιο", "Renting", Icons.Outlined.Key),
-    Sector("health", "Νοσοκομεία", "Hospitals", Icons.Outlined.LocalHospital),
+    Sector("lease", "Μίσθωση ακινήτου", "Renting", Icons.Outlined.Key),
+    Sector("health", "Δικαιώματα ασθενών", "Hospitals", Icons.Outlined.LocalHospital),
     Sector("terms", "Όροι συμβάσεων", "Contract terms", Icons.AutoMirrored.Outlined.Article),
-    Sector("geo", "Αγορές στην ΕΕ", "EU shopping", Icons.Outlined.Public),
-    Sector("debt", "Κλήσεις για οφειλές", "Debt collection calls", Icons.AutoMirrored.Outlined.PhoneCallback),
-    Sector("bank_supervision", "Εποπτεία τραπεζών", "Bank oversight", Icons.Outlined.AssuredWorkload)
+    Sector("geo", "Αγορές εντός ΕΕ", "EU shopping", Icons.Outlined.Public),
+    Sector("debt", "Ενημέρωση οφειλετών", "Debt collection calls", Icons.AutoMirrored.Outlined.PhoneCallback),
+    Sector("bank_supervision", "Τραπεζική εποπτεία", "Bank oversight", Icons.Outlined.AssuredWorkload)
 )
 
 internal enum class Stage { Start, Details, Results }
@@ -289,10 +291,23 @@ private fun Start(
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val width = maxWidth / LocalDensity.current.fontScale
         val compact = maxHeight < 610.dp
+        val measure = rememberTextMeasurer()
+        val type = fonts.titleMedium
+        val density = LocalDensity.current
+        val gutter = if (compact) 12.dp else 20.dp
+        // Choose a grid that fits the longest unbroken word in the current locale.
+        // Match the exact inset, inter-column gap and padding used by the tiles below.
+        val wordWidth = remember(labels, type, density, measure) {
+            labels.values.flatMap { it.split(' ') }.distinct().maxOf { word ->
+                measure.measure(word, type, softWrap = false).size.width
+            }
+        }
+        val tileWidth = with(density) { wordWidth.toDp() } + 30.dp
+        val available = maxWidth - gutter * 2
         val count = when {
-            options.list -> 1
-            width >= 542.dp -> 3
-            width >= 327.dp -> 2
+            options.list || !options.icons -> 1
+            width >= 542.dp && available >= tileWidth * 3 + 24.dp -> 3
+            width >= 327.dp && available >= tileWidth * 2 + 12.dp -> 2
             else -> 1
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = if (compact) PaddingValues(12.dp) else pageInsets, verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp)) {
@@ -341,14 +356,14 @@ private fun Start(
                     }
                 }
                 if (state.searching) Text(
-                    if (suggested.isEmpty()) (if (greek) "Δεν βρέθηκε σχετικό θέμα. Δοκιμάστε άλλες λέξεις ή διαλέξτε από τη λίστα." else tr("Try different words or choose a topic below."))
-                    else if (greek) "Είναι κάποιο από αυτά;" else tr("Is one of these what you had in mind?"),
+                    if (suggested.isEmpty()) (if (greek) "Δεν βρέθηκε σχετική κατηγορία. Δοκιμάστε άλλη περιγραφή ή επιλέξτε κατηγορία από τη λίστα." else tr("Try different words or choose a topic below."))
+                    else if (greek) "Σχετικές κατηγορίες" else tr("Is one of these what you had in mind?"),
                     color = colors.primary, style = fonts.bodyMedium, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
             items(ordered.chunked(count), key = { row -> row.first().key }) { row ->
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).then(if (options.reduceMotion) Modifier else Modifier.animateItem()), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     row.forEach { sector ->
-                        TopicTile(sector, greek, sector in suggested, Modifier.weight(1f).fillMaxHeight()) {
+                        TopicTile(sector, count == 1, sector in suggested, Modifier.weight(1f).fillMaxHeight()) {
                             focus.clearFocus()
                             state.choose(sector, relevantQuestions(sector.key, catalog, engine).isEmpty())
                         }
@@ -408,7 +423,7 @@ private fun Composer(state: Intake, greek: Boolean, compact: Boolean, submit: ()
 }
 
 @Composable
-private fun TopicTile(sector: Sector, greek: Boolean, suggested: Boolean, modifier: Modifier, click: () -> Unit) {
+private fun TopicTile(sector: Sector, single: Boolean, suggested: Boolean, modifier: Modifier, click: () -> Unit) {
     val palette = when (sectors.indexOf(sector) % 6) {
         1, 5 -> colors.tertiary to colors.tertiaryContainer
         2, 4 -> colors.secondary to colors.secondaryContainer
@@ -417,17 +432,17 @@ private fun TopicTile(sector: Sector, greek: Boolean, suggested: Boolean, modifi
     Surface(onClick = click, modifier = modifier, shape = MaterialTheme.shapes.large,
         border = if (suggested) BorderStroke(1.5.dp, colors.primary) else null) {
         val options = LocalOptions.current
-        if (options.list || !options.icons) Row(Modifier.heightIn(min = 60.dp).padding(14.dp),
+        if (single) Row(Modifier.heightIn(min = 60.dp).padding(14.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (options.icons) Token(sector.icon, palette.first, palette.second)
+            if (options.icons && !needsTextSpace) Token(sector.icon, palette.first, palette.second)
             Text(sector.localized(), Modifier.weight(1f), style = fonts.titleMedium)
             Icon(Icons.Outlined.ChevronRight, null, tint = colors.outline)
-        } else Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        } else Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Token(sector.icon, palette.first, palette.second)
-                Icon(Icons.Outlined.NorthEast, null, Modifier.size(18.dp), tint = colors.outline)
+                Icon(Icons.Outlined.ChevronRight, null, Modifier.align(Alignment.CenterVertically).size(20.dp), tint = colors.outline)
             }
-            Text(sector.localized(), style = fonts.titleMedium)
+            Text(sector.localized(), minLines = 2, style = fonts.titleMedium.copy(lineBreak = LineBreak.Heading))
         }
     }
 }

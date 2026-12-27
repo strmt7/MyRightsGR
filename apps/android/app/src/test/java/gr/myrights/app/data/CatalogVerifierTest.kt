@@ -62,7 +62,11 @@ class CatalogVerifierTest {
             assertTrue(p.id, p.readingSourceId in p.sourceIds)
             assertNotNull(p.id, catalog.sourceById(requireNotNull(p.readingSourceId)))
             assertTrue(p.id, p.evidenceChecklistEn.isNotEmpty() && p.evidenceChecklistEl.isNotEmpty())
-            assertTrue(p.id, p.nextStepEn != null && p.nextStepEl != null || p.deadlineRule != null)
+            assertTrue(p.id, p.sourceIds.any { id ->
+                catalog.sourceById(id)?.reuseStatus == "public_domain_statute_reference"
+            })
+            assertTrue(p.id, !p.nextStepEl.isNullOrBlank() && p.nextStepEl != p.summaryEl)
+            assertTrue(p.id, !p.nextStepEn.isNullOrBlank() && p.nextStepEn != p.summaryEn)
             p.templateId?.let { assertTrue(p.id, p.sourceIds.containsAll(requireNotNull(catalog.templateById(it)).sourceIds)) }
             p.deadlineRule?.let { assertTrue(p.id, it.sourceIds.isNotEmpty() && p.sourceIds.containsAll(it.sourceIds)) }
             if (catalog.status.name == "draft") {

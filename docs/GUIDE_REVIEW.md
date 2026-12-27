@@ -1,12 +1,20 @@
 # Review of the offline guides
 
-27 December 2026 · Catalogue 2026.12.27.4 · Engineering and editorial review. Independent legal and language decisions remain open.
+27 December 2026 · Catalogue 2026.12.27.5 · Engineering and editorial review. Independent legal and language decisions remain open.
 
 ## What readers can do
 
 In the directory, open Sources. The guide view lists all 61 procedures without asking for case details. The time limit view lists 24 procedures with timing notes, including repeat guidance for later steps in the same dispute. Search accepts a subject, guide title or law number. These notes describe who must act, the relevant event and exceptions. They cannot establish an individual date. A missing note does not mean there is no deadline.
 
 For each guide, compare its title, initial action, exceptions, evidence, next step or time limit, precise reading link and any template. Open the source in its own browser before acting. A source may be an explanatory document. The filing method, recipient, form, authentication and evidence must be verified separately. A guide remaining readable after expiry does not authorise a deadline or a submission. The app suppresses additional timing advice and follow-up instructions when the underlying review date passes.
+
+## Coverage checks
+
+The catalogue contains 89 sources. Each guide must have a reading link, a cited legal text, an evidence list and a next step distinct from the opening summary. The build checks these requirements in Greek and English. The language tests check coverage of the additional five languages. A statute link may open the original publication. A reader still needs the version in force on the relevant date. In particular, the e-EFKA pension and lump-sum appeal procedure cannot establish the route for every other insurance decision.
+
+The 27 December development check obtained HTTP 200 responses for 110 distinct HTTPS addresses across sources, authority pages and handoff links, counting page fragments once. It also checked the stored digests against 19 distinct Government Gazette PDFs. An HTTP response does not establish that a specific form is available, a PDF reader honors a page fragment, a site accepts a request or a legal interpretation is correct.
+
+The category browser offers the guides even when answers are missing or no rule applies. Reading them never creates a case. Emergency help remains separate. When checking search, try a correct number and year, a reversed pair and numbers from different references in the same entry.
 
 ## Letters and external actions
 

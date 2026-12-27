@@ -61,18 +61,42 @@ internal data class Dialogue(
     val system: String, val previous: List<Exchange>, val message: String
 )
 
+private val englishCue = Regex(
+    """(?i)\b(?:i|my|how|what|please|can|write|it|you|the|which|give|help|could|make|they|shorter|again|thanks|yes|no|simpler|instead|actually|more)\b"""
+)
+private val requestEnglish = Regex("""\b(in english|στα αγγλικα|sta agglika|sta anglika)\b""")
+private val requestGreek = Regex("""\b(in greek|στα ελληνικα|sta ellinika|sta elinika)\b""")
+
+// Follow short corrections in the language of the last real exchange. A guide's language,
+// an emergency prompt or a cancelled message is not a conversation preference.
+private fun replyLanguage(turns: List<Turn>, language: String): String {
+    if (language !in setOf("el", "en")) return language
+    fun detect(text: String): String? {
+        val normalized = gr.myrights.retrieval.GreekTextNormalizer.normalize(text)
+        val english = requestEnglish.containsMatchIn(normalized)
+        val greek = requestGreek.containsMatchIn(normalized)
+        return when {
+            english != greek -> if (english) "en" else "el"
+            Greeklish.reading(text) != null || text.count { it in 'Α'..'ώ' } >= 2 -> "el"
+            englishCue.containsMatchIn(text) -> "en"
+            else -> null
+        }
+    }
+    detect(turns.last().text)?.let { return it }
+    for (i in turns.lastIndex - 1 downTo 1) {
+        if (turns[i].generatedBy != null && turns[i - 1].mine) {
+            detect(turns[i - 1].text)?.let { return it }
+        }
+    }
+    return language
+}
+
 // Preserve complete pairs. A cancelled request, emergency or unconfirmed guide choice is never
 // replayed as a model response. The user's latest message always takes priority.
 internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Dialogue {
     val latest = turns.last()
     require(latest.mine && latest.text.isNotBlank())
-    val responseLanguage = when {
-        language !in setOf("el", "en") -> language
-        Greeklish.reading(latest.text) != null || latest.text.count { it in 'Α'..'ώ' } >= 3 -> "el"
-        Regex("""(?i)\b(?:i|my|how|what|please|can|write|it|you|the|which|give|help|could|make|they)\b""")
-            .containsMatchIn(latest.text) -> "en"
-        else -> language
-    }
+    val responseLanguage = replyLanguage(turns, language)
     val lang = when (responseLanguage) {
         "el" -> "Greek (Ελληνικά)"
         "sq" -> "Albanian"
@@ -83,7 +107,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         else -> "English"
     }
     fun read(text: String) = if (language in setOf("el", "en")) Greeklish.reading(text) ?: text else text
-    val current = read(latest.text)
+    val current = if (responseLanguage == "en") latest.text else read(latest.text)
     val instructions = if (responseLanguage == "el") {
         "Απάντησε σε απλά, φυσικά ελληνικά. Γράφε σύντομα. " +
             "Βασίσου μόνο στα στοιχεία της συζήτησης. Μην προσθέτεις ημερομηνίες ή προσωπικά στοιχεία. " +
@@ -115,21 +139,28 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
 // A supplementary check on generated prose, never a validator of legal truth.
 // Keep exact figures, contacts, authoritative claims and model control text out of chat.
 private val restricted = Regex(
-    """(?i)(?:https?[:/]|www\.|[\p{L}\d.-]+\.(?:gr|com|org|eu|net)\b|@|[€$£]|<[^>]*>|""" +
+    """(?:https?[:/]|www\.|[\p{L}\d.-]+\.(?:gr|com|org|eu|net)\b|@|[€$£]|<[^>]*>|""" +
         """\b(?:law|article|deadline|entitled|legally|must|obliged|lawsuit|statute|regulation|guaranteed|""" +
         """days?|weeks?|months?|years?|hours?|νόμο\p{L}*|άρθρ\p{L}*|υποχρε\p{L}*|δικαιού\p{L}*|""" +
         """προθεσμ\p{L}*|οφείλ\p{L}*|ημ[έε]ρ\p{L}*|μέρες|μήνες|εβδομάδ\p{L}*|ώρες|""" +
-        """ligj\p{L}*|afat\p{L}*|lege\p{L}*|termen\p{L}*|закон\p{L}*|рок\p{L}*|срок\p{L}*|kanun\p{L}*|süre\p{L}*)\b)"""
+        """ligj\p{L}*|afat\p{L}*|lege\p{L}*|termen\p{L}*|закон\p{L}*|рок\p{L}*|срок\p{L}*|kanun\p{L}*|süre\p{L}*)\b)""", RegexOption.IGNORE_CASE
 )
 
 private val timeReferences = Regex(
-    """(?i)\b(?:today|yesterday|tomorrow|tonight|σήμερα|χθες|χτες|αύριο|απόψε|sot|dje|nesër|azi|ieri|mâine|днес|вчера|утре|данас|јуче|сутра|bugün|dün|yarın)\b"""
+    """\b(?:today|yesterday|tomorrow|tonight|σήμερα|χθες|χτες|αύριο|απόψε|sot|dje|nesër|azi|ieri|mâine|днес|вчера|утре|данас|јуче|сутра|bugün|dün|yarın)\b""", RegexOption.IGNORE_CASE
+)
+
+private val identifiers = Regex(
+    """\b(?:αριθμ\p{L}* (?:τησ |τησ δικησ σασ )?(?:παραγγελιασ|ταυτοτητασ|λογαριασμου|καρτασ|τηλεφωνου)|""" +
+        """ονοματεπωνυμ\p{L}*|αφμ|αμκα|iban|pin|password|(?:order|account|card|phone|identity) (?:number|id)|""" +
+        """full name|social security|tracking (?:number|code)|κωδικ\p{L}* προσβασησ)\b"""
 )
 
 internal fun conversationText(raw: String, request: Dialogue): String? {
     val text = raw.substringAfterLast("</think>").trim()
         .replace(Regex("""(?m)^[ \t]*[1-9][.)][ \t]+(?=\p{L})"""), "• ")
     if (text.isEmpty() || text.length > 1600 || text.any { it.isDigit() } || restricted.containsMatchIn(text)) return null
+    if (identifiers.containsMatchIn(gr.myrights.retrieval.GreekTextNormalizer.normalize(text))) return null
     val facts = (request.previous.map { it.user } + request.message).joinToString(" ")
     val stated = timeReferences.findAll(facts).map { it.value.lowercase() }.toSet()
     if (timeReferences.findAll(text).any { it.value.lowercase() !in stated }) return null

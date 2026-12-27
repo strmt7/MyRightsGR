@@ -54,8 +54,8 @@ private fun type(size: Int, line: Int, weight: FontWeight, tracking: Double = 0.
     TextStyle(fontSize = size.sp, lineHeight = line.sp, fontWeight = weight, letterSpacing = tracking.sp)
 
 private val AppType = Typography(
-    headlineLarge = type(34, 41, FontWeight.Bold, -1.05),
-    headlineMedium = type(28, 35, FontWeight.Bold, -0.75),
+    headlineLarge = type(30, 37, FontWeight.Bold, -0.65),
+    headlineMedium = type(26, 33, FontWeight.Bold, -0.45),
     titleLarge = type(21, 28, FontWeight.Bold, -0.45),
     titleMedium = type(17, 23, FontWeight.SemiBold, -0.24),
     titleSmall = type(15, 21, FontWeight.SemiBold, -0.14),

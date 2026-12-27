@@ -43,6 +43,66 @@ class AssistantTest {
         assertTrue(input.previous.isEmpty())
     }
 
+    @Test fun replacementAndInterruptNeverReplaySupersededDetails() {
+        val chat = ConversationState()
+        chat.submit("first")
+        chat.add("first answer", generatedBy = pack)
+        chat.topicText = "previous topic"
+        chat.proposals = sectors.take(2)
+        chat.submit("wrong")
+        chat.topicText = "incorrect"
+        chat.proposals = emptyList()
+        chat.add("incorrect answer", generatedBy = pack)
+        val old = checkNotNull(chat.editable)
+        assertFalse(chat.rewind(old.copy()))
+        assertTrue(chat.rewind(old))
+        assertEquals("previous topic", chat.topicText)
+        assertEquals(sectors.take(2), chat.proposals)
+        chat.submit("correct")
+        assertFalse(chat.rewind(old))
+        val input = dialogue(chat.turns, "en", null)
+        assertEquals("correct", input.message)
+        assertEquals(listOf(Exchange("first", "first answer")), input.previous)
+        val before = chat.generation
+        chat.interrupt()
+        assertNotEquals(before, chat.generation)
+        assertEquals("correct", chat.draft)
+        assertEquals(2, chat.turns.size)
+        chat.clear()
+        assertNull(chat.editable)
+        assertEquals("", chat.draft)
+        assertTrue(chat.composer.text.isEmpty())
+    }
+
+    @Test fun editingIsLimitedToTypedMessagesAndCannotEraseASeparateDraftOrConfirmedAnswer() {
+        val chat = ConversationState()
+        chat.submit("hello")
+        val typed = checkNotNull(chat.editable)
+        chat.draft = "something else"
+        assertNull(chat.editable)
+        assertFalse(chat.rewind(typed))
+        chat.draft = ""
+        chat.add("yes", mine = true)
+        assertNull(chat.editable)
+        assertFalse(chat.rewind(typed))
+        chat.submit("urgent")
+        chat.urgent = true
+        assertNull(chat.editable)
+        chat.clear()
+        assertFalse(chat.rewind(typed))
+    }
+
+    @Test fun shortFollowUpsUseConversationLanguageAndRespectExplicitSwitches() {
+        fun system(text: String, locale: String = "el") =
+            dialogue(listOf(ask("I bought a chair."), answer("What happened?"), ask(text)), locale, null).system
+        assertTrue(system("Blue.").contains("Respond in English"))
+        assertTrue(system("Πες το στα αγγλικά.").contains("Respond in English"))
+        assertTrue(system("In Greek please.", "en").startsWith("Απάντησε"))
+        assertTrue(system("Pio syntoma", "en").startsWith("Απάντησε"))
+        assertTrue(system("Pio syntoma", "ro").contains("Respond in Romanian"))
+        assertEquals("πιο σύντομα", Greeklish.reading("pio syntoma"))
+    }
+
     @Test fun phoneticReadingIsOptionalAndDoesNotRewriteTheUserBubble() {
         val message = "Den mou esteilan to email. Ti na kano?"
         val turn = ask(message)
@@ -57,17 +117,19 @@ class AssistantTest {
 
     @Test fun legalRequestsStayWithSourcesButWritingAndFollowUpsStillWork() {
         for (text in listOf("Δικαιούμαι επιστροφή;", "Πόσες ημέρες έχω;", "ti prothesmia exo",
-            "is this legal?", "μέχρι πότε λήγει;", "Which law?", "Which authority?", "do I qualify for compensation?")) {
+            "Ποια είναι τα δικαιώματά μου;", "Πόσο περιθώριο έχω;", "Μπορώ να κάνω ένσταση;",
+            "Can I appeal?", "Which article applies?", "Başvuru süresi nedir?", "is this legal?", "μέχρι πότε λήγει;", "Which law?", "Which authority?", "do I qualify for compensation?")) {
             assertTrue(text, needsGuide(text, requestFor(text)))
         }
         for (text in listOf("What colour was it?", "Help me write a message", "When did I say I called?",
-            "Μπορείς να το πεις πιο απλά;")) assertFalse(text, needsGuide(text, requestFor(text)))
+            "Πήγα στο κατάστημα αλλά ήταν κλειστό.", "Are you sure?", "Μπορείς να το πεις πιο απλά;")) assertFalse(text, needsGuide(text, requestFor(text)))
     }
 
     @Test fun highRiskContentIsWithheldAndNeverTurnsIntoARecommendation() {
         val input = dialogue(listOf(ask("The order is damaged.")), "en", null)
         listOf("", "Contact me at a@b", "Apply in ten days", "Εντός τριών ημερών",
-            "The deadline is next week", "Έχετε προθεσμία", "Read https://example.invalid",
+            "Έχετε ΠΡΟΘΕΣΜΙΑ", "Ήρθε ΧΘΕΣ", "I need your order number", "Ποιος είναι ο αριθμός της παραγγελίας σας;",
+            "Στείλτε μου το ΑΦΜ σας.", "The deadline is next week", "Έχετε προθεσμία", "Read https://example.invalid",
             "I opened it today.", "This arrived χθες", "€300", "Article 4", "<think>test", "x".repeat(200)
         ).forEach { assertNull(it, conversationText(it, input)) }
         assertEquals("• Ordered\n• Returned", conversationText("1. Ordered\n2. Returned", input))

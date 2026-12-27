@@ -114,17 +114,17 @@ class VisualControlsTest {
                     }
                 }
             }
-            tapText("Διαλέξτε απάντηση")
+            tapText("Επιλέξτε απάντηση")
             assertTrue(device.wait(Until.hasObject(By.text(field.el)), 8_000))
             device.pressBack()
             assertTrue(device.wait(Until.gone(By.text(field.el)), 8_000))
             assertNull(state.facts()[field.key])
-            tapText("Διαλέξτε απάντηση")
+            tapText("Επιλέξτε απάντηση")
             tapText("Νορβηγία")
             assertTrue(device.wait(Until.gone(By.text(field.el)), 8_000))
             assertEquals("norway", state.facts()[field.key])
             tapText("Νορβηγία")
-            tapText("Δεν ξέρω")
+            tapText("Δεν γνωρίζω")
             assertTrue(device.wait(Until.gone(By.text(field.el)), 8_000))
             assertNull(state.facts()[field.key])
         }

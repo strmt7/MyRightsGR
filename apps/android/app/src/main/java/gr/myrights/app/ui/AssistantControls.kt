@@ -53,8 +53,8 @@ internal fun AssistantControls(
             }
         }
     }
-    val title = if (greek) "Βοηθός στη συσκευή" else tr("On-device assistant")
-    val guides = if (greek) "Μόνο οδηγοί" else tr("Guides only")
+    val title = if (greek) "Ρυθμίσεις βοηθού" else tr("On-device assistant")
+    val guides = if (greek) "Χρήση οδηγών" else tr("Guides only")
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         if (pack != null) {
             FilterChip(active, { choose(pack, !active) }, label = { Text(if (active) "AI · " + pack.label.substringBefore(" ·") else guides) },

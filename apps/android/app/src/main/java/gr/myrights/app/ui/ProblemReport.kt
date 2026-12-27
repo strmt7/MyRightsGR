@@ -36,7 +36,7 @@ internal data class Problem(
 ) {
     val ready get() = result.isNotBlank()
     fun preview(greek: Boolean, environment: String, build: String = "", errors: String = ""): String {
-        val fields = if (greek) listOf("Τι συνέβη", "Βήματα", "Τι περίμενα")
+        val fields = if (greek) listOf("Τι συνέβη", "Βήματα", "Αναμενόμενο αποτέλεσμα")
             else listOf(tr("What happened"), tr("Steps to reproduce"), tr("Expected result"))
         return buildString {
             appendLine("MyRightsGR · " + categories(greek)[category] + " · " + frequencyLabels(greek)[frequency])
@@ -109,7 +109,7 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
                 if (!ok) diagnostics.saveFailed()
                 status = if (ok) {
                     if (el) "Αποθηκεύτηκε το αρχείο. Δεν στάλθηκε αναφορά." else tr("File saved. No report was sent.")
-                } else if (el) "Δεν αποθηκεύτηκε. Δοκιμάστε άλλη θέση." else tr("Couldn’t save. Try another location.")
+                } else if (el) "Η αποθήκευση απέτυχε. Επιλέξτε διαφορετική θέση και δοκιμάστε ξανά." else tr("Couldn’t save. Try another location.")
             }
         }
     }
@@ -132,8 +132,8 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
                 Text(if (el) "Πείτε μας πού κολλήσατε. Αφήστε έξω ονόματα, στοιχεία επικοινωνίας και λεπτομέρειες της υπόθεσης."
                     else tr("Where did you get stuck? Leave out names, contact details and anything about your case."))
                 listOf(Problem.categories(el), Problem.frequencyLabels(el)).forEachIndexed { group, choices ->
-                    Text(if (group == 0) (if (el) "Πού είναι το πρόβλημα;" else tr("What went wrong?"))
-                        else if (el) "Πόσο συχνά;" else tr("How often?"), style = fonts.titleSmall)
+                    Text(if (group == 0) (if (el) "Τι αφορά το πρόβλημα;" else tr("What went wrong?"))
+                        else if (el) "Πόσο συχνά εμφανίζεται;" else tr("How often?"), style = fonts.titleSmall)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         choices.forEachIndexed { index, label ->
                             FilterChip(index == (if (group == 0) p.category else p.frequency),
@@ -144,9 +144,9 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
                 OutlinedTextField(p.result, { p = p.copy(result = it.take(1600)) }, Modifier.fillMaxWidth(),
                     label = { Text(if (el) "Τι συνέβη;" else tr("What happened?")) }, minLines = 2)
                 OutlinedTextField(p.steps, { p = p.copy(steps = it.take(1600)) }, Modifier.fillMaxWidth(),
-                    label = { Text(if (el) "Τι πατήσατε πριν συμβεί;" else tr("What did you tap just before it happened?")) }, minLines = 2)
+                    label = { Text(if (el) "Ποιες ενέργειες προηγήθηκαν;" else tr("What did you tap just before it happened?")) }, minLines = 2)
                 OutlinedTextField(p.expected, { p = p.copy(expected = it.take(800)) }, Modifier.fillMaxWidth(),
-                    label = { Text(if (el) "Τι περιμένατε να γίνει;" else tr("What did you expect?")) })
+                    label = { Text(if (el) "Ποιο αποτέλεσμα περιμένατε;" else tr("What did you expect?")) })
                 PreferenceSwitch(stringResource(R.string.report_versions), p.versions) { p = p.copy(versions = it) }
                 if (p.versions) Text(build, style = fonts.bodySmall)
                 if (counts.isNotBlank()) {
@@ -155,7 +155,7 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
                 }
                 PreferenceSwitch(if (el) "Προσθήκη τεχνικών στοιχείων" else tr("Include technical details"), p.diagnostics) { p = p.copy(diagnostics = it) }
                 if (p.diagnostics) Text(environment, style = fonts.bodySmall)
-                Primary(if (el) "Έλεγχος αναφοράς" else tr("Review report"), p.ready) {
+                Primary(if (el) "Προεπισκόπηση αναφοράς" else tr("Review report"), p.ready) {
                     state.preview = p.preview(el, environment, build, counts)
                     scope.launch { previewScroll.scrollTo(0) }
                 }

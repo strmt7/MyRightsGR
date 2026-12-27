@@ -65,6 +65,10 @@ These checks span design iterations. They are separate from physical accessibili
 | 53 | Payment in progress | Show one pending-payment message when no price can be offered. Verified the presentation policy on the JVM. A real Google Play test is still required. |
 | 54 | Rotating during image editing | Recreate the activity with two completed masks, decode a fresh image, undo the last mask and compare the remaining coordinates with the original selection. |
 | 55 | Switching cases and images | Checked that starting another edit, changing case or replacing an image cannot carry the previous masks across. A late dismissal cannot clear the new selection. |
+| 56 | No matching procedure | Opened the category browser from the results screen for every category, expanded each ordinary guide, checked the summary and the actions on its sources. The vault stayed empty. |
+| 57 | Missing details | A date or region used to appear as a question with no editor in the result. Entered an invalid February date for a parcel, corrected it and confirmed. Checked the date stayed out of the facts until confirmation and the legal link remained available after expanding the evidence. |
+| 58 | Finding a law | Found the tax appeal by law and year, opened the time limit notes, switched to guides, tried a mismatched year and cleared the query. |
+| 59 | Correcting a message | Checked editing, cancellation, confirmation before clearing and interruption of a generated reply in the conversation. |
 
 ## How to repeat
 
