@@ -26,7 +26,7 @@ internal fun CasePreparation(
     val start = PreparationDraft(record.id, record.privateLabel, items)
     val done = items.count { it.collected }
     val closed = record.state == CaseState.CLOSED
-    val title = if (greek) "Προετοιμασία" else "Preparation"
+    val title = if (greek) "Προετοιμασία" else tr("Preparation")
     val draft = session.preparation?.takeIf { it.caseId == record.id }
     if (!closed || items.isNotEmpty()) {
         Surface(onClick = { session.preparation = start }, shape = MaterialTheme.shapes.large,
@@ -37,10 +37,10 @@ internal fun CasePreparation(
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(title, style = fonts.titleMedium)
                     if (items.isNotEmpty()) {
-                        Text(if (greek) "$done από ${items.size}" else "$done of ${items.size} checked", style = fonts.bodyMedium)
+                        Text(if (greek) "$done από ${items.size}" else tr("{0} of {1} checked", done, items.size), style = fonts.bodyMedium)
                         LinearProgressIndicator(progress = { done.toFloat() / items.size },
                             modifier = Modifier.fillMaxWidth(), trackColor = colors.surface)
-                    } else Text(if (greek) "Όνομα φακέλου" else "Case name", style = fonts.bodyMedium)
+                    } else Text(if (greek) "Όνομα φακέλου" else tr("Case name"), style = fonts.bodyMedium)
                 }
                 Icon(Icons.Outlined.ChevronRight, null)
             }
@@ -55,14 +55,14 @@ internal fun CasePreparation(
             if (!closed) OutlinedTextField(
                 draft.label, { if (it.length <= 60) session.preparation = draft.copy(label = it) },
                 Modifier.fillMaxWidth(), singleLine = true,
-                label = { Text(if (greek) "Όνομα φακέλου" else "Case name") },
+                label = { Text(if (greek) "Όνομα φακέλου" else tr("Case name")) },
                 supportingText = { Text(if (greek) "Προαιρετικό. Δεν εμφανίζεται στο PDF ή στο ZIP."
-                    else "Optional. Hidden in PDF and ZIP exports.") }
+                    else tr("Optional. Hidden in PDF and ZIP exports.")) }
             )
             if (draft.items.isNotEmpty()) Panel {
-                Text(if (greek) "Τι έχετε ήδη;" else "What you’ve gathered", style = fonts.titleLarge)
+                Text(if (greek) "Τι έχετε ήδη;" else tr("What you’ve gathered"), style = fonts.titleLarge)
                 Text(if (greek) "Τσεκάρετε όσα έχετε πρόχειρα. Η λίστα δεν ελέγχει τα έγγραφα. Τα αρχεία τα προσθέτετε χωριστά."
-                    else "Tick what you have. Add files separately. The app can’t verify your documents.", style = fonts.bodyMedium)
+                    else tr("Tick what you have. Add files separately. The app can’t verify your documents."), style = fonts.bodyMedium)
                 draft.items.forEachIndexed { index, item ->
                     HorizontalDivider()
                     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
@@ -73,24 +73,24 @@ internal fun CasePreparation(
                             })
                         }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Checkbox(item.collected, onCheckedChange = null, enabled = !closed)
-                        Text(if (greek) item.el else item.en, style = fonts.bodyLarge)
+                        Text(if (greek) item.el else tr(item.en), style = fonts.bodyLarge)
                     }
                 }
             }
             if (!closed) Primary(if (draft.items.isEmpty()) {
-                if (greek) "Αποθήκευση ονόματος" else "Save case name"
-            } else if (greek) "Αποθήκευση λίστας" else "Save checklist", draft != start) {
+                if (greek) "Αποθήκευση ονόματος" else tr("Save case name")
+            } else if (greek) "Αποθήκευση λίστας" else tr("Save checklist"), draft != start) {
                 if (save(record.copy(preparation = draft.items, privateLabel = draft.label.trim(),
                         updatedAtIso = Instant.now().toString()))) session.preparation = null
             }
-            Text((if (greek) "Έκδοση λίστας " else "Checklist version ") + record.catalogVersion,
+            Text((if (greek) "Έκδοση λίστας " else tr("Checklist version ")) + record.catalogVersion,
                 style = fonts.labelSmall, color = colors.onSurfaceVariant)
         }
     }
     if (discard) AlertDialog(
         onDismissRequest = { discard = false },
-        title = { Text(if (greek) "Να απορριφθούν οι αλλαγές σας;" else "Discard your changes?") },
-        confirmButton = { TextButton({ session.preparation = null }) { Text(if (greek) "Απόρριψη" else "Discard") } },
-        dismissButton = { TextButton({ discard = false }) { Text(if (greek) "Συνέχεια επεξεργασίας" else "Keep editing") } }
+        title = { Text(if (greek) "Να απορριφθούν οι αλλαγές σας;" else tr("Discard your changes?")) },
+        confirmButton = { TextButton({ session.preparation = null }) { Text(if (greek) "Απόρριψη" else tr("Discard")) } },
+        dismissButton = { TextButton({ discard = false }) { Text(if (greek) "Συνέχεια επεξεργασίας" else tr("Keep editing")) } }
     )
 }

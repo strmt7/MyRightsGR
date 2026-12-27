@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">MyRightsGR</string>
-    <string name="disclaimer_short">MyRightsGR is independent of the government. It offers general information. Speak to a lawyer for legal advice about your case.</string>
-    <string name="ai_act_notice">The app uses your answers and rules stored on this device to suggest options. It does not use generative AI or send your description to an online service.\n\nTransparency · Regulation (EU) 2024/1689, Article 50</string>
-    <string name="free_limit_reached">You already have two active cases. Close one to open another, or choose Pro.</string>
-    <string name="reminder_channel">Deadline reminders</string>
-    <string name="reminder_body">A deadline is coming up. Open the app to see which case it concerns.</string>
+    <string name="disclaimer_short">MyRightsGR este independentă de autoritățile statului și oferă informații generale. Pentru sfaturi juridice privind cazul dumneavoastră, discutați cu un avocat.</string>
+    <string name="ai_act_notice">Aplicația vă sugerează ce puteți face în continuare pe baza răspunsurilor date și a regulilor stocate pe dispozitiv. Descrierea rămâne pe dispozitiv. În versiunile de test puteți activa inteligența artificială pentru a găsi un subiect.\n\nTransparență · Regulamentul (UE) 2024/1689, articolul 50</string>
+    <string name="free_limit_reached">Aveți deja două dosare deschise. Pentru a deschide altul, închideți unul dintre ele sau alegeți Pro.</string>
+    <string name="reminder_channel">Mementouri pentru termene</string>
+    <string name="reminder_body">Se apropie un termen. Deschideți aplicația pentru a vedea despre ce dosar este vorba.</string>
 </resources>

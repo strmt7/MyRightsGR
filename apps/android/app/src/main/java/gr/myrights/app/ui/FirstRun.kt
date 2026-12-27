@@ -37,15 +37,15 @@ internal fun Welcome(greek: Boolean, accept: () -> Unit) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Illustration()
-            Heading(if (greek) "Πού να απευθυνθώ;" else "Who can help?")
-            DetailLine(Icons.AutoMirrored.Outlined.FactCheck, if (greek) "Για παράδειγμα, αν χάθηκε ένα δέμα" else "Say your parcel never arrived",
+            Heading(if (greek) "Πού να απευθυνθώ;" else tr("Who can help?"))
+            DetailLine(Icons.AutoMirrored.Outlined.FactCheck, if (greek) "Για παράδειγμα, αν χάθηκε ένα δέμα" else tr("Say your parcel never arrived"),
                 if (greek) "Διαλέξτε «Δέματα». Θα δείτε σε ποιον να γράψετε, τι να κρατήσετε και πού να απευθυνθείτε αν δεν βρεθεί λύση."
-                else "Choose “Parcels” to see who to contact, what to keep and where to turn if you’re still waiting.")
-            DetailLine(Icons.Outlined.Lock, if (greek) "Χωρίς λογαριασμό" else "Your cases stay on this device",
+                else tr("Choose “Parcels” to see who to contact, what to keep and where to turn if you’re still waiting."))
+            DetailLine(Icons.Outlined.Lock, if (greek) "Χωρίς λογαριασμό" else tr("Your cases stay on this device"),
                 if (greek) "Οι φάκελοι αποθηκεύονται κρυπτογραφημένοι. Αν χάσετε τη συσκευή, θα τους ανακτήσετε μόνο από αντίγραφο ασφαλείας."
-                else "Your cases are encrypted on this device. You don’t need an account. If you lose the device, you’ll need a backup to recover them.")
+                else tr("Your cases are encrypted on this device. You don’t need an account. If you lose the device, you’ll need a backup to recover them."))
             Notice(if (greek) "Η εφαρμογή δεν είναι δημόσια υπηρεσία. Οι οδηγοί περιμένουν νομικό έλεγχο. Για συμβουλή σχετικά με τη δική σας υπόθεση, μιλήστε με δικηγόρο."
-                else "This preview is awaiting legal review. MyRightsGR is independent of the government and does not provide legal advice. For advice about your case, speak to a lawyer.")
+                else tr("This preview is awaiting legal review. MyRightsGR is independent of the government and does not provide legal advice. For advice about your case, speak to a lawyer."))
             Text(stringResource(R.string.urgent_text),
                 style = fonts.labelLarge, color = colors.error)
         }
@@ -65,11 +65,11 @@ private val lines = listOf(
 
 @Composable
 internal fun EmergencyPage(greek: Boolean, close: () -> Unit, dial: (String) -> Unit) {
-    PageDialog(if (greek) "Άμεση βοήθεια" else "Urgent help", greek, close) {
+    PageDialog(if (greek) "Άμεση βοήθεια" else tr("Urgent help"), greek, close) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(pageInsets),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Notice(if (greek) "Αν κινδυνεύετε, καλέστε αμέσως το 112. Πατήστε έναν αριθμό για να τον δείτε στο τηλέφωνό σας. Η κλήση ξεκινά μόνο αν πατήσετε το κουμπί κλήσης."
-                else "If you’re in immediate danger, call 112. Tap a number to open it in your phone app. You decide when to make the call.", urgent = true)
+                else tr("If you’re in immediate danger, call 112. Tap a number to open it in your phone app. You decide when to make the call."), urgent = true)
             for ((number, el, en) in lines) {
                 val first = number == "112"
                 Surface(onClick = { dial(number) }, shape = MaterialTheme.shapes.medium,
@@ -77,7 +77,7 @@ internal fun EmergencyPage(greek: Boolean, close: () -> Unit, dial: (String) -> 
                     Row(Modifier.fillMaxWidth().padding(17.dp), verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Icon(Icons.Outlined.Call, null)
-                        Text(if (greek) el else en, Modifier.weight(1f), style = fonts.titleSmall)
+                        Text(if (greek) el else tr(en), Modifier.weight(1f), style = fonts.titleSmall)
                         Text(number, style = fonts.titleLarge)
                     }
                 }
@@ -88,41 +88,41 @@ internal fun EmergencyPage(greek: Boolean, close: () -> Unit, dial: (String) -> 
 
 @Composable
 internal fun ProPage(greek: Boolean, billing: BillingState, close: () -> Unit, restore: () -> Unit, purchase: () -> Unit) {
-    PageDialog(if (greek) "Τι περιλαμβάνει το Pro" else "What’s included in Pro", greek, close) {
+    PageDialog(if (greek) "Τι περιλαμβάνει το Pro" else tr("What’s included in Pro"), greek, close) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(pageInsets), verticalArrangement = Arrangement.spacedBy(18.dp)) {
             ProBanner(greek, billing.isProUnlocked)
-            DetailLine(Icons.Outlined.Folder, if (greek) "Όσοι φάκελοι χρειάζεστε" else "Unlimited cases",
+            DetailLine(Icons.Outlined.Folder, if (greek) "Όσοι φάκελοι χρειάζεστε" else tr("Unlimited cases"),
                 if (greek) "Κρατήστε το ιστορικό κάθε υπόθεσης και δείτε τις σχετικές διαδικασίες. Οι υπενθυμίσεις αφορούν μόνο επαληθευμένες προθεσμίες."
-                else "Keep a timeline for each case and explore related options. Reminders are available only for verified deadlines.")
-            DetailLine(Icons.Outlined.Image, if (greek) "Έγγραφα και φωτογραφίες" else "Documents and photos",
+                else tr("Keep a timeline for each case and explore related options. Reminders are available only for verified deadlines."))
+            DetailLine(Icons.Outlined.Image, if (greek) "Έγγραφα και φωτογραφίες" else tr("Documents and photos"),
                 if (greek) "Προσθέστε αρχεία στον φάκελο. Αν μια φωτογραφία δείχνει προσωπικά στοιχεία, καλύψτε τα σε αντίγραφο."
-                else "Add documents and photos to a case. Cover sensitive details on a copy and keep the original intact.")
-            DetailLine(Icons.Outlined.FileDownload, if (greek) "Εξαγωγή και αντίγραφα ασφαλείας" else "Export and backup",
+                else tr("Add documents and photos to a case. Cover sensitive details on a copy and keep the original intact."))
+            DetailLine(Icons.Outlined.FileDownload, if (greek) "Εξαγωγή και αντίγραφα ασφαλείας" else tr("Export and backup"),
                 if (greek) "Αποθηκεύστε το προσχέδιο σε PDF ή επιλέξτε ποια αντίγραφα θα μπουν στο ZIP. Κρατήστε ξεχωριστά ένα κρυπτογραφημένο αντίγραφο ασφαλείας."
-                else "Save your draft as a PDF or choose which redacted copies to include in a ZIP. You can also make an encrypted backup.")
+                else tr("Save your draft as a PDF or choose which redacted copies to include in a ZIP. You can also make an encrypted backup."))
             Text(if (greek) "Η αναζήτηση, ο κατάλογος φορέων και οι αριθμοί έκτακτης ανάγκης είναι δωρεάν. Μπορείτε να έχετε έως δύο ενεργούς φακέλους."
-                else "Search, the directory and emergency numbers are free. You can keep up to two cases active at a time.", style = fonts.bodyMedium)
+                else tr("Search, the directory and emergency numbers are free. You can keep up to two cases active at a time."), style = fonts.bodyMedium)
             val offer = billing.paywall()
             offer.price?.let { price ->
-                Primary(if (greek) "Αγορά Pro · $price" else "Buy Pro · $price", onClick = purchase)
+                Primary(if (greek) "Αγορά Pro · $price" else tr("Buy Pro · {0}", price), onClick = purchase)
             }
             val status = when (offer.message) {
                 StoreMessage.RESTORE_OFFLINE -> if (greek) "Δεν μπορέσαμε να ελέγξουμε την αγορά σας. Συνδεθείτε στο Google Play και δοκιμάστε ξανά."
-                    else "We couldn’t check your purchase. Connect to Google Play and try again."
-                StoreMessage.NOT_FOUND -> if (greek) "Δεν βρέθηκε αγορά του Pro σε αυτόν τον λογαριασμό." else "We couldn’t find a Pro purchase for this account."
+                    else tr("We couldn’t check your purchase. Connect to Google Play and try again.")
+                StoreMessage.NOT_FOUND -> if (greek) "Δεν βρέθηκε αγορά του Pro σε αυτόν τον λογαριασμό." else tr("We couldn’t find a Pro purchase for this account.")
                 StoreMessage.PENDING -> if (greek) "Η πληρωμή σας εκκρεμεί. Δείτε στο Google Play αν χρειάζεται να κάνετε κάτι ακόμη."
-                    else "Your payment is pending. Check Google Play to see if you need to do anything else."
-                StoreMessage.FAILED -> if (greek) "Η αγορά δεν ολοκληρώθηκε." else "The purchase didn’t go through."
+                    else tr("Your payment is pending. Check Google Play to see if you need to do anything else.")
+                StoreMessage.FAILED -> if (greek) "Η αγορά δεν ολοκληρώθηκε." else tr("The purchase didn’t go through.")
                 StoreMessage.UNAVAILABLE -> if (greek) "Η αγορά του Pro δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο."
-                    else "You can’t buy Pro right now. Please try again later."
+                    else tr("You can’t buy Pro right now. Please try again later.")
                 null -> if (offer.checking) {
-                    if (greek) "Έλεγχος τιμής στο Google Play…" else "Checking the price on Google Play…"
+                    if (greek) "Έλεγχος τιμής στο Google Play…" else tr("Checking the price on Google Play…")
                 } else null
             }
             if (status != null) Text(status, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 color = colors.onSurfaceVariant, style = fonts.bodyMedium)
             TextButton(restore, Modifier.fillMaxWidth()) {
-                Text(if (greek) "Επαναφορά αγοράς από το Google Play" else "Restore purchase from Google Play")
+                Text(if (greek) "Επαναφορά αγοράς από το Google Play" else tr("Restore purchase from Google Play"))
             }
         }
     }

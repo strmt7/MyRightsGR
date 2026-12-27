@@ -4,7 +4,7 @@
     <string name="services">Instituții</string>
     <string name="settings">Setări</string>
     <string name="language">Limba</string>
-    <string name="partial">Ghidurile și unele ecrane sunt încă în engleză.</string>
+    <string name="partial">Traducerea nu a fost încă verificată. Consultați sursa originală.</string>
     <string name="home_title">Ce s-a întâmplat?</string>
     <string name="home_hint">Coletul a ajuns deteriorat</string>
     <string name="privacy_prompt">Fără nume sau numere de telefon</string>

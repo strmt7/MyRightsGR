@@ -4,7 +4,7 @@
     <string name="services">Kurumlar</string>
     <string name="settings">Ayarlar</string>
     <string name="language">Dil</string>
-    <string name="partial">Rehberler ve bazı ekranlar hâlâ İngilizce.</string>
+    <string name="partial">Bu çeviri henüz gözden geçirilmedi. Bilgileri asıl kaynaktan kontrol edin.</string>
     <string name="home_title">Ne oldu?</string>
     <string name="home_hint">Kargom hasarlı geldi</string>
     <string name="privacy_prompt">İsim veya telefon numarası yazmayın</string>

@@ -4,7 +4,7 @@
     <string name="services">Institucione</string>
     <string name="settings">Cilësimet</string>
     <string name="language">Gjuha</string>
-    <string name="partial">Udhëzuesit dhe disa ekrane janë ende në anglisht.</string>
+    <string name="partial">Përkthimi nuk është verifikuar ende. Kontrolloni burimin origjinal.</string>
     <string name="home_title">Çfarë ndodhi?</string>
     <string name="home_hint">Pakoja më erdhi e dëmtuar</string>
     <string name="privacy_prompt">Pa emra ose numra telefoni</string>

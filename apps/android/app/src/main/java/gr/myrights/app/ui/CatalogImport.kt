@@ -53,7 +53,7 @@ internal fun CatalogImport(repository: CatalogRepository, greek: Boolean, instal
                 }
                 busy = false
                 imported.onSuccess(installed).onFailure {
-                    Toast.makeText(context, if (greek) "Ο κατάλογος δεν ενημερώθηκε. Ελέγξτε τα αρχεία και δοκιμάστε ξανά." else "Couldn’t update the directory. Check both files and try again.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, if (greek) "Ο κατάλογος δεν ενημερώθηκε. Ελέγξτε τα αρχεία και δοκιμάστε ξανά." else tr("Couldn’t update the directory. Check both files and try again."), Toast.LENGTH_LONG).show()
                 }
             }
         } else if (result.resultCode == Activity.RESULT_OK) {
@@ -62,7 +62,7 @@ internal fun CatalogImport(repository: CatalogRepository, greek: Boolean, instal
     }
     if (!repository.canImport) {
         Text(if (greek) "Ο κατάλογος περιλαμβάνεται στην εφαρμογή. Αυτή η έκδοση δεν δέχεται ενημερώσεις από αρχείο."
-            else "The directory is built into this version of the app. You can’t update it from a file yet.")
+            else tr("The directory is built into this version of the app. You can’t update it from a file yet."))
     } else {
         OutlinedButton(enabled = !busy, onClick = {
             picker.launch(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
@@ -71,6 +71,6 @@ internal fun CatalogImport(repository: CatalogRepository, greek: Boolean, instal
                 putExtra(Intent.EXTRA_LOCAL_ONLY, true)
                 type = "application/json"
             })
-        }) { Text(if (greek) "Επιλογή καταλόγου και αρχείου υπογραφής" else "Choose the directory and its signature file") }
+        }) { Text(if (greek) "Επιλογή καταλόγου και αρχείου υπογραφής" else tr("Choose the directory and its signature file")) }
     }
 }

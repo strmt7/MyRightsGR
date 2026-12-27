@@ -94,13 +94,13 @@ private object ActiveExports {
 }
 
 private fun ExportOutcome.text(greek: Boolean): String = when (this) {
-    ExportOutcome.VERIFIED -> if (greek) "Το αρχείο αποθηκεύτηκε και ελέγχθηκε." else "File saved and verified."
+    ExportOutcome.VERIFIED -> if (greek) "Το αρχείο αποθηκεύτηκε και ελέγχθηκε." else tr("File saved and verified.")
     ExportOutcome.UNVERIFIED -> if (greek) "Δεν μπορέσαμε να ελέγξουμε αν αποθηκεύτηκε σωστά το αρχείο. Ανοίξτε το και ελέγξτε το πριν το μοιραστείτε."
-        else "We couldn’t verify the saved file. Open it and check it before sharing."
+        else tr("We couldn’t verify the saved file. Open it and check it before sharing.")
     ExportOutcome.FAILED_REMOVED -> if (greek) "Η αποθήκευση δεν ολοκληρώθηκε. Το ημιτελές αρχείο διαγράφηκε."
-        else "We couldn’t save the file. The incomplete copy was deleted."
+        else tr("We couldn’t save the file. The incomplete copy was deleted.")
     ExportOutcome.FAILED -> if (greek) "Η αποθήκευση δεν ολοκληρώθηκε. Αν δημιουργήθηκε ημιτελές αρχείο, διαγράψτε το."
-        else "We couldn’t save the file. Delete any incomplete copy."
+        else tr("We couldn’t save the file. Delete any incomplete copy.")
 }
 
 @Composable
@@ -122,7 +122,7 @@ internal fun ExportControls(
                 !pro || plan.record != record || plan.text != draft || plan.greek != greek ||
                 plan.procedure != procedure || plan.authority != authority) {
                 Toast.makeText(context, if (greek) "Το περιεχόμενο δεν αποθηκεύτηκε. Ελέγξτε το ξανά πριν συνεχίσετε."
-                    else "The contents weren’t saved. Review them again before continuing.", Toast.LENGTH_LONG).show()
+                    else tr("The contents weren’t saved. Review them again before continuing."), Toast.LENGTH_LONG).show()
                 return@rememberLauncherForActivityResult
             }
             ActiveExports.start(context, uri, store, plan)
@@ -134,7 +134,7 @@ internal fun ExportControls(
                 if (!pro) upgrade() else { packet = zip; confirm = true }
             }) {
                 val format = if (zip) "ZIP" else "PDF"
-                Text((if (greek) "Αποθήκευση ως $format" else "Save as $format") + if (pro) "" else " · Pro")
+                Text((if (greek) "Αποθήκευση ως $format" else tr("Save as {0}", format)) + if (pro) "" else tr(" · Pro"))
             }
         }
     }
@@ -146,7 +146,7 @@ internal fun ExportControls(
             Text(outcome.text(greek), style = fonts.bodyMedium,
                 color = if (outcome == ExportOutcome.VERIFIED) colors.primary else colors.error)
             TextButton(onClick = { ActiveExports.latest = null }) {
-                Text(if (greek) "Κλείσιμο μηνύματος" else "Dismiss message")
+                Text(if (greek) "Κλείσιμο μηνύματος" else tr("Dismiss message"))
             }
         }
     }
@@ -165,7 +165,7 @@ internal fun ExportControls(
             } catch (_: android.content.ActivityNotFoundException) {
                 reviewed = null
                 Toast.makeText(context, if (greek) "Δεν ανοίγει η εφαρμογή διαχείρισης αρχείων."
-                    else "Your device can’t open the file browser.", Toast.LENGTH_LONG).show()
+                    else tr("Your device can’t open the file browser."), Toast.LENGTH_LONG).show()
             }
         }
     }

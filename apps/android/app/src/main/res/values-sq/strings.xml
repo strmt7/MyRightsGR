@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">MyRightsGR</string>
-    <string name="disclaimer_short">MyRightsGR is independent of the government. It offers general information. Speak to a lawyer for legal advice about your case.</string>
-    <string name="ai_act_notice">The app uses your answers and rules stored on this device to suggest options. It does not use generative AI or send your description to an online service.\n\nTransparency · Regulation (EU) 2024/1689, Article 50</string>
-    <string name="free_limit_reached">You already have two active cases. Close one to open another, or choose Pro.</string>
-    <string name="reminder_channel">Deadline reminders</string>
-    <string name="reminder_body">A deadline is coming up. Open the app to see which case it concerns.</string>
+    <string name="disclaimer_short">MyRightsGR është i pavarur nga qeveria dhe ofron informacion të përgjithshëm. Për këshilla ligjore për rastin tuaj, flisni me një avokat.</string>
+    <string name="ai_act_notice">Aplikacioni ju sugjeron hapat e radhës sipas përgjigjeve tuaja dhe rregullave të ruajtura në pajisje. Përshkrimi juaj mbetet në pajisje. Në versionet e provës mund të aktivizoni inteligjencën artificiale për të gjetur temën që ju intereson.\n\nTransparenca · Rregullorja (BE) 2024/1689, neni 50</string>
+    <string name="free_limit_reached">Keni dy çështje të hapura. Për të hapur një tjetër, mbyllni njërën prej tyre ose zgjidhni Pro.</string>
+    <string name="reminder_channel">Kujtesa për afatet</string>
+    <string name="reminder_body">Po afron një afat. Hapni aplikacionin për të parë se për cilën çështje bëhet fjalë.</string>
 </resources>

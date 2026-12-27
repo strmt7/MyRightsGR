@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">MyRightsGR</string>
-    <string name="disclaimer_short">MyRightsGR is independent of the government. It offers general information. Speak to a lawyer for legal advice about your case.</string>
-    <string name="ai_act_notice">The app uses your answers and rules stored on this device to suggest options. It does not use generative AI or send your description to an online service.\n\nTransparency · Regulation (EU) 2024/1689, Article 50</string>
-    <string name="free_limit_reached">You already have two active cases. Close one to open another, or choose Pro.</string>
-    <string name="reminder_channel">Deadline reminders</string>
-    <string name="reminder_body">A deadline is coming up. Open the app to see which case it concerns.</string>
+    <string name="disclaimer_short">MyRightsGR је независан од државних органа и пружа опште информације. За правни савет о свом случају обратите се адвокату.</string>
+    <string name="ai_act_notice">Апликација предлаже следеће кораке на основу ваших одговора и правила сачуваних на уређају. Ваш опис остаје на уређају. У пробним верзијама можете укључити вештачку интелигенцију за претрагу тема.\n\nТранспарентност · Уредба (ЕУ) 2024/1689, члан 50</string>
+    <string name="free_limit_reached">Већ имате два отворена предмета. Да бисте отворили нови, затворите један од њих или изаберите Pro.</string>
+    <string name="reminder_channel">Подсетници за рокове</string>
+    <string name="reminder_body">Ближи се рок. Отворите апликацију да видите на који се предмет односи.</string>
 </resources>

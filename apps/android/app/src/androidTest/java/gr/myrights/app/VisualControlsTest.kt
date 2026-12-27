@@ -313,4 +313,23 @@ class VisualControlsTest {
             assertTrue(app.vaultStore.loadCases().isEmpty())
         }
     }
+    @Test fun localizedCopyLoadsOnAndroidAndSubstitutesOnlyTheRequestedSlot() {
+        fixtureOnly()
+        val words = gr.myrights.app.ui.Translations
+        val language = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().get(0)?.language ?: "el"
+        try {
+            for (lang in words.languages) {
+                words.load(app, lang)
+                val label = gr.myrights.app.ui.tr("Emergency services")
+                assertTrue(lang, label.isNotBlank() && label != "Emergency services")
+                val answer = gr.myrights.app.ui.tr("Have you written to {0} about the problem?", "A{1}B")
+                assertTrue(lang, "A{1}B" in answer && "{0}" !in answer && "Have you" !in answer)
+                assertEquals(lang, "{{summary}}", gr.myrights.app.ui.tr("{{summary}}"))
+            }
+            words.load(app, "en")
+            assertEquals("Emergency services", gr.myrights.app.ui.tr("Emergency services"))
+        } finally {
+            words.load(app, language)
+        }
+    }
 }

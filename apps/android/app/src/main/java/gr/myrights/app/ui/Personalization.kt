@@ -135,26 +135,26 @@ internal fun Personalization(greek: Boolean, editTiles: () -> Unit) {
         Text(stringResource(R.string.home), style = fonts.titleLarge)
         FilledTonalButton(editTiles, Modifier.fillMaxWidth()) { Text(stringResource(R.string.choose_tiles)) }
         PreferenceSwitch(stringResource(R.string.list_layout), o.list) { set(o.copy(list = it)) }
-        PreferenceSwitch(if (greek) "Εικονίδια στα θέματα" else "Topic icons", o.icons) { set(o.copy(icons = it)) }
-        PreferenceSwitch(if (greek) "Πεδίο αναζήτησης" else "Search box", o.showSearch) { set(o.copy(showSearch = it)) }
-        if (o.showSearch) PreferenceSwitch(if (greek) "Παράδειγμα αναζήτησης" else "Example in search box", o.examples) { set(o.copy(examples = it)) }
+        PreferenceSwitch(if (greek) "Εικονίδια στα θέματα" else tr("Topic icons"), o.icons) { set(o.copy(icons = it)) }
+        PreferenceSwitch(if (greek) "Πεδίο αναζήτησης" else tr("Search box"), o.showSearch) { set(o.copy(showSearch = it)) }
+        if (o.showSearch) PreferenceSwitch(if (greek) "Παράδειγμα αναζήτησης" else tr("Example in search box"), o.examples) { set(o.copy(examples = it)) }
         PreferenceSwitch(stringResource(R.string.ask), o.showChat) { set(o.copy(showChat = it)) }
     }
     Panel {
-        Text(if (greek) "Οδηγοί και φάκελοι" else "Guides and cases", style = fonts.titleLarge)
-        PreferenceSwitch(if (greek) "Ανοιχτές λίστες εγγράφων και πηγών" else "Expand documents and sources", o.details) { set(o.copy(details = it)) }
-        PreferenceSwitch(if (greek) "Φορείς με αλφαβητική σειρά" else "Sort directory by name", o.alphabetical) { set(o.copy(alphabetical = it)) }
-        PreferenceSwitch(if (greek) "Πρώτα οι πρόσφατες αλλαγές" else "Most recently updated first", o.newest) { set(o.copy(newest = it)) }
-        PreferenceSwitch(if (greek) "Ονόματα φακέλων στη λίστα" else "Show private case names in list", o.showLabels) { set(o.copy(showLabels = it)) }
-        PreferenceSwitch(if (greek) "Πρόοδος συλλογής εγγράφων" else "Show checklist progress", o.showProgress) { set(o.copy(showProgress = it)) }
+        Text(if (greek) "Οδηγοί και φάκελοι" else tr("Guides and cases"), style = fonts.titleLarge)
+        PreferenceSwitch(if (greek) "Ανοιχτές λίστες εγγράφων και πηγών" else tr("Expand documents and sources"), o.details) { set(o.copy(details = it)) }
+        PreferenceSwitch(if (greek) "Φορείς με αλφαβητική σειρά" else tr("Sort directory by name"), o.alphabetical) { set(o.copy(alphabetical = it)) }
+        PreferenceSwitch(if (greek) "Πρώτα οι πρόσφατες αλλαγές" else tr("Most recently updated first"), o.newest) { set(o.copy(newest = it)) }
+        PreferenceSwitch(if (greek) "Ονόματα φακέλων στη λίστα" else tr("Show private case names in list"), o.showLabels) { set(o.copy(showLabels = it)) }
+        PreferenceSwitch(if (greek) "Πρόοδος συλλογής εγγράφων" else tr("Show checklist progress"), o.showProgress) { set(o.copy(showProgress = it)) }
         TextButton({ reset = true }) { Text(stringResource(R.string.reset_ui)) }
     }
     if (reset) AlertDialog(onDismissRequest = { reset = false },
         title = { Text(stringResource(R.string.reset_ui)) },
         text = { Text(if (greek) "Θα επανέλθουν τα αρχικά χρώματα, τα θέματα και η διάταξη. Η γλώσσα και οι φάκελοί σας θα μείνουν όπως είναι."
-            else "Reset colours, layout and favourite topics? Your language and cases will stay as they are.") },
-        confirmButton = { TextButton({ set(DisplayOptions()); reset = false }) { Text(if (greek) "Επαναφορά" else "Reset") } },
-        dismissButton = { TextButton({ reset = false }) { Text(if (greek) "Άκυρο" else "Cancel") } })
+            else tr("Reset colours, layout and favourite topics? Your language and cases will stay as they are.")) },
+        confirmButton = { TextButton({ set(DisplayOptions()); reset = false }) { Text(if (greek) "Επαναφορά" else tr("Reset")) } },
+        dismissButton = { TextButton({ reset = false }) { Text(if (greek) "Άκυρο" else tr("Cancel")) } })
 }
 
 @Composable
@@ -166,9 +166,9 @@ internal fun TileEditor(greek: Boolean, dismiss: () -> Unit) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 Text(if (greek) "Επιλέξτε όσα θέλετε στην Αρχική. Τα υπόλοιπα θα τα βρίσκετε στα «Όλα τα θέματα» και στην αναζήτηση."
-                    else "Pick the topics you want on Home. You can still find the rest in All topics and search.")
+                    else tr("Pick the topics you want on Home. You can still find the rest in All topics and search."))
                 TextButton({ set(o.copy(shortcuts = DisplayOptions().shortcuts)) }) {
-                    Text(if (greek) "Αρχική σειρά και επιλογή" else "Restore default topics")
+                    Text(if (greek) "Αρχική σειρά και επιλογή" else tr("Restore default topics"))
                 }
             }
             itemsIndexed(sorted, key = { _, sector -> sector.key }) { index, sector ->

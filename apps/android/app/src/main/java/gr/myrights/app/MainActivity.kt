@@ -34,6 +34,7 @@ class MainActivity : AppCompatActivity() {
 
         val app = application as MyRightsApplication
 
+        Translations.load(this, AppCompatDelegate.getApplicationLocales().get(0)?.language ?: "el")
         setContent {
             val options by app.display
             val language = AppCompatDelegate.getApplicationLocales().get(0)?.language ?: "el"

@@ -163,11 +163,73 @@ def check_model_registry() -> list[str]:
     return issues
 
 
+def check_languages() -> list[str]:
+    """Catch missing shipped copy and changed data. Wording still needs editorial review."""
+    from xml.etree import ElementTree
+
+    main = ROOT / "apps/android/app/src/main"
+    assets = main / "assets"
+    languages = ("sq", "ro", "bg", "sr", "tr")
+    issues: list[str] = []
+    required: set[str] = set()
+
+    def collect(value):
+        if isinstance(value, dict):
+            for field, part in value.items():
+                if field.endswith("_en") and part:
+                    for line in part.splitlines() if isinstance(part, str) else part:
+                        if line.strip() and not re.fullmatch(r"\{\{\w+}}", line):
+                            required.add(line)
+                collect(part)
+        elif isinstance(value, list):
+            for part in value:
+                collect(part)
+
+    collect(json.loads((assets / "catalog.json").read_text(encoding="utf-8")))
+    for path in (main / "java").rglob("*.kt"):
+        for literal in re.findall(r'\btr\(("(?:[^"\\]|\\.)*")', path.read_text(encoding="utf-8")):
+            required.add(json.loads(literal))
+
+    for base in (main / "res/values").glob("*.xml"):
+        names = {node.attrib["name"] for node in ElementTree.parse(base).findall("string")}
+        if not names:
+            continue
+        for lang in ("el", "en", *languages):
+            resource = main / "res" / ("values-" + lang) / base.name
+            found = {node.attrib["name"] for node in ElementTree.parse(resource).findall("string")
+                     if node.text and node.text.strip()} if resource.exists() else set()
+            if found != names:
+                issues.append(f"{lang}/{base.name}: mismatched Android string resources")
+
+    def tokens(value):
+        return sorted(re.findall(r"\{\{\w+}}|\{\d+}|\d+|[{}]", value))
+
+    def unique(pairs):
+        if len(pairs) != len(dict(pairs)):
+            raise ValueError("Duplicate translation key")
+        return dict(pairs)
+
+    copies = {lang: json.loads((assets / "languages" / f"{lang}.json").read_text(encoding="utf-8"),
+                               object_pairs_hook=unique) for lang in languages}
+    required.update(key for table in copies.values() for key in table)
+    for lang, table in copies.items():
+        for key in sorted(required):
+            text = table.get(key, "")
+            if not isinstance(text, str) or not text.strip():
+                issues.append(f"{lang}: missing translation for {key[:60]!r}")
+            elif tokens(key) != tokens(text):
+                issues.append(f"{lang}: changed placeholders or numbers for {key[:60]!r}")
+            elif re.search(r"@|://|[\x00-\x08\u202a-\u202e]|&\w+;|\b(\w+)(?:\s+\1){2}\b", text, re.I):
+                issues.append(f"{lang}: unexpected content for {key[:60]!r}")
+    return issues
+
+
 def main() -> int:
     all_issues = []
     all_issues.extend(scan_leaks_and_zero_cost())
     all_issues.extend(check_license_policy())
     all_issues.extend(check_model_registry())
+    all_issues.extend(check_languages())
 
     if all_issues:
         print("COMPLIANCE GATE FAILED:")
@@ -175,7 +237,7 @@ def main() -> int:
             print(f"  - {i}")
         return 1
 
-    print("COMPLIANCE GATE PASSED: no matches in the configured source, dependency and model checks.")
+    print("COMPLIANCE GATE PASSED: no matches in the configured source, dependency, language and model checks.")
     return 0
 
 

@@ -4,7 +4,7 @@
     <string name="services">Институции</string>
     <string name="settings">Настройки</string>
     <string name="language">Език</string>
-    <string name="partial">Указанията и някои екрани все още са на английски.</string>
+    <string name="partial">Преводът все още не е проверен. Вижте оригиналния източник.</string>
     <string name="home_title">Какво се случи?</string>
     <string name="home_hint">Пратката ми пристигна повредена</string>
     <string name="privacy_prompt">Без имена и телефони</string>

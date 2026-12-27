@@ -107,4 +107,12 @@ class TopicRankingTest {
         chat.clear()
         assertTrue(chat.turns.isEmpty() && chat.draft.isEmpty() && chat.proposals.isEmpty())
     }
+    @Test fun localizedHomeExamplesSuggestParcelsButDoNotOverrideGreeklish() {
+        for ((language, query) in mapOf("sq" to "Pakoja më erdhi e dëmtuar", "ro" to "Coletul a ajuns deteriorat",
+            "bg" to "Пратката ми пристигна повредена", "sr" to "Пакет ми је стигао оштећен",
+            "tr" to "Kargom hasarlı geldi")) {
+            assertEquals(query, "courier", suggestions(query, retriever, catalog, engine, language = language).first().key)
+            assertEquals("tour", suggestions("taxidiotiko paketo", retriever, catalog, engine, language = language).first().key)
+        }
+    }
 }

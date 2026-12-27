@@ -4,7 +4,7 @@
     <string name="services">Установе</string>
     <string name="settings">Подешавања</string>
     <string name="language">Језик</string>
-    <string name="partial">Водичи и неки екрани су и даље на енглеском.</string>
+    <string name="partial">Превод још није проверен. Погледајте изворни текст.</string>
     <string name="home_title">Шта се догодило?</string>
     <string name="home_hint">Пакет ми је стигао оштећен</string>
     <string name="privacy_prompt">Без имена и бројева телефона</string>

@@ -137,8 +137,8 @@ internal fun ProBanner(greek: Boolean, active: Boolean, click: (() -> Unit)? = n
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(if (greek) "Δικαιώματα Pro" else "MyRightsGR Pro", style = fonts.titleLarge, color = Color.White)
                 Text(
-                    if (active) (if (greek) "Ενεργό" else "Unlocked")
-                    else if (greek) "Εφάπαξ αγορά μέσω Google Play" else "One-time purchase on Google Play",
+                    if (active) (if (greek) "Ενεργό" else tr("Unlocked"))
+                    else if (greek) "Εφάπαξ αγορά μέσω Google Play" else tr("One-time purchase on Google Play"),
                     style = fonts.bodyMedium, color = Glass
                 )
             }

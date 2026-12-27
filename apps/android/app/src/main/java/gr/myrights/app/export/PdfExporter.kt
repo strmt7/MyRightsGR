@@ -1,5 +1,6 @@
 package gr.myrights.app.export
 
+import gr.myrights.app.ui.tr
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
@@ -37,11 +38,11 @@ object PdfExporter {
             var y = 0f
             fun start(): PdfDocument.Page {
                 val page = document.startPage(PdfDocument.PageInfo.Builder(595, 842, ++number).create())
-                val title = if (greek) "Δικαιώματα • Φάκελος υπόθεσης" else "MyRightsGR • Case summary"
+                val title = if (greek) "Δικαιώματα • Φάκελος υπόθεσης" else tr("MyRightsGR • Case summary")
                 page.canvas.drawText("$title   /   $number", 40f, 48f, heading)
                 page.canvas.drawText("x-myrightsgr-origin: ${record.origin} | catalog=${record.catalogVersion} | EU 2024/1689 Art. 50", 40f, 799f, small)
                 page.canvas.drawText(if (greek) "Ιδιωτική εφαρμογή • Δεν παρέχει νομικές συμβουλές • Σε άμεσο κίνδυνο καλέστε το 112."
-                    else "Private app • No legal advice • If you’re in immediate danger, call 112.", 40f, 815f, small)
+                    else tr("Private app • No legal advice • If you’re in immediate danger, call 112."), 40f, 815f, small)
                 y = 78f
                 return page
             }
@@ -67,19 +68,19 @@ object PdfExporter {
                     } while (offset < paragraph.length)
                 }
             }
-            line(procedure?.let { if (greek) it.titleEl else it.titleEn } ?: record.title, heading)
-            line(if (greek) authority?.nameEl ?: record.authorityId else authority?.nameEn ?: record.authorityId)
+            line(procedure?.let { if (greek) it.titleEl else tr(it.titleEn) } ?: record.title, heading)
+            line(if (greek) authority?.nameEl ?: record.authorityId else authority?.nameEn?.let { tr(it) } ?: record.authorityId)
             line(record.procedureId + " • " + record.state.display(greek))
             procedure?.let {
                 line(if (it.reviewStatus == "reviewed") {
-                    if (greek) "Η διαδικασία έχει περάσει από νομικό έλεγχο." else "This procedure has undergone legal review."
+                    if (greek) "Η διαδικασία έχει περάσει από νομικό έλεγχο." else tr("This procedure has undergone legal review.")
                 } else if (greek) "Δεν έχει επιβεβαιωθεί ο νομικός έλεγχος της διαδικασίας."
-                    else "Legal review of this procedure hasn’t been confirmed.")
-                if (it.sourceIds.isNotEmpty()) line((if (greek) "Πηγές • " else "Sources • ") + it.sourceIds.joinToString())
+                    else tr("Legal review of this procedure hasn’t been confirmed."))
+                if (it.sourceIds.isNotEmpty()) line((if (greek) "Πηγές • " else tr("Sources • ")) + it.sourceIds.joinToString())
             }
-            line(if (greek) "Προσχέδιο" else "Draft", heading)
+            line(if (greek) "Προσχέδιο" else tr("Draft"), heading)
             line(draft)
-            if (redacted.isNotEmpty()) line(if (greek) "Αντίγραφα με απόκρυψη στοιχείων" else "Edited copies", heading)
+            if (redacted.isNotEmpty()) line(if (greek) "Αντίγραφα με απόκρυψη στοιχείων" else tr("Edited copies"), heading)
             redacted.forEachIndexed { index, item -> line("copy-${index + 1}.png   SHA-256 ${item.sha256}", small) }
             document.finishPage(page)
             document.writeTo(out)
@@ -143,9 +144,9 @@ object PdfExporter {
                         "Αν έχετε προσθέσει εικόνες, βεβαιωθείτε ότι έχετε καλύψει όσα στοιχεία θέλετε να κρύψετε.\n" +
                         "Μετά την υποβολή, κρατήστε το αποδεικτικό."
                 } else {
-                    "Check the recipient and your draft before you submit it.\n" +
-                        "If you’ve included images, make sure you’ve covered every detail you want to hide.\n" +
-                        "Keep proof of submission for your records."
+                    tr("Check the recipient and your draft before you submit it.\\n") +
+                        tr("If you’ve included images, make sure you’ve covered every detail you want to hide.\\n") +
+                        tr("Keep proof of submission for your records.")
                 }
                 zip.write(checklist.encodeToByteArray())
             }

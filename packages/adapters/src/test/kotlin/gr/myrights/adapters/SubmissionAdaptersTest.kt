@@ -34,14 +34,15 @@ class SubmissionAdaptersTest {
         val draft = loadRealCatalog()
         val p = draft.procedures.first { it.channel.channelType == "web_handoff" }
         val a = requireNotNull(draft.authorityById(p.authorityId))
-        val now = Instant.parse("2026-12-26T12:00:00Z")
-        val token = ConsentToken.issue(a.officialUrl, "Example", emptyList(), draft.catalogVersion, now.toString())
+        val draftTime = Instant.parse(draft.createdAt).plusSeconds(60)
+        val token = ConsentToken.issue(a.officialUrl, "Example", emptyList(), draft.catalogVersion, draftTime.toString())
         val blocked = SubmissionSafetyGate.evaluate(
             HandoffRequest(p, a, a.officialUrl, "Sample", "Example", emptyList(), token, CaseState.APPROVED),
-            draft, now)
+            draft, draftTime)
         assertEquals("REVIEW_REQUIRED", (blocked as HandoffDecision.Blocked).reasonCode)
 
         // Synthetic fixture only. No real procedure, address or source is approved.
+        val now = Instant.parse("2026-12-26T12:00:00Z")
         val auth = AuthorityRecord("sample", "Δοκιμή", "Sample", "TEST", "test", "example.invalid",
             "https://example.invalid/", verifiedAt = "2026-12-26")
         val proc = ProcedureRecord("test", auth.id, "test", "test", "TEST", "Δοκιμή", "Test", "", "",

@@ -23,11 +23,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private fun triggerLabel(key: String, greek: Boolean): String? = when (key) {
-    "delivery_date" -> if (greek) "Πότε παραλάβατε το προϊόν;" else "When did you receive the product?"
-    "knowledge_date" -> if (greek) "Πότε μάθατε για το περιστατικό;" else "When did you first learn what happened?"
-    "notification_date" -> if (greek) "Πότε σας κοινοποιήθηκε η πράξη;" else "When were you formally notified of the decision?"
-    "complaint_submitted_date" -> if (greek) "Πότε υποβάλατε το παράπονό σας;" else "When did you submit your complaint?"
-    "request_received_date" -> if (greek) "Πότε παρέλαβε ο υπεύθυνος επεξεργασίας το αίτημά σας;" else "When did the data controller receive your request?"
+    "delivery_date" -> if (greek) "Πότε παραλάβατε το προϊόν;" else tr("When did you receive the product?")
+    "knowledge_date" -> if (greek) "Πότε μάθατε για το περιστατικό;" else tr("When did you first learn what happened?")
+    "notification_date" -> if (greek) "Πότε σας κοινοποιήθηκε η πράξη;" else tr("When were you formally notified of the decision?")
+    "complaint_submitted_date" -> if (greek) "Πότε υποβάλατε το παράπονό σας;" else tr("When did you submit your complaint?")
+    "request_received_date" -> if (greek) "Πότε παρέλαβε ο υπεύθυνος επεξεργασίας το αίτημά σας;" else tr("When did the data controller receive your request?")
     else -> null
 }
 
@@ -91,9 +91,9 @@ internal fun ReminderControls(
 
     val scope = rememberCoroutineScope()
     var busy by remember(record.id) { mutableStateOf(false) }
-    val checking = if (greek) "Έλεγχος υπενθύμισης…" else "Checking reminder…"
+    val checking = if (greek) "Έλεγχος υπενθύμισης…" else tr("Checking reminder…")
     val disabled = if (greek) "Για να λάβετε υπενθύμιση, επιτρέψτε τις ειδοποιήσεις της εφαρμογής στις Ρυθμίσεις."
-        else "Allow notifications for this app in Settings to receive reminders."
+        else tr("Allow notifications for this app in Settings to receive reminders.")
     if (busy) {
         Text(checking, style = fonts.bodyMedium)
         return
@@ -106,15 +106,15 @@ internal fun ReminderControls(
         when {
             work == null -> Text(checking, style = fonts.bodyMedium)
             work.failed -> {
-                Notice(if (greek) "Δεν μπορέσαμε να ελέγξουμε αν η υπενθύμιση είναι ενεργή." else "We couldn’t check whether your reminder is active.")
-                TextButton({ attempt++ }) { Text(if (greek) "Νέος έλεγχος" else "Check again") }
+                Notice(if (greek) "Δεν μπορέσαμε να ελέγξουμε αν η υπενθύμιση είναι ενεργή." else tr("We couldn’t check whether your reminder is active."))
+                TextButton({ attempt++ }) { Text(if (greek) "Νέος έλεγχος" else tr("Check again")) }
             }
             blocked -> Notice(disabled)
             due != null -> Text(
-                (if (greek) "Η υπενθύμιση είναι ενεργή. Η προθεσμία λήγει στις " else "Reminder active. The deadline is ") +
+                (if (greek) "Η υπενθύμιση είναι ενεργή. Η προθεσμία λήγει στις " else tr("Reminder active. The deadline is ")) +
                     displayDate(due.toString(), greek) + " · " + rule?.sourceIds.orEmpty().joinToString(), style = fonts.bodyMedium
             )
-            else -> Text(if (greek) "Δεν υπάρχει ενεργή υπενθύμιση." else "No active reminder.", style = fonts.bodyMedium)
+            else -> Text(if (greek) "Δεν υπάρχει ενεργή υπενθύμιση." else tr("No active reminder."), style = fonts.bodyMedium)
         }
         TextButton(onClick = {
             if (save(record.copy(reminderEnabled = false, reminderWorkId = null, deadlineVerified = false,
@@ -122,7 +122,7 @@ internal fun ReminderControls(
                 DeadlineReminderWorker.cancel(context, record.id)
             }
         }) {
-            Text(if (greek) "Αφαίρεση υπενθύμισης" else "Remove reminder")
+            Text(if (greek) "Αφαίρεση υπενθύμισης" else tr("Remove reminder"))
         }
         if (work == null || work.failed || (due != null && !blocked)) return
     }
@@ -130,7 +130,7 @@ internal fun ReminderControls(
     val trigger = rule?.triggerEvent ?: return
     val label = triggerLabel(trigger, greek) ?: return
     if (!pro) {
-        TextButton(upgrade) { Text(if (greek) "Υπενθύμιση προθεσμίας (Pro)" else "Deadline reminder (Pro)") }
+        TextButton(upgrade) { Text(if (greek) "Υπενθύμιση προθεσμίας (Pro)" else tr("Deadline reminder (Pro)")) }
         return
     }
     var date by remember(record.id, record.reminderWorkId, trigger, greek) {
@@ -145,30 +145,30 @@ internal fun ReminderControls(
     }
     val due = candidate?.let { ReviewPolicy.dueDate(catalog, it, now) }
     val invalid = date.isNotEmpty() && due == null
-    Text(if (greek) "Υπενθύμιση προθεσμίας" else "Deadline reminder", style = fonts.titleMedium)
+    Text(if (greek) "Υπενθύμιση προθεσμίας" else tr("Deadline reminder"), style = fonts.titleMedium)
     Text(label, style = fonts.titleSmall)
     OutlinedTextField(date, { date = it.take(10) }, Modifier.fillMaxWidth(),
-        singleLine = true, label = { Text(if (greek) "Ημερομηνία" else "Date") },
+        singleLine = true, label = { Text(if (greek) "Ημερομηνία" else tr("Date")) },
         supportingText = {
             Text(when {
                 invalid && candidate != null -> if (greek) "Δεν προκύπτει προθεσμία από αυτή την ημερομηνία."
-                    else "We can’t calculate a deadline from this date."
+                    else tr("We can’t calculate a deadline from this date.")
                 invalid && greek -> "Ελέγξτε την ημερομηνία. Γράψτε πρώτα την ημέρα, π.χ. 21/3/2026."
-                invalid -> "Check the date. Enter the day first, for example 21/3/2026."
+                invalid -> tr("Check the date. Enter the day first, for example 21/3/2026.")
                 greek -> "Π.χ. 21/3/2026. Αν δεν είστε σίγουροι, αφήστε το κενό."
-                else -> "Day/month/year, for example 21/3/2026. Leave blank if unsure."
+                else -> tr("Day/month/year, for example 21/3/2026. Leave blank if unsure.")
             })
         },
         isError = invalid)
     if (candidate == null || due == null) return
-    Text((if (greek) "Η προθεσμία λήγει στις " else "The deadline is ") + displayDate(due.toString(), greek) + " · " + rule.sourceIds.joinToString())
+    Text((if (greek) "Η προθεσμία λήγει στις " else tr("The deadline is ")) + displayDate(due.toString(), greek) + " · " + rule.sourceIds.joinToString())
     if (DeadlineReminderWorker.scheduleTime(catalog, candidate, due, now) == null) {
         Text(if (greek) "Δεν μπορείτε να ορίσετε υπενθύμιση για αυτή την προθεσμία."
-            else "You can’t set a reminder for this deadline.", style = fonts.bodySmall)
+            else tr("You can’t set a reminder for this deadline."), style = fonts.bodySmall)
         return
     }
     Text(if (greek) "Μπορείτε να ορίσετε υπενθύμιση τρεις ημέρες πριν από τη λήξη της προθεσμίας. Σημειώστε και εσείς την ημερομηνία, γιατί η ειδοποίηση μπορεί να μη φτάσει."
-        else "You can set a reminder for three days before the deadline. Keep a note of the date in case the notification doesn’t arrive.", style = fonts.bodySmall)
+        else tr("You can set a reminder for three days before the deadline. Keep a note of the date in case the notification doesn’t arrive."), style = fonts.bodySmall)
     if (denied && !blocked && !DeadlineReminderWorker.notificationsAllowed(context)) Notice(disabled)
     fun schedule() {
         if (busy) return
@@ -216,7 +216,7 @@ internal fun ReminderControls(
         } else schedule()
     }, enabled = !awaitingPermission) {
         Text(if (record.reminderEnabled) {
-            if (greek) "Επιβεβαίωση ημερομηνίας και νέα προσπάθεια" else "Confirm date and try again"
-        } else if (greek) "Επιβεβαίωση ημερομηνίας και ορισμός υπενθύμισης" else "Confirm date and set reminder")
+            if (greek) "Επιβεβαίωση ημερομηνίας και νέα προσπάθεια" else tr("Confirm date and try again")
+        } else if (greek) "Επιβεβαίωση ημερομηνίας και ορισμός υπενθύμισης" else tr("Confirm date and set reminder"))
     }
 }

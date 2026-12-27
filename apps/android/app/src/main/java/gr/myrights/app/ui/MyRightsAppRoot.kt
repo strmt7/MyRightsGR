@@ -71,9 +71,9 @@ fun MyRightsAppRoot(
     if (cases == null) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text(if (isGreek) "Δεν άνοιξαν οι φάκελοί σας. Τα αποθηκευμένα στοιχεία έμειναν ως είχαν." else "Your cases couldn’t be opened. Your saved data is still in place.")
-            Text(if (isGreek) "Αν κινδυνεύετε, καλέστε αμέσως το 112." else "If you’re in immediate danger, call 112.")
-            Button(onClick = { attempt++ }) { Text(if (isGreek) "Δοκιμάστε ξανά" else "Retry") }
+            Text(if (isGreek) "Δεν άνοιξαν οι φάκελοί σας. Τα αποθηκευμένα στοιχεία έμειναν ως είχαν." else tr("Your cases couldn’t be opened. Your saved data is still in place."))
+            Text(if (isGreek) "Αν κινδυνεύετε, καλέστε αμέσως το 112." else tr("If you’re in immediate danger, call 112."))
+            Button(onClick = { attempt++ }) { Text(if (isGreek) "Δοκιμάστε ξανά" else tr("Retry")) }
         }
         return
     }
@@ -96,7 +96,7 @@ fun MyRightsAppRoot(
             caseId = null
         }
         Toast.makeText(context, if (isGreek) "Ο φάκελος άλλαξε. Ελέγξτε την τελευταία έκδοση και δοκιμάστε ξανά."
-            else "The case has changed. Check the latest version and try again.", Toast.LENGTH_LONG).show()
+            else tr("The case has changed. Check the latest version and try again."), Toast.LENGTH_LONG).show()
     }
 
     fun persistCases(commit: () -> List<CaseRecord>): Boolean {
@@ -107,7 +107,7 @@ fun MyRightsAppRoot(
             refreshAfterConflict(changed)
             false
         } catch (_: Exception) {
-            Toast.makeText(context, if (isGreek) "Οι αλλαγές δεν αποθηκεύτηκαν." else "Could not save changes", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, if (isGreek) "Οι αλλαγές δεν αποθηκεύτηκαν." else tr("Could not save changes"), Toast.LENGTH_LONG).show()
             false
         }
     }
@@ -123,7 +123,7 @@ fun MyRightsAppRoot(
     ) { page ->
         when (page) {
             0 -> IntakeTab(
-                state = session.intake,
+                home = session.intake,
                 active = selectedTab == 0,
                 catalog = catalog,
                 engine = engine,
@@ -145,7 +145,7 @@ fun MyRightsAppRoot(
                     val now = Instant.now().toString()
                     val newCase = CaseRecord(
                         id = UUID.randomUUID().toString(),
-                        title = if (isGreek) match.procedure.titleEl else match.procedure.titleEn,
+                        title = if (isGreek) match.procedure.titleEl else tr(match.procedure.titleEn),
                         description = description,
                         procedureId = match.procedure.id,
                         authorityId = match.authority.id,
@@ -154,7 +154,7 @@ fun MyRightsAppRoot(
                         preparation = match.procedure.preparationItems(),
                         facts = factsMap.mapValues { (k, v) -> UserFact(k, v) },
                         timeline = listOf(
-                            TimelineEntry(UUID.randomUUID().toString(), now, if (isGreek) "Άνοιγμα φακέλου" else "Case opened",
+                            TimelineEntry(UUID.randomUUID().toString(), now, if (isGreek) "Άνοιγμα φακέλου" else tr("Case opened"),
                                 match.procedure.id, provenance = "case_created")
                         ),
                         createdAtIso = now,
@@ -164,7 +164,8 @@ fun MyRightsAppRoot(
                     session.caseSearch = ""
                     session.caseFilter = CaseFilter.All
                     selectedTab = 1
-                    session.intake = Intake()
+                    if (session.intake.chatGuide != null) session.intake.closeChatGuide()
+                    else session.intake = Intake()
                     caseId = newCase.id
                 }
             )
@@ -200,7 +201,7 @@ fun MyRightsAppRoot(
                         refreshAfterConflict(changed)
                         return@SettingsTab
                     } catch (_: Exception) {
-                        Toast.makeText(context, if (isGreek) "Δεν διαγράφηκαν όλα τα στοιχεία." else "Some data couldn’t be deleted.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, if (isGreek) "Δεν διαγράφηκαν όλα τα στοιχεία." else tr("Some data couldn’t be deleted."), Toast.LENGTH_LONG).show()
                         activity.recreate()
                         return@SettingsTab
                     }
@@ -217,7 +218,7 @@ fun MyRightsAppRoot(
                     showOnboarding = true
                     Toast.makeText(
                         context,
-                        if (isGreek) "Τα δεδομένα της εφαρμογής διαγράφηκαν από τη συσκευή." else "The app’s data has been erased from this device.",
+                        if (isGreek) "Τα δεδομένα της εφαρμογής διαγράφηκαν από τη συσκευή." else tr("The app’s data has been erased from this device."),
                         Toast.LENGTH_LONG
                     ).show()
                 }

@@ -121,10 +121,14 @@ object EmergencyDetector {
             "απειλή απειλεί απειλούν βία χτυπάει χτυπά φωτιά πυρκαγιά αιμορραγία αιμορραγώ " +
             "ασθενοφόρο αυτοκτονία ληστεία δηλητηρίαση πνίγομαι πνίγεται " +
             "emergency danger assault assaulting violence threat threatening fire bleeding ambulance " +
-            "suicide suicidal robbery poisoning drowning choking"
+            "suicide suicidal robbery poisoning drowning choking " +
+            "rrezik urgjencë dhunë zjarr ambulancë pericol urgență incendiu violență ambulanță " +
+            "опасност спешно пожар насилие линейка опасности хитно насиље " +
+            "opasnost opasnosti hitno pozar nasilje tehlike tehlikedeyim acil yangın şiddet ambulans"
     ).toSet()
-    private val helpNumbers = setOf("112", "100", "166", "199")
-    private val calls = setOf("call", "dial", "καλεσε", "καλεσω", "καλω", "παρε", "τηλεφωνησε")
+    private val helpNumbers = setOf("112", "100", "166", "199", "108", "1056", "15900")
+    private val calls = setOf("call", "dial", "καλεσε", "καλεσω", "καλω", "παρε", "τηλεφωνησε",
+        "telefononi", "sunati", "обади", "обадете", "позовите", "pozovite", "arayın")
 
     // A warning is a prompt for the person, never a diagnosis or a confirmed fact.
     fun isEmergency(rawText: String): Boolean {

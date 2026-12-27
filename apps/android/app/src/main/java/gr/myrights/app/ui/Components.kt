@@ -126,7 +126,7 @@ internal fun PageDialog(title: String, greek: Boolean, close: () -> Unit, conten
             Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
                 Column(Modifier.widthIn(max = 680.dp).fillMaxHeight()) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(close) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, if (greek) "Πίσω" else "Back") }
+                        IconButton(close) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, if (greek) "Πίσω" else tr("Back")) }
                         Text(title, style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
                     }
                     content()
@@ -150,7 +150,7 @@ internal fun BrandBar(greek: Boolean, language: (String) -> Unit, emergency: () 
         LanguageMenu(language)
         Spacer(Modifier.width(6.dp))
         Surface(onClick = emergency, color = colors.errorContainer, contentColor = colors.onErrorContainer, shape = CircleShape,
-            modifier = Modifier.semantics { contentDescription = if (greek) "Έκτακτη ανάγκη 112" else "Emergency 112" }) {
+            modifier = Modifier.semantics { contentDescription = if (greek) "Έκτακτη ανάγκη 112" else tr("Emergency 112") }) {
             Row(Modifier.padding(horizontal = 13.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.PhoneInTalk, null, Modifier.size(17.dp))
                 Spacer(Modifier.width(6.dp))

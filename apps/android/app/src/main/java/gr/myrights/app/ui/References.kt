@@ -17,20 +17,20 @@ import gr.myrights.domain.ProcedureRecord
 
 @Composable
 internal fun References(procedure: ProcedureRecord, catalog: CatalogPackage, greek: Boolean) {
-    Text(if (greek) "Πηγές" else "Sources", style = fonts.titleSmall)
+    Text(if (greek) "Πηγές" else tr("Sources"), style = fonts.titleSmall)
     var showIds by remember(procedure.id) { mutableStateOf(false) }
     for (id in procedure.sourceIds) catalog.sourceById(id)?.let { source ->
         HorizontalDivider()
-        Text(if (greek) source.titleEl else source.titleEn, style = fonts.titleSmall)
-        val description = if (greek) source.legalReference else source.legalReferenceEn ?: source.legalReference
+        Text(if (greek) source.titleEl else tr(source.titleEn), style = fonts.titleSmall)
+        val description = if (greek) source.legalReference else source.legalReferenceEn?.let { tr(it) } ?: source.legalReference
         Text(description, style = fonts.bodySmall, color = colors.onSurfaceVariant)
-        Text((if (greek) "Τελευταία πρόσβαση στις " else "Accessed on ") + displayDate(source.retrievedAt, greek),
+        Text((if (greek) "Τελευταία πρόσβαση στις " else tr("Accessed on ")) + displayDate(source.retrievedAt, greek),
             style = fonts.labelSmall, color = colors.onSurfaceVariant)
         ReferenceLink(id, catalog, greek)
     }
     TextButton(onClick = { showIds = !showIds }) {
-        Text(if (showIds) (if (greek) "Απόκρυψη κωδικών" else "Hide reference IDs")
-            else if (greek) "Κωδικοί διαδικασίας και πηγών" else "Procedure and source IDs")
+        Text(if (showIds) (if (greek) "Απόκρυψη κωδικών" else tr("Hide reference IDs"))
+            else if (greek) "Κωδικοί διαδικασίας και πηγών" else tr("Procedure and source IDs"))
     }
     if (showIds) {
         Text(procedure.id + " · v" + catalog.catalogVersion, style = fonts.labelSmall)
@@ -49,18 +49,18 @@ internal fun ReferenceLink(id: String, catalog: CatalogPackage, greek: Boolean) 
                 // A fixed reference link only. No case, query, attachment or recipient.
                 runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toASCIIString().toUri())) }
                     .onFailure {
-                        Toast.makeText(context, if (greek) "Δεν άνοιξε η σελίδα της πηγής." else "Couldn’t open this page.",
+                        Toast.makeText(context, if (greek) "Δεν άνοιξε η σελίδα της πηγής." else tr("Couldn’t open this page."),
                             Toast.LENGTH_SHORT).show()
                     }
             }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(url.host, Modifier.weight(1f, fill = false))
                 Spacer(Modifier.width(8.dp))
                 Icon(Icons.AutoMirrored.Outlined.OpenInNew,
-                    if (greek) "Άνοιγμα πηγής στο πρόγραμμα περιήγησης" else "Open source in browser", Modifier.size(18.dp))
+                    if (greek) "Άνοιγμα πηγής στο πρόγραμμα περιήγησης" else tr("Open source in browser"), Modifier.size(18.dp))
             }
         } else {
             Text(if (greek) "Ο σύνδεσμος δεν είναι διαθέσιμος ακόμη."
-                else "This link isn’t available yet.", style = fonts.bodySmall)
+                else tr("This link isn’t available yet."), style = fonts.bodySmall)
         }
     }
 }

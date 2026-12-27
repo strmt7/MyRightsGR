@@ -4,7 +4,7 @@
     <string name="services">Φορείς</string>
     <string name="settings">Ρυθμίσεις</string>
     <string name="language">Γλώσσα</string>
-    <string name="partial">Οι οδηγοί και ορισμένες οθόνες παραμένουν στα αγγλικά.</string>
+    <string name="partial">Η μετάφραση δεν έχει ελεγχθεί ακόμη. Συμβουλευτείτε την αρχική πηγή.</string>
     <string name="home_title">Τι σας απασχολεί;</string>
     <string name="home_hint">Το δέμα μου ήρθε χτυπημένο</string>
     <string name="privacy_prompt">Χωρίς ονόματα ή τηλέφωνα</string>

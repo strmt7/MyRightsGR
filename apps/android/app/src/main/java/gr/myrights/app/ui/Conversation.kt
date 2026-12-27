@@ -33,11 +33,11 @@ internal fun requestFor(raw: String): Request {
     val tokens = GreekTextNormalizer.normalize(raw).split(' ')
     fun mentions(vararg roots: String) = tokens.any { t -> roots.any { t.startsWith(it) } }
     return when {
-        mentions("προθεσμ", "ποτε", "διορι", "deadline", "when", "prothesm", "pote", "meres", "ημερ", "days") -> Request.Deadline
-        mentions("αποδεικ", "δικαιολογ", "χαρτι", "εγγραφ", "evidence", "document", "paperwork", "proof", "xartia", "dikaiolog", "eggrafa", "χρειαζ", "xreiaz") -> Request.Evidence
-        mentions("πηγ", "νομο", "εγκυκλ", "source", "law", "reference", "nomos", "piges", "egkykl") -> Request.Source
-        mentions("εξαιρεσ", "περιορισ", "except", "exclusions", "limits", "eksaires") -> Request.Limits
-        mentions("μετα", "επειτα", "συνεχεια", "βημα", "next", "then", "meta", "vima") -> Request.Next
+        mentions("προθεσμ", "ποτε", "διορι", "deadline", "when", "prothesm", "pote", "meres", "ημερ", "days", "afat", "termen", "срок", "рок", "sure", "tarih", "zaman") -> Request.Deadline
+        mentions("αποδεικ", "δικαιολογ", "χαρτι", "εγγραφ", "evidence", "document", "paperwork", "proof", "xartia", "dikaiolog", "eggrafa", "χρειαζ", "xreiaz", "dokument", "provat", "dovezi", "acte", "документ", "доказ", "belge", "kanit") -> Request.Evidence
+        mentions("πηγ", "νομο", "εγκυκλ", "source", "law", "reference", "nomos", "piges", "egkykl", "burim", "ligj", "surs", "lege", "източник", "извор", "закон", "kaynak", "kanun") -> Request.Source
+        mentions("εξαιρεσ", "περιορισ", "except", "exclusions", "limits", "eksaires", "perjashtim", "exceptii", "изключени", "изуз", "istisna") -> Request.Limits
+        mentions("μετα", "επειτα", "συνεχεια", "βημα", "next", "then", "meta", "vima", "pastaj", "hapi", "urmeaz", "следва", "даље", "sonra") -> Request.Next
         else -> Request.Topic
     }
 }
@@ -87,6 +87,7 @@ internal fun ConversationPage(
     var processing by remember { mutableStateOf(false) }
     val localModel = remember { PhoneModel.available(context) }
     var useModel by remember { mutableStateOf(false) }
+    val language = LocalLanguage.current
     val labels = sectors.associateWith { it.localized() }
     val state = chat.intake
     val sector = state.sector
@@ -112,11 +113,11 @@ internal fun ConversationPage(
         val intent = requestFor(message)
         chat.urgent = intent == Request.Urgent
         if (chat.urgent) return
-        val found = suggestions(message, retriever, catalog, engine)
+        val found = suggestions(message, retriever, catalog, engine, labels, language)
         val activeReply = choice?.let { p ->
             when (chat.request) {
-                Request.Evidence -> (if (greek) p.evidenceChecklistEl else p.evidenceChecklistEn).joinToString("\n")
-                Request.Next, Request.Topic -> if (greek) p.summaryEl else p.summaryEn
+                Request.Evidence -> (if (greek) p.evidenceChecklistEl else p.evidenceChecklistEn.map { tr(it) }).joinToString("\n")
+                Request.Next, Request.Topic -> if (greek) p.summaryEl else tr(p.summaryEn)
                 else -> null
             }
         }
@@ -138,7 +139,7 @@ internal fun ConversationPage(
             chat.proposals = proposedTopics(fallback, topic)
             if (chat.proposals.isEmpty()) {
                 chat.add(if (greek) "Δεν κατάλαβα ποιο είναι το θέμα. Δοκιμάστε μια λέξη όπως «δέμα» ή «μισθός»."
-                    else "I couldn’t place that. Try a word like “parcel” or “wages”.")
+                    else tr("I couldn’t place that. Try a word like “parcel” or “wages”."))
             } else {
                 chat.topicText = message
                 chat.request = intent
@@ -163,11 +164,12 @@ internal fun ConversationPage(
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 Text(if (greek) "Γράψτε τι έγινε, χωρίς προσωπικά στοιχεία. Μπορούμε να δούμε μαζί ποιον να ρωτήσετε και τι να έχετε πρόχειρο."
-                    else "Tell me what happened, leaving out personal details. We can work out who to contact and what to have ready.")
+                    else tr("Tell me what happened, leaving out personal details. We can work out who to contact and what to have ready."))
                 Text(if (greek) "Η συζήτηση μένει στη συσκευή. Οι απαντήσεις βασίζονται στους οδηγούς και δεν αποτελούν νομική συμβουλή."
-                    else "This conversation stays on your device. Replies come from the guides and aren’t legal advice.",
+                    else tr("This conversation stays on your device. Replies come from the guides and aren’t legal advice."),
                     style = fonts.bodySmall, color = colors.onSurfaceVariant)
-                if (localModel) PreferenceSwitch(if (greek) "Gemma 4 · δοκιμαστική αναζήτηση με τεχνητή νοημοσύνη" else "Gemma 4 · experimental AI topic search", useModel) { useModel = it }
+                if (LocalLanguage.current !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
+                if (localModel) PreferenceSwitch(if (greek) "Gemma 4 · δοκιμαστική αναζήτηση με τεχνητή νοημοσύνη" else tr("Gemma 4 · experimental AI topic search"), useModel) { useModel = it }
             }
             items(chat.turns.toList()) { turn ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = if (turn.mine) Arrangement.End else Arrangement.Start) {
@@ -186,7 +188,7 @@ internal fun ConversationPage(
                         processing -> LinearProgressIndicator(Modifier.fillMaxWidth())
                         chat.urgent -> Primary(stringResource(R.string.urgent_text), onClick = emergency)
                         chat.proposals.isNotEmpty() -> {
-                            Text(if (greek) "Ποιο από αυτά ταιριάζει καλύτερα;" else "Which of these fits best?", style = fonts.titleMedium)
+                            Text(if (greek) "Ποιο από αυτά ταιριάζει καλύτερα;" else tr("Which of these fits best?"), style = fonts.titleMedium)
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 chat.proposals.forEach { topic ->
                                     SuggestionChip({
@@ -201,7 +203,7 @@ internal fun ConversationPage(
                             }
                         }
                         ready && question != null -> {
-                            val prompt = if (greek) question.el else question.en
+                            val prompt = if (greek) question.el else tr(question.en)
                             Text(prompt, style = fonts.titleMedium)
                             val yes = stringResource(R.string.yes_answer)
                             val no = stringResource(R.string.no_answer)
@@ -210,7 +212,7 @@ internal fun ConversationPage(
                                 val answer = question.options.firstOrNull { it.id == id }
                                 chat.add(prompt)
                                 chat.add(when {
-                                    answer != null -> if (greek) answer.el else answer.en
+                                    answer != null -> if (greek) answer.el else tr(answer.en)
                                     id == "true" -> yes
                                     id == "false" -> no
                                     else -> unknown
@@ -219,28 +221,30 @@ internal fun ConversationPage(
                             }
                         }
                         ready && choice != null -> {
-                            Text(if (greek) choice.titleEl else choice.titleEn, style = fonts.titleMedium)
+                            Text(if (greek) choice.titleEl else tr(choice.titleEn), style = fonts.titleMedium)
                             val reply = when (chat.request) {
-                                Request.Deadline -> if (greek) "Δεν μπορώ να επιβεβαιώσω προθεσμία για την υπόθεσή σας. Ελέγξτε την πηγή πριν περιμένετε απάντηση." else "I can’t confirm a deadline for your case. Check the source before waiting for a reply."
-                                Request.Evidence -> (if (greek) choice.evidenceChecklistEl else choice.evidenceChecklistEn).joinToString("\n") { "• $it" }
-                                Request.Limits -> (if (greek) choice.exclusionsEl else choice.exclusionsEn).joinToString("\n")
+                                Request.Deadline -> if (greek) "Δεν μπορώ να επιβεβαιώσω προθεσμία για την υπόθεσή σας. Ελέγξτε την πηγή πριν περιμένετε απάντηση." else tr("I can’t confirm a deadline for your case. Check the source before waiting for a reply.")
+                                Request.Evidence -> (if (greek) choice.evidenceChecklistEl else choice.evidenceChecklistEn.map { tr(it) }).joinToString("\n") { "• $it" }
+                                Request.Limits -> (if (greek) choice.exclusionsEl else choice.exclusionsEn.map { tr(it) }).joinToString("\n")
+                                    .ifBlank { if (greek) "Δεν μπορώ να επιβεβαιώσω ποιες εξαιρέσεις ισχύουν για εσάς. Δείτε την αρχική πηγή."
+                                        else tr("I can’t confirm which exceptions apply. Check the original source.") }
                                 Request.Source -> ""
-                                else -> if (greek) choice.summaryEl else choice.summaryEn
+                                else -> if (greek) choice.summaryEl else tr(choice.summaryEn)
                             }
                             if (reply.isNotBlank()) Text(reply)
-                            if (matches.size > 1) Text(if (greek) "Υπάρχουν κι άλλες επιλογές στον οδηγό." else "You’ll find more options in the guide.")
+                            if (matches.size > 1) Text(if (greek) "Υπάρχουν κι άλλες επιλογές στον οδηγό." else tr("You’ll find more options in the guide."))
                             Text(stringResource(R.string.unreviewed), style = fonts.bodySmall, color = colors.tertiary)
-                            route?.freshnessWarning?.let { Notice(it) }
-                            matches.first().warnings.filterNot { it == route?.freshnessWarning }.forEach { Notice(it) }
-                            Primary(if (greek) "Δείτε τον οδηγό" else "Open the guide") {
+                            route?.freshnessWarning?.let { Notice(if (greek) it else tr(it)) }
+                            matches.first().warnings.filterNot { it == route?.freshnessWarning }.forEach { Notice(if (greek) it else tr(it)) }
+                            Primary(if (greek) "Δείτε τον οδηγό" else tr("Open the guide")) {
                                 chat.visible = false
                                 openGuide(state)
                             }
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                listOf(Request.Next to (if (greek) "Τι κάνω μετά;" else "What next?"),
-                                    Request.Evidence to (if (greek) "Τι χρειάζομαι;" else "What do I need?"),
-                                    Request.Source to (if (greek) "Πηγές" else "Sources"),
-                                    Request.Deadline to (if (greek) "Προθεσμία" else "Deadline")).forEach { (intent, label) ->
+                                listOf(Request.Next to (if (greek) "Τι κάνω μετά;" else tr("What next?")),
+                                    Request.Evidence to (if (greek) "Τι χρειάζομαι;" else tr("What do I need?")),
+                                    Request.Source to (if (greek) "Πηγές" else tr("Sources")),
+                                    Request.Deadline to (if (greek) "Προθεσμία" else tr("Deadline"))).forEach { (intent, label) ->
                                     SuggestionChip({
                                         if (reply.isNotBlank()) chat.add(reply, id = choice.id)
                                         chat.add(label, true)
@@ -250,7 +254,7 @@ internal fun ConversationPage(
                             }
                             References(choice, catalog, greek)
                         }
-                        ready -> Text(if (greek) "Με όσα ξέρουμε δεν μπορώ να προτείνω συγκεκριμένη διαδικασία." else "I don’t have enough to suggest a procedure for this situation.")
+                        ready -> Text(if (greek) "Με όσα ξέρουμε δεν μπορώ να προτείνω συγκεκριμένη διαδικασία." else tr("I don’t have enough to suggest a procedure for this situation."))
                     }
                     if (!processing) TextButton({ chat.visible = false; directory() }) { Text(stringResource(R.string.directory_title)) }
                 }
@@ -259,12 +263,12 @@ internal fun ConversationPage(
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(chat.draft, { chat.draft = it.take(1000) }, Modifier.weight(1f), enabled = !processing,
-                    label = { Text(if (greek) "Το μήνυμά σας" else "Your message") }, maxLines = 4,
+                    label = { Text(if (greek) "Το μήνυμά σας" else tr("Your message")) }, maxLines = 4,
                     trailingIcon = { IconButton({ ask(chat.draft) }, enabled = chat.draft.isNotBlank() && !processing) {
-                        Icon(Icons.Outlined.ArrowUpward, if (greek) "Αποστολή" else "Send")
+                        Icon(Icons.Outlined.ArrowUpward, if (greek) "Αποστολή" else tr("Send"))
                     } }, shape = MaterialTheme.shapes.large)
                 IconButton({ chat.clear() }, enabled = !processing) {
-                    Icon(Icons.Outlined.DeleteOutline, if (greek) "Διαγραφή συζήτησης" else "Clear conversation")
+                    Icon(Icons.Outlined.DeleteOutline, if (greek) "Διαγραφή συζήτησης" else tr("Clear conversation"))
                 }
             }
         }

@@ -46,4 +46,33 @@ class PreferencesTest {
         input.back()
         assertEquals(Stage.Start, input.stage)
     }
+    @Test fun chatGuideDoesNotReplaceTheExistingSearchOrShareAnswers() {
+        val home = Intake()
+        home.description.edit { append("search") }
+        home.choose(sectors.first())
+        home.answer("counterparty_type", "private_business")
+        home.back()
+        val chat = home.chat.intake
+        chat.choose(sectors.single { it.key == "courier" })
+        chat.answer("prior_company_contact", "true")
+        home.openChatGuide(chat)
+        val guide = requireNotNull(home.chatGuide)
+        assertEquals("", guide.query)
+        assertEquals(Stage.Results, guide.stage)
+        guide.answer("prior_company_contact", "false")
+        assertEquals("true", chat.answers["prior_company_contact"])
+        home.closeChatGuide()
+        assertNull(home.chatGuide)
+        assertEquals("search", home.query)
+        assertEquals("private_business", home.answers["counterparty_type"])
+    }
+
+    @Test fun translatedFollowUpsAndUrgentWords() {
+        listOf("Në rrezik", "Sunt în pericol", "спешно", "у опасности", "Tehlikedeyim").forEach {
+            assertEquals(it, Request.Urgent, requestFor(it))
+        }
+        listOf("afati", "termen", "срок", "рок", "ne zaman").forEach {
+            assertEquals(it, Request.Deadline, requestFor(it))
+        }
+    }
 }

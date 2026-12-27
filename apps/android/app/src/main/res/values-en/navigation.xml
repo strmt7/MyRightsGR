@@ -4,7 +4,7 @@
     <string name="services">Directory</string>
     <string name="settings">Settings</string>
     <string name="language">Language</string>
-    <string name="partial">Guides and some screens are still in English.</string>
+    <string name="partial">This translation is awaiting review. Check the original source.</string>
     <string name="home_title">What happened?</string>
     <string name="home_hint">My parcel arrived damaged</string>
     <string name="privacy_prompt">Leave out names and phone numbers</string>

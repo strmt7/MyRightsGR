@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">MyRightsGR</string>
     <string name="disclaimer_short">MyRightsGR is independent of the government. It offers general information. Speak to a lawyer for legal advice about your case.</string>
-    <string name="ai_act_notice">The app uses your answers and rules stored on this device to suggest options. It does not use generative AI or send your description to an online service.\n\nTransparency · Regulation (EU) 2024/1689, Article 50</string>
+    <string name="ai_act_notice">The app uses your answers and rules stored on this device to suggest next steps. Your description stays on this device. Test builds may offer optional AI to help you find a topic.\n\nTransparency · Regulation (EU) 2024/1689, Article 50</string>
     <string name="free_limit_reached">You already have two active cases. Close one to open another, or choose Pro.</string>
     <string name="reminder_channel">Deadline reminders</string>
     <string name="reminder_body">A deadline is coming up. Open the app to see which case it concerns.</string>

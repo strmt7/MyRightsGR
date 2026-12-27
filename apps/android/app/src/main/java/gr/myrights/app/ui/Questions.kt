@@ -137,19 +137,19 @@ internal fun relevantQuestions(key: String, catalog: CatalogPackage, engine: Rig
 internal fun Question.forTopic(topic: String): Question {
     if (key != "prior_company_contact") return this
     val target = when (topic) {
-        "telecom" -> "στον πάροχο τηλεφωνίας ή ίντερνετ" to "your phone or internet provider"
-        "courier" -> "στην εταιρεία που ανέλαβε το δέμα" to "the parcel company"
-        "banking" -> "στην τράπεζα ή στον πάροχο της υπηρεσίας" to "your bank or financial provider"
-        "energy" -> "στον πάροχο ή στον διαχειριστή του δικτύου" to "your supplier or network operator"
-        "flight" -> "στην αεροπορική εταιρεία" to "the airline"
-        "consumer" -> "στον πωλητή" to "the seller"
-        "insurance" -> "στην ασφαλιστική εταιρεία" to "your insurer"
+        "telecom" -> "στον πάροχο τηλεφωνίας ή ίντερνετ" to tr("your phone or internet provider")
+        "courier" -> "στην εταιρεία που ανέλαβε το δέμα" to tr("the parcel company")
+        "banking" -> "στην τράπεζα ή στον πάροχο της υπηρεσίας" to tr("your bank or financial provider")
+        "energy" -> "στον πάροχο ή στον διαχειριστή του δικτύου" to tr("your supplier or network operator")
+        "flight" -> "στην αεροπορική εταιρεία" to tr("the airline")
+        "consumer" -> "στον πωλητή" to tr("the seller")
+        "insurance" -> "στην ασφαλιστική εταιρεία" to tr("your insurer")
         "privacy" -> return copy(el = "Έχετε στείλει γραπτό αίτημα στον οργανισμό που χρησιμοποιεί τα δεδομένα σας;",
-            en = "Have you sent a written request to the organisation using your data?")
+            en = tr("Have you sent a written request to the organisation using your data?"))
         else -> return this
     }
     return copy(el = "Έχετε ήδη στείλει το παράπονό σας γραπτώς ${target.first};",
-        en = "Have you written to ${target.second} about the problem?")
+        en = tr("Have you written to {0} about the problem?", target.second))
 }
 
 @Composable
@@ -171,14 +171,14 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
     val badDate = date.isNotEmpty() && canonicalDate(date) == null
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
-            StepBack(if (greek) "Όλα τα θέματα" else "All topics", back)
+            StepBack(if (greek) "Όλα τα θέματα" else tr("All topics"), back)
             if (LocalLanguage.current !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
             Heading(sector.localized(), if (fields.isEmpty()) {
-                if (greek) "Μπορείτε να προχωρήσετε χωρίς άλλες απαντήσεις." else "You can continue without answering any more questions."
-            } else if (greek) "Αν δεν είστε σίγουροι για κάτι, αφήστε το κενό." else "Answer what you can. It’s fine to leave questions blank.")
+                if (greek) "Μπορείτε να προχωρήσετε χωρίς άλλες απαντήσεις." else tr("You can continue without answering any more questions.")
+            } else if (greek) "Αν δεν είστε σίγουροι για κάτι, αφήστε το κενό." else tr("Answer what you can. It’s fine to leave questions blank."))
         }
         items(fields, key = { it.key }) { field ->
-            val title = if (greek) field.el else field.en
+            val title = if (greek) field.el else tr(field.en)
             val value = state.answers[field.key]
             when (field.key) {
                 "event_date", "region" -> {
@@ -189,9 +189,9 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                         isError = isDate && badDate, supportingText = if (isDate) {
                             { Text(when {
                                 badDate && greek -> "Ελέγξτε την ημερομηνία. Γράψτε πρώτα την ημέρα, π.χ. 21/3/2026."
-                                badDate -> "Check the date. Enter the day first, for example 21/3/2026."
+                                badDate -> tr("Check the date. Enter the day first, for example 21/3/2026.")
                                 greek -> "Π.χ. 21/3/2026. Αν δεν θυμάστε, αφήστε το κενό."
-                                else -> "Day/month/year, for example 21/3/2026. Leave blank if unsure."
+                                else -> tr("Day/month/year, for example 21/3/2026. Leave blank if unsure.")
                             }) }
                         } else null
                     )
@@ -200,7 +200,7 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                     Text(title, style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
                     if (field.key == "participating_provider") {
                         Text(if (greek) "Στην ιστοσελίδα του Μεσολαβητή θα βρείτε τις προϋποθέσεις και τα ιδρύματα που συμμετέχουν."
-                            else "The Ombudsman’s website lists the criteria and participating providers.", style = fonts.bodySmall)
+                            else tr("The Ombudsman’s website lists the criteria and participating providers."), style = fonts.bodySmall)
                         ReferenceLink("src_hobis_scope", catalog, greek)
                     }
                     AnswerChoices(field, value, greek) { state.answer(field.key, it) }
@@ -211,7 +211,7 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
     }
 }
 
-private fun Choice.label(greek: Boolean) = if (greek) el else en
+private fun Choice.label(greek: Boolean) = if (greek) el else tr(en)
 
 @Composable
 internal fun AnswerChoices(field: Question, value: String?, greek: Boolean, answer: (String) -> Unit) {
@@ -228,7 +228,7 @@ internal fun AnswerChoices(field: Question, value: String?, greek: Boolean, answ
     }
 
     // Longer lists should not push the remaining questions several screens away.
-    val title = if (greek) field.el else field.en
+    val title = if (greek) field.el else tr(field.en)
     val current = choices.firstOrNull { it.id == value }
     var picking by remember(field) { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(MaterialTheme.shapes.small)
@@ -236,7 +236,7 @@ internal fun AnswerChoices(field: Question, value: String?, greek: Boolean, answ
         .clickable(role = Role.Button, onClickLabel = title) { picking = true }
         .padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         val color = if (current == null) colors.onSurfaceVariant else colors.onPrimaryContainer
-        Text(current?.label(greek) ?: if (greek) "Διαλέξτε απάντηση" else "Choose an answer",
+        Text(current?.label(greek) ?: if (greek) "Διαλέξτε απάντηση" else tr("Choose an answer"),
             Modifier.weight(1f), color = color, style = fonts.labelLarge)
         Icon(Icons.Outlined.ExpandMore, null, tint = color)
     }
@@ -251,7 +251,7 @@ internal fun AnswerChoices(field: Question, value: String?, greek: Boolean, answ
                         picking = false
                     }
                     TextButton(onClick = { picking = false }, modifier = Modifier.align(Alignment.End)) {
-                        Text(if (greek) "Άκυρο" else "Cancel")
+                        Text(if (greek) "Άκυρο" else tr("Cancel"))
                     }
                 }
             }
@@ -294,26 +294,26 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
     val context = LocalContext.current
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
-            StepBack(if (!state.hasQuestions()) stringResource(R.string.all_topics) else if (greek) "Αλλαγή απαντήσεων" else "Change answers", back)
+            StepBack(if (!state.hasQuestions()) stringResource(R.string.all_topics) else if (greek) "Αλλαγή απαντήσεων" else tr("Change answers"), back)
             Heading(state.sector?.localized().orEmpty())
             if (LocalLanguage.current !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
         }
         if (result.emergencyTriggered) {
-            item { Primary(if (greek) "Άμεση βοήθεια · 112" else "Urgent help · 112", onClick = emergency) }
+            item { Primary(if (greek) "Άμεση βοήθεια · 112" else tr("Urgent help · 112"), onClick = emergency) }
         } else if (result.abstained) {
             item {
                 val missing = questions.filter { it.key in result.missingCriticalFacts && state.isRelevant(it.key) }
                 Panel {
                     if (missing.isEmpty()) {
-                        Text(if (greek) "Δεν βρέθηκε διαδικασία που να ταιριάζει" else "We couldn’t find a match", style = fonts.titleLarge)
+                        Text(if (greek) "Δεν βρέθηκε διαδικασία που να ταιριάζει" else tr("We couldn’t find a match"), style = fonts.titleLarge)
                         Text(if (greek) "Μπορείτε να ψάξετε απευθείας στον κατάλογο υπηρεσιών."
-                            else "Try another topic or look up an organisation in the directory.")
+                            else tr("Try another topic or look up an organisation in the directory."))
                     } else {
-                        Text(if (greek) "Πριν συνεχίσετε" else "A few details would help", style = fonts.titleLarge)
-                        Text(if (greek) "Με αυτά τα στοιχεία δεν είναι σαφές ποια διαδικασία ταιριάζει. Αν ξέρετε την απάντηση, συμπληρώστε την εδώ." else "There isn’t enough information to suggest a route yet. Answer what you can here.")
+                        Text(if (greek) "Πριν συνεχίσετε" else tr("A few details would help"), style = fonts.titleLarge)
+                        Text(if (greek) "Με αυτά τα στοιχεία δεν είναι σαφές ποια διαδικασία ταιριάζει. Αν ξέρετε την απάντηση, συμπληρώστε την εδώ." else tr("There isn’t enough information to suggest a route yet. Answer what you can here."))
                         missing.forEach { raw ->
                             val field = raw.forTopic(state.sector?.key.orEmpty())
-                            Text(if (greek) field.el else field.en, style = fonts.titleSmall)
+                            Text(if (greek) field.el else tr(field.en), style = fonts.titleSmall)
                             if (field.key !in listOf("region","event_date"))
                                 AnswerChoices(field, state.answers[field.key], greek) { state.answer(field.key, it) }
                         }
@@ -323,8 +323,8 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
             }
         } else {
             if (!result.catalogFresh || catalog.status == CatalogStatus.draft) item {
-                Notice(result.freshnessWarning ?: if (greek) "Οι πληροφορίες δεν έχουν ελεγχθεί ακόμη από νομικό και δεν αποτελούν νομική συμβουλή."
-                    else "This information is awaiting legal review. It does not constitute legal advice.")
+                Notice(result.freshnessWarning?.let { if (greek) it else tr(it) } ?: if (greek) "Οι πληροφορίες δεν έχουν ελεγχθεί ακόμη από νομικό και δεν αποτελούν νομική συμβουλή."
+                    else tr("This information is awaiting legal review. It does not constitute legal advice."))
             }
             val earlier = result.earlierContactIds
             val followUps = result.eligible.filter { it.procedure.id in earlier }.flatMap { it.escalatesTo }.toSet()
@@ -335,50 +335,50 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                 Panel {
                     if (p.id in earlier) {
                         DetailLine(Icons.Outlined.History,
-                            if (greek) "Το πρώτο σας μήνυμα" else "Your original complaint",
+                            if (greek) "Το πρώτο σας μήνυμα" else tr("Your original complaint"),
                             if (greek) "Έχετε ήδη στείλει γραπτό παράπονο. Κρατήστε ένα αντίγραφο και την απάντηση που τυχόν λάβατε."
-                            else "You’ve already written to the company. Keep a copy of your complaint and any reply.")
+                            else tr("You’ve already written to the company. Keep a copy of your complaint and any reply."))
                         References(p, catalog, greek)
                         return@Panel
                     } else if (p.id in followUps) {
-                        Text(if (greek) "Το επόμενο βήμα" else "Your next step",
+                        Text(if (greek) "Το επόμενο βήμα" else tr("Your next step"),
                             style = fonts.titleMedium, color = colors.primary)
                     }
                     val referenceOnly = p.channel.channelType in listOf("information_only", "email_handoff")
-                    if (!referenceOnly) Text(if (greek) authority.nameEl else authority.nameEn, style = fonts.labelMedium, color = colors.primary)
-                    Text(if (greek) p.titleEl else p.titleEn, style = fonts.titleLarge, modifier = Modifier.semantics { heading() })
-                    Text(if (greek) p.summaryEl else p.summaryEn, style = fonts.bodyMedium)
+                    if (!referenceOnly) Text(if (greek) authority.nameEl else tr(authority.nameEn), style = fonts.labelMedium, color = colors.primary)
+                    Text(if (greek) p.titleEl else tr(p.titleEn), style = fonts.titleLarge, modifier = Modifier.semantics { heading() })
+                    Text(if (greek) p.summaryEl else tr(p.summaryEn), style = fonts.bodyMedium)
                     val information = p.channel.channelType == "information_only"
                     if (information) {
                         Text(if (greek) "Εδώ θα βρείτε πληροφορίες. Δεν υποβάλλεται αίτημα."
-                            else "For information only. Nothing is sent from here.", style = fonts.labelMedium, color = colors.primary)
-                        (if (greek) p.exclusionsEl else p.exclusionsEn).forEach { Notice(it) }
+                            else tr("For information only. Nothing is sent from here."), style = fonts.labelMedium, color = colors.primary)
+                        (if (greek) p.exclusionsEl else p.exclusionsEn.map { tr(it) }).forEach { Notice(it) }
                     }
-                    if (p.reviewStatus != "reviewed" && catalog.status != CatalogStatus.draft) Text(if (greek) "Εκκρεμεί νομικός έλεγχος" else "Awaiting legal review",
+                    if (p.reviewStatus != "reviewed" && catalog.status != CatalogStatus.draft) Text(if (greek) "Εκκρεμεί νομικός έλεγχος" else tr("Awaiting legal review"),
                         color = colors.tertiary, style = fonts.labelMedium)
                     ReviewPolicy.deadline(catalog, p)?.let {
-                        Text(if (greek) it.noteEl else it.noteEn, style = fonts.labelLarge)
+                        Text(if (greek) it.noteEl else tr(it.noteEn), style = fonts.labelLarge)
                     }
-                    match.warnings.filterNot { it == result.freshnessWarning }.forEach { Notice(it) }
-                    val expandedLabel = if (greek) "Οι λεπτομέρειες εμφανίζονται" else "Expanded"
-                    val collapsedLabel = if (greek) "Οι λεπτομέρειες είναι κρυμμένες" else "Collapsed"
+                    match.warnings.filterNot { it == result.freshnessWarning }.forEach { Notice(if (greek) it else tr(it)) }
+                    val expandedLabel = if (greek) "Οι λεπτομέρειες εμφανίζονται" else tr("Expanded")
+                    val collapsedLabel = if (greek) "Οι λεπτομέρειες είναι κρυμμένες" else tr("Collapsed")
                     TextButton({ more = !more }, modifier = Modifier.semantics {
                         stateDescription = if (more) expandedLabel else collapsedLabel
                     }, contentPadding = PaddingValues(horizontal = 2.dp)) {
-                        Text(if (greek) "Προϋποθέσεις, έγγραφα και πηγές" else "Requirements, documents and sources", Modifier.weight(1f, fill = false))
+                        Text(if (greek) "Προϋποθέσεις, έγγραφα και πηγές" else tr("Requirements, documents and sources"), Modifier.weight(1f, fill = false))
                         Icon(if (more) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
                     }
                     AnimatedVisibility(more) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (!information) (if (greek) p.exclusionsEl else p.exclusionsEn).forEach { Text(it, style = fonts.bodyMedium) }
-                            Text(if (greek) "Τι θα σας χρειαστεί" else "What to gather", style = fonts.titleSmall)
-                            (if (greek) p.evidenceChecklistEl else p.evidenceChecklistEn).forEach { Text("• $it", style = fonts.bodyMedium) }
+                            if (!information) (if (greek) p.exclusionsEl else p.exclusionsEn.map { tr(it) }).forEach { Text(it, style = fonts.bodyMedium) }
+                            Text(if (greek) "Τι θα σας χρειαστεί" else tr("What to gather"), style = fonts.titleSmall)
+                            (if (greek) p.evidenceChecklistEl else p.evidenceChecklistEn.map { tr(it) }).forEach { Text("• $it", style = fonts.bodyMedium) }
                             References(p, catalog, greek)
                         }
                     }
-                    Primary(if (greek) "Άνοιγμα φακέλου" else "Open a case") { create(match, state.query, facts) }
-                    if (referenceOnly) Text(if (greek) "Πληροφορίες από τον φορέα" else "Further information from", style = fonts.labelMedium)
-                    if (referenceOnly) Text(if (greek) authority.nameEl else authority.nameEn, style = fonts.bodyMedium)
+                    Primary(if (greek) "Άνοιγμα φακέλου" else tr("Open a case")) { create(match, state.query, facts) }
+                    if (referenceOnly) Text(if (greek) "Πληροφορίες από τον φορέα" else tr("Further information from"), style = fonts.labelMedium)
+                    if (referenceOnly) Text(if (greek) authority.nameEl else tr(authority.nameEn), style = fonts.bodyMedium)
                     OutlinedButton({ openVerifiedUrl(context, authority.officialUrl, authority) }, Modifier.fillMaxWidth()) {
                         Text(authority.officialDomain, Modifier.weight(1f, fill = false))
                         Spacer(Modifier.width(8.dp))

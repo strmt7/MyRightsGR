@@ -36,7 +36,7 @@ internal data class Problem(
     val ready get() = result.isNotBlank()
     fun preview(greek: Boolean, environment: String): String {
         val fields = if (greek) listOf("Τι συνέβη", "Βήματα", "Τι περίμενα")
-            else listOf("What happened", "Steps to reproduce", "Expected result")
+            else listOf(tr("What happened"), tr("Steps to reproduce"), tr("Expected result"))
         return buildString {
             appendLine("MyRightsGR · " + categories(greek)[category] + " · " + frequencyLabels(greek)[frequency])
             listOf(result, steps, expected).forEachIndexed { index, text ->
@@ -53,9 +53,9 @@ internal data class Problem(
     companion object {
         private val contact = Regex("""[^\s@]+@[^\s@]+|(?:\+?\d[ .()\-]*){8,}""")
         fun categories(el: Boolean) = if (el) listOf("Οθόνη", "Γλώσσα", "Οδηγίες", "Σφάλμα", "Άλλο")
-            else listOf("Layout", "Language", "Guidance", "Crash", "Other")
+            else listOf(tr("Layout"), tr("Language"), tr("Guidance"), tr("Crash"), tr("Other"))
         fun frequencyLabels(el: Boolean) = if (el) listOf("Μία φορά", "Μερικές φορές", "Κάθε φορά")
-            else listOf("Once", "Sometimes", "Every time")
+            else listOf(tr("Once"), tr("Sometimes"), tr("Every time"))
     }
 }
 
@@ -92,8 +92,8 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
                 }
                 saving = false
                 status = if (ok) {
-                    if (el) "Αποθηκεύτηκε το αρχείο. Δεν στάλθηκε αναφορά." else "File saved. No report was sent."
-                } else if (el) "Δεν αποθηκεύτηκε. Δοκιμάστε άλλη θέση." else "Couldn’t save. Try another location."
+                    if (el) "Αποθηκεύτηκε το αρχείο. Δεν στάλθηκε αναφορά." else tr("File saved. No report was sent.")
+                } else if (el) "Δεν αποθηκεύτηκε. Δοκιμάστε άλλη θέση." else tr("Couldn’t save. Try another location.")
             }
         }
     }
@@ -111,10 +111,10 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
             val text = state.preview
             if (text == null) {
                 Text(if (el) "Πείτε μας πού κολλήσατε. Αφήστε έξω ονόματα, στοιχεία επικοινωνίας και λεπτομέρειες της υπόθεσης."
-                    else "Where did you get stuck? Leave out names, contact details and anything about your case.")
+                    else tr("Where did you get stuck? Leave out names, contact details and anything about your case."))
                 listOf(Problem.categories(el), Problem.frequencyLabels(el)).forEachIndexed { group, choices ->
-                    Text(if (group == 0) (if (el) "Πού είναι το πρόβλημα;" else "What went wrong?")
-                        else if (el) "Πόσο συχνά;" else "How often?", style = fonts.titleSmall)
+                    Text(if (group == 0) (if (el) "Πού είναι το πρόβλημα;" else tr("What went wrong?"))
+                        else if (el) "Πόσο συχνά;" else tr("How often?"), style = fonts.titleSmall)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         choices.forEachIndexed { index, label ->
                             FilterChip(index == (if (group == 0) p.category else p.frequency),
@@ -123,35 +123,35 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
                     }
                 }
                 OutlinedTextField(p.result, { p = p.copy(result = it.take(1600)) }, Modifier.fillMaxWidth(),
-                    label = { Text(if (el) "Τι συνέβη;" else "What happened?") }, minLines = 2)
+                    label = { Text(if (el) "Τι συνέβη;" else tr("What happened?")) }, minLines = 2)
                 OutlinedTextField(p.steps, { p = p.copy(steps = it.take(1600)) }, Modifier.fillMaxWidth(),
-                    label = { Text(if (el) "Τι πατήσατε πριν συμβεί;" else "What did you tap just before it happened?") }, minLines = 2)
+                    label = { Text(if (el) "Τι πατήσατε πριν συμβεί;" else tr("What did you tap just before it happened?")) }, minLines = 2)
                 OutlinedTextField(p.expected, { p = p.copy(expected = it.take(800)) }, Modifier.fillMaxWidth(),
-                    label = { Text(if (el) "Τι περιμένατε να γίνει;" else "What did you expect?") })
-                PreferenceSwitch(if (el) "Προσθήκη τεχνικών στοιχείων" else "Include technical details", p.diagnostics) { p = p.copy(diagnostics = it) }
+                    label = { Text(if (el) "Τι περιμένατε να γίνει;" else tr("What did you expect?")) })
+                PreferenceSwitch(if (el) "Προσθήκη τεχνικών στοιχείων" else tr("Include technical details"), p.diagnostics) { p = p.copy(diagnostics = it) }
                 if (p.diagnostics) Text(environment, style = fonts.bodySmall)
-                Primary(if (el) "Έλεγχος αναφοράς" else "Review report", p.ready) { state.preview = p.preview(el, environment) }
+                Primary(if (el) "Έλεγχος αναφοράς" else tr("Review report"), p.ready) { state.preview = p.preview(el, environment) }
             } else {
                 Panel { Text(text) }
                 Text(if (el) "Ελέγξτε το κείμενο για προσωπικά στοιχεία. Το αρχείο δεν είναι κρυπτογραφημένο. Επιλέξτε πού θα το αποθηκεύσετε και με ποιον θα το μοιραστείτε."
-                    else "Check for personal details. This is a plain text file. You choose where to save it and who to share it with.")
+                    else tr("Check for personal details. This is a plain text file. You choose where to save it and who to share it with."))
                 if (status.isNotEmpty()) Text(status, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-                Primary(if (el) "Αποθήκευση αναφοράς" else "Save report", !saving) {
+                Primary(if (el) "Αποθήκευση αναφοράς" else tr("Save report"), !saving) {
                     state.pending = text
                     try { export.launch("MyRightsGR-report.txt") }
                     catch (_: android.content.ActivityNotFoundException) {
                         state.pending = null
-                        status = if (el) "Δεν βρέθηκε εφαρμογή για την αποθήκευση." else "No file picker is available."
+                        status = if (el) "Δεν βρέθηκε εφαρμογή για την αποθήκευση." else tr("No file picker is available.")
                     }
                 }
-                TextButton(::close) { Text(if (el) "Διόρθωση" else "Edit") }
+                TextButton(::close) { Text(if (el) "Διόρθωση" else tr("Edit")) }
             }
         }
     }
     if (discard) AlertDialog(onDismissRequest = { discard = false },
-        title = { Text(if (el) "Να κλείσει η αναφορά;" else "Close report?") },
+        title = { Text(if (el) "Να κλείσει η αναφορά;" else tr("Close report?")) },
         text = { Text(if (el) "Θα χαθεί το πρόχειρο κείμενο. Αν αποθηκεύσατε αρχείο, θα παραμείνει στη θέση του."
-            else "Your draft will be cleared. Any file you saved will stay where you put it.") },
-        confirmButton = { TextButton({ state.clear(); dismiss() }) { Text(if (el) "Κλείσιμο" else "Close") } },
-        dismissButton = { TextButton({ discard = false }) { Text(if (el) "Πίσω" else "Back") } })
+            else tr("Your draft will be cleared. Any file you saved will stay where you put it.")) },
+        confirmButton = { TextButton({ state.clear(); dismiss() }) { Text(if (el) "Κλείσιμο" else tr("Close")) } },
+        dismissButton = { TextButton({ discard = false }) { Text(if (el) "Πίσω" else tr("Back")) } })
 }

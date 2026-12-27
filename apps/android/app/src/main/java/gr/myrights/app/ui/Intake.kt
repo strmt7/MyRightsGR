@@ -82,6 +82,20 @@ internal enum class Stage { Start, Details, Results }
 internal class Intake {
     val description = TextFieldState()
     val chat by lazy { ConversationState() }
+    // A guide opened from chat has its own answers and no private conversation text.
+    var chatGuide by mutableStateOf<Intake?>(null)
+        private set
+
+    fun openChatGuide(confirmed: Intake) {
+        val topic = confirmed.sector ?: return
+        chatGuide = Intake().apply {
+            choose(topic, !confirmed.hasQuestions())
+            answers.putAll(confirmed.answers)
+            stage = Stage.Results
+        }
+    }
+
+    fun closeChatGuide() { chatGuide = null }
     val query get() = description.text.toString()
     var stage by mutableStateOf(Stage.Start)
     var sector by mutableStateOf<Sector?>(null)
@@ -164,15 +178,45 @@ private val topicLabels = sectors.flatMap { sector ->
     listOf(sector.el, sector.en).map { GreekTextNormalizer.normalize(it) to sector }
 }.toMap()
 
+// These are search hints only. Picking a topic and confirming facts remain explicit.
+private val topicHints = mapOf(
+    "courier" to "paket pako derges postier korrier colet curier пратк куриер пакет курир posiljk kurir пошил пошиљ kargo kurye",
+    "banking" to "bank банк",
+    "labour" to "rrog pagat paga salari angajator concediat заплат уволн плата послодавац отпуштен plata maas maaş ucret",
+    "consumer" to "dyqan garanci magazin garanti дефект гаранц гаранциј неисправ prodavac bozuk kusurlu",
+    "flight" to "fluturim zbor avion полет самолет летов авион ucus ucak",
+    "energy" to "energj elektr curent ток струј struja enerji",
+    "telecom" to "internet telefon мобил интернет телефон",
+    "water" to "ujesjell водопровод водоснаб водовод",
+    "lease" to "qira chirie наем закуп кириј kiram kiraci",
+    "insurance" to "sigurim asigurar застрах осигура sigorta",
+    "health" to "spital болниц hastane",
+    "ferry" to "traget feribot ферибот трајект vapur",
+    "rail" to "tren treni trenul влак железниц возов",
+    "bus" to "autobus autobuz автобус otobus",
+    "tax" to "tatim impozit данък порез vergi",
+    "privacy" to "privatesi confidential поверител приватност gizlilik",
+    "fraud_criminal" to "mashtrim frauda измам превар dolandir"
+).mapValues { GreekTextNormalizer.normalize(it.value).split(' ') }
+
 internal fun suggestions(
-    query: String, retriever: LocalBm25Retriever, catalog: CatalogPackage, engine: RightsGraphEngine
+    query: String, retriever: LocalBm25Retriever, catalog: CatalogPackage, engine: RightsGraphEngine,
+    labels: Map<Sector, String> = emptyMap(), language: String = "el"
 ): List<Sector> {
     val matches = linkedSetOf<Sector>()
     val scores = retriever.search(query)
-    topicLabels[GreekTextNormalizer.normalize(query)]?.let { exact ->
+    val normalized = GreekTextNormalizer.normalize(query)
+    val localized = labels.entries.firstOrNull { GreekTextNormalizer.normalize(it.value) == normalized }?.key
+    (localized ?: topicLabels[normalized])?.let { exact ->
         if (catalog.procedures.any { p -> p.predicates.any {
                 it.factKey == "sector" && engine.evaluatePredicate(it, mapOf("sector" to exact.key)) == TriState.TRUE
             } }) matches.add(exact)
+    }
+    val words = normalized.replace('ı', 'i').split(' ')
+    if (language in Translations.languages) for ((topic, roots) in topicHints) {
+        if (words.any { w -> w != "paketo" && roots.any { w.startsWith(it) } }) {
+            sectors.firstOrNull { it.key == topic }?.let(matches::add)
+        }
     }
     scores.entries.sortedByDescending { it.value }.forEach { (id, score) ->
         if (score <= 0.0) return@forEach
@@ -184,30 +228,26 @@ internal fun suggestions(
 
 @Composable
 internal fun IntakeTab(
-    state: Intake, active: Boolean, catalog: CatalogPackage, engine: RightsGraphEngine,
+    home: Intake, active: Boolean, catalog: CatalogPackage, engine: RightsGraphEngine,
     retriever: LocalBm25Retriever, isGreek: Boolean, onEmergency: () -> Unit, onDirectory: () -> Unit,
     onCreateCase: (RouteMatch, String, Map<String, String>) -> Unit
 ) {
     val focus = LocalFocusManager.current
-    val chat = state.chat
+    val state = home.chatGuide ?: home
+    val chat = home.chat
     if (chat.visible && active) {
         if (chat.version != catalog.catalogVersion) {
             chat.clear()
             chat.version = catalog.catalogVersion
         }
-        ConversationPage(chat, catalog, engine, retriever, isGreek, onEmergency, { confirmed ->
-            confirmed.sector?.let {
-                state.description.clearText()
-                state.submitted = null
-                state.choose(it, !confirmed.hasQuestions())
-                state.answers.clear()
-                state.answers.putAll(confirmed.answers)
-                state.stage = Stage.Results
-            }
-        }, onDirectory)
+        ConversationPage(chat, catalog, engine, retriever, isGreek, onEmergency, home::openChatGuide, onDirectory)
     }
     val urgent = remember(state.query) { EmergencyDetector.isEmergency(state.query) }
-    val back = { focus.clearFocus(); state.back() }
+    val back = {
+        focus.clearFocus()
+        state.back()
+        if (state.stage == Stage.Start) home.closeChatGuide()
+    }
     BackHandler(enabled = active && state.stage != Stage.Start, onBack = back)
     val reduced = LocalOptions.current.reduceMotion
     AnimatedContent(state.stage, transitionSpec = {
@@ -234,13 +274,12 @@ private fun Start(
 ) {
     val focus = LocalFocusManager.current
     val options = LocalOptions.current
-    val example = stringResource(R.string.home_hint)
+    val labels = sectors.associateWith { it.localized() }
     val lang = LocalLanguage.current
     val suggested = remember(state.searching, state.submitted, catalog, lang) {
         when {
             !state.searching -> emptyList()
-            state.query.trim().equals(example, true) -> sectors.filter { it.key == "courier" }
-            else -> suggestions(state.query, retriever, catalog, engine)
+            else -> suggestions(state.query, retriever, catalog, engine, labels, lang)
         }
     }
     val ordered = remember(suggested, state.expanded, options) {
@@ -274,7 +313,7 @@ private fun Start(
                 if (urgent) {
                     Box(Modifier.clickable(role = Role.Button, onClick = emergency).semantics { liveRegion = LiveRegionMode.Assertive }) {
                         Notice(if (greek) "Αν κινδυνεύετε, καλέστε αμέσως το 112. Δείτε και τους άλλους αριθμούς βοήθειας."
-                            else "If you’re in immediate danger, call 112. See other numbers for help.", true)
+                            else tr("If you’re in immediate danger, call 112. See other numbers for help."), true)
                     }
                 }
                 if (options.showSearch || state.query.isNotEmpty()) Composer(state, greek, compact) {
@@ -301,8 +340,8 @@ private fun Start(
                     }
                 }
                 if (state.searching) Text(
-                    if (suggested.isEmpty()) (if (greek) "Δεν βρέθηκε σχετικό θέμα. Δοκιμάστε άλλες λέξεις ή διαλέξτε από τη λίστα." else "Try different words or choose a topic below.")
-                    else if (greek) "Είναι κάποιο από αυτά;" else "Is one of these what you had in mind?",
+                    if (suggested.isEmpty()) (if (greek) "Δεν βρέθηκε σχετικό θέμα. Δοκιμάστε άλλες λέξεις ή διαλέξτε από τη λίστα." else tr("Try different words or choose a topic below."))
+                    else if (greek) "Είναι κάποιο από αυτά;" else tr("Is one of these what you had in mind?"),
                     color = colors.primary, style = fonts.bodyMedium, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
             items(ordered.chunked(count), key = { row -> row.first().key }) { row ->
@@ -334,7 +373,7 @@ private fun Composer(state: Intake, greek: Boolean, compact: Boolean, submit: ()
             BasicTextField(
                 state = state.description, inputTransformation = InputTransformation.maxLengthReject(4000),
                 textStyle = fonts.bodyLarge.copy(color = colors.onSurface), lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = if (compact) 1 else 2, maxHeightInLines = 5),
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = if (greek) "Περιγραφή" else "Description" },
+                modifier = Modifier.fillMaxWidth().semantics { contentDescription = if (greek) "Περιγραφή" else tr("Description") },
                 cursorBrush = SolidColor(colors.primary), decorator = { input ->
                     Box(Modifier.fillMaxWidth().padding(3.dp)) {
                         if (state.query.isEmpty()) Text(hint, color = colors.onSurfaceVariant, style = fonts.bodyLarge)

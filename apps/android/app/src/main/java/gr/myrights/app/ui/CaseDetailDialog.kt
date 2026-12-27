@@ -48,25 +48,25 @@ import java.util.UUID
 private fun handoffProblem(code: String, greek: Boolean): String = when (code) {
     "CATALOG_EXPIRED", "REVIEW_REQUIRED" ->
         if (greek) "Για να προχωρήσετε, πρέπει πρώτα να ελεγχθούν ξανά τα στοιχεία της διαδικασίας."
-        else "The details for this procedure need to be checked before you can continue."
+        else tr("The details for this procedure need to be checked before you can continue.")
     "PREVIOUS_STATE_UNKNOWN" ->
         if (greek) "Πριν δοκιμάσετε ξανά, ελέγξτε αν ολοκληρώθηκε η προηγούμενη υποβολή."
-        else "Check whether your last submission went through before trying again."
+        else tr("Check whether your last submission went through before trying again.")
     "CASE_NOT_APPROVED", "MISSING_CONSENT", "CONSENT_HASH_MISMATCH" ->
         if (greek) "Ελέγξτε ξανά τον παραλήπτη και το κείμενο. Χρειάζεται νέα επιβεβαίωση."
-        else "Check the recipient and draft again, then confirm."
+        else tr("Check the recipient and draft again, then confirm.")
     "CATALOG_MISMATCH" ->
         if (greek) "Ελέγξτε αν η διαδικασία και ο φορέας συμφωνούν με τα στοιχεία του καταλόγου."
-        else "Check that the procedure and authority match the current directory."
+        else tr("Check that the procedure and authority match the current directory.")
     "DOMAIN_NOT_ALLOWLISTED" ->
         if (greek) "Η διεύθυνση δεν έγινε δεκτή. Ελέγξτε τον επίσημο σύνδεσμο του φορέα."
-        else "This link could not be verified. Check the authority’s official web address."
+        else tr("This link could not be verified. Check the authority’s official web address.")
     "EMAIL_NOT_ALLOWLISTED" ->
         if (greek) "Ελέγξτε το email του παραλήπτη. Συμπληρώστε μόνο μία διεύθυνση."
-        else "Check the email address. You can enter only one recipient."
+        else tr("Check the email address. You can enter only one recipient.")
     "AUTO_SUBMIT_FORBIDDEN" ->
-        if (greek) "Η εφαρμογή δεν υποβάλλει αιτήματα αυτόματα." else "This app doesn’t submit requests automatically."
-    else -> if (greek) "Αυτός ο τρόπος επικοινωνίας δεν είναι διαθέσιμος." else "This contact method is unavailable."
+        if (greek) "Η εφαρμογή δεν υποβάλλει αιτήματα αυτόματα." else tr("This app doesn’t submit requests automatically.")
+    else -> if (greek) "Αυτός ο τρόπος επικοινωνίας δεν είναι διαθέσιμος." else tr("This contact method is unavailable.")
 }
 
 @Composable
@@ -98,14 +98,14 @@ internal fun CaseDetailDialog(
         }?.value
         val base = if (template != null) {
             engine.draftFromTemplate(
-                if (isGreek) template.bodyEl else template.bodyEn,
+                if (isGreek) template.bodyEl else translatedLines(template.bodyEn),
                 mapOf(
-                    "sender_name" to (confirmed("sender_name") ?: if (isGreek) "[ΟΝΟΜΑΤΕΠΩΝΥΜΟ]" else "[FULL NAME]"),
-                    "sender_contact" to (confirmed("sender_contact") ?: if (isGreek) "[EMAIL Ή ΤΗΛΕΦΩΝΟ]" else "[EMAIL OR PHONE]"),
-                    "recipient_name" to (if (isGreek) "[ΕΠΩΝΥΜΙΑ Ή ΟΝΟΜΑ]" else "[NAME OR ORGANISATION]"),
-                    "order_ref" to (confirmed("order_ref") ?: if (isGreek) "[ΑΡΙΘΜΟΣ ΠΑΡΑΓΓΕΛΙΑΣ Ή ΑΝΑΦΟΡΑΣ]" else "[ORDER OR REFERENCE NUMBER]"),
-                    "event_date" to (confirmed("event_date")?.let(::canonicalDate)?.let { displayDate(it, isGreek) } ?: if (isGreek) "[ΗΜΕΡΟΜΗΝΙΑ]" else "[DATE]"),
-                    "desired_remedy" to (confirmed("desired_remedy") ?: if (isGreek) "[ΤΙ ΖΗΤΑΤΕ]" else "[WHAT YOU ARE ASKING FOR]"),
+                    "sender_name" to (confirmed("sender_name") ?: if (isGreek) "[ΟΝΟΜΑΤΕΠΩΝΥΜΟ]" else tr("[FULL NAME]")),
+                    "sender_contact" to (confirmed("sender_contact") ?: if (isGreek) "[EMAIL Ή ΤΗΛΕΦΩΝΟ]" else tr("[EMAIL OR PHONE]")),
+                    "recipient_name" to (if (isGreek) "[ΕΠΩΝΥΜΙΑ Ή ΟΝΟΜΑ]" else tr("[NAME OR ORGANISATION]")),
+                    "order_ref" to (confirmed("order_ref") ?: if (isGreek) "[ΑΡΙΘΜΟΣ ΠΑΡΑΓΓΕΛΙΑΣ Ή ΑΝΑΦΟΡΑΣ]" else tr("[ORDER OR REFERENCE NUMBER]")),
+                    "event_date" to (confirmed("event_date")?.let(::canonicalDate)?.let { displayDate(it, isGreek) } ?: if (isGreek) "[ΗΜΕΡΟΜΗΝΙΑ]" else tr("[DATE]")),
+                    "desired_remedy" to (confirmed("desired_remedy") ?: if (isGreek) "[ΤΙ ΖΗΤΑΤΕ]" else tr("[WHAT YOU ARE ASKING FOR]")),
                     "summary" to caseRecord.description,
                     "today" to displayDate(LocalDate.now().toString(), isGreek)
                 )
@@ -157,8 +157,8 @@ internal fun CaseDetailDialog(
                         if (redaction.active !== edit || source.id != item.originalEvidenceId) return@commit false
                     }
                     val now = Instant.now().toString()
-                    val title = if (copy) (if (isGreek) "Αποθηκεύτηκε αντίγραφο με απόκρυψη στοιχείων" else "Saved a copy with details hidden")
-                        else if (isGreek) "Προστέθηκε αποδεικτικό" else "Evidence added"
+                    val title = if (copy) (if (isGreek) "Αποθηκεύτηκε αντίγραφο με απόκρυψη στοιχείων" else tr("Saved a copy with details hidden"))
+                        else if (isGreek) "Προστέθηκε αποδεικτικό" else tr("Evidence added")
                     onUpdateCase(record.copy(
                         evidence = record.evidence + item,
                         timeline = record.timeline + TimelineEntry(UUID.randomUUID().toString(), now, title, item.displayName,
@@ -171,7 +171,7 @@ internal fun CaseDetailDialog(
                 throw cancelled
             } catch (_: Exception) {
                 Toast.makeText(context, if (isGreek) "Το αρχείο δεν αποθηκεύτηκε. Ελέγξτε τις άδειες και τον διαθέσιμο χώρο."
-                    else "Couldn’t save the file. Check permissions and free space.", Toast.LENGTH_LONG).show()
+                    else tr("Couldn’t save the file. Check permissions and free space."), Toast.LENGTH_LONG).show()
             } finally {
                 processing = false
             }
@@ -186,18 +186,18 @@ internal fun CaseDetailDialog(
         }
     }
 
-    PageDialog(if (isGreek) "Φάκελος" else "Case", isGreek, leave) {
+    PageDialog(if (isGreek) "Φάκελος" else tr("Case"), isGreek, leave) {
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Text(caseRecord.state.display(isGreek), style = fonts.labelLarge, color = colors.primary)
-            val heading = procedure?.let { if (isGreek) it.titleEl else it.titleEn } ?: caseRecord.title
+            val heading = procedure?.let { if (isGreek) it.titleEl else tr(it.titleEn) } ?: caseRecord.title
             Text(caseRecord.privateLabel.ifBlank { heading }, style = fonts.headlineMedium)
             if (caseRecord.privateLabel.isNotBlank()) Text(heading, style = fonts.titleMedium)
-            if (authority != null) Text(if (isGreek) authority.nameEl else authority.nameEn, style = fonts.bodyMedium)
+            if (authority != null) Text(if (isGreek) authority.nameEl else tr(authority.nameEn), style = fonts.bodyMedium)
             else Notice(if (isGreek) "Τα στοιχεία του φακέλου δεν συμφωνούν με τον τρέχοντα κατάλογο. Δείτε τις επιλογές σας στην Αρχική."
-                else "The details in this case don’t match the current directory. Go to Home to see your options.")
+                else tr("The details in this case don’t match the current directory. Go to Home to see your options."))
             CasePreparation(caseRecord, catalog, session, isGreek, onUpdateCase)
             if (caseRecord.description.isNotBlank() && caseRecord.savedDraft != null && caseRecord.description != caseRecord.savedDraft) Panel {
                 Text(caseRecord.description, style = fonts.bodyMedium)
@@ -208,7 +208,7 @@ internal fun CaseDetailDialog(
                     Surface(color = MaterialTheme.colorScheme.tertiaryContainer, shape = MaterialTheme.shapes.small) {
                         Text(
                             if (isGreek) "Καλό είναι να συμβουλευτείτε δικηγόρο στην Ελλάδα. Η υπόθεση μπορεί να είναι σύνθετη ή να ισχύουν αυστηρές προθεσμίες."
-                            else "Consider speaking to a lawyer in Greece. Your case may be complex or have strict deadlines.",
+                            else tr("Consider speaking to a lawyer in Greece. Your case may be complex or have strict deadlines."),
                             modifier = Modifier.padding(8.dp),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onTertiaryContainer
@@ -223,7 +223,7 @@ internal fun CaseDetailDialog(
                     itemVerticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        if (isGreek) "Αποδεικτικά (${caseRecord.evidence.size})" else "Evidence (${caseRecord.evidence.size})",
+                        if (isGreek) "Αποδεικτικά (${caseRecord.evidence.size})" else tr("Evidence ({0})", caseRecord.evidence.size),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -233,12 +233,12 @@ internal fun CaseDetailDialog(
                             evidencePicker.launch(arrayOf("image/*", "application/pdf"))
                         } catch (_: android.content.ActivityNotFoundException) {
                             Toast.makeText(context, if (isGreek) "Δεν ανοίγει η εφαρμογή διαχείρισης αρχείων."
-                                else "Your device can’t open the file browser.", Toast.LENGTH_SHORT).show()
+                                else tr("Your device can’t open the file browser."), Toast.LENGTH_SHORT).show()
                         }
                     }) {
                         Icon(if (isPro) Icons.Default.AttachFile else Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text(if (isGreek) "Προσθήκη αρχείου" else "Add file")
+                        Text(if (isGreek) "Προσθήκη αρχείου" else tr("Add file"))
                     }
                 }
                 if (caseRecord.evidence.isNotEmpty()) {
@@ -252,14 +252,14 @@ internal fun CaseDetailDialog(
                                 Column(Modifier.widthIn(min = 132.dp)) {
                                     Text(ev.displayName, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
                                     Text(
-                                        (if (ev.isRedactedCopy) (if (isGreek) "Αντίγραφο με απόκρυψη στοιχείων" else "Edited copy")
-                                            else if (isGreek) "Πρωτότυπο" else "Original") + " • SHA-256 ${ev.sha256.take(10)}…",
+                                        (if (ev.isRedactedCopy) (if (isGreek) "Αντίγραφο με απόκρυψη στοιχείων" else tr("Edited copy"))
+                                            else if (isGreek) "Πρωτότυπο" else tr("Original")) + " • SHA-256 ${ev.sha256.take(10)}…",
                                         style = MaterialTheme.typography.labelSmall
                                     )
                                 }
                                 if (ev.mimeType.startsWith("image/") && isPro && caseRecord.state != CaseState.CLOSED) {
                                     TextButton(onClick = { redaction.open(caseRecord.id, ev) }) {
-                                        Text(if (isGreek) "Απόκρυψη στοιχείων" else "Hide details")
+                                        Text(if (isGreek) "Απόκρυψη στοιχείων" else tr("Hide details"))
                                     }
                                 }
                             }
@@ -271,12 +271,12 @@ internal fun CaseDetailDialog(
             Panel {
                 CaseJournal(caseRecord, catalog, isGreek, isPro, onUpdateCase, onOpenProUpgrade)
                 if (!canHandOff) Notice(if (isGreek) "Το κείμενό σας μένει εδώ. Πριν το στείλετε, ελέγξτε πώς γίνεται η υποβολή και αν υπάρχει προθεσμία."
-                    else "Your draft stays here. Before you send it, check where it needs to go and whether there’s a deadline.")
-                if (procedure == null) Text(if (isGreek) "Ο αρχικός οδηγός δεν είναι διαθέσιμος σε αυτή την έκδοση." else "The original guide is unavailable in this version.", style = fonts.labelSmall)
+                    else tr("Your draft stays here. Before you send it, check where it needs to go and whether there’s a deadline."))
+                if (procedure == null) Text(if (isGreek) "Ο αρχικός οδηγός δεν είναι διαθέσιμος σε αυτή την έκδοση." else tr("The original guide is unavailable in this version."), style = fonts.labelSmall)
                 if (procedure != null) {
                     var sources by remember { mutableStateOf(false) }
                     TextButton({ sources = !sources }) {
-                        Text(if (isGreek) "Πηγές για τη διαδικασία" else "Sources for this procedure")
+                        Text(if (isGreek) "Πηγές για τη διαδικασία" else tr("Sources for this procedure"))
                         Icon(if (sources) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null)
                     }
                     if (sources) References(procedure, catalog, isGreek)
@@ -285,14 +285,14 @@ internal fun CaseDetailDialog(
             Panel {
                 // Draft editor
                 Text(
-                    if (isGreek) "Το προσχέδιό σας" else "Your draft",
+                    if (isGreek) "Το προσχέδιό σας" else tr("Your draft"),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
                 OutlinedTextField(
                     value = draftText,
                     onValueChange = { session.editing = it.take(100_000) },
-                    label = { Text(if (isGreek) "Τι συνέβη;" else "What happened?") },
+                    label = { Text(if (isGreek) "Τι συνέβη;" else tr("What happened?")) },
                     placeholder = { Text(draftPrompt(caseRecord.procedureId, isGreek)) },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 4,
@@ -300,7 +300,7 @@ internal fun CaseDetailDialog(
                     textStyle = MaterialTheme.typography.bodySmall
                 )
                 Text(if (isGreek) "Αν αποθηκεύσετε PDF ή ZIP, το αρχείο θα περιέχει ό,τι γράψετε εδώ."
-                    else "Anything you write here will appear in the PDF or ZIP you save.", style = fonts.bodySmall)
+                    else tr("Anything you write here will appear in the PDF or ZIP you save."), style = fonts.bodySmall)
 
                 // Copy / PDF export / Reminder actions
                 FlowRow(
@@ -315,17 +315,17 @@ internal fun CaseDetailDialog(
                                 putBoolean("android.content.extra.IS_SENSITIVE", true)
                             }
                             cb.setPrimaryClip(clip)
-                            Toast.makeText(context, if (isGreek) "Το κείμενο αντιγράφηκε." else "Draft copied.", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, if (isGreek) "Το κείμενο αντιγράφηκε." else tr("Draft copied."), Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text(if (isGreek) "Αντιγραφή" else "Copy")
+                        Text(if (isGreek) "Αντιγραφή" else tr("Copy"))
                     }
                     TextButton(onClick = {
                         if (onUpdateCase(caseRecord.copy(savedDraft = draftText, updatedAtIso = Instant.now().toString()))) {
-                            Toast.makeText(context, if (isGreek) "Το προσχέδιο αποθηκεύτηκε." else "Draft saved.", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, if (isGreek) "Το προσχέδιο αποθηκεύτηκε." else tr("Draft saved."), Toast.LENGTH_SHORT).show()
                         }
-                    }) { Text(if (isGreek) "Αποθήκευση" else "Save draft") }
+                    }) { Text(if (isGreek) "Αποθήκευση" else tr("Save draft")) }
                 }
                 if (sameVersion && procedure != null && authority != null && procedure.authorityId == authority.id) {
                     ExportControls(app.vaultStore, caseRecord, procedure, authority, draftText, isGreek, isPro, onOpenProUpgrade)
@@ -341,22 +341,22 @@ internal fun CaseDetailDialog(
                     // Explicit Handoff Consent Gate
                     val email = procedure.channel.channelType == "email_handoff"
                     Text(
-                        if (email) (if (isGreek) "Επικοινωνία με email" else "Contact by email")
-                        else if (isGreek) "Στον ιστότοπο του φορέα" else "Use the official website",
+                        if (email) (if (isGreek) "Επικοινωνία με email" else tr("Contact by email"))
+                        else if (isGreek) "Στον ιστότοπο του φορέα" else tr("Use the official website"),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(if (email) {
                         if (isGreek) "Μόλις επιβεβαιώσετε τα στοιχεία, το προσχέδιο θα ανοίξει στην εφαρμογή email. Εσείς αποφασίζετε αν θα το στείλετε."
-                        else "Once you confirm, your draft opens in your email app. You decide whether to send it."
+                        else tr("Once you confirm, your draft opens in your email app. You decide whether to send it.")
                     } else if (isGreek) "Θα ανοίξει μόνο η ιστοσελίδα. Αν χρειαστείτε το κείμενο εκεί, αντιγράψτε το πρώτα."
-                        else "Only the website will open. Copy your draft first if you need it there.", style = fonts.bodySmall)
+                        else tr("Only the website will open. Copy your draft first if you need it there."), style = fonts.bodySmall)
                     OutlinedTextField(
                         value = recipientInput,
                         onValueChange = { recipientInput = it },
                         label = { Text(if (email) {
-                            if (isGreek) "Email παραλήπτη" else "Recipient email"
-                        } else if (isGreek) "Επίσημος ιστότοπος" else "Official website") },
+                            if (isGreek) "Email παραλήπτη" else tr("Recipient email")
+                        } else if (isGreek) "Επίσημος ιστότοπος" else tr("Official website")) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true
                     )
@@ -366,7 +366,7 @@ internal fun CaseDetailDialog(
                         enabled = canHandOff && recipientInput.isNotBlank() && !caseRecord.awaitingReconciliation &&
                             caseRecord.state in setOf(CaseState.DRAFT, CaseState.READY, CaseState.FAILED, CaseState.APPROVED)
                     ) {
-                        Text(if (isGreek) "Έλεγχος στοιχείων" else "Review details")
+                        Text(if (isGreek) "Έλεγχος στοιχείων" else tr("Review details"))
                     }
                 }
 
@@ -374,7 +374,7 @@ internal fun CaseDetailDialog(
                     Surface(color = MaterialTheme.colorScheme.errorContainer, shape = MaterialTheme.shapes.small) {
                         Text(
                             if (isGreek) "Η υποβολή δεν έχει επιβεβαιωθεί. Ελέγξτε αν ολοκληρώθηκε πριν δοκιμάσετε ξανά, για να μην υποβάλετε το ίδιο αίτημα δύο φορές."
-                            else "Submission hasn’t been confirmed. Check whether it went through before trying again to avoid sending it twice.",
+                            else tr("Submission hasn’t been confirmed. Check whether it went through before trying again to avoid sending it twice."),
                             modifier = Modifier.padding(8.dp),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.error
@@ -386,17 +386,17 @@ internal fun CaseDetailDialog(
                     // Protocol number / manual reconciliation
                     HorizontalDivider()
                     Text(
-                        if (isGreek) "Ολοκληρώθηκε η υποβολή;" else "Did your submission go through?",
+                        if (isGreek) "Ολοκληρώθηκε η υποβολή;" else tr("Did your submission go through?"),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )
                     OutlinedTextField(
                         value = protocolInput,
                         onValueChange = { protocolInput = it },
-                        label = { Text(if (isGreek) "Αριθμός πρωτοκόλλου ή αναφοράς" else "Reference or receipt number") },
+                        label = { Text(if (isGreek) "Αριθμός πρωτοκόλλου ή αναφοράς" else tr("Reference or receipt number")) },
                         supportingText = {
                             Text(if (isGreek) "Χρειάζεται μόνο αν θέλετε να επιβεβαιώσετε την υποβολή."
-                                else "You only need this number to confirm a successful submission.")
+                                else tr("You only need this number to confirm a successful submission."))
                         },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true
@@ -409,7 +409,7 @@ internal fun CaseDetailDialog(
                                     timeline = caseRecord.timeline + TimelineEntry(
                                         id = UUID.randomUUID().toString(),
                                         timestampIso = Instant.now().toString(),
-                                        title = if (isGreek) "Επιβεβαιώσατε την υποβολή" else "You confirmed the submission",
+                                        title = if (isGreek) "Επιβεβαιώσατε την υποβολή" else tr("You confirmed the submission"),
                                         note = protocolInput,
                                         provenance = "reference_entered"
                                     ),
@@ -418,27 +418,27 @@ internal fun CaseDetailDialog(
                                 if (onUpdateCase(updated)) protocolInput = ""
                             },
                             enabled = protocolInput.isNotBlank()
-                        ) { Text(if (isGreek) "Ναι, ολοκληρώθηκε" else "Yes, I submitted it") }
+                        ) { Text(if (isGreek) "Ναι, ολοκληρώθηκε" else tr("Yes, I submitted it")) }
 
                         OutlinedButton(onClick = {
                             val updated = caseRecord.reconcile(CaseState.UNKNOWN).copy(
                                 updatedAtIso = Instant.now().toString()
                             )
                             if (onUpdateCase(updated)) consentChecked = false
-                        }) { Text(if (isGreek) "Δεν ξέρω ακόμη" else "I’m not sure yet") }
+                        }) { Text(if (isGreek) "Δεν ξέρω ακόμη" else tr("I’m not sure yet")) }
                     }
                     TextButton(onClick = {
                         if (onUpdateCase(caseRecord.reconcile(CaseState.FAILED).copy(updatedAtIso = Instant.now().toString()))) {
                             consentChecked = false
                         }
-                    }) { Text(if (isGreek) "Έλεγξα και δεν υποβλήθηκε" else "I checked and it didn’t go through") }
+                    }) { Text(if (isGreek) "Έλεγξα και δεν υποβλήθηκε" else tr("I checked and it didn’t go through")) }
                 }
 
             }
             Panel {
                 if (caseRecord.state.canTransitionTo(CaseState.CLOSED) && !caseRecord.awaitingReconciliation) {
                     OutlinedButton(onClick = { confirmClose = true }, modifier = Modifier.fillMaxWidth()) {
-                        Text(if (isGreek) "Κλείσιμο φακέλου" else "Close case")
+                        Text(if (isGreek) "Κλείσιμο φακέλου" else tr("Close case"))
                     }
                 }
                 TextButton(
@@ -447,7 +447,7 @@ internal fun CaseDetailDialog(
                 ) {
                     Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text(if (isGreek) "Οριστική διαγραφή φακέλου" else "Permanently delete case")
+                    Text(if (isGreek) "Οριστική διαγραφή φακέλου" else tr("Permanently delete case"))
                 }
             }
         }
@@ -455,19 +455,19 @@ internal fun CaseDetailDialog(
 
     if (confirmLeave) AlertDialog(
         onDismissRequest = { confirmLeave = false },
-        title = { Text(if (isGreek) "Να αποθηκευτούν οι αλλαγές σας;" else "Save your changes?") },
+        title = { Text(if (isGreek) "Να αποθηκευτούν οι αλλαγές σας;" else tr("Save your changes?")) },
         confirmButton = {
             TextButton(onClick = {
                 if (onUpdateCase(caseRecord.copy(savedDraft = draftText, updatedAtIso = Instant.now().toString()))) onDismiss()
-            }) { Text(if (isGreek) "Αποθήκευση" else "Save") }
+            }) { Text(if (isGreek) "Αποθήκευση" else tr("Save")) }
         },
-        dismissButton = { TextButton(onDismiss) { Text(if (isGreek) "Έξοδος χωρίς αποθήκευση" else "Leave without saving") } }
+        dismissButton = { TextButton(onDismiss) { Text(if (isGreek) "Έξοδος χωρίς αποθήκευση" else tr("Leave without saving")) } }
     )
     if (confirmClose) AlertDialog(
         onDismissRequest = { confirmClose = false },
-        title = { Text(if (isGreek) "Να κλείσει ο φάκελος;" else "Close this case?") },
+        title = { Text(if (isGreek) "Να κλείσει ο φάκελος;" else tr("Close this case?")) },
         text = { Text(if (isGreek) "Το προσχέδιο θα αποθηκευτεί και οι υπενθυμίσεις θα σταματήσουν. Δεν θα μπορείτε να επαναφέρετε τον φάκελο στους ενεργούς."
-            else "Your draft will be saved and reminders will stop. You won’t be able to make this case active again.",
+            else tr("Your draft will be saved and reminders will stop. You won’t be able to make this case active again."),
             modifier = Modifier.verticalScroll(rememberScrollState())) },
         confirmButton = {
             TextButton(onClick = {
@@ -477,15 +477,15 @@ internal fun CaseDetailDialog(
                     DeadlineReminderWorker.cancel(context, caseRecord.id)
                     onDismiss()
                 }
-            }) { Text(if (isGreek) "Κλείσιμο" else "Close case") }
+            }) { Text(if (isGreek) "Κλείσιμο" else tr("Close case")) }
         },
-        dismissButton = { TextButton({ confirmClose = false }) { Text(if (isGreek) "Άκυρο" else "Cancel") } }
+        dismissButton = { TextButton({ confirmClose = false }) { Text(if (isGreek) "Άκυρο" else tr("Cancel")) } }
     )
     if (confirmDelete) AlertDialog(
         onDismissRequest = { confirmDelete = false },
-        title = { Text(if (isGreek) "Να διαγραφούν οριστικά ο φάκελος και τα αποδεικτικά του;" else "Permanently delete this case and its evidence?") },
-        confirmButton = { TextButton(onClick = { onDeleteCase(caseRecord.id) }) { Text(if (isGreek) "Διαγραφή" else "Delete") } },
-        dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(if (isGreek) "Άκυρο" else "Cancel") } }
+        title = { Text(if (isGreek) "Να διαγραφούν οριστικά ο φάκελος και τα αποδεικτικά του;" else tr("Permanently delete this case and its evidence?")) },
+        confirmButton = { TextButton(onClick = { onDeleteCase(caseRecord.id) }) { Text(if (isGreek) "Διαγραφή" else tr("Delete")) } },
+        dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(if (isGreek) "Άκυρο" else tr("Cancel")) } }
     )
 
     // Explicit SHA-256 Consent Preview Dialog
@@ -497,7 +497,7 @@ internal fun CaseDetailDialog(
         var blocked by remember(previewHash) { mutableStateOf<String?>(null) }
         AlertDialog(
             onDismissRequest = { showConsentPreview = false },
-            title = { Text(if (isGreek) "Επιβεβαίωση στοιχείων" else "Confirm details") },
+            title = { Text(if (isGreek) "Επιβεβαίωση στοιχείων" else tr("Confirm details")) },
             text = {
                 val scroll = rememberScrollState()
                 LaunchedEffect(blocked) {
@@ -505,22 +505,22 @@ internal fun CaseDetailDialog(
                 }
                 Column(Modifier.verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     val destination = if (email) {
-                        if (isGreek) "Email παραλήπτη" else "Recipient email"
-                    } else if (isGreek) "Ιστότοπος" else "Website"
+                        if (isGreek) "Email παραλήπτη" else tr("Recipient email")
+                    } else if (isGreek) "Ιστότοπος" else tr("Website")
                     Text("$destination · $recipientInput", style = fonts.bodySmall, fontWeight = FontWeight.Bold)
                     if (email) {
-                        Text((if (isGreek) "Θέμα · " else "Subject · ") + caseRecord.title, style = fonts.bodySmall)
+                        Text((if (isGreek) "Θέμα · " else tr("Subject · ")) + caseRecord.title, style = fonts.bodySmall)
                     } else {
                         Text(if (isGreek) "Το κείμενό σας δεν θα σταλεί στον ιστότοπο."
-                            else "Your draft won’t be sent to the website.", style = fonts.bodySmall)
+                            else tr("Your draft won’t be sent to the website."), style = fonts.bodySmall)
                     }
-                    Text(if (isGreek) "Δεν θα επισυναφθούν αρχεία." else "No files will be attached.")
+                    Text(if (isGreek) "Δεν θα επισυναφθούν αρχεία." else tr("No files will be attached."))
                     Text(draftText, style = MaterialTheme.typography.bodySmall)
-                    Text((if (isGreek) "Αποτύπωμα κειμένου και παραλήπτη" else "Draft and recipient fingerprint") + " · SHA-256 ${previewHash.take(20)}…",
+                    Text((if (isGreek) "Αποτύπωμα κειμένου και παραλήπτη" else tr("Draft and recipient fingerprint")) + " · SHA-256 ${previewHash.take(20)}…",
                         style = fonts.labelSmall)
                     Text(
                         if (isGreek) "Η υποβολή δεν γίνεται αυτόματα. Όταν τελειώσετε, επιστρέψτε στον φάκελο και σημειώστε αν ολοκληρώθηκε."
-                        else "Opening another app doesn’t submit your request. Come back here to record whether it went through.",
+                        else tr("Opening another app doesn’t submit your request. Come back here to record whether it went through."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error
                     )
@@ -531,9 +531,9 @@ internal fun CaseDetailDialog(
                         Text(
                             if (email) {
                                 if (isGreek) "Έλεγξα τον παραλήπτη και το κείμενο. Συμφωνώ να ανοίξει η εφαρμογή email."
-                                else "I’ve checked the recipient and draft. I agree to open my email app."
+                                else tr("I’ve checked the recipient and draft. I agree to open my email app.")
                             } else if (isGreek) "Έλεγξα τη διεύθυνση και το κείμενο. Συμφωνώ να ανοίξει ο ιστότοπος."
-                                else "I’ve checked the address and draft. I agree to open the website.",
+                                else tr("I’ve checked the address and draft. I agree to open the website."),
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
@@ -596,7 +596,7 @@ internal fun CaseDetailDialog(
                                         submissions = caseRecord.submissions + sub.copy(state = CaseState.FAILED),
                                         savedDraft = draftText, updatedAtIso = Instant.now().toString())
                                     if (onUpdateCase(failed)) Toast.makeText(context,
-                                        if (isGreek) "Δεν άνοιξε η εφαρμογή." else "Couldn’t open the app.", Toast.LENGTH_SHORT).show()
+                                        if (isGreek) "Δεν άνοιξε η εφαρμογή." else tr("Couldn’t open the app."), Toast.LENGTH_SHORT).show()
                                 }
                                 showConsentPreview = false
                             }
@@ -605,12 +605,12 @@ internal fun CaseDetailDialog(
                     }
                 ) {
                     Text(if (email) {
-                        if (isGreek) "Άνοιγμα εφαρμογής email" else "Open email app"
-                    } else if (isGreek) "Άνοιγμα ιστοτόπου" else "Open website")
+                        if (isGreek) "Άνοιγμα εφαρμογής email" else tr("Open email app")
+                    } else if (isGreek) "Άνοιγμα ιστοτόπου" else tr("Open website"))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showConsentPreview = false }) { Text(if (isGreek) "Άκυρο" else "Cancel") }
+                TextButton(onClick = { showConsentPreview = false }) { Text(if (isGreek) "Άκυρο" else tr("Cancel")) }
             }
         )
     }
@@ -635,12 +635,12 @@ internal fun CaseDetailDialog(
         val bmp = decoded?.getOrNull()
         if (decoded == null) {
             AlertDialog(onDismissRequest = { redaction.clear(edit) }, text = { LinearProgressIndicator(Modifier.fillMaxWidth()) },
-                confirmButton = { TextButton({ redaction.clear(edit) }) { Text(if (isGreek) "Άκυρο" else "Cancel") } })
+                confirmButton = { TextButton({ redaction.clear(edit) }) { Text(if (isGreek) "Άκυρο" else tr("Cancel")) } })
         }
         if (decoded?.isFailure == true) LaunchedEffect(target.id) {
             redaction.clear(edit)
             Toast.makeText(context, if (isGreek) "Η εικόνα δεν ανοίγει ή ξεπερνά τα 12 MP."
-                else "The image couldn’t be opened or is larger than 12 MP.", Toast.LENGTH_LONG).show()
+                else tr("The image couldn’t be opened or is larger than 12 MP."), Toast.LENGTH_LONG).show()
         }
         if (bmp != null) {
             // The background encoder keeps the bitmap alive even if rotation disposes the UI.
@@ -657,7 +657,7 @@ internal fun CaseDetailDialog(
     }
     if (processing) AlertDialog(
         onDismissRequest = {},
-        title = { Text(if (isGreek) "Αποθήκευση αρχείου…" else "Saving file…") },
+        title = { Text(if (isGreek) "Αποθήκευση αρχείου…" else tr("Saving file…")) },
         text = { LinearProgressIndicator(Modifier.fillMaxWidth()) },
         confirmButton = {}
     )
@@ -666,25 +666,25 @@ internal fun CaseDetailDialog(
 fun openVerifiedUrl(context: Context, url: String, authority: AuthorityRecord) {
     val greek = context.resources.configuration.locales[0]?.language == "el"
     if (!DomainAllowlistValidator.isAllowedUrl(url, authority)) {
-        Toast.makeText(context, if (greek) "Ο σύνδεσμος δεν επαληθεύτηκε και δεν άνοιξε." else "Couldn’t verify this link. It wasn’t opened.", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, if (greek) "Ο σύνδεσμος δεν επαληθεύτηκε και δεν άνοιξε." else tr("Couldn’t verify this link. It wasn’t opened."), Toast.LENGTH_LONG).show()
         return
     }
     runCatching {
         context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
     }.onFailure {
-        Toast.makeText(context, if (greek) "Ο ιστότοπος δεν άνοιξε." else "Couldn’t open the website.", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, if (greek) "Ο ιστότοπος δεν άνοιξε." else tr("Couldn’t open the website."), Toast.LENGTH_SHORT).show()
     }
 }
 
 internal fun draftPrompt(id: String, greek: Boolean): String {
     val prompts = when {
-        "courier" in id -> "Πότε περιμένατε το δέμα; Τι σας είπε η εταιρεία;" to "When was the parcel due? What did the courier tell you?"
-        "flight" in id || "eu261" in id -> "Ποια πτήση είχατε κλείσει; Τι άλλαξε στο ταξίδι σας;" to "Which flight did you book? How did your journey change?"
-        "bank" in id || "hobis" in id -> "Ποια συναλλαγή ή χρέωση σας απασχολεί; Τι απάντησε η τράπεζα;" to "Which transaction or charge are you asking about? What did the bank say?"
-        "telecom" in id || "energy" in id -> "Από πότε υπάρχει το πρόβλημα; Τι έχετε ζητήσει από τον πάροχο;" to "When did this start? What have you asked your provider to do?"
-        "consumer" in id -> "Τι αγοράσατε; Τι πήγε στραβά και τι θα θέλατε να κάνει ο πωλητής;" to "What did you buy? What went wrong and how could the seller put it right?"
-        "lease" in id -> "Τι συμφωνήσατε για το σπίτι; Τι συνέβη στη συνέχεια;" to "What did you agree about the property? What happened next?"
-        else -> "Πότε ξεκίνησε το πρόβλημα; Τι έχετε δοκιμάσει μέχρι τώρα;" to "When did this start? What have you tried so far?"
+        "courier" in id -> "Πότε περιμένατε το δέμα; Τι σας είπε η εταιρεία;" to tr("When was the parcel due? What did the courier tell you?")
+        "flight" in id || "eu261" in id -> "Ποια πτήση είχατε κλείσει; Τι άλλαξε στο ταξίδι σας;" to tr("Which flight did you book? How did your journey change?")
+        "bank" in id || "hobis" in id -> "Ποια συναλλαγή ή χρέωση σας απασχολεί; Τι απάντησε η τράπεζα;" to tr("Which transaction or charge are you asking about? What did the bank say?")
+        "telecom" in id || "energy" in id -> "Από πότε υπάρχει το πρόβλημα; Τι έχετε ζητήσει από τον πάροχο;" to tr("When did this start? What have you asked your provider to do?")
+        "consumer" in id -> "Τι αγοράσατε; Τι πήγε στραβά και τι θα θέλατε να κάνει ο πωλητής;" to tr("What did you buy? What went wrong and how could the seller put it right?")
+        "lease" in id -> "Τι συμφωνήσατε για το σπίτι; Τι συνέβη στη συνέχεια;" to tr("What did you agree about the property? What happened next?")
+        else -> "Πότε ξεκίνησε το πρόβλημα; Τι έχετε δοκιμάσει μέχρι τώρα;" to tr("When did this start? What have you tried so far?")
     }
     return if (greek) prompts.first else prompts.second
 }
