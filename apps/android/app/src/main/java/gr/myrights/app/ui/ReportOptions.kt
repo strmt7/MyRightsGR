@@ -42,7 +42,7 @@ internal class ReportDiagnostics {
 }
 
 @Composable
-internal fun ReportOptionsButton(modifier: Modifier = Modifier.fillMaxWidth()) {
+internal fun ReportOptionsButton(modifier: Modifier = Modifier) {
     val app = LocalContext.current.applicationContext as MyRightsApplication
     val data = app.diagnostics
     var open by remember { mutableStateOf(false) }

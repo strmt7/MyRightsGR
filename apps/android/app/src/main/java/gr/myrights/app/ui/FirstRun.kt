@@ -55,7 +55,7 @@ internal fun Welcome(greek: Boolean, accept: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
             ) {
                 TextButton({ privacy = true }) { Text(stringResource(R.string.privacy_title)) }
-                ReportOptionsButton(Modifier)
+                ReportOptionsButton()
             }
         }
         Box(Modifier.padding(vertical = 14.dp)) { Primary(stringResource(R.string.accept_intro), onClick = accept) }

@@ -1,6 +1,8 @@
 """Exercise release checks with synthetic manifests and Android Gradle Plugin metadata."""
 from datetime import date, datetime, timezone
 import hashlib
+import io
+import zipfile
 import unittest
 from xml.etree import ElementTree as ET
 
@@ -28,6 +30,23 @@ def manifest(permissions):
 
 
 class ReleaseBundleTest(unittest.TestCase):
+    def test_play_crash_mapping(self):
+        def check_map(data):
+            with zipfile.ZipFile(io.BytesIO(), "w") as archive:
+                if data is not None:
+                    archive.writestr(check.PLAY_MAPPING, data)
+                check.verify_play_mapping(archive)
+
+        body = b"example.Screen -> a:\n" * 14000
+        prefix = b"# compiler: R8\n# pg_map_hash: SHA-256 "
+        header = prefix + hashlib.sha256(body).hexdigest().encode() + b"\n"
+        check_map(header + body)
+        for invalid in (None, b"", body, header + body[:-1], header + body + b"x",
+                        b"# compiler: R8\n" + body,
+                        prefix + hashlib.sha256(b"").hexdigest().encode() + b"\n"):
+            with self.assertRaises(SystemExit):
+                check_map(invalid)
+
     def test_only_one_matching_checkout(self):
         for size in (40, 64):
             revision = b"a" * size

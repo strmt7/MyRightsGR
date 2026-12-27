@@ -277,7 +277,7 @@ internal fun SettingsTab(
         }
         OutlinedButton({ privacy = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.privacy_title)) }
         OutlinedButton({ report = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.report_problem)) }
-        ReportOptionsButton()
+        ReportOptionsButton(Modifier.fillMaxWidth())
         Personalization(isGreek) { tiles = true }
         Panel {
             Text(if (isGreek) "Αντίγραφα ασφαλείας" else tr("Backups"), style = fonts.titleMedium)

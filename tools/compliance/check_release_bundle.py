@@ -89,6 +89,32 @@ def verify_notices(bundle, records: dict, prefix: str = "base/assets/notices/") 
     return {"notices/" + path for path in names}
 
 
+PLAY_MAPPING = "BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map"
+
+
+def verify_play_mapping(bundle: zipfile.ZipFile) -> None:
+    """Check the R8 mapping format produced by the pinned Android Gradle plugin."""
+    require(PLAY_MAPPING in bundle.namelist(), "Missing Google Play crash mapping")
+    with bundle.open(PLAY_MAPPING) as stream:
+        require(stream.readline(256).strip() == b"# compiler: R8", "Expected an R8 mapping")
+        # R8 hashes the body following the hash line. Stream it rather than
+        # materializing tens of megabytes of internal symbols in CI.
+        for _ in range(32):
+            line = stream.readline(4096)
+            if not line.startswith(b"# "):
+                break
+            match = re.fullmatch(rb"# pg_map_hash: SHA-256 ([0-9a-f]{64})", line.strip())
+            if match:
+                first = stream.read(256 * 1024)
+                require(bool(first), "Empty R8 mapping")
+                digest = hashlib.sha256(first)
+                while chunk := stream.read(256 * 1024):
+                    digest.update(chunk)
+                require(digest.hexdigest().encode() == match[1], "Play crash mapping hash mismatch")
+                return
+    raise SystemExit("Missing R8 mapping hash. Check the build tools and mapping format.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundletool", required=True, type=Path, help="Local verified bundletool JAR")
@@ -112,6 +138,7 @@ def main() -> None:
         require(len(names) == len(set(names)), "Duplicate bundle entries")
         require([name for name in names if name.endswith("/manifest/AndroidManifest.xml")] ==
                 ["base/manifest/AndroidManifest.xml"], "Review every module before accepting a multi-module app")
+        verify_play_mapping(bundle)
         verify_revision(bundle.read("base/root/META-INF/version-control-info.textproto"), head)
         expected = {p.relative_to(APP / "src/main/assets").as_posix()
                     for p in (APP / "src/main/assets").rglob("*") if p.is_file()}
