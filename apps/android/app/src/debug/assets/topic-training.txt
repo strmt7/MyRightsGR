@@ -1,26 +1,78 @@
-consumer|ελαττωματική συσκευή στο κατάστημα|επιστροφή χρημάτων για αγορά|εγγύηση προϊόντος|agora elattomatikou proiontos|epistrofi xrimaton sto magazi|eggysi syskevis|refund for faulty goods|return a purchase to the store|defective product under warranty
-courier|χάθηκε το δέμα|ο κούριερ δεν παρέδωσε|καθυστέρηση στην παράδοση πακέτου|xathike to dema|kourier argise|paradosi paketou|missing parcel|delayed courier delivery|damaged package in transit
-telecom|πέφτει η γραμμή του ίντερνετ|φορητότητα κινητού|συμβόλαιο σταθερής τηλεφωνίας|grammi internet|logariasmos kinitou|statheri tilefonia|mobile phone contract|internet line outage|slow broadband service
-energy|διακοπή ηλεκτρικού ρεύματος|πάροχος ενέργειας|μετρητής φυσικού αερίου|logariasmos revmatos|paroxos ilektrikou|fysiko aerio|gas bill|electricity supply disconnected|energy provider meter
-banking|ανάληψη με κάρτα|η τράπεζα χρεώνει προμήθεια|αμφισβήτηση συναλλαγής|h trapeza xreose karta|analipsi metriton|promitheia emvasmatos|credit card transaction|bank transfer|ATM withdrawal fee
-labour|εργοδότης και απόλυση|απλήρωτες υπερωρίες|μισθός κάτω από το νόμιμο|apolysi apo ergodoti|aplirotos misthos|yperories sti douleia|unpaid wages|employer dismissed worker|overtime at work
-water|ύδρευση και αποχέτευση|διαρροή μετρητή νερού|λογαριασμός ΕΥΔΑΠ|diakopi nerou|eydap ydreysi|diarroi sto roloi|water supply cut off|water meter leak|sewerage bill
-privacy|διαγραφή δεδομένων|προσωπικές πληροφορίες|παραβίαση προσωπικού απορρήτου|prosopika dedomena|diagrafi stoixeion|aporrito kai gdpr|personal information leak|privacy rights|delete stored data
-insurance|ασφαλιστική εταιρεία|εξαιρέσεις ασφαλιστηρίου|ιδιωτική ασφάλιση ζημιάς|apozimiosi asfalistikis|oroi asfalistiriou|idiotiki asfalisi|insurance policy exclusions|insurer refuses cover|private insurance claim
-flight|ακύρωση πτήσης|η αεροπορική καθυστερεί|χαμένη βαλίτσα στο αεροδρόμιο|kathysterisi ptisis|aeroporiki etairia|xameni valitsa sto aerodromio|delayed flight|airline lost my luggage|denied boarding at airport
-public_admin|καθυστέρηση δημόσιας υπηρεσίας|πιστοποιητικό από τον δήμο|αίτηση σε ΚΕΠ|dimosia ypiresia|pistopoiitiko sto kep|aitisi ston dimo|government office|municipality certificate|public administration delay
-tax|φορολογική δήλωση|οφειλή στην ΑΑΔΕ|φόρος εισοδήματος και ΕΝΦΙΑ|foros eisodimatos|aade kai enfia|forologiki dilosi sto taxisnet|tax assessment|income tax return|tax office dispute
-social_security|εισφορές στον ΕΦΚΑ|λάθος στα ένσημα|καθυστέρηση σύνταξης|eisfores efka|ensima ika|aitisi syntaxis|social security contributions|pension delay|e-EFKA employment history
-food_health|αλλοιωμένα τρόφιμα|δηλητηρίαση από φαγητό|έλεγχος υγιεινής εστιατορίου|ligmena trofima|dilitiriasi apo fagito|estiatorio kai efet|food safety inspection|spoiled meat at restaurant|illness from contaminated food
-property_environment|καταγγελία στην πολεοδομία|αυθαίρετο κτίσμα|οικοδομική άδεια|poleodomia kai oikodomi|adeia domisis|afthaireto ktisma|illegal construction|planning permission|unauthorized building works
-fraud_criminal|ηλεκτρονική απάτη|ψεύτικος σύνδεσμος|εξαπάτηση μέσω διαδικτύου|ilektroniki apati|pseftiko minima|diadiktyaki exapatisi|online scam|fake payment website|phishing link
-ferry|καθυστέρηση πλοίου|ακτοπλοϊκό εισιτήριο|απαγορευτικό στο λιμάνι|ploio gia nisi|eisitirio karaviou|aktoploiko dromologio|cancelled ferry trip|ship to an island|sailing delay
-rail|καθυστέρηση τρένου|σιδηροδρομικό εισιτήριο|δρομολόγιο προαστιακού|kathysterisi trenou|proastiakos den perase|sidirodromikos stathmos|train cancellation|rail ticket|railway station delay
-bus|στάση λεωφορείου|εισιτήρια ΚΤΕΛ|αστικές συγκοινωνίες|leoforeio argise|eisitirio ktel|astiki sygkoinonia|bus route|coach ticket|missed bus connection
-tour|πακέτο διακοπών|οργανωμένο ταξίδι|ακύρωση εκδρομής από πρακτορείο|paketo diakopon|organomeno taxidi|ekdromi me praktoreio|holiday package refund|travel agency booking|guided tour cancellation
-lease|αύξηση ενοικίου|σπίτι με μισθωτήριο|ιδιοκτήτης και ενοικιαστής|plirono enoikio|idioktitis spitiou|misthotirio akinitou|rent increase|landlord repair obligation|tenancy deposit
-health|δημόσιο νοσοκομείο|πρόσβαση σε ιατρικό φάκελο|δικαιώματα ασθενών|giatros sto nosokomeio|iatrikos fakelos|dikaiomata astheni|hospital complaint|patient treatment|medical records request
-terms|καταχρηστικοί όροι σύμβασης|μονομερής αλλαγή όρων|ρήτρα συμβολαίου|kataxristikos oros|ritres symvasis|allagi oron|unfair terms|contract condition|one sided clause
-geo|γεωγραφικός αποκλεισμός αγοραστή|διασυνοριακή αγορά|ευρωπαϊκό κατάστημα εκτός Ελλάδας|geografikos apokleismos|agora apo evropi|europaiko katastima|geo blocking in Europe|cross border shopping|EU merchant rejects foreign buyers
-debt|ενοχλήσεις από εισπρακτική|κλήσεις για ληξιπρόθεσμες οφειλές|τηλεφωνήματα για χρέη|eispraktiki kalei|kliseis gia ofeiles|tilefonima gia xreos|debt recovery phone calls|collection agency harassment|collector called about arrears
-bank_supervision|τραπεζική εποπτεία|εποπτικός έλεγχος τράπεζας|πιστωτικά ιδρύματα και ΤτΕ|trapeziki epopteia|elegxos trapezon|epoptikos elegxos|banking regulation|bank supervision authority|financial oversight
+consumer|el|ελαττωματική συσκευή στο κατάστημα|επιστροφή χρημάτων για αγορά|εγγύηση προϊόντος
+consumer|el-Latn|agora elattomatikou proiontos|epistrofi xrimaton sto magazi|eggysi syskevis
+consumer|en|refund for faulty goods|return a purchase to the store|defective product under warranty
+courier|el|χάθηκε το δέμα|ο κούριερ δεν παρέδωσε|καθυστέρηση στην παράδοση πακέτου
+courier|el-Latn|xathike to dema|kourier argise|paradosi paketou
+courier|en|missing parcel|delayed courier delivery|damaged package in transit
+telecom|el|πέφτει η γραμμή του ίντερνετ|φορητότητα κινητού|συμβόλαιο σταθερής τηλεφωνίας
+telecom|el-Latn|grammi internet|logariasmos kinitou|statheri tilefonia
+telecom|en|mobile phone contract|internet line outage|slow broadband service
+energy|el|διακοπή ηλεκτρικού ρεύματος|πάροχος ενέργειας|μετρητής φυσικού αερίου
+energy|el-Latn|logariasmos revmatos|paroxos ilektrikou|fysiko aerio
+energy|en|gas bill|electricity supply disconnected|energy provider meter
+banking|el|ανάληψη με κάρτα|η τράπεζα χρεώνει προμήθεια|αμφισβήτηση συναλλαγής
+banking|el-Latn|h trapeza xreose karta|analipsi metriton|promitheia emvasmatos
+banking|en|credit card transaction|bank transfer|ATM withdrawal fee
+labour|el|εργοδότης και απόλυση|απλήρωτες υπερωρίες|μισθός κάτω από το νόμιμο
+labour|el-Latn|apolysi apo ergodoti|aplirotos misthos|yperories sti douleia
+labour|en|unpaid wages|employer dismissed worker|overtime at work
+water|el|ύδρευση και αποχέτευση|διαρροή μετρητή νερού|λογαριασμός ΕΥΔΑΠ
+water|el-Latn|diakopi nerou|eydap ydreysi|diarroi sto roloi
+water|en|water supply cut off|water meter leak|sewerage bill
+privacy|el|διαγραφή δεδομένων|προσωπικές πληροφορίες|παραβίαση προσωπικού απορρήτου
+privacy|el-Latn|prosopika dedomena|diagrafi stoixeion|aporrito kai gdpr
+privacy|en|personal information leak|privacy rights|delete stored data
+insurance|el|ασφαλιστική εταιρεία|εξαιρέσεις ασφαλιστηρίου|ιδιωτική ασφάλιση ζημιάς
+insurance|el-Latn|apozimiosi asfalistikis|oroi asfalistiriou|idiotiki asfalisi
+insurance|en|insurance policy exclusions|insurer refuses cover|private insurance claim
+flight|el|ακύρωση πτήσης|η αεροπορική καθυστερεί|χαμένη βαλίτσα στο αεροδρόμιο
+flight|el-Latn|kathysterisi ptisis|aeroporiki etairia|xameni valitsa sto aerodromio
+flight|en|delayed flight|airline lost my luggage|denied boarding at airport
+public_admin|el|καθυστέρηση δημόσιας υπηρεσίας|πιστοποιητικό από τον δήμο|αίτηση σε ΚΕΠ
+public_admin|el-Latn|dimosia ypiresia|pistopoiitiko sto kep|aitisi ston dimo
+public_admin|en|government office|municipality certificate|public administration delay
+tax|el|φορολογική δήλωση|οφειλή στην ΑΑΔΕ|φόρος εισοδήματος και ΕΝΦΙΑ
+tax|el-Latn|foros eisodimatos|aade kai enfia|forologiki dilosi sto taxisnet
+tax|en|tax assessment|income tax return|tax office dispute
+social_security|el|εισφορές στον ΕΦΚΑ|λάθος στα ένσημα|καθυστέρηση σύνταξης
+social_security|el-Latn|eisfores efka|ensima ika|aitisi syntaxis
+social_security|en|social security contributions|pension delay|e-EFKA employment history
+food_health|el|αλλοιωμένα τρόφιμα|δηλητηρίαση από φαγητό|έλεγχος υγιεινής εστιατορίου
+food_health|el-Latn|ligmena trofima|dilitiriasi apo fagito|estiatorio kai efet
+food_health|en|food safety inspection|spoiled meat at restaurant|illness from contaminated food
+property_environment|el|καταγγελία στην πολεοδομία|αυθαίρετο κτίσμα|οικοδομική άδεια
+property_environment|el-Latn|poleodomia kai oikodomi|adeia domisis|afthaireto ktisma
+property_environment|en|illegal construction|planning permission|unauthorized building works
+fraud_criminal|el|ηλεκτρονική απάτη|ψεύτικος σύνδεσμος|εξαπάτηση μέσω διαδικτύου
+fraud_criminal|el-Latn|ilektroniki apati|pseftiko minima|diadiktyaki exapatisi
+fraud_criminal|en|online scam|fake payment website|phishing link
+ferry|el|καθυστέρηση πλοίου|ακτοπλοϊκό εισιτήριο|απαγορευτικό στο λιμάνι
+ferry|el-Latn|ploio gia nisi|eisitirio karaviou|aktoploiko dromologio
+ferry|en|cancelled ferry trip|ship to an island|sailing delay
+rail|el|καθυστέρηση τρένου|σιδηροδρομικό εισιτήριο|δρομολόγιο προαστιακού
+rail|el-Latn|kathysterisi trenou|proastiakos den perase|sidirodromikos stathmos
+rail|en|train cancellation|rail ticket|railway station delay
+bus|el|στάση λεωφορείου|εισιτήρια ΚΤΕΛ|αστικές συγκοινωνίες
+bus|el-Latn|leoforeio argise|eisitirio ktel|astiki sygkoinonia
+bus|en|bus route|coach ticket|missed bus connection
+tour|el|πακέτο διακοπών|οργανωμένο ταξίδι|ακύρωση εκδρομής από πρακτορείο
+tour|el-Latn|paketo diakopon|organomeno taxidi|ekdromi me praktoreio
+tour|en|holiday package refund|travel agency booking|guided tour cancellation
+lease|el|αύξηση ενοικίου|σπίτι με μισθωτήριο|ιδιοκτήτης και ενοικιαστής
+lease|el-Latn|plirono enoikio|idioktitis spitiou|misthotirio akinitou
+lease|en|rent increase|landlord repair obligation|tenancy deposit
+health|el|δημόσιο νοσοκομείο|πρόσβαση σε ιατρικό φάκελο|δικαιώματα ασθενών
+health|el-Latn|giatros sto nosokomeio|iatrikos fakelos|dikaiomata astheni
+health|en|hospital complaint|patient treatment|medical records request
+terms|el|καταχρηστικοί όροι σύμβασης|μονομερής αλλαγή όρων|ρήτρα συμβολαίου
+terms|el-Latn|kataxristikos oros|ritres symvasis|allagi oron
+terms|en|unfair terms|contract condition|one sided clause
+geo|el|γεωγραφικός αποκλεισμός αγοραστή|διασυνοριακή αγορά|ευρωπαϊκό κατάστημα εκτός Ελλάδας
+geo|el-Latn|geografikos apokleismos|agora apo evropi|europaiko katastima
+geo|en|geo blocking in Europe|cross border shopping|EU merchant rejects foreign buyers
+debt|el|ενοχλήσεις από εισπρακτική|κλήσεις για ληξιπρόθεσμες οφειλές|τηλεφωνήματα για χρέη
+debt|el-Latn|eispraktiki kalei|kliseis gia ofeiles|tilefonima gia xreos
+debt|en|debt recovery phone calls|collection agency harassment|collector called about arrears
+bank_supervision|el|τραπεζική εποπτεία|εποπτικός έλεγχος τράπεζας|πιστωτικά ιδρύματα και ΤτΕ
+bank_supervision|el-Latn|trapeziki epopteia|elegxos trapezon|epoptikos elegxos
+bank_supervision|en|banking regulation|bank supervision authority|financial oversight

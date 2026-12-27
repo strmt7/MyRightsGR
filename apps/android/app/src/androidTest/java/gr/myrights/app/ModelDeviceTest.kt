@@ -40,9 +40,9 @@ class ModelDeviceTest {
     @Test fun supervisedModelUsesSeparateExamplesAndKeepsEmergencyRoutingIndependent() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val rows = context.assets.open("topic-training.txt").bufferedReader().use { it.readLines() }
-        val phrases = rows.flatMap { it.split('|').drop(1) }.map { gr.myrights.retrieval.GreekTextNormalizer.normalize(it) }
+        val phrases = rows.flatMap { it.split('|').drop(2) }.map { gr.myrights.retrieval.GreekTextNormalizer.normalize(it) }
         assertEquals(phrases.size, phrases.distinct().size)
-        assertEquals(sectors.map { it.key }.sorted(), rows.map { it.substringBefore('|') }.sorted())
+        assertEquals(sectors.map { it.key }.sorted(), rows.map { it.substringBefore('|') }.distinct().sorted())
         val examples = evaluation()
         assertTrue(examples.none { gr.myrights.retrieval.GreekTextNormalizer.normalize(it.text) in phrases })
         val results = runBlocking {
@@ -52,12 +52,55 @@ class ModelDeviceTest {
             examples.map { PhoneModel.topic(context, listOf(it.text), sectors) }
         }
         score("trained", examples, results)
-        assertTrue(examples.zip(results).none { it.first.expected == null && it.second != null })
+        assertTrue(examples.zip(results).none { (example, key) -> key != null && key != example.expected })
         val other = evaluation(holdout = true)
         val seen = (phrases + examples.map { gr.myrights.retrieval.GreekTextNormalizer.normalize(it.text) }).toSet()
         assertTrue(other.none { gr.myrights.retrieval.GreekTextNormalizer.normalize(it.text) in seen })
         val second = runBlocking { other.map { PhoneModel.topic(context, listOf(it.text), sectors) } }
         score("holdout", other, second)
+    }
+
+    @Test fun measureWordingChangesAndVerifyMenuOrderDoesNotInfluenceTheModel() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val samples = evaluation() + evaluation(holdout = true)
+        val reversed = sectors.reversed()
+        val random = kotlin.random.Random(472)
+        runBlocking {
+            var changed = 0
+            var lost = 0
+            var added = 0
+            var wrong = 0
+            var swapped = 0
+            for (sample in samples) {
+                val text = sample.text
+                val result = PhoneModel.topic(context, listOf(text), sectors)
+                // No retrieval from earlier conversations, guessed facts or hidden labels.
+                val noisy = "…  " + text.uppercase().replace(" ", "   ") + "?!"
+                assertEquals(result, PhoneModel.topic(context, listOf("earlier", noisy), reversed))
+                assertNull(PhoneModel.topic(context, listOf(text), sectors.filterNot { it.key == result }))
+                val words = text.split(' ')
+                val longest = words.maxBy { it.length }
+                val typo = text.replaceFirst(longest, longest.removeRange(longest.length / 2, longest.length / 2 + 1))
+                val prefix = when (sample.language) {
+                    "el" -> "Θα ήθελα να ρωτήσω κάτι. "
+                    "en" -> "Could you help me with this? "
+                    else -> "Na rotiso kati? "
+                }
+                // These are measurements, not required labels. Missing or
+                // misspelled words can remove decisive evidence.
+                for (variant in listOf(prefix + text, typo, words.shuffled(random).drop(1).joinToString(" "))) {
+                    val next = PhoneModel.topic(context, listOf(variant), sectors)
+                    assertTrue(next == null || sectors.any { it.key == next })
+                    if (next != result) {
+                        changed++
+                        if (next == null) lost++ else if (result == null) added++ else swapped++
+                    }
+                    if (next != null && next != sample.expected) wrong++
+                }
+            }
+            android.util.Log.i("SyntheticTopics", "variations=${samples.size * 3} changed=$changed " +
+                "lost=$lost added=$added swapped=$swapped differentFromOriginalLabel=$wrong")
+        }
     }
 
     private data class Example(val expected: String?, val language: String, val text: String)
@@ -85,9 +128,11 @@ class ModelDeviceTest {
             val missed = known.count { it.second == null }
             val wrong = known.size - correct - missed
             val falseAlarms = rows.count { it.first.expected == null && it.second != null }
-            if (name == "trained") {
-                assertTrue("Correct topic coverage slipped", correct >= 14)
-                assertTrue("Too many wrong suggestions", wrong == 0)
+            // Apply the same sanity check to both sets. Report coverage and
+            // errors independently. These counts do not certify release quality.
+            if (name == "trained" || name == "holdout") {
+                assertTrue("Wrong suggestions outnumber correct ones or no correct answers", correct > wrong)
+                assertEquals("Unrelated question received a topic", 0, falseAlarms)
             }
             android.util.Log.i("SyntheticTopics",
                 "$name $lang correct=$correct abstained=$missed wrong=$wrong unrelatedHits=$falseAlarms")

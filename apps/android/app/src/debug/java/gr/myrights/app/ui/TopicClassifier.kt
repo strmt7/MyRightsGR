@@ -41,21 +41,32 @@ internal class TopicClassifier private constructor(
         // Include unseen terms in the query norm. A stray known fragment in
         // otherwise unrelated text must not count as a perfect match.
         private fun vector(tokens: Set<String>, weights: Map<String, Double>): Map<String, Double> {
-            val entries = tokens.associateWith { weights[it] ?: 3.0 }
+            val entries = tokens.sorted().associateWith { weights[it] ?: 3.0 }
             val norm = sqrt(entries.values.sumOf { it * it })
             return entries.mapValues { it.value / norm }
         }
 
+        // Each record names the topic and language explicitly. Languages may
+        // have unequal sample counts. Repeated records cannot add voting weight.
         fun train(rows: List<String>): TopicClassifier {
-            val examples = rows.map { it.split('|') }
-            require(examples.size >= 2 && examples.all { it.size == 10 && it.none(String::isBlank) })
-            val samples = examples.associate { row ->
-                row.first() to row.drop(1).chunked(3).map { group -> features(group.joinToString(" ")) }
+            val groups = mutableMapOf<String, MutableMap<String, MutableSet<String>>>()
+            for (row in rows) {
+                val fields = row.split('|').map(String::trim)
+                require(fields.size >= 3 && fields.none(String::isBlank))
+                val key = fields[0]
+                val variant = fields[1]
+                val tokens = groups.getOrPut(key) { mutableMapOf() }
+                    .getOrPut(variant) { mutableSetOf() }
+                fields.drop(2).forEach { phrase ->
+                    val terms = features(phrase)
+                    require(terms.isNotEmpty())
+                    tokens.addAll(terms)
+                }
             }
-            require(samples.size == examples.size)
-            val counts = samples.values.flatMap { it.flatten().distinct() }.groupingBy { it }.eachCount()
-            val weights = counts.mapValues { (_, count) -> 1.0 + ln((samples.size + 1.0) / (count + 1.0)) }
-            val profiles = samples.mapValues { (_, sets) -> sets.map { vector(it, weights) } }
+            require(groups.size >= 2)
+            val counts = groups.values.flatMap { it.values.flatten().distinct() }.groupingBy { it }.eachCount()
+            val weights = counts.mapValues { (_, count) -> 1.0 + ln((groups.size + 1.0) / (count + 1.0)) }
+            val profiles = groups.mapValues { (_, variants) -> variants.values.map { vector(it, weights) } }
             return TopicClassifier(weights, profiles)
         }
     }

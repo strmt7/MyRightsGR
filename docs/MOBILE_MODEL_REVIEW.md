@@ -44,6 +44,16 @@ Qwen's first set had 10 correct, 56 abstentions, 12 wrong topics and no unrelate
 
 Require independent Greek, English and Greeklish review, safe refusal tests, peak memory, battery, thermal, time-to-first-token and sustained latency on real 3–12 GB devices before enabling any model for distribution.
 
+A further Gemma 4 E2B trial on a larger Android 16 emulator used a verified local model and two CPU threads. It produced 51 correct, 19 abstentions and eight wrong suggestions on the development prompts, with five unrelated hits. On the second set it had 43 correct, 18 abstentions and 17 wrong suggestions, plus three unrelated hits. For Greek, Greeklish and English respectively, correct counts were 16, 4 and 23 on this set. A general benchmark cannot substitute for these language-specific checks. Gemma was not fine-tuned. Neither model qualified for distribution.
+
+## Checking generalization
+
+Training records explicitly identify a topic and writing system followed by one or more sample phrases. The trained model does not depend on the order of records or a fixed number of languages or examples. Missing or invalid data leaves the guided conversation available. All training is isolated from device input. Avoid using the two published evaluation sets for further threshold selection or as independent evidence for a new model.
+
+JVM tests generate temporary classes and vary sample counts, writing systems, record order, duplication, punctuation, missing input and equally strong competing topics. Device tests exercise a changed menu order and measure changes after adding a polite introduction, removing a character and omitting a word. An omission can change the meaning, so these checks report changes separately from accuracy. Check both false matches and abstentions. Retain the original results even if a later version performs worse. Use newly collected, independently labelled material before a deployment decision. See [evaluation and leakage](https://scikit-learn.org/stable/modules/cross_validation.html) and [decision thresholds](https://scikit-learn.org/stable/modules/classification_threshold.html).
+
+On the Android 8 emulator, 576 wording variations changed 71 predictions. The model withdrew 62 suggestions, made eight new ones and switched topics once. Seven suggested labels differed from the label of the original unmodified input. Capitalization, whitespace, punctuation and reversing the menu did not change results on the 192 original prompts. This does not establish robustness to every paraphrase, missing fact or dialect.
+
 ## Speech is a separate decision
 
 Use the [on-device Android recognizer](https://developer.android.com/reference/android/speech/SpeechRecognizer#createOnDeviceSpeechRecognizer(android.content.Context)) on API 31 and above where installed. Never use an offline preference alone to select a provider. The [ML Kit speech option](https://developers.google.com/ml-kit/genai/speech-recognition/android) also has hardware and language constraints. Neither a text index nor a single successful transcript establishes recognition quality. Compare consented synthetic recordings with near and far speech, noise, accents, amounts, dates and negation. Measure word and critical-field error rates, test offline, and retain the user's review step.

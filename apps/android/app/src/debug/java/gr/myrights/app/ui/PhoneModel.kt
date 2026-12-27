@@ -46,6 +46,23 @@ internal object PhoneModel {
     // The small supervised model needs no native runtime or downloaded weights.
     fun available(context: Context) = true
     private var trained: TopicClassifier? = null
+    private var trainingFailed = false
+
+    // A missing or malformed optional model must not disable guided chat.
+    private fun classifier(context: Context): TopicClassifier? {
+        if (trainingFailed) return null
+        return trained ?: try {
+            context.assets.open("topic-training.txt").bufferedReader().use {
+                TopicClassifier.train(it.readLines())
+            }.also { trained = it }
+        } catch (_: java.io.IOException) {
+            trainingFailed = true
+            null
+        } catch (_: IllegalArgumentException) {
+            trainingFailed = true
+            null
+        }
+    }
 
     private suspend fun verify(model: File, expected: String): Boolean {
         val hash = MessageDigest.getInstance("SHA-256")
@@ -65,10 +82,8 @@ internal object PhoneModel {
         withContext(Dispatchers.Default) {
             val text = history.lastOrNull() ?: return@withContext null
             lock.withLock {
-                val model = trained ?: context.assets.open("topic-training.txt").bufferedReader().use {
-                    TopicClassifier.train(it.readLines())
-                }.also { trained = it }
-                model.suggest(text)?.takeIf { key -> topics.any { it.key == key } }
+                val key = classifier(context)?.suggest(text)
+                key?.takeIf { proposed -> topics.any { it.key == proposed } }
             }
         }
 
