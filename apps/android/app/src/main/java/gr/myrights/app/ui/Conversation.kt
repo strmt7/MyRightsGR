@@ -348,7 +348,17 @@ internal fun ConversationPage(
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     when {
                         processing -> {
-                            LinearProgressIndicator(Modifier.fillMaxWidth())
+                            var waiting by remember(chat.generation) { mutableStateOf(false) }
+                            LaunchedEffect(chat.generation) {
+                                delay(1800)
+                                waiting = true
+                            }
+                            if (waiting) Text(
+                                if (greek) "Ο βοηθός επεξεργάζεται το μήνυμά σας στη συσκευή. Η πρώτη απάντηση μπορεί να αργήσει."
+                                else tr("The assistant is working on your device. The first reply can take a little longer."),
+                                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                                style = fonts.bodySmall, color = colors.onSurfaceVariant)
+                            if (!LocalOptions.current.reduceMotion) LinearProgressIndicator(Modifier.fillMaxWidth())
                         }
                         chat.urgent -> Primary(stringResource(R.string.urgent_text), onClick = emergency)
                         chat.proposals.isNotEmpty() -> {

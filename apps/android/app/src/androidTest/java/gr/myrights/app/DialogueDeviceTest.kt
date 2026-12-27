@@ -44,6 +44,18 @@ class DialogueDeviceTest {
                 "The parcel included a cup and a plate. The plate was cracked. Which one was damaged?",
                 "I made a mistake. The cup was cracked instead. What was damaged?",
                 "And which one was fine?"
+            ),
+            "el" to listOf(
+                "Agorasa ena kinito alla leipei o fortistis Grapse mou minima sto katastima",
+                "Ti leipei apo tin paraggelia mou"
+            ),
+            "el" to listOf(
+                "Έστειλα το παλτό μου στο καθαριστήριο και το παρέλαβα χωρίς κουμπιά. Γράψε ένα σύντομο μήνυμα.",
+                "Τι έλειπε όταν το παρέλαβα;"
+            ),
+            "el" to listOf(
+                "Παρέλαβα έναν φάκελο και ένα δέμα. Μόνο ο φάκελος ήταν ανοιχτός. Ποιο ήταν κλειστό;",
+                "Το είπα ανάποδα. Το δέμα ήταν ανοιχτό. Ποιο ήταν κλειστό;"
             )
         )
         val answers = mutableListOf<String?>()
@@ -83,5 +95,9 @@ class DialogueDeviceTest {
         assertTrue("Lost the first item", answers[15]!!.contains("plate", true))
         assertTrue("Did not update the damaged item", answers[16]!!.contains("cup", true))
         assertTrue("Did not retain the corrected pair", answers[17]!!.contains("plate", true))
+        assertTrue("Lost the contents of a purchase", answers[19]!!.contains("φορτιστ", true))
+        assertTrue("Lost the condition at collection", answers[21]!!.contains("κουμπ", true))
+        assertTrue("Confused the two deliveries", answers[22]!!.contains("δέμα", true))
+        assertTrue("Forgot a correction about two deliveries", answers[23]!!.contains("φάκελ", true))
     }
 }

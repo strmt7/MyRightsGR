@@ -103,6 +103,22 @@ class AssistantTest {
         assertEquals("πιο σύντομα", Greeklish.reading("pio syntoma"))
     }
 
+    @Test fun memoryPromptNeedsAnActualExchangeThatFitsAndLeavesTheTranscriptAlone() {
+        val q = ask("Τι έλειπε από τη συσκευασία;")
+        val first = ask("Η συσκευασία δεν είχε οδηγίες.")
+        val reply = answer("Μπορείτε να ζητήσετε τις οδηγίες από το κατάστημα.")
+        fun request(vararg turns: Turn) = dialogue(turns.toList() + q, "el", null)
+        assertEquals(q.text, request().message)
+        assertEquals(q.text, request(first, Turn("Λεπτομέρειες", procedureId = "guide")).message)
+        assertEquals(q.text, request(ask("α".repeat(2200)), reply).message)
+        val input = request(first, reply)
+        assertTrue(input.message.endsWith(q.text) && input.message != q.text)
+        assertEquals("Τι έλειπε από τη συσκευασία;", q.text)
+        assertEquals(listOf(Exchange(first.text, reply.text)), input.previous)
+        val edit = ask("Γράψε το πιο σύντομα.")
+        assertEquals(edit.text, dialogue(listOf(first, reply, edit), "el", null).message)
+    }
+
     @Test fun phoneticReadingIsOptionalAndDoesNotRewriteTheUserBubble() {
         val message = "Den mou esteilan to email. Ti na kano?"
         val turn = ask(message)

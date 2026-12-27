@@ -91,6 +91,8 @@ private fun replyLanguage(turns: List<Turn>, language: String): String {
     return language
 }
 
+private val recallQuestion = Regex("""^(?:τι|ποιοσ|ποια|ποιο|ποιεσ|ποιου|ποιων|που|πωσ|ποτε|ποσο|ποσα|θυμασαι|με ποιον|σε ποιον|απο ποιον)\b""")
+
 // Preserve complete pairs. A cancelled request, emergency or unconfirmed guide choice is never
 // replayed as a model response. The user's latest message always takes priority.
 internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Dialogue {
@@ -122,7 +124,13 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         "Finish with a polite request. If no outcome was specified, ask how to proceed."
     val system = instructions +
         (excerpt?.takeIf { it.isNotBlank() }?.let { "\nGuide for context only: " + it.take(420) } ?: "")
-    var budget = 3900 - system.toByteArray().size - current.toByteArray().size
+    // Make it clear that a follow-up asks about this exchange. The assistant
+    // has no access to the user's accounts or external records.
+    val reminder = if (responseLanguage == "el" && recallQuestion.containsMatchIn(
+            gr.myrights.retrieval.GreekTextNormalizer.normalize(current))) {
+        "Με βάση όσα σου είπα προηγουμένως, απάντησε στην ερώτηση: "
+    } else ""
+    var budget = 3900 - system.toByteArray().size - current.toByteArray().size - reminder.toByteArray().size
     val pairs = mutableListOf<Exchange>()
     for (i in turns.lastIndex - 1 downTo 1) {
         val user = turns[i - 1]
@@ -133,7 +141,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         pairs.add(Exchange(read(user.text), reply.text))
         if (pairs.size == 6) break
     }
-    return Dialogue(system, pairs.reversed(), current)
+    return Dialogue(system, pairs.reversed(), if (pairs.isEmpty()) current else reminder + current)
 }
 
 // A supplementary check on generated prose, never a validator of legal truth.
