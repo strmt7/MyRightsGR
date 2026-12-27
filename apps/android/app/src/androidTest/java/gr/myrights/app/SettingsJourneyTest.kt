@@ -115,6 +115,51 @@ class SettingsJourneyTest {
         assertEquals(expected, DisplayOptions.read(app.vaultStore.displayOptions()))
     }
 
+    @Test fun archivedCaseKeepsTheLastDraftAndCannotBeEditedAfterRecreation() = fixture { scenario ->
+        val vault = app.vaultStore
+        val old = gr.myrights.domain.CaseRecord(
+            "archive-example", "Παλιότερη υπόθεση", "", "old-procedure", "old-authority", "old-version",
+            createdAtIso = "2026-03-07T10:00:00Z", updatedAtIso = "2026-03-07T10:00:00Z",
+            savedDraft = "Αρχικό κείμενο", reminderEnabled = true
+        )
+        vault.addCase(emptyList(), old)
+        try {
+            scenario.recreate()
+            compose.waitForIdle()
+            tap("Υποθέσεις")
+            tap(old.title)
+            val text = "Νεότερο κείμενο"
+            compose.onNodeWithText("Αρχικό κείμενο").performScrollTo().performTextReplacement(text)
+            compose.waitForIdle()
+            tapSetting("Αρχειοθέτηση υπόθεσης")
+            tap("Άκυρο")
+            assertEquals(old, vault.loadCases().single())
+            tapSetting("Αρχειοθέτηση υπόθεσης")
+            tap("Αρχειοθέτηση")
+            val archived = vault.loadCases().single()
+            assertEquals(gr.myrights.domain.CaseState.CLOSED, archived.state)
+            assertFalse(archived.reminderEnabled)
+            assertEquals(text, archived.savedDraft)
+            assertTrue(archived.submissions.isEmpty())
+            scenario.recreate()
+            compose.waitForIdle()
+            tapSetting("Ενεργές")
+            compose.onNodeWithText(old.title).assertDoesNotExist()
+            tapSetting("Αρχειοθετημένες")
+            tap(old.title)
+            compose.onNodeWithText(text).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText("Αποθήκευση").assertDoesNotExist()
+            compose.onNodeWithText("Αρχειοθέτηση υπόθεσης").assertDoesNotExist()
+            compose.onNodeWithText("Προσθήκη αρχείου").assertIsNotEnabled()
+            assertThrows(IllegalArgumentException::class.java) {
+                vault.replaceCase(archived, archived.copy(savedDraft = "Δοκιμή"))
+            }
+            assertEquals(archived, vault.loadCases().single())
+        } finally {
+            vault.loadCases().singleOrNull { it.id == old.id }?.let { vault.replaceCase(it, null) }
+        }
+    }
+
     @Test fun voiceEntryNeverStartsRecordingOnOpenOrSubmitsAnExistingDraft() = fixture { scenario ->
         val mic = android.Manifest.permission.RECORD_AUDIO
         val before = app.checkSelfPermission(mic)

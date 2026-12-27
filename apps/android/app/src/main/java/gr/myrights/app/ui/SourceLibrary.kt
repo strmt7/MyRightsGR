@@ -154,14 +154,14 @@ internal fun BrowseCategory(
         shape = MaterialTheme.shapes.medium) {
         Icon(Icons.AutoMirrored.Outlined.MenuBook, null, Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
-        Text(if (greek) "Οδηγοί κατηγορίας" else tr("Category guides"), Modifier.weight(1f))
+        Text(if (greek) "Δείτε τους οδηγούς" else tr("Category guides"), Modifier.weight(1f))
         Text(guides.size.toString())
     }
     if (!show) return
     PageDialog(sector.localized(), greek, { show = false }) {
         LazyColumn(Modifier.fillMaxSize().testTag("category-guide-list"), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
-                Text(if (greek) "Οι οδηγοί καλύπτουν διαφορετικές περιπτώσεις. Ελέγξτε τις προϋποθέσεις πριν επιλέξετε πώς θα προχωρήσετε."
+                Text(if (greek) "Ανοίξτε έναν οδηγό για να δείτε σε ποιες περιπτώσεις ισχύει η διαδικασία, τι θα χρειαστείτε και πού να απευθυνθείτε."
                     else tr("These guides cover different situations. Check the conditions before deciding how to proceed."))
                 Spacer(Modifier.height(8.dp))
                 Text(stringResource(R.string.unreviewed), style = fonts.bodySmall, color = colors.onSurfaceVariant)

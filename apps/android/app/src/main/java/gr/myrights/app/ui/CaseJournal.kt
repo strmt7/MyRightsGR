@@ -23,7 +23,7 @@ import java.util.UUID
 // Translate the app's own events when the language changes. Never rewrite a
 // person's title, their evidence filename, or the reference they entered.
 internal fun TimelineEntry.displayEntry(greek: Boolean): Pair<String, String> = when (provenance) {
-    "case_created" -> (if (greek) "Ανοίξατε τον φάκελο" else tr("Case opened")) to ""
+    "case_created" -> (if (greek) "Αποθηκεύσατε την υπόθεση" else tr("Case saved")) to ""
     "redacted_copy" -> (if (greek) "Καλύψατε στοιχεία σε αντίγραφο" else tr("Saved a redacted copy")) to note
     "evidence_added" -> (if (greek) "Προσθέσατε αρχείο" else tr("File added")) to note
     "reference_entered" -> (if (greek) "Καταχωρίσατε αριθμό αναφοράς" else tr("Reference number recorded")) to note
@@ -98,7 +98,7 @@ internal fun CaseJournal(
                 record.evidence.find { it.id == event.receiptEvidenceId }?.let {
                     Text(it.displayName, color = colors.onSurfaceVariant, style = fonts.bodySmall)
                 }
-                if (event.provenance == "manual_event") {
+                if (record.state != CaseState.CLOSED && event.provenance == "manual_event") {
                     TextButton(onClick = { editing = event }) {
                         Icon(Icons.Outlined.Edit, null, Modifier.size(17.dp))
                         Spacer(Modifier.width(6.dp))
@@ -108,6 +108,7 @@ internal fun CaseJournal(
             }
         }
     }
+    if (record.state == CaseState.CLOSED) return
     TextButton(onClick = {
         editing = TimelineEntry(UUID.randomUUID().toString(), Instant.now().toString(), "", "", "manual_event")
     }) { Text(if (greek) "Προσθήκη στο ιστορικό" else tr("Add event")) }

@@ -14,6 +14,7 @@ import com.google.crypto.tink.RegistryConfiguration
 import com.google.crypto.tink.aead.AeadConfig
 import com.google.crypto.tink.integration.android.AndroidKeysetManager
 import gr.myrights.domain.CaseRecord
+import gr.myrights.domain.CaseState
 import gr.myrights.domain.EvidenceItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -87,6 +88,8 @@ class VaultStore(private val context: Context) {
         require(replacement == null || replacement.id == expected.id)
         val previous = loadCases()
         if (previous.singleOrNull { it.id == expected.id } != expected) throw VaultChanged(previous)
+        // Archiving is final. A user may still explicitly delete the archived copy.
+        require(replacement == null || expected.state != CaseState.CLOSED)
         val updated = previous.mapNotNull { if (it.id == expected.id) replacement else it }
         writeCases(previous, updated)
     }

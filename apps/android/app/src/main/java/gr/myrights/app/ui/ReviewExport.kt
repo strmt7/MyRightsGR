@@ -41,13 +41,13 @@ internal fun ReviewExport(
                 Text(if (greek) "Προσχέδιο" else tr("Draft"), color = colors.primary, style = fonts.labelLarge)
                 Text(draft.ifBlank { if (greek) "Δεν έχετε γράψει ακόμη κείμενο." else tr("Your draft is empty.") },
                     modifier = Modifier.heightIn(max = 268.dp).verticalScroll(rememberScrollState()), style = fonts.bodyMedium)
-                Text(if (greek) "Το αρχείο θα περιέχει επίσης τον φορέα, την κατάσταση του φακέλου και τους κωδικούς των πηγών."
+                Text(if (greek) "Στο αρχείο θα περιλαμβάνονται επίσης ο φορέας, η κατάσταση της υπόθεσης και οι κωδικοί των πηγών."
                     else tr("The file also includes the organisation, case status and source IDs."),
                     style = fonts.bodySmall, color = colors.onSurfaceVariant)
             }
             if (packet && copies.isNotEmpty()) {
                 Text(if (greek) "Αντίγραφα με απόκρυψη στοιχείων" else tr("Edited copies"), style = fonts.titleLarge)
-                Text(if (greek) "Επιλέξτε τα αντίγραφα που θέλετε να προσθέσετε στο ZIP. Τα πρωτότυπα μένουν στον φάκελό σας."
+                Text(if (greek) "Επιλέξτε ποια αντίγραφα θα περιλαμβάνει το ZIP. Τα πρωτότυπα παραμένουν στην υπόθεση."
                     else tr("Choose which copies to add to the ZIP. The originals stay in your case."))
                 copies.forEachIndexed { index, item ->
                     val checked = item.id in selected

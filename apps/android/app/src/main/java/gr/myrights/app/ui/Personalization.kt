@@ -150,7 +150,7 @@ internal fun Personalization(greek: Boolean, page: SettingsSection, editTiles: (
     TextButton({ reset = true }) { Text(stringResource(R.string.reset_ui)) }
     if (reset) AlertDialog(onDismissRequest = { reset = false },
         title = { Text(stringResource(R.string.reset_ui)) },
-        text = { Text(if (greek) "Θα επανέλθουν οι αρχικές ρυθμίσεις εμφάνισης, διάταξης και κατηγοριών. Η γλώσσα και οι φάκελοι των υποθέσεών σας θα διατηρηθούν."
+        text = { Text(if (greek) "Θα επανέλθουν οι αρχικές ρυθμίσεις εμφάνισης, διάταξης και κατηγοριών. Η γλώσσα και οι υποθέσεις σας δεν θα αλλάξουν."
             else tr("Reset colours, layout and favourite topics? Your language and cases will stay as they are.")) },
         confirmButton = { TextButton({ set(DisplayOptions(voice = o.voice, clearChat = o.clearChat)); reset = false }) { Text(if (greek) "Επαναφορά" else tr("Reset")) } },
         dismissButton = { TextButton({ reset = false }) { Text(if (greek) "Άκυρο" else tr("Cancel")) } })

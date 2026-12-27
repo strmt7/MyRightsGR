@@ -84,7 +84,7 @@ internal fun AssistantControls(
                     Text(if (greek) "Να διαγραφεί το μοντέλο από την εφαρμογή; Οι οδηγοί θα παραμείνουν διαθέσιμοι."
                         else tr("Remove the model from the app? You’ll still have all the guides."))
                 } else {
-                    Text(if (greek) "Μπορώ να βάλω τα γεγονότα σε σειρά ή να σας βοηθήσω να γράψετε ένα μήνυμα. Βλέπω μόνο τις πρόσφατες απαντήσεις μας. Δεν έχω πρόσβαση στους φακέλους σας."
+                    Text(if (greek) "Μπορώ να σας βοηθήσω να περιγράψετε τι συνέβη με τη σειρά ή να συντάξετε ένα μήνυμα. Βλέπω μόνο τα πρόσφατα μηνύματα της συζήτησής μας. Δεν έχω πρόσβαση στις αποθηκευμένες υποθέσεις σας."
                         else tr("I can put events in order or help you write a message. I only see our recent exchanges. I can’t open your cases."))
                     Text(if (greek) "Η τεχνητή νοημοσύνη μπορεί να κάνει λάθη. Για διαδικασίες και προθεσμίες, ελέγξτε τις πηγές στους οδηγούς."
                         else tr("AI can make mistakes. Check the sources in the guides for procedures and deadlines."), style = fonts.bodySmall)

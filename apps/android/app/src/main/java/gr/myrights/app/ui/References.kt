@@ -44,7 +44,7 @@ internal fun GuideAdvice(p: ProcedureRecord, catalog: CatalogPackage, greek: Boo
                 Text(if (greek) "Προθεσμίες και προϋποθέσεις" else tr("Which time limit to check"),
                     style = fonts.titleSmall, color = colors.primary)
                 Text(it, style = fonts.bodyMedium)
-                Text(if (greek) "Οι χρόνοι είναι γενικοί. Επιβεβαιώστε την προθεσμία της υπόθεσής σας με την αρμόδια υπηρεσία."
+                Text(if (greek) "Ρωτήστε την αρμόδια υπηρεσία ποια προθεσμία ισχύει στη δική σας περίπτωση."
                     else tr("These are general rules. Confirm the deadline for your case with the relevant office."),
                     style = fonts.bodySmall, color = colors.onSurfaceVariant)
                 if (!ReviewPolicy.procedure(catalog, p)) Text(stringResource(R.string.unreviewed), style = fonts.labelMedium)
@@ -112,7 +112,7 @@ internal fun ReadingLinks(p: ProcedureRecord, catalog: CatalogPackage, greek: Bo
         p.sourceIds.filter { catalog.sourceById(it)?.reuseStatus == "public_domain_statute_reference" }
     if (links.isNotEmpty()) Text(if (greek) "Επίσημες πηγές και νομοθεσία" else tr("Official sources and legislation"),
         style = fonts.titleSmall, color = colors.primary)
-    Text(if (greek) "Ελέγξτε τη διάταξη όπως ίσχυε κατά τον χρόνο του περιστατικού. Τα αρχικά κείμενα δεν περιλαμβάνουν μεταγενέστερες αλλαγές."
+    Text(if (greek) "Ελέγξτε τι ίσχυε την ημέρα του περιστατικού. Το αρχικό κείμενο ενός νόμου δεν περιλαμβάνει τις μεταγενέστερες τροποποιήσεις του."
         else tr("Check the version in force when the event occurred. Original texts do not include later amendments."),
         style = fonts.bodySmall, color = colors.onSurfaceVariant)
     for (id in links.distinct()) {

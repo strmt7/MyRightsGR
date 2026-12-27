@@ -44,7 +44,7 @@ internal fun Welcome(greek: Boolean, accept: () -> Unit) {
                 if (greek) "Στην κατηγορία «Αποστολές δεμάτων» θα δείτε πώς να απευθυνθείτε στην εταιρεία, ποια αποδεικτικά να κρατήσετε και τι μπορείτε να κάνετε αν το πρόβλημα παραμένει."
                 else tr("Choose “Parcels” to see who to contact, what to keep and where to turn if you’re still waiting."))
             DetailLine(Icons.Outlined.Lock, if (greek) "Προστασία των δεδομένων σας" else tr("Your cases stay on this device"),
-                if (greek) "Οι φάκελοι αποθηκεύονται κρυπτογραφημένοι. Αν χάσετε τη συσκευή, θα τους ανακτήσετε μόνο από αντίγραφο ασφαλείας."
+                if (greek) "Τα στοιχεία κάθε υπόθεσης αποθηκεύονται κρυπτογραφημένα στη συσκευή σας. Αν τη χάσετε, θα χρειαστείτε αντίγραφο ασφαλείας για να τα ανακτήσετε."
                 else tr("Your cases are encrypted on this device. You don’t need an account. If you lose the device, you’ll need a backup to recover them."))
             Notice(if (greek) "Η εφαρμογή είναι ανεξάρτητη από το Δημόσιο. Οι οδηγοί δεν έχουν ακόμη ελεγχθεί από νομικό. Για συμβουλές σχετικά με την υπόθεσή σας, απευθυνθείτε σε δικηγόρο."
                 else tr("This preview is awaiting legal review. MyRightsGR is independent of the government and does not provide legal advice. For advice about your case, speak to a lawyer."))
@@ -100,16 +100,16 @@ internal fun ProPage(greek: Boolean, billing: BillingState, close: () -> Unit, r
     PageDialog(if (greek) "Τι περιλαμβάνει το Pro" else tr("What’s included in Pro"), greek, close) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(pageInsets), verticalArrangement = Arrangement.spacedBy(18.dp)) {
             ProBanner(greek, billing.isProUnlocked)
-            DetailLine(Icons.Outlined.Folder, if (greek) "Απεριόριστοι φάκελοι υποθέσεων" else tr("Unlimited cases"),
+            DetailLine(Icons.Outlined.Folder, if (greek) "Απεριόριστες ενεργές υποθέσεις" else tr("Unlimited active cases"),
                 if (greek) "Κρατήστε το ιστορικό κάθε υπόθεσης και δείτε τις σχετικές διαδικασίες. Οι υπενθυμίσεις αφορούν μόνο επαληθευμένες προθεσμίες."
                 else tr("Keep a timeline for each case and explore related options. Reminders are available only for verified deadlines."))
             DetailLine(Icons.Outlined.Image, if (greek) "Έγγραφα και φωτογραφίες" else tr("Documents and photos"),
-                if (greek) "Προσθέστε αρχεία στον φάκελο. Αν μια φωτογραφία δείχνει προσωπικά στοιχεία, καλύψτε τα σε αντίγραφο."
+                if (greek) "Επισυνάψτε αρχεία στην υπόθεση. Αν μια φωτογραφία περιέχει προσωπικά στοιχεία, μπορείτε να τα καλύψετε σε αντίγραφο."
                 else tr("Add documents and photos to a case. Cover sensitive details on a copy and keep the original intact."))
             DetailLine(Icons.Outlined.FileDownload, if (greek) "Εξαγωγή και αντίγραφα ασφαλείας" else tr("Export and backup"),
                 if (greek) "Αποθηκεύστε το προσχέδιο σε PDF ή επιλέξτε ποια αντίγραφα θα μπουν στο ZIP. Κρατήστε ξεχωριστά ένα κρυπτογραφημένο αντίγραφο ασφαλείας."
                 else tr("Save your draft as a PDF or choose which redacted copies to include in a ZIP. You can also make an encrypted backup."))
-            Text(if (greek) "Η αναζήτηση, ο κατάλογος φορέων και οι αριθμοί έκτακτης ανάγκης είναι δωρεάν. Μπορείτε να έχετε έως δύο ενεργούς φακέλους."
+            Text(if (greek) "Η αναζήτηση, ο κατάλογος φορέων και οι αριθμοί έκτακτης ανάγκης είναι δωρεάν. Χωρίς το Pro μπορείτε να έχετε έως δύο ενεργές υποθέσεις."
                 else tr("Search, the directory and emergency numbers are free. You can keep up to two cases active at a time."), style = fonts.bodyMedium)
             Text(stringResource(R.string.pro_terms), style = fonts.bodyMedium)
             var rights by remember { mutableStateOf(false) }

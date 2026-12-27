@@ -38,7 +38,7 @@ object PdfExporter {
             var y = 0f
             fun start(): PdfDocument.Page {
                 val page = document.startPage(PdfDocument.PageInfo.Builder(595, 842, ++number).create())
-                val title = if (greek) "Δικαιώματα • Φάκελος υπόθεσης" else tr("MyRightsGR • Case summary")
+                val title = if (greek) "Δικαιώματα • Σύνοψη υπόθεσης" else tr("MyRightsGR • Case summary")
                 page.canvas.drawText("$title   /   $number", 40f, 48f, heading)
                 page.canvas.drawText("x-myrightsgr-origin: ${record.origin} | catalog=${record.catalogVersion} | EU 2024/1689 Art. 50", 40f, 799f, small)
                 page.canvas.drawText(if (greek) "Ιδιωτική εφαρμογή • Δεν παρέχει νομικές συμβουλές • Σε άμεσο κίνδυνο καλέστε το 112."

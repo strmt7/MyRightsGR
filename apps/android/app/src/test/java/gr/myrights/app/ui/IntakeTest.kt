@@ -98,7 +98,8 @@ class IntakeTest {
 
     @Test fun languageChangesTranslateGeneratedLabelsOnly() {
         val entry = TimelineEntry("local", "2026-03-07", "Ανοίξατε τον φάκελο", "proc_sample", "case_created")
-        assertEquals("Case opened" to "", entry.displayEntry(false))
+        assertEquals("Αποθηκεύσατε την υπόθεση" to "", entry.displayEntry(true))
+        assertEquals("Case saved" to "", entry.displayEntry(false))
         val manual = entry.copy(title = "Αγαπημένο έγγραφο", note = "My text", provenance = "manual_event")
         for (greek in listOf(true, false)) assertEquals(manual.title to manual.note, manual.displayEntry(greek))
         val evidence = entry.copy(note = "scan.pdf", provenance = "evidence_added")

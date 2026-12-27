@@ -112,10 +112,10 @@ internal fun BackupControls(
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(if (restore) {
-                    if (greek) "Οι φάκελοι και τα αρχεία που έχετε ήδη δεν θα αλλάξουν. Αν βρεθεί έστω ένα διπλότυπο, η επαναφορά ακυρώνεται. Μετά την επαναφορά, ορίστε ξανά τις υπενθυμίσεις σας."
+                    if (greek) "Οι υποθέσεις και τα αρχεία που έχετε ήδη δεν θα αλλάξουν. Αν βρεθεί έστω ένα διπλότυπο, η επαναφορά ακυρώνεται. Μετά την επαναφορά, ρυθμίστε ξανά τις υπενθυμίσεις σας."
                     else tr("Your existing cases and files won’t change. If any case or attachment is already here, the entire restore stops. Set up your reminders again after restoring.")
                 } else {
-                    if (greek) "Το αντίγραφο περιλαμβάνει όλους τους φακέλους σας, τα πρωτότυπα αρχεία και τα αντίγραφα που έχετε επεξεργαστεί. Φυλάξτε τον κωδικό χωριστά. Αν τον ξεχάσετε, δεν θα μπορείτε να τον ανακτήσετε."
+                    if (greek) "Το αντίγραφο ασφαλείας περιλαμβάνει όλες τις υποθέσεις σας, τα πρωτότυπα αρχεία και τα επεξεργασμένα αντίγραφα. Φυλάξτε τον κωδικό χωριστά. Αν τον ξεχάσετε, δεν θα μπορείτε να τον ανακτήσετε."
                     else tr("This backup includes all your cases, original files and edited copies. Keep the password separate from the backup. If you forget it, you won’t be able to recover it.")
                 })
                 if (busy) {
@@ -164,7 +164,7 @@ internal fun BackupControls(
                                 else tr("We couldn’t verify the backup. Keep your original data and try saving the backup somewhere else.")
                         } catch (_: Exception) {
                             problem = if (restore) {
-                                if (greek) "Η επαναφορά δεν ολοκληρώθηκε. Ελέγξτε τον κωδικό, το αρχείο και αν υπάρχουν ήδη φάκελοι ή συνημμένα του αντιγράφου στη συσκευή σας."
+                                if (greek) "Η επαναφορά δεν ολοκληρώθηκε. Ελέγξτε τον κωδικό και το αρχείο. Βεβαιωθείτε ότι καμία υπόθεση ή συνημμένο του αντιγράφου δεν υπάρχει ήδη στη συσκευή σας."
                                 else tr("We couldn’t restore this backup. Check the password and file, then look for any cases or attachments you already have.")
                             } else {
                                 if (greek) "Το αντίγραφο δεν δημιουργήθηκε. Διαγράψτε τυχόν ημιτελές αρχείο και ελέγξτε τον διαθέσιμο χώρο."

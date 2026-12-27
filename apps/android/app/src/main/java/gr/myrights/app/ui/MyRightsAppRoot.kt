@@ -73,7 +73,7 @@ fun MyRightsAppRoot(
     if (cases == null) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text(if (isGreek) "Δεν άνοιξαν οι φάκελοί σας. Τα αποθηκευμένα στοιχεία έμειναν ως είχαν." else tr("Your cases couldn’t be opened. Your saved data is still in place."))
+            Text(if (isGreek) "Δεν ήταν δυνατό να ανοίξουν οι υποθέσεις σας. Τα στοιχεία σας παραμένουν αποθηκευμένα." else tr("Your cases couldn’t be opened. Your saved data is still in place."))
             Text(if (isGreek) "Αν κινδυνεύετε, καλέστε αμέσως το 112." else tr("If you’re in immediate danger, call 112."))
             Button(onClick = { attempt++ }) { Text(if (isGreek) "Δοκιμάστε ξανά" else tr("Retry")) }
         }
@@ -102,7 +102,7 @@ fun MyRightsAppRoot(
         if (caseId != null && changed.latest.none { it.id == caseId }) {
             caseId = null
         }
-        Toast.makeText(context, if (isGreek) "Ο φάκελος άλλαξε. Ελέγξτε την τελευταία έκδοση και δοκιμάστε ξανά."
+        Toast.makeText(context, if (isGreek) "Η υπόθεση έχει αλλάξει. Δείτε τις τελευταίες αλλαγές και δοκιμάστε ξανά."
             else tr("The case has changed. Check the latest version and try again."), Toast.LENGTH_LONG).show()
     }
 
@@ -164,7 +164,7 @@ fun MyRightsAppRoot(
                         preparation = match.procedure.preparationItems(),
                         facts = factsMap.mapValues { (k, v) -> UserFact(k, v) },
                         timeline = listOf(
-                            TimelineEntry(UUID.randomUUID().toString(), now, if (isGreek) "Δημιουργία φακέλου" else tr("Case opened"),
+                            TimelineEntry(UUID.randomUUID().toString(), now, if (isGreek) "Αποθηκεύσατε την υπόθεση" else tr("Case saved"),
                                 match.procedure.id, provenance = "case_created")
                         ),
                         createdAtIso = now,

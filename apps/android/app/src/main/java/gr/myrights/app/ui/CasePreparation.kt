@@ -40,7 +40,7 @@ internal fun CasePreparation(
                         Text(if (greek) "$done από ${items.size}" else tr("{0} of {1} checked", done, items.size), style = fonts.bodyMedium)
                         LinearProgressIndicator(progress = { done.toFloat() / items.size },
                             modifier = Modifier.fillMaxWidth(), trackColor = colors.surface)
-                    } else Text(if (greek) "Όνομα φακέλου" else tr("Case name"), style = fonts.bodyMedium)
+                    } else Text(if (greek) "Τίτλος υπόθεσης" else tr("Case name"), style = fonts.bodyMedium)
                 }
                 Icon(Icons.Outlined.ChevronRight, null)
             }
@@ -55,14 +55,14 @@ internal fun CasePreparation(
             if (!closed) OutlinedTextField(
                 draft.label, { if (it.length <= 60) session.preparation = draft.copy(label = it) },
                 Modifier.fillMaxWidth(), singleLine = true,
-                label = { Text(if (greek) "Όνομα φακέλου" else tr("Case name")) },
+                label = { Text(if (greek) "Τίτλος υπόθεσης" else tr("Case name")) },
                 supportingText = { Text(if (greek) "Προαιρετικό. Δεν εμφανίζεται στο PDF ή στο ZIP."
                     else tr("Optional. Hidden in PDF and ZIP exports.")) }
             )
             if (draft.items.isNotEmpty()) Panel {
-                Text(if (greek) "Τι έχετε ήδη;" else tr("What you’ve gathered"), style = fonts.titleLarge)
-                Text(if (greek) "Τσεκάρετε όσα έχετε πρόχειρα. Η λίστα δεν ελέγχει τα έγγραφα. Τα αρχεία τα προσθέτετε χωριστά."
-                    else tr("Tick what you have. Add files separately. The app can’t verify your documents."), style = fonts.bodyMedium)
+                Text(if (greek) "Ποια στοιχεία έχετε συγκεντρώσει;" else tr("What you’ve gathered"), style = fonts.titleLarge)
+                if (!closed) Text(if (greek) "Σημειώστε όσα έχετε συγκεντρώσει. Η εφαρμογή δεν ελέγχει τα έγγραφα. Με το Pro μπορείτε να τα επισυνάψετε χωριστά στην υπόθεση."
+                    else tr("Tick what you have. The app can’t verify your documents. With Pro, you can attach them separately."), style = fonts.bodyMedium)
                 draft.items.forEachIndexed { index, item ->
                     HorizontalDivider()
                     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
@@ -78,7 +78,7 @@ internal fun CasePreparation(
                 }
             }
             if (!closed) Primary(if (draft.items.isEmpty()) {
-                if (greek) "Αποθήκευση ονόματος" else tr("Save case name")
+                if (greek) "Αποθήκευση τίτλου" else tr("Save case name")
             } else if (greek) "Αποθήκευση λίστας" else tr("Save checklist"), draft != start) {
                 if (save(record.copy(preparation = draft.items, privateLabel = draft.label.trim(),
                         updatedAtIso = Instant.now().toString()))) session.preparation = null

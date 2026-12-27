@@ -52,7 +52,7 @@ internal val questions = listOf(
         Choice("change", "Υπήρξε αλλαγή στην τιμή ή στους όρους του ταξιδιού", "The price or terms changed"),
         Choice("service", "Δεν έλαβα υπηρεσία που είχα πληρώσει", "I didn’t get a service I paid for")
     )),
-    Question("lease_issue", "Τι αφορά η διαφορά σας για το ακίνητο που νοικιάζετε;", "What’s the issue with the place you rent?", listOf(
+    Question("lease_issue", "Τι πρόβλημα αντιμετωπίζετε με το ακίνητο που νοικιάζετε;", "What’s the issue with the place you rent?", listOf(
         Choice("defect", "Υπάρχει πρόβλημα στο ακίνητο", "There’s a problem with the property"),
         Choice("return", "Θέλω να παραδώσω το ακίνητο", "I’m handing the property back"),
         Choice("deposit", "Ζητώ να μου επιστραφεί η εγγύηση", "I want my deposit back")
@@ -196,7 +196,7 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
             if (LocalLanguage.current !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
             Heading(sector.localized(), if (fields.isEmpty()) {
                 if (greek) "Μπορείτε να προχωρήσετε χωρίς άλλες απαντήσεις." else tr("You can continue without answering any more questions.")
-            } else if (greek) "Απαντήστε σε όσα γνωρίζετε. Μπορείτε να παραλείψετε μια ερώτηση αν δεν έχετε ακόμη τα στοιχεία." else tr("Answer what you can. It’s fine to leave questions blank."))
+            } else if (greek) "Απαντήστε στις ερωτήσεις που μπορείτε. Αν δεν γνωρίζετε κάτι, αφήστε το κενό." else tr("Answer what you can. It’s fine to leave questions blank."))
         }
         items(fields, key = { it.key }) { field ->
             val title = if (greek) field.el else tr(field.en)
@@ -312,12 +312,12 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                 val missing = questions.filter { it.key in result.missingCriticalFacts && state.isRelevant(it.key) }
                 Panel {
                     if (missing.isEmpty()) {
-                        Text(if (greek) "Δεν βρέθηκε διαδικασία που να ταιριάζει" else tr("We couldn’t find a match"), style = fonts.titleLarge)
-                        Text(if (greek) "Ελέγξτε τις απαντήσεις σας ή διαβάστε τους οδηγούς της κατηγορίας για να δείτε τις προϋποθέσεις κάθε διαδικασίας."
+                        Text(if (greek) "Δεν βρέθηκε διαδικασία για την περίπτωσή σας" else tr("We couldn’t find a match"), style = fonts.titleLarge)
+                        Text(if (greek) "Μπορείτε να αλλάξετε τις απαντήσεις σας ή να δείτε πότε ισχύει κάθε διαδικασία στους οδηγούς που ακολουθούν."
                             else tr("Check your answers or consult the category guides to see when each procedure applies."))
                     } else {
-                        Text(if (greek) "Συμπληρωματικά στοιχεία" else tr("A few details would help"), style = fonts.titleLarge)
-                        Text(if (greek) "Χρειάζονται περισσότερες πληροφορίες για να εντοπίσουμε την κατάλληλη διαδικασία. Μπορείτε να συμπληρώσετε τις απαντήσεις σας παρακάτω." else tr("There isn’t enough information to suggest a route yet. Answer what you can here."))
+                        Text(if (greek) "Χρειάζονται μερικά ακόμη στοιχεία" else tr("A few details would help"), style = fonts.titleLarge)
+                        Text(if (greek) "Απαντήστε παρακάτω για να βρείτε τη διαδικασία που σας αφορά. Μπορείτε επίσης να δείτε τους οδηγούς χωρίς να απαντήσετε." else tr("There isn’t enough information to suggest a route yet. Answer what you can here."))
                         missing.forEach { raw ->
                             val field = raw.forTopic(state.sector?.key.orEmpty())
                             key(field.key) {
@@ -398,7 +398,7 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                             References(p, catalog, greek)
                         }
                     }
-                    Primary(if (greek) "Δημιουργία φακέλου" else tr("Open a case")) { create(match, state.query, facts) }
+                    Primary(if (greek) "Αποθήκευση υπόθεσης" else tr("Save case")) { create(match, state.query, facts) }
                 }
             }
             state.sector?.let { sector -> item { BrowseCategory(sector, catalog, engine, greek) } }

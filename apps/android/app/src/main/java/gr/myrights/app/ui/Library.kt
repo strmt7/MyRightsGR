@@ -44,14 +44,14 @@ import gr.myrights.retrieval.GreekTextNormalizer
 internal fun CaseState.display(el: Boolean) = when (this) {
     CaseState.DRAFT -> if (el) "Προσχέδιο" else tr("Draft")
     CaseState.NEEDS_INFO -> if (el) "Λείπουν στοιχεία" else tr("Missing details")
-    CaseState.READY -> if (el) "Έτοιμος για έλεγχο" else tr("Ready")
+    CaseState.READY -> if (el) "Έτοιμη για έλεγχο" else tr("Ready")
     CaseState.APPROVED -> if (el) "Δώσατε έγκριση" else tr("Approved")
     CaseState.HANDOFF -> if (el) "Σε εξέλιξη" else tr("In progress")
     CaseState.CONFIRMED -> if (el) "Επιβεβαιώσατε την υποβολή" else tr("Confirmed")
     CaseState.UNKNOWN -> if (el) "Δεν έχει επιβεβαιωθεί η υποβολή" else tr("Submission unconfirmed")
     CaseState.FAILED -> if (el) "Η υποβολή απέτυχε" else tr("Failed")
     CaseState.ACKNOWLEDGED -> if (el) "Επιβεβαίωση παραλαβής" else tr("Receipt confirmed")
-    CaseState.CLOSED -> if (el) "Κλειστός" else tr("Closed")
+    CaseState.CLOSED -> if (el) "Αρχειοθετημένη" else tr("Archived")
 }
 
 internal enum class CaseFilter { All, Active, Closed }
@@ -79,7 +79,7 @@ internal fun CasesTab(
     var query by session::caseSearch
     var filter by session::caseFilter
     val options = LocalOptions.current
-    val shown = remember(cases, catalog, filter, query, options.newest) {
+    val shown = remember(cases, catalog, filter, query, options.newest, LocalLanguage.current) {
         visibleCases(cases, catalog, filter, query).sortedBy { it.updatedAtIso }.let { if (options.newest) it.asReversed() else it }
     }
     val active = cases.count { it.state != CaseState.CLOSED }
@@ -93,7 +93,7 @@ internal fun CasesTab(
                     if (!needsTextSpace) Token(Icons.Outlined.Folder)
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         val count = if (isGreek) "$active από $max" else tr("{0} of {1}", active, max)
-                        val activeLabel = if (isGreek) "Ενεργοί φάκελοι" else tr("Active cases")
+                        val activeLabel = if (isGreek) "Ενεργές υποθέσεις" else tr("Active cases")
                         Text(if (needsTextSpace) "$activeLabel\n$count" else "$activeLabel · $count", style = fonts.labelLarge)
                         LinearProgressIndicator(progress = { active.toFloat() / max }, modifier = Modifier.fillMaxWidth())
                     }
@@ -105,10 +105,10 @@ internal fun CasesTab(
         if (cases.isEmpty()) item {
             Panel {
                 Illustration(folder = true)
-                Text(if (isGreek) "Δεν έχετε αποθηκευμένες υποθέσεις" else tr("Your cases will appear here"),
+                Text(if (isGreek) "Δεν έχετε αποθηκευμένες υποθέσεις" else tr("You have no saved cases yet"),
                     Modifier.fillMaxWidth(), style = fonts.titleLarge, textAlign = TextAlign.Center)
-                Text(if (isGreek) "Επιλέξτε κατηγορία και ανοίξτε έναν οδηγό. Με την επιλογή «Δημιουργία φακέλου» μπορείτε να οργανώσετε τις σημειώσεις και τα έγγραφα της υπόθεσής σας."
-                    else tr("Choose a topic and tap “Open a case” in the guide you need. Your notes and documents will be here when you come back."),
+                Text(if (isGreek) "Επιλέξτε κατηγορία και ακολουθήστε τα βήματα. Όταν βρείτε τον οδηγό που σας αφορά, πατήστε «Αποθήκευση υπόθεσης»."
+                    else tr("Choose a topic and follow the steps. When you find the right guide, tap “Save case”."),
                     Modifier.fillMaxWidth(), style = fonts.bodyMedium, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
                 Primary(if (isGreek) "Επιλογή κατηγορίας" else tr("Choose a topic"), onClick = onStart)
             }
@@ -123,9 +123,9 @@ internal fun CasesTab(
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (choice in CaseFilter.entries) {
                     val label = when (choice) {
-                        CaseFilter.All -> if (isGreek) "Όλοι" else tr("All")
-                        CaseFilter.Active -> if (isGreek) "Ενεργοί" else tr("Active")
-                        CaseFilter.Closed -> if (isGreek) "Κλειστοί" else tr("Closed")
+                        CaseFilter.All -> if (isGreek) "Όλες" else tr("All")
+                        CaseFilter.Active -> if (isGreek) "Ενεργές" else tr("Active")
+                        CaseFilter.Closed -> if (isGreek) "Αρχειοθετημένες" else tr("Archived cases")
                     }
                     FilterChip(selected = filter == choice, onClick = { filter = choice }, label = { Text(label) })
                 }
@@ -133,7 +133,7 @@ internal fun CasesTab(
         }
         if (cases.isNotEmpty() && shown.isEmpty()) item {
             Panel {
-                Text(if (isGreek) "Δεν βρέθηκαν φάκελοι" else tr("No cases match these filters"),
+                Text(if (isGreek) "Δεν βρέθηκαν υποθέσεις με αυτά τα κριτήρια" else tr("No cases match these filters"),
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = fonts.titleMedium)
                 TextButton({ query = ""; filter = CaseFilter.All }) {
                     Text(if (isGreek) "Εμφάνιση όλων" else tr("Show all cases"))
@@ -410,7 +410,7 @@ internal fun SettingsTab(
     if (confirmErase) AlertDialog(
         onDismissRequest = { confirmErase = false },
         title = { Text(if (isGreek) "Να διαγραφούν όλα τα δεδομένα;" else tr("Delete all app data?")) },
-        text = { Text(if (isGreek) "Όλοι οι φάκελοι και τα συνημμένα θα διαγραφούν οριστικά από τη συσκευή. Η εφαρμογή δεν κρατά αντίγραφα στο διαδίκτυο. Τα αρχεία που έχετε αποθηκεύσει χωριστά θα παραμείνουν."
+        text = { Text(if (isGreek) "Όλες οι υποθέσεις και τα συνημμένα τους θα διαγραφούν οριστικά από τη συσκευή. Η εφαρμογή δεν κρατά αντίγραφα στο διαδίκτυο. Τα αρχεία που αποθηκεύσατε χωριστά θα παραμείνουν."
             else tr("This permanently deletes all cases and attachments from this device. The app keeps no online backup. Files you saved separately will remain."),
             modifier = Modifier.verticalScroll(rememberScrollState())) },
         confirmButton = {
