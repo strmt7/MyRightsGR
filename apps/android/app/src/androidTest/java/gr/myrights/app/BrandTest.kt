@@ -19,7 +19,7 @@ class BrandTest {
         val app = InstrumentationRegistry.getInstrumentation().targetContext
         val pm = app.packageManager
         val launch = requireNotNull(pm.getLaunchIntentForPackage(app.packageName))
-        val icon = AppCompatResources.getDrawable(app, R.mipmap.ic_rights) as AdaptiveIconDrawable
+        val icon = AppCompatResources.getDrawable(app, R.mipmap.ic_rights_portico) as AdaptiveIconDrawable
         val size = 216
         fun draw(drawable: Drawable): Bitmap {
             val bitmap = createBitmap(size, size)
@@ -27,7 +27,7 @@ class BrandTest {
             drawable.draw(Canvas(bitmap))
             return bitmap
         }
-        assertEquals(R.mipmap.ic_rights, app.applicationInfo.icon)
+        assertEquals(R.mipmap.ic_rights_portico, app.applicationInfo.icon)
         val expected = draw(icon)
         assertTrue(expected.sameAs(draw(pm.getActivityIcon(launch))))
         assertTrue(expected.sameAs(draw(pm.getApplicationIcon(app.packageName))))

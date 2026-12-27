@@ -611,6 +611,22 @@ class SettingsJourneyTest {
         compose.onNodeWithText("14 ημέρες", substring = true).assertDoesNotExist()
     }
 
+    @Test fun searchingForOneDivisionKeepsBothRevenueLinksInsideOneCard() = fixture {
+        compose.onNodeWithText("Φορείς").performClick()
+        compose.onNodeWithText("Φορείς · 31").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Όνομα φορέα ή ιστοσελίδα").performTextInput("ΔΕΔ")
+        compose.onNodeWithText("Φορείς · 1").performScrollTo().assertIsDisplayed()
+        val title = "Ανεξάρτητη Αρχή Δημοσίων Εσόδων (ΑΑΔΕ)"
+        compose.onNodeWithText(title).performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("ΑΑΔΕ — Διεύθυνση Επίλυσης Διαφορών (ΔΕΔ)").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("ΑΑΔΕ · Καταγγελίες πολιτών", substring = true).performScrollTo().assertIsDisplayed()
+        assertEquals(2, compose.onAllNodesWithText("Άνοιγμα ιστοσελίδας").fetchSemanticsNodes().size)
+        compose.onNodeWithText(title).performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Άνοιγμα ιστοσελίδας").assertDoesNotExist()
+    }
+
     @Test fun findAGuideByLawWithoutStartingACase() = fixture {
         compose.onNodeWithText("Φορείς").performClick()
         compose.waitForIdle()

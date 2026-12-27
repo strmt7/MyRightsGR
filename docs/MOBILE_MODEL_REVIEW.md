@@ -4,7 +4,7 @@ Decision record, 27 December 2026. The release build uses local guided conversat
 
 ## On-device conversation preview
 
-Build `:apps:android:app:assembleAssistant` with the Android Studio SDK. This minified, non-debuggable evaluation app uses its own application ID and the local test signer. Keep it on test devices. No Google project, account, inference service or paid API is needed. The ordinary release build omits the native engine pending qualification.
+Build `:apps:android:app:assembleAssistant` with the Android Studio SDK. This minified, non-debuggable evaluation app updates the existing alpha using the same application ID and local test signer. Keep it on test devices. No Google project, account, inference service or paid API is needed. The ordinary release build omits the native engine pending qualification.
 
 Open **Conversation → On-device assistant → Choose file**. On a Greek device use **Συζήτηση → Βοηθός στη συσκευή → Επιλογή αρχείου**. Pick the CPU file listed below via the [system picker](https://developer.android.com/training/data-storage/shared/documents-files). The app makes a private copy. It checks size and SHA-256 against the [registry](../data/model_registry.json) before replacement and again on cold load. A successful import enables the assistant. The chip switches between AI and guides. Use the controls beside the chip to replace or remove the model. The original file stays wherever you put it.
 

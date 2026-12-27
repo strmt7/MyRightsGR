@@ -8,9 +8,8 @@ from check_release_bundle import PERMISSIONS, require
 
 
 def verify(lines: list[str]) -> None:
-    package = "gr.myrights.app.assistant"
+    package = "gr.myrights.app"
     require(lines and lines[0] == f"package: {package}", "Unexpected assistant package")
-    expected = {value.replace("gr.myrights.app.", package + ".") for value in PERMISSIONS}
     actual = set()
     for line in lines[1:]:
         if line.startswith("uses-permission"):
@@ -18,7 +17,7 @@ def verify(lines: list[str]) -> None:
             if not match:
                 raise SystemExit("Unexpected permission declaration")
             actual.add(match.group(1))
-    require(expected == actual, "Assistant permissions differ from the offline inventory")
+    require(PERMISSIONS == actual, "Assistant permissions differ from the offline inventory")
 
 
 if __name__ == "__main__":

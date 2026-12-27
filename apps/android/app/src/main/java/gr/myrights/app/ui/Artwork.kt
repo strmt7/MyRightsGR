@@ -39,7 +39,7 @@ private fun rememberMark(): android.graphics.drawable.Drawable {
     val context = androidx.compose.ui.platform.LocalContext.current
     val configuration = androidx.compose.ui.platform.LocalConfiguration.current
     return remember(context, configuration) {
-        checkNotNull(androidx.appcompat.content.res.AppCompatResources.getDrawable(context, gr.myrights.app.R.mipmap.ic_rights)).mutate()
+        checkNotNull(androidx.appcompat.content.res.AppCompatResources.getDrawable(context, gr.myrights.app.R.mipmap.ic_rights_portico)).mutate()
     }
 }
 

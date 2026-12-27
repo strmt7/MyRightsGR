@@ -170,22 +170,13 @@ internal fun CasesTab(
 
 @Composable
 internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Session) {
-    val context = LocalContext.current
     var filter by session::filter
     val lang = LocalLanguage.current
-    val entries = remember(catalog, lang) {
-        catalog.authorities.associateWith { GreekTextNormalizer.normalize(it.nameEl + " " + it.nameEn + " " + tr(it.nameEn) + " " + it.officialDomain) }
+    val options = LocalOptions.current
+    val entries = remember(catalog, lang, options.alphabetical) {
+        directoryGroups(catalog.authorities, lang, options.alphabetical)
     }
-    val alpha = LocalOptions.current.alphabetical
-    val shown = remember(filter, entries, alpha, greek) {
-        val words = GreekTextNormalizer.normalize(filter).split(' ')
-        entries.filterValues { text -> GreekTextNormalizer.matchesDirectory(text, words) }.keys.toList().let { rows ->
-            if (!alpha) rows else {
-                val order = java.text.Collator.getInstance(java.util.Locale.forLanguageTag(lang))
-                rows.sortedWith(compareBy(order) { if (greek) it.nameEl else tr(it.nameEn) })
-            }
-        }
-    }
+    val shown = remember(filter, entries) { directoryMatches(entries, filter) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             Heading(stringResource(R.string.directory_title))
@@ -198,7 +189,7 @@ internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Se
                 trailingIcon = if (filter.isEmpty()) null else {
                     { IconButton({ filter = "" }) { Icon(Icons.Outlined.Close, if (greek) "Σβήσιμο αναζήτησης" else tr("Clear")) } }
                 }, shape = MaterialTheme.shapes.medium)
-            Text(if (greek) "Αποτελέσματα · ${shown.size}" else tr("Results · {0}", shown.size),
+            Text(if (greek) "Φορείς · ${shown.size}" else tr("Organisations · {0}", shown.size),
                 Modifier.padding(top = 18.dp, bottom = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
                 style = fonts.labelMedium, color = colors.onSurfaceVariant)
         }
@@ -206,31 +197,41 @@ internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Se
             Panel { DetailLine(Icons.Outlined.SearchOff, if (greek) "Δεν βρέθηκε φορέας" else tr("No matches"),
                 if (greek) "Δοκιμάστε με τα αρχικά του φορέα ή με μέρος του ονόματός του." else tr("Try part of a name or a different word.")) }
         }
-        items(shown, key = { it.id }) { authority ->
-            var open by remember { mutableStateOf(false) }
-            val stateLabel = if (open) (if (greek) "Οι λεπτομέρειες εμφανίζονται" else tr("Expanded")) else if (greek) "Οι λεπτομέρειες είναι κρυμμένες" else tr("Collapsed")
+        items(shown, key = { it.first.id }) { (group, match) ->
+            var open by rememberSaveable { mutableStateOf(false) }
+            val multiple = group.links.size > 1
+            val stateLabel = if (open) (if (greek) "Οι λεπτομέρειες εμφανίζονται" else tr("Expanded"))
+                else if (greek) "Οι λεπτομέρειες είναι κρυμμένες" else tr("Collapsed")
             Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
                 Column {
-                    Row(Modifier.fillMaxWidth().semantics { stateDescription = stateLabel }.clickable { open = !open }
-                        .padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (!needsTextSpace) Token(if (authority.id == "emergency_112") Icons.Outlined.Call else Icons.Outlined.AccountBalance)
+                    Row(Modifier.fillMaxWidth().semantics { stateDescription = stateLabel }
+                        .clickable(role = Role.Button) { open = !open }
+                        .padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        if (!needsTextSpace) Token(if (match.id == "emergency_112") Icons.Outlined.Call else Icons.Outlined.AccountBalance)
                         Column(Modifier.weight(1f)) {
-                            Text(if (greek) authority.nameEl else tr(authority.nameEn), style = fonts.titleSmall)
-                            Text(authority.officialDomain, style = fonts.bodySmall, color = colors.primary)
+                            Text(group.title, style = fonts.titleSmall)
+                            val detail = if (!multiple) match.officialDomain
+                                else if (greek) "Σύνδεσμοι · ${group.links.size}" else tr("Links · {0}", group.links.size)
+                            Text(detail, style = fonts.bodySmall, color = colors.primary)
+                            if (multiple && !open && filter.isNotBlank()) {
+                                val name = if (greek) match.nameEl else tr(match.nameEn)
+                                if (name != group.title) Text(name, style = fonts.bodySmall, color = colors.onSurfaceVariant)
+                            }
                         }
                         Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
                     }
-                    AnimatedVisibility(open) {
-                        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            if (authority.requiresTaxisnet) Text(if (greek) "Σύνδεση με κωδικούς Taxisnet" else tr("Sign in with Taxisnet"))
-                            if (authority.allowsAnonymous) Text(if (greek) "Μπορείτε να κάνετε ανώνυμη αναφορά" else tr("You can report anonymously"))
-                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                FilledTonalButton({ openVerifiedUrl(context, authority.officialUrl, authority) }) {
-                                    Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(18.dp))
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(if (greek) "Άνοιγμα ιστοσελίδας" else tr("Visit website"))
+                    AnimatedVisibility(open,
+                        enter = if (options.reduceMotion) EnterTransition.None else expandVertically(tween(160)) + fadeIn(tween(130)),
+                        exit = if (options.reduceMotion) ExitTransition.None else shrinkVertically(tween(135)) + fadeOut(tween(90))) {
+                        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            group.links.forEach { link ->
+                                if (multiple) {
+                                    HorizontalDivider()
+                                    Text(if (greek) link.nameEl else tr(link.nameEn), style = fonts.titleSmall)
+                                    Text(link.officialDomain, style = fonts.bodySmall, color = colors.primary)
                                 }
-                                authority.hotline?.let { number -> TextButton({ openDialer(context, number) }) { Text(number) } }
+                                DirectoryActions(link, greek)
                             }
                             Spacer(Modifier.height(6.dp))
                         }
@@ -238,6 +239,23 @@ internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Se
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun DirectoryActions(authority: AuthorityRecord, greek: Boolean) {
+    val context = LocalContext.current
+    val name = if (greek) authority.nameEl else tr(authority.nameEn)
+    if (authority.requiresTaxisnet) Text(if (greek) "Σύνδεση με κωδικούς Taxisnet" else tr("Sign in with Taxisnet"))
+    if (authority.allowsAnonymous) Text(if (greek) "Μπορείτε να κάνετε ανώνυμη αναφορά" else tr("You can report anonymously"))
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilledTonalButton({ openVerifiedUrl(context, authority.officialUrl, authority) },
+            modifier = Modifier.semantics { contentDescription = name }) {
+            Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(if (greek) "Άνοιγμα ιστοσελίδας" else tr("Visit website"))
+        }
+        authority.hotline?.let { number -> TextButton({ openDialer(context, number) }) { Text(number) } }
     }
 }
 

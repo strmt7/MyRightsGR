@@ -1240,5 +1240,13 @@
   "You’re chatting with AI on this device. It can make mistakes and doesn’t give legal advice.": "Bu cihazda çalışan yapay zekâyla konuşuyorsunuz. Yapay zekâ hata yapabilir ve hukuki danışmanlık sunmaz.",
   "Stop generating": "Yanıtı durdur",
   "Continue in the guide": "Rehbere geç",
-  "Let’s check the sources in the relevant guide. Choose a topic or tell me what happened.": "İlgili rehberdeki kaynaklara bakalım. Bir konu seçin veya bana ne olduğunu anlatın."
+  "Let’s check the sources in the relevant guide. Choose a topic or tell me what happened.": "İlgili rehberdeki kaynaklara bakalım. Bir konu seçin veya bana ne olduğunu anlatın.",
+  "Organisations · {0}": "Kurumlar · {0}",
+  "Links · {0}": "Bağlantılar · {0}",
+  "Independent Authority for Market Control and Consumer Protection": "Bağımsız Piyasa Denetimi ve Tüketiciyi Koruma Kurumu",
+  "Independent Authority for Public Revenue (AADE)": "Bağımsız Kamu Gelirleri Kurumu (AADE)",
+  "National Social Security Fund (e-EFKA)": "Ulusal Sosyal Güvenlik Kurumu (e-EFKA)",
+  "Ministry of Citizen Protection": "Vatandaşı Koruma Bakanlığı",
+  "Ministry of National Economy and Finance": "Ulusal Ekonomi ve Maliye Bakanlığı",
+  "Your Europe": "Avrupa’nız"
 }

@@ -32,11 +32,12 @@ android {
 
     defaultConfig {
         applicationId = "gr.myrights.app"
+        manifestPlaceholders["launcherTitle"] = "@string/app_name"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.0.0-alpha.2"
+        versionCode = 3
+        versionName = "1.0.0-alpha.3"
     }
 
     // All supported languages must be switchable offline after a Play install.
@@ -71,16 +72,16 @@ android {
             // never committed to Git.
         }
         create("assistant") {
-            // Installable, offline evaluation. Separate storage, no developer access to the vault.
+            // Installable, offline evaluation. Upgrade the existing local alpha with the same test key.
             initWith(getByName("release"))
             matchingFallbacks += "release"
-            applicationIdSuffix = ".assistant"
             signingConfig = signingConfigs.getByName("debug")
             buildConfigField("boolean", "CRASH_REPORTS_CONFIGURED", "false")
         }
         debug {
             buildConfigField("boolean", "CRASH_REPORTS_CONFIGURED", "false")
             applicationIdSuffix = ".debug"
+            manifestPlaceholders["launcherTitle"] = "Dev · GR"
             isDebuggable = true
         }
     }

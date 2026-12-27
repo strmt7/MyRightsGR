@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "MyRightsGR-SBOM",
-  "documentNamespace": "https://myrights.gr/spdx/7270259a7503cd90decf5aa589e603d9cd75826491f06d582e16dd705aa888d8",
+  "documentNamespace": "https://myrights.gr/spdx/c01feb6fa4b79ca7572cbc6788834602331ec23cbd7fd4f6decff696d6da5fde",
   "creationInfo": {
-    "created": "2026-12-27T13:02:45Z",
+    "created": "2026-12-27T16:55:01Z",
     "creators": [
       "Tool: myrightsgr-generate-sbom-2.0"
     ],
@@ -18,7 +18,7 @@
     {
       "SPDXID": "SPDXRef-App",
       "name": "MyRightsGR",
-      "versionInfo": "1.0.0-alpha.2",
+      "versionInfo": "1.0.0-alpha.3",
       "filesAnalyzed": false,
       "downloadLocation": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
