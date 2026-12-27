@@ -29,6 +29,7 @@ def require(condition: bool, message: str) -> None:
 # Require deliberate review when the merged manifest changes, even via a library.
 PERMISSIONS = {
     "android.permission.POST_NOTIFICATIONS",
+    "android.permission.RECORD_AUDIO",
     "android.permission.WAKE_LOCK",
     "android.permission.ACCESS_NETWORK_STATE",
     "android.permission.RECEIVE_BOOT_COMPLETED",
@@ -59,6 +60,10 @@ def verify_manifest(document: bytes) -> None:
         require(element.get(ANDROID + "name") not in {"com.google.android.geo.API_KEY",
                                                      "com.google.android.maps.v2.API_KEY"},
                 "Review Google Maps billing before configuring a key")
+    microphones = [feature for feature in root.findall("uses-feature")
+                   if feature.get(ANDROID + "name") == "android.hardware.microphone"]
+    require(len(microphones) == 1 and microphones[0].get(ANDROID + "required") == "false",
+            "Dictation must remain optional on devices without microphones")
     permissions = set()
     for item in root:
         if item.tag.startswith("uses-permission"):

@@ -169,7 +169,7 @@ internal fun ConversationPage(
                     else tr("This conversation stays on your device. Replies come from the guides and aren’t legal advice."),
                     style = fonts.bodySmall, color = colors.onSurfaceVariant)
                 if (LocalLanguage.current !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
-                if (localModel) PreferenceSwitch(if (greek) "Gemma 4 · δοκιμαστική αναζήτηση με τεχνητή νοημοσύνη" else tr("Gemma 4 · experimental AI topic search"), useModel) { useModel = it }
+                if (localModel) PreferenceSwitch(if (greek) "Δοκιμή μοντέλου στη συσκευή για εύρεση θέματος" else tr("Try on-device AI to suggest a topic"), useModel) { useModel = it }
             }
             items(chat.turns.toList()) { turn ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = if (turn.mine) Arrangement.End else Arrangement.Start) {
@@ -267,6 +267,7 @@ internal fun ConversationPage(
                     trailingIcon = { IconButton({ ask(chat.draft) }, enabled = chat.draft.isNotBlank() && !processing) {
                         Icon(Icons.Outlined.ArrowUpward, if (greek) "Αποστολή" else tr("Send"))
                     } }, shape = MaterialTheme.shapes.large)
+                VoicePrompt(chat.draft, 1000, enabled = !processing) { chat.draft = it }
                 IconButton({ chat.clear() }, enabled = !processing) {
                     Icon(Icons.Outlined.DeleteOutline, if (greek) "Διαγραφή συζήτησης" else tr("Clear conversation"))
                 }

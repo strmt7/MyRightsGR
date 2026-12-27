@@ -153,7 +153,6 @@
   "I couldn’t place that. Try a word like “parcel” or “wages”.": "Нисам препознао тему. Пробајте са речју „пошиљка“ или „плата“.",
   "Tell me what happened, leaving out personal details. We can work out who to contact and what to have ready.": "Опишите шта се догодило, без личних података. Хајде да видимо коме можете да се обратите и шта да припремите.",
   "This conversation stays on your device. Replies come from the guides and aren’t legal advice.": "Разговор остаје на уређају. Одговори се заснивају на водичима и нису правни савет.",
-  "Gemma 4 · experimental AI topic search": "Gemma 4 · пробна претрага тема помоћу вештачке интелигенције",
   "Which of these fits best?": "Шта најбоље описује вашу ситуацију?",
   "I can’t confirm a deadline for your case. Check the source before waiting for a reply.": "Не могу да потврдим рок за ваш случај. Проверите званични извор пре него што одлучите да сачекате одговор.",
   "You’ll find more options in the guide.": "У водичу можете погледати и друге могућности.",
@@ -529,7 +528,6 @@
   "Photos or other evidence of the problem": "Фотографије или други докази о проблему",
   "Seller’s full business details": "Пун назив и сви пословни подаци продавца",
   "Changing your mind about a purchase": "Предомислили сте се после куповине?",
-  "To check whether you can withdraw from the purchase, look at how you made the agreement, when the goods arrived and whether any exceptions apply.": "Да би се проверило да ли можете да се повучете из куповине, погледајте како сте направили уговор, када је роба стигла и да ли се примењују изузеци.",
   "Exceptions can apply to perishable goods, hygiene products you’ve unsealed, items made to your specifications and services already completed.": "Изузеци могу да се односе на кршљиву робу, хигијенске производе које сте откључали, предмете направљене по вашим спецификацијама и услуге које су већ завршене.",
   "For digital content supplied without a physical copy, check whether you expressly agreed in advance to immediate access and acknowledged that you would lose the right to withdraw. See Article 16(m) of Directive 2011/83/EU.": "За дигитални садржај без физичког носача проверите да ли сте унапред изричито пристали на тренутни приступ и потврдили да тиме губите право на одустанак. Погледајте члан 16(m) Директиве 2011/83/EU.",
   "Check the exceptions before you send the item back.": "Проверите изузеће пре него што вратите ставку.",
@@ -1154,5 +1152,9 @@
   "Related guides": "Повезани водичи",
   "I can’t confirm which exceptions apply. Check the original source.": "Не могу да потврдим који изузеци важе за вас. Проверите изворни текст.",
   "Libraries in this app": "Библиотеке које апликација користи",
-  "You can read each license in its original language.": "Сваку лиценцу можете прочитати на језику на којем је написана."
+  "You can read each license in its original language.": "Сваку лиценцу можете прочитати на језику на којем је написана.",
+  "Try on-device AI to suggest a topic": "Испробајте предлоге тема помоћу модела на уређају",
+  "Check when the goods arrived and whether any exceptions apply. If you bought online and have the right to withdraw, you can use the seller’s withdrawal option. Confirm your choice and keep the receipt showing the date and time.": "Проверите када сте примили робу и да ли за вашу куповину важи неки изузетак. Ако сте купили преко интернета и имате право да одустанете од куповине, то можете да урадите и на сајту продавца. Потврдите одустанак и сачувајте потврду са датумом и временом.",
+  "Greek Law 5317/2026 on withdrawing from an online purchase": "Грчки закон 5317/2026 о одустанку од куповине преко интернета",
+  "Government Gazette A 108, 10 July 2026. Article 69 adds Article 3ζα to Law 2251/1994. See Article 143 for the commencement provisions.": "Службени лист Грчке, серија А, бр. 108 од 10. јула 2026. Чланом 69 у Закон 2251/1994 додат је члан 3ζα. За ступање на снагу погледајте члан 143."
 }

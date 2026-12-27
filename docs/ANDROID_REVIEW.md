@@ -77,7 +77,13 @@ adb -s $qaSerial install -r apps/android/app/build/outputs/apk/androidTest/debug
 adb -s $qaSerial shell am instrument -w -e disposableVault true gr.myrights.app.debug.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-The expanded run combines AndroidX Compose UI Test and UI Automator. It contains 23 tests, including the offline privacy policy, licence navigation, typing after launch, settings, report review, emergency overlay recreation and concurrent updates to the same case. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, all languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
+The expanded run combines AndroidX Compose UI Test and UI Automator. It contains 28 tests, including first-run report choices, withdrawal of those choices after recreation, synthetic dictation, cancellation in the background, model memory checks, the offline privacy policy, licence navigation, typing after launch, settings, report review, emergency overlay recreation and concurrent updates to the same case. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, all languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
+
+## Voice and reports
+
+Use synthetic prompts and no personal accounts. Opening voice input must never start recording. On an unsupported device check that typing remains usable. On a supported physical device check denial, revocation, granting without recording, deliberate start, interruption, stop, timeout, disposal, unsupported language, airplane mode and a full phrase that exceeds the limit. Confirm that only the reviewed text is added and the user still needs to send it. Repeat for the home description and conversation. Test speech packs separately for each language. An injected recognizer cannot verify the microphone or a device vendor's implementation.
+
+On first use check the policy and report choices before continuing. Enable each option individually, restart the process, inspect the saved defaults, reset the counters, decline everything and verify the exported preview. Use an offline local picker for synthetic exports. Compare [privacy decisions](PRIVACY_AND_STORE_REVIEW.md) and [model trial evidence](MOBILE_MODEL_REVIEW.md).
 
 ## Visual regression runs
 

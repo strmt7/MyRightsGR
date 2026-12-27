@@ -1,0 +1,16 @@
+<resources>
+    <string name="voice_title">Dictare</string>
+    <string name="voice_intro">Android vă transcrie vocea pe acest dispozitiv. Aplicația nu păstrează înregistrări audio. Vorbiți doar dvs. și evitați numele și numerele actelor de identitate. Veți vedea textul înainte de a-l adăuga.</string>
+    <string name="voice_starting">Se pregătește microfonul…</string>
+    <string name="voice_listening">Vorbiți acum. Faceți o pauză când ați terminat.</string>
+    <string name="voice_finishing">Se transcrie mesajul…</string>
+    <string name="voice_unavailable">Dictarea fără internet nu este disponibilă aici. Verificați limbile descărcate pentru recunoașterea vocală în Android sau scrieți mesajul.</string>
+    <string name="voice_denied">Aplicația nu are acces la microfon. Puteți scrie sau puteți permite accesul din setările Android.</string>
+    <string name="voice_retry">Nu s-a auzit clar. Încercați din nou sau scrieți mesajul.</string>
+    <string name="voice_too_long">Fraza e prea lungă. Textul dvs. a rămas neschimbat. Încercați o frază mai scurtă.</string>
+    <string name="voice_review">Verificați mai ales datele și sumele. Puteți corecta textul și după ce îl adăugați.</string>
+    <string name="voice_start">Începeți</string>
+    <string name="voice_stop">Gata</string>
+    <string name="voice_insert">Adăugați textul</string>
+    <string name="voice_close">Închideți</string>
+</resources>

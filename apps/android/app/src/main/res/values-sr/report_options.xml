@@ -1,0 +1,17 @@
+<resources>
+    <string name="report_choices">Подаци у пријави</string>
+    <string name="report_local">Пријава остаје на овом уређају. Можете је прочитати, изменити или обрисати. Ништа се не шаље аутоматски.</string>
+    <string name="report_versions">Верзије апликације и водича</string>
+    <string name="report_device">Подаци о екрану, језику и верзији система Android</string>
+    <string name="report_count">Бројање грешака у меморији</string>
+    <string name="report_count_info">Броје се само грешке при диктирању и чувању. Бројачи се враћају на нулу када се процес апликације заврши или искључите ову опцију. Не садрже текст, звук ни идентификаторе.</string>
+    <string name="report_voice">Диктирање</string>
+    <string name="report_storage">Чување</string>
+    <string name="report_clear">Врати на нулу</string>
+    <string name="report_play">Ако делите дијагностичке податке преко Android система, Google може обавестити програмера о падовима и застојима апликације. То се посебно подешава у систему Android.</string>
+    <string name="report_no">Без додатних података</string>
+    <string name="report_save">Сачувај избор</string>
+    <string name="report_android">Дијагностика система Android</string>
+    <string name="report_include">Додај број грешака у пријаву</string>
+    <string name="pro_terms">Pro плаћате само једном. Нема аутоматске обнове. Пре плаћања проверите цену и услове у Google Play продавници. Још нема проверених рокова за подсетнике.</string>
+</resources>

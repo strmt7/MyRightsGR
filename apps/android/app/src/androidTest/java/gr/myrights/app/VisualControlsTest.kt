@@ -26,6 +26,9 @@ import gr.myrights.app.ui.AnswerChoices
 import gr.myrights.app.ui.questions
 import gr.myrights.app.ui.sectors
 import gr.myrights.app.ui.Intake
+import gr.myrights.app.ui.Dictation
+import gr.myrights.app.ui.DictationEngine
+import gr.myrights.app.ui.VoiceDialog
 import gr.myrights.domain.EvidenceItem
 import gr.myrights.app.ui.theme.MyRightsTheme
 import gr.myrights.domain.CaseRecord
@@ -51,6 +54,45 @@ class VisualControlsTest {
 
     private fun tapText(text: String) {
         requireNotNull(device.wait(Until.findObject(By.text(text)), 8_000)) { "Missing $text" }.click()
+    }
+
+    @Test fun syntheticDictationRequiresReviewAndCanBeCancelledInTheBackground() {
+        fixtureOnly()
+        var releases = 0
+        val result = AtomicReference<String?>(null)
+        val engine = object : DictationEngine {
+            override fun start(tag: String, listener: android.speech.RecognitionListener) {
+                listener.onReadyForSpeech(null)
+            }
+            override fun finish() = Unit
+            override fun release() { releases++ }
+        }
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            fun show(): Dictation {
+                val voice = Dictation(engine, "el-GR", true, 1000)
+                scenario.onActivity { activity ->
+                    activity.setContent {
+                        MyRightsTheme { VoiceDialog(voice, "Η πτήση", voice::start, result::set) {} }
+                    }
+                }
+                tapText("Έναρξη")
+                assertTrue(device.wait(Until.hasObject(By.text("Τέλος")), 8000))
+                return voice
+            }
+            val first = show()
+            scenario.onActivity { first.result("ακυρώθηκε") }
+            assertTrue(device.wait(Until.hasObject(By.text("ακυρώθηκε")), 8000))
+            assertNull(result.get())
+            tapText("Προσθήκη")
+            device.waitForIdle(1000)
+            assertEquals("Η πτήση ακυρώθηκε", result.get())
+            val second = show()
+            scenario.moveToState(androidx.lifecycle.Lifecycle.State.STARTED)
+            instrumentation.runOnMainSync { second.result("late") }
+            assertEquals(2, releases)
+            assertEquals("Η πτήση ακυρώθηκε", result.get())
+            assertEquals("", second.transcript)
+        }
     }
 
     @Test fun sellerPickerCanDismissChangeAndReturnToUnknown() {

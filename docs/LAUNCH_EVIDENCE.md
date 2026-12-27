@@ -6,7 +6,7 @@ The current build is a preview. A successful CI run verifies the build, selected
 
 Run `python tools/catalog_build/review_reader.py --out <new-local-file.html>` on main. The reader uses committed data only and refuses to replace an existing file. It links procedures to their evidence, institutions and templates, includes every graph connection and shows each record in full. Compare the language panels, particularly warnings, eligibility, exclusions, dates and terms in draft letters. An official link opens a separate site on request. The reader itself makes no requests.
 
-Record decisions privately against the revision and catalog digest shown in the reader. A qualified Greek reviewer must check each procedure, cited source and template, including the correct destination and legal effect. For each deadline confirm the trigger, exceptions, suspensions, unit and counting method. Month and year intervals are preserved as such. The app deliberately leaves them uncalculated. Check the original [1994 publication](https://api.et.gr/apiFEK/1/1994/191/pdf) against later amendments, including the [2022 law](https://api.et.gr/apiLAW/1/2022/4967/pdf). Neither document alone is a current consolidation. Recheck the [postal regulator's complaint process](https://www.eett.gr/katanalotes/tachydromikes-ypiresies/diacheirisi-kataggelion/) before relying on any time limit.
+Record decisions privately against the revision and catalog digest shown in the reader. A qualified Greek reviewer must check each procedure, cited source and template, including the correct destination and legal effect. For each deadline confirm the trigger, exceptions, suspensions, unit and counting method. Month and year intervals are preserved as such. The app deliberately leaves them uncalculated. Check the original [1994 publication](https://api.et.gr/apiFEK/1/1994/191/pdf) against later amendments, including the [2022 law](https://api.et.gr/apiLAW/1/2022/4967/pdf) and [online withdrawal amendment](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=63). No single publication is a current consolidation. Recheck the [postal regulator's complaint process](https://www.eett.gr/katanalotes/tachydromikes-ypiresies/diacheirisi-kataggelion/) before relying on any time limit.
 
 The builder still emits a draft. Signing a draft cannot grant approval. Only after independent sign-off should the reviewed records and catalog status be incorporated into a new, numerically higher version with current dates. Rebuild and recheck all translations, scenarios and notices. Every changed version needs fresh review evidence.
 
@@ -27,13 +27,16 @@ The variables represent the catalog assets directory, independently retained pub
 
 ## Store and privacy review
 
+Compare the [report controls, Vitals workflow and legal questions](PRIVACY_AND_STORE_REVIEW.md) with the actual Play account before distribution.
+
 | Flow | Evidence to compare with the production app | Still requires confirmation |
 | --- | --- | --- |
 | Cases, attachments, search and chat | Local storage and memory, no app account or direct internet permission | Verify deletion and OS backup exclusions on physical devices |
-| Pro entitlement | Google Play refresh on launch and resume, purchase and restore through Play | Verify the actual Play SDK disclosures and Play Console answers for this version |
+| Pro entitlement | Google Play refresh after Welcome and on return, purchase and restore through Play | Verify the actual Play SDK disclosures and Play Console answers for this version |
+| Dictation | Optional Android on-device speech on supported devices. Review before insertion | Check physical provider, language support and permission withdrawal |
 | Reports and exports | The user previews information and chooses a destination. Text reports, PDF and ZIP exports can leave the app | Check saved content, optional details, redaction and destination warnings. A user-selected provider may sync files |
 | Public services | External links and explicit handoff. No automatic filing or automatic retry | Check each recipient and official link. Show the independent-app disclaimer and source links in the listing |
-| Privacy policy | Settings includes offline text in seven languages | Add approved contact details, make the final policy publicly accessible and enter the URL in Play Console |
+| Privacy policy | Welcome and Settings include offline text in seven languages | Add approved contact details, make the final policy publicly accessible and enter the URL in Play Console |
 
 Google's [core SDK disclosure](https://developers.google.com/android/guides/play-data-disclosure) covers Base, Basement and Tasks. Do not extrapolate it to all versions, Billing, Location, Places or DataTransport. Check [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469), [User Data](https://support.google.com/googleplay/android-developer/answer/10144311), [government information policy](https://support.google.com/googleplay/android-developer/answer/9514050) and the [commercial audit](../licenses/GOOGLE_SDK_REVIEW.md). Do not declare the entire app free of collection solely from the merged permissions.
 

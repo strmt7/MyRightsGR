@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "catalog_version": "2026.12.27.2",
+  "catalog_version": "2026.12.27.3",
   "created_at": "2026-12-27T00:00:00Z",
   "expires_at": "2027-03-27T00:00:00Z",
   "status": "draft",
@@ -694,6 +694,21 @@
       "reuse_status": "original_summary_link_only",
       "review_status": "draft_needs_legal_review",
       "content_hash": "ref_only_energy_myrae"
+    },
+    {
+      "id": "src_law_5317_2026",
+      "title_el": "Ν. 5317/2026 — Υπαναχώρηση από διαδικτυακή αγορά",
+      "title_en": "Greek Law 5317/2026 on withdrawing from an online purchase",
+      "url": "https://api.et.gr/apiLAW/1/2026/5317/pdf#page=63",
+      "legal_reference": "ΦΕΚ Α΄ 108/10.07.2026. Το άρθρο 69 προσθέτει το άρθρο 3ζα στον ν. 2251/1994. Δείτε και το άρθρο 143 για την έναρξη ισχύος.",
+      "retrieved_at": "2026-12-27",
+      "effective_from": "2026-07-10",
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:a123a89df6adaf7573d6f6bce6ec2e9c759bb11d1b1745f6205ea1919d331014",
+      "legal_reference_en": "Government Gazette A 108, 10 July 2026. Article 69 adds Article 3ζα to Law 2251/1994. See Article 143 for the commencement provisions."
     }
   ],
   "authorities": [
@@ -1478,8 +1493,8 @@
       "territorial_scope": "GR_EU",
       "title_el": "Υπαναχώρηση από αγορά",
       "title_en": "Changing your mind about a purchase",
-      "summary_el": "Αν αλλάξατε γνώμη, δείτε πώς κάνατε την αγορά και πότε παραλάβατε το προϊόν. Ελέγξτε αν έχετε δικαίωμα υπαναχώρησης στη δική σας περίπτωση.",
-      "summary_en": "To check whether you can withdraw from the purchase, look at how you made the agreement, when the goods arrived and whether any exceptions apply.",
+      "summary_el": "Δείτε πότε παραλάβατε το προϊόν και αν ισχύει κάποια εξαίρεση. Αν αγοράσατε από το διαδίκτυο και έχετε δικαίωμα υπαναχώρησης, μπορείτε να το ασκήσετε και από τη σελίδα του καταστήματος. Επιβεβαιώστε την υπαναχώρηση και κρατήστε το αποδεικτικό με την ημερομηνία και την ώρα.",
+      "summary_en": "Check when the goods arrived and whether any exceptions apply. If you bought online and have the right to withdraw, you can use the seller’s withdrawal option. Confirm your choice and keep the receipt showing the date and time.",
       "keywords": [
         "υπαναχωρηση",
         "14 μερες",
@@ -1586,7 +1601,8 @@
       "template_id": "tpl_consumer_withdrawal_14d",
       "source_ids": [
         "src_law_2251_1994",
-        "src_eu_2011_83"
+        "src_eu_2011_83",
+        "src_law_5317_2026"
       ],
       "version": "1.0.0",
       "status": "candidate",

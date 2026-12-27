@@ -16,9 +16,19 @@
 
 Η εφαρμογή κρυπτογραφεί τους φακέλους και τα συνημμένα που αποθηκεύετε στη συσκευή με AES-256-GCM και προστατεύει τα κλειδιά μέσω Android Keystore. Οι φάκελοι μένουν στη συσκευή μέχρι να διαγραφούν. Δεν αποστέλλονται στον δημιουργό της εφαρμογής και δεν περιλαμβάνονται στα αυτόματα αντίγραφα ασφαλείας του Android. Η εφαρμογή θυμάται τις ρυθμίσεις σας, όπως τη γλώσσα και τη φραγή στιγμιότυπων. Δεν ζητά την τοποθεσία σας και δεν χρησιμοποιεί διαφημίσεις ή υπηρεσίες ανάλυσης της χρήσης σας.
 
+### Αν προτιμάτε να μιλήσετε
+
+Σε συσκευές που το υποστηρίζουν, το Android μετατρέπει τα λόγια σας σε κείμενο στη συσκευή. Η εφαρμογή ζητά πρόσβαση στο μικρόφωνο μόνο αν επιλέξετε υπαγόρευση. Δεν κρατά αρχείο ήχου. Ελέγξτε το κείμενο πριν το προσθέσετε. Μπορείτε να το διορθώσετε ή να συνεχίσετε γράφοντας. Η άδεια ανακαλείται από τις ρυθμίσεις του Android.
+
+### Αν κάτι δεν λειτουργεί
+
+Από την οθόνη υποδοχής ή τις Ρυθμίσεις επιλέγετε τι θα περιέχει μια αναφορά. Αρχικά περιλαμβάνονται μόνο οι εκδόσεις της εφαρμογής και των οδηγών, πέρα από όσα γράφετε εσείς. Αν θέλετε, προσθέστε στοιχεία για την οθόνη, τη γλώσσα και την έκδοση Android. Μπορείτε επίσης να επιλέξετε να μετρά η εφαρμογή πόσες φορές απέτυχε η υπαγόρευση ή η αποθήκευση. Οι μετρήσεις μένουν στη μνήμη. Μηδενίζονται όταν τις διαγράφετε, απενεργοποιείτε την επιλογή ή τερματίζεται η διεργασία. Οι επιλογές σας αποθηκεύονται στη συσκευή.
+
+Η κοινή χρήση διαγνωστικών με την Google ρυθμίζεται χωριστά στο Android. Αν την έχετε επιλέξει, ο δημιουργός μπορεί να ενημερώνεται για σφάλματα ή για περιπτώσεις όπου η εφαρμογή σταμάτησε να ανταποκρίνεται.
+
 ### Πότε επικοινωνεί με άλλες υπηρεσίες
 
-- Όταν ανοίγετε την εφαρμογή ή επιστρέφετε σε αυτή, γίνεται έλεγχος μέσω του Google Play για την πρόσβασή σας στο Pro. Το Google Play διεκπεραιώνει την πληρωμή με τους δικούς του όρους. Η εφαρμογή χρησιμοποιεί το αποδεικτικό αγοράς για την επιβεβαίωση και κρατά στη συσκευή την ένδειξη πρόσβασης. Δεν διαβιβάζει τους φακέλους σας στο Google Play. Ο δημιουργός της εφαρμογής δεν λαμβάνει στοιχεία κάρτας.
+- Αφού περάσετε την οθόνη υποδοχής και κάθε φορά που επιστρέφετε στην εφαρμογή, ελέγχουμε μέσω του Google Play αν έχετε αγοράσει το Pro. Το Google Play διεκπεραιώνει την πληρωμή με τους δικούς του όρους. Η εφαρμογή χρησιμοποιεί το αποδεικτικό αγοράς για την επιβεβαίωση και κρατά στη συσκευή την ένδειξη πρόσβασης. Δεν διαβιβάζει τους φακέλους σας στο Google Play. Ο δημιουργός της εφαρμογής δεν λαμβάνει στοιχεία κάρτας.
 - Εσείς επιλέγετε αν θα ανοίξετε έναν σύνδεσμο ή θα καλέσετε έναν αριθμό. Αν επιβεβαιώσετε ότι θέλετε να ανοίξει ένα προσχέδιο email, η εφαρμογή αλληλογραφίας λαμβάνει το κείμενο και τη διεύθυνση του παραλήπτη. Το άνοιγμα δεν σημαίνει ότι το μήνυμα έχει σταλεί. Ισχύουν οι όροι της άλλης εφαρμογής.
 - Τα στιγμιότυπα οθόνης, το πρόχειρο και τα αρχεία που εξάγετε μπορεί να περιέχουν προσωπικά στοιχεία. Η αναφορά προβλήματος αποθηκεύεται ως αρχείο κειμένου στο σημείο που θα επιλέξετε. Προαιρετικά περιλαμβάνει εκδόσεις λογισμικού, γλώσσα, διαστάσεις παραθύρου και κλίμακα γραμματοσειράς. Δεν αποστέλλεται αυτόματα. Ελέγξτε το κείμενο ακόμη κι αν έχουν καλυφθεί αριθμοί ή διευθύνσεις email. Η εφαρμογή δεν κρυπτογραφεί τα αρχεία αναφοράς, PDF ή ZIP. Αν επιλέξετε υπηρεσία αποθήκευσης στο διαδίκτυο, ισχύουν οι όροι της.
 
@@ -40,9 +50,19 @@ You can look up a guide and discuss a case without creating an account in MyRigh
 
 The app encrypts saved cases and attachments on your device using AES-256-GCM with keys protected by Android Keystore. They remain there until deleted. They are excluded from Android’s automatic backups. The developer does not receive your cases. The app remembers preferences such as language and screenshot protection. It does not request location, show ads or track app usage.
 
+### If you prefer to speak
+
+On supported devices Android turns speech into text locally. The app asks for microphone access only if you choose dictation and keeps no audio file. Review the text before adding it. You can edit it or keep typing instead. You can revoke access in Android settings.
+
+### If something goes wrong
+
+Choose what goes into a report on the welcome screen or in Settings. By default, only the app and guide versions accompany what you enter. You can add screen details, language and Android version. Separately, you can have the app count failed dictation and save attempts in memory. Counts clear when you reset them, switch counting off or the app process ends. Your choices are saved on this device.
+
+Android has its own setting for sharing diagnostics with Google. If you have enabled it, the developer may receive information about crashes and freezes through Google Play.
+
 ### When other services are involved
 
-- When you open or return to MyRightsGR, the app checks your access to Pro through Google Play. Play handles payments under its own terms. The app uses purchase tokens in memory to acknowledge purchases and stores an access flag on the device. It does not send case files to Play. The developer does not receive your card details.
+- After you continue past the welcome screen and whenever you return to the app, we check with Google Play whether you own Pro. Play handles payments under its own terms. The app uses purchase tokens in memory to acknowledge purchases and stores an access flag on the device. It does not send case files to Play. The developer does not receive your card details.
 - You decide when to open a website or dial a number. When you confirm an eligible email handoff, your mail app receives the recipient and draft. Opening the draft does not confirm delivery. The other app’s terms apply.
 - Screenshots, clipboard content and exports may contain private information. A problem report is a text file saved where you choose. You can include software versions, language, window dimensions and font scale. The app does not send the report automatically. Check the preview even if some numbers and email addresses have been masked. The app does not encrypt report files or PDF and ZIP exports. If you choose a cloud provider, that provider’s terms apply.
 

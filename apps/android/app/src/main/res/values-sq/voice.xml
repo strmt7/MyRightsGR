@@ -1,0 +1,16 @@
+<resources>
+    <string name="voice_title">Diktoni tekstin</string>
+    <string name="voice_intro">Android e kthen zërin tuaj në tekst në këtë pajisje. Aplikacioni nuk ruan audio. Flisni vetëm ju, pa përmendur emra ose numra identifikimi. Do ta shihni tekstin para se ta shtoni.</string>
+    <string name="voice_starting">Po hapet mikrofoni…</string>
+    <string name="voice_listening">Flisni tani. Kur të mbaroni, bëni një pauzë.</string>
+    <string name="voice_finishing">Po përgatitet teksti…</string>
+    <string name="voice_unavailable">Diktimi pa internet nuk është i disponueshëm këtu. Kontrolloni gjuhët e shkarkuara për njohjen e zërit në Android ose shkruani mesazhin.</string>
+    <string name="voice_denied">Aplikacioni nuk mund të përdorë mikrofonin. Mund të shkruani ose të lejoni përdorimin e tij te cilësimet e Android.</string>
+    <string name="voice_retry">Nuk u dëgjua qartë. Provoni përsëri ose shkruani mesazhin.</string>
+    <string name="voice_too_long">Fraza nuk nxë e gjitha. Teksti juaj nuk ka ndryshuar. Provoni një frazë më të shkurtër.</string>
+    <string name="voice_review">Kontrolloni sidomos datat dhe shumat. Tekstin mund ta korrigjoni edhe pasi ta shtoni.</string>
+    <string name="voice_start">Filloni</string>
+    <string name="voice_stop">Mbarova</string>
+    <string name="voice_insert">Shtoni tekstin</string>
+    <string name="voice_close">Mbyll</string>
+</resources>

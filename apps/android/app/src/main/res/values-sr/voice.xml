@@ -1,0 +1,16 @@
+<resources>
+    <string name="voice_title">Гласовни унос</string>
+    <string name="voice_intro">Android претвара ваш говор у текст на овом уређају. Апликација не чува звучни запис. Говорите само ви и изоставите имена и бројеве личних докумената. Видећете текст пре него што га додате.</string>
+    <string name="voice_starting">Микрофон се укључује…</string>
+    <string name="voice_listening">Говорите сада. Кад завршите, направите паузу.</string>
+    <string name="voice_finishing">Говор се претвара у текст…</string>
+    <string name="voice_unavailable">Гласовни унос без интернета овде није доступан. Проверите преузете језике за препознавање говора у подешавањима Android система или откуцајте поруку.</string>
+    <string name="voice_denied">Апликација нема приступ микрофону. Можете да куцате или да дозволите приступ у подешавањима Android система.</string>
+    <string name="voice_retry">Није се добро чуло. Покушајте поново или откуцајте поруку.</string>
+    <string name="voice_too_long">Нема места за целу реченицу. Текст је остао непромењен. Покушајте с краћом реченицом.</string>
+    <string name="voice_review">Посебно проверите датуме и износе. Текст можете да исправите и кад га додате.</string>
+    <string name="voice_start">Почни</string>
+    <string name="voice_stop">Готово</string>
+    <string name="voice_insert">Додај текст</string>
+    <string name="voice_close">Затвори</string>
+</resources>

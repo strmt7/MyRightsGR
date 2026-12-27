@@ -34,6 +34,36 @@
       "notes": "Local topic proposals only. No weights in the app. Needs Greek, Greeklish and English validation on physical Android devices."
     },
     {
+      "id": "qwen3-0.6b-litert",
+      "family": "Qwen3",
+      "version": "0.6B dynamic INT4",
+      "license": "Apache-2.0",
+      "source_url": "https://huggingface.co/litert-community/Qwen3-0.6B/tree/8d42ab5f1db14cad987fac57aeb17d070f9e180d",
+      "greek_supported": null,
+      "min_ram_gb": 3,
+      "runtime": "LiteRT-LM 0.21.0 (Android debug only)",
+      "weights_sha256": "bf1aba9ce8d963124407353c6aa4cbf72eba78db21ae133de983eac672ce83e0",
+      "benchmark_report": null,
+      "approved": false,
+      "rollback_target": "deterministic_fallback",
+      "notes": "Small CPU text trial, 343490560 bytes. No weights in the app. No generated legal answers or voice recognition."
+    },
+    {
+      "id": "qwen3.5-0.8b-litert",
+      "family": "Qwen3.5",
+      "version": "0.8B mixed48 h1024",
+      "license": "Apache-2.0",
+      "source_url": "https://huggingface.co/litert-community/Qwen3.5-0.8B/tree/c35e1d1b0a855f085b3ddd970061b0a409293c47",
+      "greek_supported": null,
+      "min_ram_gb": 3,
+      "runtime": "LiteRT-LM 0.21.0 (Android debug only)",
+      "weights_sha256": "61c65dbcaa86461184df1b60a82941c5d3e65fb535411d1b2192ccf222e98b35",
+      "benchmark_report": null,
+      "approved": false,
+      "rollback_target": "deterministic_fallback",
+      "notes": "Experimental CPU text comparison. At best one exact label in six synthetic messages across three prompts. Excluded from the app."
+    },
+    {
       "id": "qwen3.5-2b-q4",
       "family": "Qwen3.5",
       "version": "2B",

@@ -391,6 +391,10 @@ private fun Composer(state: Intake, greek: Boolean, compact: Boolean, submit: ()
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.privacy_prompt),
                     Modifier.weight(1f), color = colors.onSurfaceVariant, style = fonts.labelSmall)
+                VoicePrompt(state.query, 4000) {
+                    state.description.setTextAndPlaceCursorAtEnd(it)
+                    state.submitted = null
+                }
                 FilledIconButton(submit, enabled = canSearch, modifier = Modifier.size(48.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = colors.primary,

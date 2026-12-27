@@ -1,0 +1,16 @@
+<resources>
+    <string name="voice_title">Voice input</string>
+    <string name="voice_intro">Android turns your speech into text on this device. The app doesn’t save audio. Speak only for yourself and leave out names and ID numbers. You’ll see the text before adding it.</string>
+    <string name="voice_starting">Getting the microphone ready…</string>
+    <string name="voice_listening">Speak now. Pause when you’re done.</string>
+    <string name="voice_finishing">Turning speech into text…</string>
+    <string name="voice_unavailable">Offline dictation isn’t available here. Check your downloaded speech languages in Android or type your message.</string>
+    <string name="voice_denied">The app can’t use the microphone. Type instead or allow microphone access in Android settings.</string>
+    <string name="voice_retry">That didn’t come through clearly. Try again or type your message.</string>
+    <string name="voice_too_long">The whole phrase won’t fit. Your draft hasn’t changed. Try a shorter phrase.</string>
+    <string name="voice_review">Check dates and amounts carefully. You can edit the text after you add it.</string>
+    <string name="voice_start">Start</string>
+    <string name="voice_stop">Done</string>
+    <string name="voice_insert">Add text</string>
+    <string name="voice_close">Close</string>
+</resources>

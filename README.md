@@ -6,11 +6,13 @@ Start with a short description, such as “Το δέμα μου ήρθε χτυ�
 
 Greek is the default. Tap the flag to choose Ελληνικά, English, Shqip, Română, Български, Српски or Türkçe. The five additional translations still need native and legal review. Official source documents remain in their original languages.
 
-The offline catalog contains 61 draft procedures, 46 references, 42 directory entries, 27 relationships and 50 templates. Some entries point to official reading material only. This catalog covers selected situations. It does not contain every Greek law, circular or authority. See the [release checklist](docs/RELEASE_CHECKLIST.md) and [implementation status](docs/FUTURE_IMPLEMENTATION_PLAN.md).
+The offline catalog contains 61 draft procedures, 47 references, 42 directory entries, 27 relationships and 50 templates. Some entries point to official reading material only. This catalog covers selected situations. It does not contain every Greek law, circular or authority. See the [release checklist](docs/RELEASE_CHECKLIST.md) and [implementation status](docs/FUTURE_IMPLEMENTATION_PLAN.md).
 
 ## Privacy and capabilities
 
 - Kotlin and Compose for Android 8 and later. No mandatory backend, account, cloud inference, ads or telemetry. External sites and the phone dialer open only through user actions.
+- Dictate a draft on supported Android 12+ devices, check it and add it to your message. Typing remains available. The [model trials](docs/MOBILE_MODEL_REVIEW.md) are separate from dictation.
+- Choose [report details](docs/PRIVACY_AND_STORE_REVIEW.md) on the welcome screen or in Settings. Preview the text and decide where to save it.
 - Local three-valued rules, Greek and Greeklish search, evidence checklists and source references. An unreviewed route cannot activate generated legal claims, submission handoff or verified reminders.
 - Search active or closed cases by label or procedure. Save a private preparation checklist. A tick records personal progress and never attaches or certifies evidence. Labels and ticks stay out of PDF and ZIP exports.
 - Use Settings to reorder or hide home topics, adjust colours, type and motion, or change screenshot protection. Hidden topics remain available under All topics.

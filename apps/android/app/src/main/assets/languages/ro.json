@@ -153,7 +153,6 @@
   "I couldn’t place that. Try a word like “parcel” or “wages”.": "Nu am identificat subiectul. Încercați cu un cuvânt precum „colet” sau „salariu”.",
   "Tell me what happened, leaving out personal details. We can work out who to contact and what to have ready.": "Povestiți pe scurt ce s-a întâmplat, fără date personale. Haideți să vedem cui vă puteți adresa și ce ar fi bine să aveți la îndemână.",
   "This conversation stays on your device. Replies come from the guides and aren’t legal advice.": "Conversația rămâne pe dispozitiv. Răspunsurile se bazează pe ghiduri și nu constituie consultanță juridică.",
-  "Gemma 4 · experimental AI topic search": "Gemma 4 · căutare experimentală cu IA",
   "Which of these fits best?": "Care dintre acestea descrie cel mai bine situația dvs.?",
   "I can’t confirm a deadline for your case. Check the source before waiting for a reply.": "Nu pot confirma un termen pentru cazul dvs. Verificați sursa oficială înainte de a aștepta un răspuns.",
   "You’ll find more options in the guide.": "Veți găsi mai multe opțiuni în ghid.",
@@ -529,7 +528,6 @@
   "Photos or other evidence of the problem": "Fotografii sau alte dovezi ale problemei",
   "Seller’s full business details": "Detaliile complete ale vânzătorului",
   "Changing your mind about a purchase": "V-ați răzgândit după ce ați cumpărat ceva?",
-  "To check whether you can withdraw from the purchase, look at how you made the agreement, when the goods arrived and whether any exceptions apply.": "Pentru a afla dacă vă puteți retrage din contract, verificați cum ați încheiat contractul, când a sosit produsul și dacă există excepții.",
   "Exceptions can apply to perishable goods, hygiene products you’ve unsealed, items made to your specifications and services already completed.": "Excepții pot fi produsele perisabile, produsele de igienă pe care le-ați desigilat, articolele fabricate conform specificațiilor dvs. și serviciile deja finalizate.",
   "For digital content supplied without a physical copy, check whether you expressly agreed in advance to immediate access and acknowledged that you would lose the right to withdraw. See Article 16(m) of Directive 2011/83/EU.": "În cazul conținutului digital furnizat fără o copie fizică, verificați dacă ați fost de acord în prealabil cu accesul imediat și dacă ați luat la cunoștință că vă veți pierde dreptul de retragere. A se vedea articolul 16 litera (m) din Directiva 2011/83/UE.",
   "Check the exceptions before you send the item back.": "Verificați excepțiile înainte de a returna articolul.",
@@ -1154,5 +1152,9 @@
   "Related guides": "Ghiduri pe această temă",
   "I can’t confirm which exceptions apply. Check the original source.": "Nu pot confirma ce excepții se aplică. Consultați sursa originală.",
   "Libraries in this app": "Bibliotecile folosite de aplicație",
-  "You can read each license in its original language.": "Puteți citi fiecare licență în limba în care a fost redactată."
+  "You can read each license in its original language.": "Puteți citi fiecare licență în limba în care a fost redactată.",
+  "Try on-device AI to suggest a topic": "Sugestii de subiecte cu un model local în teste",
+  "Check when the goods arrived and whether any exceptions apply. If you bought online and have the right to withdraw, you can use the seller’s withdrawal option. Confirm your choice and keep the receipt showing the date and time.": "Verificați când ați primit produsul și dacă vi se aplică vreo excepție. Dacă ați cumpărat online și aveți dreptul să vă retrageți din contract, puteți folosi opțiunea de retragere de pe site-ul vânzătorului. Confirmați retragerea și păstrați dovada cu data și ora.",
+  "Greek Law 5317/2026 on withdrawing from an online purchase": "Legea elenă 5317/2026 privind retragerea dintr-un contract încheiat online",
+  "Government Gazette A 108, 10 July 2026. Article 69 adds Article 3ζα to Law 2251/1994. See Article 143 for the commencement provisions.": "Monitorul Oficial al Greciei, seria A, nr. 108 din 10 iulie 2026. Articolul 69 introduce articolul 3ζα în Legea 2251/1994. Pentru intrarea în vigoare, vedeți articolul 143."
 }

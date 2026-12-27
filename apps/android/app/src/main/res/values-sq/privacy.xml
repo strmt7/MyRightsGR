@@ -6,7 +6,7 @@
     <string name="privacy_cases_title">Dosjet tuaja</string>
     <string name="privacy_cases_body">Kur ruani një çështje, aplikacioni i enkripton të dhënat dhe dokumentet e bashkëngjitura në pajisjen tuaj. Nuk ia dërgon ato zhvilluesit. Nuk kërkon vendndodhjen tuaj, nuk shfaq reklama dhe nuk ndjek si e përdorni aplikacionin.</string>
     <string name="privacy_billing_title">Kur lidhet aplikacioni me Google Play</string>
-    <string name="privacy_billing_body">Sa herë që e hapni aplikacionin ose ktheheni tek ai, aplikacioni verifikon në Google Play nëse e keni blerë Pro. Në pajisje ruhet nëse keni qasje. Pagesën e kryen Google Play. Ne nuk i dërgojmë dosjet tuaja.</string>
+    <string name="privacy_billing_body">Pasi kaloni ekranin e mirëseardhjes dhe sa herë që ktheheni në aplikacion, kontrollojmë në Google Play nëse e keni blerë Pro. Në pajisje ruhet nëse keni qasje. Pagesën e kryen Google Play. Ne nuk i dërgojmë dosjet tuaja.</string>
     <string name="privacy_sharing_title">Çfarë ndani me të tjerët</string>
     <string name="privacy_sharing_body">Ju vendosni kur të hapni një lidhje, të telefononi apo të kaloni tekst në një aplikacion tjetër. Atje vlejnë kushtet e atij aplikacioni. Kontrolloni pamjet e ekranit, tekstin e kopjuar dhe skedarët PDF ose ZIP. Skedarët e eksportuar nuk janë të enkriptuar.</string>
     <string name="privacy_report_title">Kur raportoni një problem</string>

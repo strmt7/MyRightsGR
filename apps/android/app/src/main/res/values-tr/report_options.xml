@@ -1,0 +1,17 @@
+<resources>
+    <string name="report_choices">Rapor ayrıntıları</string>
+    <string name="report_local">Raporunuz bu cihazda kalır. Okuyabilir, düzenleyebilir veya silebilirsiniz. Hiçbir şey otomatik olarak gönderilmez.</string>
+    <string name="report_versions">Uygulama ve rehber sürümleri</string>
+    <string name="report_device">Ekran bilgileri, dil ve Android sürümü</string>
+    <string name="report_count">Hataları bellekte say</string>
+    <string name="report_count_info">Yalnızca sesle yazma ve kaydetme hataları sayılır. Uygulama işlemi sonlandığında veya bu seçeneği kapattığınızda sayaçlar sıfırlanır. Metin, ses veya kimlik bilgisi içermez.</string>
+    <string name="report_voice">Sesle yazma</string>
+    <string name="report_storage">Kaydetme</string>
+    <string name="report_clear">Sayaçları sıfırla</string>
+    <string name="report_play">Android üzerinden tanılama verilerini paylaşmayı seçtiyseniz Google kilitlenme ve donma bilgilerini geliştiriciye iletebilir. Bunu Android ayarlarından ayrıca yönetebilirsiniz.</string>
+    <string name="report_no">İsteğe bağlı bilgileri ekleme</string>
+    <string name="report_save">Seçimlerimi kaydet</string>
+    <string name="report_android">Android tanılama verileri</string>
+    <string name="report_include">Hata sayılarını rapora ekle</string>
+    <string name="pro_terms">Pro için yalnızca bir kez ödeme yaparsınız. Otomatik yenileme yoktur. Ödemeden önce Google Play’de fiyatı ve koşulları kontrol edin. Hatırlatıcılar için henüz doğrulanmış bir süre yok.</string>
+</resources>

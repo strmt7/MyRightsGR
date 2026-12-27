@@ -1,0 +1,17 @@
+<resources>
+    <string name="report_choices">Të dhënat e raportit</string>
+    <string name="report_local">Raporti mbetet në këtë pajisje. Mund ta lexoni, ta ndryshoni ose ta fshini. Asgjë nuk dërgohet automatikisht.</string>
+    <string name="report_versions">Versioni i aplikacionit dhe i udhëzuesve</string>
+    <string name="report_device">Të dhënat e ekranit, gjuha dhe versioni i Android</string>
+    <string name="report_count">Numërimi i gabimeve në kujtesë</string>
+    <string name="report_count_info">Numërohen vetëm dështimet gjatë diktimit dhe ruajtjes. Numrat fshihen kur mbyllet procesi i aplikacionit ose kur e çaktivizoni këtë mundësi. Nuk përfshijnë tekst, audio apo të dhëna identifikuese.</string>
+    <string name="report_voice">Diktimi</string>
+    <string name="report_storage">Ruajtja</string>
+    <string name="report_clear">Rivendosni në zero</string>
+    <string name="report_play">Nëse ndani të dhëna diagnostikuese në Android, Google mund të njoftojë zhvilluesin kur aplikacioni mbyllet papritur ose ngec. Kjo zgjedhje bëhet veçmas në cilësimet e Android.</string>
+    <string name="report_no">Pa të dhëna shtesë</string>
+    <string name="report_save">Ruani zgjedhjet</string>
+    <string name="report_android">Diagnostikimi në Android</string>
+    <string name="report_include">Shtoni numrin e gabimeve në raport</string>
+    <string name="pro_terms">Për Pro paguani vetëm një herë. Nuk ka rinovim automatik. Kontrolloni çmimin dhe kushtet në Google Play para pagesës. Ende nuk ka afate të verifikuara për kujtesat.</string>
+</resources>

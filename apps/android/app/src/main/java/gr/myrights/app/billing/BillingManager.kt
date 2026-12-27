@@ -75,7 +75,9 @@ class PlayBillingManager(
 
     fun connect() = queryProductAndPurchases()
 
-    fun queryProductAndPurchases() = refresh()
+    fun queryProductAndPurchases() {
+        if (vaultStore.isOnboardingAccepted()) refresh()
+    }
 
     fun restorePurchases() = refresh(manual = true)
 

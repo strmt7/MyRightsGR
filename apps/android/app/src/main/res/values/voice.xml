@@ -1,0 +1,16 @@
+<resources>
+    <string name="voice_title">Φωνητική εισαγωγή</string>
+    <string name="voice_intro">Το Android μετατρέπει τη φωνή σας σε κείμενο στη συσκευή. Η εφαρμογή δεν αποθηκεύει ήχο. Μιλήστε μόνο εσείς, χωρίς ονόματα ή αριθμούς ταυτότητας. Θα δείτε το κείμενο πριν το προσθέσετε.</string>
+    <string name="voice_starting">Άνοιγμα μικροφώνου…</string>
+    <string name="voice_listening">Μιλήστε τώρα. Όταν τελειώσετε, κάντε μια παύση.</string>
+    <string name="voice_finishing">Η φωνή σας γίνεται κείμενο…</string>
+    <string name="voice_unavailable">Η αναγνώριση φωνής εκτός σύνδεσης δεν είναι διαθέσιμη εδώ. Ελέγξτε τις γλώσσες που έχετε κατεβάσει στο Android ή γράψτε το κείμενό σας.</string>
+    <string name="voice_denied">Η εφαρμογή δεν έχει πρόσβαση στο μικρόφωνο. Μπορείτε να γράψετε ή να δώσετε άδεια από τις ρυθμίσεις του Android.</string>
+    <string name="voice_retry">Δεν καταγράφηκε καθαρά η φράση. Δοκιμάστε ξανά ή γράψτε την.</string>
+    <string name="voice_too_long">Δεν χωράει όλη η φράση. Το κείμενό σας έμεινε όπως ήταν. Δοκιμάστε κάτι πιο σύντομο.</string>
+    <string name="voice_review">Ελέγξτε ιδίως ημερομηνίες και ποσά. Μπορείτε να διορθώσετε το κείμενο και μετά την προσθήκη.</string>
+    <string name="voice_start">Έναρξη</string>
+    <string name="voice_stop">Τέλος</string>
+    <string name="voice_insert">Προσθήκη</string>
+    <string name="voice_close">Κλείσιμο</string>
+</resources>

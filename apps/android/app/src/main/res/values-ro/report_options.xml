@@ -1,0 +1,17 @@
+<resources>
+    <string name="report_choices">Detaliile raportului</string>
+    <string name="report_local">Raportul rămâne pe acest dispozitiv. Îl puteți citi, modifica sau șterge. Nu se trimite nimic automat.</string>
+    <string name="report_versions">Versiunile aplicației și ale ghidurilor</string>
+    <string name="report_device">Detalii despre ecran, limbă și versiunea Android</string>
+    <string name="report_count">Numărați erorile în memorie</string>
+    <string name="report_count_info">Sunt numărate doar erorile de dictare și de salvare. Contoarele se resetează când se încheie procesul aplicației sau dezactivați opțiunea. Nu conțin text, înregistrări audio sau identificatori.</string>
+    <string name="report_voice">Dictare</string>
+    <string name="report_storage">Salvare</string>
+    <string name="report_clear">Resetați contoarele</string>
+    <string name="report_play">Dacă ați ales să trimiteți date de diagnosticare prin Android, Google poate informa dezvoltatorul despre blocări și închideri neașteptate. Puteți schimba separat această opțiune în setările Android.</string>
+    <string name="report_no">Fără detalii opționale</string>
+    <string name="report_save">Salvați opțiunile</string>
+    <string name="report_android">Diagnosticare Android</string>
+    <string name="report_include">Includeți numărul de erori în raport</string>
+    <string name="pro_terms">Plătiți pentru Pro o singură dată. Nu există reînnoire automată. Verificați prețul și condițiile în Google Play înainte de plată. Încă nu există termene verificate pentru mementouri.</string>
+</resources>

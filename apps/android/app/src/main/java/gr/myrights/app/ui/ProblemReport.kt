@@ -31,10 +31,11 @@ import kotlinx.coroutines.withContext
 // No vault, account, log, clipboard, identifier or conversation access.
 internal data class Problem(
     val category: Int = 0, val frequency: Int = 0, val result: String = "",
-    val steps: String = "", val expected: String = "", val diagnostics: Boolean = false
+    val steps: String = "", val expected: String = "", val diagnostics: Boolean = false,
+    val versions: Boolean = true, val counts: Boolean = false
 ) {
     val ready get() = result.isNotBlank()
-    fun preview(greek: Boolean, environment: String): String {
+    fun preview(greek: Boolean, environment: String, build: String = "", errors: String = ""): String {
         val fields = if (greek) listOf("Τι συνέβη", "Βήματα", "Τι περίμενα")
             else listOf(tr("What happened"), tr("Steps to reproduce"), tr("Expected result"))
         return buildString {
@@ -46,6 +47,8 @@ internal data class Problem(
                     appendLine(text.trim().replace(contact, "[…]"))
                 }
             }
+            if (versions && build.isNotBlank()) appendLine("\n$build")
+            if (counts && errors.isNotBlank()) appendLine("\n$errors")
             if (diagnostics) appendLine("\n$environment")
         }
     }
@@ -60,10 +63,17 @@ internal data class Problem(
 }
 
 internal class ProblemDraft : ViewModel() {
+    private var original: Problem? = null
     var problem by mutableStateOf(Problem())
+    fun begin(options: ReportOptions) {
+        if (original != null) return
+        problem = Problem(diagnostics = options.device, versions = options.version, counts = options.counters)
+        original = problem
+    }
+    val changed get() = original != null && original != problem
     var preview by mutableStateOf<String?>(null)
     var pending: String? = null
-    fun clear() { problem = Problem(); preview = null; pending = null }
+    fun clear() { original = null; problem = Problem(); preview = null; pending = null }
 }
 
 @Composable
@@ -71,14 +81,19 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
     val state = viewModel<ProblemDraft>()
     var p by state::problem
     val context = LocalContext.current
+    val diagnostics = (context.applicationContext as gr.myrights.app.MyRightsApplication).diagnostics
+    LaunchedEffect(state) { state.begin(diagnostics.options) }
     val scope = rememberCoroutineScope()
     var status by remember { mutableStateOf("") }
     var discard by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
-    val window = LocalWindowInfo.current.containerSize
-    val density = LocalDensity.current
-    val environment = "MyRightsGR " + BuildConfig.VERSION_NAME + " · $version · API " + Build.VERSION.SDK_INT +
-        " · " + LocalLanguage.current + " · " + window.width + "×" + window.height + " px · " + density.fontScale
+    val build = "MyRightsGR " + BuildConfig.VERSION_NAME + " · " + version
+    val counts = if (diagnostics.options.counters) errorCounts(diagnostics) else ""
+    val environment = if (p.diagnostics) {
+        val window = LocalWindowInfo.current.containerSize
+        "API " + Build.VERSION.SDK_INT + " · " + LocalLanguage.current +
+            " · " + window.width + "×" + window.height + " px · " + LocalDensity.current.fontScale
+    } else ""
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
         val body = state.pending
         state.pending = null
@@ -91,6 +106,7 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
                     }.isSuccess
                 }
                 saving = false
+                if (!ok) diagnostics.saveFailed()
                 status = if (ok) {
                     if (el) "Αποθηκεύτηκε το αρχείο. Δεν στάλθηκε αναφορά." else tr("File saved. No report was sent.")
                 } else if (el) "Δεν αποθηκεύτηκε. Δοκιμάστε άλλη θέση." else tr("Couldn’t save. Try another location.")
@@ -101,8 +117,8 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
         when {
             saving -> return
             state.preview != null -> { state.preview = null; status = "" }
-            p != Problem() -> discard = true
-            else -> dismiss()
+            state.changed -> discard = true
+            else -> { state.clear(); dismiss() }
         }
     }
     val formScroll = rememberScrollState()
@@ -131,10 +147,16 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
                     label = { Text(if (el) "Τι πατήσατε πριν συμβεί;" else tr("What did you tap just before it happened?")) }, minLines = 2)
                 OutlinedTextField(p.expected, { p = p.copy(expected = it.take(800)) }, Modifier.fillMaxWidth(),
                     label = { Text(if (el) "Τι περιμένατε να γίνει;" else tr("What did you expect?")) })
+                PreferenceSwitch(stringResource(R.string.report_versions), p.versions) { p = p.copy(versions = it) }
+                if (p.versions) Text(build, style = fonts.bodySmall)
+                if (counts.isNotBlank()) {
+                    PreferenceSwitch(stringResource(R.string.report_include), p.counts) { p = p.copy(counts = it) }
+                    if (p.counts) Text(counts, style = fonts.bodySmall)
+                }
                 PreferenceSwitch(if (el) "Προσθήκη τεχνικών στοιχείων" else tr("Include technical details"), p.diagnostics) { p = p.copy(diagnostics = it) }
                 if (p.diagnostics) Text(environment, style = fonts.bodySmall)
                 Primary(if (el) "Έλεγχος αναφοράς" else tr("Review report"), p.ready) {
-                    state.preview = p.preview(el, environment)
+                    state.preview = p.preview(el, environment, build, counts)
                     scope.launch { previewScroll.scrollTo(0) }
                 }
             } else {

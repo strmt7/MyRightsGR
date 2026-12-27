@@ -19,6 +19,7 @@ def repository(revision):
 def manifest(permissions):
     key = check.ANDROID
     root = ET.Element("manifest", package="gr.myrights.app")
+    ET.SubElement(root, "uses-feature", {key + "name": "android.hardware.microphone", key + "required": "false"})
     ET.SubElement(root, "uses-sdk", {key + "minSdkVersion": "26", key + "targetSdkVersion": "37"})
     ET.SubElement(root, "application", {key + "allowBackup": "false"})
     for permission in permissions:
@@ -82,8 +83,12 @@ class ReleaseBundleTest(unittest.TestCase):
                             check.PERMISSIONS | {"android.permission.CAMERA"}):
             with self.assertRaises(SystemExit):
                 check.verify_manifest(ET.tostring(manifest(permissions)))
+        required = manifest(check.PERMISSIONS)
+        required.find("uses-feature").set(check.ANDROID + "required", "true")
+        with self.assertRaises(SystemExit):
+            check.verify_manifest(ET.tostring(required))
         extra = manifest(check.PERMISSIONS)
-        ET.SubElement(extra, "uses-permission-sdk-23", {check.ANDROID + "name": "android.permission.RECORD_AUDIO"})
+        ET.SubElement(extra, "uses-permission-sdk-23", {check.ANDROID + "name": "android.permission.READ_CONTACTS"})
         with self.assertRaises(SystemExit):
             check.verify_manifest(ET.tostring(extra))
 

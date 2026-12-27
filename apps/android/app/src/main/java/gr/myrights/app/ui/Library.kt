@@ -277,6 +277,7 @@ internal fun SettingsTab(
         }
         OutlinedButton({ privacy = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.privacy_title)) }
         OutlinedButton({ report = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.report_problem)) }
+        ReportOptionsButton()
         Personalization(isGreek) { tiles = true }
         Panel {
             Text(if (isGreek) "Αντίγραφα ασφαλείας" else tr("Backups"), style = fonts.titleMedium)
@@ -328,14 +329,17 @@ internal fun SettingsTab(
 }
 
 @Composable
-private fun PrivacyPolicy(greek: Boolean, close: () -> Unit) {
+internal fun PrivacyPolicy(greek: Boolean, close: () -> Unit) {
     val topics = remember {
         listOf(
             R.string.privacy_device_title to R.string.privacy_device_body,
+            R.string.voice_title to R.string.voice_intro,
             R.string.privacy_cases_title to R.string.privacy_cases_body,
             R.string.privacy_billing_title to R.string.privacy_billing_body,
             R.string.privacy_sharing_title to R.string.privacy_sharing_body,
             R.string.privacy_report_title to R.string.privacy_report_body,
+            R.string.report_choices to R.string.report_count_info,
+            R.string.report_android to R.string.report_play,
             R.string.privacy_erase_title to R.string.privacy_erase_body,
             R.string.privacy_authority_title to R.string.privacy_authority_body
         )

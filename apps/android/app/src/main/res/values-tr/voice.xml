@@ -1,0 +1,16 @@
+<resources>
+    <string name="voice_title">Sesle yazma</string>
+    <string name="voice_intro">Android sesinizi bu cihazda yazıya dönüştürür. Uygulama ses kaydı saklamaz. Yalnızca siz konuşun, ad ve kimlik numarası vermeyin. Eklemeden önce metni görebilirsiniz.</string>
+    <string name="voice_starting">Mikrofon açılıyor…</string>
+    <string name="voice_listening">Şimdi konuşun. Bitirdiğinizde kısa bir süre sessiz kalın.</string>
+    <string name="voice_finishing">Sesiniz yazıya dönüştürülüyor…</string>
+    <string name="voice_unavailable">Çevrimdışı sesle yazma burada kullanılamıyor. Android’de indirdiğiniz konuşma tanıma dillerini kontrol edin veya mesajınızı yazın.</string>
+    <string name="voice_denied">Uygulamanın mikrofona erişimi yok. Mesajınızı yazabilir veya Android ayarlarından mikrofon izni verebilirsiniz.</string>
+    <string name="voice_retry">Sesiniz net duyulmadı. Tekrar deneyin veya mesajınızı yazın.</string>
+    <string name="voice_too_long">Cümlenin tamamı sığmıyor. Yazdıklarınız değişmedi. Daha kısa bir cümle deneyin.</string>
+    <string name="voice_review">Özellikle tarihleri ve tutarları kontrol edin. Metni ekledikten sonra da düzenleyebilirsiniz.</string>
+    <string name="voice_start">Başlat</string>
+    <string name="voice_stop">Bitti</string>
+    <string name="voice_insert">Metni ekle</string>
+    <string name="voice_close">Kapat</string>
+</resources>

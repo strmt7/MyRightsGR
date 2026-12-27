@@ -1,0 +1,17 @@
+<resources>
+    <string name="report_choices">Στοιχεία αναφοράς</string>
+    <string name="report_local">Η αναφορά μένει στη συσκευή σας. Μπορείτε να τη διαβάσετε, να τη διορθώσετε ή να τη διαγράψετε. Τίποτα δεν στέλνεται αυτόματα.</string>
+    <string name="report_versions">Έκδοση εφαρμογής και οδηγών</string>
+    <string name="report_device">Στοιχεία οθόνης, γλώσσα και έκδοση Android</string>
+    <string name="report_count">Καταμέτρηση σφαλμάτων στη μνήμη</string>
+    <string name="report_count_info">Μετράμε μόνο αποτυχίες υπαγόρευσης και αποθήκευσης. Οι μετρήσεις μηδενίζονται μόλις κλείσει η διεργασία της εφαρμογής ή απενεργοποιήσετε την επιλογή. Δεν περιλαμβάνουν κείμενο, ήχο ή στοιχεία ταυτότητας.</string>
+    <string name="report_voice">Υπαγόρευση</string>
+    <string name="report_storage">Αποθήκευση</string>
+    <string name="report_clear">Μηδενισμός</string>
+    <string name="report_play">Αν έχετε επιλέξει κοινή χρήση διαγνωστικών στο Android, η Google μπορεί να ενημερώνει τον δημιουργό για σφάλματα και κολλήματα. Αυτό ρυθμίζεται ξεχωριστά στο Android.</string>
+    <string name="report_no">Χωρίς προαιρετικά στοιχεία</string>
+    <string name="report_save">Αποθήκευση επιλογών</string>
+    <string name="report_android">Διαγνωστικά του Android</string>
+    <string name="report_include">Προσθήκη μετρήσεων στην αναφορά</string>
+    <string name="pro_terms">Το Pro είναι εφάπαξ αγορά. Δεν ανανεώνεται αυτόματα. Πριν πληρώσετε, ελέγξτε την τιμή και τους όρους στο Google Play. Προς το παρόν δεν υπάρχουν επιβεβαιωμένες προθεσμίες για υπενθυμίσεις.</string>
+</resources>

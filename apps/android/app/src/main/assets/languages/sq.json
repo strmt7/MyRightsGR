@@ -153,7 +153,6 @@
   "I couldn’t place that. Try a word like “parcel” or “wages”.": "Nuk e kuptova për cilën çështje bëhet fjalë. Provoni me një fjalë si «pako» ose «pagë».",
   "Tell me what happened, leaving out personal details. We can work out who to contact and what to have ready.": "Na tregoni çfarë ndodhi, pa dhënë të dhëna personale. Le të shohim së bashku kujt mund t’i drejtoheni dhe çfarë ju duhet.",
   "This conversation stays on your device. Replies come from the guides and aren’t legal advice.": "Biseda mbetet në këtë pajisje. Përgjigjet bazohen në udhëzues dhe nuk përbëjnë këshillë ligjore.",
-  "Gemma 4 · experimental AI topic search": "Gemma 4 · kërkim prove me inteligjencë artificiale",
   "Which of these fits best?": "Cila nga këto i përshtatet më shumë rastit tuaj?",
   "I can’t confirm a deadline for your case. Check the source before waiting for a reply.": "Nuk mund të konfirmoj afatin për rastin tuaj. Para se të prisni përgjigjen, kontrolloni burimin zyrtar.",
   "You’ll find more options in the guide.": "Do të gjeni më shumë opsione në udhëzues.",
@@ -529,7 +528,6 @@
   "Photos or other evidence of the problem": "Foto apo prova të tjera të problemit",
   "Seller’s full business details": "Detaje të plota të biznesit të shitësit",
   "Changing your mind about a purchase": "Ndërruat mendje pas blerjes?",
-  "To check whether you can withdraw from the purchase, look at how you made the agreement, when the goods arrived and whether any exceptions apply.": "Për të kontrolluar nëse mund të tërhiqesh nga blerja, shiko si e bëre marrëveshjen, kur arritën mallrat dhe nëse aplikohen ndonjë përjashtim.",
   "Exceptions can apply to perishable goods, hygiene products you’ve unsealed, items made to your specifications and services already completed.": "Përjashtimet mund të aplikohen për mallrat e prishur, produktet e higjenës që keni hapur, sendet e bërë sipas specifikimeve tuaja dhe shërbimet që tashmë janë kompletuar.",
   "For digital content supplied without a physical copy, check whether you expressly agreed in advance to immediate access and acknowledged that you would lose the right to withdraw. See Article 16(m) of Directive 2011/83/EU.": "Për përmbajtjen dixhitale të ofruar pa një kopje fizike, kontrolloni nëse keni rënë dakord paraprakisht për aksesin e menjëhershëm dhe keni pranuar se do të humbni të drejtën për tërheqje. Shiko Nenin 16(m) të Direktivës 2011/83/EU.",
   "Check the exceptions before you send the item back.": "Kontrollo përjashtimet para se të kthesh elementin.",
@@ -1154,5 +1152,9 @@
   "Related guides": "Udhëzues të ngjashëm",
   "I can’t confirm which exceptions apply. Check the original source.": "Nuk mund të konfirmoj cilat përjashtime vlejnë për ju. Kontrolloni burimin origjinal.",
   "Libraries in this app": "Bibliotekat që përdor aplikacioni",
-  "You can read each license in its original language.": "Licencat mund t’i lexoni në gjuhën e tyre origjinale."
+  "You can read each license in its original language.": "Licencat mund t’i lexoni në gjuhën e tyre origjinale.",
+  "Try on-device AI to suggest a topic": "Provoni modelin në pajisje për të gjetur temën",
+  "Check when the goods arrived and whether any exceptions apply. If you bought online and have the right to withdraw, you can use the seller’s withdrawal option. Confirm your choice and keep the receipt showing the date and time.": "Shihni kur e keni marrë produktin dhe nëse blerja juaj bën përjashtim. Nëse e keni blerë në internet dhe keni të drejtë të tërhiqeni nga blerja, mund ta bëni edhe në faqen e shitësit. Konfirmoni tërheqjen dhe ruani dëshminë ku shënohen data dhe ora.",
+  "Greek Law 5317/2026 on withdrawing from an online purchase": "Ligji grek 5317/2026 për tërheqjen nga një blerje në internet",
+  "Government Gazette A 108, 10 July 2026. Article 69 adds Article 3ζα to Law 2251/1994. See Article 143 for the commencement provisions.": "Fletorja Zyrtare e Greqisë, seria A, nr. 108, 10 korrik 2026. Neni 69 i shton ligjit 2251/1994 nenin 3ζα. Për hyrjen në fuqi, shihni nenin 143."
 }

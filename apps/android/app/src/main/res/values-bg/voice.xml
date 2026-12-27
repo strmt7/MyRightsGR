@@ -1,0 +1,16 @@
+<resources>
+    <string name="voice_title">Гласово въвеждане</string>
+    <string name="voice_intro">Android превръща речта ви в текст на това устройство. Приложението не пази звукозапис. Говорете само вие и не посочвайте имена или номера на лични документи. Ще видите текста, преди да го добавите.</string>
+    <string name="voice_starting">Микрофонът се включва…</string>
+    <string name="voice_listening">Говорете сега. Направете пауза, когато приключите.</string>
+    <string name="voice_finishing">Речта се превръща в текст…</string>
+    <string name="voice_unavailable">Гласовото въвеждане без интернет не е достъпно тук. Проверете изтеглените езици за разпознаване на реч в Android или напишете съобщението.</string>
+    <string name="voice_denied">Приложението няма достъп до микрофона. Можете да пишете или да разрешите достъпа от настройките на Android.</string>
+    <string name="voice_retry">Не се чу добре. Опитайте отново или напишете съобщението.</string>
+    <string name="voice_too_long">Няма място за цялата фраза. Текстът ви остана непроменен. Опитайте с по-кратка фраза.</string>
+    <string name="voice_review">Проверете внимателно датите и сумите. Можете да редактирате текста и след като го добавите.</string>
+    <string name="voice_start">Начало</string>
+    <string name="voice_stop">Готово</string>
+    <string name="voice_insert">Добавяне</string>
+    <string name="voice_close">Затваряне</string>
+</resources>

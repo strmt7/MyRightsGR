@@ -1,0 +1,17 @@
+<resources>
+    <string name="report_choices">Данни в сигнала</string>
+    <string name="report_local">Сигналът остава на това устройство. Можете да го прегледате, редактирате или изтриете. Нищо не се изпраща автоматично.</string>
+    <string name="report_versions">Версии на приложението и ръководствата</string>
+    <string name="report_device">Данни за екрана, език и версия на Android</string>
+    <string name="report_count">Броене на грешките в паметта</string>
+    <string name="report_count_info">Броят се само грешки при диктовка и запазване. Броячите се нулират при спиране на процеса на приложението или при изключване на тази опция. Не съдържат текст, звук или идентификатори.</string>
+    <string name="report_voice">Диктовка</string>
+    <string name="report_storage">Запазване</string>
+    <string name="report_clear">Нулиране</string>
+    <string name="report_play">Ако споделяте диагностични данни чрез Android, Google може да уведомява разработчика за сривове и блокирания. Това се управлява отделно в настройките на Android.</string>
+    <string name="report_no">Без допълнителни данни</string>
+    <string name="report_save">Запазване на избора</string>
+    <string name="report_android">Диагностика на Android</string>
+    <string name="report_include">Добавяне на броя на грешките към сигнала</string>
+    <string name="pro_terms">За Pro плащате еднократно. Няма автоматично подновяване. Проверете цената и условията в Google Play, преди да платите. Все още няма потвърдени срокове за напомняния.</string>
+</resources>

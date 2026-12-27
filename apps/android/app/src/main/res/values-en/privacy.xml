@@ -6,7 +6,7 @@
     <string name="privacy_cases_title">Your cases</string>
     <string name="privacy_cases_body">When you save a case, the app encrypts its details and attachments on your device. It doesn’t send them to the developer. It doesn’t ask for your location, show ads or track how you use the app.</string>
     <string name="privacy_billing_title">When the app contacts Google Play</string>
-    <string name="privacy_billing_body">When you open or return to the app, it checks with Google Play to see if you own Pro. The app remembers your access on this device. Google Play handles payment. We don’t send your case files to Google Play.</string>
+    <string name="privacy_billing_body">After you continue past the welcome screen and whenever you return to the app, we check with Google Play whether you own Pro. The app remembers your access on this device. Google Play handles payment. We don’t send your case files to Google Play.</string>
     <string name="privacy_sharing_title">What you share</string>
     <string name="privacy_sharing_body">You choose when to open a link, dial a number or pass text to another app. That app’s own terms apply. Check what’s visible in screenshots, on your clipboard and in PDF or ZIP exports. These exports aren’t encrypted.</string>
     <string name="privacy_report_title">Reporting a problem</string>

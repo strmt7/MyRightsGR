@@ -4,7 +4,7 @@
 - [x] Monorepo layout mirroring PDF B/17 (no `services/api`)
 - [x] Proprietary `LICENSE`, bilingual EULAs, `license-policy.json`, `THIRD_PARTY_NOTICES.md`
 - [x] Zero-leak / zero-cost / license compliance script (`tools/compliance/check_all.py`)
-- [x] Validated catalog structure with 42 directory entries, 61 draft procedures, 46 references and 50 templates
+- [x] Validated catalog structure with 42 directory entries, 61 draft procedures, 47 references and 50 templates
 - [x] Deterministic Rights Graph engine + golden test suite (332 synthetic scenarios)
 - [ ] Owner decides on visibility after reviewing repository access and the [no-cost CI conditions](LAUNCH_EVIDENCE.md)
 - [ ] Owner confirms ADR-001 (Native Android Kotlin/Compose) and `applicationId`
@@ -28,7 +28,11 @@
 - [ ] Verify a clean build with the [bundle checker](../tools/compliance/check_release_bundle.py) using `--production` against the signed candidate
 - [ ] Complete physical accessibility, resilience and performance qualification with [device procedures](ANDROID_REVIEW.md)
 
-## P2 — Optional Local AI (Deferred Post-v1.0)
+- [x] Add first-run and Settings controls for local report defaults and introduce reviewed voice input on supported devices
+- [ ] Verify on-device voice recognition on physical hardware and finish the [privacy, consumer and store review](PRIVACY_AND_STORE_REVIEW.md)
+
+## P2 — Optional local models
+- [x] Compare [small models](MOBILE_MODEL_REVIEW.md) and keep unsuccessful candidates out of the release build
 - [ ] Physical Android profiling on 4 / 6 / 8 / 12 GB RAM devices (`tests/device/`)
 - [ ] Expand `tests/golden/` from 332 synthetic cases to ≥2,000 lawyer-reviewed cases
 - [ ] AI red-team test suite (PDF injection, fake citations, recipient spoofing)

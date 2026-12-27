@@ -109,6 +109,7 @@ fun MyRightsAppRoot(
             refreshAfterConflict(changed)
             false
         } catch (_: Exception) {
+            app.diagnostics.saveFailed()
             Toast.makeText(context, if (isGreek) "Οι αλλαγές δεν αποθηκεύτηκαν." else tr("Could not save changes"), Toast.LENGTH_LONG).show()
             false
         }
@@ -121,6 +122,7 @@ fun MyRightsAppRoot(
         accept = {
             app.vaultStore.setOnboardingAccepted(true)
             showOnboarding = false
+            app.billingManager.connect()
         }
     ) { page ->
         when (page) {
@@ -199,6 +201,7 @@ fun MyRightsAppRoot(
                         app.vaultStore.deleteAllLocalData(cases)
                         app.display.value = DisplayOptions()
                         reportDraft.clear()
+                        app.diagnostics.configure(ReportOptions())
                     } catch (changed: VaultChanged) {
                         refreshAfterConflict(changed)
                         return@SettingsTab

@@ -153,7 +153,6 @@
   "I couldn’t place that. Try a word like “parcel” or “wages”.": "Konuyu anlayamadım. “Kargo” veya “maaş” gibi tek bir kelime deneyin.",
   "Tell me what happened, leaving out personal details. We can work out who to contact and what to have ready.": "Kişisel bilgilerinizi paylaşmadan neler olduğunu anlatın. Kime başvurabileceğinize ve neleri hazırlamanız gerektiğine birlikte bakalım.",
   "This conversation stays on your device. Replies come from the guides and aren’t legal advice.": "Bu sohbet cihazınızda kalır. Yanıtlar rehberlere dayanır ve hukuki tavsiye niteliği taşımaz.",
-  "Gemma 4 · experimental AI topic search": "Gemma 4 · deneysel yapay zekâ destekli konu arama",
   "Which of these fits best?": "Hangisi durumunuza daha uygun?",
   "I can’t confirm a deadline for your case. Check the source before waiting for a reply.": "Durumunuz için bir süre doğrulayamıyorum. Yanıt beklemeden önce resmî kaynağı kontrol edin.",
   "You’ll find more options in the guide.": "Kılavuzda daha fazla seçenek bulabilirsiniz.",
@@ -529,7 +528,6 @@
   "Photos or other evidence of the problem": "Sorunun fotoğrafları veya başka kanıtları",
   "Seller’s full business details": "Satışa sunulan ürünün tam işletme detayları",
   "Changing your mind about a purchase": "Alışverişten sonra fikrinizi mi değiştirdiniz?",
-  "To check whether you can withdraw from the purchase, look at how you made the agreement, when the goods arrived and whether any exceptions apply.": "Aldığınız üründen vazgeçebiliyor olup olmadığınızı kontrol etmek için, anlaşmayı nasıl yaptığınıza, malların ne zaman geldiğine ve herhangi bir istisnanın olup olmadığına bakın.",
   "Exceptions can apply to perishable goods, hygiene products you’ve unsealed, items made to your specifications and services already completed.": "İstisnalar, bozulan malların, kapağını açtığınız hijyen ürünlerinin, sizin özelliklerinize göre üretilen ürünlerin ve çoktan tamamlanmış hizmetlerin satışına uygulanabilir.",
   "For digital content supplied without a physical copy, check whether you expressly agreed in advance to immediate access and acknowledged that you would lose the right to withdraw. See Article 16(m) of Directive 2011/83/EU.": "Fiziksel bir kopya olmadan sunulan dijital içerik için hemen erişime önceden açıkça onay verip vermediğinizi ve cayma hakkınızı kaybedeceğinizi kabul edip etmediğinizi kontrol edin. 2011/83/EU sayılı Direktifin 16(m) maddesine bakın.",
   "Check the exceptions before you send the item back.": "Nesneyi geri göndermeden önce istisnaları kontrol edin.",
@@ -1154,5 +1152,9 @@
   "Related guides": "İlgili rehberler",
   "I can’t confirm which exceptions apply. Check the original source.": "Hangi istisnaların geçerli olduğunu doğrulayamıyorum. Asıl kaynağı kontrol edin.",
   "Libraries in this app": "Uygulamada kullanılan kitaplıklar",
-  "You can read each license in its original language.": "Lisans metinlerini yazıldıkları dilde okuyabilirsiniz."
+  "You can read each license in its original language.": "Lisans metinlerini yazıldıkları dilde okuyabilirsiniz.",
+  "Try on-device AI to suggest a topic": "Konu önerileri için cihazdaki yapay zekâyı deneyin",
+  "Check when the goods arrived and whether any exceptions apply. If you bought online and have the right to withdraw, you can use the seller’s withdrawal option. Confirm your choice and keep the receipt showing the date and time.": "Ürünü ne zaman teslim aldığınızı ve alışverişinizin istisna kapsamında olup olmadığını kontrol edin. İnternetten alışveriş yaptıysanız ve cayma hakkınız varsa satıcının sitesindeki cayma seçeneğini de kullanabilirsiniz. İşlemi onaylayın ve tarih ile saati gösteren belgeyi saklayın.",
+  "Greek Law 5317/2026 on withdrawing from an online purchase": "İnternet alışverişlerinde cayma hakkına ilişkin 5317/2026 sayılı Yunan kanunu",
+  "Government Gazette A 108, 10 July 2026. Article 69 adds Article 3ζα to Law 2251/1994. See Article 143 for the commencement provisions.": "Yunanistan Resmî Gazetesi, A serisi, sayı 108, 10 Temmuz 2026. 69. madde, 2251/1994 sayılı kanuna 3ζα maddesini ekler. Yürürlük tarihi için 143. maddeye bakın."
 }

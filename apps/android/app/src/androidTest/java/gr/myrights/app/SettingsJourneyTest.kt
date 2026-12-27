@@ -7,6 +7,7 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
@@ -78,6 +79,85 @@ class SettingsJourneyTest {
         instrumentation.waitForIdleSync()
         assertEquals(expected, app.display.value)
         assertEquals(expected, DisplayOptions.read(app.vaultStore.displayOptions()))
+    }
+
+    @Test fun voiceEntryNeverStartsRecordingOnOpenOrSubmitsAnExistingDraft() = fixture { scenario ->
+        val mic = android.Manifest.permission.RECORD_AUDIO
+        val before = app.checkSelfPermission(mic)
+        scenario.onActivity { activity ->
+            ViewModelProvider(activity)[Session::class.java].intake.description.edit { append("Δοκιμή") }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Φωνητική εισαγωγή").performClick()
+        compose.onNodeWithText("Κλείσιμο").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Συζήτηση").performClick()
+        compose.waitForIdle()
+        requireNotNull(device.wait(Until.findObject(By.desc("Φωνητική εισαγωγή")), 8000)).click()
+        compose.onNodeWithText("Κλείσιμο").assertIsDisplayed().performClick()
+        compose.waitForIdle()
+        scenario.onActivity { activity ->
+            val home = ViewModelProvider(activity)[Session::class.java].intake
+            assertEquals("Δοκιμή", home.query)
+            assertNull(home.submitted)
+            assertTrue(home.chat.turns.isEmpty())
+        }
+        assertEquals(before, app.checkSelfPermission(mic))
+    }
+
+    @Test fun welcomeOffersReportChoicesBeforeContinuing() = fixture { scenario ->
+        val saved = app.diagnostics.options
+        val vault = app.vaultStore
+        val permission = app.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+        try {
+            vault.setOnboardingAccepted(false)
+            scenario.recreate()
+            compose.waitForIdle()
+            tapSetting("Στοιχεία αναφοράς")
+            tapSetting("Χωρίς προαιρετικά στοιχεία")
+            scenario.recreate()
+            compose.waitForIdle()
+            assertFalse(vault.isOnboardingAccepted())
+            val disabled = gr.myrights.app.ui.ReportOptions(version = false)
+            assertEquals(disabled, gr.myrights.app.ui.ReportOptions.read(vault.reportOptions()))
+            assertEquals(disabled, app.diagnostics.options)
+            assertEquals(permission, app.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO))
+            compose.onNodeWithText(app.getString(R.string.accept_intro)).performClick()
+            compose.waitForIdle()
+            assertTrue(vault.isOnboardingAccepted())
+            compose.onNodeWithText("Ρυθμίσεις").assertIsDisplayed()
+        } finally {
+            vault.setReportOptions(saved.encode())
+            instrumentation.runOnMainSync { app.diagnostics.configure(saved) }
+        }
+    }
+
+    @Test fun reportChoicesPersistAndCanBeWithdrawnWithoutChangingTheTheme() = fixture { scenario ->
+        val saved = app.diagnostics.options
+        val vault = app.vaultStore
+        val defaults = gr.myrights.app.ui.ReportOptions()
+        try {
+            scenario.onActivity { app.diagnostics.configure(defaults) }
+            enterSettings()
+            tapSetting("Στοιχεία αναφοράς")
+            tapSetting("Καταμέτρηση σφαλμάτων στη μνήμη")
+            tapSetting("Στοιχεία οθόνης, γλώσσα και έκδοση Android")
+            tapSetting("Αποθήκευση επιλογών")
+            val enabled = defaults.copy(device = true, counters = true)
+            assertEquals(enabled, gr.myrights.app.ui.ReportOptions.read(vault.reportOptions()))
+            scenario.onActivity { app.diagnostics.voiceFailed() }
+            scenario.recreate()
+            compose.waitForIdle()
+            tapSetting("Στοιχεία αναφοράς")
+            tapSetting("Χωρίς προαιρετικά στοιχεία")
+            val declined = defaults.copy(version = false)
+            assertEquals(declined, gr.myrights.app.ui.ReportOptions.read(vault.reportOptions()))
+            assertEquals(declined, app.diagnostics.options)
+            assertEquals(0, app.diagnostics.voice)
+            verify(DisplayOptions())
+        } finally {
+            vault.setReportOptions(saved.encode())
+            instrumentation.runOnMainSync { app.diagnostics.configure(saved) }
+        }
     }
 
     @Test fun navigationStartsVisibleAndTheDescriptionAcceptsATapAndText() = fixture { scenario ->
@@ -194,11 +274,19 @@ class SettingsJourneyTest {
         enterSettings()
         tapSetting("Άδειες λογισμικού")
         compose.onNodeWithText(label).assertIsDisplayed().performClick()
-        compose.waitForIdle()
-        assertTrue(device.wait(Until.hasObject(By.text("ANDROID SOFTWARE DEVELOPMENT KIT")), 8000))
+        fun checkOpenDocument() {
+            compose.waitForIdle()
+            compose.onNodeWithText(label).assertIsDisplayed()
+            // The file is read on Dispatchers.IO. Keep advancing Compose frames as it loads.
+            val title = "ANDROID SOFTWARE DEVELOPMENT KIT"
+            compose.waitUntil(timeoutMillis = 8000) {
+                compose.onAllNodesWithText(title).fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithText(title).assertIsDisplayed()
+        }
+        checkOpenDocument()
         scenario.recreate()
-        compose.waitForIdle()
-        assertTrue(device.wait(Until.hasObject(By.text("ANDROID SOFTWARE DEVELOPMENT KIT")), 8000))
+        checkOpenDocument()
         device.pressBack()
         compose.waitForIdle()
         compose.onNodeWithText("Βιβλιοθήκες της εφαρμογής").assertIsDisplayed()

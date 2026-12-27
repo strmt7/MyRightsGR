@@ -6,7 +6,7 @@
     <string name="privacy_cases_title">Dosarele dvs.</string>
     <string name="privacy_cases_body">Când salvați un dosar, aplicația criptează datele și fișierele atașate pe dispozitiv. Nu le trimite dezvoltatorului. Nu vă cere locația, nu afișează reclame și nu urmărește cum folosiți aplicația.</string>
     <string name="privacy_billing_title">Când este contactat Google Play</string>
-    <string name="privacy_billing_body">Când deschideți aplicația sau reveniți în ea, aceasta verifică prin Google Play dacă ați cumpărat versiunea Pro. Pe dispozitiv se păstrează informația privind accesul la Pro. Google Play se ocupă de plată. Nu îi trimitem dosarele dvs.</string>
+    <string name="privacy_billing_body">După ce treceți de ecranul de bun venit și de fiecare dată când reveniți în aplicație, verificăm prin Google Play dacă ați cumpărat versiunea Pro. Pe dispozitiv se păstrează informația privind accesul la Pro. Google Play se ocupă de plată. Nu îi trimitem dosarele dvs.</string>
     <string name="privacy_sharing_title">Ce puteți trimite altor aplicații</string>
     <string name="privacy_sharing_body">Dvs. alegeți când deschideți un link, apelați un număr sau trimiteți un text altei aplicații. Acolo se aplică termenii acesteia. Verificați capturile de ecran, textul copiat și fișierele PDF sau ZIP exportate. Aceste fișiere nu sunt criptate.</string>
     <string name="privacy_report_title">Raportarea unei probleme</string>

@@ -33,6 +33,8 @@ import gr.myrights.app.billing.paywall
 
 @Composable
 internal fun Welcome(greek: Boolean, accept: () -> Unit) {
+    var privacy by remember { mutableStateOf(false) }
+    if (privacy) PrivacyPolicy(greek) { privacy = false }
     Column(Modifier.fillMaxSize().padding(horizontal = 22.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -48,6 +50,8 @@ internal fun Welcome(greek: Boolean, accept: () -> Unit) {
                 else tr("This preview is awaiting legal review. MyRightsGR is independent of the government and does not provide legal advice. For advice about your case, speak to a lawyer."))
             Text(stringResource(R.string.urgent_text),
                 style = fonts.labelLarge, color = colors.error)
+            TextButton({ privacy = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.privacy_title)) }
+            ReportOptionsButton()
         }
         Box(Modifier.padding(vertical = 14.dp)) { Primary(stringResource(R.string.accept_intro), onClick = accept) }
     }
@@ -102,6 +106,7 @@ internal fun ProPage(greek: Boolean, billing: BillingState, close: () -> Unit, r
                 else tr("Save your draft as a PDF or choose which redacted copies to include in a ZIP. You can also make an encrypted backup."))
             Text(if (greek) "Η αναζήτηση, ο κατάλογος φορέων και οι αριθμοί έκτακτης ανάγκης είναι δωρεάν. Μπορείτε να έχετε έως δύο ενεργούς φακέλους."
                 else tr("Search, the directory and emergency numbers are free. You can keep up to two cases active at a time."), style = fonts.bodyMedium)
+            Text(stringResource(R.string.pro_terms), style = fonts.bodyMedium)
             val offer = billing.paywall()
             offer.price?.let { price ->
                 Primary(if (greek) "Αγορά Pro · $price" else tr("Buy Pro · {0}", price), onClick = purchase)

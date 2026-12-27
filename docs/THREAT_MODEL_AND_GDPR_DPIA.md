@@ -18,17 +18,15 @@
 
 ## 2. GDPR / DPIA Screening (Regulation (EU) 2016/679)
 
-- **Developer as Controller?** Because zero case data reaches the developer, developer processing is minimized to app distribution, customer support inquiries voluntarily sent by users, and Play Store aggregate billing reports. However, local processing does **not** automatically exempt an app from all GDPR obligations (PDF A5/B15).
-- **Sensitive / Special Category Data (Art. 9):** Users may voluntarily store health/medical or legal-dispute attachments inside their encrypted local vault (e.g., private insurance or EFET food poisoning cases). Mitigations: local-only AES-256-GCM encryption, explicit minimization warnings, copy-safe redaction tool, zero telemetry, zero cloud backup, instant Delete All Data.
-- **DPIA Screening (Art. 35):** Formal sign-off by a Greek data-protection specialist is recommended before public release, especially prior to enabling any optional on-device AI extraction of user documents.
+See the [data flows and publication review](PRIVACY_AND_STORE_REVIEW.md). The publisher must assess each purpose, the roles of the platform and any service providers, and risks from sensitive cases, voice, support and exported copies. The app does not upload case records. Local processing can still create legal duties. The assessment of whether a DPIA is required remains open. Erasing a case cannot recall exports, screen captures or any information already shared outside the app.
 
 ## 3. EU AI Act Assessment (Regulation (EU) 2024/1689 — Article 50)
 
-- **Effective status (Dec 2026):** Article 50 transparency obligations took effect **August 2, 2026** (transition ended December 2, 2026).
+- Check timing and exceptions against the [Commission guidance](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) and the precise product made available.
 - **Current v1.0-alpha classification:** Uses a **deterministic rule engine** (`production_ai_enabled: false`) — no generative model runs in production.
 - **Controls implemented proactively:**
   - Upfront disclosure during onboarding & Settings (`ai_act_notice`).
   - Clear labeling of every draft as `DETERMINISTIC_TEMPLATE` (vs future `AI_ASSISTED_VERIFIED`).
   - Machine-readable origin tag embedded in exported PDFs (`x-myrightsgr-origin: DETERMINISTIC_TEMPLATE | catalog=... | EU AI Act 2024/1689 Art.50`).
-  - When/if an optional on-device SLM is enabled in a future release, Article 50(1) upfront AI-interaction notice and Article 50(2) machine-readable marking are already wired into `OriginMetadata` and the UI.
+  - Before enabling a generative assistant, review Article 50 for each operator, the interaction notice, actual outputs, marking, accessibility and potential exceptions. Test the final files independently.
 - **High-risk check (Annex III):** Consumer self-help / organizational routing tool is **not** intended for judicial authorities interpreting law in court proceedings. Formal intended-purpose legal review remains required before commercial launch.
