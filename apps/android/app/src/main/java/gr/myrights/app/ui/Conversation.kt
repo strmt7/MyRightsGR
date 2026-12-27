@@ -24,6 +24,14 @@ import gr.myrights.retrieval.EmergencyDetector
 import gr.myrights.retrieval.GreekTextNormalizer
 import gr.myrights.retrieval.LocalBm25Retriever
 import gr.myrights.rules.RightsGraphEngine
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 
 internal enum class Request { Topic, Evidence, Source, Deadline, Next, Limits, Urgent }
@@ -58,13 +66,28 @@ internal fun requestFor(raw: String): Request {
     }
 }
 
+// Route requests for an authority, a legal conclusion or timing to the cited guide.
+// A weak language model is never asked to decide whether someone qualifies.
+internal fun needsGuide(text: String, request: Request): Boolean {
+    if (request in setOf(Request.Source, Request.Limits, Request.Urgent)) return true
+    val tokens = GreekTextNormalizer.normalize(text).split(' ')
+    val sensitive = listOf("δικαιου", "παρανομ", "νομιμ", "νομικ", "προθεσμ", "καταγγελ", "αρμοδι",
+        "dikaiou", "nomim", "nomik", "paranom", "prothesm", "kataggel", "armodi",
+        "deadline", "entitle", "legal", "illegal", "lawsuit", "authority", "authorities", "compensation",
+        "afat", "ligj", "termen", "drepturi", "срок", "закон", "право", "рок", "kanun", "süre", "yasal")
+    if (tokens.any { token -> sensitive.any { token.startsWith(it) } }) return true
+    return request == Request.Deadline && tokens.any { token ->
+        listOf("days", "weeks", "ημερ", "μερε", "meres", "προλαβ", "until", "limit", "expires", "ληγ").any { token.startsWith(it) }
+    }
+}
+
 // A generated guess may never displace a lexical match or write confirmed facts.
 internal fun proposedTopics(found: List<Sector>, predictedKey: String?): List<Sector> {
     if (found.isNotEmpty()) return found.distinct().take(4)
     return listOfNotNull(sectors.singleOrNull { it.key == predictedKey })
 }
 
-internal data class Turn(val text: String, val mine: Boolean = false, val procedureId: String? = null)
+internal data class Turn(val text: String, val mine: Boolean = false, val procedureId: String? = null, val generatedBy: ModelPack? = null)
 
 internal class ConversationState {
     val turns = mutableStateListOf<Turn>()
@@ -76,11 +99,16 @@ internal class ConversationState {
     var urgent by mutableStateOf(false)
     var version by mutableStateOf<String?>(null)
     var visible by mutableStateOf(false)
-    fun add(text: String, mine: Boolean = false, id: String? = null) {
+    var assistantEnabled by mutableStateOf<Boolean?>(null)
+    var generation by mutableLongStateOf(0L)
+        private set
+    fun invalidate() { generation++ }
+    fun add(text: String, mine: Boolean = false, id: String? = null, generatedBy: ModelPack? = null) {
         if (turns.size >= 48) turns.removeAt(0)
-        turns.add(Turn(text, mine, id))
+        turns.add(Turn(text, mine, id, generatedBy))
     }
     fun clear() {
+        invalidate()
         turns.clear()
         draft = ""
         topicText = ""
@@ -100,14 +128,47 @@ internal fun ConversationPage(
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
     val list = rememberLazyListState()
-    var processing by remember { mutableStateOf(false) }
+    var job by remember { mutableStateOf<Job?>(null) }
+    val processing = job != null
+    var foreground by remember { mutableStateOf(true) }
+    fun stop() {
+        chat.invalidate()
+        job?.cancel()
+        job = null
+    }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle, chat) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) {
+                foreground = false
+                stop()
+            } else if (event == Lifecycle.Event.ON_START) foreground = true
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer); stop() }
+    }
     val eraseOnExit = LocalOptions.current.clearChat
     fun closeConversation() {
+        stop()
         chat.visible = false
         if (eraseOnExit) chat.clear()
     }
-    val localModel = remember { PhoneModel.available(context) }
-    var useModel by remember { mutableStateOf(false) }
+    val runtime = onDeviceAssistant
+    var pack by remember { mutableStateOf(runtime?.installed(context)) }
+    val useModel = pack != null && chat.assistantEnabled != false
+    LaunchedEffect(runtime) {
+        if (runtime != null) try {
+            awaitCancellation()
+        } finally {
+            withContext(NonCancellable) { runtime.release() }
+        }
+    }
+    LaunchedEffect(runtime, foreground, processing, useModel, chat.generation) {
+        if (runtime != null && !processing) {
+            if (foreground && useModel && chat.turns.isNotEmpty()) delay(45_000L)
+            runtime.release()
+        }
+    }
     val language = LocalLanguage.current
     val labels = sectors.associateWith { it.localized() }
     val state = chat.intake
@@ -126,7 +187,7 @@ internal fun ConversationPage(
     val ready = !chat.urgent && sector != null && chat.proposals.isEmpty()
 
     fun ask(raw: String) {
-        if (raw.isBlank() || processing) return
+        if (raw.isBlank() || processing || !foreground) return
         val message = raw.trim()
         focus.clearFocus()
         chat.draft = ""
@@ -135,6 +196,45 @@ internal fun ConversationPage(
         chat.urgent = intent == Request.Urgent
         if (chat.urgent) return
         val found = suggestions(message, retriever, catalog, engine, labels, language)
+        val selected = pack
+        if (runtime != null && selected != null && useModel) {
+            val sameTopic = sector != null && (found.isEmpty() || found.first() == sector)
+            if (found.isNotEmpty()) {
+                chat.proposals = if (sameTopic) emptyList() else found
+                chat.topicText = message
+            }
+            chat.request = intent
+            val guide = choice?.takeIf { sameTopic && chat.proposals.isEmpty() }
+            if (needsGuide(message, intent)) {
+                if (guide == null) {
+                    chat.add(if (greek) "Για να το ελέγξουμε στις πηγές, χρειάζεται ο σχετικός οδηγός. Επιλέξτε θέμα ή γράψτε τι συνέβη."
+                        else tr("Let’s check the sources in the relevant guide. Choose a topic or tell me what happened."))
+                } else if (intent == Request.Topic) {
+                    chat.request = Request.Source
+                }
+                return
+            }
+            val excerpt = guide?.let { guideReply(it, catalog, greek, Request.Topic) }
+            val input = dialogue(chat.turns, language, excerpt)
+            val token = chat.generation
+            job = scope.launch {
+                try {
+                    val rawReply = runtime.answer(context.applicationContext, input)
+                    if (chat.generation != token || !chat.visible) return@launch
+                    val response = rawReply?.let { conversationText(it, input) }
+                    when {
+                        response != null -> chat.add(response, generatedBy = selected)
+                        rawReply == null -> chat.add(if (greek) "Ο βοηθός δεν μπόρεσε να απαντήσει. Δοκιμάστε ξανά ή συνεχίστε με τους οδηγούς."
+                            else tr("The assistant couldn’t reply. Try again or continue with the guides."))
+                        else -> chat.add(if (greek) "Δεν μπορώ να επιβεβαιώσω την απάντηση. Ας ελέγξουμε μαζί τι λέει ο οδηγός."
+                            else tr("I can’t verify that answer. Let’s check the guide together."))
+                    }
+                } finally {
+                    if (chat.generation == token) job = null
+                }
+            }
+            return
+        }
         val activeReply = choice?.let { guideReply(it, catalog, greek, chat.request) }?.takeIf { it.isNotBlank() }
         if (activeReply != null && ready) {
             chat.turns.removeAt(chat.turns.lastIndex)
@@ -150,27 +250,14 @@ internal fun ConversationPage(
             return
         }
         val fallback = (listOfNotNull(exact) + found).distinct()
-        fun propose(topic: String?) {
-            chat.proposals = proposedTopics(fallback, topic)
-            if (chat.proposals.isEmpty()) {
-                chat.add(if (greek) "Δεν κατάλαβα ποιο είναι το θέμα. Δοκιμάστε μια λέξη όπως «δέμα» ή «μισθός»."
-                    else tr("I couldn’t place that. Try a word like “parcel” or “wages”."))
-            } else {
-                chat.topicText = message
-                chat.request = intent
-            }
+        chat.proposals = proposedTopics(fallback, null)
+        if (chat.proposals.isEmpty()) {
+            chat.add(if (greek) "Δεν κατάλαβα ποιο είναι το θέμα. Δοκιμάστε μια λέξη όπως «δέμα» ή «μισθός»."
+                else tr("I couldn’t place that. Try a word like “parcel” or “wages”."))
+        } else {
+            chat.topicText = message
+            chat.request = intent
         }
-        if (useModel && fallback.isEmpty()) {
-            processing = true
-            val history = chat.turns.filter { it.mine }.takeLast(3).map { it.text }
-            scope.launch {
-                try {
-                    val topic = PhoneModel.topic(context, history, sectors)
-                    if (chat.visible) propose(topic)
-                }
-                finally { processing = false }
-            }
-        } else propose(null)
     }
 
     val title = stringResource(R.string.ask)
@@ -183,17 +270,22 @@ internal fun ConversationPage(
             item {
                 Text(if (greek) "Γράψτε τι έγινε, χωρίς προσωπικά στοιχεία. Μπορούμε να δούμε μαζί ποιον να ρωτήσετε και τι να έχετε πρόχειρο."
                     else tr("Tell me what happened, leaving out personal details. We can work out who to contact and what to have ready."))
-                Text(if (greek) "Η συζήτηση μένει στη συσκευή. Οι απαντήσεις βασίζονται στους οδηγούς και δεν αποτελούν νομική συμβουλή."
+                if (useModel) Text(if (greek) "Συζητάτε με τεχνητή νοημοσύνη στη συσκευή σας. Μπορεί να κάνει λάθη. Δεν παρέχει νομικές συμβουλές."
+                    else tr("You’re chatting with AI on this device. It can make mistakes and doesn’t give legal advice."),
+                    style = fonts.bodySmall, color = colors.onSurfaceVariant)
+                else Text(if (greek) "Η συζήτηση μένει στη συσκευή. Οι απαντήσεις βασίζονται στους οδηγούς και δεν αποτελούν νομική συμβουλή."
                     else tr("This conversation stays on your device. Replies come from the guides and aren’t legal advice."),
                     style = fonts.bodySmall, color = colors.onSurfaceVariant)
                 if (LocalLanguage.current !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
-                if (localModel) PreferenceSwitch(if (greek) "Δοκιμή μοντέλου στη συσκευή για εύρεση θέματος" else tr("Try on-device AI to suggest a topic"), useModel) { useModel = it }
             }
             items(chat.turns.toList()) { turn ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = if (turn.mine) Arrangement.End else Arrangement.Start) {
                     Surface(Modifier.fillMaxWidth(.9f), shape = MaterialTheme.shapes.large,
                         color = if (turn.mine) colors.primaryContainer else colors.surface) {
                         Column(Modifier.padding(14.dp)) {
+                            turn.generatedBy?.let {
+                                Text("AI · " + it.label.substringBefore(" ·"), style = fonts.labelMedium, color = colors.primary)
+                            }
                             Text(turn.text)
                             turn.procedureId?.let { id -> catalog.procedureById(id)?.let { References(it, catalog, greek) } }
                         }
@@ -203,13 +295,18 @@ internal fun ConversationPage(
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     when {
-                        processing -> LinearProgressIndicator(Modifier.fillMaxWidth())
+                        processing -> {
+                            LinearProgressIndicator(Modifier.fillMaxWidth())
+                            TextButton(::stop) { Text(if (greek) "Διακοπή" else tr("Stop generating")) }
+                        }
                         chat.urgent -> Primary(stringResource(R.string.urgent_text), onClick = emergency)
                         chat.proposals.isNotEmpty() -> {
-                            Text(if (greek) "Ποιο από αυτά ταιριάζει καλύτερα;" else tr("Which of these fits best?"), style = fonts.titleMedium)
+                            if (useModel) Text(if (greek) "Σχετικοί οδηγοί" else tr("Related guides"), style = fonts.labelLarge)
+                            else Text(if (greek) "Ποιο από αυτά ταιριάζει καλύτερα;" else tr("Which of these fits best?"), style = fonts.titleMedium)
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 chat.proposals.forEach { topic ->
                                     SuggestionChip({
+                                        chat.assistantEnabled = false
                                         val name = labels.getValue(topic)
                                         chat.add(name, true)
                                         if (state.sector != topic) chat.intake = Intake().apply {
@@ -218,6 +315,11 @@ internal fun ConversationPage(
                                         chat.proposals = emptyList()
                                     }, { Text(labels.getValue(topic)) })
                                 }
+                            }
+                        }
+                        useModel && ready && question != null -> {
+                            TextButton({ chat.assistantEnabled = false }) {
+                                Text(if (greek) "Συνέχεια στον οδηγό" else tr("Continue in the guide"))
                             }
                         }
                         ready && question != null -> {
@@ -236,6 +338,11 @@ internal fun ConversationPage(
                                     else -> unknown
                                 }, true)
                                 state.answer(question.key, id)
+                            }
+                        }
+                        useModel && ready && choice != null && chat.request == Request.Topic -> {
+                            TextButton({ chat.assistantEnabled = false }) {
+                                Text(if (greek) choice.titleEl else tr(choice.titleEn))
                             }
                         }
                         ready && choice != null -> {
@@ -271,6 +378,12 @@ internal fun ConversationPage(
             }
         }
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
+            if (runtime != null && !processing && !chat.urgent) {
+                AssistantControls(runtime, pack, useModel, greek) { model, enabled ->
+                    pack = model
+                    chat.assistantEnabled = enabled
+                }
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(chat.draft, { chat.draft = it.take(1000) }, Modifier.weight(1f), enabled = !processing,
                     label = { Text(if (greek) "Το μήνυμά σας" else tr("Your message")) }, maxLines = 4,
@@ -278,7 +391,7 @@ internal fun ConversationPage(
                         Icon(Icons.Outlined.ArrowUpward, if (greek) "Αποστολή" else tr("Send"))
                     } }, shape = MaterialTheme.shapes.large)
                 VoicePrompt(chat.draft, 1000, enabled = !processing) { chat.draft = it }
-                IconButton({ chat.clear() }, enabled = !processing) {
+                IconButton({ stop(); chat.clear() }) {
                     Icon(Icons.Outlined.DeleteOutline, if (greek) "Διαγραφή συζήτησης" else tr("Clear conversation"))
                 }
             }

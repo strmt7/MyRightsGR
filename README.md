@@ -4,6 +4,8 @@
 
 Start with a short description, such as “Το δέμα μου ήρθε χτυπημένο”, or pick a topic. Leave out names and contact details. The app suggests topics on the phone and asks what happened. If you’re unsure, leave the question open. You can check the source and save a private checklist before you contact anyone.
 
+The [offline assistant preview](docs/MOBILE_MODEL_REVIEW.md) can write and revise messages, arrange events and answer follow-up questions. It uses a separately imported model on supported phones. The standard build keeps the guided conversation.
+
 Greek is the default. Tap the flag to choose Ελληνικά, English, Shqip, Română, Български, Српски or Türkçe. The five additional translations still need native and legal review. Official source documents remain in their original languages.
 
 Under Services, open Sources to browse all guides or search by topic, law or time limit. Reading is available without starting a case. See the [guide review](docs/GUIDE_REVIEW.md).

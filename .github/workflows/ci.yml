@@ -80,8 +80,19 @@ jobs:
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0"
           fi
       - name: Run Kotlin and Android checks
-        run: ./gradlew :packages:domain:test :packages:rules:test :packages:retrieval:test :packages:adapters:test :packages:inference:test :apps:android:app:testDebugUnitTest :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest :apps:android:app:lintDebug :apps:android:app:lintRelease :apps:android:app:bundleRelease --no-daemon --max-workers=2
+        run: ./gradlew :packages:domain:test :packages:rules:test :packages:retrieval:test :packages:adapters:test :packages:inference:test :apps:android:app:testDebugUnitTest :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest :apps:android:app:lintDebug :apps:android:app:lintRelease :apps:android:app:assembleAssistant :apps:android:app:lintAssistant :apps:android:app:bundleRelease --no-daemon --max-workers=2
 
+      - name: Verify that the assistant APK is offline and contains no model files
+        run: |
+          apk=apps/android/app/build/outputs/apk/assistant/app-assistant.apk
+          tools="$ANDROID_HOME/build-tools/37.0.0"
+          "$tools/aapt2" dump permissions "$apk" > "$RUNNER_TEMP/assistant-permissions.txt"
+          grep -Fx 'package: gr.myrights.app.assistant' "$RUNNER_TEMP/assistant-permissions.txt"
+          python3 tools/compliance/check_assistant_permissions.py "$RUNNER_TEMP/assistant-permissions.txt"
+          "$tools/zipalign" -c -P 16 4 "$apk"
+          unzip -Z1 "$apk" > "$RUNNER_TEMP/assistant-files.txt"
+          grep -Fx 'lib/arm64-v8a/liblitertlm_jni.so' "$RUNNER_TEMP/assistant-files.txt"
+          if grep -Ei '[.](litertlm|gguf)$|topic-training[.]txt$' "$RUNNER_TEMP/assistant-files.txt"; then exit 1; fi
       - name: Verify upload certificate checks with disposable test data
         run: python3 tools/compliance/test_upload.py
       - name: Check release revision, permissions and offline assets

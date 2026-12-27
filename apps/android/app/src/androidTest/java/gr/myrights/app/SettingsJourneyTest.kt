@@ -328,6 +328,42 @@ class SettingsJourneyTest {
         assertTrue(com.google.firebase.FirebaseApp.getApps(app).isEmpty())
     }
 
+    @Test fun conversationRunsOnDeviceAndCanBeInterruptedAndCleared() = fixture { scenario ->
+        assumeTrue(InstrumentationRegistry.getArguments().getString("syntheticDialogue") == "true")
+        lateinit var chat: gr.myrights.app.ui.ConversationState
+        scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }
+        compose.onNodeWithText("Συζήτηση").performClick()
+        compose.waitForIdle()
+        fun send(text: String) {
+            compose.onNodeWithText("Το μήνυμά σας").performTextInput(text)
+            compose.onNodeWithContentDescription("Αποστολή").performClick()
+        }
+        fun awaitReply(count: Int) {
+            compose.waitUntil(90_000) { chat.turns.size == count }
+            compose.waitForIdle()
+            val last = chat.turns.last()
+            assertNotNull(last.generatedBy)
+            compose.onNodeWithText(last.text).performScrollTo().assertIsDisplayed()
+            assertTrue(chat.intake.facts().isEmpty())
+        }
+        send("Το δέμα είχε ένα ρολόι. Το ρολόι ήταν σπασμένο. Γράψτε ένα μήνυμα στο κατάστημα.")
+        awaitReply(2)
+        send("Ποιο αντικείμενο ήταν σπασμένο;")
+        awaitReply(4)
+        assertTrue(chat.turns.last().text.contains("ρολόι", ignoreCase = true))
+        send("Δώσε μου μια αναλυτική περιγραφή.")
+        compose.onNodeWithText("Διακοπή").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Διαγραφή συζήτησης").performClick()
+        compose.waitForIdle()
+        assertTrue(chat.turns.isEmpty())
+        send("κινδυνεύω τώρα")
+        compose.waitForIdle()
+        assertTrue(chat.urgent)
+        assertEquals(1, chat.turns.size)
+        assertTrue(chat.turns.single().mine)
+        compose.onNodeWithText("Διακοπή").assertDoesNotExist()
+    }
+
     @Test fun hidingVoiceAndClearingOnExitActuallyChangeConversationBehaviour() = fixture { scenario ->
         instrumentation.runOnMainSync { app.changeDisplay(DisplayOptions(voice = false, clearChat = true)) }
         compose.waitForIdle()

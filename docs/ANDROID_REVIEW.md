@@ -142,12 +142,11 @@ Screenshot blocking starts enabled and follows the saved foreground choice.
 The activity independently secures the window when paused. Changes to layout
 and colours leave privacy settings and saved cases alone.
 
-The local assistant accepts messages and offers matching topics. Only the
-user can confirm a topic or an answer. Turns are held in memory, limited to
-48 and excluded from reports and exports. The optional Android debug trial
-uses the pinned Gemma 4 E2B text artifact from the model registry in the
-test app’s no-backup directory. It only accepts exact catalog topic keys.
-Do not place model files in source control. The emulator trial incorrectly
-ranked social security above parcels for a Greeklish lost-parcel message.
-Use the lexical match first, and only try the model if no match was found.
-This result is not a physical-device benchmark or a release approval.
+The guided conversation proposes topics, and the user confirms each choice.
+The separate [assistant APK](MOBILE_MODEL_REVIEW.md) can generate text on the
+device from recent exchanges. The classifier is restricted to tests. Model
+text cannot update case facts, start a handoff or change a deadline. Keep
+model files outside the checkout. The 48-turn transcript stays in memory and
+is excluded from reports and exports. Clear, close, stop, switch modes and
+check the emergency path on each supported device. Confirm that a failed
+import keeps the previous model available.

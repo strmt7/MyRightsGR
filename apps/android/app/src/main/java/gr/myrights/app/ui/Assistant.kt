@@ -1,0 +1,139 @@
+package gr.myrights.app.ui
+
+import android.content.Context
+import android.net.Uri
+import java.io.InputStream
+import java.io.OutputStream
+import java.security.MessageDigest
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+
+internal enum class ModelPack(
+    val label: String, val size: Long, val sha: String, val ram: Long, val headroom: Long
+) {
+    GemmaLarge("Gemma 4 E4B · 3.49 GB", 3_486_040_064L,
+        "5fe10535721076d52470ace26f54952b1648fbbaf5e56f707e5432a74dc5bd1d", 11_000_000_000L, 6_000_000_000L),
+    Gemma("Gemma 4 E2B · 2.48 GB", 2_481_831_936L,
+        "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415", 7_000_000_000L, 3_000_000_000L),
+    Qwen("Qwen3 0.6B · 343 MB", 343_490_560L,
+        "bf1aba9ce8d963124407353c6aa4cbf72eba78db21ae133de983eac672ce83e0", 2_300_000_000L, 950_000_000L)
+}
+
+// Allow space for native prepacking and leave Android a separate reserve.
+// Never switch to uncached execution under pressure. It increases peak RAM.
+internal fun canPrepare(pack: ModelPack, usable: Long): Boolean =
+    usable >= pack.size * 3 / 2 + 768L * 1024 * 1024
+
+internal interface AssistantRuntime {
+    fun installed(context: Context): ModelPack?
+    fun supported(context: Context): List<ModelPack>
+    suspend fun install(context: Context, uri: Uri): ModelPack?
+    suspend fun remove(context: Context): Boolean
+    suspend fun release()
+    suspend fun answer(context: Context, input: Dialogue): String?
+}
+
+// Stream even the largest file, with a hard bound independent of provider metadata.
+internal suspend fun checkPack(
+    input: InputStream, output: OutputStream?, allowed: List<ModelPack>,
+    room: () -> Long = { Long.MAX_VALUE }
+): ModelPack? {
+    val limit = allowed.maxOfOrNull { it.size } ?: return null
+    val digest = MessageDigest.getInstance("SHA-256")
+    val chunk = ByteArray(256 * 1024)
+    var size = 0L
+    while (true) {
+        currentCoroutineContext().ensureActive()
+        val n = input.read(chunk)
+        if (n < 0) break
+        if (n == 0 || size + n > limit) return null
+        if (output != null && size % (8 * 1024 * 1024) < n && room() < 128L * 1024 * 1024) return null
+        size += n
+        digest.update(chunk, 0, n)
+        output?.write(chunk, 0, n)
+    }
+    val hash = digest.digest().toHexString()
+    return allowed.singleOrNull { it.size == size && it.sha == hash }
+}
+
+internal data class Exchange(val user: String, val reply: String)
+internal data class Dialogue(
+    val system: String, val previous: List<Exchange>, val message: String
+)
+
+// Preserve complete pairs. A cancelled request, emergency or unconfirmed guide choice is never
+// replayed as a model response. The user's latest message always takes priority.
+internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Dialogue {
+    val latest = turns.last()
+    require(latest.mine && latest.text.isNotBlank())
+    val responseLanguage = when {
+        language !in setOf("el", "en") -> language
+        Greeklish.reading(latest.text) != null || latest.text.count { it in 'Α'..'ώ' } >= 3 -> "el"
+        Regex("""(?i)\b(?:i|my|how|what|please|can|write|it|you|the|which|give|help|could|make|they)\b""")
+            .containsMatchIn(latest.text) -> "en"
+        else -> language
+    }
+    val lang = when (responseLanguage) {
+        "el" -> "Greek (Ελληνικά)"
+        "sq" -> "Albanian"
+        "ro" -> "Romanian"
+        "bg" -> "Bulgarian"
+        "sr" -> "Serbian (Cyrillic)"
+        "tr" -> "Turkish"
+        else -> "English"
+    }
+    fun read(text: String) = if (language in setOf("el", "en")) Greeklish.reading(text) ?: text else text
+    val current = read(latest.text)
+    val instructions = if (responseLanguage == "el") {
+        "Απάντησε σε απλά, φυσικά ελληνικά. Γράφε σύντομα. " +
+            "Βασίσου μόνο στα στοιχεία της συζήτησης. Μην προσθέτεις ημερομηνίες ή προσωπικά στοιχεία. " +
+            "Για νομικές συμβουλές και προθεσμίες παρέπεμψε στον οδηγό. " +
+            "Αν ζητά κείμενο, γράψε μόνο το μήνυμα σαν να είσαι εσύ ο πελάτης, σε πρώτο πρόσωπο. " +
+            "Χρησιμοποίησε απλές λέξεις και ευγενικό πληθυντικό. Πες τι συνέβη και τι ζητάς. Χωρίς πρόλογο. " +
+            "Αν ρωτά κάτι, απάντησε σύντομα και συγκεκριμένα."
+    } else "Respond in $lang, unless asked to switch. Use only facts from this conversation, including corrections. " +
+        "No extra details. Leave out dates, time references and names. Never ask for identifiers, submit anything or give legal advice. " +
+        "Refer legal questions to the guides. Answer briefly. If asked to write or edit, output only the finished message. " +
+        "Example style: Hello, my order hasn't arrived. Could you check its status, please?"
+    val system = instructions +
+        (excerpt?.takeIf { it.isNotBlank() }?.let { "\nGuide for context only: " + it.take(420) } ?: "")
+    var budget = 3900 - system.toByteArray().size - current.toByteArray().size
+    val pairs = mutableListOf<Exchange>()
+    for (i in turns.lastIndex - 1 downTo 1) {
+        val user = turns[i - 1]
+        val reply = turns[i]
+        if (!user.mine || reply.generatedBy == null) continue
+        budget -= read(user.text).toByteArray().size + reply.text.toByteArray().size + 48
+        if (budget < 0) break
+        pairs.add(Exchange(read(user.text), reply.text))
+        if (pairs.size == 6) break
+    }
+    return Dialogue(system, pairs.reversed(), current)
+}
+
+// A supplementary check on generated prose, never a validator of legal truth.
+// Keep exact figures, contacts, authoritative claims and model control text out of chat.
+private val restricted = Regex(
+    """(?i)(?:https?[:/]|www\.|[\p{L}\d.-]+\.(?:gr|com|org|eu|net)\b|@|[€$£]|<[^>]*>|""" +
+        """\b(?:law|article|deadline|entitled|legally|must|obliged|lawsuit|statute|regulation|guaranteed|""" +
+        """days?|weeks?|months?|years?|hours?|νόμο\p{L}*|άρθρ\p{L}*|υποχρε\p{L}*|δικαιού\p{L}*|""" +
+        """προθεσμ\p{L}*|οφείλ\p{L}*|ημ[έε]ρ\p{L}*|μέρες|μήνες|εβδομάδ\p{L}*|ώρες|""" +
+        """ligj\p{L}*|afat\p{L}*|lege\p{L}*|termen\p{L}*|закон\p{L}*|рок\p{L}*|срок\p{L}*|kanun\p{L}*|süre\p{L}*)\b)"""
+)
+
+private val timeReferences = Regex(
+    """(?i)\b(?:today|yesterday|tomorrow|tonight|σήμερα|χθες|χτες|αύριο|απόψε|sot|dje|nesër|azi|ieri|mâine|днес|вчера|утре|данас|јуче|сутра|bugün|dün|yarın)\b"""
+)
+
+internal fun conversationText(raw: String, request: Dialogue): String? {
+    val text = raw.substringAfterLast("</think>").trim()
+        .replace(Regex("""(?m)^[ \t]*[1-9][.)][ \t]+(?=\p{L})"""), "• ")
+    if (text.isEmpty() || text.length > 1600 || text.any { it.isDigit() } || restricted.containsMatchIn(text)) return null
+    val facts = (request.previous.map { it.user } + request.message).joinToString(" ")
+    val stated = timeReferences.findAll(facts).map { it.value.lowercase() }.toSet()
+    if (timeReferences.findAll(text).any { it.value.lowercase() !in stated }) return null
+    if (text == request.message || request.previous.lastOrNull()?.reply == text) return null
+    if (text.any { Character.getType(it) == Character.CONTROL.toInt() && it !in "\n\t" }) return null
+    if (text.length > 100 && text.windowed(32, 16).groupingBy { it }.eachCount().any { it.value >= 3 }) return null
+    return text
+}

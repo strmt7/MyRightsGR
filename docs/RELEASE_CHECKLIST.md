@@ -33,6 +33,8 @@
 
 ## P2 — Optional local models
 - [x] Compare [small models](MOBILE_MODEL_REVIEW.md) and keep unsuccessful candidates out of the release build
+- [x] Run a real multi-turn [emulator conversation and screen test](MOBILE_MODEL_REVIEW.md) on the high-memory tier
+- [ ] Qualify the exact assistant APK, notices, models and output marking independently before distribution
 - [ ] Physical Android profiling on 4 / 6 / 8 / 12 GB RAM devices (`tests/device/`)
 - [ ] Expand `tests/golden/` from 332 synthetic cases to ≥2,000 lawyer-reviewed cases
 - [ ] AI red-team test suite (PDF injection, fake citations, recipient spoofing)

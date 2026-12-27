@@ -28,5 +28,6 @@ See the [data flows and publication review](PRIVACY_AND_STORE_REVIEW.md). The pu
   - Upfront disclosure during onboarding & Settings (`ai_act_notice`).
   - Clear labeling of every draft as `DETERMINISTIC_TEMPLATE` (vs future `AI_ASSISTED_VERIFIED`).
   - Machine-readable origin tag embedded in exported PDFs (`x-myrightsgr-origin: DETERMINISTIC_TEMPLATE | catalog=... | EU AI Act 2024/1689 Art.50`).
-  - Before enabling a generative assistant, review Article 50 for each operator, the interaction notice, actual outputs, marking, accessibility and potential exceptions. Test the final files independently.
+  - The offline assistant test build identifies AI in the import screen, conversation and generated turns. Its in-memory turn records distinguish the generating model from user and guide text. They are excluded from cases, exports, crash reports and handoff. The local file picker requests a device file, the private copy is excluded from backup and the native cache is removed with the model. The user retains the original file.
+  - Before distributing a generative assistant, review Article 50 for each operator, the interaction notice, actual outputs, marking, accessibility and potential exceptions. Test the final files independently.
 - **High-risk check (Annex III):** Consumer self-help / organizational routing tool is **not** intended for judicial authorities interpreting law in court proceedings. Formal intended-purpose legal review remains required before commercial launch.

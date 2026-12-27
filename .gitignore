@@ -47,3 +47,7 @@ private_fixtures/
 .env.*
 google-services.json
 service-account*.json
+
+# Local model files are never published with the app
+*.litertlm
+*.gguf

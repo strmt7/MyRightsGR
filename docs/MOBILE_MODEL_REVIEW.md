@@ -2,6 +2,29 @@
 
 Decision record, 27 December 2026. The release build uses local guided conversation. It includes neither generative weights nor the debug LiteRT-LM engine. Keep access to the guides on Android 8 and later even when voice or inference is unavailable.
 
+## On-device conversation preview
+
+Build `:apps:android:app:assembleAssistant` with the Android Studio SDK. This minified, non-debuggable evaluation app uses its own application ID and the local test signer. Keep it on test devices. No Google project, account, inference service or paid API is needed. The ordinary release build omits the native engine pending qualification.
+
+Open **Conversation → On-device assistant → Choose file**. On a Greek device use **Συζήτηση → Βοηθός στη συσκευή → Επιλογή αρχείου**. Pick the CPU file listed below via the [system picker](https://developer.android.com/training/data-storage/shared/documents-files). The app makes a private copy. It checks size and SHA-256 against the [registry](../data/model_registry.json) before replacement and again on cold load. A successful import enables the assistant. The chip switches between AI and guides. Use the controls beside the chip to replace or remove the model. The original file stays wherever you put it.
+
+| Pinned file | Minimum total / spare RAM in decimal GB | File size | Intended use |
+| --- | --- | --- | --- |
+| [gemma-4-E4B-it.litertlm](https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/tree/b36a48015f01c40eb6f973fc4dd3b7e67d1f734e) | 11 / 6 | 3,486,040,064 bytes | Large devices |
+| [gemma-4-E2B-it.litertlm](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/tree/c6a1202a829ddd234650c1adaebfa7215c935c8b) | 7 / 3 | 2,481,831,936 bytes | Smaller experimental option |
+
+Use 64-bit ARM or x86. Spare RAM excludes Android's low-memory threshold. Keep free storage for the original, the private copy and native cache. The loader reserves an additional 1.5 times the model size plus 768 MiB before a cold start. These are conservative screening thresholds. On an 8 GB emulator with a 6 GB data partition, E4B filled the disk while prepacking. Disabling caching instead led to a low-memory kill. Both configurations are excluded. Never silently substitute a different model. Qwen3 0.6B repeated a prompt example and lost a correction. The picker excludes it.
+
+Each request rebuilds a conversation from up to six complete recent pairs within a byte budget. The display retains at most 48 turns. The runtime keeps only the engine warm between requests and releases it after 45 seconds idle, on leaving the page or when the app stops. No model tools, case access, automatic sending or model-written facts. A Greeklish reading aid is confined to model inputs. The transcript stays as entered. Selecting a topic is a user action. A confirmed matching guide can provide background. Detected emergencies bypass generation. Recognized legal questions go to the guides. Generated prose is labelled separately and screened before display. Screening cannot establish truth, authorship of every statement or legal reliability.
+
+### Repeatable evaluation
+
+Use an isolated Android Studio emulator, debug application and an empty vault. Import the verified model. Select `DialogueDeviceTest` and `SettingsJourneyTest#conversationRunsOnDeviceAndCanBeInterruptedAndCleared` with runner arguments `syntheticDialogue=true` and `disposableVault=true`. These opt-in tests exercise actual generation and the screen. The default CI suite needs no model file. The fixture prints only its own synthetic answers to instrumentation output. Do not feed real cases to it.
+
+On an API 36 x86-64 emulator with 12 GB configured RAM and two CPU cores, the E4B trial retained corrections, distinguished objects, used follow-up context in Greek and Greeklish and reconstructed a two-event sequence. Thirteen generated messages across six short scripts and the separate screen test passed their assertions. The screen test checked sending, a follow-up, cancellation, clearing and the emergency path. This is a small development suite. Earlier runs informed the prompts and spelling vocabulary. It is not a blind benchmark. Greek agreement, stress and politeness still varied. E2B lost details on Greeklish in early trials. Require independent multilingual grading and physical tests before production.
+
+[Artificial Analysis](https://artificialanalysis.ai/articles/gemma-4-everything-you-need-to-know/) reported launch Intelligence Index scores of 19 for E4B and 15 for E2B. Those are general model results, separate from these exact quantizations and the phone tests. The [Greeklish research](https://aclanthology.org/2024.lrec-main.1330/) motivates checking variant spelling and mixed-language input. No external dictionary or dataset from the paper ships in the app.
+
 ## Evidence and shortlist
 
 The [independent comparison](https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters) and [tiny model table](https://artificialanalysis.ai/models/open-source/tiny) measure general tasks. Their indices have different scales. Compare the same evaluation edition. The language and licence tags below come from model cards and need a new distribution review for any actual converted files.
@@ -15,15 +38,15 @@ The [independent comparison](https://artificialanalysis.ai/articles/nanbeige4-3-
 
 [Google's LiteRT-LM benchmark](https://developers.googleblog.com/en/blazing-fast-on-device-genai-with-litert-lm/) reports 52 decoded tokens per second for Gemma 4 E2B on a Galaxy S26 Ultra GPU without multi-token prediction. This vendor configuration differs from the CPU tests below. It offers no estimate of Greek speech quality. Use [GreekMMLU](https://arxiv.org/abs/2602.05150) as background when designing language evaluation. No GreekMMLU score was produced here.
 
-## Local trials
+## Historical category trials
 
 Inputs are the six synthetic examples in [ModelDeviceTest](../apps/android/app/src/androidTest/java/gr/myrights/app/ModelDeviceTest.kt). They cover two Greek, two Greeklish and two English queries. Results below measure a proposed topic before any guided routing checks. They say nothing about legal accuracy, complete conversations or real-device speed. A null result is an abstention.
 
 - [Qwen3.5-0.8B mixed48](https://huggingface.co/litert-community/Qwen3.5-0.8B/tree/c35e1d1b0a855f085b3ddd970061b0a409293c47), 486,539,264 bytes. The first format returned one correct topic, two wrong and three abstentions. A lost parcel was wrongly treated as fraud. Neither a numbered format nor a bare label produced a correct topic in the repeats. Excluded from the adapter.
 - [Qwen3-0.6B dynamic INT4](https://huggingface.co/litert-community/Qwen3-0.6B/tree/8d42ab5f1db14cad987fac57aeb17d070f9e180d), 343,490,560 bytes. Two preliminary formats produced no usable labels. With the final parser, both English queries matched, both Greek and both Greeklish queries abstained. No wrong labels in this tiny run. Elapsed time ranged from 2.64 to 3.54 seconds per query including verification and initialization on an x86-64 API 36 emulator with about 2.6 GB of memory. Debug trial only.
-- [Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm) remains a separate high-memory debug option. A previous Greeklish misclassification prevents treating it as reliable. The adapter handles text only.
+- [Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm) was evaluated as a high-memory topic option. A previous Greeklish misclassification prevents treating it as reliable. The adapter handles text only.
 
-The [debug adapter](../apps/android/app/src/debug/java/gr/myrights/app/ui/PhoneModel.kt) considers only 64-bit ARM or x86, checks Android memory pressure and the exact local file, serializes inference and permits one exact topic. It requires 7 GB total and 3 GB spare above the OS threshold for Gemma, or 2.3 GB and 950 MB spare for Qwen. These are experimental floors, not guarantees. Android low-RAM mode, absent weights, unsupported hardware or an unrecognized response leave the guided fallback available. No app download is attempted.
+The [debug adapter](../apps/android/app/src/androidTest/java/gr/myrights/app/ui/PhoneModel.kt) considers only 64-bit ARM or x86, checks Android memory pressure and the exact local file, serializes inference and permits one exact topic. It requires 7 GB total and 3 GB spare above the OS threshold for Gemma, or 2.3 GB and 950 MB spare for Qwen. These are experimental floors, not guarantees. Android low-RAM mode, absent weights, unsupported hardware or an unrecognized response leave the guided fallback available. No app download is attempted.
 
 ## Comparing mobile topic suggestions
 

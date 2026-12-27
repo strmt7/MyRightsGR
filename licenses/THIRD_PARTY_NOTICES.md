@@ -38,7 +38,7 @@ Test APKs must remain separate from the distributable app. The release lock and 
 
 ## Optional on-device AI
 
-LiteRT-LM 0.21.0 runs only in Android debug builds. No model weights ship with the application. The [model registry](../data/model_registry.json) records the artifact evaluated locally. A model licence does not approve the software, weights, output quality or redistribution of a future pack.
+LiteRT-LM 0.21.0 runs in the isolated Android assistant preview and debug builds. The [runtime](https://github.com/google-ai-edge/LiteRT-LM/tree/v0.21.0) is licensed under Apache 2.0. Review its native dependencies and notices separately before distribution. No model weights ship with the application. The [model registry](../data/model_registry.json) records the artifact evaluated locally. A model licence does not approve the software, weights, output quality or redistribution of a future pack.
 
 | Candidate | Reported License | Status |
 | --- | --- | --- |

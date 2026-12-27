@@ -4,6 +4,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import gr.myrights.app.ui.PhoneModel
 import gr.myrights.app.ui.sectors
+import gr.myrights.app.ui.LocalModels
+import gr.myrights.app.ui.ModelPack
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
@@ -12,14 +14,15 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class ModelDeviceTest {
     @Test fun memoryPressureAlwaysRetainsTheGuidedFallback() {
-        val full = 8_000_000_000L
+        val full = 12_000_000_000L
         fun tiers(total: Long = full, free: Long = full, low: Boolean = false, supported: Boolean = true) =
-            PhoneModel.candidates(total, free, 300_000_000L, low, supported)
+            LocalModels.candidates(total, free, 300_000_000L, low, supported)
         assertTrue(tiers(low = true).isEmpty())
         assertTrue(tiers(supported = false).isEmpty())
         assertTrue(tiers(free = 1_000_000_000L).isEmpty())
-        assertEquals(listOf(PhoneModel.Model.Qwen), tiers(total = 3_000_000_000L, free = 1_500_000_000L))
-        assertEquals(PhoneModel.Model.entries.toList(), tiers())
+        assertEquals(listOf(ModelPack.Qwen), tiers(total = 3_000_000_000L, free = 1_500_000_000L))
+        assertFalse(ModelPack.GemmaLarge in tiers(total = 8_000_000_000L))
+        assertEquals(ModelPack.entries.toList(), tiers())
 
         // The standard suite never loads weights. Run only on an isolated QA installation.
         if (InstrumentationRegistry.getArguments().getString("syntheticModelTrial") != "true") return

@@ -19,6 +19,21 @@
       "notes": "Zero-hallucination deterministic Rights Graph engine. Mandatory baseline on all Android devices."
     },
     {
+      "id": "gemma-4-e4b-it-litert",
+      "family": "Gemma 4",
+      "version": "E4B-it",
+      "source_url": "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/tree/b36a48015f01c40eb6f973fc4dd3b7e67d1f734e",
+      "license": "Apache-2.0",
+      "greek_supported": null,
+      "min_ram_gb": 12,
+      "runtime": "LiteRT-LM 0.21.0 (Android assistant preview and debug)",
+      "weights_sha256": "5fe10535721076d52470ace26f54952b1648fbbaf5e56f707e5432a74dc5bd1d",
+      "benchmark_report": null,
+      "approved": false,
+      "rollback_target": "deterministic_fallback",
+      "notes": "High-memory conversation trial. See docs/MOBILE_MODEL_REVIEW.md for emulator limits and language gaps."
+    },
+    {
       "id": "gemma-4-e2b-it-litert",
       "family": "Gemma 4",
       "version": "E2B-it",
@@ -26,12 +41,12 @@
       "license": "Apache-2.0",
       "greek_supported": null,
       "min_ram_gb": 8,
-      "runtime": "LiteRT-LM 0.21.0 (Android debug only)",
+      "runtime": "LiteRT-LM 0.21.0 (Android assistant preview and debug)",
       "weights_sha256": "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415",
       "benchmark_report": null,
       "approved": false,
       "rollback_target": "deterministic_fallback",
-      "notes": "Local topic proposals only. No weights in the app. Needs Greek, Greeklish and English validation on physical Android devices."
+      "notes": "On-device conversation evaluation. Greeklish errors observed. No packaged weights. Physical and language review pending."
     },
     {
       "id": "qwen3-0.6b-litert",

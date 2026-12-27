@@ -20,7 +20,7 @@ if (reporting) {
     apply(plugin = "com.google.gms.google-services")
     apply(plugin = "com.google.firebase.crashlytics")
     // This application has no registered Firebase debug client.
-    tasks.matching { it.name == "processDebugGoogleServices" }.configureEach { enabled = false }
+    tasks.matching { it.name in setOf("processDebugGoogleServices", "processAssistantGoogleServices") }.configureEach { enabled = false }
 }
 
 android {
@@ -70,10 +70,26 @@ android {
             // Release signing MUST be configured via environment / local offline keystore,
             // never committed to Git.
         }
+        create("assistant") {
+            // Installable, offline evaluation. Separate storage, no developer access to the vault.
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            applicationIdSuffix = ".assistant"
+            signingConfig = signingConfigs.getByName("debug")
+            buildConfigField("boolean", "CRASH_REPORTS_CONFIGURED", "false")
+        }
         debug {
             buildConfigField("boolean", "CRASH_REPORTS_CONFIGURED", "false")
             applicationIdSuffix = ".debug"
             isDebuggable = true
+        }
+    }
+
+    sourceSets {
+        getByName("debug").kotlin.directories.add("src/localAi/java")
+        getByName("assistant").apply {
+            kotlin.directories.add("src/localAi/java")
+            manifest.srcFile("src/offline/AndroidManifest.xml")
         }
     }
 
@@ -103,11 +119,14 @@ android {
 }
 
 dependencies {
-    // Optional on-device topic evaluation. No model or runtime in release.
+    // The local evaluation APK shares its engine with instrumented tests.
     debugImplementation(libs.litertlm.android)
+    add("assistantImplementation", libs.litertlm.android)
     constraints {
-        add("debugImplementation", "com.google.guava:guava:33.8.0-android") {
-            because("Use patched Android Guava for the optional debug-only LiteRT runtime")
+        for (variant in listOf("debugImplementation", "assistantImplementation")) {
+            add(variant, "com.google.guava:guava:33.8.0-android") {
+                because("Use Android Guava for the optional LiteRT runtime")
+            }
         }
     }
     implementation(project(":packages:domain"))
