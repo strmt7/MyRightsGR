@@ -74,12 +74,15 @@ internal fun CasesTab(
 ) {
     var query by session::caseSearch
     var filter by session::caseFilter
-    val shown = remember(cases, catalog, filter, query) { visibleCases(cases, catalog, filter, query) }
+    val options = LocalOptions.current
+    val shown = remember(cases, catalog, filter, query, options.newest) {
+        visibleCases(cases, catalog, filter, query).sortedBy { it.updatedAtIso }.let { if (options.newest) it.asReversed() else it }
+    }
     val active = cases.count { it.state != CaseState.CLOSED }
     val max = PlayBillingManager.FREE_MAX_ACTIVE_CASES
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        item { Heading(if (isGreek) "Οι φάκελοί μου" else "My cases") }
-        if (!isPro) item {
+        item { Heading(stringResource(R.string.cases_title)) }
+        if (!isPro && cases.isNotEmpty()) item {
             Surface(onClick = onUpgrade, shape = MaterialTheme.shapes.medium) {
                 Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -100,8 +103,8 @@ internal fun CasesTab(
                 Illustration(folder = true)
                 Text(if (isGreek) "Δεν έχετε ανοίξει φάκελο ακόμη" else "Your cases will appear here",
                     Modifier.fillMaxWidth(), style = fonts.titleLarge, textAlign = TextAlign.Center)
-                Text(if (isGreek) "Βρείτε το θέμα που σας αφορά στην Αρχική. Από τα αποτελέσματα μπορείτε να ανοίξετε φάκελο για την υπόθεσή σας."
-                    else "Choose a topic on the home screen. Then open a case from the results to keep everything together.",
+                Text(if (isGreek) "Διαλέξτε θέμα και πατήστε «Άνοιγμα φακέλου» στον οδηγό που σας ταιριάζει. Εδώ θα βρίσκετε τις σημειώσεις και τα έγγραφά σας."
+                    else "Choose a topic and tap “Open a case” in the guide you need. Your notes and documents will be here when you come back.",
                     Modifier.fillMaxWidth(), style = fonts.bodyMedium, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
                 Primary(if (isGreek) "Επιλογή θέματος" else "Choose a topic", onClick = onStart)
             }
@@ -142,14 +145,14 @@ internal fun CasesTab(
                         Text(record.state.display(isGreek), Modifier.weight(1f), style = fonts.labelLarge, color = colors.primary)
                         Icon(Icons.Outlined.ChevronRight, null)
                     }
-                    if (record.privateLabel.isNotBlank()) Text(record.privateLabel, style = fonts.titleLarge)
+                    if (options.showLabels && record.privateLabel.isNotBlank()) Text(record.privateLabel, style = fonts.titleLarge)
                     Text(procedure?.let { if (isGreek) it.titleEl else it.titleEn } ?: record.title, style = fonts.titleMedium)
                     if (authority != null) Text(if (isGreek) authority.nameEl else authority.nameEn,
                         style = fonts.bodyMedium, color = colors.onSurfaceVariant)
                     else Text((if (isGreek) "Έκδοση καταλόγου " else "Catalog version ") + record.catalogVersion,
                         style = fonts.bodySmall, color = colors.onSurfaceVariant)
                     val items = record.preparation
-                    if (items.isNotEmpty()) Text(
+                    if (options.showProgress && items.isNotEmpty()) Text(
                         (if (isGreek) "Προετοιμασία" else "Preparation") + " · " + items.count { it.collected } + " / " + items.size,
                         style = fonts.labelMedium, color = colors.primary)
                     Text(displayDate(record.updatedAtIso, isGreek) + "   ·   " +
@@ -168,13 +171,19 @@ internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Se
     val entries = remember(catalog) {
         catalog.authorities.associateWith { GreekTextNormalizer.normalize(it.nameEl + " " + it.nameEn + " " + it.officialDomain) }
     }
-    val shown = remember(filter, entries) {
+    val alpha = LocalOptions.current.alphabetical
+    val shown = remember(filter, entries, alpha, greek) {
         val words = GreekTextNormalizer.normalize(filter).split(' ')
-        entries.filterValues { text -> GreekTextNormalizer.matchesDirectory(text, words) }.keys.toList()
+        entries.filterValues { text -> GreekTextNormalizer.matchesDirectory(text, words) }.keys.toList().let { rows ->
+            if (!alpha) rows else {
+                val order = java.text.Collator.getInstance(java.util.Locale.forLanguageTag(if (greek) "el" else "en"))
+                rows.sortedWith(compareBy(order) { if (greek) it.nameEl else it.nameEn })
+            }
+        }
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
-            Heading(if (greek) "Φορείς και υπηρεσίες" else "Directory")
+            Heading(stringResource(R.string.directory_title))
             Spacer(Modifier.height(18.dp))
             OutlinedTextField(filter, { filter = it.take(160) }, Modifier.fillMaxWidth(), singleLine = true,
                 leadingIcon = { Icon(Icons.Outlined.Search, null) },
@@ -232,19 +241,21 @@ internal fun SettingsTab(
     onCatalogUpdated: (CatalogPackage) -> Unit, onRestore: (List<CaseRecord>) -> Unit, onDeleteAllData: () -> Unit
 ) {
     val context = LocalContext.current
+    var tiles by remember { mutableStateOf(false) }
+    var report by remember { mutableStateOf(false) }
     var showLicenses by remember { mutableStateOf(false) }
     var confirmErase by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Heading(if (isGreek) "Ρυθμίσεις" else "Settings")
+        Heading(stringResource(R.string.settings))
         ProBanner(isGreek, isPro, onOpenPro)
         Panel {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Token(Icons.Outlined.Language)
                 if (LocalDensity.current.fontScale <= 1.4f) {
-                    Text(if (isGreek) "Γλώσσα" else "Language", Modifier.weight(1f), style = fonts.titleMedium)
+                    Text(stringResource(R.string.language), Modifier.weight(1f), style = fonts.titleMedium)
                 } else Spacer(Modifier.weight(1f))
-                TextButton({ onLanguageChanged(if (isGreek) "en" else "el") }) { Text(if (isGreek) "English" else "Ελληνικά") }
+                LanguageMenu(onLanguageChanged, full = !needsTextSpace)
             }
             HorizontalDivider()
             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
@@ -255,11 +266,13 @@ internal fun SettingsTab(
                 Switch(flagSecure, onCheckedChange = null)
             }
             Text(
-                if (isGreek) "Αν απενεργοποιήσετε τη φραγή, θα επανέλθει μόλις φύγετε από την εφαρμογή."
-                else "If you turn this off, screenshots will be blocked again when you leave the app.",
+                if (isGreek) "Η επιλογή σας αποθηκεύεται. Αν επιτρέψετε τα στιγμιότυπα, μπορεί να φαίνονται και προσωπικά στοιχεία."
+                else "This setting is saved. If you allow screenshots, they can include personal details.",
                 style = fonts.bodyMedium, color = colors.onSurfaceVariant,
             )
         }
+        OutlinedButton({ report = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.report_problem)) }
+        Personalization(isGreek) { tiles = true }
         Panel {
             Text(if (isGreek) "Αντίγραφα ασφαλείας" else "Backups", style = fonts.titleMedium)
             Text(
@@ -290,6 +303,8 @@ internal fun SettingsTab(
             Text(if (isGreek) "Διαγραφή δεδομένων από τη συσκευή" else "Erase data from this device")
         }
     }
+    if (tiles) TileEditor(isGreek) { tiles = false }
+    if (report) ProblemReport(isGreek, catalog.catalogVersion) { report = false }
     if (showLicenses) {
         val lines = remember { context.assets.open("open_source_licenses.txt").bufferedReader().use { it.readLines() } }
         PageDialog(if (isGreek) "Άδειες λογισμικού" else "Software licenses", isGreek, { showLicenses = false }) {

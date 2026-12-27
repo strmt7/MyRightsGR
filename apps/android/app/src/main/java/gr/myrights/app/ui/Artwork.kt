@@ -28,35 +28,45 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 
-// The split shield and the rising check share a 100-unit grid with the launcher.
-private fun DrawScope.shield(x: Float, y: Float, width: Float) = withTransform({
+// Shared 100-unit geometry with the launcher and themed icon.
+private val portico = androidx.compose.ui.graphics.vector.PathParser()
+    .parsePathString("M5,24 Q5,21 9,19 L46,3 Q50,1 54,3 L91,19 Q95,21 95,24 L95,29 L5,29Z M13,36H29V67H13Z M42,36H58V67H42Z M71,36H87V67H71Z").toPath()
+private val voice = androidx.compose.ui.graphics.vector.PathParser()
+    .parsePathString("M5,74H95V80 Q95,85 90,85H65L48,98 Q45,100 45,96V85H10 Q5,85 5,80Z").toPath()
+
+private fun DrawScope.emblem(x: Float, y: Float, width: Float, ink: Color, accent: Color) = withTransform({
     translate(x, y)
     scale(width / 100f, width / 100f, Offset.Zero)
 }) {
-    val shape = Path().apply {
-        moveTo(50f, 1f)
-        lineTo(93f, 16f)
-        lineTo(93f, 42f)
-        cubicTo(93f, 69f, 72f, 90f, 50f, 99f)
-        cubicTo(28f, 90f, 7f, 69f, 7f, 42f)
-        lineTo(7f, 16f)
-        close()
-    }
-    drawPath(shape, Brush.linearGradient(listOf(Color(0xFF009581), Pine), Offset(5f, 8f), Offset(80f, 90f)))
-    drawPath(Path().apply {
-        moveTo(50f, 1f); lineTo(93f, 16f); lineTo(93f, 42f)
-        cubicTo(93f, 69f, 72f, 90f, 50f, 99f); close()
-    }, Glass.copy(alpha = .21f))
-    drawPath(Path().apply { moveTo(29f, 47f); lineTo(44f, 62f); lineTo(72f, 33f) },
-        Color.White, style = Stroke(10f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+    drawPath(portico, ink)
+    drawPath(voice, accent)
 }
 
 @Composable
 internal fun Mark(modifier: Modifier) {
-    Canvas(modifier) { shield(0f, 0f, size.minDimension) }
+    Canvas(modifier) {
+        val width = size.minDimension
+        // Crop of the fly end, nine equal bands. Keep the portico clear of the stripes.
+        val band = width / 9f
+        val edge = width * .27f
+        drawRoundRect(Color(0xFFF8FCFF), cornerRadius = CornerRadius(width * .22f))
+        val outline = Path().apply {
+            addRoundRect(androidx.compose.ui.geometry.RoundRect(
+                androidx.compose.ui.geometry.Rect(Offset.Zero, size), CornerRadius(width * .22f)))
+        }
+        clipPath(outline) {
+            for (i in 0..8 step 2) {
+                drawRect(Color(0xFFA8D6F4), Offset(0f, i * band), Size(width, band))
+                drawRect(Color(0xFF0667AC), Offset(width - edge, i * band), Size(edge, band))
+            }
+            drawCircle(Color(0xFFF8FCFF), width * .405f, Offset(width * .44f, width / 2))
+            emblem(width * .08f, width * .12f, width * .72f, Pine, Color(0xFF087CA6))
+        }
+    }
 }
 
 @Composable
@@ -104,7 +114,11 @@ internal fun Illustration(folder: Boolean = false) {
                 }, Brush.linearGradient(listOf(Color(0xFF008675), Pine), Offset(119f, 58f), Offset(160f, 176f)))
                 drawLine(Glass, Offset(112f, 106f), Offset(144f, 106f), 5f, StrokeCap.Round)
             }
-            shield(if (folder) 187f else 161f, if (folder) 102f else 68f, if (folder) 68f else 99f)
+            val badge = if (folder) Offset(221f, 136f) else Offset(210f, 117f)
+            val diameter = if (folder) 86f else 118f
+            drawCircle(Color(0xFFD9F9EF), diameter / 2f, badge)
+            val side = diameter * .73f
+            emblem(badge.x - side / 2f, badge.y - side / 2f, side, Pine, Color(0xFF087CA6))
         }
     }
 }

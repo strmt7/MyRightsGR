@@ -1,5 +1,8 @@
 package gr.myrights.app.ui
 
+import gr.myrights.app.R
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -32,7 +35,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import gr.myrights.domain.*
@@ -89,15 +91,19 @@ internal class Intake {
 
     private var answeredFor: String? = null
 
-    fun choose(item: Sector) {
+    private var skipDetails = false
+    fun choose(item: Sector, direct: Boolean = false) {
         if (item != sector || answeredFor != query) answers.clear()
         answeredFor = query
         sector = item
-        stage = Stage.Details
+        skipDetails = direct
+        stage = if (direct) Stage.Results else Stage.Details
     }
 
+    fun hasQuestions() = !skipDetails
+
     fun back() {
-        stage = if (stage == Stage.Results) Stage.Details else Stage.Start
+        stage = if (stage == Stage.Results && !skipDetails) Stage.Details else Stage.Start
     }
 
     fun isRelevant(key: String): Boolean {
@@ -138,7 +144,7 @@ internal class Intake {
     }
 
     fun answer(key: String, value: String?) {
-        if (value.isNullOrBlank()) answers.remove(key) else answers[key] = value
+        if (value == null) answers.remove(key) else answers[key] = value
         answers.keys.filterNot(::isRelevant).forEach(answers::remove)
     }
 
@@ -178,16 +184,18 @@ internal fun suggestions(
 @Composable
 internal fun IntakeTab(
     state: Intake, active: Boolean, catalog: CatalogPackage, engine: RightsGraphEngine,
-    retriever: LocalBm25Retriever, isGreek: Boolean, onEmergency: () -> Unit,
+    retriever: LocalBm25Retriever, isGreek: Boolean, onEmergency: () -> Unit, onDirectory: () -> Unit,
     onCreateCase: (RouteMatch, String, Map<String, String>) -> Unit
 ) {
     val focus = LocalFocusManager.current
     val urgent = remember(state.query) { EmergencyDetector.isEmergency(state.query) }
     val back = { focus.clearFocus(); state.back() }
     BackHandler(enabled = active && state.stage != Stage.Start, onBack = back)
+    val reduced = LocalOptions.current.reduceMotion
     AnimatedContent(state.stage, transitionSpec = {
         val sign = if (targetState > initialState) 1 else -1
-        (slideInHorizontally(tween(265, easing = LinearOutSlowInEasing)) { sign * it / 7 } + fadeIn(tween(170, 45)))
+        if (reduced) EnterTransition.None togetherWith ExitTransition.None else
+        (slideInHorizontally(tween(205, easing = LinearOutSlowInEasing)) { sign * it / 9 } + fadeIn(tween(155, 25)))
             .togetherWith(fadeOut(tween(90))).using(null)
     }, label = "case steps") { step ->
         when (step) {
@@ -196,7 +204,7 @@ internal fun IntakeTab(
                 focus.clearFocus()
                 state.stage = Stage.Results
             }
-            Stage.Results -> Results(state, isGreek, catalog, engine, retriever, back, onEmergency, onCreateCase)
+            Stage.Results -> Results(state, isGreek, catalog, engine, retriever, back, onEmergency, onDirectory, onCreateCase)
         }
     }
 }
@@ -207,24 +215,30 @@ private fun Start(
     catalog: CatalogPackage, engine: RightsGraphEngine, retriever: LocalBm25Retriever
 ) {
     val focus = LocalFocusManager.current
-    val suggested = remember(state.searching, state.submitted, catalog) {
-        if (state.searching) suggestions(state.query, retriever, catalog, engine) else emptyList()
+    val options = LocalOptions.current
+    val example = stringResource(R.string.home_hint)
+    val lang = LocalLanguage.current
+    val suggested = remember(state.searching, state.submitted, catalog, lang) {
+        when {
+            !state.searching -> emptyList()
+            state.query.trim().equals(example, true) -> sectors.filter { it.key == "courier" }
+            else -> suggestions(state.query, retriever, catalog, engine)
+        }
     }
-    val ordered = remember(suggested, state.expanded) {
-        (suggested + sectors).distinct().take(if (state.expanded) sectors.size else 6)
+    val ordered = remember(suggested, state.expanded, options) {
+        options.topics(suggested, state.expanded)
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val width = maxWidth / LocalDensity.current.fontScale
         val count = when {
+            options.list -> 1
             width >= 542.dp -> 3
             width >= 327.dp -> 2
             else -> 1
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
-                Heading(if (greek) "Τι σας απασχολεί;" else "What happened?",
-                    if (greek) "Γράψτε με λίγα λόγια τι έγινε ή διαλέξτε θέμα."
-                    else "Describe the problem or choose a topic.")
+                Heading(stringResource(R.string.home_title))
             }
             item {
                 if (urgent) {
@@ -233,7 +247,7 @@ private fun Start(
                             else "If you’re in immediate danger, call 112. See other numbers for help.", true)
                     }
                 }
-                Composer(state, greek) {
+                if (options.showSearch || state.query.isNotEmpty()) Composer(state, greek) {
                     focus.clearFocus()
                     state.submitted = state.query
                 }
@@ -241,33 +255,31 @@ private fun Start(
             item {
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
                     itemVerticalAlignment = Alignment.CenterVertically) {
-                    Text(if (greek) "Θέματα" else "Topics",
+                    Text(stringResource(R.string.topics),
                         style = fonts.titleLarge, modifier = Modifier.semantics { heading() })
                     TextButton({ state.expanded = !state.expanded }, contentPadding = PaddingValues(horizontal = 6.dp)) {
-                        Text(if (state.expanded) (if (greek) "Λιγότερα" else "Fewer")
-                            else if (greek) "Όλα (${sectors.size})" else "All (${sectors.size})", style = fonts.labelMedium)
+                        Text(stringResource(if (state.expanded) R.string.my_topics else R.string.all_topics), style = fonts.labelMedium)
                         Icon(if (state.expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null, Modifier.size(20.dp))
                     }
                 }
                 if (state.searching) Text(
                     if (suggested.isEmpty()) (if (greek) "Δεν βρέθηκε σχετικό θέμα. Δοκιμάστε άλλες λέξεις ή διαλέξτε από τη λίστα." else "Try different words or choose a topic below.")
-                    else if (greek) "Δείτε πρώτα τα θέματα που ταιριάζουν στην περιγραφή σας." else "The closest matches are at the top. Choose the one that fits.",
+                    else if (greek) "Είναι κάποιο από αυτά;" else "Is one of these what you had in mind?",
                     color = colors.primary, style = fonts.bodyMedium, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
             items(ordered.chunked(count), key = { row -> row.first().key }) { row ->
-                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).animateItem(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).then(if (options.reduceMotion) Modifier else Modifier.animateItem()), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     row.forEach { sector ->
                         TopicTile(sector, greek, sector in suggested, Modifier.weight(1f).fillMaxHeight()) {
                             focus.clearFocus()
-                            state.choose(sector)
+                            state.choose(sector, relevantQuestions(sector.key, catalog, engine).isEmpty())
                         }
                     }
                     repeat(count - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
             item {
-                Text(if (greek) "Το περιεχόμενο δεν έχει ακόμη ελεγχθεί από νομικό."
-                    else "This content is awaiting legal review.", Modifier.padding(vertical = 8.dp),
+                Text(stringResource(R.string.unreviewed), Modifier.padding(vertical = 8.dp),
                     style = fonts.labelSmall, color = colors.onSurfaceVariant)
             }
         }
@@ -276,7 +288,7 @@ private fun Start(
 
 @Composable
 private fun Composer(state: Intake, greek: Boolean, submit: () -> Unit) {
-    val hint = if (greek) "π.χ. Το δέμα μου ήρθε χτυπημένο" else "For example, my parcel arrived damaged"
+    val hint = stringResource(if (LocalOptions.current.examples) R.string.home_hint else R.string.search_action)
     val canSearch = state.query.isNotBlank()
     Surface(Modifier.fillMaxWidth().padding(top = 5.dp), color = colors.surface,
         shape = MaterialTheme.shapes.extraLarge, border = BorderStroke(1.dp, colors.outlineVariant), shadowElevation = 1.dp) {
@@ -296,14 +308,14 @@ private fun Composer(state: Intake, greek: Boolean, submit: () -> Unit) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Lock, null, Modifier.size(17.dp), colors.primary)
                 Spacer(Modifier.width(6.dp))
-                Text(if (greek) "Χωρίς προσωπικά στοιχεία" else "Leave out personal details",
+                Text(stringResource(R.string.privacy_prompt),
                     Modifier.weight(1f), color = colors.onSurfaceVariant, style = fonts.labelSmall)
                 FilledIconButton(submit, enabled = canSearch, modifier = Modifier.size(48.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = colors.primary,
                         disabledContainerColor = colors.secondaryContainer, disabledContentColor = colors.secondary)) {
                     Icon(Icons.AutoMirrored.Rounded.ArrowForward,
-                        if (greek) "Βρείτε σχετικό θέμα" else "Find a topic")
+                        stringResource(R.string.search_action))
                 }
             }
         }
@@ -319,12 +331,18 @@ private fun TopicTile(sector: Sector, greek: Boolean, suggested: Boolean, modifi
     }
     Surface(onClick = click, modifier = modifier, shape = MaterialTheme.shapes.large,
         border = if (suggested) BorderStroke(1.5.dp, colors.primary) else null) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        val options = LocalOptions.current
+        if (options.list || !options.icons) Row(Modifier.heightIn(min = 60.dp).padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (options.icons) Token(sector.icon, palette.first, palette.second)
+            Text(sector.localized(), Modifier.weight(1f), style = fonts.titleMedium)
+            Icon(Icons.Outlined.ChevronRight, null, tint = colors.outline)
+        } else Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Token(sector.icon, palette.first, palette.second)
                 Icon(Icons.Outlined.NorthEast, null, Modifier.size(18.dp), tint = colors.outline)
             }
-            Text(sector.label(greek), style = fonts.titleMedium)
+            Text(sector.localized(), style = fonts.titleMedium)
         }
     }
 }

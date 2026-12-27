@@ -20,6 +20,7 @@ class OnboardingDeviceTest {
         val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
         val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as MyRightsApplication
         assumeTrue(app.packageName.endsWith(".debug") && app.vaultStore.loadCases().isEmpty())
+        app.vaultStore.setScreenshotProtection(true)
         app.vaultStore.setOnboardingAccepted(false)
         ActivityScenario.launch(MainActivity::class.java).use {
             assertTrue(device.wait(Until.hasObject(By.textContains("112")), 20_000))
@@ -55,7 +56,11 @@ class OnboardingDeviceTest {
                 assertTrue(activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
             }
             it.moveToState(Lifecycle.State.RESUMED)
+            assertTrue(!app.vaultStore.screenshotProtection())
+            it.recreate()
+            requireNotNull(device.wait(Until.findObject(protection(false)), 8_000)).click()
             assertTrue(device.wait(Until.hasObject(protection(true)), 8_000))
+            assertTrue(app.vaultStore.screenshotProtection())
             device.wait(Until.findObject(By.text("Δικαιώματα Pro")), 10_000)!!.click()
             assertTrue(device.wait(Until.hasObject(By.text("Τι περιλαμβάνει το Pro")), 10_000))
             device.pressBack()

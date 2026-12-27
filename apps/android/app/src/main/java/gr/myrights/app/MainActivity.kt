@@ -12,12 +12,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.Lifecycle
-import gr.myrights.app.ui.MyRightsAppRoot
+import gr.myrights.app.ui.*
+import androidx.compose.runtime.CompositionLocalProvider
 import gr.myrights.app.ui.theme.MyRightsTheme
 
 class MainActivity : AppCompatActivity() {
 
-    // Capture permission belongs only to the current foreground activity.
+    // Always protect background windows, independently of the foreground preference.
     private var protectionEnabled by mutableStateOf(true)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,22 +35,33 @@ class MainActivity : AppCompatActivity() {
         val app = application as MyRightsApplication
 
         setContent {
-            MyRightsTheme {
-                MyRightsAppRoot(
-                    app = app,
-                    activity = this,
-                    flagSecure = protectionEnabled,
-                    onFlagSecureChanged = { enabled ->
-                        if (enabled || lifecycle.currentState == Lifecycle.State.RESUMED) {
-                            applyFlagSecure(enabled)
+            val options by app.display
+            val language = AppCompatDelegate.getApplicationLocales().get(0)?.language ?: "el"
+            CompositionLocalProvider(LocalOptions provides options, LocalChange provides app::changeDisplay,
+                LocalLanguage provides language) {
+                MyRightsTheme {
+                    MyRightsAppRoot(
+                        app = app,
+                        activity = this,
+                        flagSecure = protectionEnabled,
+                        onFlagSecureChanged = { enabled ->
+                            if (enabled || lifecycle.currentState == Lifecycle.State.RESUMED) {
+                                app.vaultStore.setScreenshotProtection(enabled)
+                                applyFlagSecure(enabled)
+                            }
+                        },
+                        onLanguageChanged = { langTag ->
+                            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(langTag))
                         }
-                    },
-                    onLanguageChanged = { langTag ->
-                        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(langTag))
-                    }
-                )
+                    )
+                }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        applyFlagSecure((application as MyRightsApplication).vaultStore.screenshotProtection())
     }
 
     override fun onPause() {

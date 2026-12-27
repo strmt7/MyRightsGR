@@ -270,9 +270,9 @@ internal fun CaseDetailDialog(
             }
             Panel {
                 CaseJournal(caseRecord, catalog, isGreek, isPro, onUpdateCase, onOpenProUpgrade)
-                if (!canHandOff) Notice(if (isGreek) "Μπορείτε να αποθηκεύσετε το προσχέδιο στη συσκευή σας. Ελέγξτε χωριστά πώς και μέχρι πότε μπορείτε να το υποβάλετε."
-                    else "You can save your draft on this device. Check the submission instructions and deadlines separately.")
-                if (procedure == null) Text(caseRecord.procedureId + " · v" + caseRecord.catalogVersion, style = fonts.labelSmall)
+                if (!canHandOff) Notice(if (isGreek) "Το κείμενό σας μένει εδώ. Πριν το στείλετε, ελέγξτε πώς γίνεται η υποβολή και αν υπάρχει προθεσμία."
+                    else "Your draft stays here. Before you send it, check where it needs to go and whether there’s a deadline.")
+                if (procedure == null) Text(if (isGreek) "Ο αρχικός οδηγός δεν είναι διαθέσιμος σε αυτή την έκδοση." else "The original guide is unavailable in this version.", style = fonts.labelSmall)
                 if (procedure != null) {
                     var sources by remember { mutableStateOf(false) }
                     TextButton({ sources = !sources }) {
@@ -292,7 +292,8 @@ internal fun CaseDetailDialog(
                 OutlinedTextField(
                     value = draftText,
                     onValueChange = { session.editing = it.take(100_000) },
-                    label = { Text(if (isGreek) "Κείμενο" else "Draft text") },
+                    label = { Text(if (isGreek) "Τι συνέβη;" else "What happened?") },
+                    placeholder = { Text(draftPrompt(caseRecord.procedureId, isGreek)) },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 4,
                     maxLines = 8,
@@ -673,4 +674,17 @@ fun openVerifiedUrl(context: Context, url: String, authority: AuthorityRecord) {
     }.onFailure {
         Toast.makeText(context, if (greek) "Ο ιστότοπος δεν άνοιξε." else "Couldn’t open the website.", Toast.LENGTH_SHORT).show()
     }
+}
+
+internal fun draftPrompt(id: String, greek: Boolean): String {
+    val prompts = when {
+        "courier" in id -> "Πότε περιμένατε το δέμα; Τι σας είπε η εταιρεία;" to "When was the parcel due? What did the courier tell you?"
+        "flight" in id || "eu261" in id -> "Ποια πτήση είχατε κλείσει; Τι άλλαξε στο ταξίδι σας;" to "Which flight did you book? How did your journey change?"
+        "bank" in id || "hobis" in id -> "Ποια συναλλαγή ή χρέωση σας απασχολεί; Τι απάντησε η τράπεζα;" to "Which transaction or charge are you asking about? What did the bank say?"
+        "telecom" in id || "energy" in id -> "Από πότε υπάρχει το πρόβλημα; Τι έχετε ζητήσει από τον πάροχο;" to "When did this start? What have you asked your provider to do?"
+        "consumer" in id -> "Τι αγοράσατε; Τι πήγε στραβά και τι θα θέλατε να κάνει ο πωλητής;" to "What did you buy? What went wrong and how could the seller put it right?"
+        "lease" in id -> "Τι συμφωνήσατε για το σπίτι; Τι συνέβη στη συνέχεια;" to "What did you agree about the property? What happened next?"
+        else -> "Πότε ξεκίνησε το πρόβλημα; Τι έχετε δοκιμάσει μέχρι τώρα;" to "When did this start? What have you tried so far?"
+    }
+    return if (greek) prompts.first else prompts.second
 }

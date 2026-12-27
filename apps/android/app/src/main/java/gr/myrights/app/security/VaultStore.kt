@@ -280,6 +280,12 @@ class VaultStore(private val context: Context) {
         context.getSystemService(android.app.NotificationManager::class.java).cancelAll()
     }
 
+    internal fun screenshotProtection() = prefs.getBoolean("block_screenshots", true)
+    internal fun setScreenshotProtection(enabled: Boolean) = prefs.edit { putBoolean("block_screenshots", enabled) }
+
+    internal fun displayOptions() = prefs.getString("display", null)
+    internal fun updateDisplayOptions(value: String) = prefs.edit { putString("display", value) }
+
     fun isOnboardingAccepted(): Boolean = prefs.getBoolean("onboarding_accepted", false)
     fun setOnboardingAccepted(accepted: Boolean) = prefs.edit { putBoolean("onboarding_accepted", accepted) }
 

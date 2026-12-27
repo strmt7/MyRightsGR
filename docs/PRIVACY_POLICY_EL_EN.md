@@ -21,7 +21,7 @@
 ### 3. Εξωτερικές Αλληλεπιδράσεις (Μόνο με δική σας ενέργεια)
 - **Google Play Billing:** Η εφάπαξ αγορά Pro (`myrights_pro_lifetime`) διεκπεραιώνεται απευθείας από την Google (Google Play Store) βάσει των δικών της όρων απορρήτου. Ο δημιουργός δεν λαμβάνει στοιχεία κάρτας ή πληρωμής.
 - **Ιστότοποι, τηλέφωνο και email** ανοίγουν με δική σας ενέργεια. Ένας σύνδεσμος καταλόγου ανοίγει μόνο τη διεύθυνση του ιστοτόπου. Σε επιλέξιμη μετάβαση μέσω email, το επιβεβαιωμένο κείμενο και ο παραλήπτης περνούν στην εφαρμογή email. Το άνοιγμα δεν επιβεβαιώνει υποβολή. Ισχύουν και οι όροι της εξωτερικής εφαρμογής.
-- **Αντιγραφή και εξαγωγή** τοποθετούν στοιχεία εκτός της κρυπτογραφημένης εφαρμογής. Ελέγχετε το πρόχειρο, το κείμενο και τα αντίγραφα εικόνων. Τα PDF και ZIP δεν κρυπτογραφούνται από την εφαρμογή. Αν απενεργοποιήσετε τη φραγή, μπορείτε να τραβήξετε στιγμιότυπα που ίσως περιέχουν προσωπικά στοιχεία. Η φραγή ενεργοποιείται ξανά μόλις φύγετε από την εφαρμογή. Τα στιγμιότυπα που έχετε ήδη τραβήξει παραμένουν στη συσκευή σας.
+- **Αντιγραφή και εξαγωγή** τοποθετούν στοιχεία εκτός της κρυπτογραφημένης εφαρμογής. Ελέγχετε το πρόχειρο, το κείμενο και τα αντίγραφα εικόνων. Τα PDF και ZIP δεν κρυπτογραφούνται από την εφαρμογή. Αν απενεργοποιήσετε τη φραγή, μπορείτε να τραβήξετε στιγμιότυπα που ίσως περιέχουν προσωπικά στοιχεία. Η επιλογή σας διατηρείται και την επόμενη φορά που θα ανοίξετε την εφαρμογή. Τα στιγμιότυπα που έχετε ήδη τραβήξει παραμένουν στη συσκευή σας.
 
 ### 4. Τα Δικαιώματά σας (GDPR)
 Δεδομένου ότι δεν τηρούμε δεδομένα σε δικούς μας διακομιστές, έχετε πλήρη άμεσο έλεγχο μέσα από τις **Ρυθμίσεις**:
@@ -46,7 +46,7 @@ All case records, drafts, and evidence files are encrypted on-device with **AES-
 ### 3. External Interactions (User-Initiated Only)
 - **Google Play Billing:** The optional one-time Pro purchase (`myrights_pro_lifetime`) is processed directly by Google Play under Google's privacy policy. The developer never receives payment card details.
 - **Websites, dialer and email** open at your request. Directory links pass the website address. For an eligible email handoff the mail app receives the confirmed recipient and body. Opening another app does not confirm delivery. Its own privacy terms apply.
-- **Copying and export** move selected content outside the encrypted vault. Review clipboard content, text and masked images before sharing. PDF and ZIP exports are unencrypted. If you turn off screenshot protection, your screenshots may contain personal details. Protection returns when you leave the app. Screenshots you’ve already taken stay on your device.
+- **Copying and export** move selected content outside the encrypted vault. Review clipboard content, text and masked images before sharing. PDF and ZIP exports are unencrypted. If you turn off screenshot protection, your screenshots may contain personal details. The app remembers this choice when you reopen it. Screenshots you’ve already taken stay on your device.
 
 ### 4. Your GDPR Rights
 Because we store zero personal data on remote servers, you exercise rights directly in **Settings**:

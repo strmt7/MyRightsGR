@@ -6,6 +6,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import gr.myrights.app.ui.LocalOptions
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -71,8 +74,26 @@ private val AppShapes = Shapes(
 
 @Composable
 fun MyRightsTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    val palette = if (darkTheme) Dark else Light
+    val options = LocalOptions.current
+    val dark = options.theme == 2 || options.theme == 0 && darkTheme
+    val base = if (dark) Dark else Light
+    val palette = when (options.palette) {
+        1 -> if (dark) base.copy(primary = Color(0xFFA3D4FF), onPrimary = Color(0xFF082D46),
+            primaryContainer = Color(0xFF164568), onPrimaryContainer = Color(0xFFDCEDFF),
+            background = Color(0xFF0B1925), surface = Color(0xFF172936))
+        else base.copy(primary = Color(0xFF095F91), primaryContainer = Color(0xFFD9EDFF),
+            onPrimaryContainer = Color(0xFF06304B), background = Color(0xFFF2F7FC))
+        2 -> if (dark) base.copy(primary = Color(0xFFF2B8E8), onPrimary = Color(0xFF461236),
+            primaryContainer = Color(0xFF612955), onPrimaryContainer = Color(0xFFFFE6F9),
+            background = Color(0xFF1F141E), surface = Color(0xFF32212E))
+        else base.copy(primary = Color(0xFF85366F), primaryContainer = Color(0xFFFFDDF3),
+            onPrimaryContainer = Color(0xFF421433), background = Color(0xFFFFF6FC))
+        else -> base
+    }
+    val density = LocalDensity.current
     MaterialTheme(colorScheme = palette, typography = AppType, shapes = AppShapes) {
-        CompositionLocalProvider(LocalContentColor provides palette.onBackground, content = content)
+        CompositionLocalProvider(LocalContentColor provides palette.onBackground,
+            LocalDensity provides if (options.large) Density(density.density, density.fontScale * 1.15f) else density,
+            content = content)
     }
 }

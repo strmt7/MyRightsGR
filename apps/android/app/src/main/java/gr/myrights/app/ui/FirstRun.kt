@@ -1,5 +1,8 @@
 package gr.myrights.app.ui
 
+import gr.myrights.app.R
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -35,18 +38,18 @@ internal fun Welcome(greek: Boolean, accept: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Illustration()
             Heading(if (greek) "Πού να απευθυνθώ;" else "Who can help?")
-            DetailLine(Icons.AutoMirrored.Outlined.FactCheck, if (greek) "Από πού να ξεκινήσετε" else "Where to start",
-                if (greek) "Γράψτε τι συνέβη και δείτε σε ποια υπηρεσία μπορείτε να απευθυνθείτε. Η αναζήτηση γίνεται στη συσκευή σας."
-                else "Describe what happened to find services in Greece that may be able to help. Your search stays on this device.")
+            DetailLine(Icons.AutoMirrored.Outlined.FactCheck, if (greek) "Για παράδειγμα, αν χάθηκε ένα δέμα" else "Say your parcel never arrived",
+                if (greek) "Διαλέξτε «Δέματα». Θα δείτε σε ποιον να γράψετε, τι να κρατήσετε και πού να απευθυνθείτε αν δεν βρεθεί λύση."
+                else "Choose “Parcels” to see who to contact, what to keep and where to turn if you’re still waiting.")
             DetailLine(Icons.Outlined.Lock, if (greek) "Χωρίς λογαριασμό" else "Your cases stay on this device",
                 if (greek) "Οι φάκελοι αποθηκεύονται κρυπτογραφημένοι. Αν χάσετε τη συσκευή, θα τους ανακτήσετε μόνο από αντίγραφο ασφαλείας."
                 else "Your cases are encrypted on this device. You don’t need an account. If you lose the device, you’ll need a backup to recover them.")
-            Notice(if (greek) "Η δοκιμαστική έκδοση δεν έχει ακόμη ελεγχθεί από νομικό. Η εφαρμογή δεν ανήκει στο Δημόσιο και δεν παρέχει νομικές συμβουλές. Για την υπόθεσή σας συμβουλευτείτε δικηγόρο."
+            Notice(if (greek) "Η εφαρμογή δεν είναι δημόσια υπηρεσία. Οι οδηγοί περιμένουν νομικό έλεγχο. Για συμβουλή σχετικά με τη δική σας υπόθεση, μιλήστε με δικηγόρο."
                 else "This preview is awaiting legal review. MyRightsGR is independent of the government and does not provide legal advice. For advice about your case, speak to a lawyer.")
-            Text(if (greek) "Αν κινδυνεύετε, καλέστε αμέσως το 112." else "If you’re in immediate danger, call 112.",
+            Text(stringResource(R.string.urgent_text),
                 style = fonts.labelLarge, color = colors.error)
         }
-        Box(Modifier.padding(vertical = 14.dp)) { Primary(if (greek) "Το κατάλαβα" else "I understand", onClick = accept) }
+        Box(Modifier.padding(vertical = 14.dp)) { Primary(stringResource(R.string.accept_intro), onClick = accept) }
     }
 }
 

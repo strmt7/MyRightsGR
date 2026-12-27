@@ -1,5 +1,8 @@
 package gr.myrights.app.ui
 
+import gr.myrights.app.R
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -136,7 +139,7 @@ internal fun PageDialog(title: String, greek: Boolean, close: () -> Unit, conten
 @Composable
 internal fun BrandBar(greek: Boolean, language: (String) -> Unit, emergency: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp).heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically) {
-        Mark(Modifier.size(34.dp))
+        Mark(Modifier.size(40.dp))
         Spacer(Modifier.width(7.dp))
         val name = if (greek) "Δικαιώματα" else "MyRightsGR"
         BoxWithConstraints(Modifier.weight(1f)) {
@@ -144,12 +147,7 @@ internal fun BrandBar(greek: Boolean, language: (String) -> Unit, emergency: () 
                 Text(name, style = fonts.titleLarge, fontSize = 19.sp)
             }
         }
-        TextButton(onClick = { language(if (greek) "en" else "el") }, contentPadding = PaddingValues(8.dp),
-            modifier = Modifier.semantics { contentDescription = if (greek) "English" else "Ελληνικά" }) {
-            Icon(Icons.Outlined.Language, null, Modifier.size(18.dp))
-            Spacer(Modifier.width(5.dp))
-            Text(if (greek) "EN" else "EL", style = fonts.labelMedium)
-        }
+        LanguageMenu(language)
         Spacer(Modifier.width(6.dp))
         Surface(onClick = emergency, color = colors.errorContainer, contentColor = colors.onErrorContainer, shape = CircleShape,
             modifier = Modifier.semantics { contentDescription = if (greek) "Έκτακτη ανάγκη 112" else "Emergency 112" }) {
@@ -162,21 +160,16 @@ internal fun BrandBar(greek: Boolean, language: (String) -> Unit, emergency: () 
     }
 }
 
-private data class Destination(val icon: ImageVector, val el: String, val en: String)
-private val destinations = listOf(
-    Destination(Icons.Outlined.Home, "Αρχική", "Home"),
-    Destination(Icons.Outlined.Folder, "Φάκελοι", "Cases"),
-    Destination(Icons.Outlined.AccountBalance, "Φορείς", "Directory"),
-    Destination(Icons.Outlined.Settings, "Ρυθμίσεις", "Settings")
-)
+private val destinations = listOf(Icons.Outlined.Home, Icons.Outlined.Folder,
+    Icons.Outlined.AccountBalance, Icons.Outlined.Settings)
 
 @Composable
 private fun DockItem(index: Int, active: Boolean, greek: Boolean, compact: Boolean, select: (Int) -> Unit, modifier: Modifier) {
     val dest = destinations[index]
-    val label = if (greek) dest.el else dest.en
+    val label = stringResource(listOf(R.string.home, R.string.cases, R.string.services, R.string.settings)[index])
     val tint = if (active) colors.primary else colors.onSurfaceVariant
     val fill = colors.primaryContainer
-    val progress = animateFloatAsState(if (active) 1f else 0f, spring(stiffness = 540f, dampingRatio = 0.85f), label = "tab lift")
+    val progress = animateFloatAsState(if (active) 1f else 0f, if (LocalOptions.current.reduceMotion) snap() else spring(stiffness = 540f, dampingRatio = 0.85f), label = "tab lift")
     Column(
         modifier.graphicsLayer().heightIn(min = 48.dp).clip(MaterialTheme.shapes.medium).selectable(active, role = Role.Tab, onClick = { select(index) })
             .padding(vertical = 5.dp), horizontalAlignment = Alignment.CenterHorizontally
@@ -185,7 +178,7 @@ private fun DockItem(index: Int, active: Boolean, greek: Boolean, compact: Boole
             val amount = progress.value.coerceIn(0f, 1f)
             if (amount > 0f) drawRoundRect(fill, alpha = amount, cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2))
         }, contentAlignment = Alignment.Center) {
-            Icon(dest.icon, if (compact) label else null, Modifier.size(23.dp).graphicsLayer {
+            Icon(dest, if (compact) label else null, Modifier.size(23.dp).graphicsLayer {
                 scaleX = 1f + progress.value * .08f
                 scaleY = scaleX
             }, tint)
@@ -220,9 +213,14 @@ internal fun Frame(
             }
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 BrandBar(greek, language, emergency)
-                // Keep navigation motion local to the dock. A full-screen transition would
-                // redraw the whole document for each frame, even when it is off-screen.
-                Box(Modifier.weight(1f).fillMaxWidth().graphicsLayer()) {
+                // Animate only the incoming layer. No outgoing controls or duplicate dialogs.
+                val reduced = LocalOptions.current.reduceMotion
+                val motion = remember(tab, reduced) { Animatable(if (reduced) 1f else 0f) }
+                LaunchedEffect(motion) { if (!reduced) motion.animateTo(1f, tween(175, easing = LinearOutSlowInEasing)) }
+                Box(Modifier.weight(1f).fillMaxWidth().graphicsLayer {
+                    alpha = .45f + motion.value * .55f
+                    translationY = 12.dp.toPx() * (1f - motion.value)
+                }) {
                     if (onboarding) Welcome(greek, accept) else holder.SaveableStateProvider(tab) { page(tab) }
                 }
                 if (!onboarding && !rail && !WindowInsets.isImeVisible) {

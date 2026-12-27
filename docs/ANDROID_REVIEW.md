@@ -2,7 +2,7 @@
 
 26 December 2026 · Development preview · Greek and English
 
-The palette combines deep teal, sea glass and soft white. The shield uses local vector paths, the first-run and empty-state illustrations use Compose drawing, and the launcher includes a themed mask. The app relies on platform font scaling. Search and case text stay in memory until a person creates or saves a case. No screenshots, external recordings or workstation details belong in the repository.
+The palette combines deep teal, sea glass and soft white. The speech mark uses local vector paths, the first-run and empty-state illustrations use Compose drawing, and the launcher includes a themed mask. The app relies on platform font scaling. Search and case text stay in memory until a person creates or saves a case. No screenshots, external recordings or workstation details belong in the repository.
 
 ## Focused review passes
 

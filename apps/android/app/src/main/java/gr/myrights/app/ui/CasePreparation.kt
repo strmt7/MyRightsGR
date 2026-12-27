@@ -60,9 +60,9 @@ internal fun CasePreparation(
                     else "Optional. Hidden in PDF and ZIP exports.") }
             )
             if (draft.items.isNotEmpty()) Panel {
-                Text(if (greek) "Τι έχετε συγκεντρώσει" else "What you’ve gathered", style = fonts.titleLarge)
-                Text(if (greek) "Όταν σημειώνετε ένα στοιχείο, δεν επισυνάπτεται αρχείο ούτε ελέγχεται η εγκυρότητά του."
-                    else "Ticking a box doesn’t attach a file or check that it’s valid.", style = fonts.bodyMedium)
+                Text(if (greek) "Τι έχετε ήδη;" else "What you’ve gathered", style = fonts.titleLarge)
+                Text(if (greek) "Τσεκάρετε όσα έχετε πρόχειρα. Η λίστα δεν ελέγχει τα έγγραφα. Τα αρχεία τα προσθέτετε χωριστά."
+                    else "Tick what you have. Add files separately. The app can’t verify your documents.", style = fonts.bodyMedium)
                 draft.items.forEachIndexed { index, item ->
                     HorizontalDivider()
                     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)

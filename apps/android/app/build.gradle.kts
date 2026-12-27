@@ -20,8 +20,11 @@ android {
         versionName = "1.0.0-alpha"
     }
 
+    // All supported languages must be switchable offline after a Play install.
+    bundle { language { enableSplit = false } }
+
     androidResources {
-        localeFilters += listOf("el", "en")
+        localeFilters += listOf("el", "en", "sq", "ro", "bg", "sr", "tr")
     }
 
     buildTypes {

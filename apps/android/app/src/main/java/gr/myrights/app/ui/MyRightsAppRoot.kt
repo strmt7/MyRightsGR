@@ -62,7 +62,7 @@ fun MyRightsAppRoot(
     val context = LocalContext.current
     val freeLimitMessage = stringResource(R.string.free_limit_reached)
     val currentLocale = AppCompatDelegate.getApplicationLocales().get(0)?.language ?: "el"
-    val isGreek = currentLocale != "en"
+    val isGreek = currentLocale == "el"
 
     var catalog by remember { mutableStateOf(app.catalogRepository.loadActiveCatalog()) }
     var attempt by remember { mutableIntStateOf(0) }
@@ -79,6 +79,7 @@ fun MyRightsAppRoot(
     }
     val billingState by app.billingManager.state.collectAsState()
     val session = viewModel<Session>()
+    val reportDraft = viewModel<ProblemDraft>()
     var selectedTab by session::tab
     var showOnboarding by remember { mutableStateOf(!app.vaultStore.isOnboardingAccepted()) }
     var showEmergencyDialog by remember { mutableStateOf(false) }
@@ -128,6 +129,7 @@ fun MyRightsAppRoot(
                 engine = engine,
                 retriever = retriever,
                 isGreek = isGreek,
+                onDirectory = { session.filter = ""; selectedTab = 2 },
                 onEmergency = { showEmergencyDialog = true },
                 onCreateCase = { match, description, factsMap ->
                     val activeCount = cases.count { it.state != CaseState.CLOSED }
@@ -192,6 +194,8 @@ fun MyRightsAppRoot(
                 onDeleteAllData = {
                     try {
                         app.vaultStore.deleteAllLocalData(cases)
+                        app.display.value = DisplayOptions()
+                        reportDraft.clear()
                     } catch (changed: VaultChanged) {
                         refreshAfterConflict(changed)
                         return@SettingsTab

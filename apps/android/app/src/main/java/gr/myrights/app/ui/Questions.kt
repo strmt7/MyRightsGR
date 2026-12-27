@@ -1,5 +1,8 @@
 package gr.myrights.app.ui
 
+import gr.myrights.app.R
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -90,27 +93,27 @@ internal val questions = listOf(
             "An authority in another EU or EEA country may have violated my rights under EU law"),
         Choice("other", "Καμία από τις δύο", "Neither of these")
     )),
-    Question("personal_purchase", "Κάνατε την αγορά για προσωπική χρήση, εκτός της επαγγελματικής σας δραστηριότητας;", "Did you buy this for personal use, outside your trade or profession?"),
+    Question("personal_purchase", "Αγοράσατε το προϊόν ή την υπηρεσία για προσωπική χρήση και όχι για τη δουλειά σας;", "Was this a personal purchase, unrelated to your work?"),
     Question("contract_channel", "Πώς κάνατε την αγορά;", "How did you buy it?", listOf(
-        Choice("online", "Μέσω διαδικτύου", "Online"), Choice("distance", "Από απόσταση, π.χ. τηλεφωνικά", "Remotely, for example by phone"),
+        Choice("online", "Online", "Online"), Choice("distance", "Από απόσταση, π.χ. τηλεφωνικά", "Remotely, for example by phone"),
         Choice("off_premises", "Από κοντά, αλλά εκτός καταστήματος", "In person, away from the seller’s premises"), Choice("store", "Σε κατάστημα", "In a shop")
     )),
     Question("issue_type", "Ποιο ήταν το πρόβλημα;", "What went wrong?", listOf(
         Choice("defect", "Το προϊόν είναι ελαττωματικό", "The item is faulty"), Choice("non_conformity", "Το προϊόν δεν είναι όπως το περιέγραφαν", "The item isn’t as described"),
-        Choice("warranty", "Έχω πρόβλημα με την εγγύηση", "I’m having trouble with the warranty"), Choice("digital_content", "Το πρόβλημα αφορά ψηφιακό περιεχόμενο", "I have a problem with digital content")
+        Choice("warranty", "Έχω πρόβλημα με την εγγύηση", "I’m having trouble with the warranty"), Choice("digital_content", "Έχω πρόβλημα με ψηφιακό περιεχόμενο, π.χ. μια εφαρμογή", "I have a problem with digital content")
     )),
-    Question("prior_company_contact", "Έχετε ήδη κάνει γραπτό παράπονο στην εταιρεία;", "Have you already sent the company a written complaint?"),
-    Question("unresolved", "Παρόλο που γράψατε στον πωλητή, το πρόβλημα παραμένει;", "Is the problem still unresolved after you wrote to the seller?"),
+    Question("prior_company_contact", "Έχετε στείλει γραπτώς το παράπονό σας στην εταιρεία;", "Have you already sent the company a written complaint?"),
+    Question("unresolved", "Παραμένει το πρόβλημα;", "Is the problem still unresolved after you wrote to the seller?"),
     Question("seller_location", "Πού έχει την έδρα του ο πωλητής;", "Where is the seller based?", listOf(
         Choice("gr", "Ελλάδα", "Greece"), Choice("other_eu", "Άλλη χώρα της ΕΕ", "Another EU country"),
         Choice("norway", "Νορβηγία", "Norway"), Choice("iceland", "Ισλανδία", "Iceland"),
         Choice("uk", "Ηνωμένο Βασίλειο", "United Kingdom"), Choice("other", "Αλλού", "Elsewhere")
     )),
-    Question("lawful_receipt", "Εκδόθηκε απόδειξη ή άλλο νόμιμο παραστατικό;", "Did the seller issue a valid receipt or equivalent document?"),
+    Question("lawful_receipt", "Σας έδωσε ο πωλητής απόδειξη ή άλλο νόμιμο παραστατικό;", "Did the seller issue a valid receipt or equivalent document?"),
     Question("resident_gr", "Μένετε στην Ελλάδα;", "Do you live in Greece?"),
     Question("purchase_proof", "Έχετε κάποιο αποδεικτικό αγοράς, όπως απόδειξη ή επιβεβαίωση παραγγελίας;", "Do you have proof of purchase such as a receipt or order confirmation?"),
-    Question("court_filed", "Έχει ξεκινήσει δικαστική διαδικασία για την ίδια υπόθεση, έστω κι αν έχει τελειώσει;", "Have court proceedings ever started over this matter, even if they’ve since ended?"),
-    Question("financial_proceedings", "Εξετάζει ή έχει ήδη εξετάσει την υπόθεση δικαστήριο ή άλλος φορέας εξωδικαστικής επίλυσης διαφορών;", "Is a court or another dispute resolution body looking into this, or has one already done so?"),
+    Question("court_filed", "Έχει πάει η ίδια υπόθεση στο δικαστήριο, ακόμη κι αν έχει πια τελειώσει;", "Have court proceedings ever started over this matter, even if they’ve since ended?"),
+    Question("financial_proceedings", "Έχετε απευθυνθεί σε δικαστήριο ή άλλο φορέα επίλυσης διαφορών που εξετάζει ή έχει εξετάσει την υπόθεση;", "Is a court or another dispute resolution body looking into this, or has one already done so?"),
     Question("participating_provider", "Συμμετέχει το χρηματοπιστωτικό ίδρυμα στην Ελλάδα στη διαδικασία του Ελληνικού Χρηματοοικονομικού Μεσολαβητή;", "Does your financial provider in Greece take part in the Hellenic Financial Ombudsman scheme?"),
     Question("policy_or_restructuring", "Το αίτημά σας αφορά την εμπορική πολιτική του ιδρύματος ή τη ρύθμιση οφειλών;", "Is your request about the provider’s business policies or restructuring a debt?"),
     Question("pending_in_court", "Εκκρεμεί η υπόθεση σε δικαστήριο;", "Is the case currently before a court?"),
@@ -128,7 +131,25 @@ internal fun relevantQuestions(key: String, catalog: CatalogPackage, engine: Rig
     val fields = catalog.procedures.filter { procedure ->
         procedure.predicates.any { it.factKey == "sector" && engine.evaluatePredicate(it, facts) == TriState.TRUE }
     }.flatMap { it.predicates }.map { it.factKey }.toSet()
-    return questions.filter { it.key in fields }
+    return questions.filter { it.key in fields }.map { it.forTopic(key) }
+}
+
+internal fun Question.forTopic(topic: String): Question {
+    if (key != "prior_company_contact") return this
+    val target = when (topic) {
+        "telecom" -> "στον πάροχο τηλεφωνίας ή ίντερνετ" to "your phone or internet provider"
+        "courier" -> "στην εταιρεία που ανέλαβε το δέμα" to "the parcel company"
+        "banking" -> "στην τράπεζα ή στον πάροχο της υπηρεσίας" to "your bank or financial provider"
+        "energy" -> "στον πάροχο ή στον διαχειριστή του δικτύου" to "your supplier or network operator"
+        "flight" -> "στην αεροπορική εταιρεία" to "the airline"
+        "consumer" -> "στον πωλητή" to "the seller"
+        "insurance" -> "στην ασφαλιστική εταιρεία" to "your insurer"
+        "privacy" -> return copy(el = "Έχετε στείλει γραπτό αίτημα στον οργανισμό που χρησιμοποιεί τα δεδομένα σας;",
+            en = "Have you sent a written request to the organisation using your data?")
+        else -> return this
+    }
+    return copy(el = "Έχετε ήδη στείλει το παράπονό σας γραπτώς ${target.first};",
+        en = "Have you written to ${target.second} about the problem?")
 }
 
 @Composable
@@ -151,9 +172,10 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             StepBack(if (greek) "Όλα τα θέματα" else "All topics", back)
-            Heading(sector.label(greek), if (fields.isEmpty()) {
+            if (LocalLanguage.current !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
+            Heading(sector.localized(), if (fields.isEmpty()) {
                 if (greek) "Μπορείτε να προχωρήσετε χωρίς άλλες απαντήσεις." else "You can continue without answering any more questions."
-            } else if (greek) "Απαντήστε μόνο σε όσα γνωρίζετε." else "Answer what you can. It’s fine to leave questions blank.")
+            } else if (greek) "Αν δεν είστε σίγουροι για κάτι, αφήστε το κενό." else "Answer what you can. It’s fine to leave questions blank.")
         }
         items(fields, key = { it.key }) { field ->
             val title = if (greek) field.el else field.en
@@ -185,7 +207,7 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                 }
             }
         }
-        item { Primary(if (greek) "Δείτε τι μπορείτε να κάνετε" else "See what you can do", !badDate, next) }
+        item { Primary(stringResource(R.string.next_step), !badDate, next) }
     }
 }
 
@@ -193,9 +215,12 @@ private fun Choice.label(greek: Boolean) = if (greek) el else en
 
 @Composable
 internal fun AnswerChoices(field: Question, value: String?, greek: Boolean, answer: (String) -> Unit) {
-    val choices = remember(field) {
-        field.options.ifEmpty { listOf(Choice("true", "Ναι", "Yes"), Choice("false", "Όχι", "No")) } +
-            Choice("", "Δεν ξέρω", "I’m not sure")
+    val yes = stringResource(R.string.yes_answer)
+    val no = stringResource(R.string.no_answer)
+    val unsure = stringResource(R.string.unknown_answer)
+    val choices = remember(field, yes, no, unsure) {
+        field.options.ifEmpty { listOf(Choice("true", yes, yes), Choice("false", no, no)) } +
+            Choice("", unsure, unsure)
     }
     if (field.options.size < 4) {
         RadioChoices(choices, value, greek, field.options.isNotEmpty(), answer)
@@ -242,9 +267,9 @@ private fun RadioChoices(
     FlowRow(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)) {
         for (choice in choices) {
-            val selected = choice.id == value.orEmpty()
+            val selected = choice.id == value
             val fill by animateColorAsState(if (selected) colors.primaryContainer else colors.surfaceVariant,
-                animationSpec = tween(130), label = "choice")
+                animationSpec = if (LocalOptions.current.reduceMotion) snap() else tween(130), label = "choice")
             Row(Modifier.then(if (fullWidth) Modifier.fillMaxWidth() else Modifier)
                 .heightIn(min = 48.dp).clip(MaterialTheme.shapes.small).background(fill)
                 .selectable(selected, role = Role.RadioButton) { answer(choice.id) }
@@ -261,15 +286,17 @@ private fun RadioChoices(
 
 @Composable
 internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, engine: RightsGraphEngine,
-    retriever: LocalBm25Retriever, back: () -> Unit, emergency: () -> Unit,
+    retriever: LocalBm25Retriever, back: () -> Unit, emergency: () -> Unit, directory: () -> Unit,
     create: (RouteMatch, String, Map<String, String>) -> Unit) {
+    val expand = LocalOptions.current.details
     val facts = state.facts()
     val result = remember(facts, state.query, catalog, greek) { engine.route(facts, retriever.search(state.query), isGreek = greek) }
     val context = LocalContext.current
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
-            StepBack(if (greek) "Αλλαγή απαντήσεων" else "Change answers", back)
-            Heading(if (greek) "Τι μπορείτε να κάνετε" else "What you can do", state.sector?.label(greek))
+            StepBack(if (!state.hasQuestions()) stringResource(R.string.all_topics) else if (greek) "Αλλαγή απαντήσεων" else "Change answers", back)
+            Heading(state.sector?.localized().orEmpty())
+            if (LocalLanguage.current !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
         }
         if (result.emergencyTriggered) {
             item { Primary(if (greek) "Άμεση βοήθεια · 112" else "Urgent help · 112", onClick = emergency) }
@@ -279,14 +306,19 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                 Panel {
                     if (missing.isEmpty()) {
                         Text(if (greek) "Δεν βρέθηκε διαδικασία που να ταιριάζει" else "We couldn’t find a match", style = fonts.titleLarge)
-                        Text(if (greek) "Δοκιμάστε άλλο θέμα ή αναζητήστε την αρμόδια υπηρεσία στην καρτέλα «Φορείς»."
+                        Text(if (greek) "Μπορείτε να ψάξετε απευθείας στον κατάλογο υπηρεσιών."
                             else "Try another topic or look up an organisation in the directory.")
                     } else {
-                        Text(if (greek) "Χρειάζονται μερικές διευκρινίσεις" else "A few details would help", style = fonts.titleLarge)
-                        Text(if (greek) "Αν γνωρίζετε κάτι από τα παρακάτω, προσθέστε το στις απαντήσεις σας." else "Go back to the questions if you know any of the following.")
-                        missing.forEach { Text("• " + if (greek) it.el else it.en) }
+                        Text(if (greek) "Πριν συνεχίσετε" else "A few details would help", style = fonts.titleLarge)
+                        Text(if (greek) "Με αυτά τα στοιχεία δεν είναι σαφές ποια διαδικασία ταιριάζει. Αν ξέρετε την απάντηση, συμπληρώστε την εδώ." else "There isn’t enough information to suggest a route yet. Answer what you can here.")
+                        missing.forEach { raw ->
+                            val field = raw.forTopic(state.sector?.key.orEmpty())
+                            Text(if (greek) field.el else field.en, style = fonts.titleSmall)
+                            if (field.key !in listOf("region","event_date"))
+                                AnswerChoices(field, state.answers[field.key], greek) { state.answer(field.key, it) }
+                        }
                     }
-                    Primary(if (greek) "Επιστροφή στις ερωτήσεις" else "Back to questions", onClick = back)
+                    Primary(stringResource(R.string.directory_title), onClick = directory)
                 }
             }
         } else {
@@ -299,19 +331,21 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
             items(result.eligible, key = { it.procedure.id }) { match ->
                 val p = match.procedure
                 val authority = match.authority
-                var more by remember { mutableStateOf(false) }
+                var more by remember(expand) { mutableStateOf(expand) }
                 Panel {
                     if (p.id in earlier) {
                         DetailLine(Icons.Outlined.History,
-                            if (greek) "Τι έχετε ήδη κάνει" else "What you’ve already done",
+                            if (greek) "Το πρώτο σας μήνυμα" else "Your original complaint",
                             if (greek) "Έχετε ήδη στείλει γραπτό παράπονο. Κρατήστε ένα αντίγραφο και την απάντηση που τυχόν λάβατε."
                             else "You’ve already written to the company. Keep a copy of your complaint and any reply.")
-                        HorizontalDivider()
+                        References(p, catalog, greek)
+                        return@Panel
                     } else if (p.id in followUps) {
                         Text(if (greek) "Το επόμενο βήμα" else "Your next step",
                             style = fonts.titleMedium, color = colors.primary)
                     }
-                    Text(if (greek) authority.nameEl else authority.nameEn, style = fonts.labelMedium, color = colors.primary)
+                    val referenceOnly = p.channel.channelType in listOf("information_only", "email_handoff")
+                    if (!referenceOnly) Text(if (greek) authority.nameEl else authority.nameEn, style = fonts.labelMedium, color = colors.primary)
                     Text(if (greek) p.titleEl else p.titleEn, style = fonts.titleLarge, modifier = Modifier.semantics { heading() })
                     Text(if (greek) p.summaryEl else p.summaryEn, style = fonts.bodyMedium)
                     val information = p.channel.channelType == "information_only"
@@ -342,7 +376,9 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                             References(p, catalog, greek)
                         }
                     }
-                    Primary(if (greek) "Νέος φάκελος" else "Open a case") { create(match, state.query, facts) }
+                    Primary(if (greek) "Άνοιγμα φακέλου" else "Open a case") { create(match, state.query, facts) }
+                    if (referenceOnly) Text(if (greek) "Πληροφορίες από τον φορέα" else "Further information from", style = fonts.labelMedium)
+                    if (referenceOnly) Text(if (greek) authority.nameEl else authority.nameEn, style = fonts.bodyMedium)
                     OutlinedButton({ openVerifiedUrl(context, authority.officialUrl, authority) }, Modifier.fillMaxWidth()) {
                         Text(authority.officialDomain, Modifier.weight(1f, fill = false))
                         Spacer(Modifier.width(8.dp))
