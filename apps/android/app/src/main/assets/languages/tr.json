@@ -1299,5 +1299,12 @@
   "Official sources and legislation": "Resmî kaynaklar ve mevzuat",
   "Check the version in force when the event occurred. Original texts do not include later amendments.": "Olay tarihinde yürürlükte olan metni kontrol edin. İlk yayımlanan metinler sonraki değişiklikleri içermez.",
   "The assistant is working on your device. The first reply can take a little longer.": "Asistan mesajınızı cihazınızda işliyor. İlk yanıt biraz daha uzun sürebilir.",
-  "Archived cases": "Arşivlenenler"
+  "Archived cases": "Arşivlenenler",
+  "When did the carrier receive the parcel for delivery?": "Kargo şirketi paketi gönderim için ne zaman teslim aldı?",
+  "What was the scheduled date of the flight?": "Uçuş hangi tarihe planlanmıştı?",
+  "When did you receive the goods or enter into the service contract?": "Ürünü ne zaman teslim aldınız veya hizmet sözleşmesini ne zaman imzaladınız?",
+  "When were you notified of the tax decision, or when did the omission occur?": "Vergi işlemi size ne zaman tebliğ edildi veya idare ne zaman işlem yapması gerekirken hareketsiz kaldı?",
+  "When were you notified of the e-EFKA decision?": "e-EFKA kararı size ne zaman tebliğ edildi?",
+  "Day/month/year, for example 21/3/2026.": "Gün/ay/yıl, örneğin 21/3/2026.",
+  "Related organisation · {0}": "İlgili kurum · {0}"
 }

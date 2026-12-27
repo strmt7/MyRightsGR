@@ -201,9 +201,12 @@ internal fun CaseDetailDialog(
             val heading = procedure?.let { if (isGreek) it.titleEl else tr(it.titleEn) } ?: caseRecord.title
             Text(caseRecord.privateLabel.ifBlank { heading }, style = fonts.headlineMedium)
             if (caseRecord.privateLabel.isNotBlank()) Text(heading, style = fonts.titleMedium)
-            if (authority != null) Text(if (isGreek) authority.nameEl else tr(authority.nameEn), style = fonts.bodyMedium)
-            else Notice(if (isGreek) "Τα στοιχεία της υπόθεσης δεν αντιστοιχούν στον τρέχοντα κατάλογο. Δείτε τους διαθέσιμους οδηγούς στην Αρχική."
-                else tr("The details in this case don’t match the current directory. Go to Home to see your options."))
+            if (procedure == null || authority == null) {
+                Notice(if (isGreek) "Τα στοιχεία της υπόθεσης δεν αντιστοιχούν στον τρέχοντα κατάλογο. Δείτε τους διαθέσιμους οδηγούς στην Αρχική."
+                    else tr("The details in this case don’t match the current directory. Go to Home to see your options."))
+            } else if (procedure.hasAuthorityDestination) {
+                Text(if (isGreek) authority.nameEl else tr(authority.nameEn), style = fonts.bodyMedium)
+            }
             CasePreparation(caseRecord, catalog, session, isGreek, onUpdateCase)
             if (caseRecord.description.isNotBlank() && caseRecord.savedDraft != null && caseRecord.description != caseRecord.savedDraft) Panel {
                 Text(caseRecord.description, style = fonts.bodyMedium)

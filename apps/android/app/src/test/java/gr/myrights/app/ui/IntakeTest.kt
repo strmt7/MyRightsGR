@@ -107,6 +107,39 @@ class IntakeTest {
         assertEquals("File added" to "scan.pdf", evidence.displayEntry(false))
     }
 
+    @Test fun everyDateQuestionNamesTheEventInBothEntryPaths() {
+        val generic = questions.single { it.key == "event_date" }
+        val topics = sectors.mapNotNull { sector ->
+            val field = relevantQuestions(sector.key, catalog, engine).singleOrNull { it.key == generic.key }
+                ?: return@mapNotNull null
+            assertEquals(field, generic.forTopic(sector.key))
+            assertNotEquals(sector.key, generic.el, field.el)
+            assertNotEquals(sector.key, generic.en, field.en)
+            sector.key to field
+        }.toMap()
+        assertTrue(topics.getValue("courier").el.contains("για αποστολή"))
+        assertTrue(topics.getValue("flight").en.contains("scheduled"))
+        assertTrue(topics.getValue("consumer").el.contains("σύμβαση"))
+        assertTrue(topics.getValue("tax").el.contains("παράλειψη"))
+        assertTrue(topics.getValue("social_security").el.contains("κοινοποιήθηκε"))
+    }
+
+    @Test fun guidanceFromAnAuthorityDoesNotMakeItTheRecipient() {
+        val first = requireNotNull(catalog.procedureById("proc_courier_company_step1"))
+        val later = requireNotNull(catalog.procedureById("proc_eett_courier_escalation"))
+        assertEquals(first.authorityId, later.authorityId)
+        assertFalse(first.hasAuthorityDestination)
+        assertTrue(later.hasAuthorityDestination)
+        assertTrue(requireNotNull(catalog.procedureById("proc_hcaa_eu261_escalation")).hasAuthorityDestination)
+        catalog.procedures.forEach { p ->
+            if (p.channel.channelType == "information_only" ||
+                (p.channel.channelType == "email_handoff" && p.channel.officialEmail.isNullOrBlank())) {
+                assertFalse(p.id, p.hasAuthorityDestination)
+            }
+        }
+        assertFalse(later.copy(channel = later.channel.copy(officialUrl = "")).hasAuthorityDestination)
+    }
+
     @Test fun everyPredicateHasAVisibleQuestion() {
         val keys = sectors.map { it.key }
         assertEquals(keys.distinct(), keys)

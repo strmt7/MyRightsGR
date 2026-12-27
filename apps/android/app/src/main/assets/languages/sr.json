@@ -1299,5 +1299,12 @@
   "Official sources and legislation": "Званични извори и прописи",
   "Check the version in force when the event occurred. Original texts do not include later amendments.": "Проверите која је верзија важила на дан догађаја. Изворни текстови не садрже касније измене.",
   "The assistant is working on your device. The first reply can take a little longer.": "Помоћник обрађује поруку на вашем уређају. На први одговор ћете можда сачекати мало дуже.",
-  "Archived cases": "Архивирани"
+  "Archived cases": "Архивирани",
+  "When did the carrier receive the parcel for delivery?": "Када је курирска служба преузела пошиљку ради доставе?",
+  "What was the scheduled date of the flight?": "За који датум је лет био заказан?",
+  "When did you receive the goods or enter into the service contract?": "Када сте примили производ или закључили уговор о услузи?",
+  "When were you notified of the tax decision, or when did the omission occur?": "Када вам је достављен порески акт или када је дошло до пропуста?",
+  "When were you notified of the e-EFKA decision?": "Када вам је достављена одлука e-EFKA?",
+  "Day/month/year, for example 21/3/2026.": "Дан/месец/година, на пример 21/3/2026.",
+  "Related organisation · {0}": "Повезана институција · {0}"
 }

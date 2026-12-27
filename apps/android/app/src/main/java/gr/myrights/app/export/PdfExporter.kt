@@ -69,7 +69,9 @@ object PdfExporter {
                 }
             }
             line(procedure?.let { if (greek) it.titleEl else tr(it.titleEn) } ?: record.title, heading)
-            line(if (greek) authority?.nameEl ?: record.authorityId else authority?.nameEn?.let { tr(it) } ?: record.authorityId)
+            val related = if (greek) authority?.nameEl else authority?.nameEn?.let { tr(it) }
+            line(if (greek) "Σχετικός φορέας · ${related ?: record.authorityId}"
+                else tr("Related organisation · {0}", related ?: record.authorityId))
             line(record.procedureId + " • " + record.state.display(greek))
             procedure?.let {
                 line(if (it.reviewStatus == "reviewed") {

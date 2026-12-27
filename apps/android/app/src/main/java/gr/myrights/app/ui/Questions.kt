@@ -138,6 +138,19 @@ internal fun relevantQuestions(key: String, catalog: CatalogPackage, engine: Rig
 }
 
 internal fun Question.forTopic(topic: String): Question {
+    if (key == "event_date") return when (topic) {
+        "courier" -> copy(el = "Πότε παρέλαβε η εταιρεία το δέμα για αποστολή;",
+            en = tr("When did the carrier receive the parcel for delivery?"))
+        "flight" -> copy(el = "Για ποια ημερομηνία ήταν προγραμματισμένη η πτήση;",
+            en = tr("What was the scheduled date of the flight?"))
+        "consumer" -> copy(el = "Πότε παραλάβατε το προϊόν ή συνάψατε τη σύμβαση για την υπηρεσία;",
+            en = tr("When did you receive the goods or enter into the service contract?"))
+        "tax" -> copy(el = "Πότε σας κοινοποιήθηκε η πράξη ή πότε συντελέστηκε η παράλειψη;",
+            en = tr("When were you notified of the tax decision, or when did the omission occur?"))
+        "social_security" -> copy(el = "Πότε σας κοινοποιήθηκε η απόφαση του e-ΕΦΚΑ;",
+            en = tr("When were you notified of the e-EFKA decision?"))
+        else -> this
+    }
     if (key != "prior_company_contact") return this
     val target = when (topic) {
         "telecom" -> "στον πάροχο τηλεφωνίας ή διαδικτύου" to tr("your phone or internet provider")
@@ -168,15 +181,21 @@ private fun StepBack(label: String, back: () -> Unit) {
 private fun DetailEntry(field: Question, value: String, greek: Boolean, onValue: (String) -> Unit) {
     val isDate = field.key == "event_date"
     val badDate = isDate && value.isNotEmpty() && canonicalDate(value) == null
+    val question = if (greek) field.el else tr(field.en)
+    // Floating labels can clip the actual event being requested on narrow devices.
+    if (isDate) Text(question, style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
     OutlinedTextField(
         value, { onValue(it.take(if (isDate) 10 else 120)) },
-        Modifier.fillMaxWidth().testTag("detail-" + field.key), label = { Text(if (greek) field.el else tr(field.en)) }, singleLine = true,
+        Modifier.fillMaxWidth().testTag("detail-" + field.key).semantics {
+            if (isDate) contentDescription = question
+        },
+        label = { Text(if (!isDate) question else if (greek) "Ημερομηνία" else tr("Date")) }, singleLine = true,
         isError = isDate && badDate, supportingText = if (isDate) {
             { Text(when {
                 badDate && greek -> "Ελέγξτε την ημερομηνία. Γράψτε πρώτα την ημέρα, π.χ. 21/3/2026."
                 badDate -> tr("Check the date. Enter the day first, for example 21/3/2026.")
-                greek -> "Π.χ. 21/3/2026. Αν δεν θυμάστε, αφήστε το κενό."
-                else -> tr("Day/month/year, for example 21/3/2026. Leave blank if unsure.")
+                greek -> "Ημέρα, μήνας, έτος. Π.χ. 21/3/2026."
+                else -> tr("Day/month/year, for example 21/3/2026.")
             }) }
         } else null
     )
@@ -364,8 +383,7 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                         Text(if (greek) "Το επόμενο βήμα" else tr("Your next step"),
                             style = fonts.titleMedium, color = colors.primary)
                     }
-                    val referenceOnly = p.channel.channelType in listOf("information_only", "email_handoff")
-                    if (!referenceOnly) Text(if (greek) authority.nameEl else tr(authority.nameEn), style = fonts.labelMedium, color = colors.primary)
+                    if (p.hasAuthorityDestination) Text(if (greek) authority.nameEl else tr(authority.nameEn), style = fonts.labelMedium, color = colors.primary)
                     Text(if (greek) p.titleEl else tr(p.titleEn), style = fonts.titleLarge, modifier = Modifier.semantics { heading() })
                     Text(if (greek) p.summaryEl else tr(p.summaryEn), style = fonts.bodyMedium)
                     val information = p.channel.channelType == "information_only"

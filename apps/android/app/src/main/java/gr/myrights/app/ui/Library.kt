@@ -41,6 +41,15 @@ import gr.myrights.app.billing.PlayBillingManager
 import gr.myrights.domain.*
 import gr.myrights.retrieval.GreekTextNormalizer
 
+// A regulator can supply guidance even when a letter goes to the seller or carrier.
+// Keep that association for research without presenting it as the intended recipient.
+internal val ProcedureRecord.hasAuthorityDestination: Boolean
+    get() = when (channel.channelType) {
+        "web_handoff" -> !channel.officialUrl.isNullOrBlank()
+        "email_handoff" -> !channel.officialEmail.isNullOrBlank()
+        else -> false
+    }
+
 internal fun CaseState.display(el: Boolean) = when (this) {
     CaseState.DRAFT -> if (el) "Προσχέδιο" else tr("Draft")
     CaseState.NEEDS_INFO -> if (el) "Λείπουν στοιχεία" else tr("Missing details")
@@ -141,8 +150,10 @@ internal fun CasesTab(
             }
         }
         items(shown, key = { it.id }) { record ->
-            val authority = catalog.authorityById(record.authorityId)?.takeIf { catalog.catalogVersion == record.catalogVersion }
-            val procedure = catalog.procedureById(record.procedureId)?.takeIf { catalog.catalogVersion == record.catalogVersion }
+            val procedure = catalog.procedureById(record.procedureId)?.takeIf {
+                catalog.catalogVersion == record.catalogVersion && record.authorityId == it.authorityId
+            }
+            val authority = procedure?.let { catalog.authorityById(it.authorityId) }
             Surface(onClick = { onSelectCase(record) }, shape = MaterialTheme.shapes.large) {
                 Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -151,10 +162,13 @@ internal fun CasesTab(
                     }
                     if (options.showLabels && record.privateLabel.isNotBlank()) Text(record.privateLabel, style = fonts.titleLarge)
                     Text(procedure?.let { if (isGreek) it.titleEl else tr(it.titleEn) } ?: record.title, style = fonts.titleMedium)
-                    if (authority != null) Text(if (isGreek) authority.nameEl else tr(authority.nameEn),
-                        style = fonts.bodyMedium, color = colors.onSurfaceVariant)
-                    else Text((if (isGreek) "Έκδοση καταλόγου " else tr("Catalog version ")) + record.catalogVersion,
-                        style = fonts.bodySmall, color = colors.onSurfaceVariant)
+                    if (procedure == null || authority == null) {
+                        Text((if (isGreek) "Έκδοση καταλόγου " else tr("Catalog version ")) + record.catalogVersion,
+                            style = fonts.bodySmall, color = colors.onSurfaceVariant)
+                    } else if (procedure.hasAuthorityDestination) {
+                        Text(if (isGreek) authority.nameEl else tr(authority.nameEn),
+                            style = fonts.bodyMedium, color = colors.onSurfaceVariant)
+                    }
                     val items = record.preparation
                     if (options.showProgress && items.isNotEmpty()) Text(
                         (if (isGreek) "Προετοιμασία" else tr("Preparation")) + " · " + items.count { it.collected } + " / " + items.size,

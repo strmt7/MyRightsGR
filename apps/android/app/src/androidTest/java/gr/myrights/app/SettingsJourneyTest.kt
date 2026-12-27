@@ -721,6 +721,7 @@ class SettingsJourneyTest {
         val page = compose.onNodeWithTag("guide-page")
         val date = compose.onNodeWithTag("detail-event_date")
         page.performScrollToNode(hasTestTag("detail-event_date"))
+        compose.onNodeWithText("Πότε παρέλαβε η εταιρεία το δέμα για αποστολή;").assertExists()
         date.performTextReplacement("31/2/2026")
         compose.onNodeWithText("Συνέχεια").assertIsNotEnabled()
         date.performTextReplacement("21/3/2026")

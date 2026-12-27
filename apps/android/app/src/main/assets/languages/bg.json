@@ -1299,5 +1299,12 @@
   "Official sources and legislation": "Официални източници и законодателство",
   "Check the version in force when the event occurred. Original texts do not include later amendments.": "Проверете коя редакция е била в сила към датата на събитието. Първоначалните текстове не включват последващите изменения.",
   "The assistant is working on your device. The first reply can take a little longer.": "Асистентът обработва съобщението на устройството ви. Първият отговор може да отнеме малко повече време.",
-  "Archived cases": "Архивирани"
+  "Archived cases": "Архивирани",
+  "When did the carrier receive the parcel for delivery?": "Кога куриерската фирма прие пратката за доставка?",
+  "What was the scheduled date of the flight?": "За коя дата беше насрочен полетът?",
+  "When did you receive the goods or enter into the service contract?": "Кога получихте стоката или сключихте договора за услугата?",
+  "When were you notified of the tax decision, or when did the omission occur?": "Кога ви беше връчен данъчният акт или кога е настъпило бездействието?",
+  "When were you notified of the e-EFKA decision?": "Кога ви беше съобщено решението на e-EFKA?",
+  "Day/month/year, for example 21/3/2026.": "Ден/месец/година, например 21/3/2026.",
+  "Related organisation · {0}": "Свързана институция · {0}"
 }
