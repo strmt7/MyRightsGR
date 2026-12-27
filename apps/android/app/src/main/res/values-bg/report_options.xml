@@ -1,10 +1,10 @@
 <resources>
     <string name="report_choices">Данни в сигнала</string>
-    <string name="report_local">Сигналът остава на това устройство. Можете да го прегледате, редактирате или изтриете. Нищо не се изпраща автоматично.</string>
+    <string name="report_local">Изберете какво да включите в сигнала. Ще го видите, преди да го запазите. Ако изберете папка със синхронизиране, файлът може да се качи в облака.</string>
     <string name="report_versions">Версии на приложението и ръководствата</string>
     <string name="report_device">Данни за екрана, език и версия на Android</string>
-    <string name="report_count">Броене на грешките в паметта</string>
-    <string name="report_count_info">Броят се само грешки при диктовка и запазване. Броячите се нулират при спиране на процеса на приложението или при изключване на тази опция. Не съдържат текст, звук или идентификатори.</string>
+    <string name="report_count">Брой неуспешни опити</string>
+    <string name="report_count_info">Приложението брои само неуспешните опити за диктовка и запазване. Броячите не съдържат текст, звук или идентификатори. Нулират се, когато изключите опцията или Android спре приложението.</string>
     <string name="report_voice">Диктовка</string>
     <string name="report_storage">Запазване</string>
     <string name="report_clear">Нулиране</string>

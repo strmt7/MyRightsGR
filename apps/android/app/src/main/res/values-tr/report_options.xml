@@ -1,10 +1,10 @@
 <resources>
     <string name="report_choices">Rapor ayrıntıları</string>
-    <string name="report_local">Raporunuz bu cihazda kalır. Okuyabilir, düzenleyebilir veya silebilirsiniz. Hiçbir şey otomatik olarak gönderilmez.</string>
+    <string name="report_local">Raporda nelerin yer alacağını seçin. Kaydetmeden önce raporu gözden geçirebilirsiniz. Eşitlenen bir klasör seçerseniz dosya buluta yüklenebilir.</string>
     <string name="report_versions">Uygulama ve rehber sürümleri</string>
     <string name="report_device">Ekran bilgileri, dil ve Android sürümü</string>
-    <string name="report_count">Hataları bellekte say</string>
-    <string name="report_count_info">Yalnızca sesle yazma ve kaydetme hataları sayılır. Uygulama işlemi sonlandığında veya bu seçeneği kapattığınızda sayaçlar sıfırlanır. Metin, ses veya kimlik bilgisi içermez.</string>
+    <string name="report_count">Başarısız denemeleri say</string>
+    <string name="report_count_info">Yalnızca sesle yazma ve kaydetme işlemlerinin kaç kez başarısız olduğu sayılır. Bu sayılarla birlikte metin, ses veya kimlik bilgisi saklanmaz. Seçeneği kapattığınızda veya Android uygulamayı durdurduğunda sayaçlar sıfırlanır.</string>
     <string name="report_voice">Sesle yazma</string>
     <string name="report_storage">Kaydetme</string>
     <string name="report_clear">Sayaçları sıfırla</string>

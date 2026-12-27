@@ -139,7 +139,7 @@ class SettingsJourneyTest {
             scenario.onActivity { app.diagnostics.configure(defaults) }
             enterSettings()
             tapSetting("Στοιχεία αναφοράς")
-            tapSetting("Καταμέτρηση σφαλμάτων στη μνήμη")
+            tapSetting(app.getString(R.string.report_count))
             tapSetting("Στοιχεία οθόνης, γλώσσα και έκδοση Android")
             tapSetting("Αποθήκευση επιλογών")
             val enabled = defaults.copy(device = true, counters = true)

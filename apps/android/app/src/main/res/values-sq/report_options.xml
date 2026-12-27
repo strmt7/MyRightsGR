@@ -1,10 +1,10 @@
 <resources>
     <string name="report_choices">Të dhënat e raportit</string>
-    <string name="report_local">Raporti mbetet në këtë pajisje. Mund ta lexoni, ta ndryshoni ose ta fshini. Asgjë nuk dërgohet automatikisht.</string>
+    <string name="report_local">Zgjidhni çfarë të përfshihet në raport. Mund ta kontrolloni para se ta ruani. Nëse zgjidhni një dosje që sinkronizohet, skedari mund të ngarkohet në cloud.</string>
     <string name="report_versions">Versioni i aplikacionit dhe i udhëzuesve</string>
     <string name="report_device">Të dhënat e ekranit, gjuha dhe versioni i Android</string>
-    <string name="report_count">Numërimi i gabimeve në kujtesë</string>
-    <string name="report_count_info">Numërohen vetëm dështimet gjatë diktimit dhe ruajtjes. Numrat fshihen kur mbyllet procesi i aplikacionit ose kur e çaktivizoni këtë mundësi. Nuk përfshijnë tekst, audio apo të dhëna identifikuese.</string>
+    <string name="report_count">Numri i përpjekjeve të pasuksesshme</string>
+    <string name="report_count_info">Aplikacioni numëron vetëm rastet kur diktimi ose ruajtja nuk funksionon. Nuk mban tekst, zë apo të dhëna identifikuese bashkë me këto shifra. Numërimi nis nga e para kur e çaktivizoni këtë mundësi ose kur Android e ndal aplikacionin.</string>
     <string name="report_voice">Diktimi</string>
     <string name="report_storage">Ruajtja</string>
     <string name="report_clear">Rivendosni në zero</string>

@@ -1,10 +1,10 @@
 <resources>
     <string name="report_choices">Подаци у пријави</string>
-    <string name="report_local">Пријава остаје на овом уређају. Можете је прочитати, изменити или обрисати. Ништа се не шаље аутоматски.</string>
+    <string name="report_local">Изаберите шта желите да укључите у пријаву. Можете да је прегледате пре чувања. Ако изаберете фасциклу која се синхронизује, датотека може да се отпреми у облак.</string>
     <string name="report_versions">Верзије апликације и водича</string>
     <string name="report_device">Подаци о екрану, језику и верзији система Android</string>
-    <string name="report_count">Бројање грешака у меморији</string>
-    <string name="report_count_info">Броје се само грешке при диктирању и чувању. Бројачи се враћају на нулу када се процес апликације заврши или искључите ову опцију. Не садрже текст, звук ни идентификаторе.</string>
+    <string name="report_count">Број неуспешних покушаја</string>
+    <string name="report_count_info">Апликација броји само неуспешне покушаје диктирања и чувања. Уз те бројеве не чува текст, звук ни личне податке. Бројачи се враћају на нулу када искључите ову опцију или када Android заустави апликацију.</string>
     <string name="report_voice">Диктирање</string>
     <string name="report_storage">Чување</string>
     <string name="report_clear">Врати на нулу</string>

@@ -1,10 +1,10 @@
 <resources>
     <string name="report_choices">Report details</string>
-    <string name="report_local">Your report stays on this device. You can read, edit or discard it. Nothing is sent automatically.</string>
+    <string name="report_local">Choose what to include in a report. You’ll see a preview before saving. If you choose a synced folder, your file may be uploaded to the cloud.</string>
     <string name="report_versions">App and guide versions</string>
     <string name="report_device">Screen details, language and Android version</string>
-    <string name="report_count">Count errors in memory</string>
-    <string name="report_count_info">Only dictation and saving failures are counted. The counts disappear when the app process ends or you switch this off. They contain no text, audio or identifiers.</string>
+    <string name="report_count">Count failed attempts</string>
+    <string name="report_count_info">The app only counts failed attempts to dictate or save. It keeps no text, audio or identifiers with the counts. They reset when you turn this off or Android stops the app.</string>
     <string name="report_voice">Dictation</string>
     <string name="report_storage">Saving</string>
     <string name="report_clear">Reset counts</string>

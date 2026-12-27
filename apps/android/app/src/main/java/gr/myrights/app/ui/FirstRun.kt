@@ -50,8 +50,13 @@ internal fun Welcome(greek: Boolean, accept: () -> Unit) {
                 else tr("This preview is awaiting legal review. MyRightsGR is independent of the government and does not provide legal advice. For advice about your case, speak to a lawyer."))
             Text(stringResource(R.string.urgent_text),
                 style = fonts.labelLarge, color = colors.error)
-            TextButton({ privacy = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.privacy_title)) }
-            ReportOptionsButton()
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+            ) {
+                TextButton({ privacy = true }) { Text(stringResource(R.string.privacy_title)) }
+                ReportOptionsButton(Modifier)
+            }
         }
         Box(Modifier.padding(vertical = 14.dp)) { Primary(stringResource(R.string.accept_intro), onClick = accept) }
     }

@@ -42,11 +42,11 @@ internal class ReportDiagnostics {
 }
 
 @Composable
-internal fun ReportOptionsButton() {
+internal fun ReportOptionsButton(modifier: Modifier = Modifier.fillMaxWidth()) {
     val app = LocalContext.current.applicationContext as MyRightsApplication
     val data = app.diagnostics
     var open by remember { mutableStateOf(false) }
-    TextButton({ open = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.report_choices)) }
+    TextButton({ open = true }, modifier) { Text(stringResource(R.string.report_choices)) }
     if (!open) return
     var choice by remember { mutableStateOf(data.options) }
     fun applyOptions(options: ReportOptions) {
