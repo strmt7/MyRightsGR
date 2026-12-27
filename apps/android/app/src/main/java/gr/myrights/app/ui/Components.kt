@@ -66,9 +66,11 @@ internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnSco
     }
 }
 
+internal val tokenSize = 42.dp
+
 @Composable
 internal fun Token(icon: ImageVector, tint: Color = colors.primary, fill: Color = colors.secondaryContainer) {
-    Box(Modifier.size(42.dp).background(fill, RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(tokenSize).background(fill, RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
         Icon(icon, null, Modifier.size(23.dp), tint = tint)
     }
 }

@@ -17,6 +17,20 @@ import androidx.compose.ui.test.performScrollTo
 import org.junit.Rule
 import androidx.core.content.ContextCompat
 import androidx.activity.compose.setContent
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasTextExactly
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import gr.myrights.app.ui.LanguagePreference
+import gr.myrights.app.ui.LocalLanguage
+import java.util.Locale
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -508,6 +522,46 @@ class SettingsJourneyTest {
         device.pressBack()
         compose.waitForIdle()
         assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 8000))
+    }
+
+    @Test fun languageControlKeepsWordsWholeInNarrowPanels() = fixture { scenario ->
+        val codes = listOf("el", "en", "sq", "ro", "bg", "sr", "tr")
+        for (code in codes) {
+            val config = Configuration(app.resources.configuration).apply { setLocale(Locale.forLanguageTag(code)) }
+            val texts = app.createConfigurationContext(config).resources
+            val label = texts.getString(R.string.language)
+            scenario.onActivity { activity ->
+                activity.setContent {
+                    val density = LocalDensity.current.density
+                    CompositionLocalProvider(LocalLanguage provides code, LocalResources provides texts) {
+                        MyRightsTheme {
+                            Column(Modifier.width(244.dp).verticalScroll(rememberScrollState())) {
+                                for (scale in listOf(1f, 1.3f, 2f)) {
+                                    CompositionLocalProvider(LocalDensity provides Density(density, scale)) {
+                                        LanguagePreference {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            compose.waitForIdle()
+            val buttons = compose.onAllNodes(
+                androidx.compose.ui.test.hasContentDescription("$label · ", substring = true), useUnmergedTree = true
+            )
+            assertEquals(3, buttons.fetchSemanticsNodes().size)
+            val labels = compose.onAllNodes(hasTextExactly(label), useUnmergedTree = true)
+            if (code == "el") assertTrue(labels.fetchSemanticsNodes().isNotEmpty())
+            for (i in labels.fetchSemanticsNodes().indices) {
+                val layouts = mutableListOf<TextLayoutResult>()
+                labels[i].performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+                assertEquals(1, layouts.single().lineCount)
+                val result = layouts.single()
+                assertFalse("$code $i size=${result.size} width=${result.didOverflowWidth} height=${result.didOverflowHeight} " +
+                    "last=${result.getLineRight(0)}", result.hasVisualOverflow)
+            }
+        }
     }
 
     @Test fun proRightsExpandAndCollapseWithoutStartingCheckout() = fixture {

@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -251,6 +252,30 @@ internal enum class SettingsSection(val title: Int, val icon: ImageVector) {
 }
 
 @Composable
+internal fun LanguagePreference(onChange: (String) -> Unit) {
+    val gap = 12.dp
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(gap)) {
+        // The selector gets its natural width first. Keep its accessible name
+        // even when only the globe fits beside it.
+        BoxWithConstraints(Modifier.weight(1f)) {
+            val label = stringResource(R.string.language)
+            val style = fonts.titleMedium
+            val labelWidth = rememberTextMeasurer().measure(label, style, softWrap = false).size.width
+            val space = constraints.maxWidth
+            val showLabel = labelWidth <= space
+            val iconWidth = with(LocalDensity.current) { tokenSize.roundToPx() + gap.roundToPx() }
+            val showIcon = !showLabel || labelWidth + iconWidth <= space
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
+                if (showIcon) Token(Icons.Outlined.Language)
+                if (showLabel) Text(label, modifier = Modifier.weight(1f), style = style)
+            }
+        }
+        LanguageMenu(onChange, full = !needsTextSpace)
+    }
+}
+
+@Composable
 internal fun SettingsTab(
     app: MyRightsApplication, catalog: CatalogPackage, isGreek: Boolean, isPro: Boolean,
     flagSecure: Boolean, onFlagSecureChanged: (Boolean) -> Unit, onLanguageChanged: (String) -> Unit, onOpenPro: () -> Unit,
@@ -267,13 +292,7 @@ internal fun SettingsTab(
         Heading(stringResource(R.string.settings))
         ProBanner(isGreek, isPro, onOpenPro)
         Panel {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Token(Icons.Outlined.Language)
-                if (LocalDensity.current.fontScale <= 1.4f) {
-                    Text(stringResource(R.string.language), Modifier.weight(1f), style = fonts.titleMedium)
-                } else Spacer(Modifier.weight(1f))
-                LanguageMenu(onLanguageChanged, full = !needsTextSpace)
-            }
+            LanguagePreference(onLanguageChanged)
             HorizontalDivider()
             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
                 .toggleable(value = flagSecure, role = Role.Switch, onValueChange = onFlagSecureChanged), verticalAlignment = Alignment.CenterVertically,
