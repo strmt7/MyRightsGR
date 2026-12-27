@@ -1,0 +1,240 @@
+package gr.myrights.app
+
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import org.junit.Rule
+import androidx.lifecycle.ViewModelProvider
+import androidx.test.core.app.ActivityScenario
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
+import gr.myrights.app.ui.DisplayOptions
+import gr.myrights.app.ui.Session
+import gr.myrights.app.ui.ProblemDraft
+import gr.myrights.app.ui.Stage
+import org.junit.Assert.*
+import org.junit.Assume.assumeTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** Real views, persistence and recreation. Never run on a personal vault. */
+@RunWith(AndroidJUnit4::class)
+class SettingsJourneyTest {
+    @get:Rule val compose = createEmptyComposeRule()
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+    private val app = instrumentation.targetContext.applicationContext as MyRightsApplication
+    private val device = UiDevice.getInstance(instrumentation)
+
+    private fun fixture(block: (ActivityScenario<MainActivity>) -> Unit) {
+        assumeTrue(app.packageName.endsWith(".debug") &&
+            InstrumentationRegistry.getArguments().getString("disposableVault") == "true" &&
+            app.vaultStore.loadCases().isEmpty())
+        val original = app.display.value
+        val accepted = app.vaultStore.isOnboardingAccepted()
+        try {
+            app.vaultStore.setOnboardingAccepted(true)
+            instrumentation.runOnMainSync { app.changeDisplay(DisplayOptions()) }
+            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                compose.waitForIdle()
+                assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 15000))
+                block(scenario)
+            }
+        } finally {
+            instrumentation.runOnMainSync { app.changeDisplay(original) }
+            app.vaultStore.setOnboardingAccepted(accepted)
+        }
+    }
+
+    private fun tap(text: String) {
+        requireNotNull(device.wait(Until.findObject(By.text(text)), 8000)) { "Missing $text" }.click()
+        compose.waitForIdle()
+    }
+
+    // Compose scrolls the actual semantics node into view before activating it.
+    // Font scale, keyboard position and dialogs can all move its touch bounds.
+    private fun tapSetting(text: String) {
+        compose.onNodeWithText(text).performScrollTo().performClick()
+        compose.waitForIdle()
+    }
+
+    private fun verify(expected: DisplayOptions) {
+        instrumentation.waitForIdleSync()
+        assertEquals(expected, app.display.value)
+        assertEquals(expected, DisplayOptions.read(app.vaultStore.displayOptions()))
+    }
+
+    @Test fun changeEveryDisplayOptionThenCancelAndConfirmReset() = fixture { scenario ->
+        tap("Ρυθμίσεις")
+        assertTrue(device.wait(Until.hasObject(By.text("Εμφάνιση")), 8000))
+        var expected = DisplayOptions()
+        fun press(label: String, next: DisplayOptions) {
+            tapSetting(label)
+            verify(next)
+            expected = next
+        }
+        press("Φωτεινό", expected.copy(theme = 1))
+        press("Σκούρο", expected.copy(theme = 2))
+        press("Αιγαίο", expected.copy(palette = 1))
+        press("Δαμασκηνί", expected.copy(palette = 2))
+        press("Μεγαλύτερα γράμματα", expected.copy(large = true))
+        press("Λιγότερη κίνηση", expected.copy(reduceMotion = true))
+        press("Θέματα σε λίστα", expected.copy(list = true))
+        press("Εικονίδια στα θέματα", expected.copy(icons = false))
+        press("Παράδειγμα αναζήτησης", expected.copy(examples = false))
+        press("Πεδίο αναζήτησης", expected.copy(showSearch = false))
+        assertTrue(device.wait(Until.gone(By.text("Παράδειγμα αναζήτησης")), 5000))
+        press("Συζήτηση", expected.copy(showChat = false))
+        press("Ανοιχτές λίστες εγγράφων και πηγών", expected.copy(details = true))
+        press("Φορείς με αλφαβητική σειρά", expected.copy(alphabetical = true))
+        press("Πρώτα οι πρόσφατες αλλαγές", expected.copy(newest = false))
+        press("Ονόματα φακέλων στη λίστα", expected.copy(showLabels = false))
+        press("Πρόοδος συλλογής εγγράφων", expected.copy(showProgress = false))
+        tapSetting("Αρχικές ρυθμίσεις εμφάνισης")
+        tap("Άκυρο")
+        verify(expected)
+        scenario.recreate()
+        compose.waitForIdle()
+        verify(expected)
+        device.pressBack()
+        compose.waitForIdle()
+        assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 8000))
+        assertFalse(device.hasObject(By.text("Συζήτηση")))
+        assertFalse(device.hasObject(By.text("Χωρίς ονόματα ή τηλέφωνα")))
+        tap("Ρυθμίσεις")
+        tapSetting("Αρχικές ρυθμίσεις εμφάνισης")
+        tap("Επαναφορά")
+        verify(DisplayOptions())
+        device.pressBack()
+        compose.waitForIdle()
+        assertTrue(device.wait(Until.hasObject(By.text("Συζήτηση")), 8000))
+        assertTrue(device.hasObject(By.text("Χωρίς ονόματα ή τηλέφωνα")))
+    }
+
+    @Test fun reorderAndHideTopicsWithoutLosingAccess() = fixture { scenario ->
+        tap("Ρυθμίσεις")
+        assertTrue(device.wait(Until.hasObject(By.text("Εμφάνιση")), 8000))
+        tapSetting("Επιλογή και σειρά θεμάτων")
+        val move = By.desc("Πιο πάνω · Δέματα")
+        assertTrue(device.wait(Until.hasObject(By.text("Αρχική σειρά και επιλογή")), 6000))
+        requireNotNull(device.wait(Until.findObject(move), 8000)) { "Parcel move control" }.click()
+        compose.waitForIdle()
+        val moved = DisplayOptions().move("courier", -1)
+        verify(moved)
+        device.waitForIdle(2000)
+        tap("Αγορές")
+        val hidden = moved.copy(shortcuts = moved.shortcuts - "consumer")
+        verify(hidden)
+        device.pressBack()
+        compose.waitForIdle()
+        assertTrue(device.wait(Until.hasObject(By.text("Ρυθμίσεις")), 8000))
+        device.pressBack()
+        compose.waitForIdle()
+        assertTrue(device.wait(Until.hasObject(By.text("Δέματα")), 8000))
+        assertFalse(device.hasObject(By.text("Αγορές")))
+        scenario.recreate()
+        compose.waitForIdle()
+        verify(hidden)
+        tap("Όλα τα θέματα")
+        scenario.onActivity { assertTrue(ViewModelProvider(it)[Session::class.java].intake.expanded) }
+        assertTrue(hidden.topics(emptyList(), true).any { it.key == "consumer" })
+    }
+
+    @Test fun reportDraftSurvivesRotationAndDiscardRequiresConfirmation() = fixture { scenario ->
+        tap("Ρυθμίσεις")
+        tap("Αναφορά προβλήματος")
+        assertTrue(device.wait(Until.hasObject(By.text("Πού είναι το πρόβλημα;")), 8000))
+        tap("Γλώσσα")
+        tap("Κάθε φορά")
+        val field = requireNotNull(device.wait(Until.findObject(By.clazz("android.widget.EditText")), 7000))
+        field.text = "Sample message 12345678"
+        compose.waitForIdle()
+        scenario.onActivity {
+            val draft = ViewModelProvider(it)[ProblemDraft::class.java].problem
+            assertEquals(1, draft.category)
+            assertEquals(2, draft.frequency)
+            assertFalse(draft.diagnostics)
+            assertTrue(draft.ready)
+        }
+        scenario.recreate()
+        compose.waitForIdle()
+        assertTrue(device.wait(Until.hasObject(By.textContains("Sample message")), 8000))
+        tapSetting("Προσθήκη τεχνικών στοιχείων")
+        scenario.onActivity { assertTrue(ViewModelProvider(it)[ProblemDraft::class.java].problem.diagnostics) }
+        device.waitForIdle(2000)
+        tapSetting("Έλεγχος αναφοράς")
+        scenario.onActivity { assertNotNull(ViewModelProvider(it)[ProblemDraft::class.java].preview) }
+        assertTrue(device.wait(Until.hasObject(By.textContains("Sample message […]")), 8000))
+        scenario.onActivity {
+            val report = requireNotNull(ViewModelProvider(it)[ProblemDraft::class.java].preview)
+            assertFalse("12345678" in report)
+            assertTrue("API " in report)
+        }
+        tap("Διόρθωση")
+        device.pressBack()
+        compose.waitForIdle()
+        tap("Πίσω")
+        assertTrue(device.wait(Until.hasObject(By.textContains("Sample message")), 8000))
+        device.pressBack()
+        compose.waitForIdle()
+        tap("Κλείσιμο")
+        assertTrue(device.wait(Until.hasObject(By.text("Ρυθμίσεις")), 8000))
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[ProblemDraft::class.java]
+            assertFalse(state.problem.ready)
+            assertNull(state.preview)
+            assertNull(state.pending)
+        }
+    }
+
+    @Test fun guideRetainsAnswersAcrossEveryTabAndEmergencyOverlay() = fixture { scenario ->
+        tap("Δέματα")
+        tap("Ναι")
+        tap("Συνέχεια")
+        assertTrue(device.wait(Until.hasObject(By.text("Αλλαγή απαντήσεων")), 8000))
+        tap("112")
+        assertTrue(device.wait(Until.hasObject(By.text("Άμεση βοήθεια")), 8000))
+        scenario.recreate()
+        compose.waitForIdle()
+        assertTrue(device.wait(Until.hasObject(By.text("Άμεση βοήθεια")), 8000))
+        device.pressBack()
+        compose.waitForIdle()
+        for ((target, title) in listOf("Φάκελοι" to "Οι φάκελοί μου", "Φορείς" to "Φορείς και υπηρεσίες",
+            "Ρυθμίσεις" to "Δικαιώματα Pro", "Αρχική" to "Αλλαγή απαντήσεων")) {
+            tap(target)
+            assertTrue(target, device.wait(Until.hasObject(By.text(title)), 8000))
+        }
+        scenario.onActivity {
+            val input = ViewModelProvider(it)[Session::class.java].intake
+            assertEquals(Stage.Results, input.stage)
+            assertEquals("true", input.answers["prior_company_contact"])
+        }
+        device.pressBack()
+        compose.waitForIdle()
+        assertTrue(device.wait(Until.hasObject(By.text("Ναι")), 8000))
+        device.pressBack()
+        compose.waitForIdle()
+        assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 8000))
+    }
+
+    @Test fun fastTabChangesEndOnOnePageAndBackReturnsHome() = fixture { scenario ->
+        val positions = listOf("Αρχική", "Φάκελοι", "Φορείς", "Ρυθμίσεις").map {
+            requireNotNull(device.wait(Until.findObject(By.text(it)), 6000)).visibleCenter
+        }
+        for (start in positions.indices) for (other in positions.indices) {
+            if (start == other) continue
+            for (p in listOf(positions[start], positions[other])) device.click(p.x, p.y)
+        }
+        device.click(positions.last().x, positions.last().y)
+        compose.waitForIdle()
+        assertTrue(device.wait(Until.hasObject(By.text("Δικαιώματα Pro")), 8000))
+        assertEquals(1, device.findObjects(By.text("Δικαιώματα Pro")).size)
+        scenario.onActivity { assertEquals(3, ViewModelProvider(it)[Session::class.java].tab) }
+        device.pressBack()
+        compose.waitForIdle()
+        assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 8000))
+    }
+}

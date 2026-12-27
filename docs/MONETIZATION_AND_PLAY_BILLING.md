@@ -6,6 +6,12 @@
 - Configure `myrights_pro_lifetime` as a non-consumable one-time product with one permanent **Buy** option. Keep rental, preorder and additional offers off this SKU.
 - The proposed test price is €6.99. Play Console controls pricing. The app displays the localized price supplied by Play.
 
+## Cost limits
+
+The owner pays the [one-time Play Console registration fee](https://support.google.com/googleplay/android-developer/answer/6112435) and accepts [Google Play Billing commissions](https://support.google.com/googleplay/android-developer/answer/112622) on purchases. These are the only approved fees. Do not sign up for metered APIs, paid runners, hosted device farms, paid storage, subscriptions or model royalties. Reassess the cost of Actions before any visibility change. Standard runners for this public repository fall under [GitHub’s public repository terms](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
+
+The app must remain usable without a paid service. Pro uses the price displayed by Play. Check the effective fee schedule and any other applicable obligations before launch. The cost decision does not authorize checkout, registration, publication or approval of third-party distribution terms.
+
 ## Free vs Pro Feature Matrix
 
 | Feature | Free | Pro (`myrights_pro_lifetime`) |
@@ -13,7 +19,7 @@
 | Full Rights Graph routing (EL / EN / Greeklish) | ✓ | ✓ |
 | Clarifying questions with "Unknown" abstention | ✓ | ✓ |
 | 112 & Greek emergency helpline directory | ✓ | ✓ |
-| Directory with 28 entries and reference links | ✓ | ✓ |
+| Directory with 42 entries and reference links | ✓ | ✓ |
 | Plain-text draft copy & safe handoff consent gate | ✓ | ✓ |
 | Active cases in encrypted local vault | Up to **2** | **Unlimited** |
 | Encrypted Evidence Vault attachments (SHA-256) | — | ✓ |

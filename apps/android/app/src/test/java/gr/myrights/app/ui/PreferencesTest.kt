@@ -75,4 +75,33 @@ class PreferencesTest {
             assertEquals(it, Request.Deadline, requestFor(it))
         }
     }
+    @Test fun allSwitchCombinationsRoundTripIncludingDormantPreferences() {
+        for (mask in 0 until (1 shl 12)) {
+            fun bit(n: Int) = mask and (1 shl n) != 0
+            val v = DisplayOptions(
+                theme = mask % 3, palette = (mask / 3) % 3,
+                large = bit(0), list = bit(1), reduceMotion = bit(2), icons = bit(3),
+                examples = bit(4), showSearch = bit(5), showChat = bit(6), details = bit(7),
+                showLabels = bit(8), showProgress = bit(9), alphabetical = bit(10), newest = bit(11),
+                shortcuts = if (bit(1)) emptyList() else sectors.map { it.key }.reversed()
+            )
+            val saved = DisplayOptions.read(DisplayOptions.encode(v))
+            assertEquals(v, saved)
+            assertEquals(sectors.toSet(), saved.topics(emptyList(), true).toSet())
+        }
+    }
+
+    @Test fun everyPossibleMovePreservesEachPinnedTopicExactlyOnce() {
+        var current = DisplayOptions(shortcuts = sectors.map { it.key })
+        repeat(20) { round ->
+            for ((index, sector) in sectors.withIndex()) {
+                val before = current.shortcuts.indexOf(sector.key)
+                val step = if ((round + index) % 3 == 0) 1 else -1
+                current = current.move(sector.key, step)
+                assertEquals((before + step).coerceIn(current.shortcuts.indices), current.shortcuts.indexOf(sector.key))
+                assertEquals(sectors.size, current.shortcuts.size)
+                assertEquals(sectors.size, current.shortcuts.distinct().size)
+            }
+        }
+    }
 }

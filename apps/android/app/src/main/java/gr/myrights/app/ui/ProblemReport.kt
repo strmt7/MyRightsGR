@@ -105,8 +105,11 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
             else -> dismiss()
         }
     }
+    val formScroll = rememberScrollState()
+    val previewScroll = rememberScrollState()
     PageDialog(stringResource(R.string.report_problem), el, ::close) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
+        val scroll = if (state.preview == null) formScroll else previewScroll
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(pageInsets),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
             val text = state.preview
             if (text == null) {
@@ -130,7 +133,10 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
                     label = { Text(if (el) "Τι περιμένατε να γίνει;" else tr("What did you expect?")) })
                 PreferenceSwitch(if (el) "Προσθήκη τεχνικών στοιχείων" else tr("Include technical details"), p.diagnostics) { p = p.copy(diagnostics = it) }
                 if (p.diagnostics) Text(environment, style = fonts.bodySmall)
-                Primary(if (el) "Έλεγχος αναφοράς" else tr("Review report"), p.ready) { state.preview = p.preview(el, environment) }
+                Primary(if (el) "Έλεγχος αναφοράς" else tr("Review report"), p.ready) {
+                    state.preview = p.preview(el, environment)
+                    scope.launch { previewScroll.scrollTo(0) }
+                }
             } else {
                 Panel { Text(text) }
                 Text(if (el) "Ελέγξτε το κείμενο για προσωπικά στοιχεία. Το αρχείο δεν είναι κρυπτογραφημένο. Επιλέξτε πού θα το αποθηκεύσετε και με ποιον θα το μοιραστείτε."

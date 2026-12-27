@@ -1,12 +1,12 @@
 # Android design and verification record
 
-26 December 2026 · Development preview · Greek and English
+27 December 2026 · Development preview · Seven interface languages
 
 The palette combines deep teal, sea glass and soft white. The speech mark uses local vector paths, the first-run and empty-state illustrations use Compose drawing, and the launcher includes a themed mask. The app relies on platform font scaling. Search and case text stay in memory until a person creates or saves a case. No screenshots, external recordings or workstation details belong in the repository.
 
 ## Focused review passes
 
-These checks span design iterations. They are separate from physical accessibility certification and real Play testing. All app cases and descriptions used in the review were synthetic. Screenshots were enabled through Settings on a disposable emulator for visual inspection. Enable capture only after choosing the language. Leaving the app or recreating the activity restores protection.
+These checks span design iterations. They are separate from physical accessibility certification and real Play testing. All app cases and descriptions used in the review were synthetic. Screenshots were enabled through Settings on a disposable emulator for visual inspection. The foreground capture preference persists through recreation. In the background the activity always requests protection. Restore the secure default after collecting synthetic test evidence.
 
 | Pass | Surface or action | Observation or change |
 | --- | --- | --- |
@@ -77,7 +77,19 @@ adb -s $qaSerial install -r apps/android/app/build/outputs/apk/androidTest/debug
 adb -s $qaSerial shell am instrument -w -e disposableVault true gr.myrights.app.debug.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-A successful run reports thirteen tests, including activity recreation during redaction. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, both languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
+The expanded run combines AndroidX Compose UI Test and UI Automator. It contains twenty tests, including settings, report review, emergency overlay recreation and concurrent updates to the same case. Check instrumentation logs for skipped tests. The UI test expects Greek at startup, a phone-sized portrait window and normal text. Repeat manual reviews with the enlarged font, landscape, all languages, night mode and the animator scale set to zero. Restore device settings after the exercise.
+
+## Visual regression runs
+
+Use a dedicated Android Studio virtual device whose name begins with `MyRightsQA`. Install only the debug fixture and test APK above. Start with an empty synthetic vault, complete onboarding in Greek, leave the display preferences at their defaults, allow screenshots temporarily and return to Home. Keep personal accounts, notifications and files off this emulator. Never use a real phone for this script.
+
+```powershell
+python tests/device/visual_matrix.py --disposable-empty-debug-app --serial $qaSerial --avd $qaAvd --output $newLocalDirectory
+```
+
+The runner checks the dropdown and the parcel guide in all seven languages, restarts in Turkish and opens the source browser in Turkish and Greek. The display pass uses nine window and font configurations with a compact phone, landscape, large windows and text scaling up to 200%. It restores the previous size, density and text scale in a finally block. Restore screenshot protection after use. Optional `--suite windows` and `--suite languages` selections limit a rerun.
+
+Review the PNGs locally for missing text, overlaps, contrast and focus visibility. A passing control check cannot evaluate aesthetics, natural wording or all clipped text. Tests do not make real purchases, send complaints, call emergency services or cover every OEM. For frame timing use Android Studio System Trace on physical devices. Inspect a frame during navigation with Layout Inspector separately from timing measurements.
 
 ## Motion measurements
 

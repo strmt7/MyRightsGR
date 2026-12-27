@@ -25,6 +25,41 @@
       "license": "Android-SDK-License-Agreement",
       "justification": "Transitive artifact of billing-ktx.",
       "approved_by": "pending_owner_legal_review"
+    },
+    {
+      "artifact": "com.google.android.gms:play-services-base",
+      "version": "18.5.0",
+      "license": "Android-SDK-License-Agreement",
+      "justification": "Transitive Google Play Billing dependency. No separate paid service is authorized.",
+      "approved_by": "pending_owner_legal_review"
+    },
+    {
+      "artifact": "com.google.android.gms:play-services-basement",
+      "version": "18.9.0",
+      "license": "Android-SDK-License-Agreement",
+      "justification": "Transitive Google Play Billing dependency. No separate paid service is authorized.",
+      "approved_by": "pending_owner_legal_review"
+    },
+    {
+      "artifact": "com.google.android.gms:play-services-location",
+      "version": "19.0.0",
+      "license": "Android-SDK-License-Agreement",
+      "justification": "Transitive Google Play Billing dependency. No separate paid service is authorized.",
+      "approved_by": "pending_owner_legal_review"
+    },
+    {
+      "artifact": "com.google.android.gms:play-services-places-placereport",
+      "version": "17.0.0",
+      "license": "Android-SDK-License-Agreement",
+      "justification": "Transitive Google Play Billing dependency. No separate paid service is authorized.",
+      "approved_by": "pending_owner_legal_review"
+    },
+    {
+      "artifact": "com.google.android.gms:play-services-tasks",
+      "version": "18.2.0",
+      "license": "Android-SDK-License-Agreement",
+      "justification": "Transitive Google Play Billing dependency. No separate paid service is authorized.",
+      "approved_by": "pending_owner_legal_review"
     }
   ],
   "denylist_patterns": [
@@ -58,5 +93,9 @@
     "public_domain_statute_reference",
     "official_contact_fact",
     "needs_legal_verification"
+  ],
+  "permitted_fees": [
+    "owner_paid_google_play_registration_once",
+    "google_play_billing_purchase_commission"
   ]
 }

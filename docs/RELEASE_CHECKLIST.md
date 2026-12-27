@@ -4,7 +4,7 @@
 - [x] Monorepo layout mirroring PDF B/17 (no `services/api`)
 - [x] Proprietary `LICENSE`, bilingual EULAs, `license-policy.json`, `THIRD_PARTY_NOTICES.md`
 - [x] Zero-leak / zero-cost / license compliance script (`tools/compliance/check_all.py`)
-- [x] Validated catalog structure with 28 directory entries, 61 draft procedures, 42 references and 42 bilingual templates
+- [x] Validated catalog structure with 42 directory entries, 61 draft procedures, 46 references and 50 templates
 - [x] Deterministic Rights Graph engine + golden test suite (332 synthetic scenarios)
 - [ ] Owner switches GitHub repo to **Private**
 - [ ] Owner confirms ADR-001 (Native Android Kotlin/Compose) and `applicationId`
@@ -22,6 +22,7 @@
 - [x] Implement encrypted portable restore, timeline and copy-only ZIP evidence export
 - [x] Exercise the original five instrumentation tests on disposable API 26, 36 and 37.2 emulators and inspect the alpha bundle locally
 - [x] Run the original twelve checks per emulator on APIs 26, 36 and 37.2 with synthetic data, including stale edits, export selection and the seller picker. The checklist test uses the toolbar to avoid the soft keyboard consuming system Back. The expanded suite adds an image editing recreation check, first verified on API 26.
+- [ ] Review the Albanian, Romanian, Bulgarian, Serbian and Turkish drafts with native speakers and qualified reviewers, including procedural and emergency wording
 - [ ] Resolve Android SDK distribution exceptions and complete a human review of shipped notices
 - [ ] Verify a clean build with the [bundle checker](../tools/compliance/check_release_bundle.py) against the production candidate
 - [ ] Complete physical accessibility, resilience and performance qualification with [device procedures](ANDROID_REVIEW.md)

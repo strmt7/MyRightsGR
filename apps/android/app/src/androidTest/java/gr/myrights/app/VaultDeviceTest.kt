@@ -23,6 +23,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.util.concurrent.CyclicBarrier
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 
 @RunWith(AndroidJUnit4::class)
 class VaultDeviceTest {
@@ -224,6 +227,44 @@ class VaultDeviceTest {
             }
         } finally {
             file.delete()
+        }
+    }
+    @Test fun simultaneousEditsCommitOneCompleteVersionAndReturnTheWinnerToTheOtherEditor() {
+        assumeTrue(context.packageName.endsWith(".debug") &&
+            InstrumentationRegistry.getArguments().getString("disposableVault") == "true")
+        val store = VaultStore(context)
+        assumeTrue(store.loadCases().isEmpty())
+        val editors = listOf(store, VaultStore(context))
+        val workers = Executors.newFixedThreadPool(2)
+        try {
+            val seed = CaseRecord("sample", "", "", "p", "a", "1", createdAtIso = "", updatedAtIso = "")
+            store.addCase(emptyList(), seed)
+            repeat(12) { iteration ->
+                val before = store.loadCases().single()
+                val barrier = CyclicBarrier(2)
+                val attempts = editors.mapIndexed { index, editor ->
+                    val label = "sample-$iteration-$index"
+                    val next = before.copy(privateLabel = label, savedDraft = label)
+                    workers.submit<Pair<Boolean, CaseRecord>> {
+                        barrier.await(10, TimeUnit.SECONDS)
+                        try {
+                            true to editor.replaceCase(before, next).single()
+                        } catch (conflict: VaultChanged) {
+                            false to conflict.latest.single()
+                        }
+                    }
+                }
+                val results = attempts.map { it.get(15, TimeUnit.SECONDS) }
+                assertEquals(1, results.count { it.first })
+                val persisted = store.loadCases().single()
+                assertEquals(persisted.privateLabel, persisted.savedDraft)
+                assertTrue(persisted.privateLabel.startsWith("sample-$iteration-"))
+                results.forEach { assertEquals(persisted, it.second) }
+            }
+        } finally {
+            workers.shutdownNow()
+            check(workers.awaitTermination(15, TimeUnit.SECONDS))
+            store.loadCases().singleOrNull()?.takeIf { it.id == "sample" }?.let { store.replaceCase(it, null) }
         }
     }
 }

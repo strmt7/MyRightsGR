@@ -14,6 +14,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -244,9 +245,9 @@ internal fun SettingsTab(
     onCatalogUpdated: (CatalogPackage) -> Unit, onRestore: (List<CaseRecord>) -> Unit, onDeleteAllData: () -> Unit
 ) {
     val context = LocalContext.current
-    var tiles by remember { mutableStateOf(false) }
-    var report by remember { mutableStateOf(false) }
-    var showLicenses by remember { mutableStateOf(false) }
+    var tiles by rememberSaveable { mutableStateOf(false) }
+    var report by rememberSaveable { mutableStateOf(false) }
+    var showLicenses by rememberSaveable { mutableStateOf(false) }
     var confirmErase by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {

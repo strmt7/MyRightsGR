@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -82,7 +83,7 @@ fun MyRightsAppRoot(
     val reportDraft = viewModel<ProblemDraft>()
     var selectedTab by session::tab
     var showOnboarding by remember { mutableStateOf(!app.vaultStore.isOnboardingAccepted()) }
-    var showEmergencyDialog by remember { mutableStateOf(false) }
+    var showEmergencyDialog by rememberSaveable { mutableStateOf(false) }
     var showProSheet by remember { mutableStateOf(false) }
     var caseId by session::caseId
 

@@ -122,6 +122,22 @@ def check_license_policy() -> list[str]:
         if rs in blocked_reuse or rs not in allowed_reuse:
             issues.append(f"[license_data_reuse] Source {src['id']} has disallowed reuse_status='{rs}'")
 
+    # Track SDK grants separately from cost approval. Neither auto-approves distribution.
+    if sorted(policy.get("permitted_fees", [])) != [
+        "google_play_billing_purchase_commission", "owner_paid_google_play_registration_once"
+    ]:
+        issues.append("[fee_policy] Review all fees before changing distribution")
+    expected = {entry["artifact"] + ":" + entry["version"] for entry in policy["explicit_platform_exceptions"]
+                if entry["license"] == "Android-SDK-License-Agreement"}
+    inventory = json.loads((POLICY_PATH.parent / "runtime-metadata.json").read_bytes())
+    actual = {name for name, metadata in inventory.items()
+              if metadata["declared"] == "LicenseRef-Android-SDK-License-Agreement"}
+    if actual != expected:
+        issues.append("[sdk_inventory] Review changed Android SDK terms and versions")
+    for metadata in inventory.values():
+        if metadata["declared"] not in {*policy["allowlist_spdx"], "LicenseRef-Android-SDK-License-Agreement"}:
+            issues.append("[license] Unapproved runtime license")
+
     # Check Gradle dependency files do not contain copyleft or dynamic '+' versions
     dep_files = list(ROOT.rglob("*.gradle.kts")) + list(ROOT.rglob("libs.versions.toml"))
     for df in dep_files:
