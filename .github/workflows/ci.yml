@@ -49,7 +49,9 @@ jobs:
       - name: Validate release inventory
         run: python tools/compliance/generate_sbom.py --check
       - name: Run compliance, zero-cost & leak gate
-        run: python tools/compliance/check_all.py
+        run: |
+          python tools/compliance/check_all.py
+          python tools/compliance/test_languages.py
 
   kotlin-core-tests:
     permissions:

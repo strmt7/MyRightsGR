@@ -268,6 +268,8 @@ def check_languages() -> list[str]:
         for literal in re.findall(r'\btr\(("(?:[^"\\]|\\.)*")', path.read_text(encoding="utf-8")):
             required.add(json.loads(literal))
 
+    mixed_word = re.compile(r"[A-Za-z][\u0400-\u04ff]|[\u0400-\u04ff][A-Za-z]")
+
     def android_copy(path):
         result = {}
         if path.exists():
@@ -276,6 +278,8 @@ def check_languages() -> list[str]:
                 value = "".join(node.itertext()).strip()
                 if not value or key in result:
                     issues.append(f"{path.parent.name}/{path.name}: empty or duplicate string {key}")
+                if mixed_word.search(re.sub(r"\\[nrt]", " ", value)):
+                    issues.append(f"{path.parent.name}/{path.name}: mixed Latin and Cyrillic letters in {key}")
                 result[key] = value
         return result
 
@@ -314,16 +318,31 @@ def check_languages() -> list[str]:
 
     copies = {lang: json.loads((assets / "languages" / f"{lang}.json").read_text(encoding="utf-8"),
                                object_pairs_hook=unique) for lang in languages}
-    # A missing negative can reverse a privacy instruction while preserving every token.
-    # Require deliberate re-review if either warning changes in any supported language.
-    privacy_clauses = {
-        ("proc_debt_third", "summary"): (
+    # Numbers and proper names can survive a reversal of meaning. Recheck these
+    # specific instructions against the source before changing any translation.
+    critical_clauses = {
+        (("proc_emergency_112",), "exclusions"): (
+            "Το 112 είναι μόνο για έκτακτες ανάγκες.", "Use 112 for emergencies only.",
+            "Telefononi 112 vetëm në raste urgjente.", "Sunați la 112 doar în caz de urgență.",
+            "Звънете на 112 само при спешни случаи.", "Позовите 112 само у хитним случајевима.",
+            "112’yi yalnızca acil durumlarda arayın.",
+        ),
+        (("proc_hli_named_dispute",), "exclusions"): (
+            "Η διαδικασία στην Επιθεώρηση δεν υποκαθιστά την αγωγή. Οι δικαστικές προθεσμίες για την απόλυση",
+            "This process doesn’t replace a court claim. Deadlines for dismissal",
+            "nuk zëvendëson padinë në gjykatë. Afatet për të kundërshtuar largimin nga puna",
+            "nu ține locul unei acțiuni în instanță. Termenele pentru contestarea concedierii",
+            "не замества съдебния иск. Сроковете за оспорване на уволнение",
+            "не замењује тужбу. Рокови за оспоравање отказа",
+            "dava açmanın yerini tutmaz. İşten çıkarılmaya itiraz etmek",
+        ),
+        (("proc_debt_third",), "summary"): (
             "Μην καταχωρίσετε προσωπικά του στοιχεία.", "Leave out their personal details.",
             "Mos përfshini të dhënat personale të atij personi.", "Nu includeți datele personale ale destinatarului.",
             "Не включвайте личните данни на получателя.", "Не наводите личне податке те особе.",
             "Bilgileri alan kişinin kişisel bilgilerini yazmayın.",
         ),
-        ("proc_health_complaint", "exclusions"): (
+        (("proc_health_complaint", "proc_health_access", "proc_health_guidance"), "exclusions"): (
             "Μη γράφετε ιατρικά στοιχεία στην εφαρμογή.", "Keep medical details out of the app.",
             "Mos shkruani të dhëna mjekësore në aplikacion.", "Nu introduceți date medicale în aplicație.",
             "Не въвеждайте медицински данни в приложението.", "Не уносите медицинске податке у апликацију.",
@@ -331,22 +350,32 @@ def check_languages() -> list[str]:
         ),
     }
     procedures = {p["id"]: p for p in catalog["procedures"]}
-    for (pid, field), clauses in privacy_clauses.items():
-        targets = [pid] if field == "summary" else [p for p in procedures if p.startswith("proc_health_")]
+    locales = ("el", "en", *languages)
+    insurance_labels = tuple(
+        android_copy(main / "res" / f"values-{lang}" / "navigation.xml").get("topic_insurance")
+        for lang in locales
+    )
+    critical_clauses[(("proc_bank_complaint_step1",), "exclusions")] = insurance_labels
+    for (targets, field), clauses in critical_clauses.items():
         for target in targets:
+            if target not in procedures:
+                issues.append(f"{target}: missing guide with a required instruction")
+                continue
             p = procedures[target]
-            for lang, phrase in zip(("el", "en", *languages), clauses, strict=True):
+            for lang, phrase in zip(locales, clauses, strict=True):
                 value = p[field + ("_el" if lang == "el" else "_en")]
                 values = [value] if isinstance(value, str) else value
                 rendered = [copies[lang].get(v, "") if lang in copies else v for v in values]
-                if not any(phrase in v for v in rendered):
-                    issues.append(f"{lang}/{target}: recheck the privacy instruction before changing its wording")
+                if not phrase or not any(phrase in v for v in rendered if isinstance(v, str)):
+                    issues.append(f"{lang}/{target}: check the required {field} wording or menu label")
     required.update(key for table in copies.values() for key in table)
     for lang, table in copies.items():
         for key in sorted(required):
             text = table.get(key, "")
             if not isinstance(text, str) or not text.strip():
                 issues.append(f"{lang}: missing translation for {key[:60]!r}")
+            elif mixed_word.search(text):
+                issues.append(f"{lang}: mixed Latin and Cyrillic letters for {key[:60]!r}")
             elif tokens(key) != tokens(text):
                 issues.append(f"{lang}: changed references, placeholders or numbers for {key[:60]!r}")
             elif re.search(r"@|://|[\x00-\x08\u202a-\u202e]|&\w+;|\b(\w+)(?:\s+\1){2}\b", text, re.I):
