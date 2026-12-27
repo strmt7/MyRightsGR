@@ -85,6 +85,11 @@ internal fun ConversationPage(
     val focus = LocalFocusManager.current
     val list = rememberLazyListState()
     var processing by remember { mutableStateOf(false) }
+    val eraseOnExit = LocalOptions.current.clearChat
+    fun closeConversation() {
+        chat.visible = false
+        if (eraseOnExit) chat.clear()
+    }
     val localModel = remember { PhoneModel.available(context) }
     var useModel by remember { mutableStateOf(false) }
     val language = LocalLanguage.current
@@ -149,14 +154,17 @@ internal fun ConversationPage(
             processing = true
             val history = chat.turns.filter { it.mine }.takeLast(3).map { it.text }
             scope.launch {
-                try { propose(PhoneModel.topic(context, history, sectors)) }
+                try {
+                    val topic = PhoneModel.topic(context, history, sectors)
+                    if (chat.visible) propose(topic)
+                }
                 finally { processing = false }
             }
         } else propose(null)
     }
 
     val title = stringResource(R.string.ask)
-    PageDialog(title, greek, { chat.visible = false }) {
+    PageDialog(title, greek, { closeConversation() }) {
         LaunchedEffect(chat.turns.size, chat.turns.lastOrNull(), chat.proposals, processing, question, chat.request) {
             if (chat.turns.isNotEmpty()) list.scrollToItem(chat.turns.size)
         }
@@ -237,7 +245,7 @@ internal fun ConversationPage(
                             route?.freshnessWarning?.let { Notice(if (greek) it else tr(it)) }
                             matches.first().warnings.filterNot { it == route?.freshnessWarning }.forEach { Notice(if (greek) it else tr(it)) }
                             Primary(if (greek) "Δείτε τον οδηγό" else tr("Open the guide")) {
-                                chat.visible = false
+                                closeConversation()
                                 openGuide(state)
                             }
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -256,7 +264,7 @@ internal fun ConversationPage(
                         }
                         ready -> Text(if (greek) "Με όσα ξέρουμε δεν μπορώ να προτείνω συγκεκριμένη διαδικασία." else tr("I don’t have enough to suggest a procedure for this situation."))
                     }
-                    if (!processing) TextButton({ chat.visible = false; directory() }) { Text(stringResource(R.string.directory_title)) }
+                    if (!processing) TextButton({ closeConversation(); directory() }) { Text(stringResource(R.string.directory_title)) }
                 }
             }
         }

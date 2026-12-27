@@ -45,7 +45,15 @@ def verify_revision(metadata: bytes, head: bytes) -> None:
     require(b" ".join(metadata.split()) == expected, "Bundle must identify only the current Git revision")
 
 
-def verify_manifest(document: bytes) -> None:
+PRIVACY_FLAGS = {
+    "firebase_crashlytics_collection_enabled": "false",
+    "firebase_data_collection_default_enabled": "false",
+    "firebase_sessions_enabled": "false",
+    "firebase_analytics_collection_deactivated": "true",
+}
+
+
+def verify_manifest(document: bytes, reporting: bool = False) -> None:
     root = ET.fromstring(document)
     application = root.find("application")
     sdk = root.find("uses-sdk")
@@ -56,6 +64,13 @@ def verify_manifest(document: bytes) -> None:
     require(sdk.get(ANDROID + "targetSdkVersion") == "37", "Target SDK changed")
     require(application.get(ANDROID + "allowBackup") == "false", "Backup must be explicitly disabled")
     require(application.get(ANDROID + "debuggable", "false") == "false", "Debuggable release")
+    for flag, value in PRIVACY_FLAGS.items():
+        values = [tag.get(ANDROID + "value") for tag in application.findall("meta-data")
+                  if tag.get(ANDROID + "name") == flag]
+        require(values == [value], "Missing or unsafe reporting default: " + flag)
+    for provider in application.iter("provider"):
+        require(provider.get(ANDROID + "name") != "com.google.firebase.provider.FirebaseInitProvider",
+                "Firebase cannot start before consent")
     for element in application.iter("meta-data"):
         require(element.get(ANDROID + "name") not in {"com.google.android.geo.API_KEY",
                                                      "com.google.android.maps.v2.API_KEY"},
@@ -64,14 +79,14 @@ def verify_manifest(document: bytes) -> None:
                    if feature.get(ANDROID + "name") == "android.hardware.microphone"]
     require(len(microphones) == 1 and microphones[0].get(ANDROID + "required") == "false",
             "Dictation must remain optional on devices without microphones")
+    expected = PERMISSIONS | ({INTERNET_PERMISSION} if reporting else set())
     permissions = set()
     for item in root:
         if item.tag.startswith("uses-permission"):
             name = item.get(ANDROID + "name")
-            require(name != INTERNET_PERMISSION, "Internet permission present")
-            require(name in PERMISSIONS, "Review unexpected permission")
+            require(name in expected, "Review unexpected permission")
             permissions.add(name)
-    require(permissions == PERMISSIONS, "Expected release permissions changed")
+    require(permissions == expected, "Expected release permissions changed")
 
 
 def verify_notices(bundle, records: dict, prefix: str = "base/assets/notices/") -> set[str]:
@@ -119,6 +134,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundletool", required=True, type=Path, help="Local verified bundletool JAR")
     parser.add_argument("--bundle", type=Path, default=APP / "build/outputs/bundle/release/app-release.aab")
+    parser.add_argument("--firebase", action="store_true", help="Expect the separately configured reporting build")
     parser.add_argument("--production", action="store_true", help="Require additional launch evidence")
     parser.add_argument("--upload-certificate-sha256", help="Expected Play upload certificate fingerprint")
     parser.add_argument("--catalog-public-key", type=Path, help="Independent Ed25519 public key (PEM)")
@@ -132,7 +148,7 @@ def main() -> None:
     target = "--bundle=" + str(args.bundle)
     subprocess.run(base + ["validate", target], check=True, stdout=subprocess.DEVNULL)
     manifest = subprocess.check_output(base + ["dump", "manifest", target, "--module=base"])
-    verify_manifest(manifest)
+    verify_manifest(manifest, reporting=args.firebase)
     with zipfile.ZipFile(args.bundle) as bundle:
         names = bundle.namelist()
         require(len(names) == len(set(names)), "Duplicate bundle entries")

@@ -25,7 +25,24 @@ Inputs are the six synthetic examples in [ModelDeviceTest](../apps/android/app/s
 
 The [debug adapter](../apps/android/app/src/debug/java/gr/myrights/app/ui/PhoneModel.kt) considers only 64-bit ARM or x86, checks Android memory pressure and the exact local file, serializes inference and permits one exact topic. It requires 7 GB total and 3 GB spare above the OS threshold for Gemma, or 2.3 GB and 950 MB spare for Qwen. These are experimental floors, not guarantees. Android low-RAM mode, absent weights, unsupported hardware or an unrecognized response leave the guided fallback available. No app download is attempted.
 
-For a repeat, use an isolated debug installation with an empty vault and synthetic data. Provision one verified file in the debug app's no-backup directory under the exact filename in the adapter. Use the Android Studio runner with the class above and instrumentation argument `syntheticModelTrial=true`. Inspect the six indexed `SyntheticTopics` entries. A successful test means the format checks ran. Read the match and abstention counts separately. Ordinary instrumentation never opts into that trial. Require blinded held-out Greek, English and Greeklish review, safe refusal tests, peak memory, battery, thermal, time-to-first-token and sustained latency on real 3–12 GB devices before enabling any model.
+## Comparing mobile topic suggestions
+
+In the debug test build, the previous six-prompt trial has been expanded to two sets of 96 synthetic messages. Each has 26 topic prompts and six unrelated questions in each writing system. The model receives one message per conversation. No user text, case material or telemetry was used. Run the normal instrumentation suite for the lightweight classifier. Use an isolated debug installation with an empty vault and one verified file in the debug app's no-backup directory for the optional native trial. In the Android Studio runner select `ModelDeviceTest` with `syntheticModelTrial=true`. Repeat with `secondSet=true`. Only aggregate counts go to `SyntheticTopics`. Read the scores separately from the format tests.
+
+The [classifier](../apps/android/app/src/debug/java/gr/myrights/app/ui/TopicClassifier.kt) fits 78 normalized prototypes to 234 authored phrases, with inverse topic frequency weights for [character n-grams](https://scikit-learn.org/stable/modules/feature_extraction.html). It uses no external ML package. Only training data determines the weights. The initial prototype comparison on the development set produced 61 correct, 13 abstentions and four wrong suggestions. Including three-letter words and requiring a wider lead over the second topic changed this to 53 correct, 25 abstentions and no wrong suggestions on the same set. The thresholds were frozen before the second set. Both sets were written for this project, without independent review.
+
+| Second set, API 36 x86-64 | Correct of 26 | Abstained | Wrong topic | False matches among 6 unrelated |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3-0.6B, Greek | 2 | 21 | 3 | 0 |
+| Qwen3-0.6B, Greeklish | 0 | 26 | 0 | 0 |
+| Qwen3-0.6B, English | 7 | 10 | 9 | 1 |
+| Trained classifier, Greek | 11 | 15 | 0 | 0 |
+| Trained classifier, Greeklish | 15 | 11 | 0 | 0 |
+| Trained classifier, English | 12 | 12 | 2 | 0 |
+
+Qwen's first set had 10 correct, 56 abstentions, 12 wrong topics and no unrelated hits. Its two 96-message batches took 37.313 and 33.532 seconds using one CPU thread and one verified engine per set, with a new conversation for each prompt. This is a label test on an emulator. It cannot establish real-device latency, transcription quality, legal accuracy or conversational intelligence. Qwen weights were unchanged. Qwen and Gemma are only available to the isolated benchmark. The opt-in debug chat now uses the smaller classifier when guided lookup yields nothing, with emergency handling first and confirmation required. It never writes facts or decides legal outcomes. Release builds exclude the training data, models and native inference runtime.
+
+Require independent Greek, English and Greeklish review, safe refusal tests, peak memory, battery, thermal, time-to-first-token and sustained latency on real 3–12 GB devices before enabling any model for distribution.
 
 ## Speech is a separate decision
 

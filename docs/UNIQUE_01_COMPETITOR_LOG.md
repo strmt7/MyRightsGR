@@ -39,5 +39,5 @@ A supplementary search for complaint handling found [EP1012766A4](https://patent
 2. Deterministic 3-valued Rights Graph (`TRUE`/`FALSE`/`UNKNOWN`) with escalation & conflict edges
 3. Source citations per claim + explicit unverified-deadline abstention
 4. Local AES-256-GCM Evidence Vault + copy-safe redaction
-5. Zero mandatory backend / zero cloud AI / zero telemetry / no `INTERNET` permission
+5. Offline preview without a mandatory backend or cloud AI. Optional reporting builds follow the [consent policy](PRIVACY_AND_STORE_REVIEW.md).
 6. Consent-hash-bound submission handoff state machine (`HANDOFF` ≠ `CONFIRMED`)

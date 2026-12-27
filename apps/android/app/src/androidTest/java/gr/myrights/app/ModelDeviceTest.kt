@@ -25,21 +25,72 @@ class ModelDeviceTest {
         if (InstrumentationRegistry.getArguments().getString("syntheticModelTrial") != "true") return
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         check(context.packageName.endsWith(".debug"))
-        check(PhoneModel.available(context)) { "No eligible local model" }
-        val examples = listOf(
-            "Δεν μου έφεραν το δέμα" to "courier",
-            "exasa ti valitsa mou stin ptisi" to "flight",
-            "My employer has withheld my wages" to "labour",
-            "Η τράπεζα με χρέωσε δύο φορές" to "banking",
-            "mou ekopsan to revma" to "energy",
-            "The ferry was cancelled" to "ferry"
-        )
-        for ((i, example) in examples.withIndex()) {
-            val start = android.os.SystemClock.elapsedRealtime()
-            val key = runBlocking { PhoneModel.topic(context, listOf(example.first), sectors) }
-            val elapsed = android.os.SystemClock.elapsedRealtime() - start
-            assertTrue(key == null || sectors.any { it.key == key })
-            android.util.Log.i("SyntheticTopics", "sample=$i key=$key match=${key == example.second} ms=$elapsed")
+        check(PhoneModel.weightsAvailable(context)) { "No eligible local model" }
+        val holdout = InstrumentationRegistry.getArguments().getString("secondSet") == "true"
+        val examples = evaluation(holdout)
+        val started = android.os.SystemClock.elapsedRealtime()
+        val results = runBlocking {
+            checkNotNull(PhoneModel.classify(context, examples.map { it.text }, sectors))
+        }
+        val elapsed = android.os.SystemClock.elapsedRealtime() - started
+        score(if (holdout) "weights-holdout" else "weights", examples, results)
+        android.util.Log.i("SyntheticTopics", "batchMs=$elapsed")
+    }
+
+    @Test fun supervisedModelUsesSeparateExamplesAndKeepsEmergencyRoutingIndependent() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val rows = context.assets.open("topic-training.txt").bufferedReader().use { it.readLines() }
+        val phrases = rows.flatMap { it.split('|').drop(1) }.map { gr.myrights.retrieval.GreekTextNormalizer.normalize(it) }
+        assertEquals(phrases.size, phrases.distinct().size)
+        assertEquals(sectors.map { it.key }.sorted(), rows.map { it.substringBefore('|') }.sorted())
+        val examples = evaluation()
+        assertTrue(examples.none { gr.myrights.retrieval.GreekTextNormalizer.normalize(it.text) in phrases })
+        val results = runBlocking {
+            for (message in listOf("", "κινδυνεύω τώρα στο τρένο", "fire emergency at the hospital", "valitsa ".repeat(80))) {
+                assertNull(PhoneModel.topic(context, listOf(message), sectors))
+            }
+            examples.map { PhoneModel.topic(context, listOf(it.text), sectors) }
+        }
+        score("trained", examples, results)
+        assertTrue(examples.zip(results).none { it.first.expected == null && it.second != null })
+        val other = evaluation(holdout = true)
+        val seen = (phrases + examples.map { gr.myrights.retrieval.GreekTextNormalizer.normalize(it.text) }).toSet()
+        assertTrue(other.none { gr.myrights.retrieval.GreekTextNormalizer.normalize(it.text) in seen })
+        val second = runBlocking { other.map { PhoneModel.topic(context, listOf(it.text), sectors) } }
+        score("holdout", other, second)
+    }
+
+    private data class Example(val expected: String?, val language: String, val text: String)
+
+    private fun evaluation(holdout: Boolean = false): List<Example> {
+        val assets = InstrumentationRegistry.getInstrumentation().context.assets
+        return assets.open(if (holdout) "topic-holdout.txt" else "topic-evaluation.txt").bufferedReader().useLines { lines ->
+            lines.flatMap { row ->
+                val fields = row.split('|')
+                require(fields.size == 4)
+                val label = fields.first().takeUnless { it == "-" }
+                listOf("el", "greeklish", "en").mapIndexed { i, lang -> Example(label, lang, fields[i + 1]) }
+            }.toList()
+        }
+    }
+
+    private fun score(name: String, examples: List<Example>, results: List<String?>) {
+        assertEquals(examples.size, results.size)
+        val valid = sectors.map { it.key }.toSet()
+        assertTrue(results.all { it == null || it in valid })
+        examples.zip(results).groupBy { it.first.language }.forEach { (lang, rows) ->
+            val known = rows.filter { it.first.expected != null }
+            assertEquals(valid, known.map { it.first.expected }.toSet())
+            val correct = known.count { it.first.expected == it.second }
+            val missed = known.count { it.second == null }
+            val wrong = known.size - correct - missed
+            val falseAlarms = rows.count { it.first.expected == null && it.second != null }
+            if (name == "trained") {
+                assertTrue("Correct topic coverage slipped", correct >= 14)
+                assertTrue("Too many wrong suggestions", wrong == 0)
+            }
+            android.util.Log.i("SyntheticTopics",
+                "$name $lang correct=$correct abstained=$missed wrong=$wrong unrelatedHits=$falseAlarms")
         }
     }
 }

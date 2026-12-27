@@ -1,0 +1,21 @@
+<resources>
+    <string name="menu_home">Почетни екран</string>
+    <string name="menu_guides">Водичи и предмети</string>
+    <string name="menu_privacy">Приватност и дијагностика</string>
+    <string name="menu_storage">Резервне копије и брисање</string>
+    <string name="menu_about">О апликацији</string>
+    <string name="menu_support">Пријава проблема</string>
+    <string name="voice_control">Прикажи микрофон у претрази и разговору</string>
+    <string name="clear_exit">Обриши разговор кад га затворим</string>
+    <string name="crash_title">Извештаји о грешкама</string>
+    <string name="crash_body">Ако пристанете, апликација се одмах повезује са Google Firebase сервисом ради подешавања и идентификатора инсталације. Ако се апликација изненада затвори или престане да реагује, при следећем покретању Crashlytics може да добије податке о грешци, апликацији и уређају. То нам помаже да отклонимо проблем. Не прилажемо предмете, разговоре ни звучне записе. Поруке о грешкама могу да садрже личне податке.</string>
+    <string name="crash_period">Google почиње да брише извештаје и повезане идентификаторе после 90 дана. Слање је добровољно. Можете га прекинути у подешавањима. То не повлачи извештаје који су већ послати или чекају слање.</string>
+    <string name="crash_allow">Дозвољавам слање</string>
+    <string name="crash_decline">Не шаљи</string>
+    <string name="crash_stop">Прекини слање</string>
+    <string name="crash_offline">Ова верзија не шаље извештаје Google-у преко услуге Firebase.</string>
+    <string name="crash_active">Дозволили сте слање извештаја.</string>
+    <string name="crash_inactive">Слање је искључено.</string>
+    <string name="crash_error">Промена није довршена. Проверите избор када поново отворите апликацију.</string>
+    <string name="crash_learn">Како се користе моји подаци?</string>
+</resources>

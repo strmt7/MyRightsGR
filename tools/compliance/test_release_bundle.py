@@ -23,13 +23,32 @@ def manifest(permissions):
     root = ET.Element("manifest", package="gr.myrights.app")
     ET.SubElement(root, "uses-feature", {key + "name": "android.hardware.microphone", key + "required": "false"})
     ET.SubElement(root, "uses-sdk", {key + "minSdkVersion": "26", key + "targetSdkVersion": "37"})
-    ET.SubElement(root, "application", {key + "allowBackup": "false"})
+    app = ET.SubElement(root, "application", {key + "allowBackup": "false"})
+    for flag, value in check.PRIVACY_FLAGS.items():
+        ET.SubElement(app, "meta-data", {key + "name": flag, key + "value": value})
     for permission in permissions:
         ET.SubElement(root, "uses-permission", {key + "name": permission})
     return root
 
 
 class ReleaseBundleTest(unittest.TestCase):
+    def test_reporting_requires_explicit_build_and_no_automatic_initialization(self):
+        permissions = check.PERMISSIONS | {check.INTERNET_PERMISSION}
+        check.verify_manifest(ET.tostring(manifest(permissions)), reporting=True)
+        with self.assertRaises(SystemExit):
+            check.verify_manifest(ET.tostring(manifest(check.PERMISSIONS)), reporting=True)
+        for flag, value in check.PRIVACY_FLAGS.items():
+            root = manifest(permissions)
+            entry = next(item for item in root.iter("meta-data") if item.get(check.ANDROID + "name") == flag)
+            entry.set(check.ANDROID + "value", "false" if value == "true" else "true")
+            with self.assertRaises(SystemExit):
+                check.verify_manifest(ET.tostring(root), reporting=True)
+        root = manifest(permissions)
+        ET.SubElement(root.find("application"), "provider",
+                      {check.ANDROID + "name": "com.google.firebase.provider.FirebaseInitProvider"})
+        with self.assertRaises(SystemExit):
+            check.verify_manifest(ET.tostring(root), reporting=True)
+
     def test_play_crash_mapping(self):
         def check_map(data):
             with zipfile.ZipFile(io.BytesIO(), "w") as archive:

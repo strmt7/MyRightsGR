@@ -1,0 +1,21 @@
+<resources>
+    <string name="menu_home">Ana ekran</string>
+    <string name="menu_guides">Rehberler ve dosyalar</string>
+    <string name="menu_privacy">Gizlilik ve tanılama</string>
+    <string name="menu_storage">Yedekleme ve silme</string>
+    <string name="menu_about">Uygulama hakkında</string>
+    <string name="menu_support">Sorun bildirme</string>
+    <string name="voice_control">Arama ve sohbette mikrofonu göster</string>
+    <string name="clear_exit">Sohbeti kapattığımda sil</string>
+    <string name="crash_title">Kilitlenme raporları</string>
+    <string name="crash_body">İzin verirseniz uygulama, ayarları ve kurulum kimliklerini almak için hemen Google Firebase ile bağlantı kurar. Uygulama çöker veya donarsa bir sonraki açılışta Crashlytics hatayla, uygulamayla ve cihazla ilgili bilgileri alabilir. Bu bilgiler sorunu gidermemize yardımcı olur. Dosyalarınızı, sohbetlerinizi veya ses kayıtlarınızı eklemeyiz. Hata iletileri kişisel bilgiler içerebilir.</string>
+    <string name="crash_period">Google raporları ve ilgili tanımlayıcıları 90 gün sonra silmeye başlar. Paylaşım isteğe bağlıdır. Ayarlar’dan durdurabilirsiniz. Gönderilen veya gönderim sırasına alınan raporlar geri çekilemez.</string>
+    <string name="crash_allow">Rapor gönderimine izin ver</string>
+    <string name="crash_decline">Gönderme</string>
+    <string name="crash_stop">Paylaşımı durdur</string>
+    <string name="crash_offline">Bu sürüm Firebase üzerinden Google’a rapor göndermez.</string>
+    <string name="crash_active">Rapor gönderimine izin verdiniz.</string>
+    <string name="crash_inactive">Rapor gönderimi kapalı.</string>
+    <string name="crash_error">Değişiklik tamamlanamadı. Uygulamayı yeniden açtığınızda seçiminizi kontrol edin.</string>
+    <string name="crash_learn">Verilerim nasıl kullanılıyor?</string>
+</resources>

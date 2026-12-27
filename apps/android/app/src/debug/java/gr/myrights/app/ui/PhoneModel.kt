@@ -41,7 +41,11 @@ internal object PhoneModel {
             .filter { File(context.noBackupFilesDir, it.fileName).length() == it.size }
     }
 
-    fun available(context: Context) = choices(context).isNotEmpty()
+    fun weightsAvailable(context: Context) = choices(context).isNotEmpty()
+
+    // The small supervised model needs no native runtime or downloaded weights.
+    fun available(context: Context) = true
+    private var trained: TopicClassifier? = null
 
     private suspend fun verify(model: File, expected: String): Boolean {
         val hash = MessageDigest.getInstance("SHA-256")
@@ -58,7 +62,20 @@ internal object PhoneModel {
     }
 
     suspend fun topic(context: Context, history: List<String>, topics: List<Sector>): String? =
+        withContext(Dispatchers.Default) {
+            val text = history.lastOrNull() ?: return@withContext null
+            lock.withLock {
+                val model = trained ?: context.assets.open("topic-training.txt").bufferedReader().use {
+                    TopicClassifier.train(it.readLines())
+                }.also { trained = it }
+                model.suggest(text)?.takeIf { key -> topics.any { it.key == key } }
+            }
+        }
+
+    // A single verified engine for a bounded synthetic suite. Each sample has an empty context.
+    internal suspend fun classify(context: Context, messages: List<String>, topics: List<Sector>): List<String?>? =
         withContext(Dispatchers.IO) {
+            require(messages.size in 1..128)
             lock.withLock {
                 try {
                     val tier = choices(context).firstOrNull {
@@ -67,21 +84,23 @@ internal object PhoneModel {
                     if (tier !in choices(context)) return@withLock null
                     val model = File(context.noBackupFilesDir, tier.fileName)
                     currentCoroutineContext().ensureActive()
-                    val message = history.lastOrNull()?.trim()?.takeIf { it.isNotEmpty() } ?: return@withLock null
-                    val classes = topics.joinToString(", ") { it.en }
-                    val prompt = "Choose one category for this customer message. " +
-                        "Output the category alone. If unclear, answer unknown.\nCategories: $classes\n" +
-                        "Customer: ${message.take(500)}\nCategory:"
                     Engine(EngineConfig(modelPath = model.absolutePath, backend = Backend.CPU(threadCount = if (tier == Model.Qwen) 1 else 2),
                         cacheDir = context.cacheDir.absolutePath, maxNumTokens = 2048)).use { engine ->
                         engine.initialize()
-                        currentCoroutineContext().ensureActive()
-                        engine.createConversation(ConversationConfig(maxOutputToken = 25,
-                            samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.1, seed = 0),
-                            extraContext = mapOf("enable_thinking" to false), thinkingConfig = ThinkingConfig(enableThinking = false))).use { conversation ->
-                            val key = conversation.sendMessage(prompt).contents.toString()
-                                .substringAfter("</think>").trim().removePrefix("Category:").trim().removeSuffix(".")
-                            topics.singleOrNull { it.key == key || it.en.equals(key, ignoreCase = true) }?.key
+                        messages.map { sample ->
+                            currentCoroutineContext().ensureActive()
+                            val message = sample.trim().ifEmpty { return@map null }
+                            val classes = topics.joinToString(", ") { it.en }
+                            val prompt = "Choose one category for this customer message. " +
+                                "Output the category alone. If unclear, answer unknown.\nCategories: $classes\n" +
+                                "Customer: ${message.take(500)}\nCategory:"
+                            engine.createConversation(ConversationConfig(maxOutputToken = 25,
+                                samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.1, seed = 0),
+                                extraContext = mapOf("enable_thinking" to false), thinkingConfig = ThinkingConfig(enableThinking = false))).use { conversation ->
+                                val key = conversation.sendMessage(prompt).contents.toString()
+                                    .substringAfter("</think>").trim().removePrefix("Category:").trim().removeSuffix(".")
+                                topics.singleOrNull { it.key == key || it.en.equals(key, ignoreCase = true) }?.key
+                            }
                         }
                     }
                 } catch (cancelled: CancellationException) {

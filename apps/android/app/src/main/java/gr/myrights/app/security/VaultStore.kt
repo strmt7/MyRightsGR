@@ -283,6 +283,10 @@ class VaultStore(private val context: Context) {
     internal fun screenshotProtection() = prefs.getBoolean("block_screenshots", true)
     internal fun setScreenshotProtection(enabled: Boolean) = prefs.edit { putBoolean("block_screenshots", enabled) }
 
+    internal fun crashChoice() = prefs.getString("crash_choice", null)
+    @Suppress("UseKtx")
+    internal fun saveCrashChoice(value: String?) = prefs.edit().putString("crash_choice", value).commit()
+
     internal fun reportOptions() = prefs.getString("report_options_v1", null)
     internal fun setReportOptions(value: String) = prefs.edit { putString("report_options_v1", value) }
     internal fun displayOptions() = prefs.getString("display", null)

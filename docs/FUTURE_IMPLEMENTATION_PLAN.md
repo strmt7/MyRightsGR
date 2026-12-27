@@ -8,7 +8,7 @@ Choose research and navigation methods as needed. Optional helpers never gate a 
 
 1. **Workspace & Git:** Work locally in the repo root and commit frequently **directly to `main`** (owner-approved; **do not create extra branches** unless asked). Use **only the official `gh` CLI connector** with the authenticated owner’s GitHub noreply identity.
 2. **Zero Personal Data Leaks:** Run `python tools/compliance/check_all.py` **before every commit**. Never commit real names, personal emails, usernames, local paths, AFM/AMKA, keystores, signing keys, or tokens. Keep placeholders (`[LEGAL_ENTITY_OR_OWNER_NAME]`, `[LEGAL_CONTACT_EMAIL]`, etc.) until the owner supplies approved public business details.
-3. **Zero Mandatory Cost & Zero Backend:** No servers, no paid/freemium APIs, no analytics/telemetry, no cloud inference, no `services/api/`. Keep `tools:node="remove"` on `android.permission.INTERNET` in [AndroidManifest.xml](../apps/android/app/src/main/AndroidManifest.xml).
+3. **Costs and privacy** Keep the app serverless. No paid services, app accounts, analytics or cloud inference. Keep the standard preview offline. Follow the [diagnostics boundary](../AGENTS.md) for Android vitals and optional Crashlytics.
 4. **100% Proprietary Commercial Licensing:** No GPL/AGPL/LGPL/MPL/SSPL/BSL/NC/research-only runtime dependencies and no verbatim CC-BY-SA text copied from Mitos or elsewhere.
 5. **No Self-Approved Legal Rules:** AI agents **never** change `review_status` from `"draft_needs_legal_review"` to `"reviewed"` without documented sign-off by a qualified Greek lawyer.
 6. **Truthful Verification:** Never claim a build, test, or device check passed unless it actually ran and exited 0.

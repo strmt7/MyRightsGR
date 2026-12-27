@@ -55,7 +55,7 @@ Google’s [acknowledgement window](https://developer.android.com/google/play/bi
 
 Run `gradlew :apps:android:app:testDebugUnitTest --tests gr.myrights.app.billing.BillingPolicyTest` for local policy checks. Complete the following [Play tests](https://developer.android.com/google/play/billing/test) separately with a license tester and a build matching the Play Console package. The ordinary debug package adds `.debug`.
 
-1. On a physical device, verify Play Store IPC without the app declaring `INTERNET`. Confirm the localized price, successful checkout and acknowledgement in Play. Repeat after reinstall and manual restore.
+1. On a physical device, verify Play Store IPC in the offline build without Internet permission. Repeat on the reporting variant if distributed. Confirm the localized price, successful checkout and acknowledgement in Play. Repeat after reinstall and manual restore.
 2. Exercise cancellation, immediate launch failure, repeated taps, unavailable products, changed pricing and an already-owned response. Check that the app never initiates a second payment on its own.
 3. Use slow test cards for both approval and decline. Background or stop the app before the result, then return and confirm the correct access and acknowledgement state.
 4. Simulate service loss and failed acknowledgement, reconnect, then check recovery. Revoke a test purchase, refresh the inventory and verify that access ends without deleting cases.

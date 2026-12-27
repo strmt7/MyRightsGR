@@ -15,6 +15,17 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import org.junit.Rule
 import androidx.core.content.ContextCompat
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
+import gr.myrights.app.diagnostics.CrashConsent
+import gr.myrights.app.diagnostics.CrashQueue
+import gr.myrights.app.diagnostics.Sharing
+import gr.myrights.app.ui.CrashPrompt
+import gr.myrights.app.ui.CrashControls
+import gr.myrights.app.ui.theme.MyRightsTheme
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -145,6 +156,7 @@ class SettingsJourneyTest {
                 }
             }
             enterSettings()
+            tapSetting("Αναφορές προβλημάτων")
             tapSetting("Στοιχεία αναφοράς")
             tapSetting(ContextCompat.getString(app, R.string.report_count))
             tapSetting("Στοιχεία οθόνης, γλώσσα και έκδοση Android")
@@ -187,18 +199,25 @@ class SettingsJourneyTest {
             verify(next)
             expected = next
         }
+        tapSetting("Εμφάνιση")
         press("Φωτεινό", expected.copy(theme = 1))
         press("Σκούρο", expected.copy(theme = 2))
         press("Αιγαίο", expected.copy(palette = 1))
         press("Δαμασκηνί", expected.copy(palette = 2))
         press("Μεγαλύτερα γράμματα", expected.copy(large = true))
         press("Λιγότερη κίνηση", expected.copy(reduceMotion = true))
+        device.pressBack()
+        compose.waitForIdle()
+        tapSetting("Αρχική οθόνη")
         press("Θέματα σε λίστα", expected.copy(list = true))
         press("Εικονίδια στα θέματα", expected.copy(icons = false))
         press("Παράδειγμα αναζήτησης", expected.copy(examples = false))
         press("Πεδίο αναζήτησης", expected.copy(showSearch = false))
         assertTrue(device.wait(Until.gone(By.text("Παράδειγμα αναζήτησης")), 5000))
         press("Συζήτηση", expected.copy(showChat = false))
+        device.pressBack()
+        compose.waitForIdle()
+        tapSetting("Οδηγοί και φάκελοι")
         press("Ανοιχτές λίστες εγγράφων και πηγών", expected.copy(details = true))
         press("Φορείς με αλφαβητική σειρά", expected.copy(alphabetical = true))
         press("Πρώτα οι πρόσφατες αλλαγές", expected.copy(newest = false))
@@ -212,22 +231,114 @@ class SettingsJourneyTest {
         verify(expected)
         device.pressBack()
         compose.waitForIdle()
+        device.pressBack()
+        compose.waitForIdle()
         assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 8000))
         assertFalse(device.hasObject(By.text("Συζήτηση")))
         assertFalse(device.hasObject(By.text("Χωρίς ονόματα ή τηλέφωνα")))
         enterSettings()
+        tapSetting("Εμφάνιση")
         tapSetting("Αρχικές ρυθμίσεις εμφάνισης")
         tap("Επαναφορά")
         verify(DisplayOptions())
+        device.pressBack()
+        compose.waitForIdle()
         device.pressBack()
         compose.waitForIdle()
         assertTrue(device.wait(Until.hasObject(By.text("Συζήτηση")), 8000))
         assertTrue(device.hasObject(By.text("Χωρίς ονόματα ή τηλέφωνα")))
     }
 
+    @Test fun privacyChoicesSurviveRecreationAndDisplayReset() = fixture { scenario ->
+        enterSettings()
+        tapSetting("Απόρρητο και διαγνωστικά")
+        tapSetting(ContextCompat.getString(app, R.string.voice_control))
+        tapSetting(ContextCompat.getString(app, R.string.clear_exit))
+        val choices = DisplayOptions(voice = false, clearChat = true)
+        verify(choices)
+        assertEquals(gr.myrights.app.diagnostics.Sharing.Unavailable, app.crashConsent.choice)
+        compose.onNodeWithText(ContextCompat.getString(app, R.string.crash_offline)).performScrollTo().assertIsDisplayed()
+        scenario.recreate()
+        compose.waitForIdle()
+        verify(choices)
+        device.pressBack()
+        compose.waitForIdle()
+        tapSetting("Εμφάνιση")
+        tapSetting("Αρχικές ρυθμίσεις εμφάνισης")
+        tap("Επαναφορά")
+        verify(choices)
+        device.pressBack()
+        compose.waitForIdle()
+        tapSetting("Αντίγραφα και διαγραφή")
+        compose.onNodeWithText("Διαγραφή δεδομένων από τη συσκευή").performScrollTo().assertIsDisplayed()
+        assertTrue(com.google.firebase.FirebaseApp.getApps(app).isEmpty())
+    }
+
+    @Test fun offlineFixtureExercisesConsentRefusalGrantAndWithdrawal() = fixture { scenario ->
+        var saved: String? = null
+        var opened = 0
+        var discarded = 0
+        val consent = CrashConsent("trial", null, { saved = it; true }) {
+            opened++
+            object : CrashQueue {
+                override fun pending(ready: (Boolean?) -> Unit) = ready(false)
+                override fun send() = error("No report may be sent")
+                override fun discard() { discarded++ }
+            }
+        }
+        val ask = androidx.compose.runtime.mutableStateOf(true)
+        scenario.onActivity { activity ->
+            activity.setContent {
+                MyRightsTheme {
+                    if (ask.value) CrashPrompt(consent, true) { ask.value = false }
+                    else Column(Modifier.verticalScroll(rememberScrollState())) { CrashControls(consent) }
+                }
+            }
+        }
+        compose.waitForIdle()
+        tapSetting(ContextCompat.getString(app, R.string.crash_learn))
+        compose.onNodeWithText("Τι μένει στο κινητό σας").assertIsDisplayed()
+        device.pressBack()
+        compose.waitForIdle()
+        assertNull(saved)
+        tapSetting(ContextCompat.getString(app, R.string.crash_decline))
+        assertEquals(Sharing.Declined, consent.choice)
+        assertEquals(0, opened)
+        tapSetting(ContextCompat.getString(app, R.string.crash_allow))
+        assertEquals(Sharing.Allowed, consent.choice)
+        assertEquals(1, opened)
+        tapSetting(ContextCompat.getString(app, R.string.crash_stop))
+        assertEquals("trial:declined", saved)
+        assertEquals(1, discarded)
+        assertTrue(com.google.firebase.FirebaseApp.getApps(app).isEmpty())
+    }
+
+    @Test fun hidingVoiceAndClearingOnExitActuallyChangeConversationBehaviour() = fixture { scenario ->
+        instrumentation.runOnMainSync { app.changeDisplay(DisplayOptions(voice = false, clearChat = true)) }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Φωνητική εισαγωγή").assertDoesNotExist()
+        compose.onNodeWithText("Συζήτηση").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Φωνητική εισαγωγή").assertDoesNotExist()
+        scenario.onActivity {
+            val chat = ViewModelProvider(it)[Session::class.java].intake.chat
+            assertTrue(chat.visible)
+            chat.draft = "δοκιμή"
+            chat.add("παράδειγμα", mine = true)
+        }
+        device.pressBack()
+        compose.waitForIdle()
+        scenario.onActivity {
+            val chat = ViewModelProvider(it)[Session::class.java].intake.chat
+            assertFalse(chat.visible)
+            assertTrue(chat.draft.isEmpty() && chat.turns.isEmpty())
+        }
+    }
+
     @Test fun reorderAndHideTopicsWithoutLosingAccess() = fixture { scenario ->
         enterSettings()
         assertTrue(device.wait(Until.hasObject(By.text("Εμφάνιση")), 8000))
+        tapSetting("Αρχική οθόνη")
         tapSetting("Επιλογή και σειρά θεμάτων")
         val move = By.desc("Πιο πάνω · Δέματα")
         assertTrue(device.wait(Until.hasObject(By.text("Αρχική σειρά και επιλογή")), 6000))
@@ -239,6 +350,8 @@ class SettingsJourneyTest {
         tap("Αγορές")
         val hidden = moved.copy(shortcuts = moved.shortcuts - "consumer")
         verify(hidden)
+        device.pressBack()
+        compose.waitForIdle()
         device.pressBack()
         compose.waitForIdle()
         assertTrue(device.wait(Until.hasObject(By.text("Ρυθμίσεις")), 8000))
@@ -256,6 +369,7 @@ class SettingsJourneyTest {
 
     @Test fun privacyIsAvailableOfflineWithoutOpeningPlayOrSendingAReport() = fixture { scenario ->
         enterSettings()
+        tapSetting("Απόρρητο και διαγνωστικά")
         tapSetting("Πολιτική απορρήτου")
         compose.onNodeWithText("Τι μένει στο κινητό σας").assertIsDisplayed()
         scenario.recreate()
@@ -279,6 +393,7 @@ class SettingsJourneyTest {
             assertEquals(file, gr.myrights.app.security.VaultStore.sha256Hex(bytes) + ".txt")
         }
         enterSettings()
+        tapSetting("Σχετικά με την εφαρμογή")
         tapSetting("Άδειες λογισμικού")
         compose.onNodeWithText(label).assertIsDisplayed().performClick()
         fun checkOpenDocument() {
@@ -304,6 +419,7 @@ class SettingsJourneyTest {
 
     @Test fun reportDraftSurvivesRotationAndDiscardRequiresConfirmation() = fixture { scenario ->
         enterSettings()
+        tapSetting("Αναφορές προβλημάτων")
         tap("Αναφορά προβλήματος")
         assertTrue(device.wait(Until.hasObject(By.text("Πού είναι το πρόβλημα;")), 8000))
         tap("Γλώσσα")
@@ -340,6 +456,8 @@ class SettingsJourneyTest {
         device.pressBack()
         compose.waitForIdle()
         tap("Κλείσιμο")
+        device.pressBack()
+        compose.waitForIdle()
         assertTrue(device.wait(Until.hasObject(By.text("Ρυθμίσεις")), 8000))
         scenario.onActivity {
             val state = ViewModelProvider(it)[ProblemDraft::class.java]

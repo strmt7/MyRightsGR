@@ -1,0 +1,21 @@
+<resources>
+    <string name="menu_home">Ekrani kryesor</string>
+    <string name="menu_guides">Udhëzuesit dhe dosjet</string>
+    <string name="menu_privacy">Privatësia dhe diagnostikimi</string>
+    <string name="menu_storage">Kopjet rezervë dhe fshirja</string>
+    <string name="menu_about">Rreth aplikacionit</string>
+    <string name="menu_support">Raportimi i problemeve</string>
+    <string name="voice_control">Shfaq mikrofonin te kërkimi dhe biseda</string>
+    <string name="clear_exit">Fshije bisedën kur ta mbyll</string>
+    <string name="crash_title">Raportet e gabimeve</string>
+    <string name="crash_body">Nëse pranoni, aplikacioni lidhet menjëherë me Firebase të Google për cilësimet dhe identifikuesit e instalimit. Nëse aplikacioni mbyllet papritur ose ngec, herën tjetër që e hapni, Crashlytics mund të marrë hollësi për gabimin, aplikacionin dhe pajisjen. Këto na ndihmojnë ta zgjidhim problemin. Nuk bashkëngjitim dosje, biseda apo regjistrime zanore. Mesazhet e gabimit mund të përmbajnë të dhëna personale.</string>
+    <string name="crash_period">Google fillon t’i fshijë raportet dhe identifikuesit përkatës pas 90 ditësh. Dërgimi është me dëshirë. Mund ta ndaloni te cilësimet. Raportet e dërguara ose që presin të dërgohen nuk mund të tërhiqen.</string>
+    <string name="crash_allow">Lejoj dërgimin</string>
+    <string name="crash_decline">Mos dërgo</string>
+    <string name="crash_stop">Ndalo dërgimin</string>
+    <string name="crash_offline">Ky version nuk dërgon raporte te Google përmes Firebase.</string>
+    <string name="crash_active">Keni lejuar dërgimin e raporteve.</string>
+    <string name="crash_inactive">Dërgimi është çaktivizuar.</string>
+    <string name="crash_error">Ndryshimi nuk u krye. Kontrolloni zgjedhjen kur ta hapni sërish aplikacionin.</string>
+    <string name="crash_learn">Si përdoren të dhënat e mia?</string>
+</resources>

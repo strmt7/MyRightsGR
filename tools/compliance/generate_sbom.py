@@ -34,9 +34,11 @@ def generate():
         record = metadata[coord]
         group, artifact, ver = coord.split(":")
         lic = record["declared"]
-        if lic not in ("Apache-2.0", SDK) or not re.fullmatch("[a-f0-9]{64}", record["pom_sha256"]):
+        if lic not in ("Apache-2.0", "BSD-3-Clause", SDK) or not re.fullmatch("[a-f0-9]{64}", record["pom_sha256"]):
             raise SystemExit(f"Review license evidence for {coord}")
         notices.append(f"{coord}  {lic}")
+        if lic == "BSD-3-Clause":
+            notices.append("Protocol Buffers. Copyright 2008 Google Inc. All rights reserved. BSD terms in the component licence.")
         packages.append({
             "SPDXID": "SPDXRef-Module-" + sha(coord.encode())[:16],
             "name": f"{group}:{artifact}", "versionInfo": ver, "filesAnalyzed": False,

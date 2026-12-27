@@ -12,11 +12,12 @@ The offline catalog contains 61 draft procedures, 47 references, 42 directory en
 
 - Kotlin and Compose for Android 8 and later. No mandatory backend, account, cloud inference, ads or telemetry. External sites and the phone dialer open only through user actions.
 - Dictate a draft on supported Android 12+ devices, check it and add it to your message. Typing remains available. The [model trials](docs/MOBILE_MODEL_REVIEW.md) are separate from dictation.
-- Choose [report details](docs/PRIVACY_AND_STORE_REVIEW.md) on the welcome screen or in Settings. Preview the text and decide where to save it.
+- Control the microphone button and automatic clearing of chats under Settings → Privacy and diagnostics. Resetting appearance leaves both choices intact.
 - Local three-valued rules, Greek and Greeklish search, evidence checklists and source references. An unreviewed route cannot activate generated legal claims, submission handoff or verified reminders.
 - Search active or closed cases by label or procedure. Save a private preparation checklist. A tick records personal progress and never attaches or certifies evidence. Labels and ticks stay out of PDF and ZIP exports.
 - Use Settings to reorder or hide home topics, adjust colours, type and motion, or change screenshot protection. Hidden topics remain available under All topics.
-- Report a problem from Settings. Check the preview and save a text file where you choose. Diagnostics are optional. No report is sent automatically.
+- Open Settings → Problem reports to choose details, check a preview and save a text file. Nothing sends that file on your behalf.
+- [Crash diagnostics](docs/PRIVACY_AND_STORE_REVIEW.md) are separate. Android vitals follows the Android setting. The standard preview has no direct Internet permission. A separately configured release can offer Firebase Crashlytics with opt-in and withdrawal.
 - Encrypted local cases and optional password-protected backup. Device loss without a portable backup can mean permanent data loss. Review the draft before exporting a PDF or ZIP. The ZIP starts with no images selected. Only explicitly chosen redacted copies can be included. Both formats leave the encrypted vault without encryption.
 - Two active cases in the free tier. The optional one-time Pro product covers unlimited cases, evidence, redacted copies, timeline editing, PDF and ZIP export and portable backup. Availability and price come from Google Play. Purchase and restoration still need live store testing.
 - Proprietary software. See [LICENSE](LICENSE), [licensing](licenses/LICENSING.md) and [third-party notices](licenses/THIRD_PARTY_NOTICES.md).

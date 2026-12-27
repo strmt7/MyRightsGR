@@ -10,6 +10,19 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+// A clean checkout is an offline preview. Never infer permission to connect
+// or upload mappings from the mere presence of a developer configuration.
+val reporting = providers.gradleProperty("myrightsFirebase").orNull == "true"
+val publishMapping = providers.gradleProperty("myrightsUploadMapping").orNull == "true"
+require(!publishMapping || reporting) { "Mapping upload requires a configured Firebase build" }
+if (reporting) {
+    require(file("src/release/google-services.json").isFile) { "Missing private release configuration" }
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+    // This application has no registered Firebase debug client.
+    tasks.matching { it.name == "processDebugGoogleServices" }.configureEach { enabled = false }
+}
+
 android {
     namespace = "gr.myrights.app"
     compileSdk {
@@ -22,8 +35,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0-alpha"
+        versionCode = 2
+        versionName = "1.0.0-alpha.2"
     }
 
     // All supported languages must be switchable offline after a Play install.
@@ -33,8 +46,21 @@ android {
         localeFilters += listOf("el", "en", "sq", "ro", "bg", "sr", "tr")
     }
 
+    sourceSets {
+        getByName("debug").manifest.srcFile("src/offline/AndroidManifest.xml")
+        getByName("release").manifest.srcFile(
+            if (reporting) "src/reporting/AndroidManifest.xml" else "src/offline/AndroidManifest.xml"
+        )
+    }
+
     buildTypes {
         release {
+            buildConfigField("boolean", "CRASH_REPORTS_CONFIGURED", reporting.toString())
+            if (reporting) {
+                configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> {
+                    mappingFileUploadEnabled = publishMapping
+                }
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -45,6 +71,7 @@ android {
             // never committed to Git.
         }
         debug {
+            buildConfigField("boolean", "CRASH_REPORTS_CONFIGURED", "false")
             applicationIdSuffix = ".debug"
             isDebuggable = true
         }
@@ -110,6 +137,8 @@ dependencies {
 
     // Google Play Billing Library (Android SDK License Agreement — explicit policy exception)
     implementation(libs.play.billing)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.crashlytics)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.runner)
@@ -159,7 +188,9 @@ abstract class CollectEmbeddedNotices : DefaultTask() {
         fun hash(bytes: ByteArray) = HexFormat.of().formatHex(digest.digest(bytes))
         for (archive in archives.files) {
             ZipFile(archive).use { zip ->
-                val entry = zip.getEntry("third_party_licenses.txt") ?: return@use
+                val entry = zip.getEntry("third_party_licenses.txt")
+                    ?: zip.getEntry("META-INF/androidx/datastore/datastore-preferences-external-protobuf/LICENSE.txt")
+                    ?: return@use
                 if (entry.size == 0L) return@use
                 val record = checkNotNull(remaining.remove(hash(archive.readBytes()))) {
                     "Review publisher notices for ${archive.name}"

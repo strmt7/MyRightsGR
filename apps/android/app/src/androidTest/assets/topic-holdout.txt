@@ -1,0 +1,32 @@
+consumer|Το μαγαζί μου δίνει μόνο πιστωτικό αντί για επιστροφή χρημάτων|to proion mou xalase prin liksei i eggyisi|The shop refuses to replace my broken tablet
+courier|Η εταιρεία ταχυμεταφορών λέει πως παρέλαβα ενώ έλειπα|to dema mou epestrepse ston apostolea|Can I claim for a crushed parcel?
+telecom|Έβαλαν τέλος διακοπής στη σταθερή τηλεφωνία|kanena sima sto kinito edo kai meres|My internet cuts out each night
+energy|Ο πάροχος άλλαξε το τιμολόγιο για το φυσικό αέριο|giati den exo revma sto spiti|My electricity provider changed the tariff
+banking|Το ΑΤΜ κράτησε την κάρτα μου|pote tha fanei to emvasma stin trapeza|The cash machine swallowed my card
+labour|Έγινε η απόλυση χωρίς προειδοποίηση|den plironoun tis yperories mas|No wages for the last two months
+water|Τρέχει νερό πριν από το ρολόι|mou ekopsan to nero|A leak caused a huge water charge
+privacy|Δεν με αφήνουν να δω τα στοιχεία που κρατούν για μένα|ta prosopika mou stoixeia kyklophoroun xoris adeia|A website sold my details without consent
+insurance|Δεν ανανεώνουν την ιδιωτική μου ασφάλιση|i asfalistiki den kalyptei ti zimia|Can my insurance premium go up overnight?
+flight|Δεν βρίσκουν τη βαλίτσα στο αεροδρόμιο|perimena eksi ores gia tin ptisi|I missed my connecting flight after a delay
+public_admin|Στο ΚΕΠ αρνούνται να παραλάβουν τα χαρτιά|se poia dimosia ypiresia pao|A public office won't give me a reference number
+tax|Χρωστάω στην ΑΑΔΕ ενώ πλήρωσα|pou tha vro to ekkatharistiko tis eforias|The tax office charged a penalty
+social_security|Ακόμη περιμένω να βγει η σύνταξη|leipoun meres asfalisis apo ton efka|The social security agency lost my work history
+food_health|Το γιαούρτι είχε λήξει όταν το αγόρασα|se poion leo gia alloiomena trofima|The restaurant served raw chicken
+property_environment|Η πολεοδομία δεν έκανε αυτοψία|eginan erga xoris adeia domisis|My neighbour built a wall without planning permission
+fraud_criminal|Έδωσα κωδικό σε ψεύτικο ιστότοπο|mou esteilan phishing minima|I fell for an online scam
+ferry|Ακύρωσαν τα ακτοπλοϊκά εισιτήρια|to ploio efyge noritera apo tin ora tou|Our ferry tickets were cancelled
+rail|Πληρώσαμε θέση στον προαστιακό και μείναμε όρθιοι|exasa to teleutaio treno|The train was replaced by a taxi
+bus|Το ΚΤΕΛ έχασε τη βαλίτσα μου|to leoforeio mas afise ston dromo|How do I report a bus that never turned up?
+tour|Το πακέτο διακοπών δεν περιλάμβανε όσα υποσχέθηκαν|to praktoreio allakse to programma tou taksidiou|Travel agency cancelled our entire tour
+lease|Ο ιδιοκτήτης αρνείται να φτιάξει τη θέρμανση|pou vrisko to misthotirio tou spitiou|My landlord wants me out next week
+health|Ο γιατρός δεν εξήγησε την επέμβαση|arnountai na me doun sto nosokomeio|How do I complain about a hospital ward?
+terms|Μπορούν να αλλάξουν μονομερώς τους όρους;|i symvasi exei kataxristikous orous|The contract contains a penalty I never agreed to
+geo|Με κόβουν στο ταμείο λόγω χώρας διαμονής|den m afinei na agoraso logo xoras|A European seller refuses my postcode because of my country
+debt|Μου τηλεφωνούν στη δουλειά για οφειλή|i eispraktiki enoxlei tin oikogeneia mou|Can a collection agency contact my workplace?
+bank_supervision|Πού ελέγχεται η τήρηση των κανόνων τραπεζικής εποπτείας;|thelo na matho gia tin epopteia trapezon|Which regulator oversees credit institutions?
+-|Πώς αλλάζω γλώσσα;|pos allazo glossa|How do I change languages?
+-|Πες μου ένα αστείο|pes mou ena asteio|Tell me a joke
+-|Ποιος κέρδισε χθες;|poios kerdise xthes|Who won yesterday?
+-|Καλή χρονιά|kali xronia|Happy new year
+-|Πόσο κάνει τρία επί δύο;|poso kanei tria epi dio|What is three times two?
+-|Μπορείς να το πεις ξανά;|to les pali|Could you repeat that?

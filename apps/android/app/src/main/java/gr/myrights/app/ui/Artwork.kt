@@ -28,49 +28,43 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import kotlin.math.roundToInt
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 
-// Shared 100-unit geometry with the launcher and themed icon.
-private val portico = androidx.compose.ui.graphics.vector.PathParser()
-    .parsePathString("M5,24 Q5,21 9,19 L46,3 Q50,1 54,3 L91,19 Q95,21 95,24 L95,29 L5,29Z M13,36H29V67H13Z M42,36H58V67H42Z M71,36H87V67H71Z").toPath()
-private val voice = androidx.compose.ui.graphics.vector.PathParser()
-    .parsePathString("M5,74H95V80 Q95,85 90,85H65L48,98 Q45,100 45,96V85H10 Q5,85 5,80Z").toPath()
-
-private fun DrawScope.emblem(x: Float, y: Float, width: Float, ink: Color, accent: Color) = withTransform({
-    translate(x, y)
-    scale(width / 100f, width / 100f, Offset.Zero)
-}) {
-    drawPath(portico, ink)
-    drawPath(voice, accent)
+// Use the very same adaptive drawable and the device's mask as the launcher.
+@Composable
+private fun rememberMark(): android.graphics.drawable.Drawable {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+    return remember(context, configuration) {
+        checkNotNull(androidx.appcompat.content.res.AppCompatResources.getDrawable(context, gr.myrights.app.R.mipmap.ic_rights)).mutate()
+    }
 }
 
-@Composable
-internal fun Mark(modifier: Modifier) {
-    Canvas(modifier) {
-        val width = size.minDimension
-        // Crop of the fly end, nine equal bands. Keep the portico clear of the stripes.
-        val band = width / 9f
-        val edge = width * .27f
-        drawRoundRect(Color(0xFFF8FCFF), cornerRadius = CornerRadius(width * .22f))
-        val outline = Path().apply {
-            addRoundRect(androidx.compose.ui.geometry.RoundRect(
-                androidx.compose.ui.geometry.Rect(Offset.Zero, size), CornerRadius(width * .22f)))
-        }
-        clipPath(outline) {
-            for (i in 0..8 step 2) {
-                drawRect(Color(0xFFA8D6F4), Offset(0f, i * band), Size(width, band))
-                drawRect(Color(0xFF0667AC), Offset(width - edge, i * band), Size(edge, band))
-            }
-            drawCircle(Color(0xFFF8FCFF), width * .405f, Offset(width * .44f, width / 2))
-            emblem(width * .08f, width * .12f, width * .72f, Pine, Color(0xFF087CA6))
-        }
+private fun DrawScope.drawMark(icon: android.graphics.drawable.Drawable, x: Float, y: Float, side: Float) {
+    drawIntoCanvas { target ->
+        val canvas = target.nativeCanvas
+        val save = canvas.save()
+        try {
+            canvas.translate(x - side / 2f, y - side / 2f)
+            val pixels = side.roundToInt()
+            icon.setBounds(0, 0, pixels, pixels)
+            icon.draw(canvas)
+        } finally { canvas.restoreToCount(save) }
     }
 }
 
 @Composable
+internal fun Mark(modifier: Modifier) {
+    val icon = rememberMark()
+    Canvas(modifier) { drawMark(icon, center.x, center.y, size.minDimension) }
+}
+
+@Composable
 internal fun Illustration(folder: Boolean = false) {
+    val icon = rememberMark()
     val halo = colors.primary
     Canvas(Modifier.fillMaxWidth().height(if (folder) 174.dp else 192.dp)) {
         val scale = minOf(size.width / 330f, size.height / 190f)
@@ -117,8 +111,7 @@ internal fun Illustration(folder: Boolean = false) {
             val badge = if (folder) Offset(221f, 136f) else Offset(210f, 117f)
             val diameter = if (folder) 86f else 118f
             drawCircle(Color(0xFFD9F9EF), diameter / 2f, badge)
-            val side = diameter * .73f
-            emblem(badge.x - side / 2f, badge.y - side / 2f, side, Pine, Color(0xFF087CA6))
+            drawMark(icon, badge.x, badge.y, diameter * .91f)
         }
     }
 }

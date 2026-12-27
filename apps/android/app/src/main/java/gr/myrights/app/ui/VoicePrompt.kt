@@ -25,6 +25,7 @@ import kotlinx.coroutines.delay
 
 @Composable
 internal fun VoicePrompt(current: String, limit: Int, enabled: Boolean = true, insert: (String) -> Unit) {
+    if (!LocalOptions.current.voice) return
     val context = LocalContext.current
     val language = LocalLanguage.current
     val focus = LocalFocusManager.current

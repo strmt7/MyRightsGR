@@ -314,6 +314,66 @@
     "pom_sha256": "ce9e47b87184f5bd5e139e9becd5b26476d42d78c31bf2fdedc37acb41b9ad49",
     "url": "https://dl.google.com/dl/android/maven2/androidx/customview/customview/1.0.0/customview-1.0.0.pom"
   },
+  "androidx.datastore:datastore-android:1.2.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "42b57d7c998fe5193ab7ed2b2826e6a757231755935d60a75fc961b4f97bf4ea",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-android/1.2.1/datastore-android-1.2.1.pom"
+  },
+  "androidx.datastore:datastore-core-android:1.2.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "c3fefdacba527360d7b3565a9def666753003496ce90e398adab167cd7c6304f",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-android/1.2.1/datastore-core-android-1.2.1.pom"
+  },
+  "androidx.datastore:datastore-core-okio-jvm:1.2.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "f63bdf1f3dc69f8c108b9ec607c4339d12159bd95b6a6aad34a340ae21b537eb",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio-jvm/1.2.1/datastore-core-okio-jvm-1.2.1.pom"
+  },
+  "androidx.datastore:datastore-core-okio:1.2.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "97a20ccbd0f1541a3be371aca9898728f652fe1a5883ff52b9483c612bd2e728",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio/1.2.1/datastore-core-okio-1.2.1.pom"
+  },
+  "androidx.datastore:datastore-core:1.2.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "c50f2e484082b86351067ef8381d3b0291535a3cdb9e522089105930f84d23b3",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core/1.2.1/datastore-core-1.2.1.pom"
+  },
+  "androidx.datastore:datastore-preferences-android:1.2.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "b29eac782202d9c878a0760a954766b11f8887014df9177575644355c7ac8258",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-android/1.2.1/datastore-preferences-android-1.2.1.pom"
+  },
+  "androidx.datastore:datastore-preferences-core-android:1.2.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "63bafe538a4452691d5ad7dc67831879e815e4c97cdb6bf3cc7afc9814a961b7",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core-android/1.2.1/datastore-preferences-core-android-1.2.1.pom"
+  },
+  "androidx.datastore:datastore-preferences-core:1.2.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "946982e737afe859f9039fba18575ca1d4f1e76d18821bb733d3b40b42de0af9",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core/1.2.1/datastore-preferences-core-1.2.1.pom"
+  },
+  "androidx.datastore:datastore-preferences-external-protobuf:1.2.1": {
+    "declared": "BSD-3-Clause",
+    "pom_sha256": "7f788df98bec73611b216fb4bea625d91330054222b789e7626a146f86fb2327",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-external-protobuf/1.2.1/datastore-preferences-external-protobuf-1.2.1.pom"
+  },
+  "androidx.datastore:datastore-preferences-proto:1.2.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "e2f8611d35e0c2578a43333ce3fe5e1cb5e5168dd7343810d10acb6488566d06",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-proto/1.2.1/datastore-preferences-proto-1.2.1.pom"
+  },
+  "androidx.datastore:datastore-preferences:1.2.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "5bb707f87bb102d6185c7f365fb6b632ce8d93a1e0744274dfa8a99643502e85",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences/1.2.1/datastore-preferences-1.2.1.pom"
+  },
+  "androidx.datastore:datastore:1.2.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "e761d515f4b25ed85c7badcd8869c6fc14ae1e669e2c5fa0f6c9fe89281f5d03",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore/1.2.1/datastore-1.2.1.pom"
+  },
   "androidx.drawerlayout:drawerlayout:1.0.0": {
     "declared": "Apache-2.0",
     "pom_sha256": "da6733425a83f5ce850878fa7201082345fed7c668dd58550fdd19c0396c6fa4",
@@ -624,30 +684,30 @@
     "pom_sha256": "726289711d62f2372f881b3e82e3f3a81d25302cfe836fb0eaf6c31ff58b7977",
     "url": "https://dl.google.com/dl/android/maven2/com/android/billingclient/billing/9.2.1/billing-9.2.1.pom"
   },
-  "com.google.android.datatransport:transport-api:3.0.0": {
+  "com.google.android.datatransport:transport-api:5.0.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "1537bebd44da2eb7e3be73fc4259e1116f2a68a5305f4fe23c6cea9a6f84f791",
-    "url": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-api/3.0.0/transport-api-3.0.0.pom"
+    "pom_sha256": "80982ced169f05958ae19f862f6e571ca6f384036cbbc068866cd943b9346778",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-api/5.0.0/transport-api-5.0.0.pom"
   },
-  "com.google.android.datatransport:transport-backend-cct:3.1.8": {
+  "com.google.android.datatransport:transport-backend-cct:5.0.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "42698696ebd5af1eb33f917e582baa416e289a21cd83ee329c255852216b8a78",
-    "url": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-backend-cct/3.1.8/transport-backend-cct-3.1.8.pom"
+    "pom_sha256": "4424a67757c6d95c939143ce2046c80be2557792dc1194d78ae7cd1868261189",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-backend-cct/5.0.0/transport-backend-cct-5.0.0.pom"
   },
-  "com.google.android.datatransport:transport-runtime:3.1.8": {
+  "com.google.android.datatransport:transport-runtime:5.0.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "d6ff762251fb35594afe5efe860b5871064e18c0bd1bdb77084e3573f90e4e8f",
-    "url": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-runtime/3.1.8/transport-runtime-3.1.8.pom"
+    "pom_sha256": "2afb0efcc093ff8d5076b034ffb5b0bd945a83471d66e67ad5ab9d68830d47f8",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-runtime/5.0.0/transport-runtime-5.0.0.pom"
   },
   "com.google.android.gms:play-services-base:18.5.0": {
     "declared": "LicenseRef-Android-SDK-License-Agreement",
     "pom_sha256": "2570b515c2717af386c890e97f644782e3f86da7b677a4ff1036147e7ea622a4",
     "url": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-base/18.5.0/play-services-base-18.5.0.pom"
   },
-  "com.google.android.gms:play-services-basement:18.9.0": {
+  "com.google.android.gms:play-services-basement:18.10.0": {
     "declared": "LicenseRef-Android-SDK-License-Agreement",
-    "pom_sha256": "601ef047167c6c280b8b190942d9e94a0463e891acd9c6ccf532eb298a5efe5b",
-    "url": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-basement/18.9.0/play-services-basement-18.9.0.pom"
+    "pom_sha256": "d1f9c4b799294ff77d6ee4efde6851f2614b81a125bcb491941699f5c5f29a9e",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-basement/18.10.0/play-services-basement-18.10.0.pom"
   },
   "com.google.android.gms:play-services-location:19.0.0": {
     "declared": "LicenseRef-Android-SDK-License-Agreement",
@@ -659,10 +719,10 @@
     "pom_sha256": "23604d3a278bd430af4f204105e48492f71501516201d8a2a8e72253fb9396f7",
     "url": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-places-placereport/17.0.0/play-services-places-placereport-17.0.0.pom"
   },
-  "com.google.android.gms:play-services-tasks:18.2.0": {
+  "com.google.android.gms:play-services-tasks:18.4.1": {
     "declared": "LicenseRef-Android-SDK-License-Agreement",
-    "pom_sha256": "6b99c48a895d155e58abcee66cc22146db83abd5d84caf6c8f7a2aea9b1bcd21",
-    "url": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-tasks/18.2.0/play-services-tasks-18.2.0.pom"
+    "pom_sha256": "7aec6aee7ac7f28b2aceae0bd7179b9f8701d2d2127cd051a93045c2c265e41b",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-tasks/18.4.1/play-services-tasks-18.4.1.pom"
   },
   "com.google.code.findbugs:jsr305:3.0.2": {
     "declared": "Apache-2.0",
@@ -684,20 +744,75 @@
     "pom_sha256": "a151df1e2e0b48618d8b06a180748a29b3abb39b1b2396f6a1c879a727488c6e",
     "url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.41.0/error_prone_annotations-2.41.0.pom"
   },
-  "com.google.firebase:firebase-encoders-json:18.0.0": {
+  "com.google.firebase:firebase-annotations:18.0.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "3a7d59795a799683afa6435931066c5bb634adfebd2883a08b4765f38cdd3ea1",
-    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-encoders-json/18.0.0/firebase-encoders-json-18.0.0.pom"
+    "pom_sha256": "2de0da705c7cff466a1c661931339caada5942b7692a3d609e5bf5d4d7a75aa4",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-annotations/18.0.0/firebase-annotations-18.0.0.pom"
   },
-  "com.google.firebase:firebase-encoders-proto:16.0.0": {
+  "com.google.firebase:firebase-bom:35.3.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "5f5fb74af3fff0e1f961fcb5f3f99267c103b16a23c89b556c8cb4a711a8dcb2",
-    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-encoders-proto/16.0.0/firebase-encoders-proto-16.0.0.pom"
+    "pom_sha256": "a4193d3b5b5055c35ed79a476e5cb9717bfd3796c385f72e106bfda00fcb0951",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-bom/35.3.0/firebase-bom-35.3.0.pom"
   },
-  "com.google.firebase:firebase-encoders:17.0.0": {
+  "com.google.firebase:firebase-common:23.0.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "423575e3500e9910e3aa83f9d7a6d755b5f76ac591823baf67570fb6ce7ea816",
-    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-encoders/17.0.0/firebase-encoders-17.0.0.pom"
+    "pom_sha256": "9095ec41eb9f30fdda29aac41aa4530d27cc3ccff6c1c8e5a4ca4e19bea10006",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-common/23.0.0/firebase-common-23.0.0.pom"
+  },
+  "com.google.firebase:firebase-components:20.0.0": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "906d6b511097228bc0c1daa04a0848a8c760632a842231ae8dc74a85e839e09a",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-components/20.0.0/firebase-components-20.0.0.pom"
+  },
+  "com.google.firebase:firebase-config-interop:17.0.0": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "9b301c9f888f572fa236d58a381be7b174b2fd5cc9c59b434f309d53cc7e1659",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-config-interop/17.0.0/firebase-config-interop-17.0.0.pom"
+  },
+  "com.google.firebase:firebase-crashlytics:21.1.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "ecdfc37a4bcce842f932bdc96b2a9560ea564b0c332b8ef2d86cb9d817fa10f4",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-crashlytics/21.1.1/firebase-crashlytics-21.1.1.pom"
+  },
+  "com.google.firebase:firebase-datatransport:21.0.0": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "624278bf884733523915415fc504cd8693aa7f65a29f90527d605ba6f2199cf3",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-datatransport/21.0.0/firebase-datatransport-21.0.0.pom"
+  },
+  "com.google.firebase:firebase-encoders-json:19.0.0": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "85a8e7632e8bb15d8cfd0bcfc8e92ba0d4a2305f6a3ff4c8bfa3abdef8d9477b",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-encoders-json/19.0.0/firebase-encoders-json-19.0.0.pom"
+  },
+  "com.google.firebase:firebase-encoders-proto:17.0.0": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "de02960dde7a84453c49b8377f56c589fe26734371e613dc8ff3cc0c713b13bd",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-encoders-proto/17.0.0/firebase-encoders-proto-17.0.0.pom"
+  },
+  "com.google.firebase:firebase-encoders:18.0.0": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "a3110acf1232dbd0cad64668f4b5495f2ba4cfc6d2f89f6f500664b0e79983a6",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-encoders/18.0.0/firebase-encoders-18.0.0.pom"
+  },
+  "com.google.firebase:firebase-installations-interop:18.0.0": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "86a80f96e0481a4504bdeb0d1d34fb43794e63a1726aade21ca9a9d8c3f4f7c2",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-installations-interop/18.0.0/firebase-installations-interop-18.0.0.pom"
+  },
+  "com.google.firebase:firebase-installations:20.0.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "720249266293342a10591a897f0296acca61b5b993285477bc94516e14f8407a",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-installations/20.0.1/firebase-installations-20.0.1.pom"
+  },
+  "com.google.firebase:firebase-measurement-connector:20.0.1": {
+    "declared": "LicenseRef-Android-SDK-License-Agreement",
+    "pom_sha256": "7b1898f4dd769c11cabba9702546d6880115e81d7dd6ff2b6be248ee156dc8bc",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-measurement-connector/20.0.1/firebase-measurement-connector-20.0.1.pom"
+  },
+  "com.google.firebase:firebase-sessions:4.0.3": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "9882d7dbad1ac38a5abdbba4f5862e580a41ea70a6f90f6d97e5c3a8d70ebced",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-sessions/4.0.3/firebase-sessions-4.0.3.pom"
   },
   "com.google.guava:listenablefuture:1.0": {
     "declared": "Apache-2.0",
@@ -705,6 +820,16 @@
     "parent_url": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/26.0-android/guava-parent-26.0-android.pom",
     "pom_sha256": "53873caf26bc1ed8a567ea6c939ab2aaa3f47a5e32d5cade95ddf5080d23238a",
     "url": "https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.pom"
+  },
+  "com.squareup.okio:okio-jvm:3.9.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "5576489cef2405336800fc6de95854535f33571a4efe5a5ad0ec9b9b090d21d5",
+    "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.9.1/okio-jvm-3.9.1.pom"
+  },
+  "com.squareup.okio:okio:3.9.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "d3a0c377e7a9afccdbb02aab5e050dc212ffda940dbd470ea39712a4342df08e",
+    "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio/3.9.1/okio-3.9.1.pom"
   },
   "javax.inject:javax.inject:1": {
     "declared": "Apache-2.0",
@@ -715,6 +840,16 @@
     "declared": "Apache-2.0",
     "pom_sha256": "5c115eace44cb28b2299a5391c880563ceedf0a24f40a7513083bda00771eba9",
     "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/2.5.0/kotlin-stdlib-common-2.5.0.pom"
+  },
+  "org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.1.21": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "0e6f1f8bb0a3c49c4561a99230097473883fd5b2f5db59396d0e5519f276c430",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.1.21/kotlin-stdlib-jdk7-2.1.21.pom"
+  },
+  "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.21": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "f4a9161f62e952af50fd62a1a26081f38d777fecd6947fd8403f1447f8669daa",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/2.1.21/kotlin-stdlib-jdk8-2.1.21.pom"
   },
   "org.jetbrains.kotlin:kotlin-stdlib:2.5.0": {
     "declared": "Apache-2.0",
@@ -740,6 +875,11 @@
     "declared": "Apache-2.0",
     "pom_sha256": "41b6e78c1b0d11bc99de795390df9e4ece64dc113f482d6e308f1b7a421c1d30",
     "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.11.0/kotlinx-coroutines-core-1.11.0.pom"
+  },
+  "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "24b135555039f77ced1353a46ce38a5a270496dbb0872a150e00a9536f1bb598",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-play-services/1.11.0/kotlinx-coroutines-play-services-1.11.0.pom"
   },
   "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0": {
     "declared": "Apache-2.0",

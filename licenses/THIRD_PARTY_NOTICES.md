@@ -8,7 +8,7 @@ The compiled Android application and local development tooling rely on unmodifie
 
 The [release lock](../apps/android/app/gradle.lockfile) lists direct and transitive components, including platform constraints. The [publisher metadata](runtime-metadata.json) records the source POM and digest for each coordinate. ListenableFuture inherits its license from the recorded Guava parent. The [SPDX inventory](sbom.spdx.json) and [in-app list](../apps/android/app/src/main/assets/open_source_licenses.txt) come from this same graph.
 
-149 entries declare Apache-2.0. Six declare Android SDK terms. Read the [component review](GOOGLE_SDK_REVIEW.md) for all seven original components, including the removed Kotlin extension. The [platform list](license-policy.json) tracks the remaining Billing client and five Play services modules. The owner still needs to accept the applicable terms for distribution.
+Of 183 entries, 175 declare Apache-2.0, one carries BSD-3-Clause and seven declare Android SDK terms. Read the [component review](GOOGLE_SDK_REVIEW.md) for all seven original components, including the removed Kotlin extension. The [platform list](license-policy.json) tracks the Billing client, five Play services modules and Firebase measurement connector. The owner still needs to accept the applicable terms for distribution.
 
 The app includes the [Apache terms](Apache-2.0.txt) and the original embedded notices from the release archives. Gradle checks the [publisher digests](embedded-notices.json) before generating the offline documents. Never copy third-party contact details into the repository.
 

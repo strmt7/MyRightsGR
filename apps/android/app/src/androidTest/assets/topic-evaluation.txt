@@ -1,0 +1,32 @@
+consumer|Το καινούργιο ψυγείο βγήκε ελαττωματικό|to katastima den dexetai tin epistrofi|Can I return a defective kettle?
+courier|Ο κούριερ άφησε το δέμα αλλού|to paketo den mou irthe pote|The courier delivered my parcel next door
+telecom|Χάνω συνέχεια τη σύνδεση στο ίντερνετ|mou kopsane to kinito|No broadband since changing provider
+energy|Ο λογαριασμός ρεύματος τριπλασιάστηκε|allaksa parocho revmatos|I dispute the gas meter reading
+banking|Μπλόκαραν τη χρεωστική μου κάρτα|i trapeza mou krataei promithia|My bank charged a transfer fee
+labour|Ο εργοδότης αρνείται να πληρώσει τις υπερωρίες|den pairno ton mistho mou|My boss owes me overtime pay
+water|Υπέρογκη χρέωση ύδρευσης|i eydap leei oti exo diarroi|Our water bill doubled overnight
+privacy|Ποιος έδωσε τα προσωπικά μου δεδομένα;|pos svino ta dedomena mou|How do I erase my personal data?
+insurance|Η ασφαλιστική απέρριψε την αποζημίωση|ti kalyptei to asfalistirio mou|The insurer rejected a claim for storm damage
+flight|Άλλαξε η ώρα της πτήσης|i aeroporiki exase tis aposkeves mou|The airline refused boarding
+public_admin|Ο δήμος δεν απάντησε στην αίτησή μου|to kep argei na vgalei pistopoiitiko|The municipality ignored my application
+tax|Έκαναν λάθος στον ΕΝΦΙΑ|thelo na diorthoso ti forologiki dilosi|Where is my income tax refund?
+social_security|Ο ΕΦΚΑ δεν μέτρησε όλα τα ένσημα|lathos poso syntaxis|Missing pension contributions on e-EFKA
+food_health|Βρήκα μούχλα σε συσκευασμένο τρόφιμο|trofiki dilitiriasi meta apo estiatorio|I got food poisoning from a takeaway
+property_environment|Μπορώ να ελέγξω την άδεια οικοδομής;|o geitonas xtizei afthaireto|Construction next door has no building permit
+fraud_criminal|Μου έστειλαν σύνδεσμο για ηλεκτρονική απάτη|epesa thyma apatis sto internet|Scammers sent a fake login link
+ferry|Το πλοίο δεν έφυγε από το λιμάνι|akyrosan to dromologio tou karaviou|My ferry left the port late
+rail|Έχασα την ανταπόκριση με άλλο τρένο|to treno stamatisé sti mesi|Rail passengers were stranded at the station
+bus|Δεν πέρασε το λεωφορείο|akirothike to ktel mou|The coach driver skipped our stop
+tour|Το ταξιδιωτικό γραφείο άλλαξε το ξενοδοχείο|allaxe i organomeni ekdromi|The tour operator changed our package holiday
+lease|Δεν μου γυρίζουν την εγγύηση ενοικίου|o idioktitis mou afxise to enoikio|My landlord kept the rental deposit
+health|Το νοσοκομείο ακύρωσε την εξέτασή μου|thelo antigrafo iatrikou fakelou|The hospital lost my patient records
+terms|Είναι καταχρηστικός αυτός ο όρος;|den katalavaino ti ritra tis symvasis|Can I challenge an unfair contract clause?
+geo|Το κατάστημα στην ΕΕ δεν στέλνει στην Ελλάδα|to site vazei geografiko apokleismo|The EU shop blocks buyers from Greece
+debt|Με καλεί κάθε μέρα εισπρακτική για παλιό χρέος|me pairnoun gia ofeili allou|Debt collectors keep calling my parents
+bank_supervision|Καταγγελία για την εποπτεία πιστωτικού ιδρύματος|poios epopteuei tis trapezes|How do I contact the banking supervisor?
+-|Καλησπέρα σας|kalispera ti kaneis|Good morning
+-|Πώς θα είναι ο καιρός αύριο;|ti kairo tha kanei|Will it rain tomorrow?
+-|Δεν ξέρω τι έγινε|den ksero akoma|I have no idea what happened
+-|Θέλω μια συνταγή για κέικ|pos ftiaxno kafe|How do you make a cake?
+-|Θέλω βοήθεια με κάτι|mporeis na me voithiseis|Could you help me please?
+-|Ποιο είναι το αγαπημένο σου χρώμα;|poio xroma sou aresei|Which colour do you like?

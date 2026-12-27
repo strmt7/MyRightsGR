@@ -31,7 +31,8 @@ Compare the [report controls, Vitals workflow and legal questions](PRIVACY_AND_S
 
 | Flow | Evidence to compare with the production app | Still requires confirmation |
 | --- | --- | --- |
-| Cases, attachments, search and chat | Local storage and memory, no app account or direct internet permission | Verify deletion and OS backup exclusions on physical devices |
+| Cases, attachments, search and chat | Local storage and memory, no app account | Verify deletion and OS backup exclusions on physical devices |
+| Crash diagnostics | No network permission in the preview. Only an explicit reporting build may offer opt-in Crashlytics | Check consent scope, refused and revoked states, retention and [Play disclosures](PRIVACY_AND_STORE_REVIEW.md) |
 | Pro entitlement | Google Play refresh after Welcome and on return, purchase and restore through Play | Verify the actual Play SDK disclosures and Play Console answers for this version |
 | Dictation | Optional Android on-device speech on supported devices. Review before insertion | Check physical provider, language support and permission withdrawal |
 | Reports and exports | The user previews information and chooses a destination. Text reports, PDF and ZIP exports can leave the app | Check saved content, optional details, redaction and destination warnings. A user-selected provider may sync files |

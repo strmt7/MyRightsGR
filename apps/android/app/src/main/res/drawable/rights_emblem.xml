@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- A portico with columns tapering into a shield. Both axes meet at 54. -->
+    <path android:fillColor="#F8FFFD"
+        android:pathData="M52,26.5 Q54,25.5 56,26.5 L78.5,37.75 Q80,38.5 80,40.5 V42 Q80,43 79,43 H29 Q28,43 28,42 V40.5 Q28,38.5 29.5,37.75Z" />
+    <path android:fillColor="#F8FFFD"
+        android:pathData="M33,47 H42 V61.5 L33,56.5Z M49.5,47 H58.5 V65.5 L54,68 L49.5,65.5Z M66,47 H75 V56.5 L66,61.5Z" />
+    <path android:fillColor="#69EBD1"
+        android:pathData="M33,62 L54,73.75 L75,62 V68 Q75,70 73,71.25 L56,81.4 Q54,82.6 52,81.4 L35,71.25 Q33,70 33,68Z" />
+</vector>

@@ -26,6 +26,8 @@
 
 Η κοινή χρήση διαγνωστικών με την Google ρυθμίζεται χωριστά στο Android. Αν την έχετε επιλέξει, ο δημιουργός μπορεί να ενημερώνεται για σφάλματα ή για περιπτώσεις όπου η εφαρμογή σταμάτησε να ανταποκρίνεται.
 
+Η δοκιμαστική έκδοση δεν στέλνει αναφορές στο Firebase. Σε έκδοση που το υποστηρίζει, μπορείτε να επιτρέψετε χωριστά τις αναφορές σφαλμάτων. Αν συμφωνήσετε, η εφαρμογή επικοινωνεί με το Firebase της Google για ρυθμίσεις και αναγνωριστικά εγκατάστασης. Αν παρουσιαστεί πρόβλημα, την επόμενη φορά που θα ανοίξετε την εφαρμογή το Crashlytics μπορεί να λάβει τεχνικά στοιχεία για τη συσκευή, την εφαρμογή και το σφάλμα. Δεν προσθέτουμε φακέλους, συνομιλίες ή ήχο. Ένα μήνυμα σφάλματος μπορεί να περιέχει προσωπικά στοιχεία. Η Google αρχίζει να διαγράφει τις αναφορές και τα σχετικά αναγνωριστικά μετά από 90 ημέρες. Μπορείτε να διακόψετε την αποστολή από τις Ρυθμίσεις → Απόρρητο και διαγνωστικά. Η επιλογή σας δεν ανακαλεί αναφορές που έχουν ήδη σταλεί ή δρομολογηθεί.
+
 ### Πότε επικοινωνεί με άλλες υπηρεσίες
 
 - Αφού περάσετε την οθόνη υποδοχής και κάθε φορά που επιστρέφετε στην εφαρμογή, ελέγχουμε μέσω του Google Play αν έχετε αγοράσει το Pro. Το Google Play διεκπεραιώνει την πληρωμή με τους δικούς του όρους. Η εφαρμογή χρησιμοποιεί το αποδεικτικό αγοράς για την επιβεβαίωση και κρατά στη συσκευή την ένδειξη πρόσβασης. Δεν διαβιβάζει τους φακέλους σας στο Google Play. Ο δημιουργός της εφαρμογής δεν λαμβάνει στοιχεία κάρτας.
@@ -59,6 +61,8 @@ On supported devices Android turns speech into text locally. The app asks for mi
 Choose what goes into a report on the welcome screen or in Settings. By default, only the app and guide versions accompany what you enter. You can add screen details, language and Android version. Separately, you can have the app count failed dictation and save attempts in memory. Counts clear when you reset them, switch counting off or the app process ends. Your choices are saved on this device.
 
 Android has its own setting for sharing diagnostics with Google. If you have enabled it, the developer may receive information about crashes and freezes through Google Play.
+
+The standard preview sends no Firebase reports. In a version that offers crash reporting, you can separately allow the app to contact Google Firebase for settings and installation identifiers. After a crash or freeze, Crashlytics may receive diagnostic information about the device, app and error when you next open the app. We do not attach cases, conversations or audio. Error messages may contain personal details. Google starts deleting reports and associated identifiers after 90 days. You can stop sharing in Settings → Privacy and diagnostics. This cannot recall reports already sent or queued for delivery.
 
 ### When other services are involved
 

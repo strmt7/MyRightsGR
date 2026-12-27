@@ -46,5 +46,7 @@
 - [ ] Provision offline Ed25519 catalog-signing keypair & pin the public verification key as `catalog_public.b64`
 - [ ] Provision offline Android release keystore & enable Play App Signing
 - [ ] Create `myrights_pro_lifetime` in Google Play Console & complete Data Safety + Tax setup
-- [ ] Verify zero `INTERNET` permission in final merged release manifest AND test Play Billing IPC purchase/restore on a real device with `tools:node="remove"` active
+- [ ] Verify that the offline bundle has no Internet permission and test Play Billing IPC on a real device
+- [ ] For an optional configured build verify the [crash reporting checks](PRIVACY_AND_STORE_REVIEW.md), including network traces, disclosure, revocation and no-billing project settings
+- [ ] Verify the production build and R8 mapping in Play Console and inspect Android vitals after approved deployment
 - [ ] User interviews (20 citizens, 5 domain experts per PDF B/19) & closed beta pilot

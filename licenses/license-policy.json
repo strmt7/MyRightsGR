@@ -1,5 +1,5 @@
 {
-  "policy_version": "1.1.0",
+  "policy_version": "1.2.0",
   "owner_license": "Proprietary-All-Rights-Reserved",
   "allowlist_spdx": [
     "MIT",
@@ -30,10 +30,10 @@
     },
     {
       "artifact": "com.google.android.gms:play-services-basement",
-      "version": "18.9.0",
+      "version": "18.10.0",
       "license": "Android-SDK-License-Agreement",
-      "justification": "Shared Play services infrastructure required by Billing and its dependencies.",
-      "commercial_review": "reviewed_for_play_billing_only",
+      "justification": "Shared Google client support for Billing and consent-based crash reports.",
+      "commercial_review": "reviewed_for_billing_and_optional_diagnostics",
       "distribution_review": "owner_acceptance_pending"
     },
     {
@@ -54,10 +54,18 @@
     },
     {
       "artifact": "com.google.android.gms:play-services-tasks",
-      "version": "18.2.0",
+      "version": "18.4.1",
       "license": "Android-SDK-License-Agreement",
-      "justification": "Task support required by Billing and Google Play services.",
-      "commercial_review": "reviewed_for_play_billing_only",
+      "justification": "Shared Google client support for Billing and consent-based crash reports.",
+      "commercial_review": "reviewed_for_billing_and_optional_diagnostics",
+      "distribution_review": "owner_acceptance_pending"
+    },
+    {
+      "artifact": "com.google.firebase:firebase-measurement-connector",
+      "version": "20.0.1",
+      "license": "Android-SDK-License-Agreement",
+      "justification": "Crash reporting interface dependency only. No analytics implementation or event tracking.",
+      "commercial_review": "reviewed_for_optional_diagnostics_only",
       "distribution_review": "owner_acceptance_pending"
     }
   ],

@@ -84,6 +84,11 @@ fun MyRightsAppRoot(
     val reportDraft = viewModel<ProblemDraft>()
     var selectedTab by session::tab
     var showOnboarding by remember { mutableStateOf(!app.vaultStore.isOnboardingAccepted()) }
+    val needsChoice = app.crashConsent.choice == gr.myrights.app.diagnostics.Sharing.Undecided
+    var askCrash by rememberSaveable { mutableStateOf(!showOnboarding && needsChoice) }
+    if (askCrash && !showOnboarding && needsChoice) {
+        CrashPrompt(app.crashConsent, isGreek) { askCrash = false }
+    }
     var showEmergencyDialog by rememberSaveable { mutableStateOf(false) }
     var showProSheet by remember { mutableStateOf(false) }
     var caseId by session::caseId
@@ -122,6 +127,7 @@ fun MyRightsAppRoot(
         accept = {
             app.vaultStore.setOnboardingAccepted(true)
             showOnboarding = false
+            askCrash = needsChoice
             app.billingManager.connect()
         }
     ) { page ->
@@ -199,6 +205,7 @@ fun MyRightsAppRoot(
                 onDeleteAllData = {
                     try {
                         app.vaultStore.deleteAllLocalData(cases)
+                        app.crashConsent.erased()
                         app.display.value = DisplayOptions()
                         reportDraft.clear()
                         app.diagnostics.configure(ReportOptions())

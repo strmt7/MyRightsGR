@@ -1,0 +1,21 @@
+<resources>
+    <string name="menu_home">Ecranul principal</string>
+    <string name="menu_guides">Ghiduri și dosare</string>
+    <string name="menu_privacy">Confidențialitate și diagnosticare</string>
+    <string name="menu_storage">Copii de rezervă și ștergere</string>
+    <string name="menu_about">Despre aplicație</string>
+    <string name="menu_support">Raportarea problemelor</string>
+    <string name="voice_control">Afișează microfonul în căutare și în conversație</string>
+    <string name="clear_exit">Șterge conversația când o închid</string>
+    <string name="crash_title">Rapoarte de eroare</string>
+    <string name="crash_body">Dacă sunteți de acord, aplicația se conectează imediat la Google Firebase pentru setări și identificatorii instalării. Dacă aplicația se închide brusc sau se blochează, la următoarea deschidere Crashlytics poate primi detalii despre eroare, aplicație și dispozitiv. Aceste informații ne ajută să remediem problema. Nu atașăm dosare, conversații sau înregistrări audio. Mesajele de eroare pot conține date personale.</string>
+    <string name="crash_period">Google începe să șteargă rapoartele și identificatorii aferenți după 90 de zile. Trimiterea este opțională. O puteți opri din Setări. Rapoartele deja trimise sau în curs de trimitere nu pot fi retrase.</string>
+    <string name="crash_allow">Permit trimiterea</string>
+    <string name="crash_decline">Nu trimite</string>
+    <string name="crash_stop">Oprește trimiterea</string>
+    <string name="crash_offline">Această versiune nu trimite rapoarte la Google prin Firebase.</string>
+    <string name="crash_active">Ați permis trimiterea rapoartelor.</string>
+    <string name="crash_inactive">Trimiterea este oprită.</string>
+    <string name="crash_error">Modificarea nu s-a încheiat. Verificați opțiunea când redeschideți aplicația.</string>
+    <string name="crash_learn">Cum sunt folosite datele mele?</string>
+</resources>

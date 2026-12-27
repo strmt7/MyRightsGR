@@ -1,0 +1,21 @@
+<resources>
+    <string name="menu_home">Home screen</string>
+    <string name="menu_guides">Guides and cases</string>
+    <string name="menu_privacy">Privacy and diagnostics</string>
+    <string name="menu_storage">Backups and deletion</string>
+    <string name="menu_about">About the app</string>
+    <string name="menu_support">Problem reports</string>
+    <string name="voice_control">Show the microphone in search and chat</string>
+    <string name="clear_exit">Clear the conversation when I close it</string>
+    <string name="crash_title">Crash reports</string>
+    <string name="crash_body">If you agree, the app contacts Google Firebase right away for settings and installation IDs. If the app crashes or freezes, Crashlytics can receive details about the error, app and device the next time you open it. This helps us fix the problem. We don’t attach your cases, conversations or audio. Error messages may contain personal details.</string>
+    <string name="crash_period">Google starts deleting reports and associated identifiers after 90 days. Sharing is optional. You can stop it in Settings. This won’t recall reports already sent or queued for delivery.</string>
+    <string name="crash_allow">Allow crash reports</string>
+    <string name="crash_decline">Don’t send</string>
+    <string name="crash_stop">Stop sharing</string>
+    <string name="crash_offline">This build doesn’t send reports to Google through Firebase.</string>
+    <string name="crash_active">You’ve allowed crash reports.</string>
+    <string name="crash_inactive">Crash reporting is off.</string>
+    <string name="crash_error">We couldn’t complete the change. Check your choice when you reopen the app.</string>
+    <string name="crash_learn">How is my data used?</string>
+</resources>

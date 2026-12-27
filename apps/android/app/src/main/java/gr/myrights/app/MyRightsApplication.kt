@@ -1,6 +1,7 @@
 package gr.myrights.app
 
 import android.app.Application
+import gr.myrights.app.diagnostics.CrashConsent
 import androidx.compose.runtime.mutableStateOf
 import gr.myrights.app.ui.DisplayOptions
 import gr.myrights.app.ui.ReportDiagnostics
@@ -17,6 +18,8 @@ class MyRightsApplication : Application() {
     lateinit var billingManager: PlayBillingManager
         private set
 
+    internal lateinit var crashConsent: CrashConsent
+        private set
     internal val diagnostics = ReportDiagnostics()
     internal val display = mutableStateOf(DisplayOptions())
     internal fun changeDisplay(value: DisplayOptions) {
@@ -28,6 +31,8 @@ class MyRightsApplication : Application() {
         super.onCreate()
         catalogRepository = CatalogRepository(this)
         vaultStore = VaultStore(this)
+        crashConsent = CrashConsent.create(this, vaultStore)
+        crashConsent.start()
         diagnostics.configure(ReportOptions.read(vaultStore.reportOptions()))
         display.value = DisplayOptions.read(vaultStore.displayOptions())
         billingManager = PlayBillingManager(this, vaultStore)

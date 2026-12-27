@@ -30,6 +30,8 @@ internal data class DisplayOptions(
     val examples: Boolean = true,
     val showSearch: Boolean = true,
     val showChat: Boolean = true,
+    val voice: Boolean = true,
+    val clearChat: Boolean = false,
     val details: Boolean = false,
     val showLabels: Boolean = true,
     val showProgress: Boolean = true,
@@ -120,19 +122,17 @@ private fun Options(title: Int, options: List<Int>, selected: Int, update: (Int)
 }
 
 @Composable
-internal fun Personalization(greek: Boolean, editTiles: () -> Unit) {
+internal fun Personalization(greek: Boolean, page: SettingsSection, editTiles: () -> Unit) {
     val o = LocalOptions.current
     val set = LocalChange.current
     var reset by remember { mutableStateOf(false) }
-    Panel {
-        Text(stringResource(R.string.appearance), style = fonts.titleLarge)
+    if (page == SettingsSection.Appearance) Panel {
         Options(R.string.theme, listOf(R.string.system_ui, R.string.light_ui, R.string.dark_ui), o.theme) { set(o.copy(theme = it)) }
         Options(R.string.palette, listOf(R.string.teal, R.string.blue, R.string.plum), o.palette) { set(o.copy(palette = it)) }
         PreferenceSwitch(stringResource(R.string.large_text), o.large) { set(o.copy(large = it)) }
         PreferenceSwitch(stringResource(R.string.less_motion), o.reduceMotion) { set(o.copy(reduceMotion = it)) }
     }
-    Panel {
-        Text(stringResource(R.string.home), style = fonts.titleLarge)
+    if (page == SettingsSection.Home) Panel {
         FilledTonalButton(editTiles, Modifier.fillMaxWidth()) { Text(stringResource(R.string.choose_tiles)) }
         PreferenceSwitch(stringResource(R.string.list_layout), o.list) { set(o.copy(list = it)) }
         PreferenceSwitch(if (greek) "Εικονίδια στα θέματα" else tr("Topic icons"), o.icons) { set(o.copy(icons = it)) }
@@ -140,20 +140,19 @@ internal fun Personalization(greek: Boolean, editTiles: () -> Unit) {
         if (o.showSearch) PreferenceSwitch(if (greek) "Παράδειγμα αναζήτησης" else tr("Example in search box"), o.examples) { set(o.copy(examples = it)) }
         PreferenceSwitch(stringResource(R.string.ask), o.showChat) { set(o.copy(showChat = it)) }
     }
-    Panel {
-        Text(if (greek) "Οδηγοί και φάκελοι" else tr("Guides and cases"), style = fonts.titleLarge)
+    if (page == SettingsSection.Guides) Panel {
         PreferenceSwitch(if (greek) "Ανοιχτές λίστες εγγράφων και πηγών" else tr("Expand documents and sources"), o.details) { set(o.copy(details = it)) }
         PreferenceSwitch(if (greek) "Φορείς με αλφαβητική σειρά" else tr("Sort directory by name"), o.alphabetical) { set(o.copy(alphabetical = it)) }
         PreferenceSwitch(if (greek) "Πρώτα οι πρόσφατες αλλαγές" else tr("Most recently updated first"), o.newest) { set(o.copy(newest = it)) }
         PreferenceSwitch(if (greek) "Ονόματα φακέλων στη λίστα" else tr("Show private case names in list"), o.showLabels) { set(o.copy(showLabels = it)) }
         PreferenceSwitch(if (greek) "Πρόοδος συλλογής εγγράφων" else tr("Show checklist progress"), o.showProgress) { set(o.copy(showProgress = it)) }
-        TextButton({ reset = true }) { Text(stringResource(R.string.reset_ui)) }
     }
+    TextButton({ reset = true }) { Text(stringResource(R.string.reset_ui)) }
     if (reset) AlertDialog(onDismissRequest = { reset = false },
         title = { Text(stringResource(R.string.reset_ui)) },
         text = { Text(if (greek) "Θα επανέλθουν τα αρχικά χρώματα, τα θέματα και η διάταξη. Η γλώσσα και οι φάκελοί σας θα μείνουν όπως είναι."
             else tr("Reset colours, layout and favourite topics? Your language and cases will stay as they are.")) },
-        confirmButton = { TextButton({ set(DisplayOptions()); reset = false }) { Text(if (greek) "Επαναφορά" else tr("Reset")) } },
+        confirmButton = { TextButton({ set(DisplayOptions(voice = o.voice, clearChat = o.clearChat)); reset = false }) { Text(if (greek) "Επαναφορά" else tr("Reset")) } },
         dismissButton = { TextButton({ reset = false }) { Text(if (greek) "Άκυρο" else tr("Cancel")) } })
 }
 

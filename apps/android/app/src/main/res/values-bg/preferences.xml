@@ -1,0 +1,21 @@
+<resources>
+    <string name="menu_home">Начален екран</string>
+    <string name="menu_guides">Указания и папки</string>
+    <string name="menu_privacy">Поверителност и диагностика</string>
+    <string name="menu_storage">Резервни копия и изтриване</string>
+    <string name="menu_about">За приложението</string>
+    <string name="menu_support">Сигнали за проблеми</string>
+    <string name="voice_control">Микрофон при търсене и в чата</string>
+    <string name="clear_exit">Изтриване на разговора при затваряне</string>
+    <string name="crash_title">Отчети за сривове</string>
+    <string name="crash_body">Ако се съгласите, приложението веднага се свързва с Firebase на Google за настройки и идентификатори на инсталацията. Ако приложението се затвори неочаквано или блокира, при следващото му отваряне Crashlytics може да получи данни за грешката, приложението и устройството. Това ни помага да отстраним проблема. Не прикачваме папки, разговори или аудиозаписи. Съобщенията за грешки може да съдържат лични данни.</string>
+    <string name="crash_period">Google започва да изтрива отчетите и свързаните идентификатори след 90 дни. Споделянето е по избор. Можете да го спрете в настройките. Вече изпратените отчети и тези, които чакат изпращане, не могат да бъдат оттеглени.</string>
+    <string name="crash_allow">Разрешавам изпращането</string>
+    <string name="crash_decline">Без изпращане</string>
+    <string name="crash_stop">Спиране на изпращането</string>
+    <string name="crash_offline">Тази версия не изпраща отчети до Google чрез Firebase.</string>
+    <string name="crash_active">Разрешихте изпращането на отчети.</string>
+    <string name="crash_inactive">Изпращането е изключено.</string>
+    <string name="crash_error">Промяната не завърши. Проверете избора си при следващото отваряне.</string>
+    <string name="crash_learn">Как се използват данните ми?</string>
+</resources>

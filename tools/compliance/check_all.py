@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -44,7 +45,7 @@ INTERNET_PERMISSION = "android.permission.INTERNET"
 FORBIDDEN_TEXT_PATTERNS = [
     (re.compile(r"-----BEGIN (?:OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----"), "private_key"),
     (re.compile(r"(?i)(?:storePassword|keyPassword)\s*=\s*[\"'][^\"']+[\"']"), "hardcoded_keystore_password"),
-    (re.compile(r"(?i)\b(firebase-analytics|google-analytics|mixpanel|amplitude|crashlytics|sentry-android|segment\.com|appsflyer|adjust\.com|openai\.com|api\.anthropic\.com)\b"), "forbidden_cloud_or_telemetry_sdk"),
+    (re.compile(r"(?i)\b(firebase-analytics|google-analytics|mixpanel|amplitude|sentry-android|segment\.com|appsflyer|adjust\.com|openai\.com|api\.anthropic\.com)\b"), "forbidden_cloud_or_telemetry_sdk"),
     (re.compile(re.escape(INTERNET_PERMISSION), re.I), "unexpected_internet_permission"),
     (re.compile(r"(?i)android:allowBackup\s*=\s*\"true\""), "allow_backup_enabled"),
     (re.compile(r"(?i)(?:C:\\Users\\|/home/)[a-zA-Z0-9._-]+"), "local_user_path_leak"),
@@ -56,8 +57,32 @@ SKIP_DIRS = {".git", ".gradle", "build", "__pycache__", ".venv", "venv", "out", 
 SKIP_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".pdf", ".db", ".sqlite", ".jar", ".zip", ".apk", ".aab"}
 
 
+# Crash reporting is the only permitted Firebase feature. Keep the reviewed
+# transitive graph explicit, including the measurement interface, not Analytics.
+FIREBASE = {
+    "com.google.firebase:firebase-annotations:18.0.0",
+    "com.google.firebase:firebase-bom:35.3.0",
+    "com.google.firebase:firebase-common:23.0.0",
+    "com.google.firebase:firebase-components:20.0.0",
+    "com.google.firebase:firebase-config-interop:17.0.0",
+    "com.google.firebase:firebase-crashlytics:21.1.1",
+    "com.google.firebase:firebase-datatransport:21.0.0",
+    "com.google.firebase:firebase-encoders-json:19.0.0",
+    "com.google.firebase:firebase-encoders-proto:17.0.0",
+    "com.google.firebase:firebase-encoders:18.0.0",
+    "com.google.firebase:firebase-installations-interop:18.0.0",
+    "com.google.firebase:firebase-installations:20.0.1",
+    "com.google.firebase:firebase-measurement-connector:20.0.1",
+    "com.google.firebase:firebase-sessions:4.0.3",
+}
+
+
 def scan_leaks_and_zero_cost() -> list[str]:
     issues: list[str] = []
+    tracking = subprocess.run(["git", "ls-files", "-z", "--", "google-services.json", "**/google-services.json"],
+                              cwd=ROOT, capture_output=True)
+    if tracking.returncode or tracking.stdout:
+        issues.append("[private_google_configuration] inspect the Git index")
     # Keep workstation-specific terms private. Never echo matched text in CI logs.
     terms_file = ROOT / ".git" / "private-terms"
     terms = terms_file.read_text(encoding="utf-8").splitlines() if terms_file.is_file() else []
@@ -71,6 +96,10 @@ def scan_leaks_and_zero_cost() -> list[str]:
             continue
         # Don't flag this compliance script itself or gitleaks regex definitions
         rel = path.relative_to(ROOT).as_posix()
+        if path.name == "google-services.json":
+            if rel != "apps/android/app/src/release/google-services.json":
+                issues.append("[unexpected_google_configuration] use the ignored release file")
+            continue
         if rel in {"tools/compliance/check_all.py", ".gitleaks.toml"}:
             continue
 
@@ -79,6 +108,19 @@ def scan_leaks_and_zero_cost() -> list[str]:
         except UnicodeDecodeError:
             continue
 
+        if rel == "apps/android/app/gradle.lockfile":
+            libraries = {line.partition("=")[0] for line in text.splitlines() if line.startswith("com.google.firebase:")}
+            if libraries != FIREBASE:
+                issues.append("[unreviewed_firebase_components] review the release graph")
+        if path.suffix in (".java", ".kt") and "/src/" in rel and "/androidTest/" not in rel:
+            if "com.google.firebase" in text and rel != (
+                "apps/android/app/src/main/java/gr/myrights/app/diagnostics/CrashConsent.kt"
+            ):
+                issues.append(f"[unexpected_firebase_client] in {rel}")
+            if re.search(r"\b(setCrashlyticsCollectionEnabled|setDataCollectionDefaultEnabled|"
+                         r"setUserId|setCustomKey[s]?|recordException|setCrashlyticsCollectionEnabledAsync)\s*\("
+                         r"|\bsdk\s*\.\s*log\s*\(", text):
+                issues.append(f"[unexpected_reporting_data] in {rel}")
         if any(pattern.search(text) for pattern in private_patterns):
             issues.append(f"[private_term] in {rel}")
         for pattern, tag in FORBIDDEN_TEXT_PATTERNS:
@@ -87,6 +129,8 @@ def scan_leaks_and_zero_cost() -> list[str]:
                 continue
             if tag == "unexpected_internet_permission":
                 if rel.endswith(".md") or rel.startswith("docs/"):
+                    continue
+                if rel == "apps/android/app/src/reporting/AndroidManifest.xml":
                     continue
                 # Allow explicit tools:node="remove" lines that strip transitive INTERNET permissions
                 offending = [ln for ln in text.splitlines() if pattern.search(ln) and 'tools:node="remove"' not in ln]

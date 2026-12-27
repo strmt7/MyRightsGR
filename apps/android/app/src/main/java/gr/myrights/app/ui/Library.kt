@@ -238,12 +238,23 @@ internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Se
     }
 }
 
+internal enum class SettingsSection(val title: Int, val icon: ImageVector) {
+    Appearance(R.string.appearance, Icons.Outlined.Palette),
+    Home(R.string.menu_home, Icons.Outlined.Widgets),
+    Guides(R.string.menu_guides, Icons.Outlined.MenuBook),
+    Privacy(R.string.menu_privacy, Icons.Outlined.Lock),
+    Support(R.string.menu_support, Icons.Outlined.HelpOutline),
+    Storage(R.string.menu_storage, Icons.Outlined.Backup),
+    About(R.string.menu_about, Icons.Outlined.Info)
+}
+
 @Composable
 internal fun SettingsTab(
     app: MyRightsApplication, catalog: CatalogPackage, isGreek: Boolean, isPro: Boolean,
     flagSecure: Boolean, onFlagSecureChanged: (Boolean) -> Unit, onLanguageChanged: (String) -> Unit, onOpenPro: () -> Unit,
     onCatalogUpdated: (CatalogPackage) -> Unit, onRestore: (List<CaseRecord>) -> Unit, onDeleteAllData: () -> Unit
 ) {
+    var section by rememberSaveable { mutableStateOf<SettingsSection?>(null) }
     var tiles by rememberSaveable { mutableStateOf(false) }
     var report by rememberSaveable { mutableStateOf(false) }
     var privacy by rememberSaveable { mutableStateOf(false) }
@@ -275,38 +286,81 @@ internal fun SettingsTab(
                 style = fonts.bodyMedium, color = colors.onSurfaceVariant,
             )
         }
-        OutlinedButton({ privacy = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.privacy_title)) }
-        OutlinedButton({ report = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.report_problem)) }
-        ReportOptionsButton(Modifier.fillMaxWidth())
-        Personalization(isGreek) { tiles = true }
         Panel {
-            Text(if (isGreek) "Αντίγραφα ασφαλείας" else tr("Backups"), style = fonts.titleMedium)
-            Text(
-                if (isGreek) "Ο κωδικός που θα ορίσετε προστατεύει το αντίγραφο. Θα τον χρειαστείτε για την επαναφορά."
-                else tr("Choose a password to encrypt your backup. You’ll need it to restore your cases."),
-                style = fonts.bodyMedium,
-            )
-            BackupControls(app.vaultStore, isGreek, isPro, onOpenPro, onRestore)
-        }
-        Panel {
-            Text(if (isGreek) "Πώς λειτουργεί η εφαρμογή" else tr("How the app works"), style = fonts.titleMedium)
-            Text(stringResource(R.string.disclaimer_short), style = fonts.bodyMedium)
-            Text(stringResource(R.string.ai_act_notice), style = fonts.bodyMedium)
-            CatalogImport(app.catalogRepository, isGreek, onCatalogUpdated)
-            TextButton({ showLicenses = true }) { Text(if (isGreek) "Άδειες λογισμικού" else tr("Software licenses")) }
-            val status = when (catalog.status) {
-                CatalogStatus.draft -> if (isGreek) "Εκκρεμεί νομικός έλεγχος" else tr("Awaiting legal review")
-                CatalogStatus.reviewed -> if (isGreek) "Έχει ελεγχθεί" else tr("Reviewed")
-                CatalogStatus.published -> if (isGreek) "Δημοσιευμένος κατάλογος" else tr("Published directory")
-                CatalogStatus.suspended -> if (isGreek) "Σε αναστολή" else tr("Suspended")
-                CatalogStatus.retired -> if (isGreek) "Έχει αποσυρθεί" else tr("Withdrawn")
+            SettingsSection.entries.forEachIndexed { index, item ->
+                if (index > 0) HorizontalDivider(color = colors.outlineVariant)
+                Row(Modifier.fillMaxWidth().heightIn(min = 56.dp)
+                    .clickable(role = Role.Button) { section = item }.padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    if (!needsTextSpace) Token(item.icon)
+                    Text(stringResource(item.title), Modifier.weight(1f), style = fonts.titleMedium)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, tint = colors.primary,
+                        modifier = Modifier.size(20.dp))
+                }
             }
-            Text((if (isGreek) "Έκδοση " else tr("Version ")) + BuildConfig.VERSION_NAME + "\n" +
-                (if (isGreek) "Κατάλογος " else tr("Directory ")) + catalog.catalogVersion + " · " + status,
-                style = fonts.labelSmall, color = colors.onSurfaceVariant)
         }
-        TextButton({ confirmErase = true }, Modifier.fillMaxWidth(), colors = ButtonDefaults.textButtonColors(contentColor = colors.error)) {
-            Text(if (isGreek) "Διαγραφή δεδομένων από τη συσκευή" else tr("Erase data from this device"))
+    }
+    section?.let { page ->
+        PageDialog(stringResource(page.title), isGreek, { section = null }) {
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(pageInsets),
+                verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                when (page) {
+                    SettingsSection.Appearance, SettingsSection.Home, SettingsSection.Guides ->
+                        Personalization(isGreek, page) { tiles = true }
+                    SettingsSection.Support -> Panel {
+                        FilledTonalButton({ report = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.report_problem)) }
+                        ReportOptionsButton(Modifier.fillMaxWidth())
+                    }
+                    SettingsSection.Privacy -> {
+                        OutlinedButton({ privacy = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.privacy_title)) }
+                        val options = LocalOptions.current
+                        val set = LocalChange.current
+                        Panel {
+                            PreferenceSwitch(stringResource(R.string.voice_control), options.voice) { set(options.copy(voice = it)) }
+                            PreferenceSwitch(stringResource(R.string.clear_exit), options.clearChat) { set(options.copy(clearChat = it)) }
+                        }
+                        CrashControls(app.crashConsent)
+                        Panel {
+                            Text(stringResource(R.string.report_android), style = fonts.titleMedium)
+                            Text(stringResource(R.string.report_play))
+                        }
+                    }
+                    SettingsSection.Storage -> {
+                        Panel {
+                            Text(if (isGreek) "Αντίγραφα ασφαλείας" else tr("Backups"), style = fonts.titleMedium)
+                            Text(
+                                if (isGreek) "Ο κωδικός που θα ορίσετε προστατεύει το αντίγραφο. Θα τον χρειαστείτε για την επαναφορά."
+                                else tr("Choose a password to encrypt your backup. You’ll need it to restore your cases."),
+                                style = fonts.bodyMedium,
+                            )
+                            BackupControls(app.vaultStore, isGreek, isPro, { section = null; onOpenPro() }, onRestore)
+                        }
+                        TextButton({ confirmErase = true }, Modifier.fillMaxWidth(), colors = ButtonDefaults.textButtonColors(contentColor = colors.error)) {
+                            Text(if (isGreek) "Διαγραφή δεδομένων από τη συσκευή" else tr("Erase data from this device"))
+                        }
+                    }
+                    SettingsSection.About -> {
+                        Panel {
+                            Text(if (isGreek) "Πώς λειτουργεί η εφαρμογή" else tr("How the app works"), style = fonts.titleMedium)
+                            Text(stringResource(R.string.disclaimer_short), style = fonts.bodyMedium)
+                            Text(stringResource(R.string.ai_act_notice), style = fonts.bodyMedium)
+                            CatalogImport(app.catalogRepository, isGreek, onCatalogUpdated)
+                            TextButton({ showLicenses = true }) { Text(if (isGreek) "Άδειες λογισμικού" else tr("Software licenses")) }
+                            val status = when (catalog.status) {
+                                CatalogStatus.draft -> if (isGreek) "Εκκρεμεί νομικός έλεγχος" else tr("Awaiting legal review")
+                                CatalogStatus.reviewed -> if (isGreek) "Έχει ελεγχθεί" else tr("Reviewed")
+                                CatalogStatus.published -> if (isGreek) "Δημοσιευμένος κατάλογος" else tr("Published directory")
+                                CatalogStatus.suspended -> if (isGreek) "Σε αναστολή" else tr("Suspended")
+                                CatalogStatus.retired -> if (isGreek) "Έχει αποσυρθεί" else tr("Withdrawn")
+                            }
+                            Text((if (isGreek) "Έκδοση " else tr("Version ")) + BuildConfig.VERSION_NAME + "\n" +
+                                (if (isGreek) "Κατάλογος " else tr("Directory ")) + catalog.catalogVersion + " · " + status,
+                                style = fonts.labelSmall, color = colors.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
         }
     }
     if (tiles) TileEditor(isGreek) { tiles = false }
@@ -339,6 +393,7 @@ internal fun PrivacyPolicy(greek: Boolean, close: () -> Unit) {
             R.string.privacy_sharing_title to R.string.privacy_sharing_body,
             R.string.privacy_report_title to R.string.privacy_report_body,
             R.string.report_choices to R.string.report_count_info,
+            R.string.crash_title to R.string.crash_body,
             R.string.report_android to R.string.report_play,
             R.string.privacy_erase_title to R.string.privacy_erase_body,
             R.string.privacy_authority_title to R.string.privacy_authority_body
@@ -351,6 +406,10 @@ internal fun PrivacyPolicy(greek: Boolean, close: () -> Unit) {
                 Panel {
                     Text(stringResource(title), Modifier.semantics { heading() }, style = fonts.titleMedium)
                     Text(stringResource(body), style = fonts.bodyLarge)
+                    if (title == R.string.crash_title) {
+                        Text(stringResource(R.string.crash_period))
+                        if (!BuildConfig.CRASH_REPORTS_CONFIGURED) Text(stringResource(R.string.crash_offline))
+                    }
                 }
             }
         }
