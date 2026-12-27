@@ -75,6 +75,7 @@ android {
             // Installable, offline evaluation. Upgrade the existing local alpha with the same test key.
             initWith(getByName("release"))
             matchingFallbacks += "release"
+            proguardFile("assistant-rules.pro")
             signingConfig = signingConfigs.getByName("debug")
             buildConfigField("boolean", "CRASH_REPORTS_CONFIGURED", "false")
         }

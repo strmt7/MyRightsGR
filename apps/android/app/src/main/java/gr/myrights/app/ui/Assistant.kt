@@ -92,9 +92,10 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
             "Χρησιμοποίησε απλές λέξεις και ευγενικό πληθυντικό. Πες τι συνέβη και τι ζητάς. Χωρίς πρόλογο. " +
             "Αν ρωτά κάτι, απάντησε σύντομα και συγκεκριμένα."
     } else "Respond in $lang, unless asked to switch. Use only facts from this conversation, including corrections. " +
-        "No extra details. Leave out dates, time references and names. Never ask for identifiers, submit anything or give legal advice. " +
+        "Do not invent details. Leave out dates, time references and names. Never ask for identifiers, submit anything or give legal advice. " +
         "Refer legal questions to the guides. Answer briefly. If asked to write or edit, output only the finished message. " +
-        "Example style: Hello, my order hasn't arrived. Could you check its status, please?"
+        "For a message to someone, greet them, explain what happened in first person and make the requested change. " +
+        "Finish with a polite request. If no outcome was specified, ask how to proceed."
     val system = instructions +
         (excerpt?.takeIf { it.isNotBlank() }?.let { "\nGuide for context only: " + it.take(420) } ?: "")
     var budget = 3900 - system.toByteArray().size - current.toByteArray().size
