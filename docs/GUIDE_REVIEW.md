@@ -1,6 +1,6 @@
 # Review of the offline guides
 
-27 December 2026 · Catalogue 2026.12.27.5 · Engineering and editorial review. Independent legal and language decisions remain open.
+27 December 2026 · Catalogue 2026.12.27.6 · Engineering and editorial review. Independent legal and language decisions remain open.
 
 ## What readers can do
 
@@ -26,7 +26,7 @@ For each language compare the letter and subject with the guide, recipient, actu
 
 | Topic | What changed and what to verify |
 | --- | --- |
-| Withdrawal | [Law 4933/2022, Articles 3ε through 3ιβ of the consumer law](https://api.et.gr/apiLAW/1/2022/4933/pdf#page=16) distinguishes the ordinary 14 days from 30 for specified sales visits and excursions. Check separate deliveries, recurring supplies, missing information, exceptions, service completion and digital supply. [Law 5317/2026, Article 69](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=63) adds an online route. Keep the dated acknowledgement. |
+| Withdrawal | [Law 4933/2022, Articles 3ε through 3ιβ of the consumer law](https://api.et.gr/apiLAW/1/2022/4933/pdf#page=15) distinguishes the ordinary 14 days from 30 for specified sales visits and excursions. Check separate deliveries, recurring supplies, missing information, exceptions, service completion and digital supply. [Law 5317/2026, Article 69](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=63) adds an online route. Keep the dated acknowledgement. |
 | Faulty goods | [Civil Code Articles 545 and 554–555](https://api.et.gr/apiLAW/1/2022/4967/pdf#page=13) address early defects, remedies and limitation. Check a significant defect, prompt notification, any pause or interruption and ongoing digital supply. [Article 102](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=91) and [Article 143(3)](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=122) require checking both contract date and choice of repair. A commercial warranty is separate. |
 | Tax and social insurance | [Tax Procedure Code Article 72(1)](https://api.et.gr/apiLAW/1/2024/5104/pdf#page=44) and the [AADE service](https://www.aade.gr/endikofaneis-prosfyges) require attention to the issuing service, formal service or omission, residence, the August pause and exclusions. Verify the decision, method of notification and filing instructions separately for e-EFKA. No generic petition for either appeal. |
 | Data rights and insurance | Check [which data complaint applies](https://www.dpa.gr/el/polites/katagelia_stin_arxi). An unsatisfactory response and a missed response period are different events. Distinguish the [insurer’s response](https://www.bankofgreece.gr/kiries-leitourgies/epopteia/epopteia-idiwtikhs-asfalishs/kataggelies-aitiaseis-idiwtikh-asfalish), the [Consumer Ombudsman](https://www.synigoroskatanaloti.gr/el/ypoboli-anaforas) and the insurance claim itself. |

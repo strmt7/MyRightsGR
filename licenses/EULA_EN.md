@@ -54,4 +54,4 @@ Keep a secure copy before deleting data, uninstalling or changing devices. The p
 
 Greek law applies subject to mandatory protections in the country where you habitually reside. You retain your rights to a competent court and any available out-of-court settlement procedure. Nothing limits liability where a limitation would be unlawful, including mandatory consumer protections. Any change to these terms must respect existing rights and applicable notice and consent requirements.
 
-See the [Greek withdrawal rules](https://api.et.gr/apiLAW/1/2022/4933/pdf#page=16), [online withdrawal function](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=63) and [digital content remedies](https://api.et.gr/apiLAW/1/2022/4967/pdf#page=7).
+See the [Greek withdrawal rules](https://api.et.gr/apiLAW/1/2022/4933/pdf#page=15), [online withdrawal function](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=63) and [digital content remedies](https://api.et.gr/apiLAW/1/2022/4967/pdf#page=7).
