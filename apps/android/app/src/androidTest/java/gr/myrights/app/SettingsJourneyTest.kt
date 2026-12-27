@@ -326,7 +326,11 @@ class SettingsJourneyTest {
             chat.draft = "δοκιμή"
             chat.add("παράδειγμα", mine = true)
         }
-        device.pressBack()
+        // A system Back event may dismiss only the soft keyboard on Android 8.
+        // Leave the conversation through its own navigation control.
+        compose.onNodeWithText("δοκιμή").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Πίσω").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Τι σας απασχολεί;").assertIsDisplayed()
         compose.waitForIdle()
         scenario.onActivity {
             val chat = ViewModelProvider(it)[Session::class.java].intake.chat
