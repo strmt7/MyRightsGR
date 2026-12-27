@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-27",
   "default_runtime": "deterministic_fallback",
   "production_ai_enabled": false,
   "candidates": [
@@ -17,6 +17,21 @@
       "approved": true,
       "rollback_target": null,
       "notes": "Zero-hallucination deterministic Rights Graph engine. Mandatory baseline on all Android devices."
+    },
+    {
+      "id": "gemma-4-e2b-it-litert",
+      "family": "Gemma 4",
+      "version": "E2B-it",
+      "source_url": "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/tree/c6a1202a829ddd234650c1adaebfa7215c935c8b",
+      "license": "Apache-2.0",
+      "greek_supported": null,
+      "min_ram_gb": 8,
+      "runtime": "LiteRT-LM 0.21.0 (Android debug only)",
+      "weights_sha256": "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415",
+      "benchmark_report": null,
+      "approved": false,
+      "rollback_target": "deterministic_fallback",
+      "notes": "Local topic proposals only. No weights in the app. Needs Greek, Greeklish and English validation on physical Android devices."
     },
     {
       "id": "qwen3.5-2b-q4",

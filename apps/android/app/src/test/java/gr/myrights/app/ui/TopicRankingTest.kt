@@ -87,4 +87,24 @@ class TopicRankingTest {
         assertTrue(matches(scores).isNotEmpty())
         assertEquals(matches(emptyMap()), matches(scores))
     }
+
+    @Test fun modelGuessCannotDisplaceGreeklishParcelOrSupplyFacts() {
+        val lexical = suggestions("xathike to dema mou", retriever, catalog, engine)
+        assertEquals("courier", lexical.first().key)
+        assertEquals(lexical, proposedTopics(lexical, "social_security"))
+        assertTrue(proposedTopics(emptyList(), "submit").isEmpty())
+        assertEquals("labour", proposedTopics(emptyList(), "labour").single().key)
+        listOf("Τι χαρτιά χρειάζομαι;", "ti xartia xreiazomai", "which documents?")
+            .forEach { assertEquals(Request.Evidence, requestFor(it)) }
+        assertEquals(Request.Urgent, requestFor("κινδυνεύω τώρα"))
+        assertEquals(Request.Deadline, requestFor("pote ligei i prothesmia"))
+        val chat = ConversationState()
+        repeat(55) { chat.add("turn $it", true) }
+        assertEquals(48, chat.turns.size)
+        chat.draft = "unsent"
+        chat.proposals = lexical
+        assertTrue(chat.intake.facts().isEmpty())
+        chat.clear()
+        assertTrue(chat.turns.isEmpty() && chat.draft.isEmpty() && chat.proposals.isEmpty())
+    }
 }

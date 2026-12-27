@@ -111,3 +111,20 @@ The bilingual revision `344c624` used the same API 36 host-GPU device with the o
 Use [Android accessibility testing](https://developer.android.com/guide/topics/ui/accessibility/testing) for TalkBack, switch navigation, keyboard focus and the image masking interaction. Test actual physical phones and tablets with [release-like benchmarks](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview), especially transitions, first composition, large case histories, evidence imports and low-memory recovery. Complete [Google Play billing tests](https://developer.android.com/google/play/billing/test) in a real test track.
 
 Design references include [window size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes), [touch target defaults](https://developer.android.com/develop/ui/compose/accessibility/api-defaults), [state-based editing](https://developer.android.com/develop/ui/compose/text/migrate-state-based), [graphics layers](https://developer.android.com/develop/ui/compose/graphics/draw/modifiers) and [animation guidance](https://developer.android.com/develop/ui/compose/animation/quick-guide).
+
+## Customisation and conversation checks
+
+The locale menu uses native language names, flags and a selection indicator.
+Screenshot blocking starts enabled and follows the saved foreground choice.
+The activity independently secures the window when paused. Changes to layout
+and colours leave privacy settings and saved cases alone.
+
+The local assistant accepts messages and offers matching topics. Only the
+user can confirm a topic or an answer. Turns are held in memory, limited to
+48 and excluded from reports and exports. The optional Android debug trial
+uses the pinned Gemma 4 E2B text artifact from the model registry in the
+test app’s no-backup directory. It only accepts exact catalog topic keys.
+Do not place model files in source control. The emulator trial incorrectly
+ranked social security above parcels for a Greeklish lost-parcel message.
+Use the lexical match first, and only try the model if no match was found.
+This result is not a physical-device benchmark or a release approval.

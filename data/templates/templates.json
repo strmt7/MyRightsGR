@@ -517,5 +517,77 @@
       "src_hobis_scope",
       "src_hobis"
     ]
+  },
+  {
+    "id": "tpl_consumer_merchant_step1",
+    "title_el": "Σχετικά με την αγορά μου",
+    "title_en": "Help with my purchase",
+    "required_facts": ["sender_name", "order_ref", "summary"],
+    "body_el": "Σχετικά με την αγορά μου\n\nΣας γράφω για την αγορά με αριθμό {{order_ref}}. Παρακαλώ ενημερώστε με πώς μπορούμε να λύσουμε το παρακάτω πρόβλημα.\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
+    "body_en": "Help with my purchase\n\nI’m writing about purchase {{order_ref}}. Please let me know how we can resolve the following issue.\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
+    "source_ids": ["src_law_2251_1994", "src_synigoros_katanaloti"]
+  },
+  {
+    "id": "tpl_consumer_digital_content",
+    "title_el": "Πρόβλημα με ψηφιακό περιεχόμενο ή υπηρεσία",
+    "title_en": "Problem with digital content or a service",
+    "required_facts": ["sender_name", "order_ref", "summary"],
+    "body_el": "Πρόβλημα με ψηφιακό περιεχόμενο ή υπηρεσία\n\nΣτην αγορά με αριθμό {{order_ref}} αντιμετώπισα το παρακάτω πρόβλημα. Μπορείτε να το ελέγξετε και να μου εξηγήσετε τι χρειάζεται για να αποκατασταθεί η λειτουργία;\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
+    "body_en": "Problem with digital content or a service\n\nI’m having the following problem with purchase {{order_ref}}. Could you look into it and explain how to get it working?\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
+    "source_ids": ["src_law_4967_2022"]
+  },
+  {
+    "id": "tpl_eett_telecom_escalation",
+    "title_el": "Προς την ΕΕΤΤ · Τηλεφωνία και ίντερνετ",
+    "title_en": "To EETT · Phone and internet service",
+    "required_facts": ["sender_name", "order_ref", "summary"],
+    "body_el": "Προς την ΕΕΤΤ · Τηλεφωνία και ίντερνετ\n\nΠαρακαλώ να εξετάσετε το παρακάτω ζήτημα στο πλαίσιο των αρμοδιοτήτων σας. Ο αριθμός αναφοράς του παραπόνου μου στον πάροχο είναι {{order_ref}}.\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
+    "body_en": "To EETT · Phone and internet service\n\nPlease review the following issue within your remit. My complaint reference with the provider is {{order_ref}}.\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
+    "source_ids": ["src_eett_telecom", "src_telecom_form"]
+  },
+  {
+    "id": "tpl_eett_courier_escalation",
+    "title_el": "Προς την ΕΕΤΤ · Ταχυδρομικές υπηρεσίες",
+    "title_en": "To EETT · Postal services",
+    "required_facts": ["sender_name", "order_ref", "summary"],
+    "body_el": "Προς την ΕΕΤΤ · Ταχυδρομικές υπηρεσίες\n\nΠαρακαλώ να εξετάσετε το παράπονό μου για την αποστολή {{order_ref}}. Περιγράφω τι συνέβη και τις ενέργειες που έχω κάνει μέχρι σήμερα.\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
+    "body_en": "To EETT · Postal services\n\nPlease review my complaint about parcel {{order_ref}}. Here is what happened and what I have done so far.\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
+    "source_ids": ["src_eett_postal", "src_postal_steps"]
+  },
+  {
+    "id": "tpl_raaey_energy_complaint",
+    "title_el": "Παράπονο για παροχή ενέργειας μέσω MyRAE",
+    "title_en": "Energy service complaint through MyRAE",
+    "required_facts": ["sender_name", "order_ref", "summary"],
+    "body_el": "Παράπονο για παροχή ενέργειας μέσω MyRAE\n\nΓια την παροχή {{order_ref}} θα ήθελα να εξετάσετε το παρακάτω ζήτημα και να μου απαντήσετε γραπτώς.\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
+    "body_en": "Energy service complaint through MyRAE\n\nPlease look into the issue below with supply {{order_ref}} and reply in writing.\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
+    "source_ids": ["src_raaey", "src_energy_myrae", "src_energy_mediation"]
+  },
+  {
+    "id": "tpl_water_utility_raaey",
+    "title_el": "Προς την υπηρεσία ύδρευσης",
+    "title_en": "To the water supplier",
+    "required_facts": ["sender_name", "order_ref", "summary"],
+    "body_el": "Προς την υπηρεσία ύδρευσης\n\nΣας γράφω για την παροχή νερού {{order_ref}}. Παρακαλώ να ελέγξετε το ζήτημα που περιγράφω και να με ενημερώσετε για τις ενέργειές σας.\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
+    "body_en": "To the water supplier\n\nI’m writing about water supply {{order_ref}}. Please investigate the issue below and let me know what steps you take.\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
+    "source_ids": ["src_raaey", "src_synigoros_politi"]
+  },
+  {
+    "id": "tpl_dpa_complaint",
+    "title_el": "Προς την Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα",
+    "title_en": "To the Hellenic Data Protection Authority",
+    "required_facts": ["sender_name", "order_ref", "summary"],
+    "body_el": "Προς την Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα\n\nΠαρακαλώ να εξετάσετε αν το παρακάτω περιστατικό εμπίπτει στην αρμοδιότητά σας. Στοιχεία του αιτήματός μου προς τον οργανισμό που επεξεργάζεται τα δεδομένα μου: {{order_ref}}.\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
+    "body_en": "To the Hellenic Data Protection Authority\n\nPlease consider whether this matter falls within your remit. Details of my request to the organisation processing my data: {{order_ref}}.\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
+    "source_ids": ["src_dpa_gr", "src_gdpr_2016_679"]
+  },
+  {
+    "id": "tpl_hcaa_eu261_escalation",
+    "title_el": "Προς την Αρχή Πολιτικής Αεροπορίας",
+    "title_en": "To the Hellenic Civil Aviation Authority",
+    "required_facts": ["sender_name", "order_ref", "summary"],
+    "body_el": "Προς την Αρχή Πολιτικής Αεροπορίας\n\nΣας γράφω για την πτήση {{order_ref}}. Παρακαλώ να εξετάσετε το περιστατικό και την επικοινωνία μου με την αεροπορική εταιρεία.\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
+    "body_en": "To the Hellenic Civil Aviation Authority\n\nPlease review what happened on flight {{order_ref}} and my correspondence with the airline.\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
+    "source_ids": ["src_eu261_hcaa"]
   }
 ]

@@ -65,6 +65,8 @@ android {
 }
 
 dependencies {
+    // Optional on-device topic evaluation. No model or runtime in release.
+    debugImplementation(libs.litertlm.android)
     implementation(project(":packages:domain"))
     implementation(project(":packages:rules"))
     implementation(project(":packages:retrieval"))

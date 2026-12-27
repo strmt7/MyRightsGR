@@ -81,6 +81,7 @@ internal enum class Stage { Start, Details, Results }
 @Stable
 internal class Intake {
     val description = TextFieldState()
+    val chat by lazy { ConversationState() }
     val query get() = description.text.toString()
     var stage by mutableStateOf(Stage.Start)
     var sector by mutableStateOf<Sector?>(null)
@@ -188,6 +189,23 @@ internal fun IntakeTab(
     onCreateCase: (RouteMatch, String, Map<String, String>) -> Unit
 ) {
     val focus = LocalFocusManager.current
+    val chat = state.chat
+    if (chat.visible && active) {
+        if (chat.version != catalog.catalogVersion) {
+            chat.clear()
+            chat.version = catalog.catalogVersion
+        }
+        ConversationPage(chat, catalog, engine, retriever, isGreek, onEmergency, { confirmed ->
+            confirmed.sector?.let {
+                state.description.clearText()
+                state.submitted = null
+                state.choose(it, !confirmed.hasQuestions())
+                state.answers.clear()
+                state.answers.putAll(confirmed.answers)
+                state.stage = Stage.Results
+            }
+        }, onDirectory)
+    }
     val urgent = remember(state.query) { EmergencyDetector.isEmergency(state.query) }
     val back = { focus.clearFocus(); state.back() }
     BackHandler(enabled = active && state.stage != Stage.Start, onBack = back)
@@ -230,15 +248,27 @@ private fun Start(
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val width = maxWidth / LocalDensity.current.fontScale
+        val compact = maxHeight < 610.dp
         val count = when {
             options.list -> 1
             width >= 542.dp -> 3
             width >= 327.dp -> 2
             else -> 1
         }
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = if (compact) PaddingValues(12.dp) else pageInsets, verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp)) {
             item {
-                Heading(stringResource(R.string.home_title))
+                if (compact && options.showChat) Row(Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.home_title), Modifier.weight(1f).semantics { heading() }, style = fonts.titleLarge)
+                    FilledTonalButton({ focus.clearFocus(); state.chat.visible = true },
+                        contentPadding = PaddingValues(horizontal = 12.dp)) {
+                        Icon(Icons.Outlined.ChatBubbleOutline, if (width < 300.dp) stringResource(R.string.ask) else null)
+                        if (width >= 300.dp) {
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.ask))
+                        }
+                    }
+                } else Heading(stringResource(R.string.home_title))
             }
             item {
                 if (urgent) {
@@ -247,9 +277,17 @@ private fun Start(
                             else "If you’re in immediate danger, call 112. See other numbers for help.", true)
                     }
                 }
-                if (options.showSearch || state.query.isNotEmpty()) Composer(state, greek) {
+                if (options.showSearch || state.query.isNotEmpty()) Composer(state, greek, compact) {
                     focus.clearFocus()
                     state.submitted = state.query
+                }
+            }
+            if (options.showChat && !compact) item {
+                FilledTonalButton({ focus.clearFocus(); state.chat.visible = true },
+                    Modifier.fillMaxWidth().heightIn(min = 50.dp), shape = MaterialTheme.shapes.medium) {
+                    Icon(Icons.Outlined.ChatBubbleOutline, null)
+                    Spacer(Modifier.width(10.dp))
+                    Text(stringResource(R.string.ask))
                 }
             }
             item {
@@ -287,15 +325,15 @@ private fun Start(
 }
 
 @Composable
-private fun Composer(state: Intake, greek: Boolean, submit: () -> Unit) {
+private fun Composer(state: Intake, greek: Boolean, compact: Boolean, submit: () -> Unit) {
     val hint = stringResource(if (LocalOptions.current.examples) R.string.home_hint else R.string.search_action)
     val canSearch = state.query.isNotBlank()
     Surface(Modifier.fillMaxWidth().padding(top = 5.dp), color = colors.surface,
         shape = MaterialTheme.shapes.extraLarge, border = BorderStroke(1.dp, colors.outlineVariant), shadowElevation = 1.dp) {
-        Column(Modifier.padding(17.dp)) {
+        Column(Modifier.padding(if (compact) 10.dp else 17.dp)) {
             BasicTextField(
                 state = state.description, inputTransformation = InputTransformation.maxLengthReject(4000),
-                textStyle = fonts.bodyLarge.copy(color = colors.onSurface), lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 2, maxHeightInLines = 5),
+                textStyle = fonts.bodyLarge.copy(color = colors.onSurface), lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = if (compact) 1 else 2, maxHeightInLines = 5),
                 modifier = Modifier.fillMaxWidth().semantics { contentDescription = if (greek) "Περιγραφή" else "Description" },
                 cursorBrush = SolidColor(colors.primary), decorator = { input ->
                     Box(Modifier.fillMaxWidth().padding(3.dp)) {

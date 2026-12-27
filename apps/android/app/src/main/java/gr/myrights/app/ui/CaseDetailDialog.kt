@@ -664,7 +664,7 @@ internal fun CaseDetailDialog(
 }
 
 fun openVerifiedUrl(context: Context, url: String, authority: AuthorityRecord) {
-    val greek = context.resources.configuration.locales[0]?.language != "en"
+    val greek = context.resources.configuration.locales[0]?.language == "el"
     if (!DomainAllowlistValidator.isAllowedUrl(url, authority)) {
         Toast.makeText(context, if (greek) "Ο σύνδεσμος δεν επαληθεύτηκε και δεν άνοιξε." else "Couldn’t verify this link. It wasn’t opened.", Toast.LENGTH_LONG).show()
         return
