@@ -1,6 +1,8 @@
 package gr.myrights.app
 
 import android.graphics.Bitmap
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.get
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.RectF
@@ -137,7 +139,7 @@ class VaultDeviceTest {
             InstrumentationRegistry.getArguments().getString("disposableVault") == "true")
         val store = VaultStore(context)
         assumeTrue(store.loadCases().isEmpty())
-        val image = Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.RED) }
+        val image = createBitmap(100, 100).apply { eraseColor(Color.RED) }
         val file = File.createTempFile("fixture", ".png", context.cacheDir)
         try {
             file.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
@@ -146,11 +148,11 @@ class VaultDeviceTest {
             assertArrayEquals(file.readBytes(), store.readEvidenceBytes(original))
             val data = requireNotNull(store.readEvidenceBytes(copy))
             val masked = BitmapFactory.decodeByteArray(data, 0, data.size)
-            assertEquals(Color.BLACK, masked.getPixel(10, 10))
-            assertEquals(Color.BLACK, masked.getPixel(0, 0))
-            assertEquals(Color.BLACK, masked.getPixel(50, 50))
-            assertEquals(Color.RED, masked.getPixel(51, 51))
-            assertEquals(Color.RED, masked.getPixel(90, 90))
+            assertEquals(Color.BLACK, masked[10, 10])
+            assertEquals(Color.BLACK, masked[0, 0])
+            assertEquals(Color.BLACK, masked[50, 50])
+            assertEquals(Color.RED, masked[51, 51])
+            assertEquals(Color.RED, masked[90, 90])
             val other = store.saveRedactedCopy(original, image, listOf(RectF(.5f, .5f, 1f, 1f))).getOrThrow()
             val record = CaseRecord("sample", "Synthetic", "fixture", "p", "a", "1",
                 evidence = listOf(original, other, copy), createdAtIso = "", updatedAtIso = "",

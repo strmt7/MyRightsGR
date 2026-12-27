@@ -5,6 +5,12 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  schedule:
+    - cron: '27 4 * * 2'
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
@@ -42,6 +48,10 @@ jobs:
         run: python tools/compliance/check_all.py
 
   kotlin-core-tests:
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,6 +62,8 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-disabled: true
       - name: Install Android SDK packages
         run: |
           if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/android" ]; then
@@ -63,3 +75,61 @@ jobs:
           fi
       - name: Run Kotlin and Android checks
         run: ./gradlew :packages:domain:test :packages:rules:test :packages:retrieval:test :packages:adapters:test :packages:inference:test :apps:android:app:testDebugUnitTest :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest :apps:android:app:lintDebug :apps:android:app:lintRelease :apps:android:app:bundleRelease --no-daemon --max-workers=2
+
+      - name: Publish android-debug diagnostics
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: quality/android-debug
+          sarif_file: apps/android/app/build/reports/lint-results-debug.sarif
+      - name: Publish android-release diagnostics
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: quality/android-release
+          sarif_file: apps/android/app/build/reports/lint-results-release.sarif
+
+  tooling-quality:
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+      - name: Install pinned quality tools on the runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo 'ruff==0.17.8 --hash=sha256:c7bd5ecaa7d7546b337e0219be60a935b1bb9ef390fa337c7879b691bc022824' > "$RUNNER_TEMP/quality.txt"
+          python -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/quality.txt"
+          cd "$RUNNER_TEMP"
+          gh release download v1.7.12 -R rhysd/actionlint -p actionlint_1.7.12_linux_amd64.tar.gz
+          echo '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  actionlint_1.7.12_linux_amd64.tar.gz' | sha256sum --check
+          tar -xzf actionlint_1.7.12_linux_amd64.tar.gz actionlint
+      - name: Check Python and workflow correctness
+        run: |
+          mkdir -p reports
+          status=0
+          ruff check --isolated --no-cache --target-version py315 --select E9,F --output-format=sarif . > reports/python.sarif || status=1
+          "$RUNNER_TEMP/actionlint" -shellcheck= -pyflakes= -format '{{json .}}' .github/workflows/*.yml > "$RUNNER_TEMP/workflow.json" || status=1
+          python tools/compliance/workflow_diagnostics.py < "$RUNNER_TEMP/workflow.json" > reports/workflows.sarif
+          exit "$status"
+      - name: Publish python diagnostics
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: quality/python
+          sarif_file: reports/python.sarif
+      - name: Publish workflows diagnostics
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: quality/workflows
+          sarif_file: reports/workflows.sarif

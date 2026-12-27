@@ -1,6 +1,7 @@
 package gr.myrights.app
 
-import android.graphics.Bitmap
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.get
 import android.graphics.Color
 import android.graphics.RectF
 import androidx.activity.compose.setContent
@@ -90,7 +91,7 @@ class VisualControlsTest {
 
     @Test fun nonDragMaskControlsAllowReviewAndUndo() {
         fixtureOnly()
-        val source = Bitmap.createBitmap(480, 240, Bitmap.Config.ARGB_8888)
+        val source = createBitmap(480, 240)
         val saved = AtomicReference<List<RectF>>()
         val finished = CountDownLatch(1)
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
@@ -134,7 +135,7 @@ class VisualControlsTest {
                     val edit = requireNotNull(session.redaction.active)
                     assertEquals(image, edit.source(record, true))
                     // A recreated screen decodes a fresh bitmap for the same source.
-                    val bitmap = Bitmap.createBitmap(480, 240, Bitmap.Config.ARGB_8888)
+                    val bitmap = createBitmap(480, 240)
                     activity.setContent {
                         MyRightsTheme {
                             RedactionDialog(bitmap, false, edit, { session.redaction.clear(edit) }) {
@@ -209,7 +210,7 @@ class VisualControlsTest {
 
     @Test fun nonSquareImageMapsDragToCopyCoordinates() {
         fixtureOnly()
-        val source = Bitmap.createBitmap(480, 240, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.RED) }
+        val source = createBitmap(480, 240).apply { eraseColor(Color.RED) }
         val saved = AtomicReference<List<RectF>>()
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
@@ -225,7 +226,7 @@ class VisualControlsTest {
             device.waitForIdle()
             val box = requireNotNull(saved.get()).single()
             assertTrue(box.contains(.5f, .5f) && !box.contains(.1f, .1f))
-            assertEquals(Color.RED, source.getPixel(240, 120))
+            assertEquals(Color.RED, source[240, 120])
         }
         source.recycle()
     }

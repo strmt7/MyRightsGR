@@ -54,6 +54,11 @@ android {
         buildConfig = true
     }
 
+    lint {
+        checkDependencies = true
+        checkTestSources = true
+    }
+
     packaging {
         resources {
             excludes += setOf(
@@ -67,6 +72,11 @@ android {
 dependencies {
     // Optional on-device topic evaluation. No model or runtime in release.
     debugImplementation(libs.litertlm.android)
+    constraints {
+        add("debugImplementation", "com.google.guava:guava:33.8.0-android") {
+            because("Use patched Android Guava for the optional debug-only LiteRT runtime")
+        }
+    }
     implementation(project(":packages:domain"))
     implementation(project(":packages:rules"))
     implementation(project(":packages:retrieval"))

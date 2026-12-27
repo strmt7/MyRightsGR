@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -22,7 +22,7 @@ internal fun SourceLibrary(catalog: CatalogPackage, greek: Boolean) {
     var visible by remember { mutableStateOf(false) }
     val title = if (greek) "Πηγές" else tr("Sources")
     FilledTonalButton({ visible = true }, Modifier.heightIn(min = 48.dp)) {
-        Icon(Icons.Outlined.MenuBook, null)
+        Icon(Icons.AutoMirrored.Outlined.MenuBook, null)
         Spacer(Modifier.width(8.dp))
         Text("$title · " + catalog.sources.size)
     }

@@ -55,7 +55,12 @@ def main() -> None:
         require(len(names) == len(set(names)), "Duplicate bundle entries")
         require([name for name in names if name.endswith("/manifest/AndroidManifest.xml")] ==
                 ["base/manifest/AndroidManifest.xml"], "Review every module before accepting a multi-module app")
-        for filename in ("catalog.json", "catalog_manifest.json", "open_source_licenses.txt"):
+        expected = {p.relative_to(APP / "src/main/assets").as_posix()
+                    for p in (APP / "src/main/assets").rglob("*") if p.is_file()}
+        packaged = {name.removeprefix("base/assets/") for name in names
+                    if name.startswith("base/assets/") and not name.endswith("/")}
+        require(packaged == expected, "Review missing or unexpected release assets")
+        for filename in sorted(expected):
             data = bundle.read("base/assets/" + filename)
             require(data == (APP / "src/main/assets" / filename).read_bytes(), "Asset differs: " + filename)
         catalog = bundle.read("base/assets/catalog.json")
