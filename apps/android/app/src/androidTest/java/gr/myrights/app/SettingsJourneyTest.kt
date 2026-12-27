@@ -60,7 +60,7 @@ class SettingsJourneyTest {
         try {
             app.vaultStore.setOnboardingAccepted(true)
             instrumentation.runOnMainSync { app.changeDisplay(DisplayOptions()) }
-            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            greekScenario { scenario ->
                 compose.waitForIdle()
                 assertTrue(device.wait(Until.hasObject(By.text("Τι σας απασχολεί;")), 15000))
                 block(scenario)

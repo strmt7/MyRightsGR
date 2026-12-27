@@ -2,7 +2,6 @@ package gr.myrights.app
 
 import android.view.WindowManager
 import androidx.lifecycle.Lifecycle
-import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -22,7 +21,7 @@ class OnboardingDeviceTest {
         assumeTrue(app.packageName.endsWith(".debug") && app.vaultStore.loadCases().isEmpty())
         app.vaultStore.setScreenshotProtection(true)
         app.vaultStore.setOnboardingAccepted(false)
-        ActivityScenario.launch(MainActivity::class.java).use {
+        greekScenario {
             assertTrue(device.wait(Until.hasObject(By.textContains("112")), 20_000))
             it.onActivity { activity ->
                 val blocked = activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0

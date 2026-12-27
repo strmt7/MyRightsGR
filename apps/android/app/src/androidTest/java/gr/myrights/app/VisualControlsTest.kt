@@ -11,7 +11,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
-import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -67,7 +66,7 @@ class VisualControlsTest {
             override fun finish() = Unit
             override fun release() { releases++ }
         }
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        greekScenario { scenario ->
             fun show(): Dictation {
                 val voice = Dictation(engine, "el-GR", true, 1000)
                 scenario.onActivity { activity ->
@@ -105,7 +104,7 @@ class VisualControlsTest {
             answer("prior_company_contact", "true")
             answer("unresolved", "true")
         }
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        greekScenario { scenario ->
             scenario.onActivity { activity ->
                 activity.setContent {
                     MyRightsTheme {
@@ -136,7 +135,7 @@ class VisualControlsTest {
         val source = createBitmap(480, 240)
         val saved = AtomicReference<List<RectF>>()
         val finished = CountDownLatch(1)
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        greekScenario { scenario ->
             scenario.onActivity { activity ->
                 activity.setContent {
                     MyRightsTheme {
@@ -166,7 +165,7 @@ class VisualControlsTest {
             evidence = listOf(image), createdAtIso = "", updatedAtIso = "")
         val saved = AtomicReference<List<RectF>>()
         val finished = CountDownLatch(1)
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        greekScenario { scenario ->
             fun show(first: Boolean) {
                 scenario.onActivity { activity ->
                     val session = ViewModelProvider(activity)[Session::class.java]
@@ -225,7 +224,7 @@ class VisualControlsTest {
             catalog.catalogVersion, evidence = listOf(image, masked), createdAtIso = "", updatedAtIso = "")
         val selection = AtomicReference<Set<String>>()
         val finished = CountDownLatch(1)
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        greekScenario { scenario ->
             scenario.onActivity { activity ->
                 activity.setContent {
                     MyRightsTheme {
@@ -254,7 +253,7 @@ class VisualControlsTest {
         fixtureOnly()
         val source = createBitmap(480, 240).apply { eraseColor(Color.RED) }
         val saved = AtomicReference<List<RectF>>()
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        greekScenario { scenario ->
             scenario.onActivity { activity ->
                 activity.setContent {
                     MyRightsTheme { RedactionDialog(source, false, {}, saved::set) }
@@ -281,7 +280,7 @@ class VisualControlsTest {
             catalog.catalogVersion, createdAtIso = "", updatedAtIso = "")
         val saved = AtomicReference<CaseRecord>()
         val written = CountDownLatch(1)
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        greekScenario { scenario ->
             scenario.onActivity { activity ->
                 activity.setContent {
                     MyRightsTheme {
@@ -315,7 +314,7 @@ class VisualControlsTest {
         val saved = AtomicReference<CaseRecord>()
         val written = CountDownLatch(1)
         val rejected = CountDownLatch(1)
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        greekScenario { scenario ->
             scenario.onActivity { activity ->
                 activity.setContent {
                     MyRightsTheme {
