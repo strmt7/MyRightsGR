@@ -1298,7 +1298,6 @@
   "The registry describes decisions about main or supplementary pensions and lump sums. For other decisions, check the instructions in your notice.": "Регистърът описва решенията за основни и допълнителни пенсии и еднократни плащания. За други решения вижте указанията в полученото известие.",
   "Official sources and legislation": "Официални източници и законодателство",
   "Check the version in force when the event occurred. Original texts do not include later amendments.": "Проверете коя редакция е била в сила към датата на събитието. Първоначалните текстове не включват последващите изменения.",
-  "The assistant is working on your device. The first reply can take a little longer.": "Асистентът обработва съобщението на устройството ви. Първият отговор може да отнеме малко повече време.",
   "Archived cases": "Архивирани",
   "When did the carrier receive the parcel for delivery?": "Кога куриерската фирма прие пратката за доставка?",
   "What was the scheduled date of the flight?": "За коя дата беше насрочен полетът?",
@@ -1306,5 +1305,16 @@
   "When were you notified of the tax decision, or when did the omission occur?": "Кога ви беше връчен данъчният акт или кога е настъпило бездействието?",
   "When were you notified of the e-EFKA decision?": "Кога ви беше съобщено решението на e-EFKA?",
   "Day/month/year, for example 21/3/2026.": "Ден/месец/година, например 21/3/2026.",
-  "Related organisation · {0}": "Свързана институция · {0}"
+  "Related organisation · {0}": "Свързана институция · {0}",
+  "Turn on assistant": "Включване на асистента",
+  "Use the model in chat": "Използване на модела в чата",
+  "Chat will only show guides and their sources.": "В чата ще виждате само ръководствата и източниците към тях.",
+  "Manage model": "Управление на модела",
+  "Check the model when I open the chat": "Проверка на модела при отваряне на чата",
+  "This can speed up your first reply. The check uses battery even if you don’t type anything.": "Може да получите първия отговор по-бързо. Проверката изразходва заряд от батерията, дори да не напишете нищо.",
+  "Checking the model file…": "Проверявам файла на модела…",
+  "Loading the model on this device…": "Зареждам модела на устройството…",
+  "Reading your message…": "Чета съобщението ви…",
+  "Writing a reply…": "Подготвям отговор…",
+  "One moment…": "Един момент…"
 }

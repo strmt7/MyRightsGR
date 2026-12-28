@@ -1,6 +1,7 @@
 <resources>
     <string name="menu_home">Αρχική οθόνη</string>
     <string name="menu_guides">Οδηγοί και υποθέσεις</string>
+    <string name="menu_assistant">Βοηθός στη συσκευή</string>
     <string name="menu_privacy">Απόρρητο και διαγνωστικά</string>
     <string name="menu_storage">Διαχείριση δεδομένων</string>
     <string name="menu_about">Σχετικά με την εφαρμογή</string>

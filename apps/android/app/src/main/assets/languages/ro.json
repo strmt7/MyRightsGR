@@ -1298,7 +1298,6 @@
   "The registry describes decisions about main or supplementary pensions and lump sums. For other decisions, check the instructions in your notice.": "Registrul descrie deciziile privind pensiile principale sau suplimentare și indemnizațiile unice. Pentru alte decizii, verificați instrucțiunile din notificarea primită.",
   "Official sources and legislation": "Surse oficiale și legislație",
   "Check the version in force when the event occurred. Original texts do not include later amendments.": "Verificați versiunea în vigoare la data evenimentului. Textele inițiale nu includ modificările ulterioare.",
-  "The assistant is working on your device. The first reply can take a little longer.": "Asistentul procesează mesajul pe dispozitiv. Primul răspuns poate dura puțin mai mult.",
   "Archived cases": "Arhivate",
   "When did the carrier receive the parcel for delivery?": "Când a preluat curierul coletul pentru livrare?",
   "What was the scheduled date of the flight?": "La ce dată era programat zborul?",
@@ -1306,5 +1305,16 @@
   "When were you notified of the tax decision, or when did the omission occur?": "Când vi s-a comunicat actul fiscal sau când a avut loc omisiunea?",
   "When were you notified of the e-EFKA decision?": "Când vi s-a comunicat decizia e-EFKA?",
   "Day/month/year, for example 21/3/2026.": "Zi/lună/an, de exemplu 21/3/2026.",
-  "Related organisation · {0}": "Instituție relevantă · {0}"
+  "Related organisation · {0}": "Instituție relevantă · {0}",
+  "Turn on assistant": "Activează asistentul",
+  "Use the model in chat": "Folosește modelul în conversație",
+  "Chat will only show guides and their sources.": "În conversație veți vedea doar ghidurile și sursele acestora.",
+  "Manage model": "Gestionează modelul",
+  "Check the model when I open the chat": "Verifică modelul la deschiderea conversației",
+  "This can speed up your first reply. The check uses battery even if you don’t type anything.": "Puteți primi primul răspuns mai repede. Verificarea consumă baterie chiar dacă nu scrieți nimic.",
+  "Checking the model file…": "Verific fișierul modelului…",
+  "Loading the model on this device…": "Încarc modelul pe dispozitiv…",
+  "Reading your message…": "Citesc mesajul…",
+  "Writing a reply…": "Pregătesc răspunsul…",
+  "One moment…": "O clipă…"
 }

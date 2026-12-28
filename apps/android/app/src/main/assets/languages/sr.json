@@ -1298,7 +1298,6 @@
   "The registry describes decisions about main or supplementary pensions and lump sums. For other decisions, check the instructions in your notice.": "Регистар описује решења о основним и допунским пензијама и једнократним исплатама. За друга решења погледајте упутства у обавештењу које сте добили.",
   "Official sources and legislation": "Званични извори и прописи",
   "Check the version in force when the event occurred. Original texts do not include later amendments.": "Проверите која је верзија важила на дан догађаја. Изворни текстови не садрже касније измене.",
-  "The assistant is working on your device. The first reply can take a little longer.": "Помоћник обрађује поруку на вашем уређају. На први одговор ћете можда сачекати мало дуже.",
   "Archived cases": "Архивирани",
   "When did the carrier receive the parcel for delivery?": "Када је курирска служба преузела пошиљку ради доставе?",
   "What was the scheduled date of the flight?": "За који датум је лет био заказан?",
@@ -1306,5 +1305,16 @@
   "When were you notified of the tax decision, or when did the omission occur?": "Када вам је достављен порески акт или када је дошло до пропуста?",
   "When were you notified of the e-EFKA decision?": "Када вам је достављена одлука e-EFKA?",
   "Day/month/year, for example 21/3/2026.": "Дан/месец/година, на пример 21/3/2026.",
-  "Related organisation · {0}": "Повезана институција · {0}"
+  "Related organisation · {0}": "Повезана институција · {0}",
+  "Turn on assistant": "Укључи асистента",
+  "Use the model in chat": "Користи модел у разговору",
+  "Chat will only show guides and their sources.": "У разговору ћете видети само водиче и њихове изворе.",
+  "Manage model": "Управљање моделом",
+  "Check the model when I open the chat": "Провери модел при отварању разговора",
+  "This can speed up your first reply. The check uses battery even if you don’t type anything.": "Први одговор можете добити брже. Провера троши батерију чак и ако ништа не напишете.",
+  "Checking the model file…": "Проверавам датотеку модела…",
+  "Loading the model on this device…": "Учитавам модел на уређају…",
+  "Reading your message…": "Читам вашу поруку…",
+  "Writing a reply…": "Припремам одговор…",
+  "One moment…": "Само тренутак…"
 }

@@ -1,6 +1,7 @@
 <resources>
     <string name="menu_home">Ekrani kryesor</string>
     <string name="menu_guides">Udhëzuesit dhe dosjet</string>
+    <string name="menu_assistant">Asistenti në pajisje</string>
     <string name="menu_privacy">Privatësia dhe diagnostikimi</string>
     <string name="menu_storage">Kopjet rezervë dhe fshirja</string>
     <string name="menu_about">Rreth aplikacionit</string>

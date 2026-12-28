@@ -105,15 +105,24 @@ class PreferencesTest {
             assertEquals(it, Request.Deadline, requestFor(it))
         }
     }
+    @Test fun oldSettingsNeverStartAnEarlyCheckAndAppearanceDoesNotChangeAssistantMode() {
+        val old = DisplayOptions.read("""{"clearChat":true,"voice":false,"theme":2}""")
+        assertEquals(DisplayOptions(voice = false, clearChat = true, theme = 2), old)
+        for (on in listOf(false, true)) for (early in listOf(false, true)) {
+            val value = old.copy(assistantEnabled = on, checkOnOpen = early)
+            assertEquals(value.copy(theme = 0), DisplayOptions.read(DisplayOptions.encode(value)).resetAppearance())
+        }
+    }
+
     @Test fun allSwitchCombinationsRoundTripIncludingDormantPreferences() {
-        for (mask in 0 until (1 shl 14)) {
+        for (mask in 0 until (1 shl 16)) {
             fun bit(n: Int) = mask and (1 shl n) != 0
             val v = DisplayOptions(
                 theme = mask % 3, palette = (mask / 3) % 3,
                 large = bit(0), list = bit(1), reduceMotion = bit(2), icons = bit(3),
                 examples = bit(4), showSearch = bit(5), showChat = bit(6), details = bit(7),
                 showLabels = bit(8), showProgress = bit(9), alphabetical = bit(10), newest = bit(11),
-                voice = bit(12), clearChat = bit(13),
+                voice = bit(12), clearChat = bit(13), assistantEnabled = bit(14), checkOnOpen = bit(15),
                 shortcuts = if (bit(1)) emptyList() else sectors.map { it.key }.reversed()
             )
             val saved = DisplayOptions.read(DisplayOptions.encode(v))

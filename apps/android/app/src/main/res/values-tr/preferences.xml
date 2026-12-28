@@ -1,6 +1,7 @@
 <resources>
     <string name="menu_home">Ana ekran</string>
     <string name="menu_guides">Rehberler ve dosyalar</string>
+    <string name="menu_assistant">Cihazdaki asistan</string>
     <string name="menu_privacy">Gizlilik ve tanılama</string>
     <string name="menu_storage">Yedekleme ve silme</string>
     <string name="menu_about">Uygulama hakkında</string>

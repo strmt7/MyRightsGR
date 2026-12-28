@@ -15,8 +15,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private class LocalModelDocument : ActivityResultContracts.OpenDocument() {
@@ -25,9 +29,38 @@ private class LocalModelDocument : ActivityResultContracts.OpenDocument() {
 }
 
 @Composable
+internal fun AssistantSettings(runtime: AssistantRuntime, greek: Boolean) {
+    val context = LocalContext.current.applicationContext
+    val options = LocalOptions.current
+    val update = LocalChange.current
+    var pack by remember(runtime) { mutableStateOf(runtime.installed(context)) }
+    val active = options.assistantEnabled && pack != null
+    Panel {
+        val installed = pack
+        if (installed != null) {
+            Text(installed.label, style = fonts.titleMedium)
+            PreferenceSwitch(if (greek) "Χρήση του μοντέλου στη συνομιλία" else tr("Use the model in chat"), active) {
+                update(options.copy(assistantEnabled = it))
+            }
+            if (active) {
+                HorizontalDivider()
+                CheckOnOpen(greek)
+            } else {
+                Text(if (greek) "Στη συνομιλία θα βλέπετε μόνο τους οδηγούς και τις πηγές τους."
+                    else tr("Chat will only show guides and their sources."), style = fonts.bodySmall)
+            }
+        }
+        AssistantControls(runtime, pack, active, greek, inSettings = true) { model, enabled ->
+            pack = model
+            update(options.copy(assistantEnabled = enabled))
+        }
+    }
+}
+
+@Composable
 internal fun AssistantControls(
     runtime: AssistantRuntime, pack: ModelPack?, active: Boolean, greek: Boolean,
-    choose: (ModelPack?, Boolean) -> Unit
+    inSettings: Boolean = false, choose: (ModelPack?, Boolean) -> Unit
 ) {
     val context = LocalContext.current.applicationContext
     val options = remember(runtime) { runtime.supported(context) }
@@ -53,10 +86,14 @@ internal fun AssistantControls(
             }
         }
     }
-    val title = if (greek) "Ρυθμίσεις βοηθού" else tr("On-device assistant")
-    val guides = if (greek) "Χρήση οδηγών" else tr("Guides only")
+    val title = when {
+        inSettings -> if (greek) "Διαχείριση μοντέλου" else tr("Manage model")
+        greek -> "Ρυθμίσεις βοηθού"
+        else -> tr("On-device assistant")
+    }
+    val guides = if (greek) "Μόνο οδηγοί" else tr("Guides only")
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        if (pack != null) {
+        if (pack != null && !inSettings) {
             FilterChip(active, { choose(pack, !active) }, label = { Text(if (active) "AI · " + pack.label.substringBefore(" ·") else guides) },
                 leadingIcon = { Icon(if (active) Icons.Outlined.AutoAwesome else Icons.AutoMirrored.Outlined.MenuBook, null) })
             Spacer(Modifier.weight(1f))
@@ -88,7 +125,10 @@ internal fun AssistantControls(
                         else tr("I can put events in order or help you write a message. I only see our recent exchanges. I can’t open your cases."))
                     Text(if (greek) "Η τεχνητή νοημοσύνη μπορεί να κάνει λάθη. Για διαδικασίες και προθεσμίες, ελέγξτε τις πηγές στους οδηγούς."
                         else tr("AI can make mistakes. Check the sources in the guides for procedures and deadlines."), style = fonts.bodySmall)
-                    if (pack != null) Text(pack.label, style = fonts.titleSmall)
+                    if (pack != null) {
+                        Text(pack.label, style = fonts.titleSmall)
+                        if (!inSettings && operation == null && active) CheckOnOpen(greek)
+                    }
                     if (options.isNotEmpty()) {
                         Text(if (greek) "Επιλέξτε το αρχείο .litertlm από τη συσκευή. Η εφαρμογή κρατά ένα ιδιωτικό αντίγραφο και αντικαθιστά το προηγούμενο μοντέλο μόνο μετά τον έλεγχο."
                             else tr("Choose a .litertlm file on this device. The app keeps a private copy and replaces the previous model only after checking the file."))
@@ -126,13 +166,56 @@ internal fun AssistantControls(
                     }
                 }
             }) { Text(if (greek) "Διαγραφή μοντέλου" else tr("Remove model")) }
-            else if (operation == null && pack != null) TextButton({
+            else if (!inSettings && operation == null && pack != null) TextButton({
                 choose(pack, !active)
                 dismiss()
-            }) { Text(if (active) guides else title) }
+            }) { Text(if (active) guides else if (greek) "Ενεργοποίηση βοηθού" else tr("Turn on assistant")) }
         },
         dismissButton = {
             TextButton(::dismiss) { Text(if (greek) "Κλείσιμο" else tr("Close")) }
         }
     )
+}
+
+@Composable
+private fun CheckOnOpen(greek: Boolean) {
+    val options = LocalOptions.current
+    val update = LocalChange.current
+    PreferenceSwitch(if (greek) "Έλεγχος του μοντέλου μόλις ανοίξει η συνομιλία"
+        else tr("Check the model when I open the chat"), options.checkOnOpen) {
+        update(options.copy(checkOnOpen = it))
+    }
+    Text(if (greek) "Η πρώτη απάντηση μπορεί να έρθει πιο γρήγορα. Ο έλεγχος καταναλώνει μπαταρία ακόμη κι αν δεν γράψετε τίποτα."
+        else tr("This can speed up your first reply. The check uses battery even if you don’t type anything."),
+        style = fonts.bodySmall, color = colors.onSurfaceVariant)
+}
+
+@Composable
+internal fun AssistantActivity(runtime: AssistantRuntime, greek: Boolean, generation: Long) {
+    val progress by runtime.progress.collectAsState()
+    var waiting by remember(generation) { mutableStateOf(false) }
+    LaunchedEffect(generation) {
+        delay(700)
+        waiting = true
+    }
+    val step = progress
+    val reduceMotion = LocalOptions.current.reduceMotion
+    if (waiting || reduceMotion) {
+        val label = when (step) {
+            is AssistantProgress.Checking -> if (greek) "Ελέγχω το αρχείο του μοντέλου…" else tr("Checking the model file…")
+            AssistantProgress.Loading -> if (greek) "Φορτώνω το μοντέλο στη συσκευή…" else tr("Loading the model on this device…")
+            AssistantProgress.Writing -> if (greek) "Ετοιμάζω την απάντηση…" else tr("Writing a reply…")
+            AssistantProgress.Reading -> if (greek) "Διαβάζω το μήνυμά σας…" else tr("Reading your message…")
+            AssistantProgress.Idle -> if (greek) "Μια στιγμή…" else tr("One moment…")
+        }
+        // Keep the percentage outside the live region to avoid announcing every increment.
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(label, Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                style = fonts.bodySmall, color = colors.onSurfaceVariant)
+            if (step is AssistantProgress.Checking) Text(step.percent.toString() + "%", style = fonts.labelMedium)
+        }
+    }
+    if (step is AssistantProgress.Checking) {
+        LinearProgressIndicator(progress = { step.percent / 100f }, modifier = Modifier.fillMaxWidth())
+    } else if (!reduceMotion) LinearProgressIndicator(Modifier.fillMaxWidth())
 }

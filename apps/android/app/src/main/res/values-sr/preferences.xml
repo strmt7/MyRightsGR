@@ -1,6 +1,7 @@
 <resources>
     <string name="menu_home">Почетни екран</string>
     <string name="menu_guides">Водичи и предмети</string>
+    <string name="menu_assistant">Асистент на уређају</string>
     <string name="menu_privacy">Приватност и дијагностика</string>
     <string name="menu_storage">Резервне копије и брисање</string>
     <string name="menu_about">О апликацији</string>

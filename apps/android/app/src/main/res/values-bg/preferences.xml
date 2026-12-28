@@ -1,6 +1,7 @@
 <resources>
     <string name="menu_home">Начален екран</string>
     <string name="menu_guides">Указания и папки</string>
+    <string name="menu_assistant">Асистент на устройството</string>
     <string name="menu_privacy">Поверителност и диагностика</string>
     <string name="menu_storage">Резервни копия и изтриване</string>
     <string name="menu_about">За приложението</string>

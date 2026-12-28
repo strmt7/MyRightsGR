@@ -421,7 +421,7 @@ class SettingsJourneyTest {
         lateinit var chat: gr.myrights.app.ui.ConversationState
         scenario.onActivity {
             chat = ViewModelProvider(it)[Session::class.java].intake.chat
-            chat.assistantEnabled = false
+            app.changeDisplay(DisplayOptions(assistantEnabled = false))
         }
         compose.onNodeWithText("Βοηθός").performClick()
         compose.onNodeWithText("Μήνυμα").performTextInput("Χάθηκε το δέμα")
@@ -465,6 +465,56 @@ class SettingsJourneyTest {
         compose.onNodeWithText("9999/2024 · Δεν βρέθηκε στη βιβλιοθήκη").performScrollTo().assertIsDisplayed()
         send("κινδυνεύω τώρα 4053/2012")
         assertTrue(chat.urgent && chat.turns.last().mine)
+    }
+
+    @Test fun assistantModeSurvivesRecreationAndCanBeChangedFromChat() = fixture { scenario ->
+        assumeTrue(InstrumentationRegistry.getArguments().getString("syntheticDialogue") == "true")
+        val pack = checkNotNull(gr.myrights.app.ui.LocalModels.installed(app))
+        val early = "Έλεγχος του μοντέλου μόλις ανοίξει η συνομιλία"
+        val enableModel = "Χρήση του μοντέλου στη συνομιλία"
+        enterSettings()
+        tapSetting("Βοηθός στη συσκευή")
+        tapSetting(early)
+        verify(DisplayOptions(checkOnOpen = true))
+        tapSetting(enableModel)
+        val off = DisplayOptions(checkOnOpen = true, assistantEnabled = false)
+        verify(off)
+        compose.onNodeWithText(early).assertDoesNotExist()
+        scenario.recreate()
+        compose.waitForIdle()
+        verify(off)
+        device.pressBack()
+        compose.waitForIdle()
+        tapSetting("Εμφάνιση")
+        tapSetting("Επαναφορά εμφάνισης")
+        tap("Επαναφορά")
+        verify(off)
+        device.pressBack()
+        compose.waitForIdle()
+        device.pressBack()
+        compose.waitForIdle()
+        tapSetting("Βοηθός")
+        compose.onNodeWithText("Μόνο οδηγοί").assertIsDisplayed().performClick()
+        verify(off.copy(assistantEnabled = true))
+        // The keyboard action must use the current mode, even if the screen
+        // was composed while the assistant was off. Cancel before decoding.
+        val message = "Γράψε μου ένα μήνυμα για το χαλασμένο φωτιστικό."
+        compose.onNodeWithText("Μήνυμα").performTextInput(message)
+        compose.onNodeWithText("Μήνυμα").performImeAction()
+        compose.onNodeWithText("Διακοπή").assertIsDisplayed().performClick()
+        compose.waitForIdle()
+        scenario.onActivity { assertEquals(message, ViewModelProvider(it)[Session::class.java].intake.chat.draft) }
+        compose.onNodeWithText("Μήνυμα").performTextReplacement("")
+        compose.onNodeWithContentDescription("Ρυθμίσεις βοηθού").performClick()
+        tapSetting(early)
+        verify(DisplayOptions())
+        compose.onNodeWithText("Κλείσιμο").assertIsDisplayed().performClick()
+        compose.onNodeWithText("AI · " + pack.label.substringBefore(" ·")).assertIsDisplayed().performClick()
+        verify(DisplayOptions(assistantEnabled = false))
+        scenario.recreate()
+        compose.waitForIdle()
+        verify(DisplayOptions(assistantEnabled = false))
+        compose.onNodeWithText("Μόνο οδηγοί").assertIsDisplayed()
     }
 
     @Test fun conversationRunsOnDeviceAndCanBeInterruptedAndCleared() = fixture { scenario ->
@@ -843,12 +893,25 @@ class SettingsJourneyTest {
 
     @Test fun chatConfirmsDateBeforeShowingPostalSourcesAndOpeningTheGuide() = fixture { scenario ->
         tap("Βοηθός")
-        scenario.onActivity { ViewModelProvider(it)[Session::class.java].intake.chat.assistantEnabled = false }
+        gr.myrights.app.ui.LocalModels.installed(app)?.let { pack ->
+            compose.onNodeWithText("AI · " + pack.label.substringBefore(" ·")).performClick()
+            compose.waitForIdle()
+            verify(DisplayOptions(assistantEnabled = false))
+            compose.onNodeWithText("Μόνο οδηγοί").assertIsDisplayed()
+        }
         compose.onNodeWithText("Μήνυμα").performTextInput("To dema mou den eftase pote me courier")
         compose.onNodeWithContentDescription("Αποστολή").performClick()
         compose.waitForIdle()
-        compose.onNode(androidx.compose.ui.test.hasText("Αποστολές δεμάτων") and
-            hasAnyAncestor(androidx.compose.ui.test.isDialog())).performScrollTo().performClick()
+        scenario.onActivity {
+            val chat = ViewModelProvider(it)[Session::class.java].intake.chat
+            assertTrue("Expected the parcel guide", chat.proposals.any { it.key == "courier" })
+            assertEquals(1, chat.turns.size)
+            assertTrue(chat.turns.single().mine)
+        }
+        val parcel = hasTestTag("chat-topic-courier") and androidx.compose.ui.test.hasText("Αποστολές δεμάτων")
+        compose.onNodeWithText("Διακοπή").assertDoesNotExist()
+        compose.onNodeWithTag("chat-transcript").performScrollToNode(parcel)
+        compose.onNode(parcel).assertIsDisplayed().performClick()
         compose.waitForIdle()
         tapSetting("Όχι")
         val date = compose.onNodeWithTag("detail-event_date")

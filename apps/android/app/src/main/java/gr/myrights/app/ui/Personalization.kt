@@ -32,6 +32,8 @@ internal data class DisplayOptions(
     val showChat: Boolean = true,
     val voice: Boolean = true,
     val clearChat: Boolean = false,
+    val assistantEnabled: Boolean = true,
+    val checkOnOpen: Boolean = false,
     val details: Boolean = false,
     val showLabels: Boolean = true,
     val showProgress: Boolean = true,
@@ -39,6 +41,10 @@ internal data class DisplayOptions(
     val newest: Boolean = true,
     val shortcuts: List<String> = sectors.take(6).map { it.key }
 ) {
+    fun resetAppearance() = DisplayOptions(
+        voice = voice, clearChat = clearChat, assistantEnabled = assistantEnabled, checkOnOpen = checkOnOpen
+    )
+
     fun clean() = copy(theme = theme.coerceIn(0, 2), palette = palette.coerceIn(0, 2),
         shortcuts = shortcuts.distinct().filter { key -> sectors.any { it.key == key } })
 
@@ -152,7 +158,7 @@ internal fun Personalization(greek: Boolean, page: SettingsSection, editTiles: (
         title = { Text(stringResource(R.string.reset_ui)) },
         text = { Text(if (greek) "Θα επανέλθουν οι αρχικές ρυθμίσεις εμφάνισης, διάταξης και κατηγοριών. Η γλώσσα και οι υποθέσεις σας δεν θα αλλάξουν."
             else tr("Reset colours, layout and favourite topics? Your language and cases will stay as they are.")) },
-        confirmButton = { TextButton({ set(DisplayOptions(voice = o.voice, clearChat = o.clearChat)); reset = false }) { Text(if (greek) "Επαναφορά" else tr("Reset")) } },
+        confirmButton = { TextButton({ set(o.resetAppearance()); reset = false }) { Text(if (greek) "Επαναφορά" else tr("Reset")) } },
         dismissButton = { TextButton({ reset = false }) { Text(if (greek) "Άκυρο" else tr("Cancel")) } })
 }
 

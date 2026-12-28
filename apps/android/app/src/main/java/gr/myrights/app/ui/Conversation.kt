@@ -12,6 +12,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
@@ -199,7 +200,6 @@ internal class ConversationState {
     var urgent by mutableStateOf(false)
     var version by mutableStateOf<String?>(null)
     var visible by mutableStateOf(false)
-    var assistantEnabled by mutableStateOf<Boolean?>(null)
     var generation by mutableLongStateOf(0L)
         private set
     fun invalidate() { generation++ }
@@ -255,7 +255,9 @@ internal fun ConversationPage(
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer); stop() }
     }
-    val eraseOnExit = LocalOptions.current.clearChat
+    val options = LocalOptions.current
+    val changeOptions = LocalChange.current
+    val eraseOnExit = options.clearChat
     fun closeConversation() {
         stop()
         chat.visible = false
@@ -263,7 +265,7 @@ internal fun ConversationPage(
     }
     val runtime = onDeviceAssistant
     var pack by remember { mutableStateOf(runtime?.installed(context)) }
-    val useModel = pack != null && chat.assistantEnabled != false
+    val useModel = pack != null && options.assistantEnabled
     LaunchedEffect(runtime) {
         if (runtime != null) try {
             awaitCancellation()
@@ -271,13 +273,14 @@ internal fun ConversationPage(
             withContext(NonCancellable) { runtime.release() }
         }
     }
-    // Overlap the private file check with composing a message. The model stays
-    // unloaded until Send. Do not start a second read when the draft is submitted.
-    val preparing = foreground && useModel && !chat.urgent && (processing || chat.draft.isNotBlank())
+    // Submit keeps an ongoing check alive. Cancel on exit, in the background,
+    // in guides-only mode and for emergencies. Only Send loads the engine.
+    val preparing = foreground && useModel && !chat.urgent &&
+        (options.checkOnOpen || processing || chat.draft.isNotBlank())
     LaunchedEffect(runtime, pack, preparing) {
         if (runtime != null && preparing && !processing) {
             delay(600)
-            if (chat.draft.isNotBlank()) runtime.prepare(context.applicationContext)
+            if (options.checkOnOpen || chat.draft.isNotBlank()) runtime.prepare(context.applicationContext)
         }
     }
     LaunchedEffect(runtime, foreground, processing, useModel, chat.generation) {
@@ -305,7 +308,10 @@ internal fun ConversationPage(
 
     var guideExpanded by remember(chat.turns.lastOrNull()) { mutableStateOf(false) }
     val citations = remember(catalog) { CitationIndex(catalog.sources) }
-    fun ask(raw: String) {
+    // A reference to a local function can compare equal after recomposition and
+    // leave the editor holding an old mode, selection or guide. Capture those
+    // inputs directly so button, IME and edit use the same current submission.
+    val ask = fun(raw: String) {
         if (raw.isBlank() || job != null || !foreground) return
         val message = raw.trim()
         focus.clearFocus()
@@ -413,7 +419,7 @@ internal fun ConversationPage(
                 list.scrollToItem(chat.turns.size + if (tail) 1 else 0)
             }
         }
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = pageInsets,
+        LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("chat-transcript"), state = list, contentPadding = pageInsets,
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 ConversationIntro(greek, useModel, chat.turns.isEmpty(), chat.draft.isEmpty()) {
@@ -427,19 +433,7 @@ internal fun ConversationPage(
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     when {
-                        processing -> {
-                            var waiting by remember(chat.generation) { mutableStateOf(false) }
-                            LaunchedEffect(chat.generation) {
-                                delay(1800)
-                                waiting = true
-                            }
-                            if (waiting) Text(
-                                if (greek) "Ο βοηθός επεξεργάζεται το μήνυμά σας στη συσκευή. Η πρώτη απάντηση μπορεί να αργήσει."
-                                else tr("The assistant is working on your device. The first reply can take a little longer."),
-                                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                                style = fonts.bodySmall, color = colors.onSurfaceVariant)
-                            if (!LocalOptions.current.reduceMotion) LinearProgressIndicator(Modifier.fillMaxWidth())
-                        }
+                        processing -> runtime?.let { AssistantActivity(it, greek, chat.generation) }
                         chat.urgent -> Primary(stringResource(R.string.urgent_text), onClick = emergency)
                         chat.turns.lastOrNull()?.lookup != null -> Unit
                         chat.proposals.isNotEmpty() -> {
@@ -454,7 +448,7 @@ internal fun ConversationPage(
                                             choose(topic, relevantQuestions(topic.key, catalog, engine).isEmpty())
                                         }
                                         chat.proposals = emptyList()
-                                    }, { Text(labels.getValue(topic)) })
+                                    }, { Text(labels.getValue(topic)) }, modifier = Modifier.testTag("chat-topic-" + topic.key))
                                 }
                             }
                         }
@@ -542,11 +536,11 @@ internal fun ConversationPage(
                 }
             }
         }
-        ChatInput(chat, greek, processing, ::stop, ::ask) {
+        ChatInput(chat, greek, processing, ::stop, ask) {
             if (runtime != null && !processing && !chat.urgent) {
                 AssistantControls(runtime, pack, useModel, greek) { model, enabled ->
                     pack = model
-                    chat.assistantEnabled = enabled
+                    changeOptions(options.copy(assistantEnabled = enabled))
                 }
             }
         }

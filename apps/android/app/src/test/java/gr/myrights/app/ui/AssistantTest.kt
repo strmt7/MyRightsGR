@@ -284,6 +284,17 @@ class AssistantTest {
         assertNull(conversationText("It arrived today.", input.copy(message = "Use today's date.")))
     }
 
+    @Test fun progressReportsReadBytesWithoutTreatingIncompleteFilesAsVerified() = runBlocking {
+        val bytes = ByteArray(640 * 1024 + 9) { it.toByte() }
+        val out = ByteArrayOutputStream()
+        val progress = mutableListOf<Long>()
+        assertNull(checkPack(bytes.inputStream(), out, listOf(pack), bytesChecked = { progress.add(it) }))
+        assertArrayEquals(bytes, out.toByteArray())
+        assertTrue(progress.size > 1)
+        assertTrue(progress.zipWithNext().all { (before, after) -> after > before })
+        assertEquals(bytes.size.toLong(), progress.last())
+    }
+
     @Test fun rejectsIncompleteOrUnknownModelsAndReservesSpaceForNativeRuntime() = runBlocking {
         val bytes = ByteArray(1024)
         val out = ByteArrayOutputStream()

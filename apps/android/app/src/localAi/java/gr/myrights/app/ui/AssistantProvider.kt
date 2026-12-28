@@ -4,6 +4,7 @@ import android.app.ActivityManager
 import android.content.Context
 import android.net.Uri
 import android.os.Build
+import android.os.PowerManager
 import android.os.Process
 import android.os.SystemClock
 import android.system.OsConstants
@@ -15,6 +16,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -46,6 +49,8 @@ internal class VerifiedModel(val pack: ModelPack, val identity: ModelIdentity, p
 
 internal object LocalModels : AssistantRuntime {
     private val lock = Mutex()
+    private val stage = MutableStateFlow<AssistantProgress>(AssistantProgress.Idle)
+    override val progress = stage.asStateFlow()
     // Guarded by lock. A new conversation is created from the visible transcript on every turn.
     private var engine: Engine? = null
     private var loaded: ModelPack? = null
@@ -93,10 +98,10 @@ internal object LocalModels : AssistantRuntime {
         return ModelPack.entries.singleOrNull { it.size == size }
     }
 
-    internal suspend fun verified(context: Context): ModelPack? {
+    internal suspend fun verified(context: Context, bytesChecked: ((Long) -> Unit)? = null): ModelPack? {
         val eligible = choices(context)
         if (installed(context) !in eligible) return null
-        return file(context).inputStream().use { checkPack(it, null, eligible) }
+        return file(context).inputStream().use { checkPack(it, null, eligible, bytesChecked) }
     }
 
     // Caller holds lock. Import, removal, preparation and generation are serialized.
@@ -110,7 +115,16 @@ internal object LocalModels : AssistantRuntime {
         }
         receipt = null
         mark?.invoke("verify")
-        if (tier != verified(context)) return false
+        var percent = 0
+        stage.value = AssistantProgress.Checking(0)
+        val checked = verified(context) { bytes ->
+            val next = (bytes * 100L / tier.size).coerceAtMost(99).toInt()
+            if (next != percent) {
+                percent = next
+                stage.value = AssistantProgress.Checking(next)
+            }
+        }
+        if (tier != checked) return false
         if (before != null) {
             if (ModelIdentity.read(target) != before) return false
             receipt = VerifiedModel(tier, before, SystemClock.elapsedRealtime())
@@ -122,6 +136,10 @@ internal object LocalModels : AssistantRuntime {
     override suspend fun prepare(context: Context) {
         if (Build.VERSION.SDK_INT < 27) return
         exclusive {
+            // Speculative reads are optional, even when requested in settings.
+            val power = context.getSystemService(PowerManager::class.java)
+            if (power.isPowerSaveMode || (Build.VERSION.SDK_INT >= 29 &&
+                power.currentThermalStatus >= PowerManager.THERMAL_STATUS_MODERATE)) return@exclusive
             val tier = installed(context)
             if (engine == null && tier != null && tier in supported(context) && tier in choices(context)) {
                 verifyForLoad(context, tier)
@@ -139,6 +157,8 @@ internal object LocalModels : AssistantRuntime {
                 null
             } catch (_: Exception) {
                 null
+            } finally {
+                stage.value = AssistantProgress.Idle
             }
         }
     }
@@ -202,6 +222,7 @@ internal object LocalModels : AssistantRuntime {
                     cacheDir = directory.absolutePath, maxNumTokens = 2048)
                 val starting = Engine(settings)
                 try {
+                    stage.value = AssistantProgress.Loading
                     mark?.invoke("init")
                     starting.initialize()
                     mark?.invoke("ready")
@@ -212,6 +233,7 @@ internal object LocalModels : AssistantRuntime {
                     if (engine !== starting) starting.close()
                 }
             }
+            stage.value = AssistantProgress.Reading
             mark?.invoke("prepare")
             val history = input.previous.flatMap { listOf(Message.user(it.user), Message.model(it.reply)) }
             val config = ConversationConfig(
@@ -228,7 +250,10 @@ internal object LocalModels : AssistantRuntime {
                     try {
                         session.sendMessageStream(input.message).collect { token ->
                             currentCoroutineContext().ensureActive()
-                            if (reply.isEmpty()) mark?.invoke("first")
+                            if (reply.isEmpty()) {
+                                stage.value = AssistantProgress.Writing
+                                mark?.invoke("first")
+                            }
                             reply.append(token.contents.toString())
                         }
                     } catch (cancelled: CancellationException) {

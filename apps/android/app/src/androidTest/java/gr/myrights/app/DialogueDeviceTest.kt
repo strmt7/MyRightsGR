@@ -239,8 +239,15 @@ class DialogueDeviceTest {
                     val start = android.os.SystemClock.elapsedRealtime()
                     val raw = LocalModels.generate(context, request) {
                         marks[it] = android.os.SystemClock.elapsedRealtime() - start
+                        when (it) {
+                            "verified" -> assertEquals(AssistantProgress.Checking(99), LocalModels.progress.value)
+                            "init" -> assertEquals(AssistantProgress.Loading, LocalModels.progress.value)
+                            "prepare" -> assertEquals(AssistantProgress.Reading, LocalModels.progress.value)
+                            "first" -> assertEquals(AssistantProgress.Writing, LocalModels.progress.value)
+                        }
                     }
                     marks["total"] = android.os.SystemClock.elapsedRealtime() - start
+                    assertEquals(AssistantProgress.Idle, LocalModels.progress.value)
                     val event = android.os.Bundle()
                     event.putString("stream", "\nTiming ${pack.name} $scenario $marks\n")
                     InstrumentationRegistry.getInstrumentation().sendStatus(0, event)

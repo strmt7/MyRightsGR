@@ -280,6 +280,7 @@ internal enum class SettingsSection(val title: Int, val icon: ImageVector) {
     Appearance(R.string.appearance, Icons.Outlined.Palette),
     Home(R.string.menu_home, Icons.Outlined.Widgets),
     Guides(R.string.menu_guides, Icons.AutoMirrored.Outlined.MenuBook),
+    Assistant(R.string.menu_assistant, Icons.Outlined.AutoAwesome),
     Privacy(R.string.menu_privacy, Icons.Outlined.Lock),
     Support(R.string.menu_support, Icons.AutoMirrored.Outlined.HelpOutline),
     Storage(R.string.menu_storage, Icons.Outlined.Backup),
@@ -316,7 +317,12 @@ internal fun SettingsTab(
     flagSecure: Boolean, onFlagSecureChanged: (Boolean) -> Unit, onLanguageChanged: (String) -> Unit, onOpenPro: () -> Unit,
     onCatalogUpdated: (CatalogPackage) -> Unit, onRestore: (List<CaseRecord>) -> Unit, onDeleteAllData: () -> Unit
 ) {
+    val runtime = onDeviceAssistant
+    val hasAssistant = remember(runtime, app) {
+        runtime != null && (runtime.installed(app) != null || runtime.supported(app).isNotEmpty())
+    }
     var section by rememberSaveable { mutableStateOf<SettingsSection?>(null) }
+    val sections = SettingsSection.entries.filter { it != SettingsSection.Assistant || hasAssistant }
     var tiles by rememberSaveable { mutableStateOf(false) }
     var report by rememberSaveable { mutableStateOf(false) }
     var privacy by rememberSaveable { mutableStateOf(false) }
@@ -344,7 +350,7 @@ internal fun SettingsTab(
             )
         }
         Panel {
-            SettingsSection.entries.forEachIndexed { index, item ->
+            sections.forEachIndexed { index, item ->
                 if (index > 0) HorizontalDivider(color = colors.outlineVariant)
                 Row(Modifier.fillMaxWidth().heightIn(min = 56.dp)
                     .clickable(role = Role.Button) { section = item }.padding(vertical = 6.dp),
@@ -358,13 +364,14 @@ internal fun SettingsTab(
             }
         }
     }
-    section?.let { page ->
+    section?.takeIf { it in sections }?.let { page ->
         PageDialog(stringResource(page.title), isGreek, { section = null }) {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(pageInsets),
                 verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 when (page) {
                     SettingsSection.Appearance, SettingsSection.Home, SettingsSection.Guides ->
                         Personalization(isGreek, page) { tiles = true }
+                    SettingsSection.Assistant -> runtime?.let { AssistantSettings(it, isGreek) }
                     SettingsSection.Support -> Panel {
                         FilledTonalButton({ report = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.report_problem)) }
                         ReportOptionsButton(Modifier.fillMaxWidth())

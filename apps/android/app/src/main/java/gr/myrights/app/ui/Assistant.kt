@@ -8,6 +8,7 @@ import java.io.OutputStream
 import java.security.MessageDigest
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.StateFlow
 
 internal enum class ModelPack(
     val label: String, val size: Long, val sha: String, val ram: Long, val headroom: Long
@@ -25,7 +26,17 @@ internal enum class ModelPack(
 internal fun canPrepare(pack: ModelPack, usable: Long): Boolean =
     usable >= pack.size * 3 / 2 + 768L * 1024 * 1024
 
+// Operation state is transient. It contains neither conversation data nor file names.
+internal sealed interface AssistantProgress {
+    data object Idle : AssistantProgress
+    data class Checking(val percent: Int) : AssistantProgress
+    data object Loading : AssistantProgress
+    data object Reading : AssistantProgress
+    data object Writing : AssistantProgress
+}
+
 internal interface AssistantRuntime {
+    val progress: StateFlow<AssistantProgress>
     fun installed(context: Context): ModelPack?
     fun supported(context: Context): List<ModelPack>
     suspend fun install(context: Context, uri: Uri): ModelPack?
@@ -38,7 +49,7 @@ internal interface AssistantRuntime {
 // Stream even the largest file, with a hard bound independent of provider metadata.
 internal suspend fun checkPack(
     input: InputStream, output: OutputStream?, allowed: List<ModelPack>,
-    room: () -> Long = { Long.MAX_VALUE }
+    bytesChecked: ((Long) -> Unit)? = null, room: () -> Long = { Long.MAX_VALUE }
 ): ModelPack? {
     val limit = allowed.maxOfOrNull { it.size } ?: return null
     val digest = MessageDigest.getInstance("SHA-256")
@@ -53,6 +64,7 @@ internal suspend fun checkPack(
         size += n
         digest.update(chunk, 0, n)
         output?.write(chunk, 0, n)
+        bytesChecked?.invoke(size)
     }
     val hash = digest.digest().toHexString()
     return allowed.singleOrNull { it.size == size && it.sha == hash }
