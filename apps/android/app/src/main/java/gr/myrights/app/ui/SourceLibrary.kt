@@ -84,7 +84,7 @@ internal fun SourceLibrary(catalog: CatalogPackage, greek: Boolean) {
                             label = { Text("$label · $count") }, modifier = Modifier.testTag("library-" + option.name))
                     }
                 }
-                Text(stringResource(R.string.unreviewed), Modifier.padding(top = 12.dp), style = fonts.bodySmall)
+                if (catalog.status == gr.myrights.domain.CatalogStatus.draft) Text(stringResource(R.string.unreviewed), Modifier.padding(top = 12.dp), style = fonts.bodySmall)
                 if (lang !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
             }
             if (view != LibraryView.Sources) {
@@ -164,7 +164,7 @@ internal fun BrowseCategory(
                 Text(if (greek) "Ανοίξτε έναν οδηγό για να δείτε σε ποιες περιπτώσεις ισχύει η διαδικασία, τι θα χρειαστείτε και πού να απευθυνθείτε."
                     else tr("These guides cover different situations. Check the conditions before deciding how to proceed."))
                 Spacer(Modifier.height(8.dp))
-                Text(stringResource(R.string.unreviewed), style = fonts.bodySmall, color = colors.onSurfaceVariant)
+                if (catalog.status == gr.myrights.domain.CatalogStatus.draft) Text(stringResource(R.string.unreviewed), style = fonts.bodySmall, color = colors.onSurfaceVariant)
                 if (LocalLanguage.current !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
             }
             items(guides, key = { it.id }) { p ->

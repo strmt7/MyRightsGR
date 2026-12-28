@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">MyRightsGR</string>
-    <string name="disclaimer_short">MyRightsGR este independentă de autoritățile statului și oferă informații generale. Pentru sfaturi juridice privind cazul dumneavoastră, discutați cu un avocat.</string>
+    <string name="disclaimer_short">MyRightsGR este o aplicație independentă și nu reprezintă nicio instituție publică. Informațiile sunt generale. Pentru consultanță juridică în cazul dumneavoastră, adresați-vă unui avocat.</string>
     <string name="ai_act_notice">Ghidurile vă sugerează pașii următori pe baza răspunsurilor date și a regulilor stocate pe dispozitiv. În versiunea cu asistent, după ce importați un model, inteligența artificială generează răspunsuri pe dispozitiv, pe baza mesajelor recente. Poate greși și nu trimite nimic în numele dumneavoastră.\n\nTransparență · Regulamentul (UE) 2024/1689, articolul 50</string>
     <string name="free_limit_reached">Aveți deja două dosare active. Pentru a salva un dosar nou, arhivați unul dintre ele sau alegeți Pro.</string>
     <string name="reminder_channel">Mementouri pentru termene</string>

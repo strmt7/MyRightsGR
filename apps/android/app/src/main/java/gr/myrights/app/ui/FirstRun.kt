@@ -16,6 +16,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,8 +33,40 @@ import gr.myrights.app.billing.StoreMessage
 import gr.myrights.app.billing.paywall
 
 @Composable
-internal fun Welcome(greek: Boolean, accept: () -> Unit) {
+internal fun Welcome(greek: Boolean, draft: Boolean, accept: () -> Unit) {
+    var notice by rememberSaveable { mutableStateOf(false) }
     var privacy by remember { mutableStateOf(false) }
+    if (notice) {
+        // Only the explicit acknowledgement completes onboarding. Back restores
+        // access to the language menu, emergency numbers and privacy choices.
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { notice = false },
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Surface(
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp).widthIn(max = 460.dp).fillMaxWidth(),
+                shape = MaterialTheme.shapes.extraLarge,
+                color = colors.surface
+            ) {
+                // In landscape and at large font scales the actions scroll with the notice.
+                Column(Modifier.verticalScroll(rememberScrollState()).padding(22.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Text(if (greek) "Πριν ξεκινήσετε" else tr("Before you start"),
+                        Modifier.semantics { heading() }, style = fonts.headlineSmall)
+                    Text(stringResource(R.string.disclaimer_short), style = fonts.bodyLarge)
+                    if (draft) Text(stringResource(R.string.unreviewed), style = fonts.bodyMedium,
+                        color = colors.onSurfaceVariant)
+                    Button(onClick = { notice = false; accept() },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp), shape = MaterialTheme.shapes.medium) {
+                        Text(stringResource(R.string.accept_intro))
+                    }
+                    TextButton({ notice = false }, Modifier.fillMaxWidth()) {
+                        Text(if (greek) "Πίσω" else tr("Back"))
+                    }
+                }
+            }
+        }
+    }
     if (privacy) PrivacyPolicy(greek) { privacy = false }
     Column(Modifier.fillMaxSize().padding(horizontal = 22.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
@@ -46,8 +79,6 @@ internal fun Welcome(greek: Boolean, accept: () -> Unit) {
             DetailLine(Icons.Outlined.Lock, if (greek) "Προστασία των δεδομένων σας" else tr("Your cases stay on this device"),
                 if (greek) "Τα στοιχεία κάθε υπόθεσης αποθηκεύονται κρυπτογραφημένα στη συσκευή σας. Αν τη χάσετε, θα χρειαστείτε αντίγραφο ασφαλείας για να τα ανακτήσετε."
                 else tr("Your cases are encrypted on this device. You don’t need an account. If you lose the device, you’ll need a backup to recover them."))
-            Notice(if (greek) "Η εφαρμογή είναι ανεξάρτητη από το Δημόσιο. Οι οδηγοί δεν έχουν ακόμη ελεγχθεί από νομικό. Για συμβουλές σχετικά με την υπόθεσή σας, απευθυνθείτε σε δικηγόρο."
-                else tr("This preview is awaiting legal review. MyRightsGR is independent of the government and does not provide legal advice. For advice about your case, speak to a lawyer."))
             Text(stringResource(R.string.urgent_text),
                 style = fonts.labelLarge, color = colors.error)
             FlowRow(
@@ -58,7 +89,7 @@ internal fun Welcome(greek: Boolean, accept: () -> Unit) {
                 ReportOptionsButton()
             }
         }
-        Box(Modifier.padding(vertical = 14.dp)) { Primary(stringResource(R.string.accept_intro), onClick = accept) }
+        Box(Modifier.padding(vertical = 14.dp)) { Primary(stringResource(R.string.next_step)) { notice = true } }
     }
 }
 

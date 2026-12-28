@@ -371,10 +371,6 @@ private fun Start(
                     repeat(count - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
-            item {
-                Text(stringResource(R.string.unreviewed), Modifier.padding(vertical = 8.dp),
-                    style = fonts.labelSmall, color = colors.onSurfaceVariant)
-            }
         }
     }
 }

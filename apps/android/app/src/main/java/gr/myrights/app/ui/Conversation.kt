@@ -457,7 +457,9 @@ internal fun ConversationPage(
                             val reply = guideReply(choice, catalog, greek, chat.request)
                             if (reply.isNotBlank()) Text(reply)
                             if (matches.size > 1) Text(if (greek) "Υπάρχουν κι άλλες επιλογές στον οδηγό." else tr("You’ll find more options in the guide."))
-                            Text(stringResource(R.string.unreviewed), style = fonts.bodySmall, color = colors.tertiary)
+                            if (!gr.myrights.rules.ReviewPolicy.procedure(catalog, choice)) {
+                                Text(stringResource(R.string.unreviewed), style = fonts.bodySmall, color = colors.tertiary)
+                            }
                             route?.freshnessWarning?.let { Notice(if (greek) it else tr(it)) }
                             matches.first().warnings.filterNot { it == route?.freshnessWarning }.forEach { Notice(if (greek) it else tr(it)) }
                             Primary(if (greek) "Δείτε τον οδηγό" else tr("Open the guide")) {

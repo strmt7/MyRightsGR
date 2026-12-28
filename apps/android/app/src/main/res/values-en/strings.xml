@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">MyRightsGR</string>
-    <string name="disclaimer_short">MyRightsGR is independent of the government. It offers general information. Speak to a lawyer for legal advice about your case.</string>
+    <string name="disclaimer_short">MyRightsGR is independent and does not represent a government agency. It provides general information, not legal advice. For advice about your case, speak to a lawyer.</string>
     <string name="ai_act_notice">The guides use your answers and rules stored on this device to suggest next steps. In the assistant preview, importing a model enables AI replies based on your recent messages. The AI runs on this device. It can make mistakes and cannot send anything on your behalf.\n\nTransparency · Regulation (EU) 2024/1689, Article 50</string>
     <string name="free_limit_reached">You already have two active cases. To save another, archive one of them or choose Pro.</string>
     <string name="reminder_channel">Deadline reminders</string>

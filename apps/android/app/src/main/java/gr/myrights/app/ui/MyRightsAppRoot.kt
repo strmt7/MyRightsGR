@@ -122,7 +122,7 @@ fun MyRightsAppRoot(
 
 
     BackHandler(enabled = selectedTab != 0 && caseId == null) { selectedTab = 0 }
-    Frame(isGreek, selectedTab, { selectedTab = it }, showOnboarding, onLanguageChanged,
+    Frame(isGreek, selectedTab, { selectedTab = it }, showOnboarding, onLanguageChanged, draft = catalog.status == gr.myrights.domain.CatalogStatus.draft,
         emergency = { showEmergencyDialog = true },
         accept = {
             app.vaultStore.setOnboardingAccepted(true)

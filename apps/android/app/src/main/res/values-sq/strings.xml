@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">MyRightsGR</string>
-    <string name="disclaimer_short">MyRightsGR është i pavarur nga qeveria dhe ofron informacion të përgjithshëm. Për këshilla ligjore për rastin tuaj, flisni me një avokat.</string>
+    <string name="disclaimer_short">MyRightsGR është aplikacion i pavarur dhe nuk përfaqëson asnjë institucion shtetëror. Informacioni është i përgjithshëm. Për këshilla ligjore rreth çështjes suaj, drejtojuni një avokati.</string>
     <string name="ai_act_notice">Udhëzuesit sugjerojnë hapat e radhës sipas përgjigjeve tuaja dhe rregullave të ruajtura në pajisje. Në versionin me asistent, pasi të shtoni një model, inteligjenca artificiale përgjigjet në pajisjen tuaj duke u bazuar te mesazhet e fundit. Mund të gabojë dhe nuk dërgon asgjë në emrin tuaj.\n\nTransparenca · Rregullorja (BE) 2024/1689, neni 50</string>
     <string name="free_limit_reached">Keni tashmë dy dosje aktive. Për të ruajtur një dosje të re, arkivoni njërën prej tyre ose zgjidhni Pro.</string>
     <string name="reminder_channel">Kujtesa për afatet</string>

@@ -41,7 +41,7 @@ object PdfExporter {
                 val title = if (greek) "Δικαιώματα • Σύνοψη υπόθεσης" else tr("MyRightsGR • Case summary")
                 page.canvas.drawText("$title   /   $number", 40f, 48f, heading)
                 page.canvas.drawText("x-myrightsgr-origin: ${record.origin} | catalog=${record.catalogVersion} | EU 2024/1689 Art. 50", 40f, 799f, small)
-                page.canvas.drawText(if (greek) "Ιδιωτική εφαρμογή • Δεν παρέχει νομικές συμβουλές • Σε άμεσο κίνδυνο καλέστε το 112."
+                if (number == 1) page.canvas.drawText(if (greek) "Ιδιωτική εφαρμογή • Δεν παρέχει νομικές συμβουλές • Σε άμεσο κίνδυνο καλέστε το 112."
                     else tr("Private app • No legal advice • If you’re in immediate danger, call 112."), 40f, 815f, small)
                 y = 78f
                 return page

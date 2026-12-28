@@ -368,8 +368,7 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
             }
         } else {
             if (!result.catalogFresh || catalog.status == CatalogStatus.draft) item {
-                Notice(result.freshnessWarning?.let { if (greek) it else tr(it) } ?: if (greek) "Οι πληροφορίες δεν έχουν ελεγχθεί ακόμη από νομικό και δεν αποτελούν νομική συμβουλή."
-                    else tr("This information is awaiting legal review. It does not constitute legal advice."))
+                Notice(result.freshnessWarning?.let { if (greek) it else tr(it) } ?: stringResource(R.string.unreviewed))
             }
             val earlier = result.earlierContactIds
             val followUps = result.eligible.filter { it.procedure.id in earlier }.flatMap { it.escalatesTo }.toSet()

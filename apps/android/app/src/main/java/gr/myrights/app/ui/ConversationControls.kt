@@ -29,11 +29,11 @@ internal fun ConversationIntro(greek: Boolean, model: Boolean, empty: Boolean, o
             Text(if (greek) "Περιγράψτε σύντομα το περιστατικό, χωρίς ονόματα ή άλλα προσωπικά στοιχεία."
                 else tr("Tell me a little about it. Leave out names and other personal details."))
         }
-        if (model) Text(if (greek) "Ο βοηθός χρησιμοποιεί τεχνητή νοημοσύνη στη συσκευή σας. Οι απαντήσεις μπορεί να περιέχουν λάθη και δεν αποτελούν νομική συμβουλή."
-            else tr("You’re chatting with AI on this device. It can make mistakes and doesn’t give legal advice."),
+        if (model) Text(if (greek) "Συνομιλείτε με βοηθό τεχνητής νοημοσύνης που λειτουργεί στη συσκευή σας. Μπορεί να κάνει λάθη."
+            else tr("You’re chatting with AI that runs on your device. It can make mistakes."),
             style = fonts.bodySmall, color = colors.onSurfaceVariant)
-        else Text(if (greek) "Η συνομιλία παραμένει στη συσκευή σας. Οι απαντήσεις προέρχονται από τους οδηγούς και δεν αποτελούν νομική συμβουλή."
-            else tr("This conversation stays on your device. Replies come from the guides and aren’t legal advice."),
+        else Text(if (greek) "Οι απαντήσεις βασίζονται στους οδηγούς. Η συνομιλία μένει στη συσκευή σας."
+            else tr("Replies come from the guides. This conversation stays on your device."),
             style = fonts.bodySmall, color = colors.onSurfaceVariant)
         if (LocalLanguage.current !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
         if (empty && offerExamples && model && LocalOptions.current.examples) {

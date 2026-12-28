@@ -30,8 +30,8 @@ def generate(reporting=False):
         raise SystemExit("Bundled catalog does not match the manifest")
     version = re.search(r'versionName = "([^"]+)"', (APP / "build.gradle.kts").read_text())[1]
     packages = []
-    notices = ["MyRightsGR • Third-party components", "", "Resolved release dependencies, including platform constraints.",
-               "License identifiers reflect publisher metadata. Android SDK terms require separate review.", ""]
+    # The reader supplies the localized title. This file contains only the inventory and terms.
+    notices = []
     for coord in locked:
         record = metadata[coord]
         group, artifact, ver = coord.split(":")

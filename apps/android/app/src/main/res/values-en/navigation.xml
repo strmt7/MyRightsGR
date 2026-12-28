@@ -32,7 +32,7 @@
     <string name="report_problem">Report a problem</string>
     <string name="ask">Chat</string>
     <string name="urgent_text">If you’re in immediate danger, call 112.</string>
-    <string name="accept_intro">I understand</string>
+    <string name="accept_intro">I’ve read this</string>
     <string name="yes_answer">Yes</string>
     <string name="no_answer">No</string>
     <string name="unknown_answer">I’m not sure</string>

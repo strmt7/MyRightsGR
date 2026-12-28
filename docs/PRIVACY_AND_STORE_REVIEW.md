@@ -2,6 +2,12 @@
 
 Engineering and privacy review for the Android preview, 27 December 2026. A qualified review of the publisher, market, purposes and actual data flows remains open. This assessment covers the functions below. It cannot certify compliance with every law.
 
+## First use and subsequent access
+
+Welcome keeps language, emergency contacts and privacy controls available before entry. Continue opens a notice about independence from the state, general information and the draft status where applicable. Only an explicit acknowledgement completes first use. Dismissing the notice returns to Welcome. Existing installations retain their onboarding decision. About retains the general statement. No new consent record, identifier or timestamp is collected. Reporting choices remain separate.
+
+The notice does not authorize legal practice or remove the need for review of the actual outputs under [article 36 of the Greek Lawyers’ Code](https://www.dsa.gr/sites/default/files/news/attached/n._4194-2013_-_kwdikas_dikigorwn_fek_a_208.pdf#page=10). Keep material limits visible before a purchase or consequential action under [articles 6 and 7 of the Unfair Commercial Practices Directive](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02005L0029-20260927). Identify AI at the point of interaction under [AI Act article 50](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50). Keep official sources and independence clear in the [Google Play listing](https://support.google.com/googleplay/android-developer/answer/9514050). Confirm the final presentation with Greek counsel.
+
 ## What helps development
 
 1. After an approved Play distribution, use [Android vitals](https://developer.android.com/google/play/vitals) in Play Console. The Play service can provide crash and ANR clusters for participating devices without an app analytics SDK, a publisher backend or a separate service subscription. [Google describes who contributes](https://support.google.com/googleplay/android-developer/answer/9859174?hl=en). Users make this choice in Android. The app cannot make it for them.

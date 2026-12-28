@@ -198,7 +198,7 @@ private fun DockItem(index: Int, active: Boolean, greek: Boolean, compact: Boole
 @Composable
 internal fun Frame(
     greek: Boolean, tab: Int, select: (Int) -> Unit, onboarding: Boolean,
-    language: (String) -> Unit, emergency: () -> Unit, accept: () -> Unit, page: @Composable (Int) -> Unit
+    language: (String) -> Unit, emergency: () -> Unit, accept: () -> Unit, draft: Boolean, page: @Composable (Int) -> Unit
 ) {
     val focus = LocalFocusManager.current
     val holder = rememberSaveableStateHolder()
@@ -229,7 +229,7 @@ internal fun Frame(
                     alpha = .45f + motion.value * .55f
                     translationY = 12.dp.toPx() * (1f - motion.value)
                 }) {
-                    if (onboarding) Welcome(greek, accept) else holder.SaveableStateProvider(tab) { page(tab) }
+                    if (onboarding) Welcome(greek, draft, accept) else holder.SaveableStateProvider(tab) { page(tab) }
                 }
                 if (!onboarding && !rail && !WindowInsets.isImeVisible) {
                     Surface(Modifier.graphicsLayer().padding(start = 14.dp, end = 14.dp, bottom = 10.dp, top = 4.dp).fillMaxWidth(),

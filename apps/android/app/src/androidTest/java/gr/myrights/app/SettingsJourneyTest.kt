@@ -18,6 +18,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.hasAnyAncestor
@@ -208,9 +209,17 @@ class SettingsJourneyTest {
             assertEquals(disabled, gr.myrights.app.ui.ReportOptions.read(vault.reportOptions()))
             assertEquals(disabled, app.diagnostics.options)
             assertEquals(permission, app.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO))
+            compose.onNodeWithText(ContextCompat.getString(app, R.string.next_step)).performClick()
+            compose.waitForIdle()
+            assertFalse(vault.isOnboardingAccepted())
+            compose.onNodeWithText(ContextCompat.getString(app, R.string.disclaimer_short)).assertExists()
             compose.onNodeWithText(ContextCompat.getString(app, R.string.accept_intro)).performClick()
             compose.waitForIdle()
             assertTrue(vault.isOnboardingAccepted())
+            assertEquals(disabled, app.diagnostics.options)
+            scenario.recreate()
+            compose.waitForIdle()
+            compose.onNodeWithText("Έλαβα γνώση").assertDoesNotExist()
             compose.onNodeWithText("Ρυθμίσεις").assertIsDisplayed()
         } finally {
             vault.setReportOptions(saved.encode())
@@ -541,10 +550,26 @@ class SettingsJourneyTest {
             val file = line.substringAfter('\t')
             val bytes = app.assets.open("notices/$file").use { it.readBytes() }
             assertEquals(file, gr.myrights.app.security.VaultStore.sha256Hex(bytes) + ".txt")
+            val original = bytes.toString(Charsets.UTF_8)
+            val shown = gr.myrights.app.ui.licenseBlocks(original.lineSequence())
+            assertEquals(file, original.filterNot(Char::isWhitespace),
+                shown.joinToString("") { it.text }.filterNot(Char::isWhitespace))
         }
         enterSettings()
         tapSetting("Σχετικά με την εφαρμογή")
         tapSetting("Άδειες λογισμικού")
+        val raw = app.assets.open("open_source_licenses.txt").bufferedReader().use { it.readText() }
+        val inventory = gr.myrights.app.ui.licenseBlocks(raw.lineSequence(), inventory = true)
+        assertEquals(raw.filterNot(Char::isWhitespace), inventory.joinToString("") { it.text }.filterNot(Char::isWhitespace))
+        assertTrue(inventory.any { it.library?.name == "billing" })
+        tapSetting("Βιβλιοθήκες της εφαρμογής")
+        compose.waitUntil(8000) { compose.onAllNodesWithText("activity-compose").fetchSemanticsNodes().isNotEmpty() }
+        val end = inventory.indexOfLast { it.text == "END OF TERMS AND CONDITIONS" }
+        assertTrue(end > 0)
+        compose.onNodeWithTag("license-content").performScrollToIndex(end)
+        compose.onNodeWithText("END OF TERMS AND CONDITIONS").assertIsDisplayed()
+        device.pressBack()
+        compose.waitForIdle()
         compose.onNodeWithText(label).assertIsDisplayed().performClick()
         fun checkOpenDocument() {
             compose.waitForIdle()
@@ -728,7 +753,9 @@ class SettingsJourneyTest {
         compose.onNodeWithText("Μήνυμα").performTextInput("To dema mou den eftase pote me courier")
         compose.onNodeWithContentDescription("Αποστολή").performClick()
         compose.waitForIdle()
-        tapSetting("Αποστολές δεμάτων")
+        compose.onNode(androidx.compose.ui.test.hasText("Αποστολές δεμάτων") and
+            hasAnyAncestor(androidx.compose.ui.test.isDialog())).performScrollTo().performClick()
+        compose.waitForIdle()
         tapSetting("Όχι")
         val date = compose.onNodeWithTag("detail-event_date")
         date.performScrollTo().performTextReplacement("21/03/20260")

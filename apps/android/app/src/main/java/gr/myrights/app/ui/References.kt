@@ -47,7 +47,6 @@ internal fun GuideAdvice(p: ProcedureRecord, catalog: CatalogPackage, greek: Boo
                 Text(if (greek) "Ρωτήστε την αρμόδια υπηρεσία ποια προθεσμία ισχύει στη δική σας περίπτωση."
                     else tr("These are general rules. Confirm the deadline for your case with the relevant office."),
                     style = fonts.bodySmall, color = colors.onSurfaceVariant)
-                if (!ReviewPolicy.procedure(catalog, p)) Text(stringResource(R.string.unreviewed), style = fonts.labelMedium)
             }
         }
     }
