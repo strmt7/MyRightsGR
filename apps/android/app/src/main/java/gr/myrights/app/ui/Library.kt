@@ -318,16 +318,16 @@ internal fun SettingsTab(
     onCatalogUpdated: (CatalogPackage) -> Unit, onRestore: (List<CaseRecord>) -> Unit, onDeleteAllData: () -> Unit
 ) {
     val runtime = onDeviceAssistant
-    val hasAssistant = remember(runtime, app) {
-        runtime != null && (runtime.installed(app) != null || runtime.supported(app).isNotEmpty())
-    }
+    val hasAssistant = runtime != null && (runtime.currentInventory().hasFiles ||
+        remember(runtime, app) { runtime.supported(app).isNotEmpty() })
     var section by rememberSaveable { mutableStateOf<SettingsSection?>(null) }
     val sections = SettingsSection.entries.filter { it != SettingsSection.Assistant || hasAssistant }
     var tiles by rememberSaveable { mutableStateOf(false) }
     var report by rememberSaveable { mutableStateOf(false) }
     var privacy by rememberSaveable { mutableStateOf(false) }
     var showLicenses by rememberSaveable { mutableStateOf(false) }
-    var confirmErase by remember { mutableStateOf(false) }
+    // Keep the exact snapshot for which the user opened the confirmation.
+    var confirmErase by remember { mutableStateOf<(() -> Unit)?>(null) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Heading(stringResource(R.string.settings))
@@ -342,7 +342,12 @@ internal fun SettingsTab(
                 Text(if (isGreek) "Αποκλεισμός στιγμιότυπων οθόνης" else tr("Block screenshots"), Modifier.weight(1f), style = fonts.titleMedium)
                 Switch(flagSecure, onCheckedChange = null)
             }
-            Text(
+            if (app.settings.protectionNotSaved) {
+                Text(if (isGreek) "Τα στιγμιότυπα οθόνης έχουν αποκλειστεί προς το παρόν. Δεν μπορέσαμε να αποθηκεύσουμε την επιλογή σας για την επόμενη φορά."
+                    else tr("Screenshots are blocked for now. We couldn’t save this change for next time."),
+                    color = colors.error)
+                TextButton({ onFlagSecureChanged(true) }) { Text(if (isGreek) "Δοκιμάστε ξανά" else tr("Retry")) }
+            } else Text(
                 if (isGreek) "Η ρύθμιση ισχύει κάθε φορά που ανοίγετε την εφαρμογή. Τα στιγμιότυπα ενδέχεται να περιέχουν προσωπικά δεδομένα."
                 else tr("This setting is saved. If you allow screenshots, they can include personal details."),
                 modifier = Modifier.padding(start = if (needsTextSpace) 0.dp else tokenSize + 12.dp),
@@ -381,8 +386,8 @@ internal fun SettingsTab(
                         val options = LocalOptions.current
                         val set = LocalChange.current
                         Panel {
-                            PreferenceSwitch(stringResource(R.string.voice_control), options.voice) { set(options.copy(voice = it)) }
-                            PreferenceSwitch(stringResource(R.string.clear_exit), options.clearChat) { set(options.copy(clearChat = it)) }
+                            PreferenceSwitch(stringResource(R.string.voice_control), options.voice) { set { current -> current.copy(voice = it) } }
+                            PreferenceSwitch(stringResource(R.string.clear_exit), options.clearChat) { set { current -> current.copy(clearChat = it) } }
                         }
                         CrashControls(app.crashConsent)
                         Panel {
@@ -400,7 +405,7 @@ internal fun SettingsTab(
                             )
                             BackupControls(app.vaultStore, isGreek, isPro, { section = null; onOpenPro() }, onRestore)
                         }
-                        TextButton({ confirmErase = true }, Modifier.fillMaxWidth(), colors = ButtonDefaults.textButtonColors(contentColor = colors.error)) {
+                        TextButton({ confirmErase = onDeleteAllData }, Modifier.fillMaxWidth(), colors = ButtonDefaults.textButtonColors(contentColor = colors.error)) {
                             Text(if (isGreek) "Διαγραφή δεδομένων από τη συσκευή" else tr("Erase data from this device"))
                         }
                     }
@@ -438,18 +443,19 @@ internal fun SettingsTab(
     if (report) ProblemReport(isGreek, catalog.catalogVersion) { report = false }
     if (privacy) PrivacyPolicy(isGreek) { privacy = false }
     if (showLicenses) LicenseReader(isGreek) { showLicenses = false }
-    if (confirmErase) AlertDialog(
-        onDismissRequest = { confirmErase = false },
+    val erase = confirmErase
+    if (erase != null) AlertDialog(
+        onDismissRequest = { confirmErase = null },
         title = { Text(if (isGreek) "Να διαγραφούν όλα τα δεδομένα;" else tr("Delete all app data?")) },
-        text = { Text(if (isGreek) "Όλες οι υποθέσεις και τα συνημμένα τους θα διαγραφούν οριστικά από τη συσκευή. Η εφαρμογή δεν κρατά αντίγραφα στο διαδίκτυο. Τα αρχεία που αποθηκεύσατε χωριστά θα παραμείνουν."
-            else tr("This permanently deletes all cases and attachments from this device. The app keeps no online backup. Files you saved separately will remain."),
+        text = { Text(if (isGreek) "Το Android θα κλείσει την εφαρμογή και θα διαγράψει οριστικά τις υποθέσεις, τα συνημμένα, τις υπενθυμίσεις και τις ρυθμίσεις σας. Θα αφαιρεθούν επίσης οι ενημερώσεις των οδηγών και το αντίγραφο του μοντέλου AI που τυχόν προσθέσατε. Τα αρχεία που αποθηκεύσατε αλλού και οι αγορές σας στο Google Play θα παραμείνουν."
+            else tr("Android will close the app and permanently erase your cases, attachments, reminders and settings. This also removes guide updates and the app’s copy of any AI model you added. Files saved elsewhere and Google Play purchases are unaffected."),
             modifier = Modifier.verticalScroll(rememberScrollState())) },
         confirmButton = {
-            Button({ confirmErase = false; onDeleteAllData() }, colors = ButtonDefaults.buttonColors(containerColor = colors.error)) {
+            Button({ confirmErase = null; erase() }, colors = ButtonDefaults.buttonColors(containerColor = colors.error)) {
                 Text(if (isGreek) "Διαγραφή" else tr("Delete"))
             }
         },
-        dismissButton = { TextButton({ confirmErase = false }) { Text(if (isGreek) "Άκυρο" else tr("Cancel")) } }
+        dismissButton = { TextButton({ confirmErase = null }) { Text(if (isGreek) "Άκυρο" else tr("Cancel")) } }
     )
 }
 

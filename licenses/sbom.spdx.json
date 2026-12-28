@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "MyRightsGR-SBOM",
-  "documentNamespace": "https://myrights.gr/spdx/f10a5739dbaf3f341244c00ee0108399105abffbc3002016cf811bd83922a6ed",
+  "documentNamespace": "https://myrights.gr/spdx/83ed7295d297cf362918054f48ba0b844c0b2536dba45106ae8d01b972431db6",
   "creationInfo": {
-    "created": "2026-12-28T08:38:06Z",
+    "created": "2026-12-28T17:07:02Z",
     "creators": [
       "Tool: myrightsgr-generate-sbom-2.0"
     ],
@@ -1176,6 +1176,42 @@
       ]
     },
     {
+      "SPDXID": "SPDXRef-Module-c216eb420512cda5",
+      "name": "androidx.datastore:datastore-core-android",
+      "versionInfo": "1.3.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-android/1.3.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 f3f3058388634d0f012467e6123a11c2095a9d866fcd828199e8cd5262f9f759. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.datastore/datastore-core-android@1.3.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-c860e80406e48985",
+      "name": "androidx.datastore:datastore-core",
+      "versionInfo": "1.3.0",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core/1.3.0/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 8b3751f99c7aeda91cd5b73a8db4fff5166071519be5e1c48ce0899c1eb3eb6a. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.datastore/datastore-core@1.3.0"
+        }
+      ]
+    },
+    {
       "SPDXID": "SPDXRef-Module-ba71813cba49ddcb",
       "name": "androidx.drawerlayout:drawerlayout",
       "versionInfo": "1.0.0",
@@ -2076,38 +2112,56 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-Module-e8a89b78010d8511",
-      "name": "androidx.tracing:tracing-ktx",
-      "versionInfo": "1.2.0",
+      "SPDXID": "SPDXRef-Module-c0ed840d642cbb98",
+      "name": "androidx.tracing:tracing-android",
+      "versionInfo": "2.0.1",
       "filesAnalyzed": false,
-      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing-ktx/1.2.0/",
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing-android/2.0.1/",
       "licenseDeclared": "Apache-2.0",
       "licenseConcluded": "NOASSERTION",
       "copyrightText": "NOASSERTION",
-      "sourceInfo": "POM SHA256 8958b5a0153c1a82cb133703d3d11155898738280a354e92ca1817d7ca6f4cb7. See runtime-metadata.json for provenance.",
+      "sourceInfo": "POM SHA256 3b2064b50360f6c62356fced0327e9c79feb74b04257c6cfd025042d97ded2fb. See runtime-metadata.json for provenance.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:maven/androidx.tracing/tracing-ktx@1.2.0"
+          "referenceLocator": "pkg:maven/androidx.tracing/tracing-android@2.0.1"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-Module-476c9ae6eebbf2fd",
-      "name": "androidx.tracing:tracing",
-      "versionInfo": "1.2.0",
+      "SPDXID": "SPDXRef-Module-6866b57344e1c3f7",
+      "name": "androidx.tracing:tracing-ktx",
+      "versionInfo": "2.0.1",
       "filesAnalyzed": false,
-      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing/1.2.0/",
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing-ktx/2.0.1/",
       "licenseDeclared": "Apache-2.0",
       "licenseConcluded": "NOASSERTION",
       "copyrightText": "NOASSERTION",
-      "sourceInfo": "POM SHA256 f34bec4eb58871d31002901377108aaa1ebfe77fa6d882b8b86200b158e26ea1. See runtime-metadata.json for provenance.",
+      "sourceInfo": "POM SHA256 2dc476b4f6057b75f0e6622f4092ba95f659ef5172e8749cab0f69ce59b6c42c. See runtime-metadata.json for provenance.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:maven/androidx.tracing/tracing@1.2.0"
+          "referenceLocator": "pkg:maven/androidx.tracing/tracing-ktx@2.0.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Module-de7104dacfdb0b6c",
+      "name": "androidx.tracing:tracing",
+      "versionInfo": "2.0.1",
+      "filesAnalyzed": false,
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing/2.0.1/",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "POM SHA256 bf8746609d53a10652196df9ca5e275ce0a186930fdc41cb25e411ca849d62d6. See runtime-metadata.json for provenance.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/androidx.tracing/tracing@2.0.1"
         }
       ]
     },
@@ -3156,6 +3210,16 @@
     {
       "spdxElementId": "SPDXRef-App",
       "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-c216eb420512cda5"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-c860e80406e48985"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Module-ba71813cba49ddcb"
     },
     {
@@ -3406,12 +3470,17 @@
     {
       "spdxElementId": "SPDXRef-App",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Module-e8a89b78010d8511"
+      "relatedSpdxElement": "SPDXRef-Module-c0ed840d642cbb98"
     },
     {
       "spdxElementId": "SPDXRef-App",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Module-476c9ae6eebbf2fd"
+      "relatedSpdxElement": "SPDXRef-Module-6866b57344e1c3f7"
+    },
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Module-de7104dacfdb0b6c"
     },
     {
       "spdxElementId": "SPDXRef-App",

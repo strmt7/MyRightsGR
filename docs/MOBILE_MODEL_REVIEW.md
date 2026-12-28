@@ -1,6 +1,6 @@
 # Small models on Android
 
-Decision record, 27 December 2026. The release build uses local guided conversation. It includes neither generative weights nor the debug LiteRT-LM engine. Keep access to the guides on Android 8 and later even when voice or inference is unavailable.
+Decision record, 28 December 2026. The release build uses local guided conversation. It includes neither generative weights nor the debug LiteRT-LM engine. Keep access to the guides on Android 8 and later even when voice or inference is unavailable.
 
 ## On-device conversation preview
 
@@ -44,6 +44,24 @@ Use `DialogueDeviceTest#compareCpuConfigurations` with `syntheticCpu=true` to in
 | 4 | 713 / 1859 | 735 / 1074 | 717 / 3864 |
 
 The draft took about as long on three threads as on four. Host load, instruction wording and response length affect timings. Retest on physical ARM devices with memory, thermal and power observations before changing the two-thread default. This trial preceded the later wording changes.
+
+### Matched conversation trials on Android 17
+
+On 28 December 2026 the [conversation tests](../apps/android/app/src/androidTest/java/gr/myrights/app/DialogueDeviceTest.kt) and prompts recorded in [31c64d4](https://github.com/strmt7/MyRightsGR/tree/31c64d48adfa0cdacaadf6ed61dfeb9030129118bb0c251422967c58fbc2f1c4) were used with five local files. The Qwen3.5 files were enabled only in an isolated debug experiment using their exact sizes and SHA-256 digests. The [registry](../data/model_registry.json) records the source revisions. No Qwen3.5 file is selectable in a distributed build.
+
+The emulator had six x86-64 cores and 12 GB configured RAM. Each trial used two CPU inference threads, LiteRT-LM 0.21.0, a 2,048-token context and at most 192 output tokens. Thinking was disabled. The eight groups comprise 87 timed turns plus four additional draft requests after guide questions. A single wrong or withheld response can fail a group. The timing columns include the 87 attempts even when the answer was withheld. They exclude the four additional requests, screen tests and the separate startup trial. P90 uses the nearest rank.
+
+| Model file | Groups passed | Withheld or unavailable in 87 | Median ms | P90 ms | Maximum ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gemma 4 E4B | 8/8 | 0 | 1,948 | 3,143 | 11,950 |
+| Gemma 4 E2B | 2/8 | 1 | 699 | 1,194 | 3,116 |
+| Qwen3.5 0.8B mixed48 | 0/8 | 12 | 988 | 2,129 | 4,559 |
+| Qwen3.5 2B INT8 | 2/8 | 4 | 2,536 | 7,254 | 15,887 |
+| Qwen3.5 4B mixed INT4 | 1/8 | 2 | 4,739 | 7,902 | 30,852 |
+
+The 2B model claimed to have written to a shop and obtained a reply. The chat has no way to do either. It also answered three for three ordered and two received. The 4B model changed the sender from one person to several and missed a correction. Shorter instructions for E2B failed all eight groups in a separate experiment. Keep these cases in regression testing. Do not select a model by speed alone.
+
+The E4B prompts were developed with these examples. The result favours that model and is unsuitable for an accuracy claim or a general ranking. Host activity, response length and filesystem caches varied. Independent examples, natural-language review and repeated tests on phones remain essential. Keep the guided route available on every device. No candidate has production approval.
 
 ### Quantities in conversation
 

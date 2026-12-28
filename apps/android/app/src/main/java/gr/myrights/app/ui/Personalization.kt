@@ -68,7 +68,7 @@ internal data class DisplayOptions(
 }
 
 internal val LocalOptions = compositionLocalOf { DisplayOptions() }
-internal val LocalChange = staticCompositionLocalOf<(DisplayOptions) -> Unit> { {} }
+internal val LocalChange = staticCompositionLocalOf<((DisplayOptions) -> DisplayOptions) -> Unit> { {} }
 internal val LocalLanguage = compositionLocalOf { "el" }
 
 private data class Language(val code: String, val flag: String, val name: String)
@@ -133,32 +133,32 @@ internal fun Personalization(greek: Boolean, page: SettingsSection, editTiles: (
     val set = LocalChange.current
     var reset by remember { mutableStateOf(false) }
     if (page == SettingsSection.Appearance) Panel {
-        Options(R.string.theme, listOf(R.string.system_ui, R.string.light_ui, R.string.dark_ui), o.theme) { set(o.copy(theme = it)) }
-        Options(R.string.palette, listOf(R.string.teal, R.string.blue, R.string.plum), o.palette) { set(o.copy(palette = it)) }
-        PreferenceSwitch(stringResource(R.string.large_text), o.large) { set(o.copy(large = it)) }
-        PreferenceSwitch(stringResource(R.string.less_motion), o.reduceMotion) { set(o.copy(reduceMotion = it)) }
+        Options(R.string.theme, listOf(R.string.system_ui, R.string.light_ui, R.string.dark_ui), o.theme) { set { current -> current.copy(theme = it) } }
+        Options(R.string.palette, listOf(R.string.teal, R.string.blue, R.string.plum), o.palette) { set { current -> current.copy(palette = it) } }
+        PreferenceSwitch(stringResource(R.string.large_text), o.large) { set { current -> current.copy(large = it) } }
+        PreferenceSwitch(stringResource(R.string.less_motion), o.reduceMotion) { set { current -> current.copy(reduceMotion = it) } }
     }
     if (page == SettingsSection.Home) Panel {
         FilledTonalButton(editTiles, Modifier.fillMaxWidth()) { Text(stringResource(R.string.choose_tiles)) }
-        PreferenceSwitch(stringResource(R.string.list_layout), o.list) { set(o.copy(list = it)) }
-        PreferenceSwitch(if (greek) "Εικονίδια κατηγοριών" else tr("Topic icons"), o.icons) { set(o.copy(icons = it)) }
-        PreferenceSwitch(if (greek) "Πεδίο αναζήτησης" else tr("Search box"), o.showSearch) { set(o.copy(showSearch = it)) }
-        if (o.showSearch) PreferenceSwitch(if (greek) "Παράδειγμα στο πεδίο αναζήτησης" else tr("Example in search box"), o.examples) { set(o.copy(examples = it)) }
-        PreferenceSwitch(stringResource(R.string.ask), o.showChat) { set(o.copy(showChat = it)) }
+        PreferenceSwitch(stringResource(R.string.list_layout), o.list) { set { current -> current.copy(list = it) } }
+        PreferenceSwitch(if (greek) "Εικονίδια κατηγοριών" else tr("Topic icons"), o.icons) { set { current -> current.copy(icons = it) } }
+        PreferenceSwitch(if (greek) "Πεδίο αναζήτησης" else tr("Search box"), o.showSearch) { set { current -> current.copy(showSearch = it) } }
+        if (o.showSearch) PreferenceSwitch(if (greek) "Παράδειγμα στο πεδίο αναζήτησης" else tr("Example in search box"), o.examples) { set { current -> current.copy(examples = it) } }
+        PreferenceSwitch(stringResource(R.string.ask), o.showChat) { set { current -> current.copy(showChat = it) } }
     }
     if (page == SettingsSection.Guides) Panel {
-        PreferenceSwitch(if (greek) "Αυτόματη εμφάνιση εγγράφων και πηγών" else tr("Expand documents and sources"), o.details) { set(o.copy(details = it)) }
-        PreferenceSwitch(if (greek) "Αλφαβητική ταξινόμηση φορέων" else tr("Sort directory by name"), o.alphabetical) { set(o.copy(alphabetical = it)) }
-        PreferenceSwitch(if (greek) "Πρώτα οι πρόσφατα ενημερωμένες υποθέσεις" else tr("Most recently updated first"), o.newest) { set(o.copy(newest = it)) }
-        PreferenceSwitch(if (greek) "Εμφάνιση τίτλων στη λίστα υποθέσεων" else tr("Show private case names in list"), o.showLabels) { set(o.copy(showLabels = it)) }
-        PreferenceSwitch(if (greek) "Πρόοδος συγκέντρωσης εγγράφων" else tr("Show checklist progress"), o.showProgress) { set(o.copy(showProgress = it)) }
+        PreferenceSwitch(if (greek) "Αυτόματη εμφάνιση εγγράφων και πηγών" else tr("Expand documents and sources"), o.details) { set { current -> current.copy(details = it) } }
+        PreferenceSwitch(if (greek) "Αλφαβητική ταξινόμηση φορέων" else tr("Sort directory by name"), o.alphabetical) { set { current -> current.copy(alphabetical = it) } }
+        PreferenceSwitch(if (greek) "Πρώτα οι πρόσφατα ενημερωμένες υποθέσεις" else tr("Most recently updated first"), o.newest) { set { current -> current.copy(newest = it) } }
+        PreferenceSwitch(if (greek) "Εμφάνιση τίτλων στη λίστα υποθέσεων" else tr("Show private case names in list"), o.showLabels) { set { current -> current.copy(showLabels = it) } }
+        PreferenceSwitch(if (greek) "Πρόοδος συγκέντρωσης εγγράφων" else tr("Show checklist progress"), o.showProgress) { set { current -> current.copy(showProgress = it) } }
     }
     TextButton({ reset = true }) { Text(stringResource(R.string.reset_ui)) }
     if (reset) AlertDialog(onDismissRequest = { reset = false },
         title = { Text(stringResource(R.string.reset_ui)) },
         text = { Text(if (greek) "Θα επανέλθουν οι αρχικές ρυθμίσεις εμφάνισης, διάταξης και κατηγοριών. Η γλώσσα και οι υποθέσεις σας δεν θα αλλάξουν."
             else tr("Reset colours, layout and favourite topics? Your language and cases will stay as they are.")) },
-        confirmButton = { TextButton({ set(o.resetAppearance()); reset = false }) { Text(if (greek) "Επαναφορά" else tr("Reset")) } },
+        confirmButton = { TextButton({ set { it.resetAppearance() }; reset = false }) { Text(if (greek) "Επαναφορά" else tr("Reset")) } },
         dismissButton = { TextButton({ reset = false }) { Text(if (greek) "Άκυρο" else tr("Cancel")) } })
 }
 
@@ -172,7 +172,7 @@ internal fun TileEditor(greek: Boolean, dismiss: () -> Unit) {
             item {
                 Text(if (greek) "Επιλέξτε ποιες κατηγορίες θα εμφανίζονται στην αρχική οθόνη και με ποια σειρά. Οι υπόλοιπες παραμένουν διαθέσιμες στην αναζήτηση και στην ενότητα «Όλες οι κατηγορίες»."
                     else tr("Pick the topics you want on Home. You can still find the rest in All topics and search."))
-                TextButton({ set(o.copy(shortcuts = DisplayOptions().shortcuts)) }) {
+                TextButton({ set { it.copy(shortcuts = DisplayOptions().shortcuts) } }) {
                     Text(if (greek) "Επαναφορά προεπιλεγμένων κατηγοριών" else tr("Restore default topics"))
                 }
             }
@@ -182,16 +182,16 @@ internal fun TileEditor(greek: Boolean, dismiss: () -> Unit) {
                 Surface(Modifier.fillMaxWidth().then(if (o.reduceMotion) Modifier else Modifier.animateItem()), shape = MaterialTheme.shapes.medium) {
                     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
                         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(shown, role = Role.Checkbox) {
-                            set(o.copy(shortcuts = if (shown) o.shortcuts - sector.key else o.shortcuts + sector.key))
+                            set { current -> current.copy(shortcuts = if (it) current.shortcuts + sector.key else current.shortcuts - sector.key) }
                         }, verticalAlignment = Alignment.CenterVertically) {
                             Checkbox(shown, null)
                             Text(name, Modifier.padding(start = 8.dp).weight(1f, fill = false), style = fonts.titleSmall)
                         }
                         if (shown) Row(Modifier.align(Alignment.End)) {
-                            IconButton({ set(o.move(sector.key, -1)) }, enabled = index > 0) {
+                            IconButton({ set { it.move(sector.key, -1) } }, enabled = index > 0) {
                                 Icon(Icons.Outlined.KeyboardArrowUp, stringResource(R.string.move_up) + " · " + name)
                             }
-                            IconButton({ set(o.move(sector.key, 1)) }, enabled = index < o.shortcuts.lastIndex) {
+                            IconButton({ set { it.move(sector.key, 1) } }, enabled = index < o.shortcuts.lastIndex) {
                                 Icon(Icons.Outlined.KeyboardArrowDown, stringResource(R.string.move_down) + " · " + name)
                             }
                         }

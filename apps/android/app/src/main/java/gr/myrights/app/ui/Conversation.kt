@@ -265,7 +265,8 @@ internal fun ConversationPage(
         if (eraseOnExit) chat.clear()
     }
     val runtime = onDeviceAssistant
-    var pack by remember { mutableStateOf(runtime?.installed(context)) }
+    val storage = runtime?.currentInventory()
+    val pack = storage?.pack
     val useModel = pack != null && options.assistantEnabled
     LaunchedEffect(runtime) {
         if (runtime != null) try {
@@ -357,7 +358,7 @@ internal fun ConversationPage(
             val token = chat.generation
             job = scope.launch(start = kotlinx.coroutines.CoroutineStart.LAZY) {
                 try {
-                    val rawReply = runtime.answer(context.applicationContext, input)
+                    val rawReply = runtime.answer(context.applicationContext, input, selected)
                     if (chat.generation != token || !chat.visible) return@launch
                     val response = rawReply?.let { conversationText(it, input) }
                     when {
@@ -538,10 +539,9 @@ internal fun ConversationPage(
             }
         }
         ChatInput(chat, greek, processing, ::stop, ask) {
-            if (runtime != null && !processing && !chat.urgent) {
-                AssistantControls(runtime, pack, useModel, greek) { model, enabled ->
-                    pack = model
-                    changeOptions(options.copy(assistantEnabled = enabled))
+            if (runtime != null && storage != null && !processing && !chat.urgent) {
+                AssistantControls(runtime, storage, useModel, greek) { enabled ->
+                    changeOptions { current -> current.copy(assistantEnabled = enabled) }
                 }
             }
         }

@@ -29,18 +29,24 @@ private class LocalModelDocument : ActivityResultContracts.OpenDocument() {
 }
 
 @Composable
-internal fun AssistantSettings(runtime: AssistantRuntime, greek: Boolean) {
+internal fun AssistantRuntime.currentInventory(): AssistantInventory {
     val context = LocalContext.current.applicationContext
+    val revision by storageRevision.collectAsState()
+    return remember(this, context, revision) { inventory(context) }
+}
+
+@Composable
+internal fun AssistantSettings(runtime: AssistantRuntime, greek: Boolean) {
     val options = LocalOptions.current
     val update = LocalChange.current
-    var pack by remember(runtime) { mutableStateOf(runtime.installed(context)) }
-    val active = options.assistantEnabled && pack != null
+    val storage = runtime.currentInventory()
+    val active = options.assistantEnabled && storage.pack != null
     Panel {
-        val installed = pack
+        val installed = storage.pack
         if (installed != null) {
             Text(installed.label, style = fonts.titleMedium)
             PreferenceSwitch(if (greek) "Χρήση του μοντέλου στη συνομιλία" else tr("Use the model in chat"), active) {
-                update(options.copy(assistantEnabled = it))
+                update { current -> current.copy(assistantEnabled = it) }
             }
             if (active) {
                 HorizontalDivider()
@@ -50,21 +56,22 @@ internal fun AssistantSettings(runtime: AssistantRuntime, greek: Boolean) {
                     else tr("Chat will only show guides and their sources."), style = fonts.bodySmall)
             }
         }
-        AssistantControls(runtime, pack, active, greek, inSettings = true) { model, enabled ->
-            pack = model
-            update(options.copy(assistantEnabled = enabled))
+        AssistantControls(runtime, storage, active, greek, inSettings = true) { enabled ->
+            update { current -> current.copy(assistantEnabled = enabled) }
         }
     }
 }
 
 @Composable
 internal fun AssistantControls(
-    runtime: AssistantRuntime, pack: ModelPack?, active: Boolean, greek: Boolean,
-    inSettings: Boolean = false, choose: (ModelPack?, Boolean) -> Unit
+    runtime: AssistantRuntime, storage: AssistantInventory, active: Boolean, greek: Boolean,
+    inSettings: Boolean = false, onEnabled: (Boolean) -> Unit
 ) {
     val context = LocalContext.current.applicationContext
     val options = remember(runtime) { runtime.supported(context) }
-    if (options.isEmpty() && pack == null) return
+    val pack = storage.pack
+    if (options.isEmpty() && !storage.hasFiles) return
+    val choose by rememberUpdatedState(onEnabled)
     var show by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
@@ -77,7 +84,7 @@ internal fun AssistantControls(
                 try {
                     val result = runtime.install(context, uri)
                     if (result == null) failed = true else {
-                        choose(result, true)
+                        choose(true)
                         show = false
                     }
                 } finally {
@@ -94,7 +101,7 @@ internal fun AssistantControls(
     val guides = if (greek) "Μόνο οδηγοί" else tr("Guides only")
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         if (pack != null && !inSettings) {
-            FilterChip(active, { choose(pack, !active) }, label = { Text(if (active) "AI · " + pack.label.substringBefore(" ·") else guides) },
+            FilterChip(active, { choose(!active) }, label = { Text(if (active) "AI · " + pack.label.substringBefore(" ·") else guides) },
                 leadingIcon = { Icon(if (active) Icons.Outlined.AutoAwesome else Icons.AutoMirrored.Outlined.MenuBook, null) })
             Spacer(Modifier.weight(1f))
             IconButton({ show = true }) { Icon(Icons.Outlined.Tune, title) }
@@ -108,6 +115,7 @@ internal fun AssistantControls(
     }
     if (!show) return
     fun dismiss() {
+        if (removing && operation != null) return
         operation?.cancel()
         failed = false
         removing = false
@@ -143,21 +151,29 @@ internal fun AssistantControls(
                             }) { Text(if (greek) "Επιλογή αρχείου" else tr("Choose file")) }
                         }
                     }
-                    if (pack != null && operation == null) TextButton({ removing = true }) {
+                    if (storage.hasFiles && operation == null) TextButton({ failed = false; removing = true }) {
                         Text(if (greek) "Διαγραφή μοντέλου" else tr("Remove model"))
                     }
                 }
-                if (failed) Text(if (greek) "Η αλλαγή δεν έγινε. Ελέγξτε το αρχείο και τον διαθέσιμο χώρο."
-                    else tr("Nothing changed. Check the file and available storage."), color = colors.error)
+                if (failed) {
+                    val message = when {
+                        removing && greek -> "Δεν διαγράφηκαν όλα τα αρχεία του μοντέλου. Δοκιμάστε ξανά."
+                        removing -> tr("Some model files couldn’t be deleted. Try again.")
+                        greek -> "Η εισαγωγή δεν ολοκληρώθηκε. Ελέγξτε το αρχείο και τον διαθέσιμο χώρο."
+                        else -> tr("The import didn’t finish. Check the file and available storage.")
+                    }
+                    Text(message, color = colors.error)
+                }
                 if (operation != null) LinearProgressIndicator(Modifier.fillMaxWidth())
             }
         },
         confirmButton = {
             if (operation == null && removing) TextButton({
+                failed = false
+                choose(false)
                 operation = scope.launch {
                     try {
                         if (runtime.remove(context)) {
-                            choose(null, false)
                             show = false
                             removing = false
                         } else failed = true
@@ -167,12 +183,14 @@ internal fun AssistantControls(
                 }
             }) { Text(if (greek) "Διαγραφή μοντέλου" else tr("Remove model")) }
             else if (!inSettings && operation == null && pack != null) TextButton({
-                choose(pack, !active)
+                choose(!active)
                 dismiss()
             }) { Text(if (active) guides else if (greek) "Ενεργοποίηση βοηθού" else tr("Turn on assistant")) }
         },
         dismissButton = {
-            TextButton(::dismiss) { Text(if (greek) "Κλείσιμο" else tr("Close")) }
+            TextButton(::dismiss, enabled = !removing || operation == null) {
+                Text(if (greek) "Κλείσιμο" else tr("Close"))
+            }
         }
     )
 }
@@ -183,7 +201,7 @@ private fun CheckOnOpen(greek: Boolean) {
     val update = LocalChange.current
     PreferenceSwitch(if (greek) "Έλεγχος του μοντέλου μόλις ανοίξει η συνομιλία"
         else tr("Check the model when I open the chat"), options.checkOnOpen) {
-        update(options.copy(checkOnOpen = it))
+        update { current -> current.copy(checkOnOpen = it) }
     }
     Text(if (greek) "Η πρώτη απάντηση μπορεί να έρθει πιο γρήγορα. Ο έλεγχος καταναλώνει μπαταρία ακόμη κι αν δεν γράψετε τίποτα."
         else tr("This can speed up your first reply. The check uses battery even if you don’t type anything."),

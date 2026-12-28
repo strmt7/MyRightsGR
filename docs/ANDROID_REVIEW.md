@@ -1,6 +1,6 @@
 # Android design and verification record
 
-27 December 2026 · Development preview · Seven interface languages
+28 December 2026 · Development preview · Seven interface languages
 
 The palette combines deep teal, sea glass and soft white. The speech mark uses local vector paths, the first-run and empty-state illustrations use Compose drawing, and the launcher includes a themed mask. The app relies on platform font scaling. Search and case text stay in memory until a person creates or saves a case. No screenshots, external recordings or workstation details belong in the repository.
 
@@ -132,6 +132,50 @@ The bilingual revision `344c624` used the same API 36 host-GPU device with the o
 | --- | ---: | ---: | ---: | ---: |
 | 1 | 247 | 17 ms | 21 ms | 3 |
 | 2 | 248 | 17 ms | 18 ms | 2 |
+
+## Settings, upgrades and erasure
+
+On API 37.2 an immediate process exit previously lost an acknowledged change.
+A normal background and restart preserved it. The app now uses
+[DataStore](https://developer.android.com/reference/kotlin/androidx/datastore/core/DataStore)
+to commit the acknowledgement, screenshot choice, personalisation and local
+report preferences. Migration removes just those four old keys after the new
+record is durable. Crash consent and Play ownership remain independent.
+A settings file from a newer format must survive a downgrade attempt.
+
+An in-place test upgrade on a disposable Android 17 emulator retained an
+encrypted case and attachment, notification permission, an acknowledged
+welcome screen, disabled screenshot protection, disabled voice entry and
+automatic conversation clearing. The four settings were also checked on
+disk. Activity recreation alone cannot establish this result.
+
+On API 26 and 37.2, a synthetic two-colour screen was captured in memory
+after each of five settings changes. The pattern was visible with protection
+off and absent with it on, including after switching back. The companion
+first-run test checks the actual window flags on pause, resume and rotation.
+These results cover the two emulator images. They do not establish how
+third-party screen recorders or every manufacturer's launcher behave.
+
+The following test **erases the selected debug installation**. Use only a
+dedicated, empty emulator with Greek or English selected. Install matching
+debug and instrumentation APKs. Pass its serial and exact AVD name, then
+run the driver from the project root.
+
+```sh
+python tools/benchmark/verify_app_reset.py --serial "$TEST_SERIAL" --avd "$TEST_AVD" --erase-disposable-debug-data
+```
+
+Android stops the app during [app-data reset](https://developer.android.com/reference/android/app/ActivityManager#clearApplicationUserData()).
+The driver waits for that process to exit and runs fresh checks.
+On API 37.2 the upgraded installation and a freshly prepared installation
+both passed. API 26 passed the same checks across a process restart and
+two launches after reset. The checks cover a synthetic encrypted case, attachment,
+Android Keystore alias, preferences, notification permission where applicable,
+a model file, partial import, derived cache, two cold starts and a separate
+file in Downloads. The model markers are small synthetic files, never weights.
+External originals, backups and sent copies are outside the app's control.
+Run again with the actual candidate, including pending work and low storage,
+and verify OEM behaviour on hardware before release.
 
 ## Review still needed
 

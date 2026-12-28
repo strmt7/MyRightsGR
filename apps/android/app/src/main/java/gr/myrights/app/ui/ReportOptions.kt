@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import gr.myrights.app.MyRightsApplication
 import gr.myrights.app.R
 
+@kotlinx.serialization.Serializable
 internal data class ReportOptions(val version: Boolean = true, val device: Boolean = false, val counters: Boolean = false) {
     fun encode() = listOf(version, device, counters).joinToString(",")
     companion object {
@@ -50,9 +51,7 @@ internal fun ReportOptionsButton(modifier: Modifier = Modifier) {
     if (!open) return
     var choice by remember { mutableStateOf(data.options) }
     fun applyOptions(options: ReportOptions) {
-        app.vaultStore.setReportOptions(options.encode())
-        data.configure(options)
-        open = false
+        app.settings.saveReports(options) { open = false }
     }
     val greek = LocalLanguage.current == "el"
     PageDialog(stringResource(R.string.report_choices), greek, { open = false }) {

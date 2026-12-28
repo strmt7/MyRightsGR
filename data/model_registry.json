@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "default_runtime": "deterministic_fallback",
   "production_ai_enabled": false,
   "candidates": [
@@ -16,7 +16,7 @@
       "benchmark_report": null,
       "approved": true,
       "rollback_target": null,
-      "notes": "Zero-hallucination deterministic Rights Graph engine. Mandatory baseline on all Android devices."
+      "notes": "Rules and source lookup remain available on every supported device. Unreviewed data can still be incomplete or incorrect."
     },
     {
       "id": "gemma-4-e4b-it-litert",
@@ -28,7 +28,7 @@
       "min_ram_gb": 12,
       "runtime": "LiteRT-LM 0.21.0 (Android assistant preview and debug)",
       "weights_sha256": "5fe10535721076d52470ace26f54952b1648fbbaf5e56f707e5432a74dc5bd1d",
-      "benchmark_report": null,
+      "benchmark_report": "docs/MOBILE_MODEL_REVIEW.md",
       "approved": false,
       "rollback_target": "deterministic_fallback",
       "notes": "High-memory conversation trial. See docs/MOBILE_MODEL_REVIEW.md for emulator limits and language gaps."
@@ -43,7 +43,7 @@
       "min_ram_gb": 8,
       "runtime": "LiteRT-LM 0.21.0 (Android assistant preview and debug)",
       "weights_sha256": "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415",
-      "benchmark_report": null,
+      "benchmark_report": "docs/MOBILE_MODEL_REVIEW.md",
       "approved": false,
       "rollback_target": "deterministic_fallback",
       "notes": "On-device conversation evaluation. Greeklish errors observed. No packaged weights. Physical and language review pending."
@@ -73,10 +73,40 @@
       "min_ram_gb": 3,
       "runtime": "LiteRT-LM 0.21.0 (Android debug only)",
       "weights_sha256": "61c65dbcaa86461184df1b60a82941c5d3e65fb535411d1b2192ccf222e98b35",
-      "benchmark_report": null,
+      "benchmark_report": "docs/MOBILE_MODEL_REVIEW.md",
       "approved": false,
       "rollback_target": "deterministic_fallback",
-      "notes": "Experimental CPU text comparison. At best one exact label in six synthetic messages across three prompts. Excluded from the app."
+      "notes": "Category and conversation trials. The conversation run failed all eight groups. Excluded from the app."
+    },
+    {
+      "id": "qwen3.5-2b-int8-litert",
+      "family": "Qwen3.5",
+      "version": "2B INT8",
+      "license": "Apache-2.0",
+      "source_url": "https://huggingface.co/litert-community/Qwen3.5-2B/tree/fd68c5270d9757025b047568ccd08acfbb9b9b29",
+      "greek_supported": null,
+      "min_ram_gb": 6,
+      "runtime": "LiteRT-LM 0.21.0 (isolated Android trial only)",
+      "weights_sha256": "c2438cb9c050220e667366b4beeca4daac56e693b226420674f53fc40f007c49",
+      "benchmark_report": "docs/MOBILE_MODEL_REVIEW.md",
+      "approved": false,
+      "rollback_target": "deterministic_fallback",
+      "notes": "Qwen3.5-2B_int8.litertlm, 2,119,843,840 bytes. Failed six of eight conversation groups, including an unsupported claim of contacting a shop. RAM target unverified. Excluded from the app."
+    },
+    {
+      "id": "qwen3.5-4b-mixed-int4-litert",
+      "family": "Qwen3.5",
+      "version": "4B mixed INT4",
+      "license": "Apache-2.0",
+      "source_url": "https://huggingface.co/litert-community/Qwen3.5-4B/tree/598393e9548d831df216fe6b528be305769f1119",
+      "greek_supported": null,
+      "min_ram_gb": 8,
+      "runtime": "LiteRT-LM 0.21.0 (isolated Android trial only)",
+      "weights_sha256": "878e5d1926ecc4930e24c62de43a7038edeeb0c57446231086b139892984a5fd",
+      "benchmark_report": "docs/MOBILE_MODEL_REVIEW.md",
+      "approved": false,
+      "rollback_target": "deterministic_fallback",
+      "notes": "Qwen3.5-4B_mixed_int4.litertlm, 2,754,166,784 bytes. Failed seven of eight conversation groups. Lost sender and correction details. RAM target unverified. Excluded from the app."
     },
     {
       "id": "qwen3.5-2b-q4",
@@ -92,7 +122,7 @@
       "benchmark_report": null,
       "approved": false,
       "rollback_target": "deterministic_fallback",
-      "notes": "Primary candidate baseline. NOT approved until GreekRightsBench + physical 6/8/12 GB Android profiling complete."
+      "notes": "Untested conversion candidate. Distinguish it from the LiteRT-LM INT8 file in the Android trials."
     },
     {
       "id": "aion-1.0-instruct-2.3b",

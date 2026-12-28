@@ -53,6 +53,13 @@ class VaultDeviceTest {
             assertThrows(VaultChanged::class.java) { store.replaceCase(labelled, labelled.copy(privateLabel = "Old")) }
             assertThrows(VaultChanged::class.java) { store.replaceCase(labelled, null) }
             assertThrows(VaultChanged::class.java) { store.deleteAllLocalData(listOf(labelled)) }
+            var requests = 0
+            assertThrows(VaultChanged::class.java) {
+                store.requestAppReset(listOf(labelled)) { requests++; true }
+            }
+            assertEquals(0, requests)
+            assertFalse(store.requestAppReset(listOf(scheduled)) { requests++; false })
+            assertEquals(1, requests)
             assertEquals(scheduled, store.loadCases().single())
             store.replaceCase(scheduled, null)
             assertThrows(VaultChanged::class.java) { other.replaceCase(scheduled, scheduled.copy(savedDraft = "Stale")) }

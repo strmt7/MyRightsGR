@@ -38,7 +38,8 @@ data class BillingState(
 /** One application-scoped client. All calls and Play callbacks run on the main thread. */
 class PlayBillingManager(
     context: Context,
-    private val vaultStore: VaultStore
+    private val vaultStore: VaultStore,
+    private val acknowledged: () -> Boolean
 ) : PurchasesUpdatedListener {
 
     companion object {
@@ -47,7 +48,6 @@ class PlayBillingManager(
     }
 
     private val app = context.applicationContext as Application
-    private val lifecycle = BillingLifecycle(::queryProductAndPurchases)
     private val handler = Handler(Looper.getMainLooper())
     private val acknowledgements = mutableMapOf<String, Any>()
     private val _state = MutableStateFlow(BillingState(isProUnlocked = vaultStore.isProCached()))
@@ -69,20 +69,12 @@ class PlayBillingManager(
     // A later restore, purchase or checkout must supersede older inventory and price callbacks.
     private var revision = 0L
 
-    init {
-        app.registerActivityLifecycleCallbacks(lifecycle)
-    }
-
-    fun connect() = queryProductAndPurchases()
-
-    fun queryProductAndPurchases() {
-        if (vaultStore.isOnboardingAccepted()) refresh()
-    }
+    internal fun queryProductAndPurchases() = refresh()
 
     fun restorePurchases() = refresh(manual = true)
 
     private fun refresh(manual: Boolean = false, allowAckRecheck: Boolean = true) {
-        if (closed) return
+        if (closed || !acknowledged()) return
         restoreRequested = restoreRequested || manual
         _state.value = state.value.startOfferCheck(billingClient.isReady)
         if (connecting) return
@@ -189,7 +181,7 @@ class PlayBillingManager(
     internal fun launchPurchaseFlow(activity: Activity, consent: CheckoutConsent) {
         val price = state.value.paywall().price ?: return
         val quote = displayedOffer ?: return
-        if (closed || state.value.isProUnlocked || quote.formattedPrice != price || !consent.confirm(quote)) return
+        if (closed || !acknowledged() || state.value.isProUnlocked || quote.formattedPrice != price || !consent.confirm(quote)) return
         _state.value = state.value.startOfferCheck(connected = true, forCheckout = true)
         queryOffer(++revision, WeakReference(activity), consent)
     }
@@ -246,7 +238,6 @@ class PlayBillingManager(
     fun endConnection() {
         if (closed) return
         closed = true
-        app.unregisterActivityLifecycleCallbacks(lifecycle)
         handler.removeCallbacksAndMessages(null)
         acknowledgements.clear()
         _state.value = state.value.finishOfferCheck(false, null)

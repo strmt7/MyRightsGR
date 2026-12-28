@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.RectF
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -53,6 +54,58 @@ class VisualControlsTest {
 
     private fun tapText(text: String) {
         requireNotNull(device.wait(Until.findObject(By.text(text)), 8_000)) { "Missing $text" }.click()
+    }
+
+    @Test fun screenshotChoiceChangesActualCaptureInBothDirections() {
+        fixtureOnly()
+        val before = app.committed()
+        try {
+            app.setFixture { it.copy(onboarding = true, protectScreen = true) }
+            greekScenario { scenario ->
+                // Two synthetic colour bars. No bitmap is saved, printed or transferred.
+                scenario.onActivity { activity ->
+                    activity.setContent {
+                        androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                            drawRect(androidx.compose.ui.graphics.Color.Blue)
+                            drawRect(androidx.compose.ui.graphics.Color.Red, size = size.copy(width = size.width / 2))
+                        }
+                    }
+                }
+                fun captureShowsBars(): Boolean {
+                    val bitmap = instrumentation.uiAutomation.takeScreenshot() ?: return false
+                    return try {
+                        val left = bitmap[bitmap.width / 4, bitmap.height / 2]
+                        val right = bitmap[3 * bitmap.width / 4, bitmap.height / 2]
+                        Color.red(left) > 200 && Color.blue(left) < 60 &&
+                            Color.red(right) < 60 && Color.blue(right) > 200
+                    } finally {
+                        bitmap.recycle()
+                    }
+                }
+                fun verify(protect: Boolean) {
+                    scenario.onActivity { app.settings.protect(protect) }
+                    assertEquals(protect, app.committed().protectScreen)
+                    val frames = CountDownLatch(1)
+                    scenario.onActivity {
+                        val view = it.window.decorView
+                        view.postOnAnimation { view.postOnAnimation { view.postOnAnimation { frames.countDown() } } }
+                    }
+                    assertTrue(frames.await(5, TimeUnit.SECONDS))
+                    scenario.onActivity {
+                        val secure = it.window.attributes.flags and android.view.WindowManager.LayoutParams.FLAG_SECURE
+                        assertEquals(protect, secure != 0)
+                    }
+                    repeat(2) { assertEquals(!protect, captureShowsBars()) }
+                }
+                verify(true)
+                verify(false)
+                verify(true)
+                verify(false)
+                verify(true)
+            }
+        } finally {
+            app.setFixture { before }
+        }
     }
 
     @Test fun syntheticDictationRequiresReviewAndCanBeCancelledInTheBackground() {

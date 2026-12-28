@@ -12,7 +12,7 @@
     <string name="privacy_report_title">Reporting a problem</string>
     <string name="privacy_report_body">Read your report before saving it. Technical details are optional. The app saves a text file where you choose. It doesn’t send the report for you.</string>
     <string name="privacy_erase_title">Backups and deletion</string>
-    <string name="privacy_erase_body">Cases stay on this device until deleted. You can erase cases and attachments in Settings. This also cancels reminders. Files saved elsewhere stay there. The app doesn’t back up cases to the cloud automatically. You need your password to open a Pro backup.</string>
+    <string name="privacy_erase_body">Cases stay on this device until you delete them. If you erase all data in Settings, Android closes the app and clears cases, attachments, reminders, preferences, guide updates and the app’s copy of any AI model. Files saved elsewhere and Google Play purchases are unaffected. There’s no automatic cloud backup. You need your password to open a Pro backup.</string>
     <string name="privacy_authority_title">Where to raise a concern</string>
     <string name="privacy_authority_body">You can contact the Hellenic Data Protection Authority at www.dpa.gr about your personal data.</string>
 </resources>

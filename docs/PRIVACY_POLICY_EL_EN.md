@@ -45,7 +45,7 @@
 ### Πώς διαχειρίζεστε τα δεδομένα σας
 Στις Ρυθμίσεις μπορείτε να κρατήσετε αντίγραφο ή να διαγράψετε τα δεδομένα σας.
 - **Εξαγωγή:** Δημιουργία κρυπτογραφημένου αντιγράφου ασφαλείας (Pro).
-- Η διαγραφή αφαιρεί τους φακέλους και τα συνημμένα τους και ακυρώνει τις υπενθυμίσεις. Οι αγορές στο Google Play και όσα αρχεία έχετε αποθηκεύσει χωριστά παραμένουν.
+- Αν επιλέξετε διαγραφή όλων των δεδομένων, το Android θα κλείσει την εφαρμογή. Θα διαγραφούν οι φάκελοι, τα συνημμένα, οι υπενθυμίσεις, οι ρυθμίσεις, οι ενημερώσεις των οδηγών και το αντίγραφο του μοντέλου AI που τυχόν προσθέσατε. Οι αγορές σας στο Google Play και όσα αρχεία έχετε αποθηκεύσει χωριστά θα παραμείνουν.
 
 ---
 
@@ -87,7 +87,7 @@ You can contact the controller to ask about access, correction, erasure, restric
 
 ### Your choices
 
-In Settings you can export an encrypted backup with Pro or erase saved cases and attachments. Erasure cancels reminders. It leaves separate exports and your Play purchase history intact.
+In Settings you can export an encrypted backup with Pro. Anyone can erase all app data. Android closes the app and clears cases, attachments, reminders, preferences, guide updates and the app’s copy of any AI model you added. Files saved elsewhere and Google Play purchases are unaffected.
 
 ## Φορητά αντίγραφα ασφαλείας / Portable backups
 

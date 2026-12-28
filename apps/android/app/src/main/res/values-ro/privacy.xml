@@ -12,7 +12,7 @@
     <string name="privacy_report_title">Raportarea unei probleme</string>
     <string name="privacy_report_body">Citiți raportul înainte de a-l salva. Detaliile tehnice sunt opționale. Aplicația salvează un fișier text în locul ales de dvs. Nu trimite raportul în numele dvs.</string>
     <string name="privacy_erase_title">Copii de siguranță și ștergere</string>
-    <string name="privacy_erase_body">Dosarele rămân pe dispozitiv până le ștergeți. Din setări puteți șterge dosarele și atașamentele. Se anulează și mementourile. Fișierele salvate în altă parte rămân acolo. Aplicația nu face automat copii în cloud. Pentru a deschide o copie de siguranță creată cu Pro aveți nevoie de parolă.</string>
+    <string name="privacy_erase_body">Dosarele rămân pe dispozitiv până le ștergeți. Dacă alegeți să ștergeți toate datele din Setări, Android închide aplicația. Se șterg dosarele, atașamentele, mementourile, setările, actualizările ghidurilor și copia modelului de inteligență artificială din aplicație. Fișierele salvate în altă parte și achizițiile din Google Play rămân intacte. Aplicația nu face automat copii în cloud. Pentru a deschide o copie de siguranță creată cu Pro aveți nevoie de parolă.</string>
     <string name="privacy_authority_title">Cui vă puteți adresa</string>
     <string name="privacy_authority_body">Pentru chestiuni privind datele personale, puteți contacta Autoritatea elenă pentru protecția datelor la www.dpa.gr.</string>
 </resources>

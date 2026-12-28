@@ -3,23 +3,23 @@ package gr.myrights.app
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.snapshotFlow
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import gr.myrights.app.ui.*
-import androidx.compose.runtime.CompositionLocalProvider
 import gr.myrights.app.ui.theme.MyRightsTheme
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
-
-    // Always protect background windows, independently of the foreground preference.
-    private var protectionEnabled by mutableStateOf(true)
+    private var foreground = false
+    private var erasing = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -27,34 +27,48 @@ class MainActivity : AppCompatActivity() {
         applyFlagSecure(true)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setRecentsScreenshotEnabled(false)
 
-        // Default to Greek (el) on first launch if no app locale explicitly selected
         if (AppCompatDelegate.getApplicationLocales().isEmpty) {
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("el"))
         }
 
         val app = application as MyRightsApplication
+        val settings = app.settings
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                launch {
+                    snapshotFlow { settings.protectScreen }.collect { applyFlagSecure(it) }
+                }
+                // Recheck purchases on return to this activity or after the first
+                // durable acknowledgement. Never start a check from Play's proxy.
+                snapshotFlow { settings.current?.onboarding == true }.collect {
+                    if (it) app.billingManager.queryProductAndPurchases()
+                }
+            }
+        }
 
         Translations.load(this, AppCompatDelegate.getApplicationLocales().get(0)?.language ?: "el")
         setContent {
-            val options by app.display
             val language = AppCompatDelegate.getApplicationLocales().get(0)?.language ?: "el"
-            CompositionLocalProvider(LocalOptions provides options, LocalChange provides app::changeDisplay,
-                LocalLanguage provides language) {
+            CompositionLocalProvider(
+                LocalOptions provides (settings.current?.display ?: DisplayOptions()),
+                LocalChange provides settings::changeDisplay,
+                LocalLanguage provides language
+            ) {
                 MyRightsTheme {
-                    MyRightsAppRoot(
-                        app = app,
-                        activity = this,
-                        flagSecure = protectionEnabled,
-                        onFlagSecureChanged = { enabled ->
-                            if (enabled || lifecycle.currentState == Lifecycle.State.RESUMED) {
-                                app.vaultStore.setScreenshotProtection(enabled)
-                                applyFlagSecure(enabled)
+                    SettingsGate(app) { saved ->
+                        MyRightsAppRoot(
+                            app = app,
+                            activity = this,
+                            flagSecure = saved.protectScreen,
+                            onFlagSecureChanged = { enabled ->
+                                if (enabled) applyFlagSecure(true)
+                                if (enabled || foreground) settings.protect(enabled)
+                            },
+                            onLanguageChanged = { langTag ->
+                                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(langTag))
                             }
-                        },
-                        onLanguageChanged = { langTag ->
-                            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(langTag))
-                        }
-                    )
+                        )
+                    }
                 }
             }
         }
@@ -62,20 +76,23 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        applyFlagSecure((application as MyRightsApplication).vaultStore.screenshotProtection())
+        foreground = true
+        applyFlagSecure((application as MyRightsApplication).settings.protectScreen)
     }
 
     override fun onPause() {
-        if (!protectionEnabled) applyFlagSecure(true)
+        foreground = false
+        applyFlagSecure(true)
         super.onPause()
     }
 
+    internal fun protectWhileErasing() {
+        erasing = true
+        applyFlagSecure(true)
+    }
+
     private fun applyFlagSecure(enabled: Boolean) {
-        protectionEnabled = enabled
-        if (enabled) {
-            window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
-        } else {
-            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        }
+        if (enabled || !foreground || erasing) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
     }
 }

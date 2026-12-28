@@ -314,65 +314,65 @@
     "pom_sha256": "ce9e47b87184f5bd5e139e9becd5b26476d42d78c31bf2fdedc37acb41b9ad49",
     "url": "https://dl.google.com/dl/android/maven2/androidx/customview/customview/1.0.0/customview-1.0.0.pom"
   },
-  "androidx.datastore:datastore-android:1.2.1": {
+  "androidx.datastore:datastore-android:1.3.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "42b57d7c998fe5193ab7ed2b2826e6a757231755935d60a75fc961b4f97bf4ea",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-android/1.2.1/datastore-android-1.2.1.pom"
+    "pom_sha256": "ab652694e3d2087e14a71b059c85e18df9d8e77c724418ec7a093531dcaa08af",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-android/1.3.0/datastore-android-1.3.0.pom"
   },
-  "androidx.datastore:datastore-core-android:1.2.1": {
+  "androidx.datastore:datastore-core-android:1.3.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "c3fefdacba527360d7b3565a9def666753003496ce90e398adab167cd7c6304f",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-android/1.2.1/datastore-core-android-1.2.1.pom"
+    "pom_sha256": "f3f3058388634d0f012467e6123a11c2095a9d866fcd828199e8cd5262f9f759",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-android/1.3.0/datastore-core-android-1.3.0.pom"
   },
-  "androidx.datastore:datastore-core-okio-jvm:1.2.1": {
+  "androidx.datastore:datastore-core-okio-jvm:1.3.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "f63bdf1f3dc69f8c108b9ec607c4339d12159bd95b6a6aad34a340ae21b537eb",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio-jvm/1.2.1/datastore-core-okio-jvm-1.2.1.pom"
+    "pom_sha256": "591f0db1357b30378a0338682404235232f96e5f735ccfb16a01639cebfb44b0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio-jvm/1.3.0/datastore-core-okio-jvm-1.3.0.pom"
   },
-  "androidx.datastore:datastore-core-okio:1.2.1": {
+  "androidx.datastore:datastore-core-okio:1.3.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "97a20ccbd0f1541a3be371aca9898728f652fe1a5883ff52b9483c612bd2e728",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio/1.2.1/datastore-core-okio-1.2.1.pom"
+    "pom_sha256": "2d6dfefc1e8250d1d800be75d017948daeb66b274f132f83d67d4f947d92fb00",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio/1.3.0/datastore-core-okio-1.3.0.pom"
   },
-  "androidx.datastore:datastore-core:1.2.1": {
+  "androidx.datastore:datastore-core:1.3.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "c50f2e484082b86351067ef8381d3b0291535a3cdb9e522089105930f84d23b3",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core/1.2.1/datastore-core-1.2.1.pom"
+    "pom_sha256": "8b3751f99c7aeda91cd5b73a8db4fff5166071519be5e1c48ce0899c1eb3eb6a",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core/1.3.0/datastore-core-1.3.0.pom"
   },
-  "androidx.datastore:datastore-preferences-android:1.2.1": {
+  "androidx.datastore:datastore-preferences-android:1.3.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "b29eac782202d9c878a0760a954766b11f8887014df9177575644355c7ac8258",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-android/1.2.1/datastore-preferences-android-1.2.1.pom"
+    "pom_sha256": "1d67392ce291d87885075f63e3062c0d2a3a0a033a9a411dbb7f67a3e41335c3",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-android/1.3.0/datastore-preferences-android-1.3.0.pom"
   },
-  "androidx.datastore:datastore-preferences-core-android:1.2.1": {
+  "androidx.datastore:datastore-preferences-core-android:1.3.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "63bafe538a4452691d5ad7dc67831879e815e4c97cdb6bf3cc7afc9814a961b7",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core-android/1.2.1/datastore-preferences-core-android-1.2.1.pom"
+    "pom_sha256": "61ab89cb3ea80e72b505666f47759cf5a0094bf24dbc833817778179bc6ef23b",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core-android/1.3.0/datastore-preferences-core-android-1.3.0.pom"
   },
-  "androidx.datastore:datastore-preferences-core:1.2.1": {
+  "androidx.datastore:datastore-preferences-core:1.3.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "946982e737afe859f9039fba18575ca1d4f1e76d18821bb733d3b40b42de0af9",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core/1.2.1/datastore-preferences-core-1.2.1.pom"
+    "pom_sha256": "4e084f2720ae39f0727b4ee9170f20af7eea49b80af64250237ee9dd06c8109c",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core/1.3.0/datastore-preferences-core-1.3.0.pom"
   },
-  "androidx.datastore:datastore-preferences-external-protobuf:1.2.1": {
+  "androidx.datastore:datastore-preferences-external-protobuf:1.3.0": {
     "declared": "BSD-3-Clause",
-    "pom_sha256": "7f788df98bec73611b216fb4bea625d91330054222b789e7626a146f86fb2327",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-external-protobuf/1.2.1/datastore-preferences-external-protobuf-1.2.1.pom"
+    "pom_sha256": "62a2d080d027b3fd6581f1dd49b12b630d79303dd98b143b1e029ec8cbfcaf1d",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-external-protobuf/1.3.0/datastore-preferences-external-protobuf-1.3.0.pom"
   },
-  "androidx.datastore:datastore-preferences-proto:1.2.1": {
+  "androidx.datastore:datastore-preferences-proto:1.3.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "e2f8611d35e0c2578a43333ce3fe5e1cb5e5168dd7343810d10acb6488566d06",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-proto/1.2.1/datastore-preferences-proto-1.2.1.pom"
+    "pom_sha256": "656b948a03ca0c1c95f26cd67bf2f2a4090282ed87e29f5cbe72be1bd970412e",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-proto/1.3.0/datastore-preferences-proto-1.3.0.pom"
   },
-  "androidx.datastore:datastore-preferences:1.2.1": {
+  "androidx.datastore:datastore-preferences:1.3.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "5bb707f87bb102d6185c7f365fb6b632ce8d93a1e0744274dfa8a99643502e85",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences/1.2.1/datastore-preferences-1.2.1.pom"
+    "pom_sha256": "b18a1452be4ebbfacc0374379c5f9895e9bd81b6ac5e87403b93fa25ed96ea3e",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences/1.3.0/datastore-preferences-1.3.0.pom"
   },
-  "androidx.datastore:datastore:1.2.1": {
+  "androidx.datastore:datastore:1.3.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "e761d515f4b25ed85c7badcd8869c6fc14ae1e669e2c5fa0f6c9fe89281f5d03",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore/1.2.1/datastore-1.2.1.pom"
+    "pom_sha256": "4c9d8cc805fd0a939d20914e64a2efe5feb98c65199edf01fcf2cc5b69affe7e",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore/1.3.0/datastore-1.3.0.pom"
   },
   "androidx.drawerlayout:drawerlayout:1.0.0": {
     "declared": "Apache-2.0",
@@ -624,15 +624,20 @@
     "pom_sha256": "f4114b5c6859bb1bc3caf281cb6d6f25998fa7f7292c64ceaea74a93210e746b",
     "url": "https://dl.google.com/dl/android/maven2/androidx/startup/startup-runtime/1.1.1/startup-runtime-1.1.1.pom"
   },
-  "androidx.tracing:tracing-ktx:1.2.0": {
+  "androidx.tracing:tracing-android:2.0.1": {
     "declared": "Apache-2.0",
-    "pom_sha256": "8958b5a0153c1a82cb133703d3d11155898738280a354e92ca1817d7ca6f4cb7",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing-ktx/1.2.0/tracing-ktx-1.2.0.pom"
+    "pom_sha256": "3b2064b50360f6c62356fced0327e9c79feb74b04257c6cfd025042d97ded2fb",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing-android/2.0.1/tracing-android-2.0.1.pom"
   },
-  "androidx.tracing:tracing:1.2.0": {
+  "androidx.tracing:tracing-ktx:2.0.1": {
     "declared": "Apache-2.0",
-    "pom_sha256": "f34bec4eb58871d31002901377108aaa1ebfe77fa6d882b8b86200b158e26ea1",
-    "url": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing/1.2.0/tracing-1.2.0.pom"
+    "pom_sha256": "2dc476b4f6057b75f0e6622f4092ba95f659ef5172e8749cab0f69ce59b6c42c",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing-ktx/2.0.1/tracing-ktx-2.0.1.pom"
+  },
+  "androidx.tracing:tracing:2.0.1": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "bf8746609d53a10652196df9ca5e275ce0a186930fdc41cb25e411ca849d62d6",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing/2.0.1/tracing-2.0.1.pom"
   },
   "androidx.vectordrawable:vectordrawable-animated:1.1.0": {
     "declared": "Apache-2.0",
@@ -821,15 +826,15 @@
     "pom_sha256": "53873caf26bc1ed8a567ea6c939ab2aaa3f47a5e32d5cade95ddf5080d23238a",
     "url": "https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.pom"
   },
-  "com.squareup.okio:okio-jvm:3.9.1": {
+  "com.squareup.okio:okio-jvm:3.17.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "5576489cef2405336800fc6de95854535f33571a4efe5a5ad0ec9b9b090d21d5",
-    "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.9.1/okio-jvm-3.9.1.pom"
+    "pom_sha256": "e4e44237a66f4091bc0f5b1d5a2bbe228ac014ab3c0f918cd6fc02ba31999030",
+    "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.17.0/okio-jvm-3.17.0.pom"
   },
-  "com.squareup.okio:okio:3.9.1": {
+  "com.squareup.okio:okio:3.17.0": {
     "declared": "Apache-2.0",
-    "pom_sha256": "d3a0c377e7a9afccdbb02aab5e050dc212ffda940dbd470ea39712a4342df08e",
-    "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio/3.9.1/okio-3.9.1.pom"
+    "pom_sha256": "15b4831e84f5ca52dd37c1d6e1709a2907e2e9bc2a9c3ea13f282031de0c0135",
+    "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio/3.17.0/okio-3.17.0.pom"
   },
   "javax.inject:javax.inject:1": {
     "declared": "Apache-2.0",
@@ -855,6 +860,16 @@
     "declared": "Apache-2.0",
     "pom_sha256": "973b92508b62cc1571f5aad582a8e1c0702b7fc327ff06c40ba488e0272cb292",
     "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.5.0/kotlin-stdlib-2.5.0.pom"
+  },
+  "org.jetbrains.kotlinx:atomicfu-jvm:0.28.0": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "dd7fad5d5d4b21ca9db0788750b0997ba1db6882ded86e5212f5c83fc51facec",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/atomicfu-jvm/0.28.0/atomicfu-jvm-0.28.0.pom"
+  },
+  "org.jetbrains.kotlinx:atomicfu:0.28.0": {
+    "declared": "Apache-2.0",
+    "pom_sha256": "c9ba01ef3e6899d42cf070d59ba39d572fc5863bf296c729a99722c0647df6ca",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/atomicfu/0.28.0/atomicfu-0.28.0.pom"
   },
   "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0": {
     "declared": "Apache-2.0",

@@ -51,6 +51,9 @@ internal object LocalModels : AssistantRuntime {
     private val lock = Mutex()
     private val stage = MutableStateFlow<AssistantProgress>(AssistantProgress.Idle)
     override val progress = stage.asStateFlow()
+    // Refresh all open screens, even if an operation outlives its initiating window.
+    private val revision = MutableStateFlow(0L)
+    override val storageRevision = revision.asStateFlow()
     // Guarded by lock. A new conversation is created from the visible transcript on every turn.
     private var engine: Engine? = null
     private var loaded: ModelPack? = null
@@ -88,12 +91,11 @@ internal object LocalModels : AssistantRuntime {
     // Cache eviction by Android must not be a prerequisite for native initialization.
     private fun space(directory: File) = StatFs(directory.absolutePath).availableBytes
 
-    private fun cache(context: Context) = File(context.cacheDir, "assistant-engine")
+    private fun files(context: Context) = AssistantFiles(context.noBackupFilesDir, context.cacheDir)
 
-    private fun discardCache(context: Context) = cache(context).deleteRecursively()
+    fun file(context: Context) = files(context).model
 
-
-    fun file(context: Context) = File(context.noBackupFilesDir, "assistant.litertlm")
+    override fun inventory(context: Context) = AssistantInventory(installed(context), files(context).hasFiles())
 
     override fun installed(context: Context): ModelPack? {
         val size = file(context).length()
@@ -167,9 +169,11 @@ internal object LocalModels : AssistantRuntime {
 
     override suspend fun install(context: Context, uri: Uri): ModelPack? = exclusive {
         if (uri.scheme != "content") return@exclusive null
-        val target = file(context)
-        val temp = File(context.noBackupFilesDir, "assistant.partial")
+        val files = files(context)
+        val target = files.model
+        val temp = files.partial
         try {
+            java.nio.file.Files.deleteIfExists(temp.toPath())
             val pack = context.contentResolver.openInputStream(uri)?.use { source ->
                 temp.outputStream().use { out ->
                     checkPack(source, out, supported(context)) { space(context.noBackupFilesDir) }
@@ -179,35 +183,40 @@ internal object LocalModels : AssistantRuntime {
             currentCoroutineContext().ensureActive()
             if (!canPrepare(pack, space(context.cacheDir))) return@exclusive null
             unload()
-            if (!discardCache(context)) return@exclusive null
+            if (!files.discardCache()) return@exclusive null
             receipt = null
             Os.rename(temp.absolutePath, target.absolutePath)
             pack
         } finally {
             temp.delete()
+            revision.value++
         }
     }
 
     override suspend fun remove(context: Context): Boolean = exclusive {
-        val target = file(context)
-        unload()
-        receipt = null
-        File(context.noBackupFilesDir, "assistant.partial").delete()
-        discardCache(context) && (!target.exists() || target.delete())
+        try {
+            receipt = null
+            unload()
+            files(context).remove()
+        } finally {
+            revision.value++
+        }
     } == true
 
-    override suspend fun answer(context: Context, input: Dialogue): String? = generate(context, input)
+    override suspend fun answer(context: Context, input: Dialogue, expected: ModelPack?): String? =
+        generate(context, input, expected = expected)
 
     // Timing markers for opt-in device tests. No prompt or reply leaves this call.
     internal suspend fun generate(
-        context: Context, input: Dialogue, cpuThreads: Int = 2, mark: ((String) -> Unit)? = null
+        context: Context, input: Dialogue, cpuThreads: Int = 2, expected: ModelPack? = null,
+        mark: ((String) -> Unit)? = null
     ): String? = withTimeoutOrNull(120_000L) {
         // Only profiling builds can request a different CPU configuration.
         require(cpuThreads == 2 || (cpuThreads in 1..4 &&
             context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0))
         exclusive {
             val tier = installed(context)
-            if (tier == null || tier !in choices(context) || tier !in supported(context)) {
+            if (tier == null || (expected != null && tier != expected) || tier !in choices(context) || tier !in supported(context)) {
                 unload()
                 return@exclusive null
             }
@@ -218,7 +227,7 @@ internal object LocalModels : AssistantRuntime {
             if (loaded != tier || loadedThreads != cpuThreads) {
                 unload()
                 if (!verifyForLoad(context, tier, mark)) return@exclusive null
-                val directory = cache(context)
+                val directory = files(context).cache
                 if (!directory.isDirectory && !directory.mkdirs()) return@exclusive null
                 if (tier !in choices(context) || !canPrepare(tier, space(directory))) return@exclusive null
                 currentCoroutineContext().ensureActive()

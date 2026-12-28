@@ -12,7 +12,7 @@
     <string name="privacy_report_title">Sorun bildirirken</string>
     <string name="privacy_report_body">Kaydetmeden önce bildirimi okuyun. İsterseniz teknik ayrıntıları ekleyebilirsiniz. Uygulama, seçtiğiniz konuma bir metin dosyası kaydeder. Bildirimi sizin adınıza göndermez.</string>
     <string name="privacy_erase_title">Yedekleme ve silme</string>
-    <string name="privacy_erase_body">Dosyalar siz silene kadar cihazda kalır. Ayarlardan dosyaları ve eklerini silebilirsiniz. Hatırlatıcılar da iptal edilir. Başka bir yere kaydettiğiniz dosyalar orada kalır. Uygulama otomatik olarak buluta yedekleme yapmaz. Pro ile oluşturduğunuz yedeği açmak için parolanız gerekir.</string>
+    <string name="privacy_erase_body">Dosyalarınız siz silene kadar cihazda kalır. Ayarlardan tüm verileri silmeyi seçerseniz Android uygulamayı kapatır. Dosyalarınız, ekler, hatırlatıcılar, ayarlar, rehber güncellemeleri ve yapay zekâ modelinin uygulamadaki kopyası silinir. Başka bir yere kaydettiğiniz dosyalar ve Google Play satın alımlarınız bundan etkilenmez. Uygulama otomatik olarak buluta yedekleme yapmaz. Pro ile oluşturduğunuz yedeği açmak için parolanız gerekir.</string>
     <string name="privacy_authority_title">Nereye başvurabilirsiniz?</string>
     <string name="privacy_authority_body">Kişisel verilerinizle ilgili konularda www.dpa.gr adresinden Yunanistan Kişisel Verileri Koruma Kurumuna başvurabilirsiniz.</string>
 </resources>

@@ -19,8 +19,7 @@ class OnboardingDeviceTest {
         val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
         val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as MyRightsApplication
         assumeTrue(app.packageName.endsWith(".debug") && app.vaultStore.loadCases().isEmpty())
-        app.vaultStore.setScreenshotProtection(true)
-        app.vaultStore.setOnboardingAccepted(false)
+        app.setFixture { it.copy(protectScreen = true, onboarding = false) }
         greekScenario {
             assertTrue(device.wait(Until.hasObject(By.textContains("112")), 20_000))
             it.onActivity { activity ->
@@ -32,10 +31,10 @@ class OnboardingDeviceTest {
             device.pressBack()
             requireNotNull(device.wait(Until.findObject(By.text("Συνέχεια")), 10_000)).click()
             assertTrue(device.wait(Until.hasObject(By.text("Έλαβα γνώση")), 10_000))
-            assertTrue(!app.vaultStore.isOnboardingAccepted())
+            assertTrue(!app.committed().onboarding)
             device.pressBack()
             assertTrue(device.wait(Until.gone(By.text("Έλαβα γνώση")), 10_000))
-            assertTrue(!app.vaultStore.isOnboardingAccepted())
+            assertTrue(!app.committed().onboarding)
             requireNotNull(device.wait(Until.findObject(By.text("Συνέχεια")), 10_000)).click()
             assertTrue(device.wait(Until.hasObject(By.text("Έλαβα γνώση")), 10_000))
             it.recreate()
@@ -50,7 +49,7 @@ class OnboardingDeviceTest {
             assertTrue(device.wait(Until.hasObject(By.text("Φορείς και υπηρεσίες")), 10_000))
             device.wait(Until.findObject(By.text("Ρυθμίσεις")), 10_000)!!.click()
             assertTrue(device.wait(Until.hasObject(By.textContains("Google Play")), 12_000))
-            assertTrue(app.vaultStore.isOnboardingAccepted())
+            assertTrue(app.committed().onboarding)
             // The accessibility class of a Compose switch varies across Android versions.
             fun protection(checked: Boolean) = By.checkable(true).checked(checked)
                 .hasDescendant(By.text("Αποκλεισμός στιγμιότυπων οθόνης"))
@@ -64,11 +63,11 @@ class OnboardingDeviceTest {
                 assertTrue(activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
             }
             it.moveToState(Lifecycle.State.RESUMED)
-            assertTrue(!app.vaultStore.screenshotProtection())
+            assertTrue(!app.committed().protectScreen)
             it.recreate()
             requireNotNull(device.wait(Until.findObject(protection(false)), 8_000)).click()
             assertTrue(device.wait(Until.hasObject(protection(true)), 8_000))
-            assertTrue(app.vaultStore.screenshotProtection())
+            assertTrue(app.committed().protectScreen)
             device.wait(Until.findObject(By.text("Δικαιώματα Pro")), 10_000)!!.click()
             assertTrue(device.wait(Until.hasObject(By.text("Τι περιλαμβάνει το Pro")), 10_000))
             device.pressBack()

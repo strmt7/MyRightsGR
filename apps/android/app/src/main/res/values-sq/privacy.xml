@@ -12,7 +12,7 @@
     <string name="privacy_report_title">Kur raportoni një problem</string>
     <string name="privacy_report_body">Lexojeni raportin para se ta ruani. Të dhënat teknike mund t’i shtoni nëse dëshironi. Aplikacioni ruan një skedar teksti aty ku zgjidhni ju. Nuk e dërgon vetë raportin.</string>
     <string name="privacy_erase_title">Kopjet rezervë dhe fshirja</string>
-    <string name="privacy_erase_body">Dosjet mbeten në pajisje derisa t’i fshini. Te cilësimet mund t’i fshini bashkë me dokumentet e tyre. Kjo anulon edhe kujtesat. Skedarët e ruajtur diku tjetër mbeten atje. Kopjet nuk ruhen automatikisht në renë kompjuterike. Për të hapur një kopje rezervë të Pro ju duhet fjalëkalimi.</string>
+    <string name="privacy_erase_body">Dosjet mbeten në pajisje derisa t’i fshini. Nëse zgjidhni fshirjen e të gjitha të dhënave te Cilësimet, Android e mbyll aplikacionin. Fshihen dosjet, dokumentet e bashkëngjitura, kujtesat, cilësimet, përditësimet e udhëzuesve dhe kopja e modelit të inteligjencës artificiale në aplikacion. Skedarët e ruajtur diku tjetër dhe blerjet në Google Play nuk preken. Nuk krijohen automatikisht kopje rezervë në renë kompjuterike. Për të hapur një kopje rezervë të Pro ju duhet fjalëkalimi.</string>
     <string name="privacy_authority_title">Ku mund të drejtoheni</string>
     <string name="privacy_authority_body">Për të dhënat tuaja personale mund t’i drejtoheni Autoritetit Grek për Mbrojtjen e të Dhënave Personale në www.dpa.gr.</string>
 </resources>

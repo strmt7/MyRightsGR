@@ -79,19 +79,16 @@ class SettingsJourneyTest {
         assumeTrue(app.packageName.endsWith(".debug") &&
             InstrumentationRegistry.getArguments().getString("disposableVault") == "true" &&
             app.vaultStore.loadCases().isEmpty())
-        val original = app.display.value
-        val accepted = app.vaultStore.isOnboardingAccepted()
+        val original = app.committed()
         try {
-            app.vaultStore.setOnboardingAccepted(true)
-            instrumentation.runOnMainSync { app.changeDisplay(DisplayOptions()) }
+            app.setFixture { it.copy(onboarding = true, display = DisplayOptions()) }
             greekScenario { scenario ->
                 compose.waitForIdle()
                 assertTrue(device.wait(Until.hasObject(By.text("Τι χρειάζεστε;")), 15000))
                 block(scenario)
             }
         } finally {
-            instrumentation.runOnMainSync { app.changeDisplay(original) }
-            app.vaultStore.setOnboardingAccepted(accepted)
+            app.setFixture { original }
         }
     }
 
@@ -122,8 +119,7 @@ class SettingsJourneyTest {
 
     private fun verify(expected: DisplayOptions) {
         instrumentation.waitForIdleSync()
-        assertEquals(expected, app.display.value)
-        assertEquals(expected, DisplayOptions.read(app.vaultStore.displayOptions()))
+        assertEquals(expected, app.committed().display)
     }
 
     @Test fun archivedCaseKeepsTheLastDraftAndCannotBeEditedAfterRecreation() = fixture { scenario ->
@@ -195,48 +191,45 @@ class SettingsJourneyTest {
     }
 
     @Test fun welcomeOffersReportChoicesBeforeContinuing() = fixture { scenario ->
-        val saved = app.diagnostics.options
-        val vault = app.vaultStore
+        val saved = app.committed().reports
         val permission = app.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
         try {
-            vault.setOnboardingAccepted(false)
+            app.setFixture { it.copy(onboarding = false) }
             scenario.recreate()
             compose.waitForIdle()
             tapSetting("Περιεχόμενο αναφοράς")
             tapSetting("Χωρίς προαιρετικά στοιχεία")
             scenario.recreate()
             compose.waitForIdle()
-            assertFalse(vault.isOnboardingAccepted())
+            assertFalse(app.committed().onboarding)
             val disabled = gr.myrights.app.ui.ReportOptions(version = false)
-            assertEquals(disabled, gr.myrights.app.ui.ReportOptions.read(vault.reportOptions()))
+            assertEquals(disabled, app.committed().reports)
             assertEquals(disabled, app.diagnostics.options)
             assertEquals(permission, app.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO))
             compose.onNodeWithText(ContextCompat.getString(app, R.string.next_step)).performClick()
             compose.waitForIdle()
-            assertFalse(vault.isOnboardingAccepted())
+            assertFalse(app.committed().onboarding)
             compose.onNodeWithText(ContextCompat.getString(app, R.string.disclaimer_short)).assertExists()
             compose.onNodeWithText(ContextCompat.getString(app, R.string.accept_intro)).performClick()
             compose.waitForIdle()
-            assertTrue(vault.isOnboardingAccepted())
+            assertTrue(app.committed().onboarding)
             assertEquals(disabled, app.diagnostics.options)
             scenario.recreate()
             compose.waitForIdle()
             compose.onNodeWithText("Έλαβα γνώση").assertDoesNotExist()
             compose.onNodeWithText("Ρυθμίσεις").assertIsDisplayed()
         } finally {
-            vault.setReportOptions(saved.encode())
-            instrumentation.runOnMainSync { app.diagnostics.configure(saved) }
+            app.setFixture { it.copy(reports = saved) }
         }
     }
 
     @Test fun reportChoicesPersistAndCanBeWithdrawnWithoutChangingTheTheme() = fixture { scenario ->
-        val saved = app.diagnostics.options
-        val vault = app.vaultStore
+        val saved = app.committed().reports
         val defaults = gr.myrights.app.ui.ReportOptions()
         try {
             // Before Android 13 the application context can still use the system language.
+            app.setFixture { it.copy(reports = defaults) }
             scenario.onActivity { activity ->
-                app.diagnostics.configure(defaults)
                 for (id in listOf(R.string.reminder_channel, R.string.reminder_body, R.string.app_name)) {
                     assertEquals(activity.getString(id), ContextCompat.getString(app, id))
                 }
@@ -248,20 +241,19 @@ class SettingsJourneyTest {
             tapSetting("Στοιχεία οθόνης, γλώσσα και έκδοση Android")
             tapSetting("Αποθήκευση επιλογών")
             val enabled = defaults.copy(device = true, counters = true)
-            assertEquals(enabled, gr.myrights.app.ui.ReportOptions.read(vault.reportOptions()))
+            assertEquals(enabled, app.committed().reports)
             scenario.onActivity { app.diagnostics.voiceFailed() }
             scenario.recreate()
             compose.waitForIdle()
             tapSetting("Περιεχόμενο αναφοράς")
             tapSetting("Χωρίς προαιρετικά στοιχεία")
             val declined = defaults.copy(version = false)
-            assertEquals(declined, gr.myrights.app.ui.ReportOptions.read(vault.reportOptions()))
+            assertEquals(declined, app.committed().reports)
             assertEquals(declined, app.diagnostics.options)
             assertEquals(0, app.diagnostics.voice)
             verify(DisplayOptions())
         } finally {
-            vault.setReportOptions(saved.encode())
-            instrumentation.runOnMainSync { app.diagnostics.configure(saved) }
+            app.setFixture { it.copy(reports = saved) }
         }
     }
 
@@ -378,6 +370,100 @@ class SettingsJourneyTest {
         assertOfflineReporting()
     }
 
+    @Test fun anInterruptedModelImportCanBeRemovedAndRetriedWithoutTouchingOtherFiles() = fixture { scenario ->
+        val files = gr.myrights.app.ui.AssistantFiles(app.noBackupFilesDir, app.cacheDir)
+        assumeTrue(!files.hasFiles())
+        val original = java.io.File.createTempFile("original", ".test", app.cacheDir)
+        val unexpected = java.io.File(files.partial, "unexpected")
+        try {
+            original.writeText("preserve")
+            assertTrue(files.partial.mkdir())
+            unexpected.writeText("leave alone")
+            assertTrue(files.model.createNewFile())
+            files.model.writeText("unknown format")
+            assertTrue(files.cache.mkdir())
+            java.nio.file.Files.createSymbolicLink(java.io.File(files.cache, "link").toPath(), original.toPath())
+            java.io.File(files.cache, "compiled").writeText("synthetic")
+            scenario.recreate()
+            compose.waitForIdle()
+            enterSettings()
+            tapSetting("Βοηθός στη συσκευή")
+            tapSetting("Διαχείριση μοντέλου")
+            val erase = "Διαγραφή μοντέλου"
+            tapSetting(erase)
+            compose.onNodeWithText("Κλείσιμο").performClick()
+            compose.waitForIdle()
+            assertTrue(files.model.exists() && files.cache.exists())
+            tapSetting("Διαχείριση μοντέλου")
+            tapSetting(erase)
+            compose.onNodeWithText(erase).performClick()
+            val failure = "Δεν διαγράφηκαν όλα τα αρχεία του μοντέλου. Δοκιμάστε ξανά."
+            compose.waitUntil(8000) { compose.onAllNodesWithText(failure).fetchSemanticsNodes().isNotEmpty() }
+            verify(DisplayOptions(assistantEnabled = false))
+            assertTrue(files.hasFiles())
+            assertFalse(files.model.exists() || files.cache.exists())
+            assertEquals("leave alone", unexpected.readText())
+            assertTrue(unexpected.delete())
+            compose.onNodeWithText(erase).performClick()
+            compose.waitUntil(8000) { !files.hasFiles() }
+            compose.waitForIdle()
+            compose.onNodeWithText(failure).assertDoesNotExist()
+            compose.onNodeWithText(erase).assertDoesNotExist()
+            scenario.recreate()
+            compose.waitForIdle()
+            verify(DisplayOptions(assistantEnabled = false))
+            assertEquals("preserve", original.readText())
+        } finally {
+            unexpected.delete()
+            files.remove()
+            original.delete()
+        }
+    }
+
+    @Test fun clearingTheModelCacheDoesNotFollowDirectoryLinks() {
+        val temp = java.nio.file.Files.createTempDirectory(app.cacheDir.toPath(), "links").toFile()
+        val files = gr.myrights.app.ui.AssistantFiles(temp, temp)
+        val other = java.io.File(temp, "other")
+        val nested = java.io.File(other, "keep")
+        try {
+            assertTrue(other.mkdir())
+            nested.writeText("preserve")
+            java.nio.file.Files.createSymbolicLink(files.cache.toPath(), other.toPath())
+            assertTrue(files.remove())
+            assertTrue(files.cache.mkdir())
+            java.nio.file.Files.createSymbolicLink(java.io.File(files.cache, "link").toPath(), other.toPath())
+            assertTrue(files.remove())
+            assertEquals("preserve", nested.readText())
+        } finally {
+            files.remove()
+            nested.delete()
+            other.delete()
+            temp.delete()
+        }
+    }
+
+    @Test fun erasureRequiresFreshConfirmationAndLeavesCancelledDataInPlace() = fixture { scenario ->
+        val display = DisplayOptions(voice = false)
+        val before = gr.myrights.app.ui.LocalModels.installed(app)
+        app.setFixture { it.copy(display = display) }
+        enterSettings()
+        tapSetting("Διαχείριση δεδομένων")
+        val erase = "Διαγραφή δεδομένων από τη συσκευή"
+        tapSetting(erase)
+        compose.onNodeWithText("Να διαγραφούν όλα τα δεδομένα;").assertIsDisplayed()
+        compose.onNodeWithText("το αντίγραφο του μοντέλου", substring = true).assertExists()
+        compose.onNodeWithText("Άκυρο").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Να διαγραφούν όλα τα δεδομένα;").assertDoesNotExist()
+        tapSetting(erase)
+        scenario.recreate()
+        compose.waitForIdle()
+        compose.onNodeWithText("Να διαγραφούν όλα τα δεδομένα;").assertDoesNotExist()
+        verify(display)
+        assertEquals(before, gr.myrights.app.ui.LocalModels.installed(app))
+        assertTrue(app.committed().onboarding)
+    }
+
     @Test fun offlineFixtureExercisesConsentRefusalGrantAndWithdrawal() = fixture { scenario ->
         var saved: String? = null
         var opened = 0
@@ -421,8 +507,8 @@ class SettingsJourneyTest {
         lateinit var chat: gr.myrights.app.ui.ConversationState
         scenario.onActivity {
             chat = ViewModelProvider(it)[Session::class.java].intake.chat
-            app.changeDisplay(DisplayOptions(assistantEnabled = false))
         }
+        app.setFixture { it.copy(display = DisplayOptions(assistantEnabled = false)) }
         compose.onNodeWithText("Βοηθός").performClick()
         compose.onNodeWithText("Μήνυμα").performTextInput("Χάθηκε το δέμα")
         compose.onNodeWithText("Μήνυμα").performImeAction()
@@ -571,7 +657,7 @@ class SettingsJourneyTest {
     }
 
     @Test fun hidingVoiceAndClearingOnExitActuallyChangeConversationBehaviour() = fixture { scenario ->
-        instrumentation.runOnMainSync { app.changeDisplay(DisplayOptions(voice = false, clearChat = true)) }
+        app.setFixture { it.copy(display = DisplayOptions(voice = false, clearChat = true)) }
         compose.waitForIdle()
         compose.onNodeWithContentDescription("Φωνητική εισαγωγή").assertDoesNotExist()
         compose.onNodeWithText("Βοηθός").performClick()
@@ -970,7 +1056,7 @@ class SettingsJourneyTest {
         val catalog = app.catalogRepository.loadActiveCatalog()
         val engine = gr.myrights.rules.RightsGraphEngine(catalog)
         val seen = mutableSetOf<String>()
-        instrumentation.runOnMainSync { app.changeDisplay(DisplayOptions(reduceMotion = true)) }
+        app.setFixture { it.copy(display = DisplayOptions(reduceMotion = true)) }
         for (sector in gr.myrights.app.ui.sectors) {
             val guides = gr.myrights.app.ui.topicGuides(sector.key, catalog, engine)
             assertTrue(sector.key, guides.isNotEmpty())

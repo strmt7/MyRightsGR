@@ -266,9 +266,26 @@ class VaultStore(private val context: Context) {
         }
     }
 
+    // A data reset must cover every app-owned directory, the Keystore, grants,
+    // notifications, jobs and runtime permissions. Let Android own that operation.
+    // Keep the snapshot check and request under the same lock as case edits.
+    internal fun requestAppReset(
+        expected: List<CaseRecord>,
+        request: () -> Boolean = {
+            context.getSystemService(android.app.ActivityManager::class.java).clearApplicationUserData()
+        }
+    ) = synchronized(vaultLock) {
+        requireCurrent(expected)
+        request()
+    }
+
+    // Only the disposable vault fixtures use this narrower cleanup. They must
+    // be able to keep running in-process and must never reset a real installation.
+    @androidx.annotation.VisibleForTesting
     // The Boolean result of a synchronous preference commit matters during erasure.
     @Suppress("UseKtx")
     internal fun deleteAllLocalData(expected: List<CaseRecord>) = synchronized(vaultLock) {
+        check(gr.myrights.app.BuildConfig.DEBUG && context.packageName.endsWith(".debug"))
         requireCurrent(expected)
         check(!vaultFile.exists() || vaultFile.delete())
         evidenceDir.listFiles()?.forEach { check(it.delete()) }
@@ -283,20 +300,9 @@ class VaultStore(private val context: Context) {
         context.getSystemService(android.app.NotificationManager::class.java).cancelAll()
     }
 
-    internal fun screenshotProtection() = prefs.getBoolean("block_screenshots", true)
-    internal fun setScreenshotProtection(enabled: Boolean) = prefs.edit { putBoolean("block_screenshots", enabled) }
-
     internal fun crashChoice() = prefs.getString("crash_choice", null)
     @Suppress("UseKtx")
     internal fun saveCrashChoice(value: String?) = prefs.edit().putString("crash_choice", value).commit()
-
-    internal fun reportOptions() = prefs.getString("report_options_v1", null)
-    internal fun setReportOptions(value: String) = prefs.edit { putString("report_options_v1", value) }
-    internal fun displayOptions() = prefs.getString("display", null)
-    internal fun updateDisplayOptions(value: String) = prefs.edit { putString("display", value) }
-
-    fun isOnboardingAccepted(): Boolean = prefs.getBoolean("onboarding_accepted", false)
-    fun setOnboardingAccepted(accepted: Boolean) = prefs.edit { putBoolean("onboarding_accepted", accepted) }
 
     fun isProCached(): Boolean = prefs.getBoolean("pro_unlocked_cache", false)
     fun setProCached(unlocked: Boolean) = prefs.edit { putBoolean("pro_unlocked_cache", unlocked) }

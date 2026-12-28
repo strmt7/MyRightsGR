@@ -35,7 +35,11 @@ internal sealed interface AssistantProgress {
     data object Writing : AssistantProgress
 }
 
+internal data class AssistantInventory(val pack: ModelPack?, val hasFiles: Boolean)
+
 internal interface AssistantRuntime {
+    val storageRevision: StateFlow<Long>
+    fun inventory(context: Context): AssistantInventory
     val progress: StateFlow<AssistantProgress>
     fun installed(context: Context): ModelPack?
     fun supported(context: Context): List<ModelPack>
@@ -43,7 +47,7 @@ internal interface AssistantRuntime {
     suspend fun remove(context: Context): Boolean
     suspend fun prepare(context: Context)
     suspend fun release()
-    suspend fun answer(context: Context, input: Dialogue): String?
+    suspend fun answer(context: Context, input: Dialogue, expected: ModelPack? = null): String?
 }
 
 // Stream even the largest file, with a hard bound independent of provider metadata.

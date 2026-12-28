@@ -19,6 +19,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import gr.myrights.app.security.VaultStore
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import gr.myrights.app.MainActivity
 import gr.myrights.app.MyRightsApplication
@@ -31,8 +37,36 @@ import gr.myrights.rules.RightsGraphEngine
 import java.time.Instant
 import java.util.UUID
 
+internal enum class ResetState { Idle, Pending, Accepted, Changed, Failed }
+
 // Keep unsaved input across configuration changes without serializing it into saved state.
 internal class Session : ViewModel() {
+    var reset by mutableStateOf(ResetState.Idle)
+        private set
+
+    // An activity recreation can neither submit the request again nor dismiss
+    // a failure. Never save a destructive command or a case list to a Bundle.
+    fun requestReset(store: VaultStore, confirmed: List<CaseRecord>) {
+        if (reset != ResetState.Idle) return
+        reset = ResetState.Pending
+        viewModelScope.launch {
+            reset = try {
+                if (withContext(Dispatchers.IO) { store.requestAppReset(confirmed) }) ResetState.Accepted
+                else ResetState.Failed
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: VaultChanged) {
+                ResetState.Changed
+            } catch (_: Exception) {
+                ResetState.Failed
+            }
+        }
+    }
+
+    fun dismissResetFailure() {
+        if (reset == ResetState.Failed || reset == ResetState.Changed) reset = ResetState.Idle
+    }
+
     var tab by mutableIntStateOf(0)
     var intake by mutableStateOf(Intake())
     val filter = TextFieldState()
@@ -53,6 +87,48 @@ internal class Session : ViewModel() {
             redaction.clear()
             selectedCase = value
         }
+}
+
+@Composable
+internal fun SettingsGate(app: MyRightsApplication, ready: @Composable (gr.myrights.app.UserSettings) -> Unit) {
+    val context = LocalContext.current
+    val greek = LocalLanguage.current == "el"
+    val state = app.settings
+    val saved = state.current
+    if (saved == null) {
+        if (state.readFailed) {
+            Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(if (greek) "Δεν μπορέσαμε να διαβάσουμε τις ρυθμίσεις σας. Δοκιμάστε ξανά."
+                    else tr("We couldn’t load your settings. Please try again."))
+                Text(if (greek) "Αν κινδυνεύετε, καλέστε αμέσως το 112."
+                    else tr("If you’re in immediate danger, call 112."))
+                Button(onClick = state::load) { Text(if (greek) "Δοκιμάστε ξανά" else tr("Retry")) }
+            }
+        } else {
+            Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                CircularProgressIndicator()
+            }
+        }
+        return
+    }
+    if (state.writeFailed) {
+        LaunchedEffect(Unit) {
+            Toast.makeText(context, if (greek) "Οι αλλαγές δεν αποθηκεύτηκαν." else tr("Could not save changes"),
+                Toast.LENGTH_LONG).show()
+            state.dismissFailure()
+        }
+    }
+    if (saved.recovered) {
+        var seen by rememberSaveable { mutableStateOf(false) }
+        if (!seen) AlertDialog(
+            onDismissRequest = { seen = true },
+            text = { Text(if (greek) "Το αρχείο ρυθμίσεων είχε πρόβλημα. Επαναφέραμε τις ρυθμίσεις και ενεργοποιήσαμε τον αποκλεισμό στιγμιότυπων οθόνης. Οι υποθέσεις σας φυλάσσονται χωριστά."
+                else tr("Your settings file was damaged. We reset your preferences and turned on screenshot protection. Your cases are stored separately.")) },
+            confirmButton = { TextButton({ seen = true }) { Text(stringResource(R.string.next_step)) } }
+        )
+    }
+    ready(saved)
 }
 
 @Composable
@@ -78,16 +154,67 @@ fun MyRightsAppRoot(
             Text(if (isGreek) "Δεν ήταν δυνατό να ανοίξουν οι υποθέσεις σας. Τα στοιχεία σας παραμένουν αποθηκευμένα." else tr("Your cases couldn’t be opened. Your saved data is still in place."))
             Text(if (isGreek) "Αν κινδυνεύετε, καλέστε αμέσως το 112." else tr("If you’re in immediate danger, call 112."))
             Button(onClick = { attempt++ }) { Text(if (isGreek) "Δοκιμάστε ξανά" else tr("Retry")) }
+            // If Android cannot open the vault, users can still manage the
+            // installation in Settings. Opening this screen deletes nothing.
+            val details = remember(context) {
+                Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    "package:${context.packageName}".toUri())
+            }
+            if (details.resolveActivity(context.packageManager) != null) {
+                TextButton(onClick = {
+                    try {
+                        context.startActivity(details)
+                    } catch (_: android.content.ActivityNotFoundException) {
+                        attempt++
+                    } catch (_: SecurityException) {
+                        attempt++
+                    }
+                }) {
+                    Text(if (isGreek) "Ρυθμίσεις εφαρμογής στο Android" else tr("Open app settings in Android"))
+                }
+            }
         }
         return
     }
     val billingState by app.billingManager.state.collectAsState()
     val session = viewModel<Session>()
-    val reportDraft = viewModel<ProblemDraft>()
+    val reset = session.reset
+    if (reset == ResetState.Pending || reset == ResetState.Accepted) {
+        // Android normally terminates this process. An accepted request is
+        // not evidence of deletion. Protect the closing window and never retry.
+        BackHandler { }
+        LaunchedEffect(reset) {
+            activity.protectWhileErasing()
+            if (reset == ResetState.Accepted) activity.finishAndRemoveTask()
+        }
+        Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
+            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp, androidx.compose.ui.Alignment.CenterVertically)) {
+            CircularProgressIndicator()
+            Text(if (isGreek) "Αναμονή για διαγραφή των δεδομένων από το Android…"
+                else tr("Waiting for Android to clear the app’s data…"))
+        }
+        return
+    }
+    if (reset == ResetState.Failed || reset == ResetState.Changed) {
+        val message = when {
+            reset == ResetState.Changed && isGreek -> "Οι υποθέσεις σας έχουν αλλάξει. Ελέγξτε τις πριν ζητήσετε ξανά διαγραφή."
+            reset == ResetState.Changed -> tr("Your cases have changed. Review them before requesting deletion again.")
+            isGreek -> "Η διαγραφή δεν ξεκίνησε. Δοκιμάστε ξανά ή ανοίξτε τις ρυθμίσεις της εφαρμογής στο Android."
+            else -> tr("Deletion didn’t start. Try again or open the app’s settings in Android.")
+        }
+        LaunchedEffect(reset) {
+            attempt++
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+            session.dismissResetFailure()
+            activity.recreate()
+        }
+        return
+    }
     var selectedTab by session::tab
-    var showOnboarding by remember { mutableStateOf(!app.vaultStore.isOnboardingAccepted()) }
+    val showOnboarding = app.settings.current?.onboarding != true
     val needsChoice = app.crashConsent.choice == gr.myrights.app.diagnostics.Sharing.Undecided
-    var askCrash by rememberSaveable { mutableStateOf(!showOnboarding && needsChoice) }
+    var askCrash by rememberSaveable { mutableStateOf(needsChoice) }
     if (askCrash && !showOnboarding && needsChoice) {
         CrashPrompt(app.crashConsent, isGreek) { askCrash = false }
     }
@@ -126,12 +253,7 @@ fun MyRightsAppRoot(
     BackHandler(enabled = selectedTab != 0 && caseId == null) { selectedTab = 0 }
     Frame(isGreek, selectedTab, { selectedTab = it }, showOnboarding, onLanguageChanged, draft = catalog.status == gr.myrights.domain.CatalogStatus.draft,
         emergency = { showEmergencyDialog = true },
-        accept = {
-            app.vaultStore.setOnboardingAccepted(true)
-            showOnboarding = false
-            askCrash = needsChoice
-            app.billingManager.connect()
-        }
+        accept = app.settings::acknowledge
     ) { page ->
         when (page) {
             0 -> IntakeTab(
@@ -204,38 +326,7 @@ fun MyRightsAppRoot(
                 onCatalogUpdated = { catalog = it },
                 // Another window can commit between restore and this UI callback.
                 onRestore = { attempt++; selectedTab = 1 },
-                onDeleteAllData = {
-                    try {
-                        app.vaultStore.deleteAllLocalData(cases)
-                        app.crashConsent.erased()
-                        app.display.value = DisplayOptions()
-                        reportDraft.clear()
-                        app.diagnostics.configure(ReportOptions())
-                    } catch (changed: VaultChanged) {
-                        refreshAfterConflict(changed)
-                        return@SettingsTab
-                    } catch (_: Exception) {
-                        Toast.makeText(context, if (isGreek) "Δεν διαγράφηκαν όλα τα στοιχεία." else tr("Some data couldn’t be deleted."), Toast.LENGTH_LONG).show()
-                        activity.recreate()
-                        return@SettingsTab
-                    }
-                    onFlagSecureChanged(true)
-                    selectedTab = 0
-                    session.intake = Intake()
-                    session.filter.clearText()
-                    session.editing = null
-                    session.preparation = null
-                    session.caseSearch.clearText()
-                    session.caseFilter = CaseFilter.All
-                    caseId = null
-                    vault = Result.success(emptyList())
-                    showOnboarding = true
-                    Toast.makeText(
-                        context,
-                        if (isGreek) "Τα δεδομένα της εφαρμογής διαγράφηκαν από τη συσκευή." else tr("The app’s data has been erased from this device."),
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
+                onDeleteAllData = { session.requestReset(app.vaultStore, cases) }
             )
         }
     }
