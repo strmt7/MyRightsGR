@@ -108,13 +108,16 @@ def scan_leaks_and_zero_cost() -> list[str]:
         except UnicodeDecodeError:
             continue
 
-        if rel == "apps/android/app/gradle.lockfile":
+        if rel in {"apps/android/app/gradle.lockfile", "apps/android/app/reporting.lockfile"}:
             libraries = {line.partition("=")[0] for line in text.splitlines() if line.startswith("com.google.firebase:")}
-            if libraries != FIREBASE:
+            permitted = FIREBASE if rel.endswith("reporting.lockfile") else {
+                item for item in FIREBASE if ":firebase-encoders" in item
+            }
+            if libraries != permitted:
                 issues.append("[unreviewed_firebase_components] review the release graph")
         if path.suffix in (".java", ".kt") and "/src/" in rel and "/androidTest/" not in rel:
             if "com.google.firebase" in text and rel != (
-                "apps/android/app/src/main/java/gr/myrights/app/diagnostics/CrashConsent.kt"
+                "apps/android/app/src/reporting/java/gr/myrights/app/diagnostics/PlatformCrashConsent.kt"
             ):
                 issues.append(f"[unexpected_firebase_client] in {rel}")
             if re.search(r"\b(setCrashlyticsCollectionEnabled|setDataCollectionDefaultEnabled|"

@@ -68,6 +68,10 @@ def verify_manifest(document: bytes, reporting: bool = False) -> None:
         values = [tag.get(ANDROID + "value") for tag in application.findall("meta-data")
                   if tag.get(ANDROID + "name") == flag]
         require(values == [value], "Missing or unsafe reporting default: " + flag)
+    if not reporting:
+        for element in application.iter():
+            name = element.get(ANDROID + "name", "")
+            require(not name.startswith("com.google.firebase."), "Firebase component in offline build")
     for provider in application.iter("provider"):
         require(provider.get(ANDROID + "name") != "com.google.firebase.provider.FirebaseInitProvider",
                 "Firebase cannot start before consent")
@@ -160,11 +164,16 @@ def main() -> None:
                     for p in (APP / "src/main/assets").rglob("*") if p.is_file()}
         packaged = {name.removeprefix("base/assets/") for name in names
                     if name.startswith("base/assets/") and not name.endswith("/")}
-        notices = verify_notices(bundle, json.loads((ROOT / "licenses/embedded-notices.json").read_bytes()))
+        lock = APP / ("reporting.lockfile" if args.firebase else "gradle.lockfile")
+        graph = {line.partition("=")[0] for line in lock.read_text().splitlines()
+                 if line.endswith("=releaseRuntimeClasspath")}
+        records = json.loads((ROOT / "licenses/embedded-notices.json").read_bytes())
+        notices = verify_notices(bundle, {key: item for key, item in records.items() if key in graph})
         require(packaged == expected | notices, "Review missing or unexpected release assets")
         for filename in sorted(expected):
             data = bundle.read("base/assets/" + filename)
-            require(data == (APP / "src/main/assets" / filename).read_bytes(), "Asset differs: " + filename)
+            source = "reporting" if args.firebase and filename == "open_source_licenses.txt" else "main"
+            require(data == (APP / "src" / source / "assets" / filename).read_bytes(), "Asset differs: " + filename)
         catalog = bundle.read("base/assets/catalog.json")
         meta = json.loads(bundle.read("base/assets/catalog_manifest.json"))
         require(meta["size"] == len(catalog) and meta["sha256"] == hashlib.sha256(catalog).hexdigest(),

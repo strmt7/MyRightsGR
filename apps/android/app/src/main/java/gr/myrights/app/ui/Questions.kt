@@ -202,6 +202,17 @@ private fun DetailEntry(field: Question, value: String, greek: Boolean, onValue:
 }
 
 @Composable
+internal fun ConfirmDetail(state: Intake, field: Question, greek: Boolean) {
+    // Keep the result stable until the user finishes typing and confirms.
+    var entry by remember(state, state.sector, state.answers[field.key]) {
+        mutableStateOf(state.answers[field.key].orEmpty())
+    }
+    DetailEntry(field, entry, greek) { entry = it }
+    val valid = if (field.key == "event_date") canonicalDate(entry) != null else entry.isNotBlank()
+    Primary(stringResource(R.string.next_step), valid) { state.answer(field.key, entry.trim()) }
+}
+
+@Composable
 internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, engine: RightsGraphEngine,
     back: () -> Unit, next: () -> Unit) {
     val sector = state.sector ?: return
@@ -341,13 +352,7 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                             val field = raw.forTopic(state.sector?.key.orEmpty())
                             key(field.key) {
                                 if (field.key == "event_date" || field.key == "region") {
-                                    // Keep the result stable until the user finishes typing and confirms.
-                                    var entry by remember(state, state.sector, state.answers[field.key]) {
-                                        mutableStateOf(state.answers[field.key].orEmpty())
-                                    }
-                                    DetailEntry(field, entry, greek) { entry = it }
-                                    val valid = if (field.key == "event_date") canonicalDate(entry) != null else entry.isNotBlank()
-                                    Primary(stringResource(R.string.next_step), valid) { state.answer(field.key, entry.trim()) }
+                                    ConfirmDetail(state, field, greek)
                                 } else {
                                     Text(if (greek) field.el else tr(field.en), style = fonts.titleSmall)
                                     AnswerChoices(field, state.answers[field.key], greek) { state.answer(field.key, it) }

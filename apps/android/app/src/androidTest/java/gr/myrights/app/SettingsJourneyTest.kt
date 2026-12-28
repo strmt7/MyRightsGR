@@ -92,6 +92,14 @@ class SettingsJourneyTest {
         }
     }
 
+    private fun assertOfflineReporting() {
+        assertEquals(Sharing.Unavailable, app.crashConsent.choice)
+        for (type in listOf("com.google.firebase.FirebaseApp", "com.google.firebase.crashlytics.FirebaseCrashlytics",
+            "com.google.firebase.sessions.FirebaseSessionsRegistrar", "com.google.firebase.installations.FirebaseInstallations")) {
+            assertThrows(ClassNotFoundException::class.java) { Class.forName(type, false, app.classLoader) }
+        }
+    }
+
     private fun enterSettings() {
         compose.onNodeWithText("Ρυθμίσεις").assertIsDisplayed().performClick()
         compose.waitForIdle()
@@ -338,7 +346,7 @@ class SettingsJourneyTest {
         compose.waitForIdle()
         tapSetting("Διαχείριση δεδομένων")
         compose.onNodeWithText("Διαγραφή δεδομένων από τη συσκευή").performScrollTo().assertIsDisplayed()
-        assertTrue(com.google.firebase.FirebaseApp.getApps(app).isEmpty())
+        assertOfflineReporting()
     }
 
     @Test fun offlineFixtureExercisesConsentRefusalGrantAndWithdrawal() = fixture { scenario ->
@@ -377,7 +385,7 @@ class SettingsJourneyTest {
         tapSetting(ContextCompat.getString(app, R.string.crash_stop))
         assertEquals("trial:declined", saved)
         assertEquals(1, discarded)
-        assertTrue(com.google.firebase.FirebaseApp.getApps(app).isEmpty())
+        assertOfflineReporting()
     }
 
     @Test fun editAndClearRequireAnExplicitChoice() = fixture { scenario ->
@@ -712,6 +720,33 @@ class SettingsJourneyTest {
         compose.onNodeWithText(title).performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithText("Άνοιγμα ιστοσελίδας").assertDoesNotExist()
+    }
+
+    @Test fun chatConfirmsDateBeforeShowingPostalSourcesAndOpeningTheGuide() = fixture { scenario ->
+        tap("Βοηθός")
+        scenario.onActivity {
+            val chat = ViewModelProvider(it)[Session::class.java].intake.chat
+            chat.assistantEnabled = false
+            chat.intake.choose(gr.myrights.app.ui.sectors.single { topic -> topic.key == "courier" })
+        }
+        compose.waitForIdle()
+        tapSetting("Όχι")
+        val date = compose.onNodeWithTag("detail-event_date")
+        date.performScrollTo().performTextReplacement("31/2/2026")
+        compose.onNodeWithText("Συνέχεια").assertIsNotEnabled()
+        date.performTextReplacement("21/3/2026")
+        scenario.onActivity {
+            assertNull(ViewModelProvider(it)[Session::class.java].intake.chat.intake.facts()["event_date"])
+        }
+        tapSetting("Συνέχεια")
+        compose.onNodeWithTag("source-src_gr_postal").performScrollTo().assertHasClickAction()
+        tapSetting("Δείτε τον οδηγό")
+        scenario.onActivity {
+            val guide = requireNotNull(ViewModelProvider(it)[Session::class.java].intake.chatGuide)
+            assertEquals("2026-03-21", guide.facts()["event_date"])
+            assertTrue(guide.query.isEmpty())
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
     }
 
     @Test fun completeAMissingDateAndReachTheLawWithoutRestarting() = fixture { scenario ->

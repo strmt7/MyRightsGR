@@ -1,10 +1,10 @@
-"""Compare aapt2's assistant permission dump to the reviewed offline inventory."""
+"""Check the final assistant manifest and its independently extracted permissions."""
 
 from pathlib import Path
+import argparse
 import re
-import sys
 
-from check_release_bundle import PERMISSIONS, require
+from check_release_bundle import PERMISSIONS, require, verify_manifest
 
 
 def verify(lines: list[str]) -> None:
@@ -21,4 +21,9 @@ def verify(lines: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    verify(Path(sys.argv[1]).read_text(encoding="utf-8").splitlines())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("permissions", type=Path)
+    parser.add_argument("manifest", type=Path, help="Output of apkanalyzer manifest print")
+    args = parser.parse_args()
+    verify(args.permissions.read_text(encoding="utf-8").splitlines())
+    verify_manifest(args.manifest.read_bytes())

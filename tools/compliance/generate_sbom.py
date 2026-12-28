@@ -16,11 +16,13 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def generate():
-    locked = sorted(line.split("=")[0] for line in (APP / "gradle.lockfile").read_text().splitlines()
+def generate(reporting=False):
+    lock = "reporting.lockfile" if reporting else "gradle.lockfile"
+    assets = APP / "src/reporting/assets" if reporting else ASSETS
+    locked = sorted(line.split("=")[0] for line in (APP / lock).read_text().splitlines()
                     if line.endswith("=releaseRuntimeClasspath"))
     metadata = json.loads((LICENSES / "runtime-metadata.json").read_bytes())
-    if not locked or locked != sorted(metadata):
+    if not locked or not set(locked) <= metadata.keys() or (reporting and locked != sorted(metadata)):
         raise SystemExit("Release lock and reviewed POM inventory differ. Review new or removed dependencies.")
     manifest = json.loads((ASSETS / "catalog_manifest.json").read_bytes())
     catalog_hash = sha((ASSETS / "catalog.json").read_bytes())
@@ -56,7 +58,7 @@ def generate():
     catalog = {**app, "SPDXID": "SPDXRef-Catalog", "name": "catalog.json", "versionInfo": manifest["catalog_version"],
                "checksums": [{"algorithm": "SHA256", "checksumValue": catalog_hash}]}
     key = sha(json.dumps([app, packages, catalog], sort_keys=True).encode())
-    target = LICENSES / "sbom.spdx.json"
+    target = LICENSES / ("reporting.spdx.json" if reporting else "sbom.spdx.json")
     old = json.loads(target.read_bytes()) if target.exists() else {}
     namespace = "https://myrights.gr/spdx/" + key
     if old.get("documentNamespace") == namespace:
@@ -77,16 +79,17 @@ def generate():
                                        "seeAlsos": ["https://developer.android.com/studio/terms"]}],
     }
     return {target: json.dumps(doc, ensure_ascii=False, indent=2) + "\n",
-            ASSETS / "open_source_licenses.txt": "\n".join(notices)}
+            assets / "open_source_licenses.txt": "\n".join(notices)}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    for path, content in generate().items():
+    for path, content in (generate() | generate(reporting=True)).items():
         if parser.parse_args().check:
             if not path.exists() or path.read_bytes() != content.encode():
                 raise SystemExit(f"Stale generated file {path.name}")
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(content.encode())
         print(path.name, sha(content.encode()))

@@ -6,7 +6,7 @@ The compiled Android application and local development tooling rely on unmodifie
 
 ## Android release dependencies
 
-The [release lock](../apps/android/app/gradle.lockfile) lists direct and transitive components, including platform constraints. The [publisher metadata](runtime-metadata.json) records the source POM and digest for each coordinate. ListenableFuture inherits its license from the recorded Guava parent. The [SPDX inventory](sbom.spdx.json) and [in-app list](../apps/android/app/src/main/assets/open_source_licenses.txt) come from this same graph.
+The [offline release lock](../apps/android/app/gradle.lockfile) lists direct and transitive components, including platform constraints. The [publisher metadata](runtime-metadata.json) records the source POM and digest for each coordinate. ListenableFuture inherits its license from the recorded Guava parent. The [SPDX inventory](sbom.spdx.json) and [in-app list](../apps/android/app/src/main/assets/open_source_licenses.txt) come from this same graph. The separately configured reporting release uses its own [lock](../apps/android/app/reporting.lockfile), [SPDX inventory](reporting.spdx.json) and [list](../apps/android/app/src/reporting/assets/open_source_licenses.txt). Both use the same reviewed publisher records.
 
 Of 183 entries, 175 declare Apache-2.0, one carries BSD-3-Clause and seven declare Android SDK terms. Read the [component review](GOOGLE_SDK_REVIEW.md) for all seven original components, including the removed Kotlin extension. The [platform list](license-policy.json) tracks the Billing client, five Play services modules and Firebase measurement connector. The owner still needs to accept the applicable terms for distribution.
 

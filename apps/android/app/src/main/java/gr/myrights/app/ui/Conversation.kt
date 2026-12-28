@@ -41,7 +41,7 @@ internal fun guideReply(choice: gr.myrights.domain.ProcedureRecord, catalog: Cat
         ?: readingAdvice(choice, catalog, greek, timing = true)
         ?: if (greek) "Ελέγξτε την επίσημη πηγή πριν προχωρήσετε." else tr("Check the official source before acting.")
     Request.Deadline -> readingAdvice(choice, catalog, greek, timing = true)?.let {
-        it + "\n\n" + if (greek) "Οι χρόνοι είναι γενικοί. Επιβεβαιώστε την προθεσμία της υπόθεσής σας με την αρμόδια υπηρεσία."
+        it + "\n\n" + if (greek) "Ρωτήστε την αρμόδια υπηρεσία ποια προθεσμία ισχύει στη δική σας περίπτωση."
         else tr("These are general rules. Confirm the deadline for your case with the relevant office.")
     } ?: if (greek) "Δεν μπορώ να επιβεβαιώσω προθεσμία για την υπόθεσή σας. Ελέγξτε την πηγή πριν περιμένετε απάντηση." else tr("I can’t confirm a deadline for your case. Check the source before waiting for a reply.")
     Request.Evidence -> (if (greek) choice.evidenceChecklistEl else choice.evidenceChecklistEn.map { tr(it) }).joinToString("\n") { "• $it" }
@@ -52,16 +52,50 @@ internal fun guideReply(choice: gr.myrights.domain.ProcedureRecord, catalog: Cat
     else -> if (greek) choice.summaryEl else tr(choice.summaryEn)
 }
 
+// Durations in a description are not automatically questions about a time limit.
+// Match complete question phrases and preserve the Turkish distinction between
+// "süre" (duration) and the English word "sure" before accent folding.
+private val timingPhrases = listOf(
+    "ποσο χρονο", "ποσεσ μερεσ", "ποσεσ ημερεσ", "ποσεσ εβδομαδεσ", "μεχρι ποια",
+    "poso xrono", "poso chrono", "poses meres", "mexri pote", "mechri pote",
+    "how long", "how much time", "how many days", "how many weeks", "how soon",
+    "by when", "time limit", "too late", "sa kohe", "sa dite", "cat timp", "cate zile",
+    "колко време", "колко дни", "до кога", "докога", "до када", "до кад", "колико дана", "колико времена",
+    "do kada", "do kad", "koliko dana", "ne zaman", "ne kadar sure", "son tarih"
+)
+private val timingRoots = listOf(
+    "προθεσμ", "περιθωρι", "ληγει", "εκπνε", "διορι", "προλαβ", "prothesm", "perithori",
+    "prolav", "deadline", "expiry", "expires", "expiration", "afat", "termen", "срок", "рок", "suresi"
+)
+private fun asksAboutTiming(raw: String, tokens: List<String>): Boolean {
+    if (tokens.any { token -> timingRoots.any { token.startsWith(it) } }) return true
+    if ("süre" in raw.lowercase() || tokens.zipWithNext().any { (a, b) -> a == "kac" && b.startsWith("gun") }) return true
+    val sentence = tokens.joinToString(" ", prefix = " ", postfix = " ")
+    if (timingPhrases.any { " $it " in sentence }) return true
+    // Keep references to earlier turns in the conversation.
+    val history = listOf("when did i", "when i", "ποτε ειπα", "ποτε σου ειπα", "pote sou eipa")
+    return tokens.indices.any { index ->
+        when (tokens[index]) {
+            "until" -> true
+            "ποτε", "pote", "when" -> {
+                val phrase = tokens.subList(index, minOf(index + 3, tokens.size)).joinToString(" ")
+                history.none { phrase == it || phrase.startsWith("$it ") }
+            }
+            else -> false
+        }
+    }
+}
+
 internal fun requestFor(raw: String): Request {
     if (EmergencyDetector.isEmergency(raw)) return Request.Urgent
     val tokens = GreekTextNormalizer.normalize(raw).split(' ')
     fun mentions(vararg roots: String) = tokens.any { t -> roots.any { t.startsWith(it) } }
     return when {
-        mentions("προθεσμ", "ποτε", "περιθωρι", "μερεσ", "ληγει", "εκπνε", "διορι", "deadline", "when", "prothesm", "pote", "meres", "ημερ", "days", "expiry", "expires", "afat", "termen", "срок", "рок", "sure", "tarih", "zaman") -> Request.Deadline
+        asksAboutTiming(raw, tokens) -> Request.Deadline
         mentions("αποδεικ", "δικαιολογ", "χαρτι", "εγγραφ", "evidence", "document", "paperwork", "proof", "xartia", "dikaiolog", "eggrafa", "χρειαζ", "xreiaz", "dokument", "provat", "dovezi", "acte", "документ", "доказ", "belge", "kanit") -> Request.Evidence
         mentions("πηγη", "πηγε", "πηγω", "νομο", "αρθρο", "διαταξ", "εγκυκλ", "source", "law", "reference", "article", "statute", "nomos", "piges", "egkykl", "burim", "ligj", "surs", "lege", "източник", "извор", "закон", "kaynak", "kanun") -> Request.Source
         mentions("εξαιρεσ", "περιορισ", "except", "exclusions", "limits", "eksaires", "perjashtim", "exceptii", "изключени", "изуз", "istisna") -> Request.Limits
-        mentions("μετα", "επειτα", "συνεχεια", "βημα", "next", "then", "meta", "vima", "pastaj", "hapi", "urmeaz", "следва", "даље", "sonra") -> Request.Next
+        tokens.any { it == "μετα" || it == "meta" } || mentions("επειτα", "συνεχεια", "βημα", "next", "then", "vima", "pastaj", "hapi", "urmeaz", "следва", "даље", "sonra") -> Request.Next
         else -> Request.Topic
     }
 }
@@ -69,17 +103,13 @@ internal fun requestFor(raw: String): Request {
 // Route requests for an authority, a legal conclusion or timing to the cited guide.
 // A weak language model is never asked to decide whether someone qualifies.
 internal fun needsGuide(text: String, request: Request): Boolean {
-    if (request in setOf(Request.Source, Request.Limits, Request.Urgent)) return true
+    if (request in setOf(Request.Source, Request.Limits, Request.Deadline, Request.Urgent)) return true
     val tokens = GreekTextNormalizer.normalize(text).split(' ')
-    if ("süre" in text.lowercase() || "suresi" in tokens) return true
     val sensitive = listOf("δικαιου", "δικαιωμα", "παρανομ", "νομιμ", "νομικ", "αποζημι", "ενστασ", "υποχρε", "οφειλ", "δικαστ", "προθεσμ", "καταγγελ", "αρμοδι",
         "dikaiou", "dikaiwm", "dikaiom", "apozimi", "enstas", "ypoxre", "nomim", "nomik", "paranom", "prothesm", "kataggel", "armodi",
         "deadline", "entitle", "rights", "obligat", "liabil", "appeal", "sue", "statutor", "legal", "illegal", "lawsuit", "authority", "authorities", "compensation",
         "afat", "ligj", "termen", "drepturi", "despagub", "срок", "закон", "право", "рок", "kanun", "yasal", "tazminat")
-    if (tokens.any { token -> sensitive.any { token.startsWith(it) } }) return true
-    return request == Request.Deadline && tokens.any { token ->
-        listOf("days", "weeks", "ημερ", "μερε", "meres", "προλαβ", "until", "limit", "expires", "expiry", "ληγ", "εκπνε", "περιθωρι", "afat", "termen").any { token.startsWith(it) }
-    }
+    return tokens.any { token -> sensitive.any { token.startsWith(it) } }
 }
 
 // A generated guess may never displace a lexical match or write confirmed facts.
@@ -165,7 +195,7 @@ internal class ConversationState {
 @Composable
 internal fun ConversationPage(
     chat: ConversationState, catalog: CatalogPackage, engine: RightsGraphEngine, retriever: LocalBm25Retriever,
-    greek: Boolean, emergency: () -> Unit, openGuide: (Intake) -> Unit, directory: () -> Unit
+    greek: Boolean, emergency: () -> Unit, openGuide: (Intake, Stage) -> Unit, directory: () -> Unit
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -326,7 +356,7 @@ internal fun ConversationPage(
                 if (foreground && job == null && chat.rewind(original)) ask(updated)
             }
         }
-        LaunchedEffect(chat.turns.size, chat.turns.lastOrNull(), chat.proposals, processing, question, chat.request) {
+        LaunchedEffect(chat.turns.size, chat.turns.lastOrNull(), chat.proposals, processing, question, choice?.id, chat.request) {
             if (chat.turns.isNotEmpty()) {
                 // Show the newest answer from its beginning. Keep 112 and the stop action reachable.
                 val tail = processing || chat.urgent || chat.turns.last().mine
@@ -416,7 +446,7 @@ internal fun ConversationPage(
                             matches.first().warnings.filterNot { it == route?.freshnessWarning }.forEach { Notice(if (greek) it else tr(it)) }
                             Primary(if (greek) "Δείτε τον οδηγό" else tr("Open the guide")) {
                                 closeConversation()
-                                openGuide(state)
+                                openGuide(state, Stage.Results)
                             }
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 listOf(Request.Next to (if (greek) "Επόμενο βήμα" else tr("What next?")),
@@ -433,8 +463,22 @@ internal fun ConversationPage(
                             References(choice, catalog, greek)
                         }
                         ready -> {
-                            Text(if (greek) "Οι απαντήσεις σας δεν αρκούν για να προτείνω συγκεκριμένη διαδικασία."
-                                else tr("I don’t have enough to suggest a procedure for this situation."))
+                            // Free text stays out of confirmed facts. Offer the same explicit
+                            // date/region confirmation and correction path as the main guide.
+                            val detail = questions.firstOrNull {
+                                it.key in setOf("region", "event_date") && state.isRelevant(it.key) &&
+                                    it.key in route?.missingCriticalFacts.orEmpty()
+                            }?.forTopic(sector.key)
+                            if (detail != null) {
+                                key(detail.key) { ConfirmDetail(state, detail, greek) }
+                            } else {
+                                Text(if (greek) "Οι απαντήσεις σας δεν αρκούν για να προτείνω συγκεκριμένη διαδικασία."
+                                    else tr("I don’t have enough to suggest a procedure for this situation."))
+                            }
+                            if (state.hasQuestions()) TextButton({
+                                closeConversation()
+                                openGuide(state, Stage.Details)
+                            }) { Text(if (greek) "Αλλαγή απαντήσεων" else tr("Change answers")) }
                             BrowseCategory(sector, catalog, engine, greek)
                         }
                     }

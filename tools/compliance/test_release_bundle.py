@@ -49,6 +49,14 @@ class ReleaseBundleTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             check.verify_manifest(ET.tostring(root), reporting=True)
 
+    def test_offline_build_rejects_reporting_components_even_without_internet(self):
+        for kind in ("service", "provider", "meta-data", "receiver"):
+            root = manifest(check.PERMISSIONS)
+            ET.SubElement(root.find("application"), kind,
+                          {check.ANDROID + "name": "com.google.firebase.sessions.SessionLifecycleService"})
+            with self.assertRaisesRegex(SystemExit, "Firebase component"):
+                check.verify_manifest(ET.tostring(root))
+
     def test_play_crash_mapping(self):
         def check_map(data):
             with zipfile.ZipFile(io.BytesIO(), "w") as archive:

@@ -16,6 +16,7 @@ val reporting = providers.gradleProperty("myrightsFirebase").orNull == "true"
 val publishMapping = providers.gradleProperty("myrightsUploadMapping").orNull == "true"
 require(!publishMapping || reporting) { "Mapping upload requires a configured Firebase build" }
 if (reporting) {
+    dependencyLocking.lockFile.set(layout.projectDirectory.file("reporting.lockfile"))
     require(file("src/release/google-services.json").isFile) { "Missing private release configuration" }
     apply(plugin = "com.google.gms.google-services")
     apply(plugin = "com.google.firebase.crashlytics")
@@ -88,9 +89,13 @@ android {
     }
 
     sourceSets {
-        getByName("debug").kotlin.directories.add("src/localAi/java")
+        getByName("debug").kotlin.directories.addAll(listOf("src/localAi/java", "src/offline/java"))
+        getByName("release").apply {
+            kotlin.directories.add(if (reporting) "src/reporting/java" else "src/offline/java")
+            if (reporting) assets.directories.add("src/reporting/assets")
+        }
         getByName("assistant").apply {
-            kotlin.directories.add("src/localAi/java")
+            kotlin.directories.addAll(listOf("src/localAi/java", "src/offline/java"))
             manifest.srcFile("src/offline/AndroidManifest.xml")
         }
     }
@@ -125,6 +130,16 @@ dependencies {
     debugImplementation(libs.litertlm.android)
     add("assistantImplementation", libs.litertlm.android)
     constraints {
+        // Play Billing also needs transport and encoding. Keep the reviewed shared versions
+        // when the optional reporting BOM is absent, without pulling in its runtime.
+        implementation("com.google.android.datatransport:transport-api:5.0.0")
+        implementation("com.google.android.datatransport:transport-backend-cct:5.0.0")
+        implementation("com.google.android.datatransport:transport-runtime:5.0.0")
+        implementation("com.google.android.gms:play-services-basement:18.10.0")
+        implementation("com.google.android.gms:play-services-tasks:18.4.1")
+        implementation("com.google.firebase:firebase-encoders-json:19.0.0")
+        implementation("com.google.firebase:firebase-encoders-proto:17.0.0")
+        implementation("com.google.firebase:firebase-encoders:18.0.0")
         for (variant in listOf("debugImplementation", "assistantImplementation")) {
             add(variant, "com.google.guava:guava:33.8.0-android") {
                 because("Use Android Guava for the optional LiteRT runtime")
@@ -158,8 +173,10 @@ dependencies {
 
     // Google Play Billing Library (Android SDK License Agreement — explicit policy exception)
     implementation(libs.play.billing)
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.crashlytics)
+    if (reporting) {
+        releaseImplementation(platform(libs.firebase.bom))
+        releaseImplementation(libs.firebase.crashlytics)
+    }
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.runner)
@@ -191,12 +208,18 @@ abstract class CollectEmbeddedNotices : DefaultTask() {
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
     abstract val inventory: RegularFileProperty
 
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val graph: RegularFileProperty
+
     @get:OutputDirectory
     abstract val destination: DirectoryProperty
 
     @TaskAction
     fun collect() {
-        val expected = JsonSlurper().parse(inventory.get().asFile) as Map<*, *>
+        val coordinates = graph.get().asFile.readLines().filter { it.endsWith("=releaseRuntimeClasspath") }
+            .map { it.substringBefore('=') }.toSet()
+        val expected = (JsonSlurper().parse(inventory.get().asFile) as Map<*, *>)
+            .filterKeys { it in coordinates }
         val remaining = expected.entries.associateBy {
             (it.value as Map<*, *>)["archive_sha256"] as String
         }.toMutableMap()
@@ -233,6 +256,7 @@ abstract class CollectEmbeddedNotices : DefaultTask() {
 }
 
 val collectEmbeddedNotices = tasks.register<CollectEmbeddedNotices>("collectEmbeddedNotices") {
+    graph.set(layout.projectDirectory.file(if (reporting) "reporting.lockfile" else "gradle.lockfile"))
     inventory.set(rootProject.layout.projectDirectory.file("licenses/embedded-notices.json"))
     destination.set(layout.buildDirectory.dir("generated/thirdPartyAssets"))
     archives.from(configurations.named("releaseRuntimeClasspath").map { runtime ->

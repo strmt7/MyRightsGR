@@ -141,6 +141,23 @@ class AssistantTest {
             "Πήγα στο κατάστημα αλλά ήταν κλειστό.", "Are you sure?", "Μπορείς να το πεις πιο απλά;")) assertFalse(text, needsGuide(text, requestFor(text)))
     }
 
+    @Test fun distinguishFilingWindowsFromDescriptionsAndConversationHistory() {
+        for (text in listOf("Πόσο χρόνο έχω για να απαντήσω;", "Προλαβαίνω να κάνω αίτηση;",
+            "poses meres exo?", "When can I file?", "How long do I have to file?",
+            "Sa kohë kam?", "Câte zile am la dispoziție?", "Колко дни имам?",
+            "До када могу да се пријавим?", "Kaç günüm var?", "Ne kadar sürem var?")) {
+            assertEquals(text, Request.Deadline, requestFor(text))
+            assertTrue(text, needsGuide(text, requestFor(text)))
+        }
+        for (text in listOf("Πριν τρεις ημέρες τηλεφώνησα στη μεταφορική.", "Η μεταφορική με κάλεσε.",
+            "I emailed them two days ago.", "Are you sure?", "When did I say I called?",
+            "Πότε σου είπα ότι τηλεφώνησα;", "I was waiting when I got a text.")) {
+            assertEquals(text, Request.Topic, requestFor(text))
+            assertFalse(text, needsGuide(text, requestFor(text)))
+        }
+        assertEquals(Request.Next, requestFor("Και μετά;"))
+    }
+
     @Test fun highRiskContentIsWithheldAndNeverTurnsIntoARecommendation() {
         val input = dialogue(listOf(ask("The order is damaged.")), "en", null)
         listOf("", "Contact me at a@b", "Apply in ten days", "Εντός τριών ημερών",

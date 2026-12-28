@@ -89,12 +89,12 @@ internal class Intake {
     var chatGuide by mutableStateOf<Intake?>(null)
         private set
 
-    fun openChatGuide(confirmed: Intake) {
+    fun openChatGuide(confirmed: Intake, at: Stage = Stage.Results) {
         val topic = confirmed.sector ?: return
         chatGuide = Intake().apply {
             choose(topic, !confirmed.hasQuestions())
             answers.putAll(confirmed.answers)
-            stage = Stage.Results
+            stage = at
         }
     }
 

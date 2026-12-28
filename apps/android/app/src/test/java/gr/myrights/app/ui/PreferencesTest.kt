@@ -63,6 +63,10 @@ class PreferencesTest {
         assertEquals("true", chat.answers["prior_company_contact"])
         home.closeChatGuide()
         assertNull(home.chatGuide)
+        home.openChatGuide(chat, Stage.Details)
+        assertEquals(Stage.Details, home.chatGuide?.stage)
+        assertEquals("true", home.chatGuide?.answers?.get("prior_company_contact"))
+        home.closeChatGuide()
         assertEquals("search", home.query)
         assertEquals("private_business", home.answers["counterparty_type"])
     }
