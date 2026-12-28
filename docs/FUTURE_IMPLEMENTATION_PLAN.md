@@ -2,22 +2,35 @@
 
 ## Deployment decision on 28 December 2026
 
-**Internal preview only. Public distribution is blocked.** The audited source was [620e00a](https://github.com/strmt7/MyRightsGR/commit/620e00aa0e574e3499f04aba1bb6c0685b96f002f2c35cd8d3ee3473e0f04007). Its [build and packaging checks](../.github/workflows/ci.yml) passed. The normal bundle check passed against that revision. The same AAB failed the production check with 15 findings. That count includes six documents awaiting publisher details. It excludes device, language, store, AI and coverage decisions. Treat it as a list of failed checks, never as a percentage of work remaining.
+**Internal preview only. Public distribution is blocked.** The [audited revision](https://github.com/strmt7/MyRightsGR/commit/b3ddb60058ca45f7a4f64a03dc841670b5a8e09303163ab5e36b60682a991031) passed local packaging checks for the assistant APK and release AAB. All three Android lint variants reported no issues. The same AAB failed the production check with 15 findings. That count includes six documents awaiting publisher details. It excludes device, language, store, AI and coverage decisions. Treat it as a list of failed checks, never as a percentage of work remaining.
 
 | Build or data | Verified at this revision | Consequence |
 | --- | --- | --- |
 | Android | `gr.myrights.app` version `1.0.0-alpha.4`, code 4, minimum API 26, target 37. The active target exceeds the current [Play minimum](https://developer.android.com/google/play/requirements/target-sdk). | Keep the alpha label until qualification. Rebuild, sign and repeat verification for the final source and actual distribution variant. |
-| Assistant APK | Test-signed, separate model import, no direct Internet permission. Multi-turn generation runs on the emulator. | Useful for controlled evaluation. Do not distribute the test key or advertise a production chatbot. |
+| Assistant APK | Test-signed, separate model import, no direct Internet permission. Earlier debug builds demonstrated multi-turn generation on an emulator. This private preview also includes the numerical Gazette index. | Useful for controlled evaluation. Do not distribute the test key or advertise a production chatbot. |
 | Release AAB | Unsigned. The [release runtime](../apps/android/app/src/release/java/gr/myrights/app/ui/AssistantProvider.kt) disables generation. The ordinary build excludes cloud reporting. | This artifact cannot deliver the requested assistant. Keep the guided fallback while qualifying the conversational release. |
 | Catalog `2026.12.27.6` | 89 sources, 61 procedures in 24 categories and 50 templates. **Zero of these 200 records have recorded review.** There are 42 directory entries under 31 headings, plus 27 relationships. | Draft guides and private preparation are available. [ReviewPolicy](../packages/rules/src/main/kotlin/gr/myrights/rules/ReviewPolicy.kt) withholds reviewed letters, formal handoff and calculated reminders. |
-| Time limits | All 24 rules are unverified. Five use days, 13 months and six years. The earliest record reviews fall on 24 January 2027. The package expires on 27 March 2027 at 00:00 UTC. | Recheck before those dates. A later package expiry cannot extend an individual review. Never approximate months or years as days. |
-| Evidence | 332 synthetic cases replay 112 distinct confirmed fact sets. Five additional locale dictionaries each contain 1,324 entries. | These counts measure fixture and key coverage. They cannot establish legal accuracy or natural wording. |
+| Time limits | All 24 rules are unverified. Five use days, 13 months and six years. 88 sources and 60 procedures are due for review on 24 January 2027. The package expires on 27 March 2027 at 00:00 UTC. | Recheck before those dates. A later package expiry cannot extend an individual review. Never approximate months or years as days. |
+| Evidence | 332 synthetic cases replay 112 distinct confirmed fact sets. Five additional locale dictionaries each contain 1,343 entries. | These counts measure fixture and key coverage. They cannot establish legal accuracy or natural wording. |
 
 The full target includes a conversational assistant, multilingual legal research and a maintained archive through **27 December 2026**. A guide-only launch would change that scope and needs a separate owner decision. No public release date is committed. A date depends on legal and language review, source coverage, physical device results and the publisher's Play account. Keep internal testing available while that work proceeds.
 
+### Critical path
+
+The [checklist](RELEASE_CHECKLIST.md) has 33 open items at this audit, including conditional items for optional builds. The checks overlap and differ in scope. For planning, allow months for the full product. A narrower launch would still need weeks of review, device and store work. Neither estimate is a commitment. The archive has no defensible completion date yet.
+
+| Start now | Exit condition | What depends on it |
+| --- | --- | --- |
+| Publisher decisions and legal review | Approved identity, terms, support and reporting channels, distribution rights, reviewed content and public policy | Final text, signed catalog, Play declarations and a production assistant |
+| Engineering and language review | Verified guide destinations, multilingual corrections, timing rules, independent assistant trials and a tested fallback | A candidate suitable for physical device and user testing |
+| Legal archive | Per-source coverage and exceptions, checked originals, sampled OCR, reuse decisions and versioned translations | Reliable multilingual reading, retrieval and any approved training |
+| Device and Play preparation | Representative devices, eligible testers, purchase and entitlement checks, upload certificate and signing plan | Signed candidate, applicable closed test and production access |
+
+The 15 automatic findings break down into one prerelease version, one missing upload certificate fingerprint, four catalog status and review failures, three catalog signature and key failures, and six unresolved publisher documents. Passing that check alone cannot qualify AI output, distribution rights, the completeness of a guide or a purchase flow.
+
 ### Engineering progress since the initial audit
 
-The review workflow now binds decisions to the reviewed catalog and localized legal wording. Settings migration and a full data reset were exercised at both ends of the supported Android range. The release checker inspects the native libraries and Android bundle configuration for 16 KiB compatibility. On an Android 17 emulator using 16 KiB pages, the preview opened successfully and all 51 selected debug journeys passed. These checks cover separate artifacts. Repeat the necessary journeys on a signed candidate and physical phones.
+The review workflow now binds decisions to the reviewed catalog and localized legal wording. Settings migration and a full data reset were exercised at both ends of the supported Android range. The release checker inspects the native libraries and Android bundle configuration for 16 KiB compatibility. An earlier preview opened on Android 17 with 16 KiB pages. The new library journey also passed on a narrow phone with 200% text, in landscape and at tablet width on the emulator. These checks cover separate artifacts. Repeat the necessary journeys on a signed candidate and physical phones.
 
 The [assistant trials](MOBILE_MODEL_REVIEW.md) exposed false statements about contacting a recipient. Test the direct explanation for send requests, visible unsent status, first-person contact and corrections, including declined or missed actions, in the next independent language review. The generative Play build and its in-app report channel are still open decisions.
 
@@ -33,6 +46,18 @@ A [private Gazette evaluation](GUIDE_REVIEW.md#private-law-index) links the libr
 2. **Case journeys.** Audit all 61 procedures from a natural question to the next specific action, required evidence, legal text and official destination in each language. There are 34 information-only paths, 14 web paths, 11 mail paths, one manual fallback and one emergency path. Ten mail paths need the user's actual counterparty. Keep these separate from information publishers. Record an explicit stopping point where no electronic channel exists. Include missing facts, exclusions, corrections, inaccessible links and cancellations.
 3. **Privacy and recovery.** The [disposable Android upgrade and reset](ANDROID_REVIEW.md#settings-upgrades-and-erasure) now cover the vault, key, attachment, settings, notification permission, model and derived cache. Check active reminders, ongoing inference and imports, storage exhaustion, retained external exports and relaunch on production devices. Recheck actual screenshot capture on each supported device family.
 4. **Review material.** Regenerate the [offline reader](LAUNCH_EVIDENCE.md) and review all 427 guide and 350 template language variants. Compare each reading link and recipient in the original language. Present unverified conditions and missing evidence separately. A working link is insufficient proof of jurisdiction.
+
+#### First guide walkthroughs
+
+Start with the three information-only guides that also lack a template. All three have reading links. Check what someone can actually do after reading the instructions. A template is appropriate only where the recipient accepts that format.
+
+| Guide | What the reviewer needs to demonstrate |
+| --- | --- |
+| Tax appeal (`proc_aade_ded_appeal`) | Identify the act, date and applicable route. Distinguish the official submission service from supporting information. Show what proves receipt. |
+| e-EFKA objection (`proc_efka_tde_objection`) | Confirm which decision types the source covers. Show how to identify the competent office and what to do if the decision falls outside that scope. |
+| Building, public space and pollution reports (`proc_ydom_municipality_env`) | Check each type of incident separately. Verify local responsibility and the correct destination for the selected municipality. Split the guide if one path cannot handle these differences. |
+
+Then check the 31 information-only guides that have templates. Demonstrate where the user takes each document and how the app handles an unknown recipient. For the manual cybercrime route, confirm the official next step and evidence-preservation instructions. For all 27 relationships, test both directions where relevant and ensure an alternative is never described as a required escalation.
 
 ### 2. Qualify the assistant and the legal collection
 

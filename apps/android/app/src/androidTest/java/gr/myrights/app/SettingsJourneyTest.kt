@@ -101,6 +101,20 @@ class SettingsJourneyTest {
         }
     }
 
+    private fun openAssistant(scenario: ActivityScenario<MainActivity>) {
+        // Use the rendered control. A device-level text match can predate the
+        // final position of the home list while the page is entering.
+        val assistant = hasTextExactly("Βοηθός") or hasContentDescription("Βοηθός")
+        compose.onNodeWithTag("home-list").performScrollToNode(assistant)
+        compose.onNode(assistant).assertIsDisplayed().performClick()
+        compose.waitForIdle()
+        scenario.onActivity { assertTrue(ViewModelProvider(it)[Session::class.java].intake.chat.visible) }
+        compose.waitUntil(8000) {
+            compose.onAllNodes(hasTestTag("chat-transcript")).fetchSemanticsNodes().size == 1
+        }
+        compose.onNodeWithText("Μήνυμα").assertIsDisplayed()
+    }
+
     private fun enterSettings() {
         compose.onNodeWithText("Ρυθμίσεις").assertIsDisplayed().performClick()
         compose.waitForIdle()
@@ -1108,7 +1122,7 @@ class SettingsJourneyTest {
     }
 
     @Test fun chatConfirmsDateBeforeShowingPostalSourcesAndOpeningTheGuide() = fixture { scenario ->
-        tap("Βοηθός")
+        openAssistant(scenario)
         gr.myrights.app.ui.LocalModels.installed(app)?.let { pack ->
             compose.onNodeWithText("AI · " + pack.label.substringBefore(" ·")).performClick()
             compose.waitForIdle()
@@ -1259,9 +1273,7 @@ class SettingsJourneyTest {
         compose.waitForIdle()
         compose.onNode(hasTextExactly("Αρχική") or hasContentDescription("Αρχική")).performClick()
         compose.waitForIdle()
-        val assistant = hasTextExactly("Βοηθός") or hasContentDescription("Βοηθός")
-        compose.onNodeWithTag("home-list").performScrollToNode(assistant)
-        compose.onNode(assistant).performClick()
+        openAssistant(scenario)
         compose.onNodeWithText("Μήνυμα").performTextInput("Πού θα βρω τον ν. 2848/2000;")
         compose.onNodeWithContentDescription("Αποστολή").performClick()
         compose.waitForIdle()
