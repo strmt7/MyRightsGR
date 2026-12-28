@@ -123,7 +123,7 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
     except ImportError:
         errors.append("Missing dependency: jsonschema")
     except Exception as exc:
-        errors.append(f"Catalog schema error: {exc}")
+        return [f"Catalog schema error: {exc}"]
 
     source_ids = {s["id"] for s in catalog["sources"]}
     authority_ids = {a["id"] for a in catalog["authorities"]}
@@ -180,6 +180,22 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
         cited = set(proc.get("source_ids", []))
         if proc.get("reading_source_id") not in cited:
             errors.append(f"Procedure {pid} needs a cited reading link")
+        walk = proc.get("walkthrough")
+        if walk:
+            entries = walk["items"]
+            links = [row["link_id"] for row in entries if "link_id" in row]
+            if proc.get("reading_source_id") not in links or len(set(links)) != len(links):
+                errors.append(f"Procedure {pid} walkthrough needs the reading link and no duplicate links")
+            for row in entries:
+                if not set(row["source_ids"]) <= cited or ("link_id" in row and row["link_id"] not in row["source_ids"]):
+                    errors.append(f"Procedure {pid} needs a cited source for each step and its link")
+            for lang in ("el", "en"):
+                lines = [row[f"text_{lang}"] for row in entries]
+                if len(set(lines)) != len(lines) or any(
+                    not line.strip() or line.strip() != line or "://" in line or len(line.encode("utf-16-le")) > 1280
+                    or re.search(r"[\x00-\x1f\x7f-\x9f]", line) for line in lines
+                ):
+                    errors.append(f"Procedure {pid} needs distinct plain text instructions in {lang}")
         if not cited.intersection(statute_ids):
             errors.append(f"Procedure {pid} needs a direct legal reference")
         for lang in ("el", "en"):

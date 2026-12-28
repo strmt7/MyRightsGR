@@ -38,7 +38,8 @@ import kotlinx.coroutines.launch
 internal enum class Request { Topic, Evidence, Source, Deadline, Next, Limits, Urgent }
 
 internal fun guideReply(choice: gr.myrights.domain.ProcedureRecord, catalog: CatalogPackage, greek: Boolean, request: Request): String = when (request) {
-    Request.Next -> readingAdvice(choice, catalog, greek, timing = false)
+    Request.Next -> currentWalkthrough(choice, catalog)?.asReply(greek)
+        ?: readingAdvice(choice, catalog, greek, timing = false)
         ?: readingAdvice(choice, catalog, greek, timing = true)
         ?: if (greek) "Ελέγξτε την επίσημη πηγή πριν προχωρήσετε." else tr("Check the official source before acting.")
     Request.Deadline -> readingAdvice(choice, catalog, greek, timing = true)?.let {
@@ -510,7 +511,9 @@ internal fun ConversationPage(
                         ready && choice != null -> {
                             Text(if (greek) choice.titleEl else tr(choice.titleEn), style = fonts.titleMedium)
                             val reply = guideReply(choice, catalog, greek, chat.request)
-                            if (reply.isNotBlank()) Text(reply)
+                            val walk = if (chat.request == Request.Next) currentWalkthrough(choice, catalog) else null
+                            if (walk != null) GuideSteps(walk, catalog, greek)
+                            else if (reply.isNotBlank()) Text(reply)
                             if (matches.size > 1) Text(if (greek) "Υπάρχουν κι άλλες επιλογές στον οδηγό." else tr("You’ll find more options in the guide."))
                             if (!gr.myrights.rules.ReviewPolicy.procedure(catalog, choice)) {
                                 Text(stringResource(R.string.unreviewed), style = fonts.bodySmall, color = colors.tertiary)
@@ -533,7 +536,7 @@ internal fun ConversationPage(
                                     }, { Text(label) })
                                 }
                             }
-                            References(choice, catalog, greek)
+                            References(choice, catalog, greek, walk)
                         }
                         ready -> {
                             // Free text stays out of confirmed facts. Offer the same explicit

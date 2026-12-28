@@ -1,12 +1,23 @@
 # Review of the offline guides
 
-27 December 2026 · Catalogue 2026.12.27.6 · Engineering and editorial review. Independent legal and language decisions remain open.
+28 December 2026 · Catalogue 2026.12.28.1 · Engineering and editorial review. Independent legal and language decisions remain open.
 
 ## What readers can do
 
 In the directory, open Sources. The guide view lists all 61 procedures without asking for case details. The time limit view lists 24 procedures with timing notes, including repeat guidance for later steps in the same dispute. Search accepts a subject, guide title or law number. These notes describe who must act, the relevant event and exceptions. They cannot establish an individual date. A missing note does not mean there is no deadline.
 
 For each guide, compare its title, initial action, exceptions, evidence, next step or time limit, precise reading link and any template. Open the source in its own browser before acting. A source may be an explanatory document. The filing method, recipient, form, authentication and evidence must be verified separately. A guide remaining readable after expiry does not authorise a deadline or a submission. The app suppresses additional timing advice and follow-up instructions when the underlying review date passes.
+
+### Following a guide
+
+The first four expanded guides contain 18 instructions. The tax and e-EFKA guides show the order of the steps. The neighbourhood and online crime guides show alternatives. Open the guide from the topic list, a matching result, a saved case for this catalogue or the assistant’s next-step control. Check that the service button sits under its instruction and that the full references are still available. A button opens only a fixed reading address. No answer or attachment goes with it.
+
+* For [tax appeals](https://www.aade.gr/endikofaneis-prosfyges), compare [A.1165/2022](https://www.aade.gr/egkyklioi-kai-apofaseis/1165-22-11-2022) with the current Code and check the document certification requirements and filing receipt.
+* For [e-EFKA administrative appeals](https://mitos.gov.gr/index.php/ΔΔ:Άσκηση_ενδικοφανούς_προσφυγής_κατά_Διοικητικής_Πράξης_του_e-ΕΦΚΑ), distinguish the issuing office from the local office lookup. Check the separate pension and lump-sum procedure and the decision itself. No form or time limit applies to every type of decision.
+* For local problems, match building work, café seating, beach access, [regional environmental reporting](https://www.gov.gr/el/services/1000817/anaphora-kataggelia-gia-themata-periballontos-kai-klimatikes-allages) and [quiet hours](https://www.astynomia.gr/odigos-tou-politi/chrisimes-symvoules/diafores/poies-einai-oi-ores-koinis-isychias/) to their own sources. Check [Law 5305/2026, Article 19](https://api.et.gr/apiLAW/1/2026/5305/pdf#page=12) for the change to MyStreet.
+* For [online crime](https://cybercrimeunit.gov.gr/instructions/), check the three named reporting services, steps for immediate financial loss and any separate requirement to attend or file a complaint.
+
+The review digest covers the order, alternatives, per-step citations, link destinations and each translation. The builder checks unique steps and links and requires each link to have a citation in its own step. The Android importer checks the same relationships. Old packages without expanded steps use the concise follow-up. Stale instructions stay hidden. Run `SettingsJourneyTest#everyWalkthroughHasReadableStepsAndNamedLinksInAllLanguages` with `disposableVault=true` to test layout at double font scale and 244 dp of content width.
 
 ## Private law index
 
@@ -33,7 +44,7 @@ The [official API](https://search.et.gr/el/ypiresia-api-fek/) documents access t
 
 ## Coverage checks
 
-The catalogue contains 89 sources. Each guide must have a reading link, a cited legal text, an evidence list and a next step distinct from the opening summary. The build checks these requirements in Greek and English. The language tests check coverage of the additional five languages. A statute link may open the original publication. A reader still needs the version in force on the relevant date. In particular, the e-EFKA pension and lump-sum appeal procedure cannot establish the route for every other insurance decision.
+The catalogue contains 102 sources. Each guide must have a reading link, a cited legal text, an evidence list and a next step distinct from the opening summary. The build checks these requirements in Greek and English. The language tests check coverage of the additional five languages. A statute link may open the original publication. A reader still needs the version in force on the relevant date. In particular, the e-EFKA pension and lump-sum appeal procedure cannot establish the route for every other insurance decision.
 
 The 27 December development check obtained HTTP 200 responses for 110 distinct HTTPS addresses across sources, authority pages and handoff links, counting page fragments once. It also checked the stored digests against 19 distinct Government Gazette PDFs. An HTTP response does not establish that a specific form is available, a PDF reader honors a page fragment, a site accepts a request or a legal interpretation is correct.
 

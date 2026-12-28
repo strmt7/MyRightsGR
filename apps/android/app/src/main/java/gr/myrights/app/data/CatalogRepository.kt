@@ -78,6 +78,7 @@ internal object CatalogVerifier {
             catalog.authorityById(p.authorityId) != null && p.sourceIds.isNotEmpty() &&
                 p.sourceIds.all { catalog.sourceById(it) != null } &&
                 p.readingSourceId in p.sourceIds &&
+                p.walkthrough?.isBoundTo(p.sourceIds, p.readingSourceId) != false &&
                 (p.nextStepEl.isNullOrBlank() == p.nextStepEn.isNullOrBlank()) &&
                 (!p.nextStepEn.isNullOrBlank() || p.deadlineRule != null) &&
                 (p.deadlineRule?.let { it.sourceIds.isNotEmpty() && p.sourceIds.containsAll(it.sourceIds) } ?: true) &&

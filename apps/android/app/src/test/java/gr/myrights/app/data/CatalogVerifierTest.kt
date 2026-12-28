@@ -67,6 +67,13 @@ class CatalogVerifierTest {
             })
             assertTrue(p.id, !p.nextStepEl.isNullOrBlank() && p.nextStepEl != p.summaryEl)
             assertTrue(p.id, !p.nextStepEn.isNullOrBlank() && p.nextStepEn != p.summaryEn)
+            p.walkthrough?.let { walk ->
+                assertTrue(p.id, walk.isBoundTo(p.sourceIds, p.readingSourceId))
+                walk.items.mapNotNull { it.linkId }.forEach { id ->
+                    val source = requireNotNull(catalog.sourceById(id))
+                    assertNotNull(id, CatalogVerifier.readingLink(source, catalog))
+                }
+            }
             p.templateId?.let { assertTrue(p.id, p.sourceIds.containsAll(requireNotNull(catalog.templateById(it)).sourceIds)) }
             p.deadlineRule?.let { assertTrue(p.id, it.sourceIds.isNotEmpty() && p.sourceIds.containsAll(it.sourceIds)) }
             if (catalog.status.name == "draft") {
@@ -74,6 +81,21 @@ class CatalogVerifierTest {
                 assertFalse(p.id, ReviewPolicy.handoff(catalog, p, now))
             }
         }
+    }
+
+    @Test fun anInstructionCannotBorrowAnotherStepsSourceOrSmuggleAnUnlistedLink() {
+        val p = requireNotNull(catalog.procedureById("proc_ydom_municipality_env"))
+        val walk = requireNotNull(p.walkthrough)
+        assertTrue(walk.alternatives)
+        val head = walk.items.first()
+        for (changed in listOf(head.copy(sourceIds = emptyList()), head.copy(sourceIds = listOf("unlisted")),
+            head.copy(linkId = "unlisted"), head.copy(textEl = " "), head.copy(textEn = "https://example.org"),
+            head.copy(textEl = walk.items.last().textEl), head.copy(linkId = null))) {
+            assertFalse(walk.copy(items = listOf(changed) + walk.items.drop(1)).isBoundTo(p.sourceIds, p.readingSourceId))
+        }
+        assertFalse(walk.copy(items = listOf(head)).isBoundTo(p.sourceIds, p.readingSourceId))
+        assertTrue(walk.items.mapNotNull { it.linkId }.containsAll(listOf(
+            "src_regional_environment", "src_police_quiet_hours", requireNotNull(p.readingSourceId))))
     }
 
     @Test fun appealInformationNeverUsesAGenericLetterOrASingleFixedInterval() {
@@ -91,14 +113,27 @@ class CatalogVerifierTest {
         val fresh = catalog.copy(procedures = listOf(p), createdAt = now.minusSeconds(30).toString(),
             expiresAt = now.plusSeconds(600).toString(),
             sources = catalog.sources.map { it.copy(nextReview = "2099-01-01", effectiveFrom = null) })
-        assertEquals(p.nextStepEl, guideReply(p, fresh, true, Request.Next))
-        assertEquals(p.nextStepEn, guideReply(p, fresh, false, Request.Next))
+        val walk = requireNotNull(p.walkthrough)
+        val el = guideReply(p, fresh, true, Request.Next)
+        val en = guideReply(p, fresh, false, Request.Next)
+        walk.items.forEachIndexed { index, item ->
+            assertTrue(el.contains("${index + 1}. ${item.textEl}"))
+            assertTrue(en.contains("${index + 1}. ${item.textEn}"))
+        }
+        val legacy = p.copy(walkthrough = null)
+        val older = fresh.copy(procedures = listOf(legacy))
+        assertEquals(p.nextStepEl, guideReply(legacy, older, true, Request.Next))
+        assertEquals(p.nextStepEn, guideReply(legacy, older, false, Request.Next))
         assertNotEquals(p.summaryEl, guideReply(p, fresh, true, Request.Next))
         assertTrue(guideReply(p, fresh, true, Request.Deadline).contains("31 Αυγούστου"))
         val expired = fresh.copy(expiresAt = now.minusSeconds(1).toString())
         assertFalse(guideReply(p, expired, true, Request.Deadline).contains("31 Αυγούστου"))
         val overdue = fresh.copy(sources = fresh.sources.map { it.copy(nextReview = "2001-01-01") })
         assertFalse(guideReply(p, overdue, false, Request.Deadline).contains("60 days"))
+        for (blocked in listOf(expired, overdue)) {
+            assertFalse(guideReply(p, blocked, true, Request.Next).contains(walk.items.first().textEl))
+            assertFalse(guideReply(p, blocked, false, Request.Next).contains(walk.items.last().textEn))
+        }
     }
 
     @Test fun onlyUnchangedPackagedReferencesOpen() {

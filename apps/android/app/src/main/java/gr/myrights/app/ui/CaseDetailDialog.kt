@@ -293,8 +293,9 @@ internal fun CaseDetailDialog(
                     }
                     Disclosure(sources) {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            GuideAdvice(procedure, catalog, isGreek)
-                            References(procedure, catalog, isGreek)
+                            val walk = currentWalkthrough(procedure, catalog)
+                            GuideAdvice(procedure, catalog, isGreek, walk)
+                            References(procedure, catalog, isGreek, walk)
                         }
                     }
                 }

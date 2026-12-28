@@ -69,6 +69,37 @@ data class ChannelCapability(
     @SerialName("verified_at") val verifiedAt: String
 )
 
+/** Instructions in reading order. Alternatives describe different situations, never a sequence. */
+@Serializable
+data class Walkthrough(
+    val alternatives: Boolean,
+    val items: List<GuideStep>
+) {
+    fun isBoundTo(citations: List<String>, readingSource: String?): Boolean {
+        if (items.size !in 2..12 || readingSource == null) return false
+        val links = items.mapNotNull { it.linkId }
+        return readingSource in links && links.distinct().size == links.size &&
+            items.map { it.textEl }.distinct().size == items.size &&
+            items.map { it.textEn }.distinct().size == items.size &&
+            items.all { step ->
+                step.sourceIds.isNotEmpty() && step.sourceIds.distinct().size == step.sourceIds.size &&
+                    citations.containsAll(step.sourceIds) && (step.linkId == null || step.linkId in step.sourceIds) &&
+                    listOf(step.textEl, step.textEn).all { line ->
+                        line.isNotBlank() && line == line.trim() && line.length <= 640 &&
+                            line.none { it.isISOControl() } && "://" !in line
+                    }
+            }
+    }
+}
+
+@Serializable
+data class GuideStep(
+    @SerialName("text_el") val textEl: String,
+    @SerialName("text_en") val textEn: String,
+    @SerialName("source_ids") val sourceIds: List<String>,
+    @SerialName("link_id") val linkId: String? = null
+)
+
 @Serializable
 data class ProcedureRecord(
     val id: String,
@@ -99,7 +130,8 @@ data class ProcedureRecord(
     @SerialName("next_review") val nextReview: String? = null,
     @SerialName("reading_source_id") val readingSourceId: String? = null,
     @SerialName("next_step_el") val nextStepEl: String? = null,
-    @SerialName("next_step_en") val nextStepEn: String? = null
+    @SerialName("next_step_en") val nextStepEn: String? = null,
+    val walkthrough: Walkthrough? = null
 )
 
 @Serializable

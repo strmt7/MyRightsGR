@@ -182,8 +182,9 @@ private fun GuideExcerpt(p: ProcedureRecord, catalog: CatalogPackage, greek: Boo
                 Text(if (greek) "Έγγραφα και αποδεικτικά στοιχεία" else tr("What to gather"), style = fonts.titleSmall)
                 evidence.forEach { Text("• $it", style = fonts.bodyMedium) }
             }
-            GuideAdvice(p, catalog, greek)
-            References(p, catalog, greek)
+            val walk = currentWalkthrough(p, catalog)
+            GuideAdvice(p, catalog, greek, walk)
+            References(p, catalog, greek, walk)
         }
     }
 }

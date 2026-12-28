@@ -95,6 +95,14 @@ def render(revision):
                     out.append("<p>Υπόδειγμα · " + link(item["template_id"]) + "</p>")
                 for field in ("warnings_el", "exclusions_el", "evidence_checklist_el"):
                     out.extend(f'<p>• {escape(text)}</p>' for text in item.get(field, []))
+                walk = item.get("walkthrough")
+                if walk:
+                    out.append("<strong>" + ("Ανά περίπτωση" if walk["alternatives"] else "Βήματα") + "</strong>")
+                    for pos, entry in enumerate(walk["items"], 1):
+                        prefix = "•" if walk["alternatives"] else f"{pos}."
+                        out.append(f'<p>{prefix} {escape(entry["text_el"])}</p>' + links(entry["source_ids"]))
+                        if "link_id" in entry:
+                            out.append("<small>Σύνδεσμος στο βήμα · " + link(entry["link_id"]) + "</small>")
                 deadline = item.get("deadline_rule")
                 if deadline:
                     status = "Δηλωμένη ως ελεγμένη" if deadline["is_verified"] else "Χωρίς επιβεβαίωση"

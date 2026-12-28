@@ -49,6 +49,28 @@ class ReviewInputTest(unittest.TestCase):
         digest = review_digest(data, self.packs if packs is None else packs)
         return release_input(data, self.record if record is None else record, digest, self.now.date(), self.now)
 
+    def test_walkthrough_binds_each_translation_and_destination(self):
+        step = dict(source_ids=["s"], text_el="Ελέγξτε την πράξη.", text_en="Check the decision.", link_id="s")
+        walk = dict(alternatives=False, items=[step, dict(source_ids=["s"], text_el="Κρατήστε αντίγραφο.",
+                                                         text_en="Keep a copy.")])
+        self.cat["procedures"][0]["walkthrough"] = walk
+        self.assertEqual([], builder.validate_catalog(self.cat))
+        with self.assertRaises(ValueError):
+            review_digest(self.cat, self.packs)
+        for code, pack in self.packs.items():
+            pack[step["text_en"]] = code + " text"
+        before = review_digest(self.cat, self.packs)
+        self.packs["tr"][step["text_en"]] += " change"
+        self.assertNotEqual(before, review_digest(self.cat, self.packs))
+        for change in (dict(source_ids=[]), dict(source_ids=["x"]), dict(link_id="x"),
+                       dict(text_en="Keep a copy."), dict(text_el="  "), dict(text_en="Unsafe https://example.org"),
+                       dict(text_el="Αλλαγή\nγραμμής"), dict(url="https://example.org")):
+            candidate = deepcopy(self.cat)
+            candidate["procedures"][0]["walkthrough"]["items"][0].update(change)
+            self.assertTrue(builder.validate_catalog(candidate), change)
+        walk["items"][1]["link_id"] = "s"
+        self.assertTrue(builder.validate_catalog(self.cat))
+
     def test_digest_binds_channels_graph_legal_fields_and_translations(self):
         candidate = self.submit()
         self.assertEqual(self.cat["status"], "draft")

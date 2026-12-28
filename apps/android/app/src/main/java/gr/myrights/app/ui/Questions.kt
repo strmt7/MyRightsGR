@@ -388,7 +388,6 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                             if (greek) "Αρχική επικοινωνία" else tr("Your original complaint"),
                             if (greek) "Έχετε ήδη στείλει γραπτό παράπονο. Κρατήστε ένα αντίγραφο και την απάντηση που τυχόν λάβατε."
                             else tr("You’ve already written to the company. Keep a copy of your complaint and any reply."))
-                        GuideAdvice(p, catalog, greek)
                         References(p, catalog, greek)
                         return@Panel
                     } else if (p.id in followUps) {
@@ -407,7 +406,8 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                     if (p.reviewStatus != "reviewed" && catalog.status != CatalogStatus.draft) Text(if (greek) "Σε αναμονή νομικού ελέγχου" else tr("Awaiting legal review"),
                         color = colors.tertiary, style = fonts.labelMedium)
                     match.warnings.filterNot { it == result.freshnessWarning }.forEach { Notice(if (greek) it else tr(it)) }
-                    GuideAdvice(p, catalog, greek)
+                    val walk = currentWalkthrough(p, catalog)
+                    GuideAdvice(p, catalog, greek, walk)
                     val expandedLabel = if (greek) "Αναπτυγμένο" else tr("Expanded")
                     val collapsedLabel = if (greek) "Συμπτυγμένο" else tr("Collapsed")
                     TextButton({ more = !more }, modifier = Modifier.semantics {
@@ -416,13 +416,13 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                         Text(if (greek) "Προϋποθέσεις, έγγραφα και πηγές" else tr("Requirements, documents and sources"), Modifier.weight(1f))
                         DisclosureArrow(more)
                     }
-                    if (!more) ReadingLinks(p, catalog, greek)
+                    if (!more) ReadingLinks(p, catalog, greek, walk)
                     Disclosure(more) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (!information) (if (greek) p.exclusionsEl else p.exclusionsEn.map { tr(it) }).forEach { Text(it, style = fonts.bodyMedium) }
                             Text(if (greek) "Έγγραφα και αποδεικτικά στοιχεία" else tr("What to gather"), style = fonts.titleSmall)
                             (if (greek) p.evidenceChecklistEl else p.evidenceChecklistEn.map { tr(it) }).forEach { Text("• $it", style = fonts.bodyMedium) }
-                            References(p, catalog, greek)
+                            References(p, catalog, greek, walk)
                         }
                     }
                     Primary(if (greek) "Αποθήκευση υπόθεσης" else tr("Save case")) { create(match, state.query, facts) }

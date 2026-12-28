@@ -53,8 +53,9 @@ internal class LibraryIndex(catalog: CatalogPackage) {
             rule?.noteEl, rule?.noteEn, rule?.noteEn?.let { tr(it) },
             authority?.nameEl, authority?.nameEn, authority?.nameEn?.let { tr(it) }, p.id
         )
-        val el = p.evidenceChecklistEl + p.warningsEl + p.exclusionsEl
-        val en = p.evidenceChecklistEn + p.warningsEn + p.exclusionsEn
+        val steps = p.walkthrough?.items.orEmpty()
+        val el = p.evidenceChecklistEl + p.warningsEl + p.exclusionsEl + steps.map { it.textEl }
+        val en = p.evidenceChecklistEn + p.warningsEn + p.exclusionsEn + steps.map { it.textEn }
         val refs = p.sourceIds.flatMap { references[it].orEmpty() }
         LibraryEntry(p.keywords + titles + el + en + en.map { tr(it) }, refs)
     }

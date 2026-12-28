@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "catalog_version": "2026.12.27.6",
-  "created_at": "2026-12-27T00:00:00Z",
-  "expires_at": "2027-03-27T00:00:00Z",
+  "catalog_version": "2026.12.28.1",
+  "created_at": "2026-12-28T00:00:00Z",
+  "expires_at": "2027-03-28T00:00:00Z",
   "status": "draft",
   "sources": [
     {
@@ -1339,6 +1339,201 @@
       "review_status": "draft_needs_legal_review",
       "content_hash": "ref_only_efka_pension",
       "legal_reference_en": "The registry describes decisions about main or supplementary pensions and lump sums. For other decisions, check the instructions in your notice."
+    },
+    {
+      "id": "src_aade_digital_appeal",
+      "title_el": "ΑΑΔΕ · Απόφαση Α.1165/2022",
+      "title_en": "AADE · Decision A.1165/2022",
+      "url": "https://www.aade.gr/egkyklioi-kai-apofaseis/1165-22-11-2022",
+      "legal_reference": "Ψηφιακή υποβολή προσφυγής στη ΔΕΔ, δικαιολογητικά και αποδεικτικό υποβολής.",
+      "retrieved_at": "2026-12-28",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_aade_digital_appeal",
+      "legal_reference_en": "How to file an appeal with the Dispute Resolution Directorate online, attach documents and obtain a receipt."
+    },
+    {
+      "id": "src_regional_environment",
+      "title_el": "gov.gr · Αναφορά περιβαλλοντικού προβλήματος",
+      "title_en": "gov.gr · Report an environmental problem",
+      "url": "https://www.gov.gr/el/services/1000817/anaphora-kataggelia-gia-themata-periballontos-kai-klimatikes-allages",
+      "legal_reference": "Δείτε ποιες Περιφέρειες δέχονται ηλεκτρονικές αναφορές και πού θα βρείτε την απάντηση.",
+      "retrieved_at": "2026-12-28",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_regional_environment",
+      "legal_reference_en": "Check which regions accept reports online and where to find the reply."
+    },
+    {
+      "id": "src_gr_mystreet",
+      "title_el": "Ν. 5305/2026 · Άρθρο 19",
+      "title_en": "Greek Law 5305/2026 · Article 19",
+      "url": "https://api.et.gr/apiLAW/1/2026/5305/pdf#page=12",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-28",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:ec503366413c1ff473722aa7379f8f9a4b0e95f66e080c3053ef561b78170365",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_mycoast",
+      "title_el": "Ν. 5092/2024 · Άρθρο 16",
+      "title_en": "Greek Law 5092/2024 · Article 16",
+      "url": "https://api.et.gr/apiLAW/1/2024/5092/pdf#page=11",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-28",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:0904a2594d8c74bda84e2d25a93bbba0cdff359bfeeac4bbeb923d43a75027fe",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gr_environment_inspections",
+      "title_el": "Ν. 4014/2011 · Άρθρο 20",
+      "title_en": "Greek Law 4014/2011 · Article 20",
+      "url": "https://api.et.gr/apiLAW/1/2011/4014/pdf#page=13",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-28",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:ef28bc18bfea2e2406c1c48ae2b0759cb5d304cc71c3806ed0709bf7f89a7f22",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_gov_document_certification",
+      "title_el": "gov.gr · Ψηφιακή βεβαίωση εγγράφου",
+      "title_en": "gov.gr · Certify a document online",
+      "url": "https://www.gov.gr/el/services/1001729/psephiake-bebaiose-eggraphou",
+      "legal_reference": "Ποια στοιχεία θα χρειαστείτε για να εκδώσετε τη βεβαίωση και πώς θα αποθηκεύσετε το έγγραφο.",
+      "retrieved_at": "2026-12-28",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_gov_document_certification",
+      "legal_reference_en": "What you need to certify a document and how to save the certified copy."
+    },
+    {
+      "id": "src_efka_administrative_appeal",
+      "title_el": "e-ΕΦΚΑ · Προσφυγή κατά διοικητικής πράξης",
+      "title_en": "e-EFKA · Appeals against administrative decisions",
+      "url": "https://mitos.gov.gr/index.php/%CE%94%CE%94%3A%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7_%CE%B5%CE%BD%CE%B4%CE%B9%CE%BA%CE%BF%CF%86%CE%B1%CE%BD%CE%BF%CF%8D%CF%82_%CF%80%CF%81%CE%BF%CF%83%CF%86%CF%85%CE%B3%CE%AE%CF%82_%CE%BA%CE%B1%CF%84%CE%AC_%CE%94%CE%B9%CE%BF%CE%B9%CE%BA%CE%B7%CF%84%CE%B9%CE%BA%CE%AE%CF%82_%CE%A0%CF%81%CE%AC%CE%BE%CE%B7%CF%82_%CF%84%CE%BF%CF%85_e-%CE%95%CE%A6%CE%9A%CE%91",
+      "legal_reference": "Στον Μίτο θα βρείτε ποιες πράξεις αφορά η διαδικασία, πού κατατίθεται η προσφυγή και πώς σας καλεί η επιτροπή.",
+      "retrieved_at": "2026-12-28",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_efka_administrative_appeal",
+      "legal_reference_en": "The Mitos register lists the decisions covered, where to file and how the committee invites you to the hearing."
+    },
+    {
+      "id": "src_police_quiet_hours",
+      "title_el": "ΕΛ.ΑΣ. · Ώρες κοινής ησυχίας",
+      "title_en": "Hellenic Police · Quiet hours",
+      "url": "https://www.astynomia.gr/odigos-tou-politi/chrisimes-symvoules/diafores/poies-einai-oi-ores-koinis-isychias/",
+      "legal_reference": "Αστυνομική Διάταξη 3/1996 · Θερινό και χειμερινό ωράριο.",
+      "retrieved_at": "2026-12-28",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_police_quiet_hours",
+      "legal_reference_en": "Police Regulation 3/1996 · Summer and winter hours."
+    },
+    {
+      "id": "src_police_direct",
+      "title_el": "ΕΛ.ΑΣ. · Άμεση επικοινωνία",
+      "title_en": "Hellenic Police · Contact numbers",
+      "url": "https://www.astynomia.gr/amesi-epikoinonia/",
+      "legal_reference": "Ποιον αριθμό να καλέσετε ανάλογα με το περιστατικό.",
+      "retrieved_at": "2026-12-28",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_police_direct",
+      "legal_reference_en": "Which police number to call for the situation you’re facing."
+    },
+    {
+      "id": "src_gov_computer_fraud",
+      "title_el": "gov.gr · Απάτη με υπολογιστή",
+      "title_en": "gov.gr · Computer fraud",
+      "url": "https://www.gov.gr/el/services/1001935/kataggelia-gia-periptoseis-apates-me-upologiste",
+      "legal_reference": "Επώνυμη αναφορά στη Διεύθυνση Δίωξης Κυβερνοεγκλήματος. Ελέγξτε αν χρειάζεται να προσέλθετε αυτοπροσώπως ή να υποβάλετε έγκληση.",
+      "retrieved_at": "2026-12-28",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_gov_computer_fraud",
+      "legal_reference_en": "This report identifies you to the Cybercrime Directorate. Check whether you must also attend in person or lodge a formal criminal complaint."
+    },
+    {
+      "id": "src_gov_computer_access",
+      "title_el": "gov.gr · Παράνομη πρόσβαση σε υπολογιστή",
+      "title_en": "gov.gr · Unauthorised computer access",
+      "url": "https://www.gov.gr/el/services/1001910/kataggelia-gia-paranome-prosbase-se-elektroniko-upologiste",
+      "legal_reference": "Επώνυμη αναφορά στη Διεύθυνση Δίωξης Κυβερνοεγκλήματος. Ελέγξτε αν χρειάζεται να προσέλθετε αυτοπροσώπως ή να υποβάλετε έγκληση.",
+      "retrieved_at": "2026-12-28",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_gov_computer_access",
+      "legal_reference_en": "This report identifies you to the Cybercrime Directorate. Check whether you must also attend in person or lodge a formal criminal complaint."
+    },
+    {
+      "id": "src_gov_digital_currency",
+      "title_el": "gov.gr · Οικονομικό έγκλημα με ψηφιακά νομίσματα",
+      "title_en": "gov.gr · Financial crime involving digital currency",
+      "url": "https://www.gov.gr/el/services/1001886/kataggelia-gia-oikonomika-kubernoegklemata-opou-emplekontai-elektronika-psephiaka-nomismata",
+      "legal_reference": "Επώνυμη αναφορά στη Διεύθυνση Δίωξης Κυβερνοεγκλήματος. Ελέγξτε αν χρειάζεται να προσέλθετε αυτοπροσώπως ή να υποβάλετε έγκληση.",
+      "retrieved_at": "2026-12-28",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_gov_digital_currency",
+      "legal_reference_en": "This report identifies you to the Cybercrime Directorate. Check whether you must also attend in person or lodge a formal criminal complaint."
+    },
+    {
+      "id": "src_cybercrime_contact",
+      "title_el": "Δίωξη Κυβερνοεγκλήματος · Επικοινωνία",
+      "title_en": "Cybercrime Directorate · Contact details",
+      "url": "https://cybercrimeunit.gov.gr/contact/",
+      "legal_reference": "Τηλεφωνική γραμμή 11188 και στοιχεία επικοινωνίας των υπηρεσιών.",
+      "retrieved_at": "2026-12-28",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_cybercrime_contact",
+      "legal_reference_en": "The 11188 helpline and contact details for local offices."
     }
   ],
   "authorities": [
@@ -4627,15 +4822,58 @@
       "template_id": null,
       "source_ids": [
         "src_aade_ded",
-        "src_law_5104_2024"
+        "src_law_5104_2024",
+        "src_aade_digital_appeal",
+        "src_gov_document_certification"
       ],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
       "next_step_el": "Για κάθε λόγο προσφυγής σημειώστε ποιο έγγραφο τον στηρίζει. Ελέγξτε πώς θα καταθέσετε την προσφυγή στην υπηρεσία που εξέδωσε ή παρέλειψε να εκδώσει την πράξη και φυλάξτε το αποδεικτικό υποβολής.",
       "next_step_en": "Match each ground of appeal to its supporting document. Check how to file with the office that issued or failed to issue the decision. Keep the filing receipt.",
-      "reading_source_id": "src_aade_ded"
+      "reading_source_id": "src_aade_ded",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Γράψτε ποια πράξη ή παράλειψη αμφισβητείτε και γιατί. Δίπλα σε κάθε λόγο προσφυγής σημειώστε το δικαιολογητικό που τον στηρίζει.",
+            "text_en": "Identify the decision or failure to act that you’re challenging. Explain each objection and point to the document that supports it.",
+            "source_ids": [
+              "src_aade_digital_appeal",
+              "src_law_5104_2024"
+            ],
+            "link_id": "src_aade_digital_appeal"
+          },
+          {
+            "text_el": "Πριν ανεβάσετε την προσφυγή, ελέγξτε για ποια έγγραφα η ΑΑΔΕ ζητά ψηφιακή βεβαίωση. Για όσα τη χρειάζονται, αποθηκεύστε το αρχείο που εκδίδει το gov.gr.",
+            "text_en": "Before uploading your appeal, check which documents AADE requires you to certify online. For each one, save the certified file issued by gov.gr.",
+            "source_ids": [
+              "src_gov_document_certification",
+              "src_aade_digital_appeal"
+            ],
+            "link_id": "src_gov_document_certification"
+          },
+          {
+            "text_el": "Στη σελίδα της ΑΑΔΕ επιλέξτε «Είσοδος στην εφαρμογή». Ελέγξτε την αρμόδια υπηρεσία και τα στοιχεία της πράξης. Επισυνάψτε την προσφυγή και τα δικαιολογητικά της.",
+            "text_en": "On the AADE page, select “Είσοδος στην εφαρμογή” to sign in. Check the tax office and decision details. Attach the appeal and supporting documents.",
+            "source_ids": [
+              "src_aade_ded",
+              "src_aade_digital_appeal",
+              "src_law_5104_2024"
+            ],
+            "link_id": "src_aade_ded"
+          },
+          {
+            "text_el": "Μετά την υποβολή, αποθηκεύστε το αποδεικτικό με τον αριθμό πρωτοκόλλου και την ημερομηνία. Από την ίδια εφαρμογή μπορείτε να παρακολουθείτε την πορεία της προσφυγής.",
+            "text_en": "Once you’ve filed, save the receipt showing the registration number and date. You can track your appeal in the same service.",
+            "source_ids": [
+              "src_aade_digital_appeal",
+              "src_aade_ded"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "proc_efka_tde_objection",
@@ -4705,7 +4943,8 @@
         "note_el": "Δείτε στην απόφαση του e-ΕΦΚΑ μέχρι πότε μπορείτε να κάνετε ένσταση. Αν δεν είναι σαφές, ρωτήστε αμέσως την υπηρεσία που την εξέδωσε.",
         "note_en": "Check the e-EFKA decision for the deadline to object. If it’s unclear, contact the office that issued it straight away.",
         "source_ids": [
-          "src_efka_tde"
+          "src_efka_administrative_appeal",
+          "src_efka_pension"
         ]
       },
       "channel": {
@@ -4723,15 +4962,55 @@
       "source_ids": [
         "src_efka_tde",
         "src_gr_efka",
-        "src_efka_pension"
+        "src_efka_pension",
+        "src_efka_administrative_appeal"
       ],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "next_step_el": "Ζητήστε το έντυπο που αντιστοιχεί στη συγκεκριμένη απόφαση. Μετά την κατάθεση, κρατήστε αντίγραφο με ημερομηνία και αριθμό πρωτοκόλλου.",
-      "next_step_en": "Ask for the form that applies to your decision. After filing, keep a dated copy with the registration number.",
-      "reading_source_id": "src_efka_pension"
+      "next_step_el": "Σημειώστε τον αριθμό της απόφασης, τι θέλετε να αλλάξει και γιατί. Ζητήστε αριθμό πρωτοκόλλου όταν καταθέσετε την ένσταση.",
+      "next_step_en": "Note the decision number, what you want changed and why. Ask for a registration number when you file your objection.",
+      "reading_source_id": "src_efka_administrative_appeal",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Για κύρια ή επικουρική σύνταξη ή εφάπαξ, δείτε την ειδική διαδικασία στον Μίτο. Σημειώστε ποιο σημείο της απόφασης αμφισβητείτε και συγκεντρώστε τα σχετικά αποδεικτικά.",
+            "text_en": "For a main pension, supplementary pension or lump sum, check the specific Mitos entry. Identify the part of the decision you dispute and gather evidence for it.",
+            "source_ids": [
+              "src_efka_pension",
+              "src_efka_administrative_appeal"
+            ],
+            "link_id": "src_efka_pension"
+          },
+          {
+            "text_el": "Αν αναζητάτε την τοπική διεύθυνση, κάντε αναζήτηση με τον ταχυδρομικό κώδικα. Ελέγξτε χωριστά ποια υπηρεσία εξέδωσε την απόφαση. Μπορεί να είναι διαφορετική.",
+            "text_en": "Use your postcode to find your local office. Check the decision separately to see which office issued it. The two may be different.",
+            "source_ids": [
+              "src_efka_tde",
+              "src_efka_administrative_appeal"
+            ],
+            "link_id": "src_efka_tde"
+          },
+          {
+            "text_el": "Αν η πράξη υπάγεται στη διαδικασία προσφυγής που περιγράφει ο Μίτος, απευθυνθείτε στο πρωτόκολλο της υπηρεσίας που την εξέδωσε. Ελέγξτε αν θα καταθέσετε την προσφυγή από κοντά ή ταχυδρομικά.",
+            "text_en": "If the Mitos appeal procedure covers your decision, contact the registry of the office that issued it. Check how to file in person or by post.",
+            "source_ids": [
+              "src_efka_administrative_appeal",
+              "src_gr_efka"
+            ],
+            "link_id": "src_efka_administrative_appeal"
+          },
+          {
+            "text_el": "Κρατήστε αντίγραφο με την ημερομηνία και τον αριθμό πρωτοκόλλου. Αν λάβετε πρόσκληση από την επιτροπή, ελέγξτε πότε και πού θα συζητηθεί η προσφυγή σας.",
+            "text_en": "Keep a copy with the date and registration number. If the committee sends you an invitation, check when and where it will hear your appeal.",
+            "source_ids": [
+              "src_efka_administrative_appeal"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "proc_efet_food_safety",
@@ -4890,15 +5169,71 @@
         "src_construction_reports",
         "src_mystreet",
         "src_mycoast",
-        "src_gr_construction"
+        "src_gr_construction",
+        "src_gr_mystreet",
+        "src_gr_mycoast",
+        "src_regional_environment",
+        "src_gr_environment_inspections",
+        "src_police_quiet_hours",
+        "src_police_direct"
       ],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
       "next_step_el": "Για αυθαίρετο δείτε τη διαδικασία στο Μίτος. Για τραπεζοκαθίσματα δείτε το MyStreet και για παραλία το MyCoast. Για άλλο θέμα ρωτήστε τον δήμο ποια υπηρεσία καλύπτει το συγκεκριμένο σημείο.",
       "next_step_en": "For building work, see Mitos. For outdoor tables and chairs use MyStreet, and for beach access see MyCoast. For other issues, ask the municipality which office covers the location.",
-      "reading_source_id": "src_construction_reports"
+      "reading_source_id": "src_construction_reports",
+      "walkthrough": {
+        "alternatives": true,
+        "items": [
+          {
+            "text_el": "Αυθαίρετη κατασκευή. Περιγράψτε γραπτώς τις εργασίες και το ακριβές σημείο. Στον Μίτο ελέγξτε πού θα καταθέσετε την καταγγελία, από κοντά ή ταχυδρομικά.",
+            "text_en": "Unauthorised building work. Describe the work and its exact location in writing. Check Mitos for the office where you can file your report in person or by post.",
+            "source_ids": [
+              "src_construction_reports",
+              "src_gr_construction"
+            ],
+            "link_id": "src_construction_reports"
+          },
+          {
+            "text_el": "Τραπεζοκαθίσματα σε πεζοδρόμιο ή πλατεία. Στο MyStreet βρείτε το σημείο στον χάρτη, συγκρίνετε τον χώρο που καταλαμβάνει το κατάστημα με τα όρια της άδειας και επιλέξτε το είδος της παράβασης.",
+            "text_en": "Café or restaurant seating on a pavement or square. Find the spot on the MyStreet map, compare the area in use with the permit boundaries and select the type of infringement.",
+            "source_ids": [
+              "src_mystreet",
+              "src_gr_mystreet"
+            ],
+            "link_id": "src_mystreet"
+          },
+          {
+            "text_el": "Παραλία. Στο MyCoast εντοπίστε την παραχώρηση στον χάρτη. Αν π.χ. οι ξαπλώστρες κλείνουν τη διέλευση, επιλέξτε την αντίστοιχη παράβαση και περιγράψτε πού εμποδίζεται η πρόσβαση.",
+            "text_en": "Beach access. Find the concession on the MyCoast map. If sunbeds are blocking a path, for example, choose the relevant issue and describe where access is blocked.",
+            "source_ids": [
+              "src_mycoast",
+              "src_gr_mycoast"
+            ],
+            "link_id": "src_mycoast"
+          },
+          {
+            "text_el": "Ρύπανση. Δείτε αν το gov.gr δέχεται αναφορές για την Περιφέρειά σας. Αν ναι, κρατήστε το αποδεικτικό και αναζητήστε την απάντηση στη θυρίδα σας. Διαφορετικά, επικοινωνήστε με τη Διεύθυνση Περιβάλλοντος της Περιφέρειας.",
+            "text_en": "Pollution. Check whether gov.gr accepts reports for your region. If it does, save the receipt and look for the reply in your gov.gr inbox. Otherwise, contact the regional environment department.",
+            "source_ids": [
+              "src_regional_environment",
+              "src_gr_environment_inspections"
+            ],
+            "link_id": "src_regional_environment"
+          },
+          {
+            "text_el": "Θόρυβος. Σημειώστε ημέρα, ώρα και διάρκεια. Ελέγξτε ποιες ώρες κοινής ησυχίας ισχύουν την εποχή του περιστατικού. Αν χρειάζεται άμεση αστυνομική επέμβαση, καλέστε το 100.",
+            "text_en": "Noise. Note the date, time and duration. Check the quiet hours for that time of year. If you need the police to intervene immediately, call 100.",
+            "source_ids": [
+              "src_police_quiet_hours",
+              "src_police_direct"
+            ],
+            "link_id": "src_police_quiet_hours"
+          }
+        ]
+      }
     },
     {
       "id": "proc_cybercrime_fraud",
@@ -4970,15 +5305,68 @@
       "source_ids": [
         "src_police_cybercrime",
         "src_cybercrime_instructions",
-        "src_gr_fraud"
+        "src_gr_fraud",
+        "src_gov_computer_fraud",
+        "src_gov_computer_access",
+        "src_gov_digital_currency",
+        "src_cybercrime_contact"
       ],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
       "next_step_el": "Κρατήστε τα πρωτότυπα μηνύματα. Ρωτήστε την Αστυνομία αν χρειάζεται να πάτε στο τμήμα ή να υποβάλετε έγκληση και μέχρι πότε.",
       "next_step_en": "Keep the original messages. Ask the police whether you need to attend in person or lodge a formal criminal complaint and what time limit applies.",
-      "reading_source_id": "src_cybercrime_instructions"
+      "reading_source_id": "src_cybercrime_instructions",
+      "walkthrough": {
+        "alternatives": true,
+        "items": [
+          {
+            "text_el": "Δώσατε στοιχεία κάρτας ή βλέπετε μεταφορά που δεν κάνατε; Καλέστε αμέσως την τράπεζα από τον επίσημο αριθμό της. Ζητήστε οδηγίες για την προστασία του λογαριασμού και την αμφισβήτηση της συναλλαγής.",
+            "text_en": "Shared your card details or spotted a transfer you didn’t make? Call your bank immediately using its official number. Ask how to protect your account and dispute the transaction.",
+            "source_ids": [
+              "src_cybercrime_instructions"
+            ],
+            "link_id": "src_cybercrime_instructions"
+          },
+          {
+            "text_el": "Για απάτη με υπολογιστή, περιγράψτε στο gov.gr τι συνέβη με τη σειρά. Προσθέστε ημερομηνίες και αποδεικτικά των συναλλαγών. Κρατήστε τα πρωτότυπα μηνύματα.",
+            "text_en": "For computer fraud, use gov.gr to explain what happened in chronological order. Include dates and transaction receipts. Keep the original messages.",
+            "source_ids": [
+              "src_gov_computer_fraud",
+              "src_gr_fraud"
+            ],
+            "link_id": "src_gov_computer_fraud"
+          },
+          {
+            "text_el": "Αν κάποιος απέκτησε πρόσβαση στον υπολογιστή σας χωρίς άδεια, δείτε την ειδική φόρμα. Σημειώστε πότε το αντιληφθήκατε και ποιες ειδοποιήσεις λάβατε.",
+            "text_en": "If someone accessed your computer without permission, use the form for unauthorised access. Note when you noticed it and any alerts you received.",
+            "source_ids": [
+              "src_gov_computer_access"
+            ],
+            "link_id": "src_gov_computer_access"
+          },
+          {
+            "text_el": "Για οικονομικό έγκλημα με ψηφιακά νομίσματα υπάρχει ξεχωριστή φόρμα. Έχετε πρόχειρα τα στοιχεία των συναλλαγών και την αλληλογραφία σας.",
+            "text_en": "There’s a separate form for financial crime involving digital currency. Have your transaction records and correspondence to hand.",
+            "source_ids": [
+              "src_gov_digital_currency"
+            ],
+            "link_id": "src_gov_digital_currency"
+          },
+          {
+            "text_el": "Αν δεν ξέρετε ποια διαδικασία να ακολουθήσετε ή έχετε ήδη κάνει αναφορά, καλέστε το 11188. Ρωτήστε αν χρειάζεται να πάτε στο τμήμα ή να υποβάλετε έγκληση και μέχρι πότε.",
+            "text_en": "If you’re unsure how to proceed or have already made a report, call 11188. Ask whether you also need to visit a police station or lodge a formal criminal complaint, and by when.",
+            "source_ids": [
+              "src_cybercrime_contact",
+              "src_cybercrime_instructions",
+              "src_police_cybercrime",
+              "src_gov_computer_fraud"
+            ],
+            "link_id": "src_cybercrime_contact"
+          }
+        ]
+      }
     },
     {
       "id": "proc_solvit_eu_public",

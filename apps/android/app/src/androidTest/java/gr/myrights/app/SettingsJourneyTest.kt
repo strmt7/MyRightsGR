@@ -40,6 +40,8 @@ import androidx.compose.ui.unit.dp
 import gr.myrights.app.ui.BottomDock
 import androidx.compose.ui.test.hasContentDescription
 import gr.myrights.app.ui.LanguagePreference
+import gr.myrights.app.ui.GuideSteps
+import gr.myrights.app.ui.Translations
 import gr.myrights.app.ui.LocalLanguage
 import java.util.Locale
 import androidx.compose.foundation.layout.Column
@@ -1220,6 +1222,9 @@ class SettingsJourneyTest {
                 title.performClick()
                 compose.waitForIdle()
                 compose.onNode(androidx.compose.ui.test.hasText(p.summaryEl) and hasAnyAncestor(card)).assertExists()
+                p.walkthrough?.items?.forEach { step ->
+                    compose.onNode(androidx.compose.ui.test.hasText(step.textEl) and hasAnyAncestor(card)).assertExists()
+                }
                 for (id in p.sourceIds) {
                     compose.onNode(hasTestTag("source-" + id) and hasAnyAncestor(card)).assertHasClickAction()
                 }
@@ -1231,6 +1236,58 @@ class SettingsJourneyTest {
         }
         assertEquals(catalog.procedures.filterNot { it.channel.channelType == "phone_emergency" }
             .map { it.id }.toSet(), seen)
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
+    @Test fun everyWalkthroughHasReadableStepsAndNamedLinksInAllLanguages() = fixture { scenario ->
+        val catalog = app.catalogRepository.loadActiveCatalog()
+        val guides = catalog.procedures.filter { it.walkthrough != null }
+        assertTrue(guides.isNotEmpty())
+        fun fits(expected: String, label: String) {
+            val layouts = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText(expected, useUnmergedTree = true)
+                .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(label, it(layouts)) }
+            val result = layouts.single()
+            assertFalse("$label ${result.size}", result.hasVisualOverflow)
+            assertEquals(label, expected.length, result.getLineEnd(result.lineCount - 1))
+        }
+        try {
+            for (code in listOf("el", "en", "sq", "ro", "bg", "sr", "tr")) {
+                val config = Configuration(app.resources.configuration).apply { setLocale(Locale.forLanguageTag(code)) }
+                val resources = app.createConfigurationContext(config).resources
+                Translations.load(app, code)
+                fun localized(el: String, en: String): String =
+                    if (code == "el") el else gr.myrights.app.ui.tr(en)
+                for (p in guides) {
+                    val walk = requireNotNull(p.walkthrough)
+                    scenario.onActivity { activity ->
+                        activity.setContent {
+                            CompositionLocalProvider(LocalLanguage provides code, LocalResources provides resources,
+                                LocalDensity provides Density(LocalDensity.current.density, 2f)) {
+                                MyRightsTheme {
+                                    Column(Modifier.width(244.dp).verticalScroll(rememberScrollState())) {
+                                        GuideSteps(walk, catalog, code == "el")
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    compose.waitForIdle()
+                    for (step in walk.items) {
+                        fits(localized(step.textEl, step.textEn), "$code ${p.id}")
+                        step.linkId?.let { id ->
+                            val source = requireNotNull(catalog.sourceById(id))
+                            val title = localized(source.titleEl, source.titleEn)
+                            fits(title, "$code $id")
+                            compose.onNode(hasTestTag("source-" + id) and androidx.compose.ui.test.hasText(title))
+                                .performScrollTo().assertIsDisplayed().assertHasClickAction()
+                        }
+                    }
+                }
+            }
+        } finally {
+            Translations.load(app, "el")
+        }
         assertTrue(app.vaultStore.loadCases().isEmpty())
     }
 
@@ -1298,7 +1355,12 @@ class SettingsJourneyTest {
         val title = "Ενδικοφανής προσφυγή για φορολογική πράξη"
         compose.onNodeWithText(title).performScrollTo().performClick()
         compose.waitForIdle()
-        compose.onNodeWithText("Για κάθε λόγο προσφυγής", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("ποια πράξη ή παράλειψη", substring = true).performScrollTo().assertIsDisplayed()
+        for (id in listOf("src_aade_digital_appeal", "src_gov_document_certification", "src_aade_ded")) {
+            compose.onNodeWithTag("source-" + id).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        }
+        compose.onNodeWithText("τον αριθμό πρωτοκόλλου και την ημερομηνία", substring = true)
+            .performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Ν. 5104/2024 · Ενδικοφανής προσφυγή").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(title).performScrollTo().performClick()
         compose.waitForIdle()

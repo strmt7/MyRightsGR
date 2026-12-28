@@ -11,6 +11,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.CollectionInfo
+import androidx.compose.ui.semantics.CollectionItemInfo
+import androidx.compose.ui.semantics.collectionInfo
+import androidx.compose.ui.semantics.collectionItemInfo
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import gr.myrights.domain.Walkthrough
 import androidx.core.net.toUri
 import gr.myrights.app.MyRightsApplication
 import gr.myrights.domain.CatalogPackage
@@ -27,14 +34,51 @@ internal fun readingAdvice(p: ProcedureRecord, catalog: CatalogPackage, greek: B
     return if (greek) rule.noteEl else tr(rule.noteEn)
 }
 
+internal fun currentWalkthrough(p: ProcedureRecord, catalog: CatalogPackage): Walkthrough? =
+    p.walkthrough?.takeIf { it.isBoundTo(p.sourceIds, p.readingSourceId) && ReviewPolicy.currentGuidance(catalog, p) }
+
+internal fun Walkthrough.title(greek: Boolean): String = when {
+    alternatives -> if (greek) "Ποια περίπτωση σας αφορά;" else tr("Which situation applies to you?")
+    else -> if (greek) "Πώς να προχωρήσετε" else tr("Steps to take")
+}
+
+internal fun Walkthrough.asReply(greek: Boolean): String = title(greek) + "\n" +
+    items.mapIndexed { i, item ->
+        (if (alternatives) "• " else "${i + 1}. ") + if (greek) item.textEl else tr(item.textEn)
+    }.joinToString("\n")
+
 @Composable
-internal fun GuideAdvice(p: ProcedureRecord, catalog: CatalogPackage, greek: Boolean) {
+internal fun GuideSteps(walk: Walkthrough, catalog: CatalogPackage, greek: Boolean) {
+    Text(walk.title(greek), Modifier.semantics { heading() }, style = fonts.titleSmall, color = colors.primary)
+    Column(Modifier.fillMaxWidth().semantics { collectionInfo = CollectionInfo(walk.items.size, 1) },
+        verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        walk.items.forEachIndexed { index, item ->
+            Column(Modifier.fillMaxWidth().semantics { collectionItemInfo = CollectionItemInfo(index, 1, 0, 1) },
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(if (walk.alternatives) "•" else "${index + 1}.",
+                        style = fonts.titleSmall, color = colors.primary)
+                    Text(if (greek) item.textEl else tr(item.textEn), Modifier.weight(1f), style = fonts.bodyMedium)
+                }
+                item.linkId?.let { id ->
+                    catalog.sourceById(id)?.let { source ->
+                        ReferenceLink(id, catalog, greek, if (greek) source.titleEl else tr(source.titleEn))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun GuideAdvice(p: ProcedureRecord, catalog: CatalogPackage, greek: Boolean, walk: Walkthrough?) {
     if (!ReviewPolicy.currentGuidance(catalog, p)) {
         Notice(if (greek) "Οι πληροφορίες χρειάζονται επανέλεγχο. Συμβουλευτείτε την επίσημη πηγή πριν προχωρήσετε."
             else tr("This guidance is due for review. Check the official source before acting."))
         return
     }
-    readingAdvice(p, catalog, greek, timing = false)?.let {
+    if (walk != null) GuideSteps(walk, catalog, greek)
+    else readingAdvice(p, catalog, greek, timing = false)?.let {
         Text(if (greek) "Επόμενο βήμα" else tr("What to do next"), style = fonts.titleSmall, color = colors.primary)
         Text(it, style = fonts.bodyMedium)
     }
@@ -53,7 +97,7 @@ internal fun GuideAdvice(p: ProcedureRecord, catalog: CatalogPackage, greek: Boo
 }
 
 @Composable
-internal fun References(procedure: ProcedureRecord, catalog: CatalogPackage, greek: Boolean) {
+internal fun References(procedure: ProcedureRecord, catalog: CatalogPackage, greek: Boolean, shown: Walkthrough? = null) {
     Text(if (greek) "Πηγές" else tr("Sources"), style = fonts.titleSmall)
     var showIds by remember(procedure.id) { mutableStateOf(false) }
     for (id in procedure.sourceIds) catalog.sourceById(id)?.let { source ->
@@ -63,7 +107,7 @@ internal fun References(procedure: ProcedureRecord, catalog: CatalogPackage, gre
         Text(description, style = fonts.bodySmall, color = colors.onSurfaceVariant)
         Text((if (greek) "Τελευταία πρόσβαση στις " else tr("Accessed on ")) + displayDate(source.retrievedAt, greek),
             style = fonts.labelSmall, color = colors.onSurfaceVariant)
-        ReferenceLink(id, catalog, greek)
+        if (shown?.items.orEmpty().none { it.linkId == id }) ReferenceLink(id, catalog, greek)
     }
     TextButton(onClick = { showIds = !showIds }) {
         Text(if (showIds) (if (greek) "Απόκρυψη κωδικών" else tr("Hide reference IDs"))
@@ -91,9 +135,10 @@ internal fun ReferenceLink(id: String, catalog: CatalogPackage, greek: Boolean, 
 }
 
 @Composable
-internal fun ReadingLinks(p: ProcedureRecord, catalog: CatalogPackage, greek: Boolean) {
-    val links = listOfNotNull(p.readingSourceId?.takeIf { it in p.sourceIds }) +
-        p.sourceIds.filter { catalog.sourceById(it)?.reuseStatus == "public_domain_statute_reference" }
+internal fun ReadingLinks(p: ProcedureRecord, catalog: CatalogPackage, greek: Boolean, shown: Walkthrough?) {
+    val links = (listOfNotNull(p.readingSourceId?.takeIf { it in p.sourceIds }) +
+        p.sourceIds.filter { catalog.sourceById(it)?.reuseStatus == "public_domain_statute_reference" }) -
+        shown?.items.orEmpty().mapNotNull { it.linkId }.toSet()
     if (links.isNotEmpty()) Text(if (greek) "Επίσημες πηγές και νομοθεσία" else tr("Official sources and legislation"),
         style = fonts.titleSmall, color = colors.primary)
     Text(if (greek) "Ελέγξτε τι ίσχυε την ημέρα του περιστατικού. Το αρχικό κείμενο ενός νόμου δεν περιλαμβάνει τις μεταγενέστερες τροποποιήσεις του."
