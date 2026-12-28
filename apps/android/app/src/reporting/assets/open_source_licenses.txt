@@ -140,7 +140,7 @@ com.google.android.datatransport:transport-api:5.0.0  Apache-2.0
 com.google.android.datatransport:transport-backend-cct:5.0.0  Apache-2.0
 com.google.android.datatransport:transport-runtime:5.0.0  Apache-2.0
 com.google.android.gms:play-services-base:18.5.0  LicenseRef-Android-SDK-License-Agreement
-com.google.android.gms:play-services-basement:18.10.0  LicenseRef-Android-SDK-License-Agreement
+com.google.android.gms:play-services-basement:18.12.1  LicenseRef-Android-SDK-License-Agreement
 com.google.android.gms:play-services-location:19.0.0  LicenseRef-Android-SDK-License-Agreement
 com.google.android.gms:play-services-places-placereport:17.0.0  LicenseRef-Android-SDK-License-Agreement
 com.google.android.gms:play-services-tasks:18.4.1  LicenseRef-Android-SDK-License-Agreement

@@ -30,7 +30,7 @@
     },
     {
       "artifact": "com.google.android.gms:play-services-basement",
-      "version": "18.10.0",
+      "version": "18.12.1",
       "license": "Android-SDK-License-Agreement",
       "justification": "Shared Google client support for Billing and consent-based crash reports.",
       "commercial_review": "reviewed_for_billing_and_optional_diagnostics",

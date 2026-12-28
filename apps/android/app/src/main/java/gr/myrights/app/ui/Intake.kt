@@ -21,6 +21,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
@@ -253,10 +254,11 @@ internal fun IntakeTab(
     }
     BackHandler(enabled = active && state.stage != Stage.Start, onBack = back)
     val reduced = LocalOptions.current.reduceMotion
+    val distance = with(LocalDensity.current) { 24.dp.roundToPx() }
     AnimatedContent(state.stage, transitionSpec = {
         val sign = if (targetState > initialState) 1 else -1
         if (reduced) EnterTransition.None togetherWith ExitTransition.None else
-        (slideInHorizontally(tween(205, easing = LinearOutSlowInEasing)) { sign * it / 9 } + fadeIn(tween(155, 25)))
+        (slideInHorizontally(tween(185, easing = LinearOutSlowInEasing)) { sign * minOf(it / 9, distance) } + fadeIn(tween(145, 20)))
             .togetherWith(fadeOut(tween(90))).using(null)
     }, label = "case steps") { step ->
         when (step) {
@@ -294,7 +296,7 @@ private fun Start(
         val measure = rememberTextMeasurer()
         val type = fonts.titleMedium
         val density = LocalDensity.current
-        val gutter = if (compact) 12.dp else 20.dp
+        val gutter = pageGutter
         // Choose a grid that fits the longest unbroken word in the current locale.
         // Match the exact inset, inter-column gap and padding used by the tiles below.
         val wordWidth = remember(labels, type, density, measure) {
@@ -302,7 +304,7 @@ private fun Start(
                 measure.measure(word, type, softWrap = false).size.width
             }
         }
-        val tileWidth = with(density) { wordWidth.toDp() } + 30.dp
+        val tileWidth = with(density) { wordWidth.toDp() } + 32.dp
         val available = maxWidth - gutter * 2
         val count = when {
             options.list || !options.icons -> 1
@@ -310,12 +312,15 @@ private fun Start(
             width >= 327.dp && available >= tileWidth * 2 + 12.dp -> 2
             else -> 1
         }
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = if (compact) PaddingValues(12.dp) else pageInsets, verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp)) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = if (compact) PaddingValues(horizontal = gutter, vertical = 10.dp) else pageInsets, verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp)) {
             item {
                 if (compact && options.showChat) Row(Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.home_title), Modifier.weight(1f).semantics { heading() }, style = fonts.titleLarge)
+                    Text(stringResource(R.string.home_title), Modifier.weight(1f).semantics { heading() }, style = if (width < 340.dp) fonts.titleLarge else fonts.headlineLarge)
                     FilledTonalButton({ focus.clearFocus(); state.chat.visible = true },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                        colors = ButtonDefaults.filledTonalButtonColors(containerColor = colors.primaryContainer,
+                            contentColor = colors.onPrimaryContainer),
                         contentPadding = PaddingValues(horizontal = 12.dp)) {
                         Icon(Icons.Outlined.ChatBubbleOutline, if (width < 300.dp) stringResource(R.string.ask) else null)
                         if (width >= 300.dp) {
@@ -339,10 +344,14 @@ private fun Start(
             }
             if (options.showChat && !compact) item {
                 FilledTonalButton({ focus.clearFocus(); state.chat.visible = true },
-                    Modifier.fillMaxWidth().heightIn(min = 50.dp), shape = MaterialTheme.shapes.medium) {
-                    Icon(Icons.Outlined.ChatBubbleOutline, null)
-                    Spacer(Modifier.width(10.dp))
-                    Text(stringResource(R.string.ask))
+                    Modifier.fillMaxWidth().heightIn(min = 54.dp), shape = MaterialTheme.shapes.medium,
+                    colors = ButtonDefaults.filledTonalButtonColors(containerColor = colors.primaryContainer,
+                        contentColor = colors.onPrimaryContainer),
+                    contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp)) {
+                    Icon(Icons.Outlined.ChatBubbleOutline, null, Modifier.size(22.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Text(stringResource(R.string.ask), Modifier.weight(1f), style = fonts.titleMedium)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(20.dp))
                 }
             }
             item {
@@ -352,7 +361,7 @@ private fun Start(
                         style = fonts.titleLarge, modifier = Modifier.semantics { heading() })
                     TextButton({ state.expanded = !state.expanded }, contentPadding = PaddingValues(horizontal = 6.dp)) {
                         Text(stringResource(if (state.expanded) R.string.my_topics else R.string.all_topics), style = fonts.labelMedium)
-                        Icon(if (state.expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null, Modifier.size(20.dp))
+                        DisclosureArrow(state.expanded, Modifier.size(20.dp))
                     }
                 }
                 if (state.searching) Text(
@@ -379,18 +388,21 @@ private fun Start(
 private fun Composer(state: Intake, greek: Boolean, compact: Boolean, submit: () -> Unit) {
     val hint = stringResource(if (LocalOptions.current.examples) R.string.home_hint else R.string.search_action)
     val canSearch = state.query.isNotBlank()
-    Surface(Modifier.fillMaxWidth().padding(top = 5.dp), color = colors.surface,
-        shape = MaterialTheme.shapes.extraLarge, border = BorderStroke(1.dp, colors.outlineVariant), shadowElevation = 1.dp) {
-        Column(Modifier.padding(if (compact) 10.dp else 17.dp)) {
+    var focused by remember { mutableStateOf(false) }
+    val stroke by animateColorAsState(if (focused) colors.primary else colors.outlineVariant,
+        animationSpec = if (LocalOptions.current.reduceMotion) snap() else tween(130), label = "Description focus")
+    Surface(Modifier.fillMaxWidth(), color = colors.surface,
+        shape = MaterialTheme.shapes.large, border = BorderStroke(if (focused) 1.5.dp else 1.dp, stroke)) {
+        Column(Modifier.padding(if (compact) 12.dp else 16.dp)) {
             BasicTextField(
                 // Focus may move here during startup or keyboard navigation. Only a
                 // deliberate tap should replace the navigation bar with the IME.
                 keyboardOptions = KeyboardOptions(showKeyboardOnFocus = false),
                 state = state.description, inputTransformation = InputTransformation.maxLengthReject(4000),
                 textStyle = fonts.bodyLarge.copy(color = colors.onSurface), lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = if (compact) 1 else 2, maxHeightInLines = 5),
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = if (greek) "Περιγραφή" else tr("Description") },
+                modifier = Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused }.semantics { contentDescription = if (greek) "Περιγραφή" else tr("Description") },
                 cursorBrush = SolidColor(colors.primary), decorator = { input ->
-                    Box(Modifier.fillMaxWidth().padding(3.dp)) {
+                    Box(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                         if (state.query.isEmpty()) Text(hint, color = colors.onSurfaceVariant, style = fonts.bodyLarge)
                         input()
                     }
@@ -428,12 +440,12 @@ private fun TopicTile(sector: Sector, single: Boolean, suggested: Boolean, modif
     Surface(onClick = click, modifier = modifier, shape = MaterialTheme.shapes.large,
         border = if (suggested) BorderStroke(1.5.dp, colors.primary) else null) {
         val options = LocalOptions.current
-        if (single) Row(Modifier.heightIn(min = 60.dp).padding(14.dp),
+        if (single) Row(Modifier.heightIn(min = 60.dp).padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             if (options.icons && !needsTextSpace) Token(sector.icon, palette.first, palette.second)
             Text(sector.localized(), Modifier.weight(1f), style = fonts.titleMedium)
             Icon(Icons.Outlined.ChevronRight, null, tint = colors.outline)
-        } else Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        } else Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Token(sector.icon, palette.first, palette.second)
                 Icon(Icons.Outlined.ChevronRight, null, Modifier.align(Alignment.CenterVertically).size(20.dp), tint = colors.outline)

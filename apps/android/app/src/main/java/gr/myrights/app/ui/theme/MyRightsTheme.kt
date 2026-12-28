@@ -54,14 +54,15 @@ private fun type(size: Int, line: Int, weight: FontWeight, tracking: Double = 0.
     TextStyle(fontSize = size.sp, lineHeight = line.sp, fontWeight = weight, letterSpacing = tracking.sp)
 
 private val AppType = Typography(
-    headlineLarge = type(30, 37, FontWeight.Bold, -0.65),
-    headlineMedium = type(26, 33, FontWeight.Bold, -0.45),
-    titleLarge = type(21, 28, FontWeight.Bold, -0.45),
-    titleMedium = type(17, 23, FontWeight.SemiBold, -0.24),
-    titleSmall = type(15, 21, FontWeight.SemiBold, -0.14),
+    headlineLarge = type(30, 38, FontWeight.Bold, -0.55),
+    headlineMedium = type(26, 34, FontWeight.Bold, -0.4),
+    headlineSmall = type(23, 30, FontWeight.Bold, -0.35),
+    titleLarge = type(20, 28, FontWeight.Bold, -0.3),
+    titleMedium = type(17, 24, FontWeight.SemiBold, -0.15),
+    titleSmall = type(15, 22, FontWeight.SemiBold, -0.08),
     bodyLarge = type(16, 24, FontWeight.Normal),
     bodyMedium = type(14, 21, FontWeight.Normal),
-    bodySmall = type(13, 19, FontWeight.Normal),
+    bodySmall = type(13, 20, FontWeight.Normal),
     labelLarge = type(15, 20, FontWeight.SemiBold),
     labelMedium = type(13, 18, FontWeight.Medium),
     labelSmall = type(12, 16, FontWeight.Medium)
@@ -77,7 +78,7 @@ fun MyRightsTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composab
     val options = LocalOptions.current
     val dark = options.theme == 2 || options.theme == 0 && darkTheme
     val base = if (dark) Dark else Light
-    val palette = when (options.palette) {
+    val accents = when (options.palette) {
         1 -> if (dark) base.copy(primary = Color(0xFFA3D4FF), onPrimary = Color(0xFF082D46),
             primaryContainer = Color(0xFF164568), onPrimaryContainer = Color(0xFFDCEDFF),
             background = Color(0xFF0B1925), surface = Color(0xFF172936))
@@ -89,6 +90,22 @@ fun MyRightsTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composab
         else base.copy(primary = Color(0xFF85366F), primaryContainer = Color(0xFFFFDDF3),
             onPrimaryContainer = Color(0xFF421433), background = Color(0xFFFFF6FC))
         else -> base
+    }
+    // Keep neutral surfaces, dividers and secondary controls in the chosen
+    // palette, including modal sheets. Preserve the independent warning colors.
+    val palette = if (options.palette == 0) base else with(accents) {
+        fun tint(amount: Float) = androidx.compose.ui.graphics.lerp(surface, primary, amount)
+        val subtle = tint(if (dark) .14f else .09f)
+        copy(
+            secondary = primary, onSecondary = onPrimary,
+            secondaryContainer = subtle, onSecondaryContainer = onPrimaryContainer,
+            surfaceVariant = subtle, onSurfaceVariant = androidx.compose.ui.graphics.lerp(onSurface, surface, .22f),
+            surfaceContainerLowest = background, surfaceContainerLow = surface,
+            surfaceContainer = tint(.045f), surfaceContainerHigh = tint(.07f),
+            surfaceContainerHighest = subtle, surfaceTint = primary,
+            outlineVariant = tint(if (dark) .24f else .18f),
+            inversePrimary = onPrimary, inverseSurface = onSurface, inverseOnSurface = surface
+        )
     }
     val density = LocalDensity.current
     MaterialTheme(colorScheme = palette, typography = AppType, shapes = AppShapes) {

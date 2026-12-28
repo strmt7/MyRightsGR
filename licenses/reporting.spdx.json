@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "MyRightsGR-SBOM",
-  "documentNamespace": "https://myrights.gr/spdx/2497360ab052d0d0d021c362607d6388a852d8a2df55da9fed525ccb9070ae1e",
+  "documentNamespace": "https://myrights.gr/spdx/67b387c4a88be71f08c3e73ca701ac09eba8499dad4a580a724f9958e5d5971e",
   "creationInfo": {
-    "created": "2026-12-27T21:20:29Z",
+    "created": "2026-12-28T08:38:06Z",
     "creators": [
       "Tool: myrightsgr-generate-sbom-2.0"
     ],
@@ -2580,20 +2580,20 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-Module-371e1bc8dd76f4a5",
+      "SPDXID": "SPDXRef-Module-7048dc29d9756cd2",
       "name": "com.google.android.gms:play-services-basement",
-      "versionInfo": "18.10.0",
+      "versionInfo": "18.12.1",
       "filesAnalyzed": false,
-      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-basement/18.10.0/",
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-basement/18.12.1/",
       "licenseDeclared": "LicenseRef-Android-SDK-License-Agreement",
       "licenseConcluded": "NOASSERTION",
       "copyrightText": "NOASSERTION",
-      "sourceInfo": "POM SHA256 d1f9c4b799294ff77d6ee4efde6851f2614b81a125bcb491941699f5c5f29a9e. See runtime-metadata.json for provenance.",
+      "sourceInfo": "POM SHA256 959b4b0b13e34744ef42a24a15a64b80e16726878bc68ff2a8dd1c6daee2035c. See runtime-metadata.json for provenance.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:maven/com.google.android.gms/play-services-basement@18.10.0"
+          "referenceLocator": "pkg:maven/com.google.android.gms/play-services-basement@18.12.1"
         }
       ]
     },
@@ -4050,7 +4050,7 @@
     {
       "spdxElementId": "SPDXRef-App",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Module-371e1bc8dd76f4a5"
+      "relatedSpdxElement": "SPDXRef-Module-7048dc29d9756cd2"
     },
     {
       "spdxElementId": "SPDXRef-App",

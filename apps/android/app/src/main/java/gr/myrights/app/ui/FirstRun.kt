@@ -68,7 +68,7 @@ internal fun Welcome(greek: Boolean, draft: Boolean, accept: () -> Unit) {
         }
     }
     if (privacy) PrivacyPolicy(greek) { privacy = false }
-    Column(Modifier.fillMaxSize().padding(horizontal = 22.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = pageGutter)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Illustration()
@@ -147,9 +147,9 @@ internal fun ProPage(greek: Boolean, billing: BillingState, close: () -> Unit, r
             Column(Modifier.fillMaxWidth()) {
                 OutlinedButton({ rights = !rights }, Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.pro_rights), Modifier.weight(1f, fill = false))
-                    Icon(if (rights) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
+                    DisclosureArrow(rights)
                 }
-                AnimatedVisibility(rights) {
+                Disclosure(rights) {
                     Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(stringResource(R.string.pro_restore_scope), style = fonts.bodyMedium)
                         Text(stringResource(R.string.pro_withdrawal), style = fonts.bodyMedium)

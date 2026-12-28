@@ -235,7 +235,7 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
             val value = state.answers[field.key]
             when (field.key) {
                 "event_date", "region" -> DetailEntry(field, value.orEmpty(), greek) { state.answer(field.key, it) }
-                else -> Panel(Modifier.animateItem()) {
+                else -> Panel(if (LocalOptions.current.reduceMotion) Modifier else Modifier.animateItem()) {
                     Text(title, style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
                     if (field.key == "participating_provider") {
                         Text(if (greek) "Στην ιστοσελίδα του Μεσολαβητή θα βρείτε τις προϋποθέσεις και τα ιδρύματα που συμμετέχουν."
@@ -408,13 +408,10 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                         stateDescription = if (more) expandedLabel else collapsedLabel
                     }, contentPadding = PaddingValues(horizontal = 2.dp)) {
                         Text(if (greek) "Προϋποθέσεις, έγγραφα και πηγές" else tr("Requirements, documents and sources"), Modifier.weight(1f))
-                        Icon(if (more) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
+                        DisclosureArrow(more)
                     }
                     if (!more) ReadingLinks(p, catalog, greek)
-                    val reduced = LocalOptions.current.reduceMotion
-                    AnimatedVisibility(more,
-                        enter = if (reduced) EnterTransition.None else expandVertically(tween(160)) + fadeIn(tween(130)),
-                        exit = if (reduced) ExitTransition.None else shrinkVertically(tween(135)) + fadeOut(tween(90))) {
+                    Disclosure(more) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (!information) (if (greek) p.exclusionsEl else p.exclusionsEn.map { tr(it) }).forEach { Text(it, style = fonts.bodyMedium) }
                             Text(if (greek) "Έγγραφα και αποδεικτικά στοιχεία" else tr("What to gather"), style = fonts.titleSmall)

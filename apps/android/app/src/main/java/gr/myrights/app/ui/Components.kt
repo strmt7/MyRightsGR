@@ -41,7 +41,45 @@ import androidx.core.view.WindowCompat
 
 internal val colors @Composable get() = MaterialTheme.colorScheme
 internal val fonts @Composable get() = MaterialTheme.typography
-internal val pageInsets = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 26.dp)
+internal val pageGutter
+    @Composable get() = with(LocalDensity.current) {
+        if (androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.width.toDp() < 360.dp) 16.dp else 20.dp
+    }
+
+internal val pageInsets
+    @Composable get() = PaddingValues(start = pageGutter, end = pageGutter, top = 12.dp, bottom = 24.dp)
+
+// Animate the incoming surface only. Rapid navigation cannot leave outgoing
+// actions clickable or keep two copies of a dialog alive.
+@Composable
+internal fun Modifier.pageEntrance(destination: Any): Modifier {
+    if (LocalOptions.current.reduceMotion) return this
+    val progress = remember(destination) { Animatable(0f) }
+    LaunchedEffect(progress) { progress.animateTo(1f, tween(170, easing = LinearOutSlowInEasing)) }
+    return graphicsLayer {
+        alpha = .6f + .4f * progress.value
+        translationY = 8.dp.toPx() * (1f - progress.value)
+    }
+}
+
+@Composable
+internal fun DisclosureArrow(expanded: Boolean, modifier: Modifier = Modifier) {
+    val rotation = animateFloatAsState(if (expanded) 180f else 0f,
+        if (LocalOptions.current.reduceMotion) snap() else tween(155, easing = FastOutSlowInEasing),
+        label = "Disclosure arrow")
+    Icon(Icons.Outlined.ExpandMore, null, modifier.graphicsLayer { rotationZ = rotation.value })
+}
+
+@Composable
+internal fun Disclosure(expanded: Boolean, content: @Composable () -> Unit) {
+    val reduced = LocalOptions.current.reduceMotion
+    AnimatedVisibility(expanded,
+        enter = if (reduced) EnterTransition.None else expandVertically(
+            tween(175, easing = LinearOutSlowInEasing), expandFrom = Alignment.Top) + fadeIn(tween(130)),
+        exit = if (reduced) ExitTransition.None else shrinkVertically(
+            tween(130, easing = FastOutSlowInEasing), shrinkTowards = Alignment.Top) + fadeOut(tween(85))
+    ) { content() }
+}
 
 // Keep full-size text and reclaim horizontal room from decorative details.
 internal val needsTextSpace: Boolean
@@ -64,15 +102,15 @@ internal fun Heading(title: String, subtitle: String? = null) {
 @Composable
 internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = colors.surface) {
-        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
     }
 }
 
-internal val tokenSize = 42.dp
+internal val tokenSize = 40.dp
 
 @Composable
 internal fun Token(icon: ImageVector, tint: Color = colors.primary, fill: Color = colors.secondaryContainer) {
-    Box(Modifier.size(tokenSize).background(fill, RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(tokenSize).background(fill, MaterialTheme.shapes.small), contentAlignment = Alignment.Center) {
         Icon(icon, null, Modifier.size(23.dp), tint = tint)
     }
 }
@@ -131,10 +169,10 @@ internal fun PageDialog(
         }
         Surface(Modifier.fillMaxSize(), color = colors.background) {
             Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
-                Column(Modifier.widthIn(max = 680.dp).fillMaxHeight()) {
+                Column(Modifier.widthIn(max = 680.dp).fillMaxWidth().fillMaxHeight().pageEntrance(Unit)) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         IconButton(close) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, if (greek) "Πίσω" else tr("Back")) }
-                        Text(title, style = fonts.titleMedium, modifier = Modifier.weight(1f).semantics { heading() })
+                        Text(title, style = if (needsTextSpace) fonts.titleMedium else fonts.titleLarge, modifier = Modifier.weight(1f).semantics { heading() })
                         actions()
                     }
                     content()
@@ -146,9 +184,9 @@ internal fun PageDialog(
 
 @Composable
 internal fun BrandBar(greek: Boolean, language: (String) -> Unit, emergency: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp).heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = pageGutter).heightIn(min = 64.dp), verticalAlignment = Alignment.CenterVertically) {
         Mark(Modifier.size(40.dp))
-        Spacer(Modifier.width(7.dp))
+        Spacer(Modifier.width(8.dp))
         val name = if (greek) "Δικαιώματα" else "MyRightsGR"
         BoxWithConstraints(Modifier.weight(1f)) {
             if (maxWidth >= 122.dp * LocalDensity.current.fontScale) {
@@ -159,7 +197,7 @@ internal fun BrandBar(greek: Boolean, language: (String) -> Unit, emergency: () 
         Spacer(Modifier.width(6.dp))
         Surface(onClick = emergency, color = colors.errorContainer, contentColor = colors.onErrorContainer, shape = CircleShape,
             modifier = Modifier.semantics { contentDescription = if (greek) "Έκτακτη ανάγκη 112" else tr("Emergency 112") }) {
-            Row(Modifier.padding(horizontal = 13.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.PhoneInTalk, null, Modifier.size(17.dp))
                 Spacer(Modifier.width(6.dp))
                 Text("112", style = fonts.labelLarge)
@@ -168,13 +206,25 @@ internal fun BrandBar(greek: Boolean, language: (String) -> Unit, emergency: () 
     }
 }
 
+@Composable
+private fun compactDock(space: androidx.compose.ui.unit.Dp): Boolean {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val style = fonts.labelSmall
+    val labels = destinationLabels.map { stringResource(it) }
+    val longest = remember(measurer, labels, style, LocalDensity.current) {
+        labels.maxOf { measurer.measure(it, style, softWrap = false).size.width }
+    }
+    return with(LocalDensity.current) { space.roundToPx() < longest + 4.dp.roundToPx() }
+}
+
+private val destinationLabels = listOf(R.string.home, R.string.cases, R.string.services, R.string.settings)
 private val destinations = listOf(Icons.Outlined.Home, Icons.Outlined.Folder,
     Icons.Outlined.AccountBalance, Icons.Outlined.Settings)
 
 @Composable
-private fun DockItem(index: Int, active: Boolean, greek: Boolean, compact: Boolean, select: (Int) -> Unit, modifier: Modifier) {
+private fun DockItem(index: Int, active: Boolean, compact: Boolean, select: (Int) -> Unit, modifier: Modifier) {
     val dest = destinations[index]
-    val label = stringResource(listOf(R.string.home, R.string.cases, R.string.services, R.string.settings)[index])
+    val label = stringResource(destinationLabels[index])
     val tint = if (active) colors.primary else colors.onSurfaceVariant
     val fill = colors.primaryContainer
     val progress = animateFloatAsState(if (active) 1f else 0f, if (LocalOptions.current.reduceMotion) snap() else spring(stiffness = 540f, dampingRatio = 0.85f), label = "tab lift")
@@ -186,8 +236,10 @@ private fun DockItem(index: Int, active: Boolean, greek: Boolean, compact: Boole
             val amount = progress.value.coerceIn(0f, 1f)
             if (amount > 0f) drawRoundRect(fill, alpha = amount, cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2))
         }, contentAlignment = Alignment.Center) {
-            Icon(dest, if (compact) label else null, Modifier.size(23.dp).graphicsLayer {
-                scaleX = 1f + progress.value * .08f
+            Icon(dest, if (compact) label else null, Modifier.size(24.dp).graphicsLayer {
+                // Both resting states render at native resolution.
+                val t = progress.value.coerceIn(0f, 1f)
+                scaleX = 1f + .32f * t * (1f - t)
                 scaleY = scaleX
             }, tint)
         }
@@ -214,35 +266,35 @@ internal fun Frame(
     }.safeDrawingPadding(),
         contentAlignment = Alignment.TopCenter) {
         Row(Modifier.widthIn(max = if (rail) 930.dp else 680.dp).fillMaxSize()) {
-            if (rail) Surface(Modifier.padding(12.dp).width(92.dp).align(Alignment.CenterVertically), shape = MaterialTheme.shapes.extraLarge) {
+            if (rail) Surface(Modifier.padding(12.dp).width(92.dp).align(Alignment.CenterVertically),
+                border = BorderStroke(1.dp, colors.outlineVariant), shape = MaterialTheme.shapes.extraLarge) {
+                val compactRail = compactDock(92.dp)
                 Column(Modifier.selectableGroup().verticalScroll(rememberScrollState()).padding(vertical = 8.dp)) {
-                    destinations.indices.forEach { DockItem(it, tab == it, greek, LocalDensity.current.fontScale > 1.4f, move, Modifier.fillMaxWidth()) }
+                    destinations.indices.forEach { DockItem(it, tab == it, compactRail, move, Modifier.fillMaxWidth()) }
                 }
             }
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 BrandBar(greek, language, emergency)
-                // Animate only the incoming layer. No outgoing controls or duplicate dialogs.
-                val reduced = LocalOptions.current.reduceMotion
-                val motion = remember(tab, reduced) { Animatable(if (reduced) 1f else 0f) }
-                LaunchedEffect(motion) { if (!reduced) motion.animateTo(1f, tween(175, easing = LinearOutSlowInEasing)) }
-                Box(Modifier.weight(1f).fillMaxWidth().graphicsLayer {
-                    alpha = .45f + motion.value * .55f
-                    translationY = 12.dp.toPx() * (1f - motion.value)
-                }) {
+                Box(Modifier.weight(1f).fillMaxWidth().pageEntrance(tab)) {
                     if (onboarding) Welcome(greek, draft, accept) else holder.SaveableStateProvider(tab) { page(tab) }
                 }
                 if (!onboarding && !rail && !WindowInsets.isImeVisible) {
-                    Surface(Modifier.graphicsLayer().padding(start = 14.dp, end = 14.dp, bottom = 10.dp, top = 4.dp).fillMaxWidth(),
-                        shadowElevation = 1.dp, shape = MaterialTheme.shapes.extraLarge) {
-                        BoxWithConstraints {
-                            val compact = maxWidth < 252.dp * LocalDensity.current.fontScale
-                            Row(Modifier.fillMaxWidth().selectableGroup().padding(6.dp)) {
-                                destinations.indices.forEach { DockItem(it, tab == it, greek, compact, move, Modifier.weight(1f)) }
-                            }
-                        }
+                    Surface(Modifier.graphicsLayer().padding(start = pageGutter, end = pageGutter, bottom = 12.dp, top = 4.dp).fillMaxWidth(),
+                        border = BorderStroke(1.dp, colors.outlineVariant), shape = MaterialTheme.shapes.extraLarge) {
+                        BottomDock(tab, move)
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+internal fun BottomDock(tab: Int, move: (Int) -> Unit) {
+    BoxWithConstraints {
+        val compact = compactDock((maxWidth - 12.dp) / destinations.size)
+        Row(Modifier.fillMaxWidth().selectableGroup().padding(6.dp)) {
+            destinations.indices.forEach { DockItem(it, tab == it, compact, move, Modifier.weight(1f)) }
         }
     }
 }

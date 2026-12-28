@@ -36,6 +36,8 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import gr.myrights.app.ui.BottomDock
+import androidx.compose.ui.test.hasContentDescription
 import gr.myrights.app.ui.LanguagePreference
 import gr.myrights.app.ui.LocalLanguage
 import java.util.Locale
@@ -678,6 +680,45 @@ class SettingsJourneyTest {
         device.pressBack()
         compose.waitForIdle()
         assertTrue(device.wait(Until.hasObject(By.text("Τι χρειάζεστε;")), 8000))
+    }
+
+    @Test fun navigationLabelsFitOrRemainAccessibleAsIcons() = fixture { scenario ->
+        val ids = listOf(R.string.home, R.string.cases, R.string.services, R.string.settings)
+        for (code in listOf("el", "en", "sq", "ro", "bg", "sr", "tr")) {
+            val config = Configuration(app.resources.configuration).apply { setLocale(Locale.forLanguageTag(code)) }
+            val texts = app.createConfigurationContext(config).resources
+            scenario.onActivity { activity ->
+                activity.setContent {
+                    val density = LocalDensity.current.density
+                    CompositionLocalProvider(LocalLanguage provides code, LocalResources provides texts) {
+                        MyRightsTheme {
+                            Column {
+                                for ((width, scale) in listOf(360 to 1f, 288 to 1.3f, 256 to 2f)) {
+                                    CompositionLocalProvider(LocalDensity provides Density(density, scale)) {
+                                        Column(Modifier.width(width.dp)) { BottomDock(0) {} }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            compose.waitForIdle()
+            for (id in ids) {
+                val label = texts.getString(id)
+                val visible = compose.onAllNodes(hasTextExactly(label), useUnmergedTree = true)
+                val icons = compose.onAllNodes(hasContentDescription(label), useUnmergedTree = true)
+                val rows = visible.fetchSemanticsNodes().indices
+                assertEquals("$code $label", 3, rows.count() + icons.fetchSemanticsNodes().size)
+                if (code == "el") assertTrue(rows.count() in 1..2)
+                for (i in rows) {
+                    val layouts = mutableListOf<TextLayoutResult>()
+                    visible[i].performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
+                    assertEquals("$code $label", 1, layouts.single().lineCount)
+                    assertFalse("$code $label", layouts.single().hasVisualOverflow)
+                }
+            }
+        }
     }
 
     @Test fun languageControlKeepsWordsWholeInNarrowPanels() = fixture { scenario ->

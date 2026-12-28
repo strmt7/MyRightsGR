@@ -15,9 +15,9 @@
     "archive_sha256": "59a5c0c2da12311d75d965ce1f419498536b1a167fb28ff7dfc2dfd9cefa4157",
     "notice_sha256": "653d2e7a2bb02c79b897e826df9c3b2d8e8b1a3b2cef5e29585124fa455ddaf5"
   },
-  "com.google.android.gms:play-services-basement:18.10.0": {
-    "archive_sha256": "859963500c141053043e6b02ff3065609184078d8c72799f4d162058be52fff8",
-    "notice_sha256": "9737f0368fab4ef7d0ed4ea19e4a1b014eee309af6f723975a6595bc58adaeb6"
+  "com.google.android.gms:play-services-basement:18.12.1": {
+    "archive_sha256": "2ba3e16000fb304824f0a04c7084a375108842bbf00bdf29038a3a87dd0a18ae",
+    "notice_sha256": "495d49812bed7beaa237193d7d5859a57a4986b3044f259bc3e24a7fdbd45602"
   },
   "com.google.android.gms:play-services-location:19.0.0": {
     "archive_sha256": "6b205c43ba5df751eca8ce9dae7a58effafac7d637fb4fc708a7522d1b99cf80",

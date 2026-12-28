@@ -286,11 +286,13 @@ internal fun CaseDetailDialog(
                     var sources by remember { mutableStateOf(false) }
                     TextButton({ sources = !sources }) {
                         Text(if (isGreek) "Πηγές για τη διαδικασία" else tr("Sources for this procedure"))
-                        Icon(if (sources) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null)
+                        DisclosureArrow(sources)
                     }
-                    if (sources) {
-                        GuideAdvice(procedure, catalog, isGreek)
-                        References(procedure, catalog, isGreek)
+                    Disclosure(sources) {
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            GuideAdvice(procedure, catalog, isGreek)
+                            References(procedure, catalog, isGreek)
+                        }
                     }
                 }
             }

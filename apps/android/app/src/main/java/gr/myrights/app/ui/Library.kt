@@ -155,7 +155,7 @@ internal fun CasesTab(
             }
             val authority = procedure?.let { catalog.authorityById(it.authorityId) }
             Surface(onClick = { onSelectCase(record) }, shape = MaterialTheme.shapes.large) {
-                Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(record.state.display(isGreek), Modifier.weight(1f), style = fonts.labelLarge, color = colors.primary)
                         Icon(Icons.Outlined.ChevronRight, null)
@@ -223,8 +223,8 @@ internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Se
                         .padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically) {
                         if (!needsTextSpace) Token(if (match.id == "emergency_112") Icons.Outlined.Call else Icons.Outlined.AccountBalance)
-                        Column(Modifier.weight(1f)) {
-                            Text(group.title, style = fonts.titleSmall)
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(group.title, style = fonts.titleMedium)
                             val detail = if (!multiple) match.officialDomain
                                 else if (greek) "Σύνδεσμοι · ${group.links.size}" else tr("Links · {0}", group.links.size)
                             Text(detail, style = fonts.bodySmall, color = colors.primary)
@@ -233,11 +233,9 @@ internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Se
                                 if (name != group.title) Text(name, style = fonts.bodySmall, color = colors.onSurfaceVariant)
                             }
                         }
-                        Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
+                        DisclosureArrow(open)
                     }
-                    AnimatedVisibility(open,
-                        enter = if (options.reduceMotion) EnterTransition.None else expandVertically(tween(160)) + fadeIn(tween(130)),
-                        exit = if (options.reduceMotion) ExitTransition.None else shrinkVertically(tween(135)) + fadeOut(tween(90))) {
+                    Disclosure(open) {
                         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             group.links.forEach { link ->
                                 if (multiple) {
@@ -297,7 +295,7 @@ internal fun LanguagePreference(onChange: (String) -> Unit) {
             val space = constraints.maxWidth
             val showLabel = labelWidth <= space
             val iconWidth = with(LocalDensity.current) { tokenSize.roundToPx() + gap.roundToPx() }
-            val showIcon = !showLabel || labelWidth + iconWidth <= space
+            val showIcon = !showLabel || (!needsTextSpace && labelWidth + iconWidth <= space)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
                 if (showIcon) Token(Icons.Outlined.Language)
                 if (showLabel) Text(label, modifier = Modifier.weight(1f), style = style)
@@ -330,7 +328,7 @@ internal fun SettingsTab(
                 .toggleable(value = flagSecure, role = Role.Switch, onValueChange = onFlagSecureChanged), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (!needsTextSpace) Token(Icons.Outlined.VisibilityOff)
-                Text(if (isGreek) "Αποκλεισμός στιγμιότυπων οθόνης" else tr("Block screenshots"), Modifier.weight(1f), style = fonts.titleSmall)
+                Text(if (isGreek) "Αποκλεισμός στιγμιότυπων οθόνης" else tr("Block screenshots"), Modifier.weight(1f), style = fonts.titleMedium)
                 Switch(flagSecure, onCheckedChange = null)
             }
             Text(
@@ -397,10 +395,17 @@ internal fun SettingsTab(
                     SettingsSection.About -> {
                         Panel {
                             Text(if (isGreek) "Πώς λειτουργεί η εφαρμογή" else tr("How the app works"), style = fonts.titleMedium)
-                            Text(stringResource(R.string.disclaimer_short), style = fonts.bodyMedium)
-                            Text(stringResource(R.string.ai_act_notice), style = fonts.bodyMedium)
+                            Text(stringResource(R.string.disclaimer_short), style = fonts.bodyLarge)
+                            HorizontalDivider(color = colors.outlineVariant)
+                            Text(stringResource(R.string.ai_act_notice), style = fonts.bodyLarge)
+                        }
+                        Panel {
                             CatalogImport(app.catalogRepository, isGreek, onCatalogUpdated)
-                            TextButton({ showLicenses = true }) { Text(if (isGreek) "Άδειες λογισμικού" else tr("Software licenses")) }
+                            OutlinedButton({ showLicenses = true }, Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                                shape = MaterialTheme.shapes.medium) {
+                                Text(if (isGreek) "Άδειες λογισμικού" else tr("Software licenses"), Modifier.weight(1f))
+                                Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(20.dp))
+                            }
                             val status = when (catalog.status) {
                                 CatalogStatus.draft -> if (isGreek) "Σε αναμονή νομικού ελέγχου" else tr("Awaiting legal review")
                                 CatalogStatus.reviewed -> if (isGreek) "Έχει ελεγχθεί" else tr("Reviewed")

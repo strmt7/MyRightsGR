@@ -83,7 +83,7 @@ internal fun LanguageMenu(change: (String) -> Unit, full: Boolean = false) {
         FilledTonalButton({ open = true }, contentPadding = PaddingValues(horizontal = 10.dp),
             modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = description }) {
             Text(current.flag + " " + if (full) current.name else current.code.uppercase(), style = fonts.labelLarge)
-            Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null, Modifier.size(18.dp))
+            DisclosureArrow(open, Modifier.size(18.dp))
         }
         DropdownMenu(open, { open = false }, shape = MaterialTheme.shapes.large,
             containerColor = colors.surface, modifier = Modifier.widthIn(min = 214.dp, max = 260.dp)) {

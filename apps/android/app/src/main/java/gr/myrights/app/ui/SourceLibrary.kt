@@ -120,12 +120,9 @@ private fun GuideExcerpt(p: ProcedureRecord, catalog: CatalogPackage, greek: Boo
         else (if (greek) "Συμπτυγμένο" else tr("Collapsed"))
     TextButton({ expanded = !expanded }, Modifier.semantics { stateDescription = state }.fillMaxWidth().heightIn(min = 48.dp)) {
         Text(if (greek) p.titleEl else tr(p.titleEn), Modifier.weight(1f), style = fonts.titleMedium)
-        Icon(if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
+        DisclosureArrow(expanded)
     }
-    val reduced = LocalOptions.current.reduceMotion
-    AnimatedVisibility(expanded,
-        enter = if (reduced) EnterTransition.None else expandVertically(tween(160)) + fadeIn(tween(130)),
-        exit = if (reduced) ExitTransition.None else shrinkVertically(tween(135)) + fadeOut(tween(90))) {
+    Disclosure(expanded) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(if (greek) p.summaryEl else tr(p.summaryEn))
             val warnings = if (greek) p.warningsEl + p.exclusionsEl else (p.warningsEn + p.exclusionsEn).map { tr(it) }

@@ -704,10 +704,10 @@
     "pom_sha256": "2570b515c2717af386c890e97f644782e3f86da7b677a4ff1036147e7ea622a4",
     "url": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-base/18.5.0/play-services-base-18.5.0.pom"
   },
-  "com.google.android.gms:play-services-basement:18.10.0": {
+  "com.google.android.gms:play-services-basement:18.12.1": {
     "declared": "LicenseRef-Android-SDK-License-Agreement",
-    "pom_sha256": "d1f9c4b799294ff77d6ee4efde6851f2614b81a125bcb491941699f5c5f29a9e",
-    "url": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-basement/18.10.0/play-services-basement-18.10.0.pom"
+    "pom_sha256": "959b4b0b13e34744ef42a24a15a64b80e16726878bc68ff2a8dd1c6daee2035c",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-basement/18.12.1/play-services-basement-18.12.1.pom"
   },
   "com.google.android.gms:play-services-location:19.0.0": {
     "declared": "LicenseRef-Android-SDK-License-Agreement",
