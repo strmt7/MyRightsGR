@@ -54,12 +54,14 @@ internal object LocalModels : AssistantRuntime {
     // Guarded by lock. A new conversation is created from the visible transcript on every turn.
     private var engine: Engine? = null
     private var loaded: ModelPack? = null
+    private var loadedThreads = 0
     private var receipt: VerifiedModel? = null
 
     private fun unload() {
         val old = engine
         engine = null
         loaded = null
+        loadedThreads = 0
         old?.close()
     }
 
@@ -198,8 +200,11 @@ internal object LocalModels : AssistantRuntime {
 
     // Timing markers for opt-in device tests. No prompt or reply leaves this call.
     internal suspend fun generate(
-        context: Context, input: Dialogue, mark: ((String) -> Unit)? = null
+        context: Context, input: Dialogue, cpuThreads: Int = 2, mark: ((String) -> Unit)? = null
     ): String? = withTimeoutOrNull(120_000L) {
+        // Only profiling builds can request a different CPU configuration.
+        require(cpuThreads == 2 || (cpuThreads in 1..4 &&
+            context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0))
         exclusive {
             val tier = installed(context)
             if (tier == null || tier !in choices(context) || tier !in supported(context)) {
@@ -210,7 +215,7 @@ internal object LocalModels : AssistantRuntime {
                 unload()
                 receipt = null
             }
-            if (loaded != tier) {
+            if (loaded != tier || loadedThreads != cpuThreads) {
                 unload()
                 if (!verifyForLoad(context, tier, mark)) return@exclusive null
                 val directory = cache(context)
@@ -218,7 +223,7 @@ internal object LocalModels : AssistantRuntime {
                 if (tier !in choices(context) || !canPrepare(tier, space(directory))) return@exclusive null
                 currentCoroutineContext().ensureActive()
                 val settings = EngineConfig(modelPath = file(context).absolutePath,
-                    backend = Backend.CPU(threadCount = 2),
+                    backend = Backend.CPU(threadCount = cpuThreads),
                     cacheDir = directory.absolutePath, maxNumTokens = 2048)
                 val starting = Engine(settings)
                 try {
@@ -229,6 +234,7 @@ internal object LocalModels : AssistantRuntime {
                     currentCoroutineContext().ensureActive()
                     engine = starting
                     loaded = tier
+                    loadedThreads = cpuThreads
                 } finally {
                     if (engine !== starting) starting.close()
                 }

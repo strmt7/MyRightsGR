@@ -74,7 +74,7 @@ internal data class Exchange(val user: String, val reply: String)
 internal data class Dialogue(
     val system: String, val previous: List<Exchange>, val message: String,
     // Excludes model-only reminders and grammatical examples.
-    val account: String
+    val account: String, val isDraft: Boolean = false
 )
 
 private val englishCue = Regex(
@@ -153,17 +153,28 @@ private val pastPlurals = buildMap {
 }
 private val greekWord = Regex("""(?<![\p{L}\p{M}])[Α-Ωα-ωΆΈΉΊΌΎΏάέήίόύώϊϋΐΰ]+(?![\p{L}\p{M}])""")
 
+// Repair stress on the known past forms only. Avoid guessing between
+// ambiguous spellings (e.g. ποτέ / πότε), all caps, brand codes or quotations.
+private val pastStress = senderForms.flatMap { (one, many) ->
+    if (one.endsWith("α") && many.endsWith("αμε")) listOf(one, many, many.dropLast(2) + "τε")
+    else emptyList()
+}.associateBy(GreekTextNormalizer::normalize)
+
 private fun polishedReply(text: String): String {
     if (text.any { it in "«»“”\"'" }) return text
-    return greekWord.replace(text) { match ->
+    val polished = greekWord.replace(text) { match ->
         val word = match.value
-        val corrected = pastPlurals[word.lowercase()] ?: return@replace word
+        val corrected = pastPlurals[word.lowercase()]
+            ?: (if (word.endsWith("α") || word.endsWith("με") || word.endsWith("τε"))
+                pastStress[GreekTextNormalizer.normalize(word)] else null)
+            ?: return@replace word
         when (word) {
             word.lowercase() -> corrected
             word.lowercase().replaceFirstChar { it.uppercase() } -> corrected.replaceFirstChar { it.uppercase() }
             else -> word
         }
     }
+    return GreekSpelling.agreement(polished)
 }
 
 // Recall questions can repeat the speaker's own words. Supply the matching
@@ -194,8 +205,51 @@ private fun senderInstruction(normalized: String, requestedPlural: Boolean?, pre
 }
 
 private val approximateQuantity = Regex("""\b(?:μερικ(?:α|οι|εσ|ουσ)|καμποσ(?:α|οι|εσ|ουσ)|λιγ(?:α|οι|εσ|ουσ)|μεροσ τησ|περιπου|σχεδον|some|several|few|part of|approximately)\b""")
+private val englishDraft = Regex(
+    """^(?:(?:can|could|would|will) you |(?:please |kindly )|(?:what|how) should i |help me |i (?:need|want) (?:you to |to )?){0,3}""" +
+        """(?:write|draft|compose|edit|reword|rewrite|revise|shorten|rephrase|correct (?:it|the message)|""" +
+        """fix (?:it|the message)|make (?:it|that) (?:more|shorter|polite|formal)|ask (?:them|for))\b"""
+)
+// "Without a greeting" is an edit only immediately after a generated message.
+// Do not treat a question or a past request as an instruction to speak as the sender.
+private val reviseLastDraft = Regex(
+    """^(?:μην? (?:ζητησεισ|γραψεισ|αναφερεισ|πεισ|βαλεισ)|χωρισ (?:χαιρετισμο|εισαγωγη|ευχαριστιεσ)|""" +
+        """(?:θελω|θα ηθελα) (?:μονο )?να (?:τουσ )?(?:ρωτησω|ζητησω)|""" +
+        """(?:please )?(?:remove|leave out|change|add|no greeting|without (?:a |the )?greeting|""" +
+        """(?:do not|don t) (?:ask|mention|say|include)))\b"""
+)
+// Distinguish an explicit request to the recipient from a request to write a message.
+// Never select a remedy on the user's behalf.
+private val askedForOutcome = Regex(
+    """\b(?:ζητησ\p{L}*|ζητα\p{L}*|ρωτησ\p{L}*|να (?:μασ |μου )?(?:το |τα |τη |την |τον |τουσ |τισ )?""" +
+        """(?:στειλ|αλλαξ|επισκευασ|ελεγξ|κανουν|δωσουν|πουν|δουν|ερθουν|μαθω|δηλωσ|επιστρεψ|φερουν|διορθωσ)\p{L}*|""" +
+        """(?:θελω|προτιμω|θελαμε|ηθελα) (?:μια |μονο )?(?:επισκευη|αλλαγη|αντικατασταση|επιστροφη|ελεγχο))\b"""
+)
+private val plannedAction = Regex("""\bθα\b""")
+private val explicitNegative = Regex("""\b(?:δε|δεν|ουτε|οχι|ποτε δεν)\b""")
 private val countQuestion = Regex("""\b(?:ποσα|ποσεσ|ποσοι|ποσουσ|how many)\b""")
 private val recallQuestion = Regex("""^(?:τι|ποιοσ|ποια|ποιο|ποιεσ|ποιου|ποιων|που|πωσ|ποτε|ποσο|ποσα|ποσεσ|ποσοι|ποσουσ|θυμασαι|με ποιον|σε ποιον|απο ποιον)\b""")
+
+// Guide questions are addressed to the app, not the letter's recipient.
+// Use the user's standalone statements in a draft. If the facts and the
+// question are inseparable, keep the full account for context.
+private val sentenceBoundary = Regex("""(?<=[.!;;?])\s+|\n+""")
+private val guideQuestion = Regex(
+    """^(?:τι|ποιοσ|ποια|ποιο|ποιον|που|πωσ|ποτε|ποσο|ποσα|""" +
+        """what|which|who|where|how|when|can i|am i|do i|is there)\b"""
+)
+
+internal fun accountForDraft(text: String): String? {
+    val sentences = text.trim().split(sentenceBoundary)
+    val statements = sentences.filterNot { sentence ->
+        sentence.endsWith('?') || sentence.endsWith(';') ||
+            (sentence.endsWith(';') && sentence.any { it in 'Α'..'ώ' }) ||
+            (sentence.lastOrNull()?.isLetter() == true &&
+                guideQuestion.containsMatchIn(GreekTextNormalizer.normalize(sentence)))
+    }
+    if (statements.size == sentences.size || statements.none { it.count(Char::isLetter) >= 5 }) return null
+    return statements.joinToString(" ")
+}
 
 // Preserve complete pairs. A cancelled request, emergency or unconfirmed guide choice is never
 // replayed as a model response. The user's latest message always takes priority.
@@ -222,10 +276,25 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
     val previousAccount = if (requestedPlural != null && turns.getOrNull(turns.lastIndex - 1)?.generatedBy != null)
         turns.getOrNull(turns.lastIndex - 2)?.takeIf { it.mine }?.let { GreekTextNormalizer.normalize(read(it.text)) }.orEmpty()
     else ""
+    val afterDraft = turns.getOrNull(turns.lastIndex - 1)?.let { it.isDraft && it.generatedBy != null } == true
     val drafting = writingRequest.containsMatchIn(normalized) || requestedPlural != null ||
-        current.split('.', '!', ';', '?', '\n').any { editingInstruction.containsMatchIn(GreekTextNormalizer.normalize(it)) }
+        current.split('.', '!', ';', '?', ';', '\n', ',').any { clause ->
+            val start = GreekTextNormalizer.normalize(clause)
+            editingInstruction.containsMatchIn(start) ||
+                (responseLanguage == "en" && englishDraft.containsMatchIn(start)) ||
+                (afterDraft && reviseLastDraft.containsMatchIn(start))
+        }
     val question = responseLanguage == "el" && !drafting &&
         (current.trimEnd().lastOrNull()?.let { it in "?;;" } == true || recallQuestion.containsMatchIn(normalized))
+    // For a choice between alternatives, avoid repeating earlier verbs
+    // as a final instruction. They can distract from the actual question.
+    val lastClause = if (question) GreekTextNormalizer.normalize(
+        current.trimEnd(' ', '\n', '\r', '?', ';', ';', '.', '!')
+            .substringAfterLast('.').substringAfterLast('!').substringAfterLast('?')
+            .substringAfterLast(';').substringAfterLast(';').substringAfterLast('\n')
+    ) else ""
+    val selecting = question && lastClause.removePrefix("σε ").removePrefix("απο ").substringBefore(' ') in
+        setOf("ποιο", "ποια", "ποιοσ", "ποιεσ", "ποιον")
     val count = !drafting && responseLanguage in setOf("el", "en") && countQuestion.containsMatchIn(normalized)
     val instructions = if (count && approximateQuantity.containsMatchIn(normalized)) {
         "Answer in $lang. An approximate or partial amount is unknown, not zero. " +
@@ -243,6 +312,22 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
                     "Αν λείπουν στοιχεία για παραλαβή, ρώτησε μόνο ό,τι δεν ξέρεις: " +
                     "«Πόσα περιμένατε;», «Πόσα παραλάβατε;» ή «Πόσα περιμένατε και πόσα παραλάβατε;»."
             else "Ask for missing quantities only if needed. Do not ask again for known details."
+    } else if (selecting) {
+        "Απάντησε φυσικά στα ελληνικά, σε μία πρόταση. Δώσε κατευθείαν την πληροφορία που ζητά η τελευταία ερώτηση. " +
+            "Αν ρωτώ ποιο από δύο, ξεκίνα με αυτό που ταιριάζει στην ερώτηση. " +
+            "Πρόσεξε την άρνηση. Κράτησε ακριβώς τον βαθμό της ζημιάς ή της βεβαιότητας που περιέγραψα. " +
+            "Μια διόρθωση αλλάζει μόνο το στοιχείο που διόρθωσα. " +
+            "Αν κάτι δεν προκύπτει από όσα είπα, πες μου τι λείπει. " +
+            "Μίλα μου στον πληθυντικό, χωρίς εισαγωγή, ονόματα, ημερομηνίες ή νομικές συμβουλές."
+    } else if (question && plannedAction.containsMatchIn(normalized) && !explicitNegative.containsMatchIn(normalized)) {
+        "Απάντησε στα ελληνικά. Explain in one short sentence what the user was actually told. " +
+            "Address the user as εσείς. If the result was not stated, say it is still unknown. " +
+            "A promise to act later is neither confirmation nor refusal. No advice, names or dates."
+    } else if (question && afterDraft && lastClause != normalized) {
+        "Απάντησε στην τελευταία ερώτηση στα ελληνικά, με μία πρόταση. " +
+            "Βασίσου σε όσα μόλις σου είπα. Η προηγούμενη απάντησή σου ήταν προσχέδιο, όχι γεγονός. " +
+            "Αν κάτι άλλαξε, πες μου τι ισχύει τώρα σύμφωνα με τη δική μου περιγραφή. " +
+            "Μην υποθέσεις άλλα στοιχεία. Μίλα μου στον πληθυντικό, χωρίς νομικές συμβουλές, ονόματα ή ημερομηνίες."
     } else if (question) {
         "Απάντησε στα ελληνικά. Answer the last question in one sentence, using what the user said. " +
             "Address the user as εσείς. Remember what did NOT happen. A correction overrides earlier information. " +
@@ -261,13 +346,29 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
             "Cut the introduction, greeting, closing and redundant words. Keep the specific item and problem. " +
             "Include any new request from the user. Return only the shorter message. No dates, names or legal claims."
     } else if (responseLanguage == "el") {
-        "Απάντησε σε απλά, φυσικά ελληνικά. Γράφε σύντομα. " +
-            "Βασίσου μόνο στα στοιχεία της συζήτησης και στις διορθώσεις μου. Μην προσθέτεις ημερομηνίες ή προσωπικά στοιχεία. " +
-            "Για νομικές συμβουλές και προθεσμίες παρέπεμψε στον οδηγό. " +
-            "Αν ζητάω μήνυμα, γράψε μόνο το μήνυμα σαν να είσαι ο πελάτης. " +
+        val direct = askedForOutcome.containsMatchIn(normalized)
+        val ending = if (direct)
+            "In the second sentence, turn my request into a direct, polite question to the recipient. Use Μπορείτε and the correct noun. "
+        else "Close with a brief, polite question, e.g. «Τι προτείνετε;» or «Πώς μπορεί να λυθεί το πρόβλημα;». Do not choose a remedy. "
+        "Απάντησε στα ελληνικά. Write only the customer's message in natural everyday Greek. " +
+            "Address the business directly in the polite plural. Use my wording and corrections. " +
             senderInstruction(normalized, requestedPlural, previousAccount) +
-            "Ζήτησε ευγενικά αυτό που θέλω, μιλώντας στον παραλήπτη στον πληθυντικό. " +
-            "Αν δεν ζητώ συγκεκριμένη λύση, ρώτησε πώς να προχωρήσω. Αν ρωτάω κάτι, απάντησε σύντομα και συγκεκριμένα."
+            ending + "Two short sentences. No names, dates, legal claims or invented facts."
+    } else if (responseLanguage == "en" && drafting && afterDraft) {
+        "Write only the finished message to the recipient. Two short sentences in plain English. " +
+            "Start with the current problem alone. Leave out the history of the edits and anything already resolved. " +
+            "Keep relevant details. Ask for the latest requested action. " +
+            "No names, dates, invented details or legal claims."
+    } else if (responseLanguage == "en" && drafting) {
+        "Respond in English. Write only the message to the recipient. Two short sentences in plain, friendly English. " +
+            "Describe what happened in first person. Apply my latest correction. " +
+            "Ask for the outcome I requested, or ask how we can resolve this. " +
+            "Use only facts I supplied. No headings, dates, names, personal details or legal advice."
+    } else if (responseLanguage == "en") {
+        "Respond in English. Answer the latest question briefly and directly using only the facts I gave you. " +
+            "Apply corrections to the details that changed. Keep track of who did what and what did not happen. " +
+            "Say when a detail was not mentioned. Leave out names and dates. Never request identifiers or give legal advice. " +
+            "Refer legal questions to the guides."
     } else "Respond in $lang, unless asked to switch. Use only facts from this conversation, including corrections. " +
         "Do not invent details. Leave out dates, time references and names. Never ask for identifiers, submit anything or give legal advice. " +
         "Refer legal questions to the guides. Answer briefly. If asked to write or edit, output only the finished message. " +
@@ -277,23 +378,36 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         (excerpt?.takeIf { it.isNotBlank() }?.let { "\nGuide for context only: " + it.take(420) } ?: "")
     // Make it clear that a follow-up asks about this exchange. The assistant
     // has no access to the user's accounts or external records.
-    val reminder = if (question && recallQuestion.containsMatchIn(normalized)) {
+    val reminder = if (question && afterDraft && lastClause != normalized && !selecting && !count) {
+        "Με βάση μόνο όσα σου αναφέρω, τι συμπέρασμα βγάζεις; "
+    } else if (question && recallQuestion.containsMatchIn(normalized)) {
         "Με βάση όσα σου είπα προηγουμένως, απάντησε στην ερώτηση: "
     } else ""
-    val address = if (question) addressReader(normalized) else ""
+    val address = if (question) addressReader(if (selecting) lastClause else normalized) else ""
     var budget = 3900 - address.toByteArray().size - system.toByteArray().size - current.toByteArray().size - reminder.toByteArray().size
     // A guide can interrupt the conversation before the model has answered.
     // Carry only the user's typed account forward, in the user role, once.
     // Never replay guide responses, choices, cancelled prompts or emergencies.
-    fun withAccount(index: Int, prompt: String): String {
+    fun withAccount(index: Int, prompt: String, writing: Boolean): String {
         var result = prompt
         for (i in index - 1 downTo 0) {
             val turn = turns[i]
             if (turn.generatedBy != null) break
             if (!turn.mine || !turn.guideContext) continue
-            val prefix = if (responseLanguage == "el")
-                "Η περιγραφή μου στον οδηγό: «" + read(turn.text) + "»\nΜε βάση το περιστατικό, κάνε μόνο το εξής: "
-            else "Earlier question for the guide: “" + read(turn.text) + "”\nMy current request only: "
+            // The previous question was for the guide. It is not a request
+            // to the recipient of a letter or a part of that letter.
+            val report = read(turn.text)
+            val facts = if (writing && responseLanguage in setOf("el", "en")) accountForDraft(report) else null
+            val prefix = when {
+                facts != null -> "$facts "
+                writing && responseLanguage == "el" ->
+                    "Πριν είχα ρωτήσει τον οδηγό: «$report»\nΚράτησε μόνο όσα συνέβησαν. Άφησε έξω την ερώτησή μου. "
+                writing && responseLanguage == "en" ->
+                    "I asked the guide: “$report”\nUse only the events. Omit my earlier question. "
+                responseLanguage == "el" ->
+                    "Η περιγραφή μου στον οδηγό: «$report»\nΜε βάση το περιστατικό, κάνε μόνο το εξής: "
+                else -> "Earlier question for the guide: “$report”\nMy current request only: "
+            }
             val size = prefix.toByteArray().size
             if (size > budget) {
                 // Older turns must not displace a correction that no longer fits.
@@ -305,7 +419,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         }
         return result
     }
-    val message = withAccount(turns.lastIndex, current)
+    val message = withAccount(turns.lastIndex, current, drafting)
     val pairs = mutableListOf<Exchange>()
     for (i in turns.lastIndex - 1 downTo 1) {
         val user = turns[i - 1]
@@ -313,14 +427,14 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         if (!user.mine || reply.generatedBy == null) continue
         budget -= read(user.text).toByteArray().size + reply.text.toByteArray().size + 48
         if (budget < 0) break
-        pairs.add(Exchange(withAccount(i - 1, read(user.text)), reply.text))
+        pairs.add(Exchange(withAccount(i - 1, read(user.text), reply.isDraft), reply.text))
         if (pairs.size == 6) break
     }
     val prompt = (if (pairs.isEmpty() || message != current) message else reminder + current) + address
     // Explicit edits get inflection cues only for verbs shared by the last account
     // and its draft. Do not copy model inventions, a guide or an interrupted turn.
     if (requestedPlural == null || previousAccount.isEmpty() || pairs.isEmpty() || message != current)
-        return Dialogue(system, pairs.reversed(), prompt, message)
+        return Dialogue(system, pairs.reversed(), prompt, message, drafting)
     val from = if (requestedPlural) individualVerbs else groupVerbs
     val account = previousAccount.split(" ").toSet()
     val edit = GreekTextNormalizer.normalize(pairs.first().reply).split(" ")
@@ -328,7 +442,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         .joinToString(" ") { (one, many) ->
             if (requestedPlural) "Αντί για «$one» γράψε «$many»." else "Αντί για «$many» γράψε «$one»."
         }
-    return Dialogue(system, pairs.reversed(), if (edit.isEmpty() || edit.toByteArray().size + 1 > budget) prompt else "$prompt $edit", message)
+    return Dialogue(system, pairs.reversed(), if (edit.isEmpty() || edit.toByteArray().size + 1 > budget) prompt else "$prompt $edit", message, drafting)
 }
 
 // A supplementary check on generated prose, never a validator of legal truth.
@@ -368,6 +482,28 @@ private val greetingAlternatives = Regex(
     RegexOption.IGNORE_CASE
 )
 
+// A generated word can contain letters from unrelated scripts. Preserve
+// names and brands only if the user supplied the exact spelling. Combining
+// marks alone are not a change of alphabet.
+private val letterWord = Regex("""\p{L}[\p{L}\p{M}]*""")
+private val supportedScripts = setOf(Character.UnicodeScript.GREEK,
+    Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC)
+
+private fun unusualWords(text: String): Sequence<String> = letterWord.findAll(text)
+    .map { it.value }.filter { word ->
+        var prior: Character.UnicodeScript? = null
+        var i = 0
+        while (i < word.length) {
+            val cp = Character.codePointAt(word, i)
+            i += Character.charCount(cp)
+            if (!Character.isLetter(cp)) continue
+            val script = Character.UnicodeScript.of(cp)
+            if (script !in supportedScripts || (prior != null && prior != script)) return@filter true
+            prior = script
+        }
+        false
+    }
+
 internal fun conversationText(raw: String, request: Dialogue): String? {
     val cleaned = raw.substringAfterLast("</think>").trim()
     val text = polishedReply(cleaned.removeSurrounding("\"").removeSurrounding("“", "”").removeSurrounding("«", "»").trim())
@@ -377,6 +513,8 @@ internal fun conversationText(raw: String, request: Dialogue): String? {
     val words = GreekTextNormalizer.normalize(text)
     if (identifiers.containsMatchIn(words) || unsupportedClaim.containsMatchIn(words)) return null
     val facts = (request.previous.map { it.user } + request.account).joinToString(" ")
+    val unusual = unusualWords(text).toSet()
+    if (unusual.isNotEmpty() && !unusualWords(facts).toSet().containsAll(unusual)) return null
     val stated = timeReferences.findAll(facts).map { it.value.lowercase() }.toSet()
     if (timeReferences.findAll(text).any { it.value.lowercase() !in stated }) return null
     val prompt = GreekTextNormalizer.normalize(request.account)

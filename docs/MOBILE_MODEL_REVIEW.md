@@ -31,6 +31,20 @@ For a controlled comparison, run only `DialogueDeviceTest#timeColdWarmAndReopene
 
 Three development trials with E4B on an Android 16 x86-64 emulator measured 7.42, 3.90 and 3.75 seconds for the request after releasing the engine. With process-local verification reuse the same request took 2.42, 2.02 and 2.34 seconds. The initial trial built the native cache. Cold and warm file caches and host load can change these times considerably. These measurements do not establish physical phone performance or a reduction in first launch time.
 
+### Android 17 emulator checks
+
+In a cold run after restarting a six-core x86-64 API 37.2 emulator with 12 GB configured RAM, E4B took 103.70 seconds to finish a short answer. File verification finished at 51.39 seconds and native initialization at 52.63 seconds. The first generated chunk arrived at 102.93 seconds. The next answer took 1.85 seconds. Reopening the engine with the same verified file took 2.80 seconds including the answer. These are individual observations on a shared host. They show why initialization time alone is a poor measure of the wait. Keep cancellation available throughout.
+
+Use `DialogueDeviceTest#compareCpuConfigurations` with `syntheticCpu=true` to investigate CPU scaling on an isolated debug installation. The same three prompts run at each thread count, with three changes of order and a warm-up after reopening the engine. A development trial on the same emulator gave these median times in milliseconds. Each cell shows **first chunk / finished answer**.
+
+| Threads | Greek recall | English recall | Greek draft |
+| --- | --- | --- | --- |
+| 2 | 1090 / 2344 | 1069 / 1406 | 1170 / 4503 |
+| 3 | 860 / 2018 | 827 / 1175 | 885 / 3870 |
+| 4 | 713 / 1859 | 735 / 1074 | 717 / 3864 |
+
+The draft took about as long on three threads as on four. Host load, instruction wording and response length affect timings. Retest on physical ARM devices with memory, thermal and power observations before changing the two-thread default. This trial preceded the later wording changes.
+
 ### Quantities in conversation
 
 A follow-up in Greek, Greeklish or English can ask how many items were missing. The model should use the most recent correction, ask about vague quantities and keep an unknown price unknown. Check these independently in `countsUseCorrectionsAndRequireBothQuantities`. Read the full wording as well as running the assertions. During development the model got a quantity right while using the wrong verb form, and in another trial it treated a partial delivery as an empty one.
@@ -44,6 +58,10 @@ Use an isolated Android Studio emulator, debug application and an empty vault. I
 On an API 36 x86-64 emulator with 12 GB configured RAM and two CPU cores, the E4B trial retained corrections, distinguished objects, used follow-up context in Greek and Greeklish and reconstructed a two-event sequence. Twenty-four generated messages across eleven short scripts and the separate screen test passed their assertions. The screen test checked sending, a follow-up, cancellation, clearing and the emergency path. This is a small development suite. Earlier runs informed the prompts and spelling vocabulary. It is not a blind benchmark. Greek agreement, stress and politeness still varied. One draft for a dry cleaner had a grammatical error even though it retained the missing items. In one upgrade test the model mistook a follow-up about a purchase for a request to check an external account. The revised test now checks recall across three additional scenarios. The first cold request can take more than a minute, so test stopping and leaving the page during initialization. Other instruction variants passed the original checks despite dropping an item from a draft or proposing a remedy without being asked. Compare the draft itself with the prompt and the corrected request. New checks look for the described object and requested change. These checks cannot judge naturalness or fidelity on their own. E2B lost details on Greeklish in early trials. Require independent multilingual grading and physical tests before production.
 
 [Artificial Analysis](https://artificialanalysis.ai/articles/gemma-4-everything-you-need-to-know/) reported launch Intelligence Index scores of 19 for E4B and 15 for E2B. Those are general model results, separate from these exact quantizations and the phone tests. The [Greeklish research](https://aclanthology.org/2024.lrec-main.1330/) motivates checking variant spelling and mixed-language input. No external dictionary or dataset from the paper ships in the app.
+
+The Android 17 (API 37.2) E4B development check adds 87 turns in seven scripted tests and four drafts after guide questions. Use `syntheticDialogue=true` on a disposable debug installation with the matching file. Run the dialogue methods individually or together. Exclude the timing and CPU experiments. Also exercise the three settings journeys for mode persistence, reading sources without generation, interruption and clearing. The complete eleven-test run passed the automated checks. The chat tracks whether the previous reply was a draft for the next turn. A draft can use the incident described to a guide without treating the guide's text as testimony.
+
+Review the output separately from the assertion results. In one accepted Greek draft the assistant repeated that a vase arrived broken. Earlier trials conflated pending decisions with refusals, reversed the speaker, copied a question to a merchant or introduced characters from several alphabets within a word. New checks cover corrections, uncertainty and inserted text in unexpected scripts. Independent evaluation on unseen prompts and real devices remains open. Use fictional cases only. The instrumentation stream includes synthetic output and must never be enabled with a user's data.
 
 ## Evidence and shortlist
 

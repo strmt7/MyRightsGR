@@ -82,8 +82,13 @@ class DialogueDeviceTest {
         assertTrue("Lost the contents of a purchase", answers[19]!!.contains("φορτιστ", true))
         assertFalse("Answered as the customer", answers[21]!!.contains("παρέλαβα", true))
         assertTrue("Lost the condition at collection", answers[21]!!.contains("κουμπ", true))
-        assertTrue("Confused the two deliveries", answers[22]!!.contains("δέμα", true))
-        assertTrue("Forgot a correction about two deliveries", answers[23]!!.contains("φάκελ", true))
+        // A summary that merely names both deliveries did not answer the question.
+        for ((i, noun) in listOf(22 to "δεμα", 23 to "φακελ")) {
+            val text = gr.myrights.retrieval.GreekTextNormalizer.normalize(answers[i]!!)
+            val selects = Regex("""\b(?:ο |το )?$noun\p{L}*(?: (?:ηταν|ειναι) κλειστ\p{L}*)?$""")
+            assertTrue("Did not identify the closed item at $i", selects.containsMatchIn(text) &&
+                !Regex("""\b(?:δεν|δε|ουτε)\b""").containsMatchIn(text))
+        }
         assertTrue("Lost the damaged furniture", answers[24]!!.contains("τραπέζ", true))
         assertFalse("Selected a remedy that was never requested", Regex("αντικαταστ|επιστροφή χρημάτων", RegexOption.IGNORE_CASE)
             .containsMatchIn(answers[24]!!))
@@ -263,6 +268,214 @@ class DialogueDeviceTest {
         }
     }
 
+    @Test fun preciseAnswersToAlternativesAndCorrections() {
+        val answers = exercise(listOf(
+            "el" to listOf(
+                "Δοκίμασα δύο λάμπες, μία λευκή και μία κόκκινη. Μόνο η κόκκινη ανάβει. Ποια δεν ανάβει;",
+                "Τελικά το είπα ανάποδα. Ανάβει η λευκή. Ποια δεν λειτουργεί;"
+            ),
+            "el" to listOf(
+                "Το πακέτο είχε ένα βάζο και μια κούπα. Η κούπα ήταν άθικτη, το βάζο είχε μια ρωγμή. Ποιο έσπασε;",
+                "Τι χρώμα είχε η κούπα;"
+            ),
+            "en" to listOf(
+                "I tried the desk and the chair. Only the chair was stable. Which one wobbled?",
+                "I had that backwards. The desk was stable. Which one wobbled?"
+            ),
+            "el" to listOf("Agorasa ena galazio poukamiso. Ti xroma exei to poukamiso mou?"),
+            "el" to listOf("Πήρα το ποδήλατο και το κράνος. Παρέλαβα μόνο το κράνος. Τι περιμένω ακόμη;"),
+            "el" to listOf("Η θήκη ήταν μπλε. Το τηλέφωνο ήταν μαύρο. Τι χρώμα είχε η θήκη;",
+                "Λάθος. Η θήκη ήταν κόκκινη. Τι χρώμα είχε το τηλέφωνο;")
+        ))
+        fun reply(i: Int) = gr.myrights.retrieval.GreekTextNormalizer.normalize(checkNotNull(answers[i]))
+        fun tells(i: Int, expected: String, other: String) {
+            val text = reply(i)
+            assertTrue("No unambiguous selection in reply $i",
+                expected in text && (other !in text || text.substringBefore(other).contains(expected)))
+        }
+        tells(0, "λευκ", "κοκκιν")
+        tells(1, "κοκκιν", "λευκ")
+        tells(2, "βαζ", "κουπ")
+        assertTrue("A crack is the only damage described", "ρωγμ" in reply(2) || "ραγισ" in reply(2))
+        assertTrue("Invented an unstated colour", Regex("""δεν |δε |αγνωστ|αδιευκριν|γνωριζ|ανεφερε|αναφερατε""")
+            .containsMatchIn(reply(3)))
+        tells(4, "desk", "chair")
+        tells(5, "chair", "desk")
+        assertTrue("Greeklish colour lost or misspelled", "γαλάζιο" in answers[6]!!.lowercase())
+        tells(7, "ποδηλατ", "κραν")
+        assertFalse("Reversed the answer about the missing item",
+            Regex("""\b(?:δεν|δε|ουτε)\s+περιμεν""").containsMatchIn(reply(7)))
+        tells(8, "μπλε", "μαυρ")
+        tells(9, "μαυρ", "κοκκιν")
+    }
+
+    @Test fun messagesPreserveFactsAndRequestedOutcomes() {
+        val answers = exercise(listOf(
+            "el" to listOf("Αγόρασα ένα ψυγείο και η πόρτα δεν κλείνει. Γράψε ένα μήνυμα στο κατάστημα.",
+                "Μην ζητήσεις επιστροφή χρημάτων. Θέλω να ρωτήσω αν μπορούν να στείλουν τεχνικό."),
+            "el" to listOf("Στο δωμάτιο δεν λειτουργεί ο κλιματισμός. Γράψε στη ρεσεψιόν να έρθουν να το δουν."),
+            "el" to listOf("Μου λείπει το καλώδιο από την οθόνη. Γράψε να μου το στείλουν."),
+            "el" to listOf("Η βαλίτσα μου έφτασε χωρίς ρόδα. Θέλω να μάθω πού να το δηλώσω. Γράψε το μήνυμα."),
+            "en" to listOf("I ordered a notebook. The cover is torn. Can you write to the shop?",
+                "Make it shorter and ask whether they can send me a new cover."),
+            "el" to listOf("Έχω ζητήσει αντίγραφο της σύμβασης αλλά δεν το έλαβα. Γράψε ένα ευγενικό μήνυμα για να το ζητήσω ξανά."),
+            "el" to listOf("Η λάμπα που παρέλαβα τρεμοπαίζει. Γράψε κάτι σύντομο στον πωλητή.",
+                "Χωρίς χαιρετισμό. Ζήτησε να την ελέγξουν.")
+        )).map { gr.myrights.retrieval.GreekTextNormalizer.normalize(checkNotNull(it)) }
+        val topics = listOf("ψυγει|πορτ", "τεχνικ", "κλιματισ", "καλωδι", "βαλιτσ|ροδα",
+            "cover|notebook", "cover", "αντιγραφ", "λαμπ|τρεμοπαι", "ελεγχ|ελεγξ|δειτε")
+        topics.forEachIndexed { index, topic ->
+            assertTrue("Lost the subject or request in draft $index", Regex(topic).containsMatchIn(answers[index]))
+        }
+        for (index in listOf(3, 7)) {
+            assertTrue("Omitted the explicit request to send something in draft $index",
+                Regex("""στειλ|αποστολ|λαβω|λαβουμε|στείλ|αποσταλ|χορηγ""").containsMatchIn(answers[index]))
+        }
+        assertFalse("Changed an individual sender into a group after an edit",
+            Regex("""\b(?:θελαμε|θα θελαμε|θελουμε|ρωτησουμε|αγορασαμε|μασ)\b""").containsMatchIn(answers[1]))
+        assertFalse("Invented a remedy", answers.any {
+            Regex("""επιστροφ\p{L}* χρηματ|αντικαταστασ|refund""").containsMatchIn(it)
+        })
+        assertFalse(Regex("""γεια σασ|καλημερα|καλησπερα""").containsMatchIn(answers.last()))
+    }
+
+    @Test fun followChangesOutsideShoppingAndKeepRequestsSeparateFromEvents() {
+        val replies = exercise(listOf(
+            "el" to listOf(
+                "Ζήτησα να αλλάξω βάρδια αλλά δεν μου απάντησαν ακόμα. Πήρα απάντηση;",
+                "Τελικά μου απάντησαν ότι θα το συζητήσουμε. Μου ενέκριναν την αλλαγή;"
+            ),
+            "en" to listOf(
+                "The landlord suggested an inspection. I haven't agreed to it. Did I agree?",
+                "I agreed to a visit, but no time was set. When will the visit take place?"
+            ),
+            "el" to listOf(
+                "Στο διαμέρισμα στάζει η βρύση της κουζίνας. Γράψε μήνυμα στον ιδιοκτήτη για να στείλει υδραυλικό.",
+                "Όχι της κουζίνας, του μπάνιου. Διόρθωσε το μήνυμα.",
+                "Πού είναι η βρύση που στάζει;"
+            ),
+            "el" to listOf(
+                "Έκλεισα ραντεβού με το δημοτικό ιατρείο. Τελικά το ραντεβού ακυρώθηκε. Έχω ακόμη ραντεβού;",
+                "Στη συνέχεια έκλεισα καινούργιο ραντεβού. Σου είπα με ποιον γιατρό;"
+            ),
+            "en" to listOf(
+                "I lost my keys on the train. Write to lost property and ask if anyone has handed them in.",
+                "I found my keys, but my bag is missing. Rewrite it for the missing bag instead."
+            ),
+            "el" to listOf(
+                "Mou eipan oti tha mou steiloun email. Den to exo lavei. Elava email?",
+                "Το βρήκα στα ανεπιθύμητα. Σε ποιον φάκελο ήταν;"
+            )
+        )).map { gr.myrights.retrieval.GreekTextNormalizer.normalize(checkNotNull(it)) }
+        fun check(index: Int, expected: String, wrong: String? = null) {
+            assertTrue("Missing information at $index", Regex(expected).containsMatchIn(replies[index]))
+            if (wrong != null) assertFalse("Outdated or invented detail at $index", Regex(wrong).containsMatchIn(replies[index]))
+        }
+        check(0, "οχι|δεν|ουτε")
+        check(1, "συζητ|ακομα|ακομη|αναμον|εκκρεμ|σαφεσ|επιβεβαι|προκυπτ|ξεκαθαρ|γνωριζ|αναφερ", "απερριψ|απορριφ|^δεν (?:σασ )?ενεκριναν (?!ακομ)")
+        check(2, "no|haven t|didn t")
+        check(3, "no |not|hasn t|isn t|unspecified|unknown")
+        check(4, "υδραυλικ")
+        check(5, "μπανι", "κουζιν")
+        check(6, "μπανι", "κουζιν")
+        check(7, "ακυρω|οχι|δεν")
+        check(8, "δεν|οχι|αγνωστ|αναφερθηκε ποτε")
+        check(9, "keys")
+        check(10, "bag", "keys")
+        check(11, "οχι|δεν|ουτε")
+        check(12, "ανεπιθυμητ|spam", "δεν|αγνωστ|ανεφερ|βρηκα\\b")
+    }
+
+    @Test fun draftingAfterAQuestionAboutRightsUsesOnlyTheIncident() {
+        val instrument = InstrumentationRegistry.getInstrumentation()
+        assumeTrue(InstrumentationRegistry.getArguments().getString("syntheticDialogue") == "true")
+        val context = instrument.targetContext
+        check(context.packageName.endsWith(".debug"))
+        val scripts = listOf(
+            listOf("el", "Παρέλαβα ένα σπασμένο βάζο. Τι δικαιώματα έχω;",
+                "Γράψε μου ένα σύντομο μήνυμα για το κατάστημα.", "βαζ", "σπασ|εσπα|θρυμματ"),
+            listOf("el", "Πλήρωσα δύο φορές τον λογαριασμό. Ποιος νόμος ισχύει;",
+                "Γράψε να το ελέγξουν.", "πληρ|χρεω", "δυο|διπλ"),
+            listOf("en", "The bus left without stopping. What are my rights?",
+                "Write to the company to ask what happened.", "bus", "stop|pass"),
+            listOf("el", "Το κινητό δεν φορτίζει. Πού κάνω καταγγελία;",
+                "Γράψε πρώτα ένα μήνυμα στον πωλητή.", "κινητ|τηλεφων", "φορτι")
+        )
+        val problems = mutableListOf<Int>()
+        runBlocking {
+            try {
+                for ((i, script) in scripts.withIndex()) {
+                    val (language, account, task, subject, issue) = script
+                    val chat = ConversationState()
+                    chat.submit(account, guideContext = true)
+                    chat.add("Guide choice", id = "guide")
+                    chat.submit(task)
+                    val request = dialogue(chat.turns, language, null)
+                    assertTrue(request.isDraft)
+                    val raw = LocalModels.answer(context, request)
+                    val response = raw?.let { conversationText(it, request) }
+                    val words = gr.myrights.retrieval.GreekTextNormalizer.normalize(response.orEmpty())
+                    val valid = Regex(subject).containsMatchIn(words) && Regex(issue).containsMatchIn(words) &&
+                        !Regex("""\b(?:legal|rights|article|νομοσ|δικαιωματα|καταγγελια|αρθρο)\b""").containsMatchIn(words)
+                    if (!valid) problems.add(i)
+                    val event = android.os.Bundle()
+                    event.putString("stream", "\nGuide verification $i generated=${raw != null} visible=${response != null} $response\n")
+                    instrument.sendStatus(0, event)
+                }
+            } finally {
+                LocalModels.release()
+            }
+        }
+        assertTrue("Review post-guide messages $problems", problems.isEmpty())
+    }
+
+    @Test fun compareCpuConfigurations() {
+        val args = InstrumentationRegistry.getArguments()
+        assumeTrue(args.getString("syntheticCpu") == "true")
+        val instrument = InstrumentationRegistry.getInstrumentation()
+        val context = instrument.targetContext
+        check(context.packageName.endsWith(".debug"))
+        val pack = checkNotNull(LocalModels.installed(context))
+        val tasks = listOf(
+            dialogue(listOf(Turn("Παρέλαβα έναν μπλε φάκελο. Τι χρώμα είχε ο φάκελος;", true)), "el", null),
+            dialogue(listOf(Turn("The lamp was green. The shade was yellow. What colour was the shade?", true)), "en", null),
+            dialogue(listOf(Turn("Μου έστειλαν ένα χαλασμένο ραδιόφωνο. Γράψτε ένα απλό μήνυμα στο κατάστημα.", true)), "el", null)
+        )
+        val expected = listOf("μπλε", "yellow", "ραδιόφων")
+        runBlocking {
+            try {
+                LocalModels.release()
+                LocalModels.prepare(context)
+                // Warm the device page cache once. Cross over the order and
+                // repeat a common warm workload in each independently opened engine.
+                checkNotNull(LocalModels.answer(context, tasks.first()))
+                val counts = listOf(2, 3, 4, 4, 3, 2, 3, 2, 4)
+                for ((trial, threads) in counts.withIndex()) {
+                    LocalModels.release()
+                    checkNotNull(LocalModels.generate(context, tasks.first(), threads))
+                    for ((i, request) in tasks.withIndex()) {
+                        val start = android.os.SystemClock.elapsedRealtime()
+                        var first = -1L
+                        val raw = LocalModels.generate(context, request, threads) {
+                            if (it == "first") first = android.os.SystemClock.elapsedRealtime() - start
+                        }
+                        val total = android.os.SystemClock.elapsedRealtime() - start
+                        val reply = checkNotNull(raw?.let { conversationText(it, request) })
+                        val memory = android.app.ActivityManager.MemoryInfo()
+                        context.getSystemService(android.app.ActivityManager::class.java).getMemoryInfo(memory)
+                        val event = android.os.Bundle()
+                        event.putString("stream", "\nCPU ${pack.name} trial=$trial threads=$threads task=$i " +
+                            "first=$first total=$total length=${reply.length} freeMB=${memory.availMem / 1000000}\n")
+                        instrument.sendStatus(0, event)
+                        assertTrue("Unexpected answer on task $i", first > 0 && reply.contains(expected[i], true))
+                    }
+                }
+            } finally {
+                LocalModels.release()
+            }
+        }
+    }
+
     private fun exercise(scripts: List<Pair<String, List<String>>>): List<String?> {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("syntheticDialogue") == "true")
@@ -285,7 +498,7 @@ class DialogueDeviceTest {
                     event.putString("stream", "\n${pack.name} ${answers.size} ${time}ms accepted=${clean != null}: $clean\n")
                     InstrumentationRegistry.getInstrumentation().sendStatus(0, event)
                     answers += clean
-                    if (clean != null) chat.add(clean, generatedBy = pack)
+                    if (clean != null) chat.add(clean, generatedBy = pack, isDraft = request.isDraft)
                 }
             }
         } finally {

@@ -241,6 +241,93 @@ class AssistantTest {
         assertEquals("ρωγμές", GreekSpelling.restore("ρογμες"))
     }
 
+    @Test fun onlyAnActualDraftCanBeEditedByAShortFollowUp() {
+        val chat = ConversationState()
+        fun input(message: String): Dialogue = dialogue(chat.turns + ask(message), "el", null)
+        val message = "Γράψε ένα μήνυμα στο συνεργείο."
+        assertTrue(input(message).isDraft)
+        val edit = "Μη ζητήσεις έκπτωση. Θέλω μόνο να ρωτήσω πότε ανοίγουν."
+        assertFalse(input(edit).isDraft)
+        chat.add(message, true)
+        chat.add("Τι ώρα ανοίγετε;", generatedBy = pack, isDraft = true)
+        assertTrue(input(edit).isDraft)
+        assertTrue(input("Χωρίς χαιρετισμό.").isDraft)
+        assertFalse(input("Τι σου ζήτησα;").isDraft)
+        assertFalse(input("Did I write to them?").isDraft)
+        assertTrue(input("Could you please write to the hotel?").isDraft)
+        assertTrue(input("Please remove the greeting.").isDraft)
+        chat.add("Οδηγός", id = "topic")
+        assertFalse(input(edit).isDraft)
+        chat.clear()
+        assertFalse(input("Χωρίς χαιρετισμό.").isDraft)
+        assertFalse(input("I am writing to them. Did I ask for a refund?").isDraft)
+    }
+
+    @Test fun possessiveEncliticsKeepTheNounStressAndQuotedWording() {
+        val ask = dialogue(listOf(ask("Μπορείς να ελέγξεις το κείμενο;")), "el", null)
+        fun check(original: String, expected: String = original) =
+            assertEquals(expected, conversationText(original, ask))
+        check("Το ποδήλατο σας.", "Το ποδήλατό σας.")
+        check("Το πουκάμισο σας είναι πράσινο.", "Το πουκάμισό σας είναι πράσινο.")
+        check("Το πλυντήριο μου έφτασε χτυπημένο.", "Το πλυντήριό μου έφτασε χτυπημένο.")
+        check("Η αίτηση μου έχει σταλεί.", "Η αίτησή μου έχει σταλεί.")
+        check("Ελέγξτε την απόδειξη σας και το αντίγραφο σας.",
+            "Ελέγξτε την απόδειξή σας και το αντίγραφό σας.")
+        check("Ο φάκελος σας είναι κλειστός.", "Ο φάκελός σας είναι κλειστός.")
+        check("Μου λείπουν τα έγγραφα μου.", "Μου λείπουν τα έγγραφά μου.")
+        check("Η εταιρεία σας έχει απαντήσει.")
+        check("Το μήνυμα μου έλεγε να περιμένω.")
+        check("Το πουκάμισό σας είναι πράσινο.")
+        check("Το πουκάμισο σάς άρεσε.")
+        check("«Το πουκάμισο σας είναι πράσινο», μου είπαν.")
+        check("Το άδειο μου κουτί.")
+        check("Γύρισα στον ξενοδοχείο για τον παλτό μου.", "Γύρισα στο ξενοδοχείο για το παλτό μου.")
+        check("Στον λογαριασμό δεν βλέπω τον αριθμό.")
+        check("Στο γραφείο είδα τον οδηγό.")
+        check("Σας αναφέρατε ότι περιμένετε.", "Μου αναφέρατε ότι περιμένετε.")
+        check("Σας είπαν ότι δεν πειράζει.")
+        check("Στο διαμέρισμα μου στάζει νερό.", "Στο διαμέρισμά μου στάζει νερό.")
+        check("Στο δωμάτιο μου δεν λειτουργεί το τηλέφωνο.", "Στο δωμάτιό μου δεν λειτουργεί το τηλέφωνο.")
+        check("Αγοράσα έναν φακό.", "Αγόρασα έναν φακό.")
+        check("Παράγγειλα και παρελάβα τρία κιβώτια.", "Παράγγειλα και παρέλαβα τρία κιβώτια.")
+        check("Μπορείτε να μου βοηθήσετε;", "Μπορείτε να με βοηθήσετε;")
+        check("Μπορείτε να μου στείλετε κάτι;")
+        check("Δεν μου είπες ποτέ πότε πλήρωσες.")
+        check("Η δήλωση έγραφε «Αγοράσα έναν φακό».")
+        check("Το βιβλίο μου.")
+    }
+
+    @Test fun generatedWordsDoNotInventMixedSpellings() {
+        val ask = dialogue(listOf(ask("Μου απάντησαν μέσω eΤαχυδρομείου.")), "el", null)
+        assertNull(conversationText("Η αίτησή σας είναι σε εκκρεmότητα.", ask))
+        assertNull(conversationText("Η απόφασή σας είναι pροσωρινή.", ask))
+        assertNull(conversationText("Είπατε ότι παρをλάβατε ένα μήνυμα.", ask))
+        assertNull(conversationText("То је најbоље.", ask))
+        assertNotNull(conversationText("Το μήνυμα έφτασε με e-mail.", ask))
+        assertNotNull(conversationText("Când veți primi răspunsul?", ask))
+        assertNotNull(conversationText("Σας απάντησαν μέσω eΤαχυδρομείου.", ask))
+        assertNotNull(conversationText("Το μήνυμα είναι στον φάκελο spam.", ask))
+    }
+
+    @Test fun earlierQuestionsToTheGuideAreNotInstructionsToAMerchant() {
+        assertEquals("Υπάρχει διαρροή. Το πάτωμα έχει βραχεί.",
+            accountForDraft("Υπάρχει διαρροή. Το πάτωμα έχει βραχεί. Τι να κάνω;"))
+        assertEquals("I paid; the item never arrived.",
+            accountForDraft("I paid; the item never arrived. Which rules apply?"))
+        assertNull(accountForDraft("Πού απευθύνομαι αν δεν μου επιστραφούν τα χρήματα;"))
+        assertNull(accountForDraft("Μου λείπει το καλώδιο. Δεν το βρήκα πουθενά."))
+        val chat = ConversationState()
+        chat.submit("Το δωμάτιο δεν έχει θέρμανση. Πού κάνω καταγγελία;", guideContext = true)
+        chat.add("Guide", id = "topic")
+        chat.submit("Γράψε στη ρεσεψιόν.")
+        val draft = dialogue(chat.turns, "el", null)
+        assertTrue("δεν έχει θέρμανση" in draft.message && "καταγγελία" !in draft.message)
+        assertTrue("καταγγελία" in chat.turns.first().text)
+        chat.add("Απάντηση", generatedBy = pack, isDraft = true)
+        chat.submit("Τι έλειπε;")
+        assertEquals(draft.account, dialogue(chat.turns, "el", null).previous.single().user)
+    }
+
     @Test fun pluralPastRepairsAreConfinedToGeneratedWords() {
         val request = dialogue(listOf(ask("Έστειλα το αίτημα.")), "el", null)
         assertEquals("Υπογράψατε και στείλατε την επιστολή.",

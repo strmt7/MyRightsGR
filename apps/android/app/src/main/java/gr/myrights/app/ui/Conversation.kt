@@ -147,7 +147,8 @@ internal fun proposedTopics(found: List<Sector>, predictedKey: String?): List<Se
 internal data class Turn(
     val text: String, val mine: Boolean = false, val procedureId: String? = null,
     val generatedBy: ModelPack? = null, val guideContext: Boolean = false,
-    val lookup: CitationResult? = null
+    val lookup: CitationResult? = null,
+    val isDraft: Boolean = false
 )
 
 // Keep the pre-send navigation state only until another action changes the conversation.
@@ -205,11 +206,11 @@ internal class ConversationState {
     fun invalidate() { generation++ }
     fun add(
         text: String, mine: Boolean = false, id: String? = null, generatedBy: ModelPack? = null,
-        guideContext: Boolean = false, lookup: CitationResult? = null
+        guideContext: Boolean = false, lookup: CitationResult? = null, isDraft: Boolean = false
     ) {
         if (mine) submitted = null
         if (turns.size >= 48) turns.removeAt(0)
-        turns.add(Turn(text, mine, id, generatedBy, guideContext, lookup))
+        turns.add(Turn(text, mine, id, generatedBy, guideContext, lookup, isDraft && generatedBy != null && !mine))
     }
     fun clear() {
         invalidate()
@@ -360,7 +361,7 @@ internal fun ConversationPage(
                     if (chat.generation != token || !chat.visible) return@launch
                     val response = rawReply?.let { conversationText(it, input) }
                     when {
-                        response != null -> chat.add(response, generatedBy = selected)
+                        response != null -> chat.add(response, generatedBy = selected, isDraft = input.isDraft)
                         rawReply == null -> chat.add(if (greek) "Ο βοηθός δεν μπόρεσε να απαντήσει. Δοκιμάστε ξανά ή συνεχίστε με τους οδηγούς."
                             else tr("The assistant couldn’t reply. Try again or continue with the guides."))
                         else -> chat.add(if (greek) "Η απάντηση δεν ήταν αρκετά αξιόπιστη για να εμφανιστεί. Δείτε τον σχετικό οδηγό ή διατυπώστε διαφορετικά την ερώτησή σας."
