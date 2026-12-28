@@ -8,6 +8,8 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -33,8 +35,8 @@ import java.util.UUID
 internal class Session : ViewModel() {
     var tab by mutableIntStateOf(0)
     var intake by mutableStateOf(Intake())
-    var filter by mutableStateOf("")
-    var caseSearch by mutableStateOf("")
+    val filter = TextFieldState()
+    val caseSearch = TextFieldState()
     var caseFilter by mutableStateOf(CaseFilter.All)
     var preparation by mutableStateOf<PreparationDraft?>(null)
     var editing by mutableStateOf<String?>(null)
@@ -139,7 +141,7 @@ fun MyRightsAppRoot(
                 engine = engine,
                 retriever = retriever,
                 isGreek = isGreek,
-                onDirectory = { session.filter = ""; selectedTab = 2 },
+                onDirectory = { session.filter.clearText(); selectedTab = 2 },
                 onEmergency = { showEmergencyDialog = true },
                 onCreateCase = { match, description, factsMap ->
                     val activeCount = cases.count { it.state != CaseState.CLOSED }
@@ -171,7 +173,7 @@ fun MyRightsAppRoot(
                         updatedAtIso = now
                     )
                     if (!persistCases { app.vaultStore.addCase(cases, newCase) }) return@IntakeTab
-                    session.caseSearch = ""
+                    session.caseSearch.clearText()
                     session.caseFilter = CaseFilter.All
                     selectedTab = 1
                     if (session.intake.chatGuide != null) session.intake.closeChatGuide()
@@ -220,10 +222,10 @@ fun MyRightsAppRoot(
                     onFlagSecureChanged(true)
                     selectedTab = 0
                     session.intake = Intake()
-                    session.filter = ""
+                    session.filter.clearText()
                     session.editing = null
                     session.preparation = null
-                    session.caseSearch = ""
+                    session.caseSearch.clearText()
                     session.caseFilter = CaseFilter.All
                     caseId = null
                     vault = Result.success(emptyList())

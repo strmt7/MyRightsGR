@@ -15,6 +15,8 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -85,7 +87,7 @@ internal fun CasesTab(
     cases: List<CaseRecord>, catalog: CatalogPackage, isGreek: Boolean, isPro: Boolean,
     onSelectCase: (CaseRecord) -> Unit, onStart: () -> Unit, onUpgrade: () -> Unit
 ) {
-    var query by session::caseSearch
+    val query = session.caseSearch.text.toString()
     var filter by session::caseFilter
     val options = LocalOptions.current
     val shown = remember(cases, catalog, filter, query, options.newest, LocalLanguage.current) {
@@ -123,11 +125,13 @@ internal fun CasesTab(
             }
         }
         if (cases.isNotEmpty()) item {
-            OutlinedTextField(query, { query = it.take(100) }, Modifier.fillMaxWidth(), singleLine = true,
+            OutlinedTextField(state = session.caseSearch, modifier = Modifier.fillMaxWidth(),
+                inputTransformation = InputTransformation.maxLengthReject(100), lineLimits = TextFieldLineLimits.SingleLine,
+                keyboardOptions = KeyboardOptions(showKeyboardOnFocus = false),
                 label = { Text(if (isGreek) "Αναζήτηση με τίτλο ή διαδικασία" else tr("Case title or procedure")) },
                 leadingIcon = { Icon(Icons.Outlined.Search, null) },
                 trailingIcon = if (query.isEmpty()) null else {
-                    { IconButton({ query = "" }) { Icon(Icons.Outlined.Close, if (isGreek) "Εκκαθάριση αναζήτησης" else tr("Clear")) } }
+                    { IconButton({ session.caseSearch.clearText() }) { Icon(Icons.Outlined.Close, if (isGreek) "Εκκαθάριση αναζήτησης" else tr("Clear")) } }
                 }, shape = MaterialTheme.shapes.medium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (choice in CaseFilter.entries) {
@@ -144,7 +148,7 @@ internal fun CasesTab(
             Panel {
                 Text(if (isGreek) "Δεν βρέθηκαν υποθέσεις με αυτά τα κριτήρια" else tr("No cases match these filters"),
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = fonts.titleMedium)
-                TextButton({ query = ""; filter = CaseFilter.All }) {
+                TextButton({ session.caseSearch.clearText(); filter = CaseFilter.All }) {
                     Text(if (isGreek) "Εμφάνιση όλων" else tr("Show all cases"))
                 }
             }
@@ -184,7 +188,7 @@ internal fun CasesTab(
 
 @Composable
 internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Session) {
-    var filter by session::filter
+    val filter = session.filter.text.toString()
     val lang = LocalLanguage.current
     val options = LocalOptions.current
     val entries = remember(catalog, lang, options.alphabetical) {
@@ -197,11 +201,12 @@ internal fun AuthoritiesTab(catalog: CatalogPackage, greek: Boolean, session: Se
             Spacer(Modifier.height(8.dp))
             SourceLibrary(catalog, greek)
             Spacer(Modifier.height(12.dp))
-            OutlinedTextField(filter, { filter = it.take(160) }, Modifier.fillMaxWidth(), singleLine = true,
+            OutlinedTextField(state = session.filter, modifier = Modifier.fillMaxWidth(),
+                inputTransformation = InputTransformation.maxLengthReject(160), lineLimits = TextFieldLineLimits.SingleLine,
                 leadingIcon = { Icon(Icons.Outlined.Search, null) },
                 label = { Text(if (greek) "Αναζήτηση φορέα ή ιστοτόπου" else tr("Organisation or website")) },
                 trailingIcon = if (filter.isEmpty()) null else {
-                    { IconButton({ filter = "" }) { Icon(Icons.Outlined.Close, if (greek) "Εκκαθάριση αναζήτησης" else tr("Clear")) } }
+                    { IconButton({ session.filter.clearText() }) { Icon(Icons.Outlined.Close, if (greek) "Εκκαθάριση αναζήτησης" else tr("Clear")) } }
                 }, shape = MaterialTheme.shapes.medium)
             Text(if (greek) "Φορείς · ${shown.size}" else tr("Organisations · {0}", shown.size),
                 Modifier.padding(top = 18.dp, bottom = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },

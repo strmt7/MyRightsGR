@@ -94,7 +94,10 @@ internal class Intake {
         val topic = confirmed.sector ?: return
         chatGuide = Intake().apply {
             choose(topic, !confirmed.hasQuestions())
-            answers.putAll(confirmed.answers)
+            choices.putAll(confirmed.choices)
+            details.forEach { (key, field) ->
+                field.setTextAndPlaceCursorAtEnd(confirmed.detail(key).text.toString())
+            }
             stage = at
         }
     }
@@ -106,13 +109,28 @@ internal class Intake {
     var expanded by mutableStateOf(false)
     var submitted by mutableStateOf<String?>(null)
     val searching get() = submitted == query
-    val answers = mutableStateMapOf<String, String>()
+    private val choices = mutableStateMapOf<String, String>()
+    // Keep editors in the session, never in the saved-state bundle. Read directly
+    // from each editor so a fast Continue tap always includes the last keystroke.
+    private val details = mapOf("event_date" to TextFieldState(), "region" to TextFieldState())
+    fun detail(key: String) = details.getValue(key)
+    val answers: Map<String, String> by derivedStateOf {
+        buildMap {
+            putAll(choices)
+            details.forEach { (key, field) ->
+                if (field.text.isNotEmpty()) put(key, field.text.toString())
+            }
+        }
+    }
 
     private var answeredFor: String? = null
 
     private var skipDetails = false
     fun choose(item: Sector, direct: Boolean = false) {
-        if (item != sector || answeredFor != query) answers.clear()
+        if (item != sector || answeredFor != query) {
+            choices.clear()
+            details.values.forEach { it.clearText() }
+        }
         answeredFor = query
         sector = item
         skipDetails = direct
@@ -129,15 +147,15 @@ internal class Intake {
         if (key == "counterparty_type") return true
         when (sector?.key) {
             "consumer" -> {
-                if (answers["counterparty_type"] != "private_business") return false
+                if (choices["counterparty_type"] != "private_business") return false
                 if (key == "personal_purchase") return true
-                if (answers["personal_purchase"] != "true") return false
-                val contacted = answers["prior_company_contact"] == "true"
-                val mediation = contacted && answers["unresolved"] == "true"
-                val seller = answers["seller_location"]
+                if (choices["personal_purchase"] != "true") return false
+                val contacted = choices["prior_company_contact"] == "true"
+                val mediation = contacted && choices["unresolved"] == "true"
+                val seller = choices["seller_location"]
                 return when (key) {
-                    "event_date" -> answers["contract_channel"] in setOf("online", "distance", "off_premises") ||
-                        answers["issue_type"] in setOf("defect", "non_conformity", "warranty")
+                    "event_date" -> choices["contract_channel"] in setOf("online", "distance", "off_premises") ||
+                        choices["issue_type"] in setOf("defect", "non_conformity", "warranty")
                     "unresolved" -> contacted
                     "seller_location" -> mediation
                     "lawful_receipt", "court_filed" -> mediation && seller == "gr"
@@ -148,23 +166,28 @@ internal class Intake {
             }
             "banking" -> return when (key) {
                 "participating_provider", "policy_or_restructuring" ->
-                    answers["prior_company_contact"] == "true" && answers["financial_proceedings"] == "false"
+                    choices["prior_company_contact"] == "true" && choices["financial_proceedings"] == "false"
                 else -> true
             }
             "public_admin" -> Unit
             else -> return true
         }
-        if (answers["counterparty_type"] != "public_authority") return false
+        if (choices["counterparty_type"] != "public_authority") return false
         return when (key) {
-            "court_filed" -> answers["public_scope"] == "eu_right"
-            "desired_outcome" -> answers["public_scope"] == "gr"
+            "court_filed" -> choices["public_scope"] == "eu_right"
+            "desired_outcome" -> choices["public_scope"] == "gr"
             else -> true
         }
     }
 
     fun answer(key: String, value: String?) {
-        if (value == null) answers.remove(key) else answers[key] = value
-        answers.keys.filterNot(::isRelevant).forEach(answers::remove)
+        val field = details[key]
+        if (field != null) field.setTextAndPlaceCursorAtEnd(value.orEmpty())
+        else if (value == null) choices.remove(key) else choices[key] = value
+        choices.keys.filterNot(::isRelevant).forEach(choices::remove)
+        details.forEach { (name, editor) ->
+            if (editor.text.isNotEmpty() && !isRelevant(name)) editor.clearText()
+        }
     }
 
     fun facts(): Map<String, String> = buildMap {

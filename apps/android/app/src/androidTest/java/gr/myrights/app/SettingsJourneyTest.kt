@@ -265,6 +265,24 @@ class SettingsJourneyTest {
         }
     }
 
+    @Test fun guideKeepsNavigationVisibleUntilDateIsTapped() = fixture { scenario ->
+        tap("Αποστολές δεμάτων")
+        val date = compose.onNodeWithTag("detail-event_date")
+        date.performScrollTo()
+        device.waitForIdle(2000)
+        compose.onNodeWithText("Ρυθμίσεις").assertIsDisplayed()
+        date.performTouchInput { click() }
+        date.assertIsFocused().performTextInput("21/3/2026")
+        compose.waitForIdle()
+        scenario.onActivity {
+            assertEquals("2026-03-21", ViewModelProvider(it)[Session::class.java].intake.facts()["event_date"])
+        }
+        scenario.recreate()
+        compose.waitForIdle()
+        compose.onNodeWithTag("detail-event_date").performScrollTo()
+        compose.onNodeWithText("21/3/2026").assertIsDisplayed()
+    }
+
     @Test fun navigationStartsVisibleAndTheDescriptionAcceptsATapAndText() = fixture { scenario ->
         compose.onNodeWithText("Ρυθμίσεις").assertIsDisplayed()
         val field = compose.onNodeWithContentDescription("Περιγραφή")

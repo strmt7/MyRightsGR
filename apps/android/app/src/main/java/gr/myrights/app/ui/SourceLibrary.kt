@@ -58,7 +58,8 @@ internal fun SourceLibrary(catalog: CatalogPackage, greek: Boolean) {
             item {
                 OutlinedTextField(state = field, modifier = Modifier.fillMaxWidth(),
                     inputTransformation = InputTransformation.maxLengthReject(160),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search, showKeyboardOnFocus = false),
+                    shape = MaterialTheme.shapes.medium,
                     onKeyboardAction = { focus.clearFocus() },
                     lineLimits = TextFieldLineLimits.SingleLine,
                     leadingIcon = { Icon(Icons.Outlined.Search, null) },

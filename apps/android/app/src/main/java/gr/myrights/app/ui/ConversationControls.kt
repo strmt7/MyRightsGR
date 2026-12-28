@@ -135,7 +135,7 @@ internal fun ChatInput(
                         label = { Text(if (greek) "Μήνυμα" else tr("Your message")) },
                         lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = if (keyboard) 2 else 4),
                         inputTransformation = InputTransformation.maxLengthReject(messageSize),
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send, showKeyboardOnFocus = false),
                         onKeyboardAction = { if (enabled) ask(chat.draft) },
                         trailingIcon = {
                             FilledIconButton({ ask(chat.draft) }, enabled = enabled) {

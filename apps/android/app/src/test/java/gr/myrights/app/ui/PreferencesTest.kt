@@ -46,6 +46,32 @@ class PreferencesTest {
         input.back()
         assertEquals(Stage.Start, input.stage)
     }
+    @Test fun changingContextDiscardsIrrelevantDetailsAndChatCopiesAreIndependent() {
+        val input = Intake()
+        input.choose(sectors.single { it.key == "consumer" })
+        input.answer("counterparty_type", "private_business")
+        input.answer("personal_purchase", "true")
+        input.answer("contract_channel", "online")
+        input.detail("event_date").edit { append("21/3/2026") }
+        assertEquals("2026-03-21", input.facts()["event_date"])
+        input.answer("contract_channel", "store")
+        assertFalse("event_date" in input.answers)
+        input.answer("contract_channel", "online")
+        assertTrue(input.detail("event_date").text.isEmpty())
+
+        input.choose(sectors.single { it.key == "courier" })
+        input.answer("event_date", "21/3/2026")
+        val home = Intake()
+        home.openChatGuide(input)
+        val guide = requireNotNull(home.chatGuide)
+        assertEquals("2026-03-21", guide.facts()["event_date"])
+        guide.detail("event_date").edit { append("0") }
+        assertFalse("event_date" in guide.facts())
+        assertEquals("2026-03-21", input.facts()["event_date"])
+        guide.choose(sectors.single { it.key == "consumer" })
+        assertTrue(guide.answers.isEmpty())
+    }
+
     @Test fun chatGuideDoesNotReplaceTheExistingSearchOrShareAnswers() {
         val home = Intake()
         home.description.edit { append("search") }

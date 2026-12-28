@@ -11,6 +11,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -178,7 +180,8 @@ private fun StepBack(label: String, back: () -> Unit) {
 }
 
 @Composable
-private fun DetailEntry(field: Question, value: String, greek: Boolean, onValue: (String) -> Unit) {
+private fun DetailEntry(field: Question, editor: TextFieldState, greek: Boolean) {
+    val value = editor.text.toString()
     val isDate = field.key == "event_date"
     val badDate = isDate && value.isNotEmpty() && canonicalDate(value) == null
     val question = if (greek) field.el else tr(field.en)
@@ -187,11 +190,14 @@ private fun DetailEntry(field: Question, value: String, greek: Boolean, onValue:
     OutlinedTextField(
         // A pasted date with trailing digits must fail validation rather than
         // silently turning its first ten characters into a different date.
-        value, { onValue(it.take(120)) },
-        Modifier.fillMaxWidth().testTag("detail-" + field.key).semantics {
+        state = editor,
+        inputTransformation = InputTransformation.maxLengthReject(120),
+        modifier = Modifier.fillMaxWidth().testTag("detail-" + field.key).semantics {
             if (isDate) contentDescription = question
         },
-        label = { Text(if (!isDate) question else if (greek) "Ημερομηνία" else tr("Date")) }, singleLine = true,
+        label = { Text(if (!isDate) question else if (greek) "Ημερομηνία" else tr("Date")) }, lineLimits = TextFieldLineLimits.SingleLine,
+        keyboardOptions = KeyboardOptions(showKeyboardOnFocus = false),
+        shape = MaterialTheme.shapes.medium,
         isError = isDate && badDate, supportingText = if (isDate) {
             { Text(when {
                 badDate && greek -> "Ελέγξτε την ημερομηνία. Γράψτε πρώτα την ημέρα, π.χ. 21/3/2026."
@@ -206,10 +212,11 @@ private fun DetailEntry(field: Question, value: String, greek: Boolean, onValue:
 @Composable
 internal fun ConfirmDetail(state: Intake, field: Question, greek: Boolean) {
     // Keep the result stable until the user finishes typing and confirms.
-    var entry by remember(state, state.sector, state.answers[field.key]) {
-        mutableStateOf(state.answers[field.key].orEmpty())
+    val editor = remember(state, state.sector, field.key, state.answers[field.key]) {
+        TextFieldState(state.answers[field.key].orEmpty())
     }
-    DetailEntry(field, entry, greek) { entry = it }
+    DetailEntry(field, editor, greek)
+    val entry = editor.text.toString()
     val valid = if (field.key == "event_date") canonicalDate(entry) != null else entry.isNotBlank()
     Primary(stringResource(R.string.next_step), valid) { state.answer(field.key, entry.trim()) }
 }
@@ -234,7 +241,7 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
             val title = if (greek) field.el else tr(field.en)
             val value = state.answers[field.key]
             when (field.key) {
-                "event_date", "region" -> DetailEntry(field, value.orEmpty(), greek) { state.answer(field.key, it) }
+                "event_date", "region" -> DetailEntry(field, state.detail(field.key), greek)
                 else -> Panel(if (LocalOptions.current.reduceMotion) Modifier else Modifier.animateItem()) {
                     Text(title, style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
                     if (field.key == "participating_provider") {
