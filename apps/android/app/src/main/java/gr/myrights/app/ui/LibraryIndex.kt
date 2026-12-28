@@ -6,8 +6,8 @@ import gr.myrights.retrieval.GreekTextNormalizer
 
 // Search only what the library can show. A match is not a conclusion about eligibility.
 private val citationPattern = Regex("""(?<!\d)(\d{1,6})\s*/\s*(\d{1,6})(?!\d)""")
-private val lawPrefix = Regex(
-    """(?<!\p{L})(?:ν|νόμος|νομος|νόμου|νομου|n|nomos|law|ligji|legea|закон|kanun)\.?\s*(?=\d)""", RegexOption.IGNORE_CASE
+internal val lawPrefix = Regex(
+    """(?<![\p{L}\d])(?:ν|νόμος|νομος|νόμου|νομου|n|nomos|nomou|law|ligji|legea|закон|kanun)\.?\s*(?:(?:nr|бр|no)\.?\s*|№\s*)?(?=\d)""", RegexOption.IGNORE_CASE
 )
 
 private fun citationKeys(text: String): Set<String> =
@@ -62,7 +62,9 @@ internal class LibraryIndex(catalog: CatalogPackage) {
 
 // A chat lookup identifies publications, not entitlements. Only index titles here.
 // A reference mentioned in a summary may be a different law entirely.
-internal data class CitationResult(val ids: List<String>, val missing: List<String>)
+internal data class CitationResult(
+    val ids: List<String>, val missing: List<String>, val laws: List<String> = emptyList()
+)
 
 internal class CitationIndex(sources: List<SourceRecord>) {
     private val byNumber = sources.flatMap { source ->
@@ -72,21 +74,56 @@ internal class CitationIndex(sources: List<SourceRecord>) {
     fun lookup(message: String): CitationResult? {
         val text = calendarDate.replace(message, " ")
         val explicit = legalCue.containsMatchIn(text)
-        val keys = citationPattern.findAll(text).mapNotNull { match ->
+        // Do not treat an EU regulation, decree, date or another document with
+        // the same number as a Greek statute. Require the law cue immediately
+        // before each citation, or accept a single bare reference.
+        val starts = lawPrefix.findAll(text).associate { it.range.last + 1 to it.range.first }
+        val laws = linkedSetOf<String>()
+        val matched = linkedMapOf<String, MutableSet<String>>()
+        for (match in citationPattern.findAll(text)) {
             val (a, b) = match.destructured
             val key = "$a/$b"
+            val bare = text.trim() == match.value
+            val known = byNumber[key].orEmpty()
             // Month/year, year/month and ratios alone are not legal questions.
-            val publication = key in byNumber && (explicit || minOf(a.toInt(), b.toInt()) > 12 || text.trim() == key)
-            val lawNumber = a.length >= 3 && b.length == 4 && b.toInt() in 1800..2099
+            val publication = known.isNotEmpty() && (explicit || minOf(a.toInt(), b.toInt()) > 12 || bare)
+            val lawNumber = a.length in 3..5 && b.length == 4 && b.toInt() in 1800..2099
             val explicitNumber = explicit && (a.length == 4 || b.length == 4)
-            key.takeIf { publication || lawNumber || explicitNumber }
-        }.distinct().toList()
-        if (keys.isEmpty()) return null
-        val ids = keys.flatMap { byNumber[it].orEmpty() }.map { it.id }.distinct()
-        return CitationResult(ids, keys.filterNot(byNumber::containsKey))
+            if (!publication && !lawNumber && !explicitNumber) continue
+            val start = starts[match.range.first]
+            val before = text.substring(0, start ?: match.range.first).trimEnd()
+            val after = text.substring(match.range.last + 1).trimStart()
+            if (after.firstOrNull() == '/' && after.drop(1).trimStart().firstOrNull()?.isDigit() == true) continue
+            if (text.getOrNull(match.range.last + 1)?.isLetter() == true) continue
+            val cue = instrument.find(before)
+            val different = cue != null || euSuffix.containsMatchIn(after)
+            val statute = !different && (start != null || turkishLaw.containsMatchIn(after))
+            val ids = matched.getOrPut(key) { linkedSetOf() }
+            for (source in known) {
+                val domestic = lawPrefix.containsMatchIn(source.titleEl)
+                if (statute && !domestic || different && domestic) continue
+                if (cue?.groups?.get(1) != null) continue // No decrees or issue numbers in the title index.
+                if (cue?.groups?.get(2) != null && !source.titleEl.contains("Οδηγία", ignoreCase = true)) continue
+                if (cue?.groups?.get(3) != null && !source.titleEl.contains("Κανονισμός", ignoreCase = true)) continue
+                ids.add(source.id)
+            }
+            if (lawNumber && (statute || (bare && (known.isEmpty() || known.any { lawPrefix.containsMatchIn(it.titleEl) })))) {
+                laws.add(key)
+            }
+        }
+        if (matched.isEmpty()) return null
+        return CitationResult(matched.values.flatten().distinct(), matched.filterValues { it.isEmpty() }.keys.toList(), laws.toList())
     }
 
     private companion object {
+        val turkishLaw = Regex("""^sayılı\s+kanun\b""", RegexOption.IGNORE_CASE)
+        val euSuffix = Regex("""^/\s*(?:ΕΕ|EU|ΕΚ|EC)\b""", RegexOption.IGNORE_CASE)
+        // A numbered instrument may also have an EU marker before its number.
+        val instrument = Regex(
+            """(?<!\p{L})(?:(?:(π\.?\s*δ\.?|ν\.?\s*δ\.?|κ\.?υ\.?α\.?|φεκ(?:\s+\p{L}[΄'’]?)?|decree)|""" +
+                """(οδηγ[ίι]α|directive)|(κανονισμ[οό]ς|regulation))(?:\s+[(]?(?:εε|eu|εκ|ec)[)]?)?|[(]?(?:εε|eu|εκ|ec)[)]?)$""",
+            RegexOption.IGNORE_CASE
+        )
         val calendarDate = Regex("""(?<!\d)\d{1,4}\s*/\s*\d{1,2}\s*/\s*\d{1,4}(?!\d)""")
         val legalCue = Regex(
             """(?<!\p{L})(?:[νn]\.|νόμ|νομ|nom|law|άρθρ|αρθρ|article|οδηγ|κανονισ|directive|regulation|ligj|lege|закон|kanun|gdpr|γκπδ|εε\b|eu\b)""",

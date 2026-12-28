@@ -34,6 +34,19 @@ class LibraryIndexTest {
         }
     }
 
+    @Test fun numberedRulesAndLawsAreNotInterchangeable() {
+        val index = CitationIndex(catalog.sources)
+        for (query in listOf("Κανονισμός (ΕΕ) 4727/2020", "Π.Δ. 4053/2012", "ΦΕΚ Α΄ 5104/2024",
+            "Law 2024/1689", "Ν. 1177/2010", "Π.Δ. 261/2004", "Οδηγία (ΕΕ) 2024/1689",
+            "Regulation 2011/83/EU")) {
+            assertTrue(query, index.lookup(query)?.ids.isNullOrEmpty())
+        }
+        assertTrue(index.lookup("Οδηγία 2011/83/ΕΕ")!!.ids.isNotEmpty())
+        assertTrue(index.lookup("Κανονισμός (ΕΕ) 2024/1689")!!.ids.isNotEmpty())
+        assertTrue(index.lookup("1177/2010")!!.laws.isEmpty())
+        assertEquals(listOf("src_gr_postal"), index.lookup("Ν. 4053/2012 και ΠΔ 4053/2012")?.ids)
+    }
+
     @Test fun citationsDoNotJoinAnUnrelatedNumberAndYear() {
         val record = LibraryEntry(listOf("Αίτηση προσφυγής", "5104", "1994"),
             listOf("Ν. 5104/2024", "Ν. 2251/1994", "Άρθρο 72 παρ. 1"))

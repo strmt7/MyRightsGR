@@ -27,7 +27,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 
-private enum class LibraryView { Sources, Guides, TimeLimits }
+private enum class LibraryView { Sources, Guides, TimeLimits, Gazette }
 
 /** A reading index, separate from the eligibility engine and handoff flow. */
 @Composable
@@ -44,6 +44,9 @@ internal fun SourceLibrary(catalog: CatalogPackage, greek: Boolean) {
     val index = remember(catalog, lang) { LibraryIndex(catalog) }
     var view by remember { mutableStateOf(LibraryView.Sources) }
     val field = remember { TextFieldState() }
+    val state = rememberGazette()
+    val gazette = (state as? GazetteState.Ready)?.index
+    val laws = remember(gazette, field.text) { gazette?.search(field.text.toString()).orEmpty() }
     val query = remember(field.text) { LibraryQuery(field.text.toString()) }
     val results = remember(query, index) {
         index.sources.filterValues { it.matches(query) }.keys.toList()
@@ -52,15 +55,27 @@ internal fun SourceLibrary(catalog: CatalogPackage, greek: Boolean) {
         index.guides.filterValues { it.matches(query) }.keys.toList()
     }
     val timed = remember(guides) { guides.filter { it.deadlineRule != null } }
+    val options = buildMap {
+        fun add(option: LibraryView, label: String, count: Int) = put(option, "$label · $count")
+        add(LibraryView.Sources, title, results.size)
+        add(LibraryView.Guides, if (greek) "Οδηγοί" else tr("Guides"), guides.size)
+        add(LibraryView.TimeLimits, if (greek) "Προθεσμίες" else tr("Time limits"), timed.size)
+        if (gazette != null) add(LibraryView.Gazette, if (greek) "Νόμοι" else tr("Laws"), laws.size)
+    }
     PageDialog(title, greek, { visible = false }) {
         val focus = LocalFocusManager.current
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        val list = androidx.compose.foundation.lazy.rememberLazyListState()
+        LazyColumn(Modifier.fillMaxSize().testTag("library-list"), state = list, contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
-                OutlinedTextField(state = field, modifier = Modifier.fillMaxWidth(),
+                OutlinedTextField(state = field, modifier = Modifier.fillMaxWidth().testTag("library-search"),
+                    labelPosition = TextFieldLabelPosition.Above(),
                     inputTransformation = InputTransformation.maxLengthReject(160),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search, showKeyboardOnFocus = false),
                     shape = MaterialTheme.shapes.medium,
-                    onKeyboardAction = { focus.clearFocus() },
+                    onKeyboardAction = {
+                        focus.clearFocus()
+                        if (field.text.isNotBlank()) list.requestScrollToItem(1)
+                    },
                     lineLimits = TextFieldLineLimits.SingleLine,
                     leadingIcon = { Icon(Icons.Outlined.Search, null) },
                     trailingIcon = if (field.text.isEmpty()) null else {
@@ -68,25 +83,53 @@ internal fun SourceLibrary(catalog: CatalogPackage, greek: Boolean) {
                             Icon(Icons.Outlined.Close, if (greek) "Εκκαθάριση αναζήτησης" else tr("Clear"))
                         } }
                     },
-                    label = { Text(if (greek) "Αναζήτηση θέματος, νόμου ή πηγής" else tr("Search by topic, law or source")) })
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LibraryView.entries.forEach { option ->
-                        val label = when (option) {
-                            LibraryView.Sources -> title
-                            LibraryView.Guides -> if (greek) "Οδηγοί" else tr("Guides")
-                            LibraryView.TimeLimits -> if (greek) "Προθεσμίες" else tr("Time limits")
-                        }
-                        val count = when (option) {
-                            LibraryView.Sources -> results.size
-                            LibraryView.Guides -> guides.size
-                            LibraryView.TimeLimits -> timed.size
-                        }
-                        FilterChip(selected = view == option, onClick = { focus.clearFocus(); view = option },
-                            label = { Text("$label · $count") }, modifier = Modifier.testTag("library-" + option.name))
+                    label = {
+                        if (view == LibraryView.Gazette) Text(if (greek) "Αριθμός νόμου, έτος ή ημερομηνία δημοσίευσης"
+                            else tr("Law number, year or publication date"))
+                        else Text(if (greek) "Αναζήτηση θέματος, νόμου ή πηγής" else tr("Search by topic, law or source"))
+                    })
+                val compact = needsTextSpace
+                var choose by remember { mutableStateOf(false) }
+                if (compact) {
+                    TextButton({ choose = !choose }, Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                        .testTag("library-choose").semantics {
+                            stateDescription = if (choose) (if (greek) "Αναπτυγμένο" else tr("Expanded"))
+                                else (if (greek) "Συμπτυγμένο" else tr("Collapsed"))
+                        }) {
+                        Text(options.getValue(view), Modifier.weight(1f), style = fonts.labelLarge)
+                        DisclosureArrow(choose)
                     }
                 }
-                if (catalog.status == gr.myrights.domain.CatalogStatus.draft) Text(stringResource(R.string.unreviewed), Modifier.padding(top = 12.dp), style = fonts.bodySmall)
-                if (lang !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
+                if (!compact || choose) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        options.forEach { (option, label) ->
+                            FilterChip(selected = view == option, onClick = {
+                                focus.clearFocus()
+                                view = option
+                                choose = false
+                            }, label = { Text(label, Modifier.padding(vertical = 4.dp)) },
+                                modifier = Modifier.testTag("library-" + option.name))
+                        }
+                    }
+                }
+                GazetteStatus(state, greek)
+                if (view == LibraryView.Gazette && gazette != null) {
+                    if (laws.size > 1) GazetteScope(gazette, greek)
+                } else {
+                    if (catalog.status == gr.myrights.domain.CatalogStatus.draft)
+                        Text(stringResource(R.string.unreviewed), Modifier.padding(top = 12.dp), style = fonts.bodySmall)
+                    if (lang !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
+                }
+            }
+            if (view == LibraryView.Gazette) {
+                if (laws.isEmpty()) item {
+                    Text(if (greek) "Δεν βρέθηκε νόμος στο ευρετήριο." else tr("No matching law in this index."))
+                }
+                items(laws, key = { "law-" + it.number }) {
+                    Panel { GazetteEntry(it, greek, showDetails = laws.size == 1) }
+                }
+                if (gazette != null && laws.size <= 1) item { GazetteScope(gazette, greek) }
+                return@LazyColumn
             }
             if (view != LibraryView.Sources) {
                 val visibleGuides = if (view == LibraryView.TimeLimits) timed else guides

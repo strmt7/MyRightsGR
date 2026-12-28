@@ -74,10 +74,7 @@ internal fun MessageBubble(
                     if (last && !turn.mine) liveRegion = LiveRegionMode.Polite
                 })
                 turn.lookup?.let { result ->
-                    result.missing.forEach { number ->
-                        Text(number + " · " + if (greek) "Δεν βρέθηκε στη βιβλιοθήκη" else tr("No matches"),
-                            style = fonts.bodyMedium)
-                    }
+                    GazetteCitations(result, greek)
                     result.ids.forEach { id ->
                         catalog.sourceById(id)?.let { source ->
                             HorizontalDivider(Modifier.padding(vertical = 6.dp))

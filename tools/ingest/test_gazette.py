@@ -1,0 +1,141 @@
+"""Synthetic fixtures only. No private database or network is needed."""
+import csv
+import hashlib
+import sqlite3
+import tempfile
+import unittest
+from contextlib import closing
+from datetime import date
+from pathlib import Path
+from unittest.mock import patch
+
+import export_gazette as gazette
+
+
+class GazetteTest(unittest.TestCase):
+    cutoff = date(2003, 12, 31)
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        home = Path(temp.name)
+        self.root = home / "archive"
+        self.output = home / "private" / "test.mrg"
+        self.folder = self.root / "pdf"
+        self.folder.mkdir(parents=True)
+        self.csv = self.root / "VerifiedLaws.csv"
+        self.db = self.root / "LawsGR.sqlite3"
+        self.rows = []
+        with closing(sqlite3.connect(self.db)) as db:
+            db.executescript("""
+                CREATE TABLE headings(series,year,issue,printed,kind,number,url,sha);
+                CREATE TABLE timeline(url,sha,status,cutoff,source_date);
+                CREATE TABLE documents(sha,size,pages);
+                CREATE TABLE pages(sha,page);
+                CREATE TABLE visual_acts(sha,kind,number,page);
+            """)
+            for number, day, issue, title in [(1, "2001-02-16", 4, 1),
+                                               (2, "2001-02-16", 4, 2),
+                                               (3, "2001-02-15", 5, 1)]:
+                data = f"%PDF-example-{issue}".encode()
+                digest = hashlib.sha256(data).hexdigest()
+                url = f"https://api.et.gr/apiFEK/1/2001/{issue}/pdf"
+                if title == 1:
+                    (self.folder / f"{digest}.pdf").write_bytes(data)
+                    db.execute("INSERT INTO documents VALUES (?,?,2)", (digest, len(data)))
+                    db.execute("INSERT INTO headings VALUES (1,2001,?,?,'law',?,?,?)",
+                               (issue, issue, number, url, digest))
+                    db.execute("INSERT INTO timeline VALUES (?,?,'in-range',?,?)",
+                               (url, digest, self.cutoff.isoformat(), day))
+                else:
+                    db.execute("INSERT INTO visual_acts VALUES (?,'law',?,?)", (digest, number, title))
+                db.execute("INSERT INTO pages VALUES (?,?)", (digest, title))
+                self.rows.append([number, 2001, issue, day, url, digest, len(data),
+                                  2, "OK", "2004-01-01T10:00:00+00:00", title])
+            db.commit()
+        self.save(self.rows)
+
+    def save(self, rows):
+        with self.csv.open("w", encoding="utf-8-sig", newline="") as out:
+            writer = csv.writer(out)
+            writer.writerow(gazette.COLUMNS)
+            writer.writerows(rows)
+
+    def build(self):
+        return gazette.build(self.root, self.cutoff, 1, 3)
+
+    def test_numeric_only_snapshot_is_deterministic_with_shared_issue_and_reversed_dates(self):
+        payload = self.build()
+        self.assertEqual(len(payload), 20 + 30 + 64)
+        self.assertEqual(gazette.HEADER.unpack_from(payload), (b"MRGFEK1\n", 20031231, 1, 3))
+        self.assertEqual(gazette.ENTRY.unpack_from(payload, 30), (20010216, 4, 2, 2))
+        self.assertEqual(hashlib.sha256(payload[:-32]).digest(), payload[-32:])
+        pins = b"".join(bytes.fromhex(r[5]) for r in self.rows)
+        self.assertEqual(hashlib.sha256(pins).digest(), payload[-64:-32])
+        self.assertNotIn(b"https:", payload)
+        self.assertNotIn(b"PDF", payload)
+        gazette.export(self.root, self.output, self.cutoff, 1, 3)
+        self.assertEqual(payload, self.output.read_bytes())
+        for unsafe in (self.output, self.root / "another.mrg", gazette.ROOT / "private.mrg",
+                       self.output.with_suffix(".pdf")):
+            with self.subTest(path=unsafe.name), self.assertRaises(ValueError):
+                gazette.export(self.root, unsafe, self.cutoff, 1, 3)
+
+    def test_rejects_truncation_ambiguity_or_noncanonical_metadata(self):
+        for rows in (self.rows[:-1], self.rows[1:], self.rows[::-1], self.rows + [self.rows[-1]]):
+            self.save(rows)
+            with self.assertRaises(ValueError):
+                self.build()
+        for column, bad in [
+            (0, "02"), (1, 2002), (2, 0), (3, "2001-02-29"), (3, "2004-11-04"),
+            (3, "2001-02-17"), (4, "https://example.invalid"), (5, "a" * 64), (6, -1), (7, 1),
+            (8, "UNKNOWN"), (9, "2003-04-04"), (9, "1998-06-07T00:00:00+00:00"), (10, 3), (10, 1),
+        ]:
+            with self.subTest(column=column, bad=bad), self.assertRaises(ValueError):
+                copy = [row.copy() for row in self.rows]
+                copy[1][column] = bad
+                self.save(copy)
+                self.build()
+
+    def test_receipt_requires_title_and_timeline_evidence(self):
+        for operation in [
+            "UPDATE timeline SET status='unknown'",
+            "UPDATE timeline SET cutoff='2006-12-01'",
+            "UPDATE headings SET printed=0",
+            "DELETE FROM visual_acts",
+            "DELETE FROM pages WHERE page=2",
+            "UPDATE documents SET pages=3",
+            "INSERT INTO visual_acts SELECT * FROM visual_acts",
+        ]:
+            with self.subTest(operation=operation):
+                with closing(sqlite3.connect(self.db)) as db:
+                    backup = self.db.read_bytes()
+                    db.execute(operation)
+                    db.commit()
+                with self.assertRaises(ValueError):
+                    self.build()
+                self.db.write_bytes(backup)
+
+    def test_change_during_readback_and_replaced_pdf_do_not_produce_an_asset(self):
+        original = gazette._compare
+
+        def modify(*args):
+            original(*args)
+            with closing(sqlite3.connect(self.db)) as db:
+                db.execute("DELETE FROM visual_acts")
+                db.commit()
+
+        with patch.object(gazette, "_compare", side_effect=modify), self.assertRaises(ValueError):
+            gazette.export(self.root, self.output, self.cutoff, 1, 3)
+        self.assertFalse(self.output.exists())
+
+    def test_same_size_replacement_fails_before_publication(self):
+        pdf = next(self.folder.glob("*.pdf"))
+        pdf.write_bytes(pdf.read_bytes()[:-1] + b"X")
+        with self.assertRaises(ValueError):
+            gazette.export(self.root, self.output, self.cutoff, 1, 3)
+        self.assertFalse(self.output.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -42,6 +42,7 @@ jobs:
         run: |
           python tools/ingest/check_sources.py
           python tools/ingest/test_archive.py
+          python tools/ingest/test_gazette.py
       - name: Verify the synthetic examples are reproducible
         run: python tests/golden/generate_seed_cases.py --check
       - name: Run GreekRightsBench seed benchmark

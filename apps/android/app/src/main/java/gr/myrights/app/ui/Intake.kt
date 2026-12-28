@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.*
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.platform.LocalFocusManager
@@ -335,7 +336,7 @@ private fun Start(
             width >= 327.dp && available >= tileWidth * 2 + 12.dp -> 2
             else -> 1
         }
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = if (compact) PaddingValues(horizontal = gutter, vertical = 10.dp) else pageInsets, verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp)) {
+        LazyColumn(Modifier.fillMaxSize().testTag("home-list"), contentPadding = if (compact) PaddingValues(horizontal = gutter, vertical = 10.dp) else pageInsets, verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp)) {
             item {
                 if (compact && options.showChat) Row(Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

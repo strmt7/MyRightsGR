@@ -193,6 +193,9 @@ internal fun CaseDetailDialog(
     }
 
     PageDialog(if (isGreek) "Στοιχεία υπόθεσης" else tr("Case details"), isGreek, leave) {
+        // Use the page window's manager. Otherwise returning from a confirmation
+        // can bring the editor and keyboard back over the action just selected.
+        val pageFocus = androidx.compose.ui.platform.LocalFocusManager.current
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
             verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -463,12 +466,12 @@ internal fun CaseDetailDialog(
             }
             Panel {
                 if (caseRecord.state.canTransitionTo(CaseState.CLOSED) && !caseRecord.awaitingReconciliation) {
-                    OutlinedButton(onClick = { confirmClose = true }, modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(onClick = { pageFocus.clearFocus(); confirmClose = true }, modifier = Modifier.fillMaxWidth()) {
                         Text(if (isGreek) "Αρχειοθέτηση υπόθεσης" else tr("Archive case"))
                     }
                 }
                 TextButton(
-                    onClick = { confirmDelete = true },
+                    onClick = { pageFocus.clearFocus(); confirmDelete = true },
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
                 ) {
                     Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp))

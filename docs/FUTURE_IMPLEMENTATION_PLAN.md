@@ -21,6 +21,10 @@ The review workflow now binds decisions to the reviewed catalog and localized le
 
 The [assistant trials](MOBILE_MODEL_REVIEW.md) exposed false statements about contacting a recipient. Test the direct explanation for send requests, visible unsent status, first-person contact and corrections, including declined or missed actions, in the next independent language review. The generative Play build and its in-app report channel are still open decisions.
 
+The screenshot setting now covers windows already on screen when the choice changes. Capture checks with synthetic content passed on Android 8 and Android 17 emulators. Verify compositor timing during app switching on physical devices, including vendor launchers and screen recorders. The assistant now handles corrections to whole-item delivery counts. Review its assumptions about partial deliveries, corrections and changes of subject with independent examples.
+
+A [private Gazette evaluation](GUIDE_REVIEW.md#private-law-index) links the library and chat to original Greek issues by number, date and title page. The first checked snapshot spans 2,919 consecutive law numbers from 2453/1997 to 5371/2026 across 2,915 distinct PDFs. This does not measure overall coverage. Keep the index out of the release until the source, reuse rights and review requirements are resolved. No OCR, consolidated law, translated legislation or model training follows from a successful lookup.
+
 ## Work in order
 
 ### 1. Remove engineering obstacles to review

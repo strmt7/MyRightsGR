@@ -82,22 +82,7 @@ internal fun ReferenceLink(id: String, catalog: CatalogPackage, greek: Boolean, 
     catalog.sourceById(id)?.let { source ->
         val url = remember(repository, source) { repository.readingLink(source) }
         if (url != null) {
-            FilledTonalButton(onClick = {
-                // A fixed reference link only. No case, query, attachment or recipient.
-                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toASCIIString().toUri())) }
-                    .onFailure {
-                        Toast.makeText(context, if (greek) "Δεν άνοιξε η σελίδα της πηγής." else tr("Couldn’t open this page."),
-                            Toast.LENGTH_SHORT).show()
-                    }
-            }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("source-" + id)) {
-                Column(Modifier.weight(1f)) {
-                    if (label != null) Text(label, style = fonts.labelLarge)
-                    Text(url.host, style = if (label == null) fonts.labelLarge else fonts.bodySmall)
-                }
-                Spacer(Modifier.width(8.dp))
-                Icon(Icons.AutoMirrored.Outlined.OpenInNew,
-                    if (greek) "Άνοιγμα πηγής στο πρόγραμμα περιήγησης" else tr("Open source in browser"), Modifier.size(18.dp))
-            }
+            ReadingButton(url, id, greek, label)
         } else {
             Text(if (greek) "Ο σύνδεσμος δεν είναι διαθέσιμος ακόμη."
                 else tr("This link isn’t available yet."), style = fonts.bodySmall)
@@ -117,5 +102,32 @@ internal fun ReadingLinks(p: ProcedureRecord, catalog: CatalogPackage, greek: Bo
     for (id in links.distinct()) {
         val source = catalog.sourceById(id) ?: continue
         ReferenceLink(id, catalog, greek, if (greek) source.titleEl else tr(source.titleEn))
+    }
+}
+
+@Composable
+internal fun GazetteLink(law: GazetteLaw, greek: Boolean) {
+    ReadingButton(java.net.URI(law.link), "gazette-" + law.number, greek,
+        if (greek) "Άνοιγμα ΦΕΚ" else tr("Open the Government Gazette"))
+}
+
+@Composable
+private fun ReadingButton(url: java.net.URI, id: String, greek: Boolean, label: String?) {
+    val context = LocalContext.current
+    FilledTonalButton(onClick = {
+        // A fixed reference link only. No case, query, attachment or recipient.
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toASCIIString().toUri())) }
+            .onFailure {
+                Toast.makeText(context, if (greek) "Δεν άνοιξε η σελίδα της πηγής." else tr("Couldn’t open this page."),
+                    Toast.LENGTH_SHORT).show()
+            }
+    }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("source-" + id)) {
+        Column(Modifier.weight(1f)) {
+            if (label != null) Text(label, style = fonts.labelLarge)
+            Text(url.host, style = if (label == null) fonts.labelLarge else fonts.bodySmall)
+        }
+        Spacer(Modifier.width(8.dp))
+        Icon(Icons.AutoMirrored.Outlined.OpenInNew,
+            if (greek) "Άνοιγμα πηγής στο πρόγραμμα περιήγησης" else tr("Open source in browser"), Modifier.size(18.dp))
     }
 }

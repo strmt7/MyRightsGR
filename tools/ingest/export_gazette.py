@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Build a private reading index from checked Gazette A publications.
+
+No network, user documents, text extraction, new legal rules or approvals.
+The private archive is read-only. Recheck originals once per distinct issue.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import os
+import re
+import sqlite3
+import struct
+import tempfile
+from contextlib import closing
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+MAGIC = b"MRGFEK1\n"
+HEADER = struct.Struct(">8sIII")  # format, cutoff (YYYYMMDD), first law, count
+ENTRY = struct.Struct(">IHHH")  # publication day, issue, title page, PDF pages
+COLUMNS = (
+    "Αριθμός", "Έτος", "ΦΕΚ Α΄", "Ημερομηνία", "Πρωτότυπο", "SHA-256",
+    "Bytes", "Σελίδες", "Έλεγχος αρχείου", "Έναρξη UTC", "Σελίδα PDF",
+)
+MAX_NUMBER = 99_999
+FIRST_YEAR = 1975
+
+
+def _positive(value: str, maximum: int) -> int:
+    if not re.fullmatch(r"[1-9][0-9]{0,11}", value) or int(value) > maximum:
+        raise ValueError("Invalid integer in Gazette receipt")
+    return int(value)
+
+
+def _records(raw: bytes, cutoff: date, first: int, last: int):
+    reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
+    if tuple(next(reader, ())) != COLUMNS:
+        raise ValueError("Expected the checked register with a title page column")
+    records, issues, identities, locations = [], {}, {}, set()
+    for expected, fields in enumerate(reader, first):
+        if len(fields) != len(COLUMNS) or expected > last or fields[0] != str(expected):
+            raise ValueError(f"Missing, duplicate or unexpected law at {expected}")
+        _, year, issue, day, url, digest, size, pages, ok, stamp, page = fields
+        published = date.fromisoformat(day)
+        checked = datetime.fromisoformat(stamp)
+        number = _positive(issue, 65535)
+        length = _positive(size, 2**40 - 1)
+        total = _positive(pages, 65535)
+        start = _positive(page, total)
+        if (ok != "OK" or year != str(published.year) or day != published.isoformat()
+                or not FIRST_YEAR <= published.year or published > cutoff
+                or checked.utcoffset() != timedelta(0) or checked > datetime.now(timezone.utc)
+                or checked.date() < published
+                or url != f"https://api.et.gr/apiFEK/1/{year}/{number}/pdf"
+                or not re.fullmatch("[a-f0-9]{64}", digest)):
+            raise ValueError(f"Unverified or inconsistent receipt for law {expected}")
+        identity = (day, digest, length, total)
+        if (issues.setdefault(url, identity) != identity or identities.setdefault(digest, url) != url
+                or (url, start) in locations):
+            raise ValueError(f"Conflicting Gazette or repeated title location for law {expected}")
+        locations.add((url, start))
+        records.append((expected, published.year, number, day, url, digest, length, total, start))
+    if len(records) != last - first + 1:
+        raise ValueError("Incomplete register")
+    return records
+
+
+def _compare(root: Path, cutoff: date, first: int, last: int, records) -> None:
+    uri = (root / "LawsGR.sqlite3").resolve(strict=True).as_uri() + "?mode=ro"
+    with closing(sqlite3.connect(uri, uri=True, timeout=10)) as db:
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("BEGIN")
+        extra = ""
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='visual_acts'").fetchone():
+            extra = """
+                UNION ALL SELECT a.number,h.year,h.issue,h.url,h.sha,a.page
+                FROM sheet h JOIN visual_acts a ON a.sha=h.sha
+                WHERE a.kind='law' AND a.page>=2"""
+        # An issue can contain more than one law. A later title page needs
+        # its own independently observed record, even if a number is missing.
+        rows = db.execute("""
+            WITH sheet AS (
+                SELECT year,issue,number,url,sha FROM headings
+                WHERE series=1 AND kind='law' AND printed=issue AND number>0 AND year>=1975
+            ), acts(n,y,i,url,sha,pg) AS (
+                SELECT number,year,issue,url,sha,1 FROM sheet""" + extra + """
+            )
+            SELECT a.n,a.y,a.i,t.source_date,a.url,a.sha,d.size,d.pages,a.pg
+            FROM acts a JOIN documents d USING(sha)
+            JOIN timeline t ON t.url=a.url AND t.sha=a.sha
+            JOIN pages p ON p.sha=a.sha AND p.page=a.pg
+            WHERE t.status='in-range' AND t.cutoff=? AND t.source_date<=?
+            AND a.n BETWEEN ? AND ? ORDER BY a.n
+        """, (cutoff.isoformat(), cutoff.isoformat(), first, last)).fetchall()
+        if rows != records:
+            raise ValueError("Gazette dates, title pages or original file records do not agree")
+
+
+def _ymd(day: date) -> int:
+    return day.year * 10000 + day.month * 100 + day.day
+
+
+def build(root: Path, cutoff: date, first: int, last: int) -> bytes:
+    if not (FIRST_YEAR <= cutoff.year <= 2099 and 1 <= first <= last <= MAX_NUMBER):
+        raise ValueError("Invalid cutoff or law range")
+    register = root / "VerifiedLaws.csv"
+    with register.open("rb") as stream:
+        raw = stream.read((last - first + 1) * 512 + 1024)
+        if stream.read(1):
+            raise ValueError("Register exceeds the requested range")
+    records = _records(raw, cutoff, first, last)
+    _compare(root, cutoff, first, last, records)
+
+    body = bytearray(HEADER.pack(MAGIC, _ymd(cutoff), first, len(records)))
+    binding = hashlib.sha256()
+    verified = set()
+    for law, year, issue, day, url, digest, size, pages, page in records:
+        if digest not in verified:
+            path = root / "pdf" / f"{digest}.pdf"
+            with path.open("rb") as stream:
+                if os.fstat(stream.fileno()).st_size != size or stream.read(5) != b"%PDF-":
+                    raise ValueError(f"Invalid original PDF for law {law}")
+                stream.seek(0)
+                if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                    raise ValueError(f"PDF bytes differ for law {law}")
+            verified.add(digest)
+        body += ENTRY.pack(_ymd(date.fromisoformat(day)), issue, page, pages)
+        binding.update(bytes.fromhex(digest))
+    # Do not keep a read transaction open during a large sequential read.
+    _compare(root, cutoff, first, last, records)
+    body += binding.digest()
+    body += hashlib.sha256(body).digest()
+    return bytes(body)
+
+
+def export(root: Path, output: Path, cutoff: date, first: int, last: int) -> None:
+    root = root.resolve(strict=True)
+    target = output.resolve()
+    if (target.suffix != ".mrg" or target.is_relative_to(ROOT) or target.is_relative_to(root)
+            or target.exists() or output.is_symlink()):
+        raise ValueError("Choose a new private .mrg file outside the repository and archive")
+    payload = build(root, cutoff, first, last)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as handle:
+        temp = Path(handle.name)
+        try:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+            handle.close()
+            # Publish the completed file only if no file appeared in the meantime.
+            if os.name == "nt":
+                temp.rename(target)
+            else:
+                os.link(temp, target)
+        finally:
+            handle.close()
+            temp.unlink(missing_ok=True)
+    print(f"Checked {last - first + 1} laws, {first} through {last}. Index size {len(payload)} bytes.")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--cutoff", required=True, type=date.fromisoformat)
+    parser.add_argument("--first", required=True, type=int)
+    parser.add_argument("--last", required=True, type=int)
+    args = parser.parse_args()
+    try:
+        export(args.archive, args.output, args.cutoff, args.first, args.last)
+    except (csv.Error, OSError, sqlite3.Error, ValueError, OverflowError) as error:
+        print(f"Gazette export failed ({type(error).__name__}). Check the date, range, register and originals.")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

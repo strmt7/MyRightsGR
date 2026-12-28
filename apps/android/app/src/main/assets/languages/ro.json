@@ -1331,5 +1331,15 @@
   "It sounds like you received more than you expected. Is that right?": "Din ce îmi spuneți, ați primit mai multe decât așteptați. Am înțeles bine?",
   "Nothing is missing.": "Nu lipsește nimic.",
   "You’re missing one.": "Lipsește o bucată.",
-  "You’re missing {0}.": "Lipsesc {0}."
+  "You’re missing {0}.": "Lipsesc {0}.",
+  "Laws": "Legi",
+  "Law {0}": "Legea nr. {0}",
+  "Government Gazette A {0}": "Monitorul Oficial al Greciei, seria A, nr. {0}",
+  "PDF · Page {0} of {1}": "PDF · Pagina {0} din {1}",
+  "Open the Government Gazette": "Deschide Monitorul Oficial",
+  "Law number, year or publication date": "Numărul legii, anul sau data publicării",
+  "No matching law in this index.": "Nu am găsit nicio lege care să corespundă căutării în acest index.",
+  "The law index couldn’t be opened.": "Indexul legilor nu a putut fi deschis.",
+  "The original Greek text may have been amended since publication.": "Este posibil ca textul original în limba greacă să fi fost modificat după publicare.",
+  "Laws {0} to {1}, published on or before {2}.": "De la Legea nr. {0} la Legea nr. {1}. Sunt incluse publicațiile până la {2} inclusiv."
 }

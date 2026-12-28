@@ -83,6 +83,12 @@ def scan_leaks_and_zero_cost() -> list[str]:
                               cwd=ROOT, capture_output=True)
     if tracking.returncode or tracking.stdout:
         issues.append("[private_google_configuration] inspect the Git index")
+    archive = subprocess.run(
+        ["git", "ls-files", "-z", "--", ":(icase)*.mrg", ":(icase)*VerifiedLaws.csv", ":(icase)*LawsGR.sqlite3*"],
+        cwd=ROOT, capture_output=True,
+    )
+    if archive.returncode or archive.stdout:
+        issues.append("[private_law_archive] inspect the Git index")
     # Keep workstation-specific terms private. Never echo matched text in CI logs.
     terms_file = ROOT / ".git" / "private-terms"
     terms = terms_file.read_text(encoding="utf-8").splitlines() if terms_file.is_file() else []

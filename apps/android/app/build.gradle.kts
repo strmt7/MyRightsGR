@@ -1,5 +1,8 @@
 import groovy.json.JsonSlurper
+import java.nio.ByteBuffer
+import java.nio.file.Files
 import java.security.MessageDigest
+import java.time.LocalDate
 import java.util.HexFormat
 import java.util.zip.ZipFile
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
@@ -12,6 +15,7 @@ plugins {
 
 // A clean checkout is an offline preview. Never infer permission to connect
 // or upload mappings from the mere presence of a developer configuration.
+val gazetteIndex = providers.gradleProperty("myrightsGazette")
 val reporting = providers.gradleProperty("myrightsFirebase").orNull == "true"
 val publishMapping = providers.gradleProperty("myrightsUploadMapping").orNull == "true"
 require(!publishMapping || reporting) { "Mapping upload requires a configured Firebase build" }
@@ -57,6 +61,7 @@ android {
 
     buildTypes {
         release {
+            buildConfigField("boolean", "PRIVATE_GAZETTE", "false")
             buildConfigField("boolean", "CRASH_REPORTS_CONFIGURED", reporting.toString())
             if (reporting) {
                 configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> {
@@ -79,9 +84,11 @@ android {
             proguardFile("assistant-rules.pro")
             signingConfig = signingConfigs.getByName("debug")
             buildConfigField("boolean", "CRASH_REPORTS_CONFIGURED", "false")
+            buildConfigField("boolean", "PRIVATE_GAZETTE", gazetteIndex.isPresent.toString())
         }
         debug {
             buildConfigField("boolean", "CRASH_REPORTS_CONFIGURED", "false")
+            buildConfigField("boolean", "PRIVATE_GAZETTE", gazetteIndex.isPresent.toString())
             applicationIdSuffix = ".debug"
             manifestPlaceholders["launcherTitle"] = "Dev · GR"
             isDebuggable = true
@@ -265,6 +272,65 @@ val collectEmbeddedNotices = tasks.register<CollectEmbeddedNotices>("collectEmbe
     })
 }
 
+// Optional, private evaluation asset. Never expose a directory of research
+// files as an asset source and never attach this task to a release variant.
+@org.gradle.work.DisableCachingByDefault(because = "Private publication index")
+abstract class PrepareGazetteIndex : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val index: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val destination: DirectoryProperty
+
+    @TaskAction
+    fun prepare() {
+        val file = index.get().asFile
+        require(file.extension == "mrg" && file.length() in 94L..1_000_074L) { "Invalid Gazette index" }
+        val bytes = file.inputStream().use { it.readNBytes(1_000_075) }
+        val buffer = ByteBuffer.wrap(bytes)
+        require(bytes.size in 94..1_000_074 && ByteArray(8).also { buffer.get(it) }
+            .contentEquals("MRGFEK1\n".toByteArray())) { "Unknown Gazette format" }
+        val cutoff = buffer.int
+        val first = buffer.int
+        val count = buffer.int
+        require(first in 1..99_999 && count in 1..(100_000 - first) && bytes.size == 84 + 10 * count)
+        val digest = MessageDigest.getInstance("SHA-256")
+        digest.update(bytes, 0, bytes.size - 32)
+        require(MessageDigest.isEqual(digest.digest(), bytes.copyOfRange(bytes.size - 32, bytes.size))) {
+            "Changed Gazette index"
+        }
+        fun day(value: Int) = LocalDate.of(value / 10_000, value / 100 % 100, value % 100)
+            .also { require(it.year in 1975..2099) }
+        val end = day(cutoff)
+        repeat(count) {
+            require(day(buffer.int) <= end)
+            val issue = buffer.short.toInt() and 0xffff
+            val page = buffer.short.toInt() and 0xffff
+            val pages = buffer.short.toInt() and 0xffff
+            require(issue > 0 && page in 1..pages)
+        }
+        val directory = destination.get().asFile
+        check(!Files.isSymbolicLink(directory.toPath()))
+        directory.mkdirs()
+        val target = directory.resolve("gazette.mrg")
+        check(directory.listFiles()?.all { it == target && it.isFile } == true)
+        check(!Files.isSymbolicLink(target.toPath()))
+        target.writeBytes(bytes)
+    }
+}
+
+val prepareGazette = if (gazetteIndex.isPresent) tasks.register<PrepareGazetteIndex>("prepareGazetteIndex") {
+    val source = rootProject.file(gazetteIndex.get()).canonicalFile
+    require(!source.toPath().startsWith(rootProject.projectDir.canonicalFile.toPath())) {
+        "Keep the private Gazette index outside the repository"
+    }
+    index.set(source)
+    destination.set(layout.buildDirectory.dir("generated/privateGazette"))
+} else null
+
 androidComponents.onVariants { variant ->
+    if (prepareGazette != null && variant.buildType in setOf("assistant", "debug")) {
+        variant.sources.assets?.addGeneratedSourceDirectory(prepareGazette, PrepareGazetteIndex::destination)
+    }
     variant.sources.assets?.addGeneratedSourceDirectory(collectEmbeddedNotices, CollectEmbeddedNotices::destination)
 }

@@ -1331,5 +1331,15 @@
   "It sounds like you received more than you expected. Is that right?": "Изгледа да сте добили више него што сте очекивали. Да ли је тако?",
   "Nothing is missing.": "Ништа не недостаје.",
   "You’re missing one.": "Недостаје један комад.",
-  "You’re missing {0}.": "Недостаје још {0}."
+  "You’re missing {0}.": "Недостаје још {0}.",
+  "Laws": "Закони",
+  "Law {0}": "Закон бр. {0}",
+  "Government Gazette A {0}": "Службени лист Грчке, серија А, бр. {0}",
+  "PDF · Page {0} of {1}": "PDF · Страна {0} од {1}",
+  "Open the Government Gazette": "Отворите Службени лист",
+  "Law number, year or publication date": "Број закона, година или датум објављивања",
+  "No matching law in this index.": "У овом регистру нема закона који одговара претрази.",
+  "The law index couldn’t be opened.": "Регистар закона није могуће отворити.",
+  "The original Greek text may have been amended since publication.": "Изворни текст на грчком можда је измењен након објављивања.",
+  "Laws {0} to {1}, published on or before {2}.": "Од закона бр. {0} до закона бр. {1}. Обухваћене су објаве закључно са {2}."
 }

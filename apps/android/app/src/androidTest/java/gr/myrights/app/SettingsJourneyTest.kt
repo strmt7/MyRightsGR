@@ -3,6 +3,7 @@ package gr.myrights.app
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performTextInput
@@ -138,11 +139,24 @@ class SettingsJourneyTest {
             val text = "Νεότερο κείμενο"
             compose.onNodeWithText("Αρχικό κείμενο").performScrollTo().performTextReplacement(text)
             compose.waitForIdle()
-            tapSetting("Αρχειοθέτηση υπόθεσης")
-            tap("Άκυρο")
+            val question = "Να αρχειοθετηθεί η υπόθεση;"
+            fun requestArchive() {
+                tapSetting("Αρχειοθέτηση υπόθεσης")
+                compose.onNodeWithText(question).assertIsDisplayed()
+                compose.onNodeWithText("Αρχειοθέτηση").assertIsDisplayed().assertHasClickAction()
+            }
+            requestArchive()
+            compose.onNodeWithText("Άκυρο").assertIsDisplayed().performClick()
+            // Cancelling must leave the action visible. Restoring editor
+            // focus here can scroll it off screen before the next tap.
+            compose.waitForIdle()
+            compose.onNodeWithText(question).assertDoesNotExist()
+            compose.onNodeWithText("Αρχειοθέτηση υπόθεσης").assertIsDisplayed()
+            compose.onNodeWithText(text).assertIsNotFocused()
             assertEquals(old, vault.loadCases().single())
-            tapSetting("Αρχειοθέτηση υπόθεσης")
-            tap("Αρχειοθέτηση")
+            requestArchive()
+            compose.onNodeWithText("Αρχειοθέτηση").performClick()
+            compose.waitForIdle()
             val archived = vault.loadCases().single()
             assertEquals(gr.myrights.domain.CaseState.CLOSED, archived.state)
             assertFalse(archived.reminderEnabled)
@@ -1203,6 +1217,61 @@ class SettingsJourneyTest {
         }
         assertEquals(catalog.procedures.filterNot { it.channel.channelType == "phone_emergency" }
             .map { it.id }.toSet(), seen)
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
+    @Test fun gazetteReadingStaysSeparateFromCaseFacts() = fixture { scenario ->
+        assumeTrue(InstrumentationRegistry.getArguments().getString("gazetteFixture") == "true")
+        check(BuildConfig.PRIVATE_GAZETTE)
+        compose.onNode(hasTextExactly("Φορείς") or hasContentDescription("Φορείς")).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("source-library").performScrollTo().performClick()
+        val list = compose.onNodeWithTag("library-list")
+        if (compose.onAllNodes(hasTestTag("library-choose")).fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithTag("library-choose").performScrollTo().performClick()
+        }
+        compose.waitUntil(8000) {
+            compose.onAllNodes(hasTestTag("library-Gazette")).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("library-Gazette").performScrollTo().performClick()
+        compose.onNodeWithText("Αριθμός νόμου, έτος ή ημερομηνία δημοσίευσης").performScrollTo().assertIsDisplayed()
+        fun search(text: String) {
+            list.performScrollToIndex(0)
+            compose.onNodeWithTag("library-search").performScrollTo().performTextReplacement(text)
+            compose.waitForIdle()
+            list.performScrollToIndex(1)
+        }
+        search("Ν. 2848/2000")
+        compose.onNodeWithText("Νόμος 2848/2000").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("ΦΕΚ Α΄ 237", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("PDF · Σελίδα 5 από\u00a012").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("source-gazette-2848").performScrollTo().assertHasClickAction()
+        search("2848/2001")
+        compose.onNodeWithText("Δεν βρέθηκε νόμος στο ευρετήριο.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("source-gazette-2848").assertDoesNotExist()
+        search("23/01/1997")
+        compose.onNodeWithText("Νόμος 2453/1997").performScrollTo().assertIsDisplayed()
+        search("2582/1998")
+        compose.onNodeWithText("PDF · Σελίδα 2 από\u00a012").performScrollTo().assertIsDisplayed()
+        search("5371/2026")
+        compose.onNodeWithText("ΦΕΚ Α΄ 221", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithContentDescription("Πίσω").performClick()
+        compose.waitForIdle()
+        compose.onNode(hasTextExactly("Αρχική") or hasContentDescription("Αρχική")).performClick()
+        compose.waitForIdle()
+        val assistant = hasTextExactly("Βοηθός") or hasContentDescription("Βοηθός")
+        compose.onNodeWithTag("home-list").performScrollToNode(assistant)
+        compose.onNode(assistant).performClick()
+        compose.onNodeWithText("Μήνυμα").performTextInput("Πού θα βρω τον ν. 2848/2000;")
+        compose.onNodeWithContentDescription("Αποστολή").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("source-gazette-2848").performScrollTo().assertHasClickAction()
+        compose.onNodeWithText("2848/2000 · Δεν βρέθηκε στη βιβλιοθήκη").assertDoesNotExist()
+        scenario.onActivity {
+            val chat = ViewModelProvider(it)[Session::class.java].intake.chat
+            assertTrue(chat.intake.facts().isEmpty())
+            assertNull(chat.turns.last().generatedBy)
+        }
         assertTrue(app.vaultStore.loadCases().isEmpty())
     }
 

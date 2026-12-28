@@ -51,3 +51,8 @@ service-account*.json
 # Local model files are never published with the app
 *.litertlm
 *.gguf
+
+# Private law research stays outside the checkout
+*.mrg
+VerifiedLaws.csv
+LawsGR.sqlite3*

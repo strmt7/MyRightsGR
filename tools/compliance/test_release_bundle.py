@@ -32,6 +32,21 @@ def manifest(permissions):
 
 
 class ReleaseBundleTest(unittest.TestCase):
+    def test_release_excludes_private_law_index_even_when_present_in_source_assets(self):
+        for name, data in [
+            ("base/assets/snapshot.MRG", b"truncated"),
+            ("base/assets/readings/renamed.dat", b"MRGFEK1\nexample"),
+            ("base/res/raw/law_index", b"MRGFEK1\nexample"),
+            ("base/assets/VerifiedLaws.csv", b"example"),
+            ("base/assets/LawsGR.sqlite3-wal", b"example"),
+        ]:
+            with self.subTest(name=name), zipfile.ZipFile(io.BytesIO(), "w") as archive:
+                archive.writestr("base/assets/catalog.json", b"{}")
+                check.verify_no_gazette(archive)
+                archive.writestr(name, data)
+                with self.assertRaisesRegex(SystemExit, "Private"):
+                    check.verify_no_gazette(archive)
+
     def test_reporting_requires_explicit_build_and_no_automatic_initialization(self):
         permissions = check.PERMISSIONS | {check.INTERNET_PERMISSION}
         check.verify_manifest(ET.tostring(manifest(permissions)), reporting=True)

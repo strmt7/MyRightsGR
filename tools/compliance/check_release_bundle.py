@@ -41,6 +41,17 @@ PERMISSIONS = {
 }
 
 
+def verify_no_gazette(bundle: zipfile.ZipFile) -> None:
+    """The source tree and the bundle could both contain a private index."""
+    for name in bundle.namelist():
+        leaf = name.rsplit("/", 1)[-1].casefold()
+        require(not (leaf.endswith(".mrg") or leaf == "verifiedlaws.csv" or leaf.startswith("lawsgr.sqlite3")),
+                "Private archive file in release")
+        if leaf and ("/assets/" in name or "/res/raw" in name):
+            with bundle.open(name) as stream:
+                require(stream.read(8) != b"MRGFEK1\n", "Private Gazette index in release")
+
+
 def verify_revision(metadata: bytes, head: bytes) -> None:
     require(re.fullmatch(rb"(?:[a-f0-9]{40}|[a-f0-9]{64})", head) is not None, "Invalid source revision")
     expected = (b'repositories { system: GIT local_root_path: "$PROJECT_DIR" revision: "' + head + b'" }')
@@ -161,6 +172,7 @@ def main() -> None:
         require(len(names) == len(set(names)), "Duplicate bundle entries")
         require([name for name in names if name.endswith("/manifest/AndroidManifest.xml")] ==
                 ["base/manifest/AndroidManifest.xml"], "Review every module before accepting a multi-module app")
+        verify_no_gazette(bundle)
         verify_play_mapping(bundle)
         print(f"Checked {verify_archive(bundle, assistant=False)} release libraries for 16 KiB pages")
         verify_revision(bundle.read("base/root/META-INF/version-control-info.textproto"), head)

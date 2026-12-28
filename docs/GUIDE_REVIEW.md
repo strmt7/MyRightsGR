@@ -8,6 +8,29 @@ In the directory, open Sources. The guide view lists all 61 procedures without a
 
 For each guide, compare its title, initial action, exceptions, evidence, next step or time limit, precise reading link and any template. Open the source in its own browser before acting. A source may be an explanatory document. The filing method, recipient, form, authentication and evidence must be verified separately. A guide remaining readable after expiry does not authorise a deadline or a submission. The app suppresses additional timing advice and follow-up instructions when the underlying review date passes.
 
+## Private law index
+
+On an authorised evaluation device, go to **Directory → Sources → Laws**. At a large text size, open the selected filter to see the other choices. Enter a law number, a number and year, a year of publication or a date. A bare year can also match a law number. Add the law prefix to specify a number. The list is ordered by descending law number. Dates can be out of order. An issue may contain several laws starting on different pages.
+
+Chat also accepts an explicit citation such as “Πού θα βρω τον ν. 2848/2000;”. Check issue A 237, dated 31 October 2000, PDF page 5 of 12. The previous law begins on page 1. The link opens the original Greek issue in an external viewer only on request. The viewer may ignore the page fragment. The lookup works offline. Opening the PDF may require Internet access. The app supplies only the fixed publication URL. It never includes the prompt or case details in that link.
+
+This is a numerical publication index. It does not contain a full text search, translations of the statutes, later amendments or a decision about which law applies. Missing results can reflect the limited range, missing evidence or a different instrument. No result can add a confirmed fact, assign a recipient or set a deadline.
+
+### Reproduce a private evaluation
+
+1. Use a private archive with a contiguous checked register, dated publication records, page receipts and original PDFs. The [exporter](../tools/ingest/export_gazette.py) checks the selected range against the complete register, rehashes each distinct file and checks the database again. Supply the actual endpoints from that register. Choose a new output file outside both the archive and repository.
+2. Run the following in a local shell with the indicated environment variables. Keep the local build outputs and configuration private.
+
+```sh
+python tools/ingest/export_gazette.py --archive "$ARCHIVE" --output "$INDEX" --first "$FIRST" --last "$LAST" --cutoff 2026-12-27
+./gradlew --offline --max-workers=1 "-PmyrightsGazette=$INDEX" :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest :apps:android:app:assembleAssistant :apps:android:app:bundleRelease
+```
+
+3. Use a disposable debug install with an empty vault. Run `SettingsJourneyTest#gazetteReadingStaysSeparateFromCaseFacts` with `disposableVault=true` and `gazetteFixture=true` only when the index includes the original 1997–2026 test references. Verify wrong years, dates and multi-law issues. No browser launch is required for this test. Validate the original PDFs separately.
+4. Check that the selected debug and assistant APKs contain exactly the supplied `assets/gazette.mrg`. Build again without the property and check that neither contains it. The release bundle must exclude it in both builds. A checksum detects transfer damage. It cannot certify authorship, legal accuracy, rights or currency.
+
+The [official API](https://search.et.gr/el/ypiresia-api-fek/) documents access to issues. Review the [site terms](https://search.et.gr/el/oroi-xrisis/), rights in individual works and database reuse separately before any distribution or training. The private file contains numerical metadata and integrity digests only. Keep the original material, local index, paths, receipts and any device captures outside version control.
+
 ## Coverage checks
 
 The catalogue contains 89 sources. Each guide must have a reading link, a cited legal text, an evidence list and a next step distinct from the opening summary. The build checks these requirements in Greek and English. The language tests check coverage of the additional five languages. A statute link may open the original publication. A reader still needs the version in force on the relevant date. In particular, the e-EFKA pension and lump-sum appeal procedure cannot establish the route for every other insurance decision.

@@ -1331,5 +1331,15 @@
   "It sounds like you received more than you expected. Is that right?": "Siç e kuptoj, morët më shumë nga sa prisnit. A është kështu?",
   "Nothing is missing.": "Nuk mungon asgjë.",
   "You’re missing one.": "Mungon një.",
-  "You’re missing {0}.": "Mungojnë {0}."
+  "You’re missing {0}.": "Mungojnë {0}.",
+  "Laws": "Ligje",
+  "Law {0}": "Ligji nr. {0}",
+  "Government Gazette A {0}": "Fletorja Zyrtare, seria A, nr. {0}",
+  "PDF · Page {0} of {1}": "PDF · Faqja {0} nga {1}",
+  "Open the Government Gazette": "Hap Fletoren Zyrtare",
+  "Law number, year or publication date": "Numri i ligjit, viti ose data e botimit",
+  "No matching law in this index.": "Në këtë indeks nuk u gjet asnjë ligj që përputhet me kërkimin.",
+  "The law index couldn’t be opened.": "Indeksi i ligjeve nuk u hap dot.",
+  "The original Greek text may have been amended since publication.": "Teksti origjinal në greqisht mund të ketë ndryshuar që nga botimi.",
+  "Laws {0} to {1}, published on or before {2}.": "Nga ligji nr. {0} deri te ligji nr. {1}. Përfshihen botimet deri më {2}."
 }
