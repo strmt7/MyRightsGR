@@ -83,8 +83,9 @@ private fun replyLanguage(turns: List<Turn>, language: String): String {
         }
     }
     detect(turns.last().text)?.let { return it }
-    for (i in turns.lastIndex - 1 downTo 1) {
-        if (turns[i].generatedBy != null && turns[i - 1].mine) {
+    for (i in turns.lastIndex - 1 downTo 0) {
+        if (turns[i].mine && turns[i].guideContext) detect(turns[i].text)?.let { return it }
+        if (i > 0 && turns[i].generatedBy != null && turns[i - 1].mine) {
             detect(turns[i - 1].text)?.let { return it }
         }
     }
@@ -112,11 +113,12 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
     val current = if (responseLanguage == "en") latest.text else read(latest.text)
     val instructions = if (responseLanguage == "el") {
         "Απάντησε σε απλά, φυσικά ελληνικά. Γράφε σύντομα. " +
-            "Βασίσου μόνο στα στοιχεία της συζήτησης. Μην προσθέτεις ημερομηνίες ή προσωπικά στοιχεία. " +
+            "Βασίσου μόνο στα στοιχεία της συζήτησης και στις διορθώσεις μου. Μην προσθέτεις ημερομηνίες ή προσωπικά στοιχεία. " +
             "Για νομικές συμβουλές και προθεσμίες παρέπεμψε στον οδηγό. " +
-            "Αν ζητά κείμενο, γράψε μόνο το μήνυμα σαν να είσαι εσύ ο πελάτης, σε πρώτο πρόσωπο. " +
-            "Χρησιμοποίησε απλές λέξεις και ευγενικό πληθυντικό. Πες τι συνέβη και τι ζητάς. Χωρίς πρόλογο. " +
-            "Αν ρωτά κάτι, απάντησε σύντομα και συγκεκριμένα."
+            "Αν ζητάω μήνυμα, γράψε μόνο το μήνυμα σαν να είσαι ο πελάτης. " +
+            "Πες σε πρώτο ενικό τι συνέβη, με τις δικές μου λέξεις. Ανάφερε το συγκεκριμένο πρόβλημα. " +
+            "Ζήτησε ευγενικά αυτό που θέλω, μιλώντας στον παραλήπτη στον πληθυντικό. " +
+            "Αν δεν ζητώ συγκεκριμένη λύση, ρώτησε πώς να προχωρήσω. Αν ρωτάω κάτι, απάντησε σύντομα και συγκεκριμένα."
     } else "Respond in $lang, unless asked to switch. Use only facts from this conversation, including corrections. " +
         "Do not invent details. Leave out dates, time references and names. Never ask for identifiers, submit anything or give legal advice. " +
         "Refer legal questions to the guides. Answer briefly. If asked to write or edit, output only the finished message. " +
@@ -131,6 +133,30 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         "Με βάση όσα σου είπα προηγουμένως, απάντησε στην ερώτηση: "
     } else ""
     var budget = 3900 - system.toByteArray().size - current.toByteArray().size - reminder.toByteArray().size
+    // A guide can interrupt the conversation before the model has answered.
+    // Carry only the user's typed account forward, in the user role, once.
+    // Never replay guide responses, choices, cancelled prompts or emergencies.
+    fun withAccount(index: Int, prompt: String): String {
+        var result = prompt
+        for (i in index - 1 downTo 0) {
+            val turn = turns[i]
+            if (turn.generatedBy != null) break
+            if (!turn.mine || !turn.guideContext) continue
+            val prefix = if (responseLanguage == "el")
+                "Η περιγραφή μου στον οδηγό: «" + read(turn.text) + "»\nΜε βάση το περιστατικό, κάνε μόνο το εξής: "
+            else "Earlier question for the guide: “" + read(turn.text) + "”\nMy current request only: "
+            val size = prefix.toByteArray().size
+            if (size > budget) {
+                // Older turns must not displace a correction that no longer fits.
+                budget = 0
+                break
+            }
+            budget -= size
+            result = prefix + result
+        }
+        return result
+    }
+    val message = withAccount(turns.lastIndex, current)
     val pairs = mutableListOf<Exchange>()
     for (i in turns.lastIndex - 1 downTo 1) {
         val user = turns[i - 1]
@@ -138,10 +164,10 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         if (!user.mine || reply.generatedBy == null) continue
         budget -= read(user.text).toByteArray().size + reply.text.toByteArray().size + 48
         if (budget < 0) break
-        pairs.add(Exchange(read(user.text), reply.text))
+        pairs.add(Exchange(withAccount(i - 1, read(user.text)), reply.text))
         if (pairs.size == 6) break
     }
-    return Dialogue(system, pairs.reversed(), if (pairs.isEmpty()) current else reminder + current)
+    return Dialogue(system, pairs.reversed(), if (pairs.isEmpty() || message != current) message else reminder + current)
 }
 
 // A supplementary check on generated prose, never a validator of legal truth.

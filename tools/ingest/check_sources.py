@@ -6,16 +6,73 @@ import argparse
 import hashlib
 import json
 import re
+import sqlite3
 import sys
+from contextlib import closing
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def check_archive(root: Path, sources: list[dict]) -> list[str]:
+    """Bind the pinned bytes and page to a dated entry from the official publisher."""
+    problems = []
+    verified = {}
+    anchors = 0
+    uri = (root / "LawsGR.sqlite3").resolve().as_uri() + "?mode=ro"
+    with closing(sqlite3.connect(uri, uri=True, timeout=10)) as db:
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("BEGIN")
+        for record in sources:
+            url = record["url"]
+            if not url.startswith("https://api.et.gr/"):
+                continue
+            pin = record.get("content_hash") or ""
+            digest = pin.removeprefix("sha256:")
+            ref = re.fullmatch(r"https://api\.et\.gr/api(FEK|LAW)/1/(\d{4})/([1-9]\d*)/pdf(?:#page=([1-9]\d{0,5}))?", url)
+            if not ref or not re.fullmatch(r"sha256:[a-f0-9]{64}", pin):
+                problems.append(f"{record['id']}: missing or malformed Gazette pin")
+                continue
+            if digest not in verified:
+                try:
+                    with (root / "pdf" / (digest + ".pdf")).open("rb") as stream:
+                        is_pdf = stream.read(5) == b"%PDF-"
+                        stream.seek(0)
+                        verified[digest] = is_pdf and hashlib.file_digest(stream, "sha256").hexdigest() == digest
+                except OSError:
+                    verified[digest] = False
+            if not verified[digest]:
+                problems.append(f"{record['id']}: missing or altered archive PDF")
+                continue
+            kind, year, number, page = ref.groups()
+            # An apiLAW publication can also be archived by its exact Gazette
+            # issue. Match the printed header as well as the hash in that case.
+            row = db.execute("""
+                SELECT 1 FROM timeline t JOIN pages p USING(sha)
+                JOIN documents d USING(sha)
+                WHERE t.sha=? AND t.status='in-range' AND p.page=? AND p.page<=d.pages
+                AND (t.url=? OR (?='LAW' AND EXISTS (
+                    SELECT 1 FROM headings h WHERE h.sha=t.sha AND h.url=t.url
+                    AND h.series=1 AND h.kind='law' AND h.year=? AND h.number=?
+                    AND h.printed=h.issue AND h.url='https://api.et.gr/apiFEK/1/'||h.year||'/'||h.issue||'/pdf'
+                ))) LIMIT 1
+            """, (digest, int(page or 1), url.partition("#")[0], kind, int(year), int(number))).fetchone()
+            if row is None:
+                problems.append(f"{record['id']}: no matching in-range official publication and page")
+            else:
+                anchors += 1
+    if not verified:
+        problems.append("No Gazette records to verify")
+    print(f"Matched {anchors} Gazette references. Verified {sum(verified.values())} distinct archive PDFs.")
+    return problems
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--evidence-dir", type=Path, help="Local Gazette PDFs named fek-NUMBER.pdf")
+    evidence = parser.add_mutually_exclusive_group()
+    evidence.add_argument("--archive", type=Path, help="Local LawsGR directory, opened read-only")
+    evidence.add_argument("--evidence-dir", type=Path, help="Local Gazette PDFs named fek-NUMBER.pdf")
     args = parser.parse_args()
     sources = json.loads((ROOT / "data" / "sources" / "sources.json").read_text(encoding="utf-8"))
     today = date.today()
@@ -24,7 +81,7 @@ def main() -> int:
 
     checked = {}
     for s in sources:
-        digest = s.get("content_hash", "")
+        digest = s.get("content_hash") or ""
         if digest.startswith("sha256:"):
             match = re.fullmatch(r"https://api\.et\.gr/api(?:FEK|LAW)/1/\d{4}/(\d+)/pdf(?:#page=\d+)?", s["url"])
             if not match or not re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
@@ -53,6 +110,11 @@ def main() -> int:
             if nr_date <= today:
                 overdue.append(f"{s['id']} (due {nr})")
 
+    if args.archive:
+        try:
+            errors.extend(check_archive(args.archive, sources))
+        except sqlite3.Error:
+            errors.append("Cannot verify the local archive. Check the directory and database schema.")
     print(f"Checked {len(sources)} source records offline.")
     if args.evidence_dir:
         print(f"Read {len(checked)} distinct Gazette PDFs for digest comparison.")

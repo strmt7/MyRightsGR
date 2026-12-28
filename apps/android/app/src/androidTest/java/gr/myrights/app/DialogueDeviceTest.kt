@@ -56,6 +56,14 @@ class DialogueDeviceTest {
             "el" to listOf(
                 "Παρέλαβα έναν φάκελο και ένα δέμα. Μόνο ο φάκελος ήταν ανοιχτός. Ποιο ήταν κλειστό;",
                 "Το είπα ανάποδα. Το δέμα ήταν ανοιχτό. Ποιο ήταν κλειστό;"
+            ),
+            "el" to listOf(
+                "Το τραπέζι που παρέλαβα έχει μια γρατζουνιά. Γράψε ένα σύντομο μήνυμα στο κατάστημα.",
+                "Θέλω μόνο να μου πουν αν μπορούν να το επισκευάσουν. Άλλαξε το μήνυμα."
+            ),
+            "en" to listOf(
+                "My booking was for a quiet room. The room was noisy. Write a short message to the hotel.",
+                "I forgot to mention that the window did not close. What was wrong with the window?"
             )
         )
         val answers = mutableListOf<String?>()
@@ -99,5 +107,11 @@ class DialogueDeviceTest {
         assertTrue("Lost the condition at collection", answers[21]!!.contains("κουμπ", true))
         assertTrue("Confused the two deliveries", answers[22]!!.contains("δέμα", true))
         assertTrue("Forgot a correction about two deliveries", answers[23]!!.contains("φάκελ", true))
+        assertTrue("Lost the damaged furniture", answers[24]!!.contains("τραπέζ", true))
+        assertFalse("Selected a remedy that was never requested", Regex("αντικαταστ|επιστροφή χρημάτων", RegexOption.IGNORE_CASE)
+            .containsMatchIn(answers[24]!!))
+        assertTrue("Lost the requested repair", answers[25]!!.contains("επισκευ", true))
+        assertTrue("Lost the issue with the room", Regex("nois|loud", RegexOption.IGNORE_CASE).containsMatchIn(answers[26]!!))
+        assertTrue("Lost the problem with the window", Regex("clos|shut", RegexOption.IGNORE_CASE).containsMatchIn(answers[27]!!))
     }
 }

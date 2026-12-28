@@ -22,6 +22,30 @@ class AssistantTest {
         assertFalse("Guide text" in input.system)
     }
 
+    @Test fun userAccountSurvivesAVisitToTheGuideWithoutBorrowingItsWords() {
+        val chat = ConversationState()
+        val account = "Παρέλαβα το βάζο σπασμένο. Τι δικαιώματα έχω;"
+        chat.submit(account, guideContext = true)
+        chat.add("άσχετο κείμενο", id = "guide")
+        chat.add("επιλογή", mine = true)
+        chat.submit("OK")
+        val first = dialogue(chat.turns, "en", null)
+        assertTrue(first.system.startsWith("Απάντησε"))
+        assertTrue(first.previous.isEmpty())
+        assertTrue(account in first.message && first.message.endsWith("OK"))
+        assertFalse(account in first.system || "άσχετο" in first.message || "επιλογή" in first.message)
+        chat.add("απάντηση", generatedBy = pack)
+        chat.submit("Λάθος, ήταν ποτήρι.")
+        val next = dialogue(chat.turns, "el", null)
+        assertEquals(first.message, next.previous.single().user)
+        assertEquals("Λάθος, ήταν ποτήρι.", next.message)
+        chat.clear()
+        chat.submit("επείγον")
+        chat.submit("α".repeat(2000), guideContext = true)
+        chat.submit("Μπορείς να βοηθήσεις;")
+        assertEquals("Μπορείς να βοηθήσεις;", dialogue(chat.turns, "el", null).message)
+    }
+
     @Test fun historyDropsOldestCompletePairsAndClearInvalidatesPendingOutput() {
         val chat = ConversationState()
         repeat(30) {

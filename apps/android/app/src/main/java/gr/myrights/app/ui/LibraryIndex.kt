@@ -59,3 +59,38 @@ internal class LibraryIndex(catalog: CatalogPackage) {
         LibraryEntry(p.keywords + titles + el + en + en.map { tr(it) }, refs)
     }
 }
+
+// A chat lookup identifies publications, not entitlements. Only index titles here.
+// A reference mentioned in a summary may be a different law entirely.
+internal data class CitationResult(val ids: List<String>, val missing: List<String>)
+
+internal class CitationIndex(sources: List<SourceRecord>) {
+    private val byNumber = sources.flatMap { source ->
+        citationKeys(source.titleEl).map { it to source }
+    }.groupBy({ it.first }, { it.second })
+
+    fun lookup(message: String): CitationResult? {
+        val text = calendarDate.replace(message, " ")
+        val explicit = legalCue.containsMatchIn(text)
+        val keys = citationPattern.findAll(text).mapNotNull { match ->
+            val (a, b) = match.destructured
+            val key = "$a/$b"
+            // Month/year, year/month and ratios alone are not legal questions.
+            val publication = key in byNumber && (explicit || minOf(a.toInt(), b.toInt()) > 12 || text.trim() == key)
+            val lawNumber = a.length >= 3 && b.length == 4 && b.toInt() in 1800..2099
+            val explicitNumber = explicit && (a.length == 4 || b.length == 4)
+            key.takeIf { publication || lawNumber || explicitNumber }
+        }.distinct().toList()
+        if (keys.isEmpty()) return null
+        val ids = keys.flatMap { byNumber[it].orEmpty() }.map { it.id }.distinct()
+        return CitationResult(ids, keys.filterNot(byNumber::containsKey))
+    }
+
+    private companion object {
+        val calendarDate = Regex("""(?<!\d)\d{1,4}\s*/\s*\d{1,2}\s*/\s*\d{1,4}(?!\d)""")
+        val legalCue = Regex(
+            """(?<!\p{L})(?:[νn]\.|νόμ|νομ|nom|law|άρθρ|αρθρ|article|οδηγ|κανονισ|directive|regulation|ligj|lege|закон|kanun|gdpr|γκπδ|εε\b|eu\b)""",
+            RegexOption.IGNORE_CASE
+        )
+    }
+}

@@ -82,3 +82,9 @@ On the Android 8 emulator, 576 wording variations changed 71 predictions. The mo
 ## Speech is a separate decision
 
 Use the [on-device Android recognizer](https://developer.android.com/reference/android/speech/SpeechRecognizer#createOnDeviceSpeechRecognizer(android.content.Context)) on API 31 and above where installed. Never use an offline preference alone to select a provider. The [ML Kit speech option](https://developers.google.com/ml-kit/genai/speech-recognition/android) also has hardware and language constraints. Neither a text index nor a single successful transcript establishes recognition quality. Compare consented synthetic recordings with near and far speech, noise, accents, amounts, dates and negation. Measure word and critical-field error rates, test offline, and retain the user's review step.
+
+## Conversation and guide handoff
+
+The opt-in Android 16 emulator exercise with the verified E4B file now covers 28 synthetic messages across Greek, Greeklish and English. The chat exercise separately checks an interruption, deletion, emergency handling and a correction after a rights question goes to the guide. Only typed descriptions routed while the model was enabled can rejoin the dialogue as user text. Guide choices and publication cards do not become model replies. The chat retrieves numbered publications from catalog titles independently of generation.
+
+In the last run the 28 responses passed the output checks and the scripted assertions. Trials with other instructions lost an object or suggested an unwanted remedy. The selected wording still produced uneven Greek accents, agreement and greetings. These prompts were used during development. They cannot establish accuracy on unseen scenarios. Keep model delivery outside the store build pending independent review of language, safety, device suitability and commercial terms.

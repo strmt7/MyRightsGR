@@ -97,20 +97,26 @@ internal fun SourceLibrary(catalog: CatalogPackage, greek: Boolean) {
             if (results.isEmpty()) item { Text(if (greek) "Δεν βρέθηκε πηγή" else tr("No matches")) }
             items(results, key = { it.id }) { source ->
                 Panel {
-                    Text(if (greek) source.titleEl else tr(source.titleEn), style = fonts.titleMedium)
-                    Text(if (greek) source.legalReference else source.legalReferenceEn?.let { tr(it) } ?: source.legalReference,
-                        style = fonts.bodyMedium)
-                    Text((if (greek) "Τελευταία πρόσβαση στις " else tr("Accessed on ")) +
-                        displayDate(source.retrievedAt, greek), style = fonts.bodySmall)
-                    ReferenceLink(source.id, catalog, greek)
-                    val guides = index.related[source.id].orEmpty()
-                    if (guides.isNotEmpty()) {
-                        Text(if (greek) "Σχετικοί οδηγοί" else tr("Related guides"), style = fonts.titleSmall)
-                        guides.forEach { GuideExcerpt(it, catalog, greek) }
-                    }
+                    Publication(source, index.related[source.id].orEmpty(), catalog, greek)
                 }
             }
         }
+    }
+}
+
+@Composable
+internal fun Publication(
+    source: gr.myrights.domain.SourceRecord, guides: List<ProcedureRecord>, catalog: CatalogPackage, greek: Boolean
+) {
+    Text(if (greek) source.titleEl else tr(source.titleEn), style = fonts.titleMedium)
+    Text(if (greek) source.legalReference else source.legalReferenceEn?.let { tr(it) } ?: source.legalReference,
+        style = fonts.bodyMedium)
+    Text((if (greek) "Τελευταία πρόσβαση στις " else tr("Accessed on ")) +
+        displayDate(source.retrievedAt, greek), style = fonts.bodySmall)
+    ReferenceLink(source.id, catalog, greek)
+    if (guides.isNotEmpty()) {
+        Text(if (greek) "Σχετικοί οδηγοί" else tr("Related guides"), style = fonts.titleSmall)
+        guides.forEach { GuideExcerpt(it, catalog, greek) }
     }
 }
 

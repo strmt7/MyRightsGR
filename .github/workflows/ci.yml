@@ -37,7 +37,9 @@ jobs:
       - name: Verify offline review links and full record coverage
         run: python tools/catalog_build/test_review_reader.py
       - name: Verify primary source hygiene
-        run: python tools/ingest/check_sources.py
+        run: |
+          python tools/ingest/check_sources.py
+          python tools/ingest/test_archive.py
       - name: Verify the synthetic examples are reproducible
         run: python tests/golden/generate_seed_cases.py --check
       - name: Run GreekRightsBench seed benchmark

@@ -15,6 +15,25 @@ class LibraryIndexTest {
         library.sources.filterValues { it.matches(q) }.keys.map { it.id }.toSet()
     }
 
+    @Test fun chatReturnsExactPublicationsAndReportsMissingNumbersSeparately() {
+        val index = CitationIndex(catalog.sources)
+        for (prefix in listOf("Ν.", "νόμου ", "nomos ", "Law ", "Ligji ", "Legea ", "Закон ", "Kanun ")) {
+            assertEquals(listOf("src_gr_postal"), index.lookup(prefix + "4053 / 2012")?.ids)
+        }
+        assertEquals(setOf("src_gr_telecom", "src_gr_emergency"), index.lookup("4727/2020")?.ids?.toSet())
+        val result = checkNotNull(index.lookup("2016/679, 2016/679 και Ν. 9899/2020"))
+        assertEquals(listOf("src_gdpr_2016_679"), result.ids)
+        assertEquals(listOf("9899/2020"), result.missing)
+        for (text in listOf("12/10/2026", "2026 / 10 / 12", "05/2026", "τιμή 2/3", "άρθρο 14")) {
+            assertNull(text, index.lookup(text))
+        }
+        for (source in catalog.sources) {
+            for (match in Regex("""\d+/\d+""").findAll(source.titleEl)) {
+                assertTrue(source.id, source.id in checkNotNull(index.lookup(match.value)).ids)
+            }
+        }
+    }
+
     @Test fun citationsDoNotJoinAnUnrelatedNumberAndYear() {
         val record = LibraryEntry(listOf("Αίτηση προσφυγής", "5104", "1994"),
             listOf("Ν. 5104/2024", "Ν. 2251/1994", "Άρθρο 72 παρ. 1"))

@@ -448,6 +448,25 @@ class SettingsJourneyTest {
         assertTrue(chat.draft.isEmpty() && chat.turns.isEmpty() && chat.proposals.isEmpty())
     }
 
+    @Test fun publicationsAreAvailableInsideChatWithoutAModel() = fixture { scenario ->
+        lateinit var chat: gr.myrights.app.ui.ConversationState
+        scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }
+        compose.onNodeWithText("Βοηθός").performClick()
+        fun send(text: String) {
+            compose.onNodeWithText("Μήνυμα").performTextInput(text)
+            compose.onNodeWithContentDescription("Αποστολή").performClick()
+            compose.waitForIdle()
+        }
+        send("Πού θα βρω τον ν. 4053/2012;")
+        compose.onNodeWithTag("source-src_gr_postal").performScrollTo().assertHasClickAction()
+        assertTrue(chat.intake.facts().isEmpty())
+        assertNull(chat.turns.last().generatedBy)
+        send("Ν. 9999/2024")
+        compose.onNodeWithText("9999/2024 · Δεν βρέθηκε στη βιβλιοθήκη").performScrollTo().assertIsDisplayed()
+        send("κινδυνεύω τώρα 4053/2012")
+        assertTrue(chat.urgent && chat.turns.last().mine)
+    }
+
     @Test fun conversationRunsOnDeviceAndCanBeInterruptedAndCleared() = fixture { scenario ->
         assumeTrue(InstrumentationRegistry.getArguments().getString("syntheticDialogue") == "true")
         lateinit var chat: gr.myrights.app.ui.ConversationState
@@ -480,6 +499,19 @@ class SettingsJourneyTest {
         compose.onNodeWithText("Διαγραφή").performClick()
         compose.waitForIdle()
         assertTrue(chat.turns.isEmpty())
+        send("Παρέλαβα ένα σπασμένο βάζο. Τι δικαιώματα έχω;")
+        compose.waitForIdle()
+        assertNull(chat.turns.last().generatedBy)
+        assertTrue(chat.turns.first().guideContext)
+        send("Γράψε μου ένα σύντομο μήνυμα για το κατάστημα.")
+        awaitReply(4)
+        assertTrue(chat.turns.last().text.contains("βάζο", ignoreCase = true))
+        send("Λάθος, ήταν ποτήρι. Τι παρέλαβα τελικά;")
+        awaitReply(6)
+        assertTrue(chat.turns.last().text.contains("ποτήρι", ignoreCase = true))
+        compose.onNodeWithContentDescription("Διαγραφή συνομιλίας").performClick()
+        compose.onNodeWithText("Διαγραφή").performClick()
+        compose.waitForIdle()
         send("κινδυνεύω τώρα")
         compose.waitForIdle()
         assertTrue(chat.urgent)

@@ -134,7 +134,11 @@ internal fun proposedTopics(found: List<Sector>, predictedKey: String?): List<Se
     return listOfNotNull(sectors.singleOrNull { it.key == predictedKey })
 }
 
-internal data class Turn(val text: String, val mine: Boolean = false, val procedureId: String? = null, val generatedBy: ModelPack? = null)
+internal data class Turn(
+    val text: String, val mine: Boolean = false, val procedureId: String? = null,
+    val generatedBy: ModelPack? = null, val guideContext: Boolean = false,
+    val lookup: CitationResult? = null
+)
 
 // Keep the pre-send navigation state only until another action changes the conversation.
 // Corrections replace a typed exchange. They never undo a confirmed guide answer.
@@ -154,9 +158,9 @@ internal class ConversationState {
         }
     private var submitted by mutableStateOf<Submitted?>(null)
     val editable: Turn? get() = submitted?.prompt?.takeIf { !urgent && draft.isEmpty() }
-    fun submit(message: String) {
+    fun submit(message: String, guideContext: Boolean = false) {
         draft = ""
-        add(message, true)
+        add(message, true, guideContext = guideContext)
         submitted = Submitted(turns.last(), proposals, topicText, request, urgent)
     }
 
@@ -190,10 +194,13 @@ internal class ConversationState {
     var generation by mutableLongStateOf(0L)
         private set
     fun invalidate() { generation++ }
-    fun add(text: String, mine: Boolean = false, id: String? = null, generatedBy: ModelPack? = null) {
+    fun add(
+        text: String, mine: Boolean = false, id: String? = null, generatedBy: ModelPack? = null,
+        guideContext: Boolean = false, lookup: CitationResult? = null
+    ) {
         if (mine) submitted = null
         if (turns.size >= 48) turns.removeAt(0)
-        turns.add(Turn(text, mine, id, generatedBy))
+        turns.add(Turn(text, mine, id, generatedBy, guideContext, lookup))
     }
     fun clear() {
         invalidate()
@@ -278,6 +285,8 @@ internal fun ConversationPage(
     val choice = matches.firstOrNull()?.procedure
     val ready = !chat.urgent && sector != null && chat.proposals.isEmpty()
 
+    var guideExpanded by remember(chat.turns.lastOrNull()) { mutableStateOf(false) }
+    val citations = remember(catalog) { CitationIndex(catalog.sources) }
     fun ask(raw: String) {
         if (raw.isBlank() || job != null || !foreground) return
         val message = raw.trim()
@@ -285,14 +294,21 @@ internal fun ConversationPage(
         val selected = pack
         val withModel = runtime != null && selected != null && useModel
         val intent = requestFor(message)
-        if (!withModel && ready && choice != null && intent != Request.Urgent) {
+        val lookup = if (intent == Request.Urgent) null else citations.lookup(message)
+        val viaGuide = withModel && intent != Request.Urgent && lookup == null && needsGuide(message, intent)
+        if (!withModel && ready && choice != null && intent != Request.Urgent &&
+            chat.turns.lastOrNull()?.lookup == null) {
             guideReply(choice, catalog, greek, chat.request).takeIf { it.isNotBlank() }?.let {
                 if (chat.turns.lastOrNull() != Turn(it, procedureId = choice.id)) chat.add(it, id = choice.id)
             }
         }
-        chat.submit(message)
+        chat.submit(message, guideContext = viaGuide)
         chat.urgent = intent == Request.Urgent
         if (chat.urgent) return
+        if (lookup != null) {
+            chat.add(if (greek) "Πηγές" else tr("Sources"), lookup = lookup)
+            return
+        }
         val found = suggestions(message, retriever, catalog, engine, labels, language)
         if (runtime != null && selected != null && useModel) {
             val sameTopic = sector != null && (found.isEmpty() || found.first() == sector)
@@ -302,8 +318,8 @@ internal fun ConversationPage(
             }
             chat.request = intent
             val guide = choice?.takeIf { sameTopic && chat.proposals.isEmpty() }
-            if (needsGuide(message, intent)) {
-                if (guide == null) {
+            if (viaGuide) {
+                if (!sameTopic || chat.proposals.isNotEmpty()) {
                     chat.add(if (greek) "Για να εντοπίσουμε τις σχετικές διατάξεις, επιλέξτε κατηγορία ή περιγράψτε το περιστατικό."
                         else tr("Let’s check the sources in the relevant guide. Choose a topic or tell me what happened."))
                 } else if (intent == Request.Topic) {
@@ -407,13 +423,13 @@ internal fun ConversationPage(
                             if (!LocalOptions.current.reduceMotion) LinearProgressIndicator(Modifier.fillMaxWidth())
                         }
                         chat.urgent -> Primary(stringResource(R.string.urgent_text), onClick = emergency)
+                        chat.turns.lastOrNull()?.lookup != null -> Unit
                         chat.proposals.isNotEmpty() -> {
                             if (useModel) Text(if (greek) "Σχετικοί οδηγοί" else tr("Related guides"), style = fonts.labelLarge)
                             else Text(if (greek) "Ποια κατηγορία αφορά η υπόθεσή σας;" else tr("Which of these fits best?"), style = fonts.titleMedium)
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 chat.proposals.forEach { topic ->
                                     SuggestionChip({
-                                        chat.assistantEnabled = false
                                         val name = labels.getValue(topic)
                                         chat.add(name, true)
                                         if (state.sector != topic) chat.intake = Intake().apply {
@@ -424,8 +440,8 @@ internal fun ConversationPage(
                                 }
                             }
                         }
-                        useModel && ready && question != null -> {
-                            TextButton({ chat.assistantEnabled = false }) {
+                        useModel && ready && question != null && !guideExpanded && chat.turns.lastOrNull()?.generatedBy != null -> {
+                            TextButton({ guideExpanded = true }) {
                                 Text(if (greek) "Συνέχεια στον οδηγό" else tr("Continue in the guide"))
                             }
                         }
@@ -447,8 +463,8 @@ internal fun ConversationPage(
                                 state.answer(question.key, id)
                             }
                         }
-                        useModel && ready && choice != null && chat.request == Request.Topic -> {
-                            TextButton({ chat.assistantEnabled = false }) {
+                        useModel && ready && choice != null && chat.request == Request.Topic && !guideExpanded && chat.turns.lastOrNull()?.generatedBy != null -> {
+                            TextButton({ guideExpanded = true }) {
                                 Text(if (greek) choice.titleEl else tr(choice.titleEn))
                             }
                         }
