@@ -10,36 +10,12 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools.catalog_build.review_policy import review_gaps
+
 ASSETS = ROOT / "apps/android/app/src/main/assets"
 ANDROID = "{http://schemas.android.com/apk/res/android}"
-
-
-def review_gaps(catalog: dict, today: date, now: datetime) -> list[str]:
-    issues = []
-    if catalog["status"] not in {"reviewed", "published"}:
-        issues.append("Catalog status is " + catalog["status"])
-    if not datetime.fromisoformat(catalog["created_at"]) <= now < datetime.fromisoformat(catalog["expires_at"]):
-        issues.append("Catalog is outside its validity period")
-    for section in ("sources", "procedures", "templates"):
-        items = catalog[section]
-        missing = sum(item.get("review_status") != "reviewed" for item in items)
-        if not items:
-            issues.append(f"{section}: empty section")
-        elif missing:
-            issues.append(f"{section}: {missing} of {len(items)} lack review")
-        if section != "templates":
-            expired = sum(not item.get("next_review") or date.fromisoformat(item["next_review"]) <= today
-                          for item in items)
-            if expired:
-                issues.append(f"{section}: {expired} missing or overdue review dates")
-        for item in items:
-            if section == "sources":
-                if ((item.get("effective_from") and date.fromisoformat(item["effective_from"]) > today) or
-                        (item.get("effective_to") and date.fromisoformat(item["effective_to"]) <= today)):
-                    issues.append("Source outside its effective period: " + item["id"])
-            elif not item.get("source_ids"):
-                issues.append("Missing evidence: " + item["id"])
-    return issues
 
 
 def check_production(args: argparse.Namespace, xml: bytes, catalog: dict, meta: dict) -> list[str]:
@@ -62,6 +38,12 @@ def check_production(args: argparse.Namespace, xml: bytes, catalog: dict, meta: 
     if not upload.stdout.strip():
         raise SystemExit("Cannot read the Athens date from the release JDK")
     issues.extend(review_gaps(catalog, date.fromisoformat(upload.stdout.strip()), datetime.now(timezone.utc)))
+    if catalog["status"] in {"reviewed", "published"}:
+        # Bind the actual distribution files to the same legal reader as the source tree.
+        checked = subprocess.run([sys.executable, str(ROOT / "tools/catalog_build/build_catalog.py"),
+                                  "--verify-only"], capture_output=True)
+        if checked.returncode:
+            issues.append("Catalog does not match the reviewed source and translations")
     if meta["signature"] == "UNSIGNED_DRAFT_BUILD" or meta["key_id"] == "unsigned-draft":
         issues.append("Catalog has no production signature")
     if not (ASSETS / "catalog_public.b64").is_file():

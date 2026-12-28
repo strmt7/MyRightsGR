@@ -34,6 +34,8 @@ jobs:
         run: python tools/catalog_build/build_catalog.py --verify-only
       - name: Exercise catalog signing with disposable keys
         run: python tools/catalog_build/test_signing.py
+      - name: Check reviewed catalog and translation binding with fictitious records
+        run: python tools/catalog_build/test_review_policy.py
       - name: Verify offline review links and full record coverage
         run: python tools/catalog_build/test_review_reader.py
       - name: Verify primary source hygiene

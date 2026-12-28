@@ -16,6 +16,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+if __package__:
+    from .review_policy import LANGUAGES, athens_day, release_input, review_digest
+    from .verify_signature import verify_packaged
+else:
+    from review_policy import LANGUAGES, athens_day, release_input, review_digest
+    from verify_signature import verify_packaged
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data"
 ANDROID_ASSETS = ROOT / "apps" / "android" / "app" / "src" / "main" / "assets"
@@ -291,16 +298,37 @@ def make_manifest(
     }
 
 
+def review_input(version: str | None) -> tuple[dict, str]:
+    revision = load_json(DATA_DIR / "catalog_revision.json")
+    draft = assemble_catalog(version or revision["catalog_version"])
+    packs = {code: load_json(ANDROID_ASSETS / "languages" / f"{code}.json") for code in LANGUAGES}
+    digest = review_digest(draft, packs)
+    if revision["status"] == "draft":
+        if set(revision) != {"catalog_version", "status"}:
+            raise ValueError("A draft revision may only contain status and catalog_version")
+        return draft, digest
+    now = datetime.now(timezone.utc)
+    return release_input(draft, revision, digest, athens_day(now), now), digest
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build & validate MyRightsGR catalog.")
-    parser.add_argument("--version", default="2026.12.27.6")
+    parser.add_argument("--version", help="Override the working version for a draft")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--sign-key", type=Path, default=None, help="Offline Ed25519 PEM private key path")
     parser.add_argument("--key-id", default="unsigned-draft")
     parser.add_argument("--out-dir", type=Path, default=ANDROID_ASSETS)
     args = parser.parse_args()
 
-    catalog = assemble_catalog(args.version)
+    if args.verify_only and (args.sign_key or args.key_id != "unsigned-draft"):
+        parser.error("Verification cannot sign or change the key ID")
+    try:
+        catalog, digest = review_input(args.version)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        print(f"Invalid catalog review input: {exc}")
+        return 1
+    print(f"Catalog and translation review SHA-256: {digest}")
+    reviewed = catalog["status"] == "reviewed"
     errors = validate_catalog(catalog)
     if errors:
         print("CATALOG VALIDATION FAILED:")
@@ -330,9 +358,28 @@ def main() -> int:
             return 1
         import jsonschema
         jsonschema.validate(instance=manifest, schema=load_json(MANIFEST_SCHEMA_PATH))
+        if reviewed:
+            from cryptography.exceptions import InvalidSignature
+            try:
+                if not verify_packaged(args.out_dir):
+                    return 1
+            except (InvalidSignature, ValueError, OSError) as exc:
+                print(f"Invalid reviewed package: {type(exc).__name__}")
+                return 1
         return 0
 
-    catalog_bytes = write_canonical_json(args.out_dir / "catalog.json", catalog)
+    if reviewed and not args.sign_key:
+        parser.error("Reviewed catalogs must be signed offline")
+    if args.sign_key and args.sign_key.resolve().is_relative_to(ROOT):
+        parser.error("Keep private signing keys outside the repository")
+    if args.sign_key and args.out_dir.resolve().is_relative_to(ROOT):
+        parser.error("Stage signed files outside the repository for separate verification")
+    if args.sign_key and any((args.out_dir / file).exists()
+                             for file in ("catalog.json", "catalog_manifest.json", "catalog_public.b64")):
+        parser.error("Use a fresh staging directory for signed files")
+    if not reviewed and (args.out_dir / "catalog_public.b64").exists():
+        parser.error("Do not replace a provisioned package with a draft")
+    catalog_bytes = (json.dumps(catalog, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     manifest = make_manifest(catalog, catalog_bytes, args.sign_key, args.key_id)
 
     try:
@@ -343,6 +390,9 @@ def main() -> int:
         print(f"Manifest schema error: {exc}")
         return 1
 
+    # All checks, including key loading and signing, precede any file changes.
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    (args.out_dir / "catalog.json").write_bytes(catalog_bytes)
     write_canonical_json(args.out_dir / "catalog_manifest.json", manifest)
     print(f"Wrote {args.out_dir / 'catalog.json'} ({len(catalog_bytes)} bytes, sha256={manifest['sha256'][:16]}...)")
     print(f"Wrote {args.out_dir / 'catalog_manifest.json'} (key_id={manifest['key_id']})")

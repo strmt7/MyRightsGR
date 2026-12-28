@@ -14,6 +14,20 @@ from pathlib import Path
 def verify(catalog_path: Path, manifest_path: Path, public_key_path: Path, *,
            write_pin: bool = False, require_pin: bool = False) -> bool:
     from cryptography.hazmat.primitives import serialization
+    pub = serialization.load_pem_public_key(public_key_path.read_bytes())
+    return verify_key(catalog_path, manifest_path, pub, write_pin=write_pin, require_pin=require_pin)
+
+
+def verify_packaged(assets: Path) -> bool:
+    """Check internal consistency. Production separately checks the owner's public key."""
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    encoded = (assets / "catalog_public.b64").read_bytes()
+    pub = Ed25519PublicKey.from_public_bytes(base64.b64decode(encoded.rstrip(b"\n"), validate=True))
+    return verify_key(assets / "catalog.json", assets / "catalog_manifest.json", pub, require_pin=True)
+
+
+def verify_key(catalog_path: Path, manifest_path: Path, pub, *,
+               write_pin: bool = False, require_pin: bool = False) -> bool:
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
     catalog_bytes = catalog_path.read_bytes()
@@ -27,7 +41,6 @@ def verify(catalog_path: Path, manifest_path: Path, public_key_path: Path, *,
         print(f"Size mismatch: expected {manifest['size']}, got {len(catalog_bytes)}")
         return False
 
-    pub = serialization.load_pem_public_key(public_key_path.read_bytes())
     if not isinstance(pub, Ed25519PublicKey):
         print("Public key is not Ed25519")
         return False

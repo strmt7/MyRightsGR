@@ -46,7 +46,11 @@ class ReviewReaderTest(unittest.TestCase):
         rev = reader.git("rev-parse", "HEAD").decode().strip()
         catalog = json.loads(reader.read(rev, "catalog.json"))
         contents = Contents()
-        contents.feed(reader.render(rev))
+        document = reader.render(rev)
+        packs = {language: json.loads(reader.read(rev, f"languages/{language}.json"))
+                 for language in reader.LANGUAGES}
+        self.assertIn(reader.review_digest(catalog, packs), document)
+        contents.feed(document)
         contents.close()
         self.assertFalse(contents.references - contents.ids)
         self.assertEqual(contents.records, [r for key in reader.GROUPS for r in catalog[key]])

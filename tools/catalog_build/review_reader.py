@@ -8,7 +8,10 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
-LANGUAGES = {"bg": "Български", "ro": "Română", "sq": "Shqip", "sr": "Српски", "tr": "Türkçe"}
+if __package__:
+    from .review_policy import LANGUAGES, english_fields, needs_translation, review_digest
+else:
+    from review_policy import LANGUAGES, english_fields, needs_translation, review_digest
 GROUPS = {"procedures": "Διαδικασίες", "sources": "Πηγές", "authorities": "Φορείς",
           "templates": "Υποδείγματα", "edges": "Συνδέσεις"}
 STYLE = """
@@ -68,7 +71,8 @@ def render(revision):
            'Ελέγξτε τις προϋποθέσεις, τις εξαιρέσεις, τον αποδέκτη και το κείμενο σε κάθε γλώσσα. '
            'Ανοίξτε την επίσημη πηγή για να επιβεβαιώσετε τι ισχύει σήμερα.</aside>',
            f'<p>Κατάλογος {escape(catalog["catalog_version"])} · {escape(catalog["status"])}</p>',
-           f'<small>Git · {revision}</small><small>SHA-256 · {digest}</small><nav>']
+           f'<small>Git · {revision}</small><small>SHA-256 καταλόγου · {digest}</small>',
+           f'<small>SHA-256 καταλόγου και μεταφράσεων για έλεγχο · {review_digest(catalog, packs)}</small><nav>']
     out.extend(f'<a href="#{group}">{label} ({len(sections[group])})</a>' for group, label in GROUPS.items())
     out.append('</nav></header>')
     for group, records in sections.items():
@@ -100,16 +104,11 @@ def render(revision):
                 out.append(links(item["source_ids"]))
             if group == "sources" and item["url"].startswith("https://"):
                 out.append(f'<a href="{escape(item["url"])}" rel="noreferrer">Ανάγνωση στην επίσημη σελίδα</a>')
-            lines = []
-            for field, value in item.items():
-                if field.endswith("_en"):
-                    lines.extend(value if isinstance(value, list) else [value])
-            if item.get("deadline_rule"):
-                lines.append(item["deadline_rule"]["note_en"])
+            lines = english_fields(item)
             if lines:
                 for code, label in {"en": "English", **LANGUAGES}.items():
                     translated = lines if code == "en" else [
-                        "\n".join(line if not line.strip() or re.fullmatch(r"\{\{\w+}}", line)
+                        "\n".join(line if not needs_translation(line)
                                   else packs[code][line] for line in text.split("\n")) for text in lines
                     ]
                     out.append(panel(label, f'<pre lang="{code}">' + escape("\n\n".join(translated)) + "</pre>"))

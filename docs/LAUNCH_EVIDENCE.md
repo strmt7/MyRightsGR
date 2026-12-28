@@ -10,7 +10,18 @@ Run `python tools/catalog_build/review_reader.py --out <new-local-file.html>` on
 
 Record decisions privately against the revision and catalog digest shown in the reader. A qualified Greek reviewer must check each procedure, cited source and template, including the correct destination and legal effect. For each deadline confirm the trigger, exceptions, suspensions, unit and counting method. Month and year intervals are preserved as such. The app deliberately leaves them uncalculated. Check the original [1994 publication](https://api.et.gr/apiFEK/1/1994/191/pdf) against later amendments, including the [2022 law](https://api.et.gr/apiLAW/1/2022/4967/pdf) and [online withdrawal amendment](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=63). No single publication is a current consolidation. Recheck the [postal regulator's complaint process](https://www.eett.gr/katanalotes/tachydromikes-ypiresies/diacheirisi-kataggelion/) before relying on any time limit.
 
-The builder still emits a draft. Signing a draft cannot grant approval. Only after independent sign-off should the reviewed records and catalog status be incorporated into a new, numerically higher version with current dates. Rebuild and recheck all translations, scenarios and notices. Every changed version needs fresh review evidence.
+## Reproduce the reviewed input
+
+The current [revision record](../data/catalog_revision.json) keeps the catalog in draft. A signature alone cannot grant legal approval. The builder reads the version from the record. Use a newer version and current dates for any new submission to review.
+
+1. Prepare the five source sections, including template review fields and time limits. Only a qualified reviewer can approve individual legal records. Rebuild the draft and run the offline reader on the committed revision.
+2. Compare the reader's combined SHA-256 with the output of `python tools/catalog_build/build_catalog.py --verify-only`. It covers the catalog, including individual review flags, and the legal text displayed from the five additional language packs. It excludes unrelated interface labels and the final top-level status. The separate catalog SHA-256 covers the exact packaged bytes.
+3. Obtain the final decision for that combined digest and retain the evidence privately. Only after independent sign-off should the publisher supply a revision record with exactly `catalog_version`, `status` set to `reviewed`, and `review_sha256` set to the agreed combined digest. Do not include an identity, notes or private credentials. An altered field, missing record approval or overdue review blocks the reviewed build. The digest checks consistency and cannot establish the reviewer's identity or professional judgment.
+4. Sign in a fresh external staging directory on the offline workstation. Install the existing validator dependencies there in advance. Use the independent public key check below. Only then transfer the catalog, manifest and approved public pin to the app assets, rebuild and rerun `--verify-only`. The production check repeats source verification and requires an independent public key.
+
+```powershell
+python tools/catalog_build/build_catalog.py --sign-key "$offlineKey" --key-id "$approvedKeyId" --out-dir "$assets"
+```
 
 ## Offline trust and bundle verification
 

@@ -49,7 +49,8 @@
 ## P3 — Production Launch
 - [x] Prepare the [offline legal review reader and launch checks](LAUNCH_EVIDENCE.md) and show the draft privacy policy in Settings in all seven languages
 - [ ] Publish the approved privacy policy at an accessible public URL and confirm the store listing, business contact and app agree
-- [ ] Verify the production catalog can be built from independently approved inputs and rejects stale or altered evidence
+- [x] Exercise review, staging, signing and rejection of changed or stale evidence with fictional inputs
+- [ ] Reconcile the independent review digest and signed production catalog with the actual distribution assets
 - [ ] Independent Greek legal review of all 89 sources, 61 procedures, 50 templates, 24 time limits, eligibility and destinations
 - [ ] Walk through each guide and applicable channel in all languages with verified results, including information-only destinations
 - [ ] Verify full reset, launcher upgrade, storage failures, offline recovery and screen capture controls on the delivery build

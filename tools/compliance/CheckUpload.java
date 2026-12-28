@@ -1,6 +1,7 @@
 import java.io.OutputStream;
 import java.security.MessageDigest;
 import java.security.cert.X509Certificate;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.HexFormat;
@@ -9,7 +10,12 @@ import java.util.jar.JarFile;
 /** Check the upload signature on every payload entry against the owner's public certificate fingerprint. */
 class CheckUpload {
     public static void main(String[] args) throws Exception {
-        System.out.println(LocalDate.now(ZoneId.of("Europe/Athens")));
+        var athens = ZoneId.of("Europe/Athens");
+        if (args.length == 1) {
+            System.out.println(LocalDate.ofInstant(Instant.parse(args[0]), athens));
+            return;
+        }
+        System.out.println(LocalDate.now(athens));
         if (args.length == 0) return;
         var expected = HexFormat.of().parseHex(args[1]);
         var digest = MessageDigest.getInstance("SHA-256");

@@ -1,0 +1,152 @@
+"""Independent, entirely fictitious release inputs. Never mark live records as reviewed."""
+from contextlib import redirect_stdout, redirect_stderr
+from copy import deepcopy
+from datetime import datetime, timezone
+from io import StringIO
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+import build_catalog as builder
+from review_policy import LANGUAGES, athens_day, release_input, review_digest
+from verify_signature import verify
+
+
+def fixture():
+    item = dict(review_status="reviewed", next_review="2027-01-03")
+    source = dict(item, id="s", title_el="Πηγή", title_en="Source", url="https://example.org/act",
+                  legal_reference="Δοκιμή", legal_reference_en="Example", reuse_status="public_domain_statute_reference")
+    agency = dict(id="a", official_domain="example.org", official_url="https://example.org/form")
+    letter = dict(id="t", title_el="Μήνυμα", title_en="Letter", body_el="Γεια σας.\n{{summary}}",
+                  body_en="Hello.\n{{summary}}", review_status="reviewed", source_ids=["s"])
+    rule = dict(source_ids=["s"], is_verified=False, unit="calendar_days", amount=None,
+                note_el="Ελέγξτε την ημερομηνία.", note_en="Check the date.")
+    case = dict(item, id="p", authority_id="a", source_ids=["s"], reading_source_id="s", template_id="t",
+                next_step_el="Διαβάστε τη φόρμα.", next_step_en="Read the form.", deadline_rule=rule,
+                warnings_en=["Keep a copy."], evidence_checklist_el=["Αντίγραφο"], evidence_checklist_en=["Copy"],
+                channel={"official_url": "https://example.org/submit", "channel_type": "web_handoff"})
+    return dict(schema_version="1.0.0", status="draft", catalog_version="2026.12.29.1",
+                created_at="2026-12-29T00:00:00Z", expires_at="2027-03-29T00:00:00Z",
+                procedures=[case], authorities=[agency], templates=[letter], sources=[source], edges=[])
+
+
+class ReviewInputTest(unittest.TestCase):
+    def setUp(self):
+        self.cat = fixture()
+        self.now = datetime(2026, 12, 30, 12, tzinfo=timezone.utc)
+        self.packs = {code: {k: code + " " + k for k in ("Source", "Example", "Letter", "Hello.",
+                      "Check the date.", "Keep a copy.", "Read the form.", "Copy")} for code in LANGUAGES}
+        self.record = dict(catalog_version=self.cat["catalog_version"], status="reviewed",
+                           review_sha256=review_digest(self.cat, self.packs))
+
+    def submit(self, catalog=None, packs=None, record=None):
+        data = self.cat if catalog is None else catalog
+        digest = review_digest(data, self.packs if packs is None else packs)
+        return release_input(data, self.record if record is None else record, digest, self.now.date(), self.now)
+
+    def test_digest_binds_channels_graph_legal_fields_and_translations(self):
+        candidate = self.submit()
+        self.assertEqual(self.cat["status"], "draft")
+        self.assertEqual(candidate, self.cat | {"status": "reviewed"})
+        self.assertEqual(review_digest(candidate, self.packs), self.record["review_sha256"])
+        for edit in [
+            lambda c: c["authorities"][0].update(official_url="https://example.org/other"),
+            lambda c: c["procedures"][0]["channel"].update(official_url="https://example.org/other"),
+            lambda c: c["procedures"][0]["deadline_rule"].update(amount=5),
+            lambda c: c["templates"][0].update(body_el="Αλλαγή"),
+            lambda c: c["edges"].append({"relation": "alternative_to"}),
+        ]:
+            changed = deepcopy(self.cat)
+            edit(changed)
+            with self.assertRaises(ValueError):
+                self.submit(catalog=changed)
+        for key in ("Check the date.", "Keep a copy.", "Hello.", "Read the form."):
+            for code in LANGUAGES:
+                packs = deepcopy(self.packs)
+                packs[code][key] = "changed"
+                with self.assertRaises(ValueError):
+                    self.submit(packs=packs)
+                del packs[code][key]
+                with self.assertRaises(ValueError):
+                    self.submit(packs=packs)
+        self.packs["bg"]["Unrelated button"] = "Example"
+        self.assertEqual(self.submit(), candidate)
+
+    def test_no_implicit_approval_or_extra_fields(self):
+        for record in [{}, self.record | {"person": "unexpected"}, self.record | {"status": "draft"},
+                       self.record | {"catalog_version": "2026.12.28.1"}, self.record | {"review_sha256": None}]:
+            with self.assertRaises(ValueError):
+                self.submit(record=record)
+        for section in ("sources", "procedures", "templates"):
+            c = deepcopy(self.cat)
+            del c[section][0]["review_status"]
+            with self.assertRaisesRegex(ValueError, "lack review"):
+                self.submit(c, record=self.record | {"review_sha256": review_digest(c, self.packs)})
+        with self.assertRaises(ValueError):
+            self.submit(packs={})
+
+    def test_review_uses_the_civil_day_in_athens(self):
+        for instant, expected in (("2026-12-30T22:00:00Z", "2026-12-31"),
+                                  ("2026-06-30T20:59:59Z", "2026-06-30"),
+                                  ("2026-06-30T21:00:00Z", "2026-07-01")):
+            self.assertEqual(athens_day(datetime.fromisoformat(instant)).isoformat(), expected)
+
+    def test_temporal_limits_are_exclusive(self):
+        for now in ("2026-12-28T23:59:59Z", "2027-01-03T00:00:00Z", self.cat["expires_at"]):
+            self.now = datetime.fromisoformat(now)
+            with self.assertRaises(ValueError):
+                self.submit()
+
+    def test_signed_build_verify_and_reject_mismatch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            out = root / "staging"
+            assets = root / "assets"
+            languages = assets / "languages"
+            languages.mkdir(parents=True)
+            revision = root / "catalog_revision.json"
+            revision.write_text(json.dumps(self.record))
+            for lang, pack in self.packs.items():
+                (languages / f"{lang}.json").write_text(json.dumps(pack))
+            key = Ed25519PrivateKey.generate()
+            private, public = root / "temporary", root / "public"
+            private.write_bytes(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                                  serialization.NoEncryption()))
+            public.write_bytes(key.public_key().public_bytes(serialization.Encoding.PEM,
+                                                             serialization.PublicFormat.SubjectPublicKeyInfo))
+
+            def run(*options):
+                args = ["build_catalog.py", "--out-dir", str(out), *options]
+                with patch("sys.argv", args), patch.object(builder, "DATA_DIR", root), \
+                        patch.object(builder, "ANDROID_ASSETS", assets), \
+                        patch.object(builder, "assemble_catalog", return_value=self.cat), \
+                        patch.object(builder, "datetime") as clock, patch.object(builder, "athens_day", return_value=self.now.date()), \
+                        redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+                    clock.now.return_value = self.now
+                    return builder.main()
+
+            with self.assertRaises(SystemExit):
+                run()
+            self.assertFalse(out.exists())
+            self.assertEqual(run("--sign-key", str(private), "--key-id", "fixture"), 0)
+            private.unlink()
+            file = out / "catalog.json"
+            meta = out / "catalog_manifest.json"
+            self.assertEqual(json.loads(file.read_bytes()), self.submit())
+            self.assertEqual(run("--verify-only"), 1)  # No pin
+            self.assertTrue(verify(file, meta, public, write_pin=True, require_pin=True))
+            self.assertEqual(run("--verify-only"), 0)
+            (languages / "sq.json").write_text(json.dumps(self.packs["sq"] | {"Keep a copy.": "changed"}))
+            self.assertEqual(run("--verify-only"), 1)
+            (languages / "sq.json").write_text(json.dumps(self.packs["sq"]))
+            meta.write_text(json.dumps(json.loads(meta.read_bytes()) | {"key_id": "different"}))
+            self.assertEqual(run("--verify-only"), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
