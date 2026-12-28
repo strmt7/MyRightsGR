@@ -181,7 +181,9 @@ private fun senderInstruction(normalized: String, requestedPlural: Boolean?, pre
     return wording + "Ανάφερε το συγκεκριμένο πρόβλημα. "
 }
 
-private val recallQuestion = Regex("""^(?:τι|ποιοσ|ποια|ποιο|ποιεσ|ποιου|ποιων|που|πωσ|ποτε|ποσο|ποσα|θυμασαι|με ποιον|σε ποιον|απο ποιον)\b""")
+private val approximateQuantity = Regex("""\b(?:μερικ(?:α|οι|εσ|ουσ)|καμποσ(?:α|οι|εσ|ουσ)|λιγ(?:α|οι|εσ|ουσ)|μεροσ τησ|περιπου|σχεδον|some|several|few|part of|approximately)\b""")
+private val countQuestion = Regex("""\b(?:ποσα|ποσεσ|ποσοι|ποσουσ|how many)\b""")
+private val recallQuestion = Regex("""^(?:τι|ποιοσ|ποια|ποιο|ποιεσ|ποιου|ποιων|που|πωσ|ποτε|ποσο|ποσα|ποσεσ|ποσοι|ποσουσ|θυμασαι|με ποιον|σε ποιον|απο ποιον)\b""")
 
 // Preserve complete pairs. A cancelled request, emergency or unconfirmed guide choice is never
 // replayed as a model response. The user's latest message always takes priority.
@@ -212,7 +214,24 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         current.split('.', '!', ';', '?', '\n').any { editingInstruction.containsMatchIn(GreekTextNormalizer.normalize(it)) }
     val question = responseLanguage == "el" && !drafting &&
         (current.trimEnd().lastOrNull()?.let { it in "?;;" } == true || recallQuestion.containsMatchIn(normalized))
-    val instructions = if (question) {
+    val count = !drafting && responseLanguage in setOf("el", "en") && countQuestion.containsMatchIn(normalized)
+    val instructions = if (count && approximateQuantity.containsMatchIn(normalized)) {
+        "Answer in $lang. An approximate or partial amount is unknown, not zero. " +
+            "Ask one brief question to clarify the vague quantity. No object names, numbers or advice. " +
+            if (responseLanguage == "el")
+                "Αν δεν είναι σαφές πόσα παρέλαβα, ρώτησε απλώς «Πόσα παραλάβατε;»."
+            else "Ask for the exact count."
+    } else if (count) {
+        "Answer in $lang, in one short sentence. Write quantities in words. " +
+            "Use the user's latest corrected quantities, not earlier drafts. " +
+            "If asked how many are missing, subtract the number received from the number expected for the same item. " +
+            "Never guess. No legal advice, names or dates. " +
+            if (responseLanguage == "el")
+                "Όταν λείπει ένα αντικείμενο, γράψε «Σας λείπει» στον ενικό. " +
+                    "Αν λείπουν στοιχεία για παραλαβή, ρώτησε μόνο ό,τι δεν ξέρεις: " +
+                    "«Πόσα περιμένατε;», «Πόσα παραλάβατε;» ή «Πόσα περιμένατε και πόσα παραλάβατε;»."
+            else "Ask for missing quantities only if needed. Do not ask again for known details."
+    } else if (question) {
         "Απάντησε στα ελληνικά. Answer the last question in one sentence, using what the user said. " +
             "Address the user as εσείς. Remember what did NOT happen. A correction overrides earlier information. " +
             "Do not give legal advice, names or dates. " +

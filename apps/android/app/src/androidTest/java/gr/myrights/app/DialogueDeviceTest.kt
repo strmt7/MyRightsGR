@@ -92,6 +92,32 @@ class DialogueDeviceTest {
         assertTrue("Lost the problem with the window", Regex("clos|shut", RegexOption.IGNORE_CASE).containsMatchIn(answers[27]!!))
     }
 
+    @Test fun countsUseCorrectionsAndRequireBothQuantities() {
+        val answers = exercise(listOf(
+            "el" to listOf(
+                "Eixa paraggeilei dyo karekles kai irthe mono mia. Grapse ena syntomo minima sto katastima.",
+                "Lathos. Eixa paraggeilei treis kai irthan dyo. Grapse to se proto eniko.",
+                "Poses karekles mou leipoun telika?",
+                "Did I mention how much I paid for them? Please reply in English."
+            ),
+            "el" to listOf("Παρήγγειλα οκτώ βιβλία και παρέλαβα πέντε. Πόσα βιβλία λείπουν;"),
+            "en" to listOf("I ordered six glasses and received two. How many are missing?"),
+            "el" to listOf("Παρέλαβα μέρος της παραγγελίας μου. Πόσα τεμάχια λείπουν;"),
+            "el" to listOf("Περίμενα επτά φακέλους. Μου έφεραν μόνο μερικούς. Πόσοι λείπουν;")
+        ))
+        fun normalized(i: Int) = gr.myrights.retrieval.GreekTextNormalizer.normalize(answers[i]!!)
+        assertTrue(Regex("""\b(?:μια|μιασ)\b""").containsMatchIn(normalized(2)))
+        assertTrue(Regex("""\b(?:no|not|didn)\b""").containsMatchIn(normalized(3)))
+        assertFalse("λειπουν μια" in normalized(2))
+        assertTrue("τρια" in normalized(4))
+        assertTrue("four" in normalized(5))
+        assertTrue("ποσα" in normalized(6) && "παραδεκτ" !in normalized(6))
+        assertTrue("ποσ" in normalized(7) && "περιμενατε" !in normalized(7))
+        assertFalse("ποσα φακελ" in normalized(7))
+        assertFalse("Should ask for the amount received", Regex("""\b(?:ενασ|δυο|τρεισ|τεσσερισ|πεντε|εξι)\b""")
+            .containsMatchIn(normalized(7)))
+    }
+
     @Test fun draftSenderAndQuantityCanChangeIndependently() {
         val messages = exercise(listOf(
             "el" to listOf(

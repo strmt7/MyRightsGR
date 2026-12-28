@@ -27,6 +27,12 @@ For a controlled comparison, run only `DialogueDeviceTest#timeColdWarmAndReopene
 
 Three development trials with E4B on an Android 16 x86-64 emulator measured 7.42, 3.90 and 3.75 seconds for the request after releasing the engine. With process-local verification reuse the same request took 2.42, 2.02 and 2.34 seconds. The initial trial built the native cache. Cold and warm file caches and host load can change these times considerably. These measurements do not establish physical phone performance or a reduction in first launch time.
 
+### Quantities in conversation
+
+A follow-up in Greek, Greeklish or English can ask how many items were missing. The model should use the most recent correction, ask about vague quantities and keep an unknown price unknown. Check these independently in `countsUseCorrectionsAndRequireBothQuantities`. Read the full wording as well as running the assertions. During development the model got a quantity right while using the wrong verb form, and in another trial it treated a partial delivery as an empty one.
+
+This is everyday conversation. The model can still confuse units, multiple deliveries or an approximation in an earlier turn. Never use these estimates to populate a case, compute compensation or set a legal deadline. Legal time limits and document checklists follow the guide path before inference.
+
 ### Repeatable evaluation
 
 Use an isolated Android Studio emulator, debug application and an empty vault. Import the verified model. Select `DialogueDeviceTest` and `SettingsJourneyTest#conversationRunsOnDeviceAndCanBeInterruptedAndCleared` with runner arguments `syntheticDialogue=true` and `disposableVault=true`. These opt-in tests exercise actual generation and the screen. The default CI suite needs no model file. The fixture prints only its own synthetic answers to instrumentation output. Do not feed real cases to it.

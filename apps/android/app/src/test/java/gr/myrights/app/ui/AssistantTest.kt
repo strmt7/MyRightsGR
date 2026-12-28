@@ -229,6 +229,18 @@ class AssistantTest {
         assertTrue("πρώτο ενικό" in revised.system)
     }
 
+    @Test fun followUpCountsAreDistinctFromDraftsAndDeadlines() {
+        val chat = listOf(ask("Μου έφεραν μέρος της παραγγελίας."), answer("Τι περιμένατε;"))
+        val count = dialogue(chat + ask("Poses syskevasies mou leipoun telika"), "el", null)
+        assertTrue("πόσες" in count.account.lowercase())
+        assertTrue("subtract" in count.system)
+        assertTrue("subtract" in dialogue(chat + ask("How many were missing?"), "en", null).system)
+        assertFalse("subtract" in dialogue(chat + ask("Γράψε πόσα λείπουν."), "el", null).system)
+        assertEquals(Request.Deadline, requestFor("Πόσες μέρες έχω προθεσμία;"))
+        assertEquals("τρύπα", GreekSpelling.restore("τριπα"))
+        assertEquals("ρωγμές", GreekSpelling.restore("ρογμες"))
+    }
+
     @Test fun pluralPastRepairsAreConfinedToGeneratedWords() {
         val request = dialogue(listOf(ask("Έστειλα το αίτημα.")), "el", null)
         assertEquals("Υπογράψατε και στείλατε την επιστολή.",
