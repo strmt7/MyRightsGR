@@ -1,24 +1,18 @@
-# Open Decisions & Owner Action Items
+# Decisions before commercial distribution
 
-The following items require **your explicit decision or action** before public commercial launch on Google Play:
+See the [implementation and release plan](FUTURE_IMPLEMENTATION_PLAN.md) for the engineering sequence and the [checklist](RELEASE_CHECKLIST.md) for the final review. The publisher retains authority over distribution. Keep review notes, contact information, private keys, payment records and credentials outside public source control.
 
-1. **Repository Visibility (CRITICAL):** `MyRightsGR` is currently **PUBLIC** on GitHub. Review visibility before launch. The owner reserves commercial rights under [LICENSE](../LICENSE). [GitHub’s public repository terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content) still apply. Check build costs and access to diagnostics before changing visibility.
-2. **Legal Entity & Contact Details (Zero-Leak Placeholders):** Replace these placeholders in `LICENSE`, `licenses/LICENSING.md`, `licenses/EULA_*.md`, `docs/PRIVACY_POLICY_EL_EN.md`, `SECURITY.md`, and the public store listing:
-   - `[LEGAL_ENTITY_OR_OWNER_NAME]` (your legal name, sole proprietorship, or IKE/company)
-   - `[REGISTERED_ADDRESS]`
-   - `[LEGAL_CONTACT_EMAIL]` (consider a dedicated business/domain email!)
-   - `[SECURITY_CONTACT_EMAIL]`
-   - `[EFFECTIVE_DATE]`
-3. **Architecture Confirmation (ADR-001):** Confirm **Native Android (Kotlin + Jetpack Compose)** vs rewriting in Flutter. Native Android was chosen because the app is Android-only and Android SDK/NDK/JDK 17 are installed locally while Flutter is not.
-4. **Package ID (`applicationId`):** Currently set to `gr.myrights.app` — confirm ownership/availability on Google Play Console before first upload.
-5. **Pricing & Free vs Pro Split:** A **€6.99 one-time** price is proposed (`myrights_pro_lifetime`), with routing + 112 + official links + 2 active cases free, and unlimited cases + Evidence Vault + redaction + PDF export + reminders + encrypted backup in Pro. Confirm or adjust price/limits.
-6. **Test-Only Dependency License (`junit:junit` EPL-1.0):** Test-only (never shipped in APK/AAB). Confirm whether keeping it in `testImplementation` is acceptable or replacing with Apache-2.0 `kotlin.test`.
-7. **Qualified Greek Legal Review (Mandatory Gate):** Have a Greek attorney review & sign off:
-   - All 61 draft procedures, deadlines, exclusions, and statutory citations (currently `draft_needs_legal_review`)
-   - `LICENSE`, `EULA_EL.md`, `EULA_EN.md`, `PRIVACY_POLICY_EL_EN.md`
-   - EU AI Act Art. 50 & GDPR DPIA screening
-8. **Offline Cryptographic Keys:** Generate and store strictly offline (never in Git!):
-   - Android App Upload/Release Keystore (Google Play App Signing)
-   - Ed25519 Catalog Signing Keypair (pin the public verification key as `catalog_public.b64`)
-9. **On-device AI.** The release build uses local topic matching and guided questions. No model weights ship with it. See the [debug trial](ANDROID_REVIEW.md#customisation-and-conversation-checks). Evaluate performance, quality and redistribution terms before proposing any model for release.
-10. **Development publication** uses the official GitHub CLI on the owner-authorized main branch with the authenticated account’s noreply identity. Publication of a release requires separate approval.
+## Confirm with the publisher
+
+1. **Identity and support.** Supply the approved public business identity, address where required, effective date and dedicated legal and security contacts through the release process. The six affected documents are `LICENSE`, `SECURITY.md`, `licenses/LICENSING.md`, both EULAs and the privacy policy. Confirm publication of the policy at a stable public URL and consistency with the listing and app.
+2. **Product and account.** Confirm ownership of `gr.myrights.app` in Play Console, developer verification and any [testing requirement](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en). Confirm the [free and Pro features](MONETIZATION_AND_PLAY_BILLING.md), merchant and tax setup, tester access and price. The proposal is €6.99 for `myrights_pro_lifetime`. Use the price returned by Play.
+3. **Terms and privacy.** Confirm the [SDK terms and notices](../licenses/GOOGLE_SDK_REVIEW.md), model rights, privacy disclosures, user support, and a compliant in-app channel for reports about generated replies. A local report file requires manual delivery. Crash reporting must never become a way to upload chat.
+4. **Signing and distribution.** Keep catalog signing and Android upload credentials separate and offline. Provide the public verification material independently for [candidate checks](LAUNCH_EVIDENCE.md). Confirm Play App Signing and the actual delivery artifact. Approve a rollout explicitly after review.
+5. **Independent review.** Arrange qualified Greek legal review of the catalog, time limits, handoff targets, licensing, consumer terms, privacy, impact assessment and AI obligations. Arrange language review of all seven interfaces and a physical device pilot. Software checks cannot provide these decisions.
+
+## Current direction
+
+- Android uses Kotlin and Compose per [ADR-001](ADR-001-NATIVE-ANDROID-KOTLIN.md). Keep this architecture for ongoing work. Test-only JUnit is outside the runtime inventory.
+- The target includes full conversation on supported devices. The current assistant APK is for evaluation. The ordinary release AAB has guided conversation only. A reduced product scope would require a separate decision.
+- Continue with local crash-reporting preparation. The owner has reserved Firebase project provisioning. The standard build stays offline, and there is no requirement to enable Firebase to release it.
+- Continue development on `main` through the official GitHub CLI. The repository is public. Do not change visibility or publish a release as part of routine development. Review [costs and access](LAUNCH_EVIDENCE.md) before any change.

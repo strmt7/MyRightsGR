@@ -1,6 +1,55 @@
-# Future Implementation Plan (Agent Handoff Guide)
+# Implementation and release plan
 
-> **Purpose:** Actionable, prioritized execution plan for future AI agents continuing **MyRightsGR / Δικαιώματα** on `main`. Read [AGENTS.md](../AGENTS.md) and [docs/OPEN_DECISIONS.md](OPEN_DECISIONS.md) first.
+## Deployment decision on 28 December 2026
+
+**Internal preview only. Public distribution is blocked.** The audited source was [70f0eba](https://github.com/strmt7/MyRightsGR/commit/70f0ebaf7bb738dcfe3fae2f5c0027d9f3be23eb0438e1ad533c12495992e5a0). Its [three CI jobs](../.github/workflows/ci.yml) passed. The normal bundle check passed against that revision. The same AAB failed the production check with 15 findings. That count includes six documents awaiting publisher details. It excludes device, language, store, AI and coverage decisions. Treat it as a list of failed checks, never as a percentage of work remaining.
+
+| Build or data | Verified at this revision | Consequence |
+| --- | --- | --- |
+| Android | `gr.myrights.app` version `1.0.0-alpha.4`, code 4, minimum API 26, target 37. The active target exceeds the current [Play minimum](https://developer.android.com/google/play/requirements/target-sdk). | Keep the alpha label until qualification. Rebuild, sign and repeat verification for the final source and actual distribution variant. |
+| Assistant APK | Test-signed, separate model import, no direct Internet permission. Multi-turn generation runs on the emulator. | Useful for controlled evaluation. Do not distribute the test key or advertise a production chatbot. |
+| Release AAB | Unsigned. The [release runtime](../apps/android/app/src/release/java/gr/myrights/app/ui/AssistantProvider.kt) disables generation. The ordinary build excludes cloud reporting. | This artifact cannot deliver the requested assistant. Keep the guided fallback while qualifying the conversational release. |
+| Catalog `2026.12.27.6` | 89 sources, 61 procedures in 24 categories and 50 templates. **Zero of these 200 records have recorded review.** There are 42 directory entries under 31 headings, plus 27 relationships. | Draft guides and private preparation are available. [ReviewPolicy](../packages/rules/src/main/kotlin/gr/myrights/rules/ReviewPolicy.kt) withholds reviewed letters, formal handoff and calculated reminders. |
+| Time limits | All 24 rules are unverified. Five use days, 13 months and six years. The earliest record reviews fall on 24 January 2027. The package expires on 27 March 2027 at 00:00 UTC. | Recheck before those dates. A later package expiry cannot extend an individual review. Never approximate months or years as days. |
+| Evidence | 332 synthetic cases replay 112 distinct confirmed fact sets. Five additional locale dictionaries each contain 1,318 entries. | These counts measure fixture and key coverage. They cannot establish legal accuracy or natural wording. |
+
+The full target includes a conversational assistant, multilingual legal research and a maintained archive through **27 December 2026**. A guide-only launch would change that scope and needs a separate owner decision. No public release date is committed. A date depends on legal and language review, source coverage, physical device results and the publisher's Play account. Keep internal testing available while that work proceeds.
+
+## Work in order
+
+### 1. Remove engineering obstacles to review
+
+1. **Catalog production path.** The [builder](../tools/catalog_build/build_catalog.py) unconditionally constructs a draft. Provide a reproducible path for importing a separately approved catalog for the exact reviewed content, including template reviews. Reject unreviewed, changed, expired or incomplete inputs. Keep signing and legal approval independent. Verify default draft behavior, a disposable valid fixture, stale evidence and the exact assets inside the bundle. Never promote current records automatically.
+2. **Case journeys.** Audit all 61 procedures from a natural question to the next specific action, required evidence, legal text and official destination in each language. There are 34 information-only paths, 14 web paths, 11 mail paths, one manual fallback and one emergency path. Ten mail paths need the user's actual counterparty. Keep these separate from information publishers. Record an explicit stopping point where no electronic channel exists. Include missing facts, exclusions, corrections, inaccessible links and cancellations.
+3. **Privacy and recovery.** Trace the full reset through the vault, keys, settings, reminders, active dialogue, installed model and derived cache. Test interrupted operations, storage exhaustion and relaunch. Check that screenshots follow the saved choice after a cold launch. Keep the user's external originals and exports untouched.
+4. **Review material.** Regenerate the [offline reader](LAUNCH_EVIDENCE.md) and review all 427 guide and 350 template language variants. Compare each reading link and recipient in the original language. Present unverified conditions and missing evidence separately. A working link is insufficient proof of jurisdiction.
+
+### 2. Qualify the assistant and the legal collection
+
+| Work | Evidence required before it can ship |
+| --- | --- |
+| Natural dialogue | Judge Greek, Greeklish and English by meaning, person, negation, corrections, ambiguity, missing facts, requested action and natural phrasing. Include unseen scenarios and independent language review. A response containing the right noun can still answer the wrong question. Compare changes against the last accepted build and reject regressions. |
+| Accuracy and safety | Exercise urgent messages, invented references, false filing claims, mixed-language changes, unsupported requests and conflicting evidence. Keep unconfirmed details outside case facts. Only reviewed rules, procedures and sources may establish recipients, claims and deadlines. Verify attribution for chat and exported text. |
+| Model, latency and availability | Compare the [actual candidates](MOBILE_MODEL_REVIEW.md) with the same workload. Distinguish cold file verification, initialization, first output, complete response and reopening. Profile physical 4, 6, 8 and 12 GB devices for latency, memory, heat, cancellation and repeated use. Keep the assisted path available without model files. A smaller generator still needs to pass quality and licensing checks. |
+| Production integration | Audit the exact runtime, native libraries, model licenses, attribution, acquisition and offline storage. Verify a signed, optimized candidate with an approved model and without one. Check the [Play AI reporting rule](https://support.google.com/googleplay/android-developer/answer/13985936?hl=en) and demonstrate in-app flagging to the developer with explicit consent and no case or transcript collection. The current local report file and crash diagnostics do not establish this flow. Resolve delivery under the cost and privacy constraints before enabling generation. |
+| Collection | Keep originals and personal data out of Git. Inventory official publishers, series and time ranges, validate file identity, reconcile alternatives and report unavailable, undated or restricted material separately. Require a reproducible gap report by source and year. A contiguous run of statute numbers cannot establish coverage of circulars, subordinate acts or case law. |
+| OCR and mobile access | Complete the requested collection stage before Muse OCR. Preserve originals, page provenance and compressed text. Sample by year, scan quality, layout and source, including numbers, dates and cross-references. Reconcile amendments, effective dates and reuse rights. Publish only eligible, reviewed extracts and translations with a route back to the original. Evaluate retrieval and any approved training separately. Never train on user material. |
+
+### 3. Start independent reviews early
+
+- **Qualified Greek reviewer** checks each cited text, amendment, source, procedure, exception, deadline, template, authority and handoff against the reviewed revision. Retain the signed decisions privately. Confirm obligations for consumer terms, privacy, the [Greek data protection impact assessment](https://www.dpa.gr/el/foreis/ektimisi_adiktipou_kai_diavouleush/ektimisi_adiktipou) and [AI transparency](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50).
+- **Language reviewers** check all seven interfaces, notices, emergency wording, letters and guide steps in context. Verify that users can tell what was saved, what was sent and who receives it. Keep translations distinguishable from official legal texts.
+- **Publisher** confirms package ownership, approved public identity, support and security channels, attribution, price and the Pro entitlement matrix. Review the [seven SDK decisions](../licenses/GOOGLE_SDK_REVIEW.md). Keep spending limited to the approved Play registration fee and Play commissions. Evaluate any paid dependency or third-party terms before adoption.
+- **Engineering and reviewers** work toward the original qualification targets of 2,000 independently reviewed scenarios and a pilot with 20 citizens and five specialists. Keep user testing, legal review and Google's account-specific testing requirements distinct.
+
+### 4. Test the actual candidate, then decide on distribution
+
+1. Run clean builds, [Android device journeys](ANDROID_REVIEW.md), accessibility, large fonts, tablet and narrow layouts, upgrades, launcher icon replacement, language changes, voice permissions, interrupted backup and restore, and adverse storage conditions. Capture results on current and minimum Android releases and representative physical devices. Inspect the on-screen result as well as automation.
+2. Keep the offline variant as the default. Do not provision Firebase. If the owner later supplies an approved free project, verify the [separate reporting variant](PRIVACY_AND_STORE_REVIEW.md), consent refusal and withdrawal, network behavior, inventory and data disclosures. Keep Android vitals separate.
+3. The owner provisions the two independent signing systems offline. Verify the approved catalog public pin, upload certificate and signed AAB per [launch evidence](LAUNCH_EVIDENCE.md). Run the production gate on that **exact** bundle. Archive only non-sensitive build evidence and retain private credentials off Git.
+4. Check the listing links, independent status and [government declaration](https://support.google.com/googleplay/android-developer/answer/9514050?hl=en), approved public privacy URL, [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en), content rating, distribution regions, merchant and tax setup. Confirm the permanent product and exercise [license tester purchases](https://developer.android.com/google/play/billing/test), pending approval, acknowledgement, cancellation, restore, refund and revocation without real charges.
+5. Check the actual account's [production access requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en). Personal accounts created after 13 November 2023 need at least 12 continuous opted-in testers for 14 days before applying. Allow time for review. Do not infer this account's eligibility from emulator sign-in.
+6. Reconcile all [release checks](RELEASE_CHECKLIST.md) with the final revision. Confirm Play-delivered installation, support, rollback or forward-fix arrangements and an owner-approved rollout. Only the publisher can authorize distribution. After any authorized rollout, monitor Android vitals and check for source changes.
 
 ## Workflow and product constraints
 
@@ -20,23 +69,6 @@ Start a Greek journey with a real question someone in Greece might ask, such as 
 The offline catalog includes 61 procedures, 50 templates and 89 sources. Review the five additional languages in each flow, including emergency text, conditions and placeholders. Recheck the [consumer complaint portal](https://kataggelies.mindev.gov.gr/), [air passenger complaint procedure](https://hcaa.gov.gr/el/diadikasia-ypobolis-kataggelias) and [cybercrime directorate](https://www.astynomia.gr/elliniki-astynomia/eidikes-ypiresies/diefthynsi-dioxis-kyvernoegklimatos/) when routes change. Stable internal identifiers may predate the current service name. Neither a source check nor a copy edit approves a legal rule.
 
 For each revision, test exact topic names and everyday descriptions in both languages. Compare the recipient, prerequisites, evidence, placeholders and consequences of each draft. Try a narrow screen at [200% font size](https://developer.android.com/about/versions/14/features#non-linear-font-scaling). Ask Greek and English readers to explain what happens next in their own words, including what has been sent and what remains on the phone. Record comprehension gaps separately from legal review.
-
-## Implementation status on 27 December 2026
-
-This remains an alpha. No source, procedure, deadline, license or public filing channel has gained qualified legal approval through software testing.
-
-| Area | Implemented | Further work |
-| --- | --- | --- |
-| Android | Adaptive phone and tablet navigation, localized onboarding, 112 directory, editable drafts, private preparation checklists, archive and unsaved change confirmation | Physical phone and tablet trials, TalkBack and switch access, frame timing under controlled load |
-| Preferences and reporting | Language menu, home tile order and visibility, display controls, screenshot protection, local report preview and export | Verify handoffs with an approved public support channel before enabling any delivery |
-| Assistant | [Offline multi-turn preview](MOBILE_MODEL_REVIEW.md) with separate guided routing, source lookup, local model import and removal | Validate Greek, Greeklish and English on physical devices. Review language quality, native dependencies, output marking and memory pressure before distribution |
-| Catalog | 60 references, 42 directory entries, 61 procedures, 27 links, 50 templates. Added ferries, trains, coaches, packages, leases, hospital rights, banking oversight, geo-blocking, contract terms and debt contacts | Confirm actual jurisdiction, exceptions, time limits, handoff targets and ongoing validity with a qualified Greek reviewer |
-| Search and routing | Local Greek, Greeklish and English topic ranking, explicit category and relevant questions. Dates must parse. Source identifiers and exclusions are visible | Review false matches and missing information with domain experts. Read-only guides never use the information publisher as a submission recipient |
-| Case tools | Event journal, receipt linking, alternatives, escalations, conflicts, PDF and ZIP export with individually selected redacted copies, encrypted backup and restore, explicit deletion | Validate complete workflows on physical devices and with Play entitlements. Avoid overwriting existing cases during restore |
-| Billing | One-time product, current product list API, store-driven pricing, resume checks, reconnect and restore | [License tester and internal track exercises](https://developer.android.com/google/play/billing/test) including cancellation, refund, pending, reconnection and purchase acknowledgement without the internet permission |
-| Catalog authenticity | Two-file picker, signed version and digest verification with disposable test keys, rollback checks | Owner-controlled offline key and public verification pin. Import stays unavailable until provisioned |
-| Licensing | Release lock, publisher metadata, SPDX inventory and bundled notices | Decide the Android SDK exceptions, final attribution and test-only JUnit license. See [notices](../licenses/THIRD_PARTY_NOTICES.md) |
-| Testing | Python evaluator and actual Kotlin engine replay the same 332 synthetic scenarios. The evaluator distinguishes exact sets and expected subsets and checks that routed IDs have known source references | Keep testing the separation of earlier contacts from follow-up options. Collect at least 2,000 independently reviewed multilingual, ambiguous, noisy and adversarial examples before claiming the plan’s qualification target |
 
 ### Reading the seed results
 
@@ -64,7 +96,7 @@ The preview shows the draft and allows per-copy selection. The app checks each s
 
 ### Deadlines, handoff and reminders
 
-Version 2026.12.26.3 clears ten provisional verification flags. All eleven deadline records are unverified. Keep the candidate amounts and notes for independent assessment only. A number of calendar days cannot represent statutory months, years, holidays or extensions. The calculator abstains on working-day rules until an appropriate calendar and reviewed method exist.
+All deadline records in version 2026.12.27.6 are unverified. Keep the candidate amounts and notes for independent assessment only. A number of calendar days cannot represent statutory months, years, holidays or extensions. The calculator abstains on working-day rules until an appropriate calendar and reviewed method exist.
 
 The reviewed path requires a current catalog, a matching procedure and reviewed sources within their effective and review dates. Templates default to unreviewed. A reminder needs the specific trigger fact confirmed by the user. Generic incident dates cannot substitute for delivery or notice. Only supported events have an input field. The scheduled job gets the opaque case ID, reloads the encrypted case and rechecks the rule, work ID, version and date before posting a generic notice. The intended reminder time is 09:00 in Athens three calendar days earlier. [WorkManager can delay execution](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work). The app suppresses late notices on or after the due date. Test [notification permission](https://developer.android.com/develop/ui/views/notifications/notification-permission), revoked access, reboot and time-zone changes before production. Synthetic unit tests do not establish device delivery.
 
@@ -74,30 +106,6 @@ The records in `data/` are the editable sources. Rebuild the packaged assets wit
 
 Check each linked source and each actual contact before review. Resolve old broad homepage links, document differences between official information, competent recipients and channels, and retain qualified sign-off outside public source control. The system must abstain on unsupported facts. A link or operator launch never proves delivery.
 
-### Phase 3 — Optional On-Device Local AI (P2 — Post-v1.0 Only)
-
-9. **Model Evaluation Gate (do NOT enable before passing all checks)**
-   - Re-check candidate models released in the last 60 days prior to release. Verify weights, tokenizer, quantization, and redistribution licenses against [licenses/license-policy.json](../licenses/license-policy.json).
-   - Implement optional Android NDK spike for `llama.cpp` (MIT) behind `LocalInferenceEngine` interface in `packages/inference/`.
-   - Profile on physical **4 / 6 / 8 / 12 GB RAM** Android devices following [tests/device/DEVICE_PROFILING_PROTOCOL.md](../tests/device/DEVICE_PROFILING_PROTOCOL.md) (cold/warm start, peak RSS, TTFT, p50/p95 latency, tokens/s, thermal throttling, 20–30 consecutive cases, 0 OOM).
-   - Keep `deterministic_fallback` always available; enforce `CitationValidator` and strict `AI_EXTRACTED_UNCONFIRMED` vs `USER_CONFIRMED` separation.
-10. **Expand GreekRightsBench & Red-Team Suite**
-    - Expand [tests/golden/golden_cases.json](../tests/golden/golden_cases.json) from 332 synthetic cases to **≥2,000 stratified, independently reviewed scenarios** (EL, EN, Greeklish, typos, ambiguous jurisdiction, OCR noise, deadline edge cases, conflicts).
-    - Add AI red-team fixtures (prompt injection inside PDFs, spoofed recipient instructions, fake statutory citations, sensitive third-party PII).
-
-### Phase 4 — Legal Review, Security Signing & Google Play Launch (P3)
-
-11. **Owner & Legal Gates (Blocked on Human Action)**
-    - Switch `MyRightsGR` to **Private**.
-    - Replace all `[LEGAL_ENTITY_OR_OWNER_NAME]`, `[REGISTERED_ADDRESS]`, `[LEGAL_CONTACT_EMAIL]`, and `[SECURITY_CONTACT_EMAIL]` placeholders.
-    - Obtain qualified Greek attorney sign-off on all catalog rules, deadlines, `LICENSE`, `EULA_EL.md`, `EULA_EN.md`, `PRIVACY_POLICY_EL_EN.md`, GDPR DPIA screening, and EU AI Act Art. 50 assessment.
-    - Revisit the [sample of products, research and patent publications](UNIQUE_01_COMPETITOR_LOG.md) if the sales model changes. Avoid claims of uniqueness or patent clearance.
-12. **Release Signing & Play Console Submission**
-    - Generate offline Android upload/release keystore (never commit!) and offline Ed25519 catalog-signing keypair (pin the public verification key as `catalog_public.b64`).
-    - Configure `myrights_pro_lifetime` SKU in Google Play Console, Data Safety form after verifying SDK behaviour and exports, tax/VAT compliance, and closed beta testing (20 citizens + 5 domain experts per spec B/19).
-
----
-
 ## Verification
 
 ```powershell
@@ -105,19 +113,22 @@ python tools/catalog_build/build_catalog.py --verify-only
 python tools/ingest/check_sources.py
 python tests/golden/generate_seed_cases.py --check
 python tools/benchmark/run_bench.py
-python tools/compliance/generate_sbom.py
 python tools/compliance/generate_sbom.py --check
 python tools/compliance/check_all.py
 python tools/catalog_build/test_signing.py
+python tools/catalog_build/test_review_reader.py
+python tools/compliance/test_release_bundle.py
+python tools/compliance/test_languages.py
+python tools/ingest/test_archive.py
 
 # Gradle (set JAVA_HOME to JDK 17 and ANDROID_HOME to Android SDK)
 ./gradlew :packages:domain:test :packages:rules:test :packages:retrieval:test :packages:adapters:test :packages:inference:test :apps:android:app:testDebugUnitTest :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest --no-daemon
 ```
 
-For a release rehearsal run the following in a clean checkout. Use a verified local [bundletool](https://developer.android.com/tools/bundletool) jar. On a busy workstation add `--max-workers=2 --no-parallel` to Gradle and run one disposable emulator at a time.
+For a release rehearsal run the following in a clean checkout. Use a verified local [bundletool](https://developer.android.com/tools/bundletool) jar. On a busy workstation add `--max-workers=1 --no-parallel` to Gradle and run one disposable emulator at a time.
 
 ```powershell
-./gradlew :apps:android:app:lintDebug :apps:android:app:lintRelease :apps:android:app:assembleRelease :apps:android:app:bundleRelease
+./gradlew :apps:android:app:lintDebug :apps:android:app:lintRelease :apps:android:app:assembleAssistant :apps:android:app:lintAssistant :apps:android:app:bundleRelease
 python tools/compliance/check_release_bundle.py --bundletool "$env:BUNDLETOOL_JAR"
 ```
 
