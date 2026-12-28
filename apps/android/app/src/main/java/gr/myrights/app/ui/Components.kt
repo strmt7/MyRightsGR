@@ -33,8 +33,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -156,7 +154,7 @@ internal fun PageDialog(
     title: String, greek: Boolean, close: () -> Unit,
     actions: @Composable RowScope.() -> Unit = {}, content: @Composable ColumnScope.() -> Unit
 ) {
-    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    AppDialog(onDismissRequest = close, usePlatformDefaultWidth = false, decorFitsSystemWindows = false) {
         val view = LocalView.current
         val darkIcons = colors.background.luminance() > 0.5f
         SideEffect {

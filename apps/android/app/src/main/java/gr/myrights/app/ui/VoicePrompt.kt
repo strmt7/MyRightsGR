@@ -97,7 +97,7 @@ internal fun VoiceDialog(voice: Dictation, current: String, onStart: () -> Unit,
         VoiceStep.Review -> R.string.voice_insert
         else -> null
     }
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = ::close,
         icon = { Icon(Icons.Outlined.Mic, null, tint = MaterialTheme.colorScheme.primary) },
         title = { Text(stringResource(R.string.voice_title)) },

@@ -94,7 +94,7 @@ internal fun MessageBubble(
 
 @Composable
 internal fun ConfirmClear(greek: Boolean, dismiss: () -> Unit, clear: () -> Unit) {
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = dismiss,
         title = { Text(if (greek) "Να διαγραφεί η συνομιλία;" else tr("Clear this conversation?")) },
         text = { Text(if (greek) "Θα διαγραφούν οριστικά τα μηνύματα και το τυχόν προσχέδιό σας."
@@ -108,7 +108,7 @@ internal fun ConfirmClear(greek: Boolean, dismiss: () -> Unit, clear: () -> Unit
 internal fun EditPrompt(original: String, greek: Boolean, dismiss: () -> Unit, replace: (String) -> Unit) {
     // No saved instance state. Cancelling leaves the transcript and any answer untouched.
     val edit = remember(original) { TextFieldState(original) }
-    AlertDialog(onDismissRequest = dismiss,
+    AppAlertDialog(onDismissRequest = dismiss,
         title = { Text(if (greek) "Διόρθωση μηνύματος" else tr("Edit message")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {

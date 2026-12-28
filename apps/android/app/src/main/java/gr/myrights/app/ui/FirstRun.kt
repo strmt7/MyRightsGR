@@ -39,10 +39,7 @@ internal fun Welcome(greek: Boolean, draft: Boolean, accept: () -> Unit) {
     if (notice) {
         // Only the explicit acknowledgement completes onboarding. Back restores
         // access to the language menu, emergency numbers and privacy choices.
-        androidx.compose.ui.window.Dialog(
-            onDismissRequest = { notice = false },
-            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
-        ) {
+        AppDialog(onDismissRequest = { notice = false }, usePlatformDefaultWidth = false) {
             Surface(
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp).widthIn(max = 460.dp).fillMaxWidth(),
                 shape = MaterialTheme.shapes.extraLarge,

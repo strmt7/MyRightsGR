@@ -238,7 +238,7 @@ private fun MaskTools(editor: MaskEditor, greek: Boolean, save: (List<RectF>) ->
         }
     }
     if (confirmClear) {
-        AlertDialog(
+        AppAlertDialog(
             onDismissRequest = { confirmClear = false },
             title = { Text(if (greek) "Να αφαιρεθούν όλες οι περιοχές;" else tr("Remove all areas?")) },
             confirmButton = {

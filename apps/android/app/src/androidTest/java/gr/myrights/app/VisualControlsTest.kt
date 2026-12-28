@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionOnScreen
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -56,49 +58,122 @@ class VisualControlsTest {
         requireNotNull(device.wait(Until.findObject(By.text(text)), 8_000)) { "Missing $text" }.click()
     }
 
-    @Test fun screenshotChoiceChangesActualCaptureInBothDirections() {
+    private enum class SurfaceKind { Activity, Page, Alert }
+
+    @Test fun screenshotChoiceChangesActualCaptureInBothDirections() = checkCapture(SurfaceKind.Activity)
+
+    @Test fun openPageHonoursScreenProtectionChanges() = checkCapture(SurfaceKind.Page)
+
+    @Test fun alertHonoursScreenProtectionChanges() = checkCapture(SurfaceKind.Alert)
+
+    private fun checkCapture(surface: SurfaceKind) {
         fixtureOnly()
         val before = app.committed()
+        val drawn = CountDownLatch(1)
+        val window = AtomicReference<android.view.Window>()
+        val samples = AtomicReference<IntArray>()
         try {
             app.setFixture { it.copy(onboarding = true, protectScreen = true) }
             greekScenario { scenario ->
                 // Two synthetic colour bars. No bitmap is saved, printed or transferred.
                 scenario.onActivity { activity ->
                     activity.setContent {
-                        androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
-                            drawRect(androidx.compose.ui.graphics.Color.Blue)
-                            drawRect(androidx.compose.ui.graphics.Color.Red, size = size.copy(width = size.width / 2))
+                        val bars: @androidx.compose.runtime.Composable () -> Unit = {
+                            val view = androidx.compose.ui.platform.LocalView.current
+                            val host = (view.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window
+                            androidx.compose.runtime.SideEffect { window.set(if (surface == SurfaceKind.Activity) activity.window else host) }
+                            androidx.compose.foundation.Canvas(Modifier.fillMaxSize().onGloballyPositioned { bounds ->
+                                val offset = bounds.positionOnScreen()
+                                val width = bounds.size.width
+                                samples.set(intArrayOf(offset.x.toInt() + width / 4, offset.x.toInt() + 3 * width / 4,
+                                    offset.y.toInt() + bounds.size.height / 2))
+                            }) {
+                                drawRect(androidx.compose.ui.graphics.Color.Blue)
+                                drawRect(androidx.compose.ui.graphics.Color.Red, size = size.copy(width = size.width / 2))
+                                drawn.countDown()
+                            }
+                        }
+                        MyRightsTheme {
+                            when (surface) {
+                                SurfaceKind.Activity -> bars()
+                                SurfaceKind.Page -> gr.myrights.app.ui.PageDialog("Έλεγχος", true, {}) { bars() }
+                                SurfaceKind.Alert -> gr.myrights.app.ui.AppAlertDialog(
+                                    onDismissRequest = {}, text = bars, confirmButton = {}
+                                )
+                            }
                         }
                     }
                 }
-                fun captureShowsBars(): Boolean {
-                    val bitmap = instrumentation.uiAutomation.takeScreenshot() ?: return false
+                assertTrue("No synthetic frame drawn", drawn.await(8, TimeUnit.SECONDS))
+                fun captureShowsBars(): Boolean? {
+                    // Older systems can refuse the entire capture when a secure
+                    // surface is present. Distinguish that from a masked bitmap.
+                    val bitmap = instrumentation.uiAutomation.takeScreenshot() ?: return null
                     return try {
-                        val left = bitmap[bitmap.width / 4, bitmap.height / 2]
-                        val right = bitmap[3 * bitmap.width / 4, bitmap.height / 2]
+                        val (x1, x2, y) = requireNotNull(samples.get())
+                        val left = bitmap[x1, y]
+                        val right = bitmap[x2, y]
                         Color.red(left) > 200 && Color.blue(left) < 60 &&
                             Color.red(right) < 60 && Color.blue(right) > 200
                     } finally {
                         bitmap.recycle()
                     }
                 }
-                fun verify(protect: Boolean) {
-                    scenario.onActivity { app.settings.protect(protect) }
-                    assertEquals(protect, app.committed().protectScreen)
+                // ActivityScenario can return before the compositor presents
+                // the new flags. Check attributes immediately on pause and
+                // pixels after presentation, as for an in-app change.
+                fun nextFrames() {
                     val frames = CountDownLatch(1)
                     scenario.onActivity {
-                        val view = it.window.decorView
+                        val view = window.get().decorView
                         view.postOnAnimation { view.postOnAnimation { view.postOnAnimation { frames.countDown() } } }
                     }
                     assertTrue(frames.await(5, TimeUnit.SECONDS))
+                }
+                fun verify(protect: Boolean, change: Boolean = true) {
+                    if (change) scenario.onActivity { app.settings.protect(protect) }
+                    assertEquals(protect, app.committed().protectScreen)
+                    nextFrames()
                     scenario.onActivity {
-                        val secure = it.window.attributes.flags and android.view.WindowManager.LayoutParams.FLAG_SECURE
-                        assertEquals(protect, secure != 0)
+                        val flag = android.view.WindowManager.LayoutParams.FLAG_SECURE
+                        assertEquals("Activity protection", protect, it.window.attributes.flags and flag != 0)
+                        assertEquals("Visible window protection", protect, window.get().attributes.flags and flag != 0)
                     }
-                    repeat(2) { assertEquals(!protect, captureShowsBars()) }
+                    // On resume Android may still show the previous surface.
+                    // Retry only when the user has explicitly allowed capture.
+                    // Any protected sample that exposes the bars is a failure.
+                    var samplesTaken = 0
+                    val deadline = android.os.SystemClock.elapsedRealtime() + 2500
+                    if (!protect) {
+                        while (captureShowsBars() != true) {
+                            samplesTaken++
+                            assertTrue("Capture remained blocked after opting in",
+                                android.os.SystemClock.elapsedRealtime() < deadline)
+                            nextFrames()
+                        }
+                    }
+                    val captures = List(2) { captureShowsBars() }
+                    if (protect) assertFalse("Protected content was visible", captures.any { it == true })
+                    else assertTrue("Missing unprotected frames", captures.all { it == true })
+                    instrumentation.sendStatus(0, android.os.Bundle().apply {
+                        putString("stream", "\nCapture check surface=$surface protected=$protect change=$change delayed=$samplesTaken refused=${captures.count { it == null }}\n")
+                    })
                 }
                 verify(true)
                 verify(false)
+                scenario.moveToState(androidx.lifecycle.Lifecycle.State.STARTED)
+                scenario.onActivity { activity ->
+                    val flag = android.view.WindowManager.LayoutParams.FLAG_SECURE
+                    assertTrue(activity.captureBlocked)
+                    assertTrue(activity.window.attributes.flags and flag != 0)
+                    assertTrue(window.get().attributes.flags and flag != 0)
+                }
+                assertFalse(app.committed().protectScreen)
+                nextFrames()
+                repeat(2) { assertFalse("Bars visible after pause", captureShowsBars() == true) }
+                scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
+                scenario.onActivity { assertFalse(it.captureBlocked) }
+                verify(false, change = false)
                 verify(true)
                 verify(false)
                 verify(true)

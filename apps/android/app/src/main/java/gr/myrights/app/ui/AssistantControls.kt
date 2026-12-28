@@ -121,7 +121,7 @@ internal fun AssistantControls(
         removing = false
         show = false
     }
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = ::dismiss, title = { Text(title) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {

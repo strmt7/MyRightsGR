@@ -35,8 +35,9 @@ import java.util.UUID
 internal class VaultChanged(val latest: List<CaseRecord>) : IllegalStateException("Vault changed")
 
 /**
- * Hardware-backed Android Keystore AES-256-GCM vault (Google Tink, Apache-2.0).
- * Zero plaintext case data or evidence attachments are ever written to disk.
+ * Tink AES-256-GCM for case records and evidence in the app vault.
+ * The keyset uses an Android Keystore master key. Hardware support varies by device.
+ * Files exported to a provider are outside the vault.
  */
 class VaultStore(private val context: Context) {
     private val json = Json {

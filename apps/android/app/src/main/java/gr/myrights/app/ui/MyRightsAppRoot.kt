@@ -121,7 +121,7 @@ internal fun SettingsGate(app: MyRightsApplication, ready: @Composable (gr.myrig
     }
     if (saved.recovered) {
         var seen by rememberSaveable { mutableStateOf(false) }
-        if (!seen) AlertDialog(
+        if (!seen) AppAlertDialog(
             onDismissRequest = { seen = true },
             text = { Text(if (greek) "Το αρχείο ρυθμίσεων είχε πρόβλημα. Επαναφέραμε τις ρυθμίσεις και ενεργοποιήσαμε τον αποκλεισμό στιγμιότυπων οθόνης. Οι υποθέσεις σας φυλάσσονται χωριστά."
                 else tr("Your settings file was damaged. We reset your preferences and turned on screenshot protection. Your cases are stored separately.")) },

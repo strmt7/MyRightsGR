@@ -4,7 +4,8 @@
 
 | Threat | Mitigation Implemented | Residual Risk / Follow-Up |
 | --- | --- | --- |
-| Device theft / unauthorized disk access | Tink AES-256-GCM + Android Keystore MasterKey; `FLAG_SECURE` on at start and restored on pause, foreground capture preference stored locally, blocked by default | Physical unlock by attacker; OS device lock required |
+| Device theft or disk access | The vault uses Tink AES-256-GCM with an Android Keystore master key. | Use a device lock. [Hardware protection](https://developer.android.com/privacy-and-security/keystore) depends on the device. Exports follow the destination’s controls. |
+| Screen capture | Foreground captures are blocked by default. The activity restores `FLAG_SECURE` on pause and tracks open dialogs. | A previously allowed frame can remain visible during a transition. [Check real devices](ANDROID_REVIEW.md#customisation-and-conversation-checks) and avoid claims of universal protection. |
 | OS cloud backup leak of sensitive cases | `allowBackup="false"` + `dataExtractionRules` + `fullBackupContent` exclude all data | Check device transfers on each supported OS. Files saved to external providers follow their own backup policies. |
 | Phishing / malicious redirect to fake authority | `DomainAllowlistValidator` enforces HTTPS, exact `official_domain`, blocks userInfo tricks & Taxisnet automation | Owner must keep `official_domain` entries reviewed |
 | Duplicate filing on uncertain network outcome | `CaseState.UNKNOWN` forbids transition back to `HANDOFF`; manual reconciliation required | User must check email/portal before re-submitting |

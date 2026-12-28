@@ -479,7 +479,7 @@ internal fun CaseDetailDialog(
         }
     }
 
-    if (confirmLeave) AlertDialog(
+    if (confirmLeave) AppAlertDialog(
         onDismissRequest = { confirmLeave = false },
         title = { Text(if (isGreek) "Να αποθηκευτούν οι αλλαγές σας;" else tr("Save your changes?")) },
         confirmButton = {
@@ -489,7 +489,7 @@ internal fun CaseDetailDialog(
         },
         dismissButton = { TextButton(onDismiss) { Text(if (isGreek) "Έξοδος χωρίς αποθήκευση" else tr("Leave without saving")) } }
     )
-    if (confirmClose) AlertDialog(
+    if (confirmClose) AppAlertDialog(
         onDismissRequest = { confirmClose = false },
         title = { Text(if (isGreek) "Να αρχειοθετηθεί η υπόθεση;" else tr("Archive this case?")) },
         text = { Text(if (isGreek) "Το προσχέδιο θα αποθηκευτεί και οι υπενθυμίσεις θα σταματήσουν. Θα μπορείτε να διαβάσετε την υπόθεση, αλλά δεν θα μπορείτε να την αλλάξετε ή να την επαναφέρετε στις ενεργές. Η αρχειοθέτηση δεν επηρεάζει τυχόν αίτημά σας στον φορέα."
@@ -507,7 +507,7 @@ internal fun CaseDetailDialog(
         },
         dismissButton = { TextButton({ confirmClose = false }) { Text(if (isGreek) "Άκυρο" else tr("Cancel")) } }
     )
-    if (confirmDelete) AlertDialog(
+    if (confirmDelete) AppAlertDialog(
         onDismissRequest = { confirmDelete = false },
         title = { Text(if (isGreek) "Να διαγραφούν οριστικά η υπόθεση και τα αποδεικτικά της;" else tr("Permanently delete this case and its evidence?")) },
         confirmButton = { TextButton(onClick = { onDeleteCase(caseRecord.id) }) { Text(if (isGreek) "Διαγραφή" else tr("Delete")) } },
@@ -521,7 +521,7 @@ internal fun CaseDetailDialog(
         val previewHash = ConsentToken.computePayloadHash(recipientInput, draftText, hashes, catalog.catalogVersion)
         val email = procedure.channel.channelType == "email_handoff"
         var blocked by remember(previewHash) { mutableStateOf<String?>(null) }
-        AlertDialog(
+        AppAlertDialog(
             onDismissRequest = { showConsentPreview = false },
             title = { Text(if (isGreek) "Επιβεβαίωση στοιχείων" else tr("Confirm details")) },
             text = {
@@ -660,7 +660,7 @@ internal fun CaseDetailDialog(
         }
         val bmp = decoded?.getOrNull()
         if (decoded == null) {
-            AlertDialog(onDismissRequest = { redaction.clear(edit) }, text = { LinearProgressIndicator(Modifier.fillMaxWidth()) },
+            AppAlertDialog(onDismissRequest = { redaction.clear(edit) }, text = { LinearProgressIndicator(Modifier.fillMaxWidth()) },
                 confirmButton = { TextButton({ redaction.clear(edit) }) { Text(if (isGreek) "Άκυρο" else tr("Cancel")) } })
         }
         if (decoded?.isFailure == true) LaunchedEffect(target.id) {
@@ -681,7 +681,7 @@ internal fun CaseDetailDialog(
             )
         }
     }
-    if (processing) AlertDialog(
+    if (processing) AppAlertDialog(
         onDismissRequest = {},
         title = { Text(if (isGreek) "Αποθήκευση αρχείου…" else tr("Saving file…")) },
         text = { LinearProgressIndicator(Modifier.fillMaxWidth()) },

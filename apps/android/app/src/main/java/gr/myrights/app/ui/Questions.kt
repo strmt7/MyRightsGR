@@ -28,7 +28,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import gr.myrights.domain.*
 import gr.myrights.retrieval.LocalBm25Retriever
 import gr.myrights.rules.*
-import androidx.compose.ui.window.Dialog
 
 internal data class Choice(val id: String, val el: String, val en: String)
 internal data class Question(val key: String, val el: String, val en: String, val options: List<Choice> = emptyList())
@@ -288,7 +287,7 @@ internal fun AnswerChoices(field: Question, value: String?, greek: Boolean, answ
         Icon(Icons.Outlined.ExpandMore, null, tint = color)
     }
     if (picking) {
-        Dialog(onDismissRequest = { picking = false }) {
+        AppDialog(onDismissRequest = { picking = false }) {
             Surface(shape = MaterialTheme.shapes.extraLarge, color = colors.surface) {
                 Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp)
                     .semantics { paneTitle = title }, verticalArrangement = Arrangement.spacedBy(14.dp)) {

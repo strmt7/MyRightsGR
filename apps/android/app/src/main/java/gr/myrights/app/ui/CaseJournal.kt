@@ -115,7 +115,7 @@ internal fun CaseJournal(
 
     val original = editing ?: return
     var entry by remember(original.id) { mutableStateOf(original) }
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = { editing = null },
         title = { Text(if (greek) "Καταχώριση στο ιστορικό" else tr("Timeline entry")) },
         text = {

@@ -92,6 +92,7 @@ internal fun LanguageMenu(change: (String) -> Unit, full: Boolean = false) {
             DisclosureArrow(open, Modifier.size(18.dp))
         }
         DropdownMenu(open, { open = false }, shape = MaterialTheme.shapes.large,
+            properties = androidx.compose.ui.window.PopupProperties(focusable = true, securePolicy = screenPolicy()),
             containerColor = colors.surface, modifier = Modifier.widthIn(min = 214.dp, max = 260.dp)) {
             languages.forEach { entry ->
                 val selected = entry.code == code
@@ -154,7 +155,7 @@ internal fun Personalization(greek: Boolean, page: SettingsSection, editTiles: (
         PreferenceSwitch(if (greek) "Πρόοδος συγκέντρωσης εγγράφων" else tr("Show checklist progress"), o.showProgress) { set { current -> current.copy(showProgress = it) } }
     }
     TextButton({ reset = true }) { Text(stringResource(R.string.reset_ui)) }
-    if (reset) AlertDialog(onDismissRequest = { reset = false },
+    if (reset) AppAlertDialog(onDismissRequest = { reset = false },
         title = { Text(stringResource(R.string.reset_ui)) },
         text = { Text(if (greek) "Θα επανέλθουν οι αρχικές ρυθμίσεις εμφάνισης, διάταξης και κατηγοριών. Η γλώσσα και οι υποθέσεις σας δεν θα αλλάξουν."
             else tr("Reset colours, layout and favourite topics? Your language and cases will stay as they are.")) },

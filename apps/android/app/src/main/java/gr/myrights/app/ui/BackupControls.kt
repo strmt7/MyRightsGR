@@ -102,7 +102,7 @@ internal fun BackupControls(
             color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
     }
     val (uri, restore) = selected ?: return
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = { if (!busy) clear() },
         title = {
             Text(if (restore) {

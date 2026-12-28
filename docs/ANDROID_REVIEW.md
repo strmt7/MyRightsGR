@@ -212,8 +212,25 @@ Design references include [window size classes](https://developer.android.com/de
 
 The locale menu uses native language names, flags and a selection indicator.
 Screenshot blocking starts enabled and follows the saved foreground choice.
-The activity independently secures the window when paused. Changes to layout
-and colours leave privacy settings and saved cases alone.
+The activity and open dialog windows apply protection when paused and
+on a user-initiated departure. A foreground change also updates the
+language menu. Changes to layout and colours leave privacy settings and
+saved cases alone.
+
+In an Android 8 test an open dialog kept its previous capture setting after
+the main window changed. Repeat the three synthetic colour-bar tests in
+[VisualControlsTest](../apps/android/app/src/androidTest/java/gr/myrights/app/VisualControlsTest.kt)
+on an empty test device. Cover the activity, full-page dialog and alert.
+Check the actual window flags on pause and the displayed frames after
+presentation, then resume and confirm that the foreground choice survives.
+A protected capture can return a masked image or no bitmap on older
+systems. The unprotected checks require visible bars. No bitmap is saved.
+
+A capture immediately after pausing on Android 8 once showed the last
+frame from the period when the user allowed captures. A changed window
+flag does not retract images already presented. Verify timing on physical
+devices, including the overview screen, multi-window mode and screen
+sharing. See [Android’s guidance on sensitive activities](https://developer.android.com/security/fraud-prevention/activities).
 
 The guided conversation proposes topics, and the user confirms each choice.
 The separate [assistant APK](MOBILE_MODEL_REVIEW.md) can generate text on the

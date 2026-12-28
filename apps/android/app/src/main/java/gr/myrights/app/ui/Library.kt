@@ -444,7 +444,7 @@ internal fun SettingsTab(
     if (privacy) PrivacyPolicy(isGreek) { privacy = false }
     if (showLicenses) LicenseReader(isGreek) { showLicenses = false }
     val erase = confirmErase
-    if (erase != null) AlertDialog(
+    if (erase != null) AppAlertDialog(
         onDismissRequest = { confirmErase = null },
         title = { Text(if (isGreek) "Να διαγραφούν όλα τα δεδομένα;" else tr("Delete all app data?")) },
         text = { Text(if (isGreek) "Το Android θα κλείσει την εφαρμογή και θα διαγράψει οριστικά τις υποθέσεις, τα συνημμένα, τις υπενθυμίσεις και τις ρυθμίσεις σας. Θα αφαιρεθούν επίσης οι ενημερώσεις των οδηγών και το αντίγραφο του μοντέλου AI που τυχόν προσθέσατε. Τα αρχεία που αποθηκεύσατε αλλού και οι αγορές σας στο Google Play θα παραμείνουν."

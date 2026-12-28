@@ -2,12 +2,16 @@ package gr.myrights.app
 
 import android.os.Build
 import android.os.Bundle
+import android.view.Window
 import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.Lifecycle
@@ -20,6 +24,9 @@ import kotlinx.coroutines.launch
 class MainActivity : AppCompatActivity() {
     private var foreground = false
     private var erasing = false
+    private val dialogWindows = mutableSetOf<Window>()
+    internal var captureBlocked by mutableStateOf(true)
+        private set
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -80,6 +87,13 @@ class MainActivity : AppCompatActivity() {
         applyFlagSecure((application as MyRightsApplication).settings.protectScreen)
     }
 
+    override fun onUserLeaveHint() {
+        // For a user-initiated departure Android can warn us before onPause.
+        // Set the flag immediately. Interruptions still go through onPause.
+        applyFlagSecure(true)
+        super.onUserLeaveHint()
+    }
+
     override fun onPause() {
         foreground = false
         applyFlagSecure(true)
@@ -91,8 +105,23 @@ class MainActivity : AppCompatActivity() {
         applyFlagSecure(true)
     }
 
+    internal fun followScreenProtection(child: Window): () -> Unit {
+        dialogWindows.add(child)
+        child.protectCapture(captureBlocked)
+        return { dialogWindows.remove(child) }
+    }
+
+    private fun Window.protectCapture(enabled: Boolean) {
+        val flag = WindowManager.LayoutParams.FLAG_SECURE
+        if ((attributes.flags and flag != 0) != enabled) {
+            if (enabled) addFlags(flag) else clearFlags(flag)
+        }
+    }
+
     private fun applyFlagSecure(enabled: Boolean) {
-        if (enabled || !foreground || erasing) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        val block = enabled || !foreground || erasing
+        captureBlocked = block
+        window.protectCapture(block)
+        dialogWindows.forEach { it.protectCapture(block) }
     }
 }
