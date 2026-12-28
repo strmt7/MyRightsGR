@@ -2,7 +2,7 @@
 
 ## Deployment decision on 28 December 2026
 
-**Internal preview only. Public distribution is blocked.** The audited source was [70f0eba](https://github.com/strmt7/MyRightsGR/commit/70f0ebaf7bb738dcfe3fae2f5c0027d9f3be23eb0438e1ad533c12495992e5a0). Its [three CI jobs](../.github/workflows/ci.yml) passed. The normal bundle check passed against that revision. The same AAB failed the production check with 15 findings. That count includes six documents awaiting publisher details. It excludes device, language, store, AI and coverage decisions. Treat it as a list of failed checks, never as a percentage of work remaining.
+**Internal preview only. Public distribution is blocked.** The audited source was [620e00a](https://github.com/strmt7/MyRightsGR/commit/620e00aa0e574e3499f04aba1bb6c0685b96f002f2c35cd8d3ee3473e0f04007). Its [build and packaging checks](../.github/workflows/ci.yml) passed. The normal bundle check passed against that revision. The same AAB failed the production check with 15 findings. That count includes six documents awaiting publisher details. It excludes device, language, store, AI and coverage decisions. Treat it as a list of failed checks, never as a percentage of work remaining.
 
 | Build or data | Verified at this revision | Consequence |
 | --- | --- | --- |
@@ -11,9 +11,15 @@
 | Release AAB | Unsigned. The [release runtime](../apps/android/app/src/release/java/gr/myrights/app/ui/AssistantProvider.kt) disables generation. The ordinary build excludes cloud reporting. | This artifact cannot deliver the requested assistant. Keep the guided fallback while qualifying the conversational release. |
 | Catalog `2026.12.27.6` | 89 sources, 61 procedures in 24 categories and 50 templates. **Zero of these 200 records have recorded review.** There are 42 directory entries under 31 headings, plus 27 relationships. | Draft guides and private preparation are available. [ReviewPolicy](../packages/rules/src/main/kotlin/gr/myrights/rules/ReviewPolicy.kt) withholds reviewed letters, formal handoff and calculated reminders. |
 | Time limits | All 24 rules are unverified. Five use days, 13 months and six years. The earliest record reviews fall on 24 January 2027. The package expires on 27 March 2027 at 00:00 UTC. | Recheck before those dates. A later package expiry cannot extend an individual review. Never approximate months or years as days. |
-| Evidence | 332 synthetic cases replay 112 distinct confirmed fact sets. Five additional locale dictionaries each contain 1,318 entries. | These counts measure fixture and key coverage. They cannot establish legal accuracy or natural wording. |
+| Evidence | 332 synthetic cases replay 112 distinct confirmed fact sets. Five additional locale dictionaries each contain 1,324 entries. | These counts measure fixture and key coverage. They cannot establish legal accuracy or natural wording. |
 
 The full target includes a conversational assistant, multilingual legal research and a maintained archive through **27 December 2026**. A guide-only launch would change that scope and needs a separate owner decision. No public release date is committed. A date depends on legal and language review, source coverage, physical device results and the publisher's Play account. Keep internal testing available while that work proceeds.
+
+### Engineering progress since the initial audit
+
+The review workflow now binds decisions to the reviewed catalog and localized legal wording. Settings migration and a full data reset were exercised at both ends of the supported Android range. The release checker inspects the native libraries and Android bundle configuration for 16 KiB compatibility. On an Android 17 emulator using 16 KiB pages, the preview opened successfully and all 51 selected debug journeys passed. These checks cover separate artifacts. Repeat the necessary journeys on a signed candidate and physical phones.
+
+The [assistant trials](MOBILE_MODEL_REVIEW.md) exposed false statements about contacting a recipient. Test the direct explanation for send requests, visible unsent status, first-person contact and corrections, including declined or missed actions, in the next independent language review. The generative Play build and its in-app report channel are still open decisions.
 
 ## Work in order
 

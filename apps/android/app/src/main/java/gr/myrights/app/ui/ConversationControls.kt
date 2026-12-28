@@ -67,6 +67,8 @@ internal fun MessageBubble(
             Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 turn.generatedBy?.let {
                     Text("AI · " + it.label.substringBefore(" ·"), style = fonts.labelMedium, color = colors.primary)
+                    if (turn.isDraft) Text(if (greek) "Προσχέδιο · Δεν έχει σταλεί" else tr("Draft · Not sent"),
+                        style = fonts.labelMedium, color = colors.onSurfaceVariant)
                 }
                 Text(turn.text, Modifier.semantics {
                     if (last && !turn.mine) liveRegion = LiveRegionMode.Polite

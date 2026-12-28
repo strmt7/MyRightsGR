@@ -151,19 +151,24 @@ internal object LocalModels : AssistantRuntime {
         }
     }
 
-    private suspend fun <T> exclusive(block: suspend () -> T): T? = withContext(Dispatchers.IO) {
-        lock.withLock {
-            try {
-                block()
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: LinkageError) {
-                null
-            } catch (_: Exception) {
-                null
-            } finally {
-                stage.value = AssistantProgress.Idle
-            }
+    private suspend fun <T> exclusive(timeoutMs: Long? = null, block: suspend () -> T): T? =
+        withContext(Dispatchers.IO) {
+            // Use the clock of the worker running the native code, independent
+            // of the UI frame clock. Waiting for the engine counts too.
+            if (timeoutMs == null) locked(block) else withTimeoutOrNull(timeoutMs) { locked(block) }
+        }
+
+    private suspend fun <T> locked(block: suspend () -> T): T? = lock.withLock {
+        try {
+            block()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: LinkageError) {
+            null
+        } catch (_: Exception) {
+            null
+        } finally {
+            stage.value = AssistantProgress.Idle
         }
     }
 
@@ -210,11 +215,11 @@ internal object LocalModels : AssistantRuntime {
     internal suspend fun generate(
         context: Context, input: Dialogue, cpuThreads: Int = 2, expected: ModelPack? = null,
         mark: ((String) -> Unit)? = null
-    ): String? = withTimeoutOrNull(120_000L) {
+    ): String? {
         // Only profiling builds can request a different CPU configuration.
         require(cpuThreads == 2 || (cpuThreads in 1..4 &&
             context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0))
-        exclusive {
+        return exclusive(timeoutMs = ASSISTANT_TIMEOUT_MS) {
             val tier = installed(context)
             if (tier == null || (expected != null && tier != expected) || tier !in choices(context) || tier !in supported(context)) {
                 unload()

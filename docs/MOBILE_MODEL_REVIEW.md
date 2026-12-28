@@ -19,6 +19,12 @@ Use 64-bit ARM or x86. Spare RAM excludes Android's low-memory threshold. Keep f
 
 Each request rebuilds a conversation from up to six complete recent pairs within a byte budget. For common Greek follow-up questions the model is prompted to use the conversation only when a complete exchange fits. This reminder never changes the transcript. The display retains at most 48 turns. The runtime keeps only the engine warm between requests and releases it after 45 seconds idle, on leaving the page or when the app stops. No model tools, case access, automatic sending or model-written facts. A Greeklish reading aid is confined to model inputs. The transcript stays as entered. Selecting a topic is a user action. A confirmed matching guide can provide background. Detected emergencies bypass generation. Recognized legal questions go to the guides. Generated prose is labelled separately and screened before display. Screening cannot establish truth, authorship of every statement or legal reliability.
 
+### Delivery, drafts and statements about contact
+
+Chat has no delivery service or access to a recipient's records. An instruction to send or a question about delivery can receive a direct explanation in either mode. A reference can still open its publication. Emergency detection takes priority. A model-created draft carries both model attribution and an unsent label. First-person contact in a draft needs an affirmative statement from a retained user message. A previous generated reply, canceled message, selection or guide instruction cannot supply it.
+
+The screen checks selected forms and will miss paraphrases or withhold legitimate text. Test pronouns, changes of mind, quoted instructions to the recipient, past and future verbs and the difference between asking for a replacement and claiming one was sent. Include unfamiliar wordings in all seven languages. Neither this screen nor the local model can verify that the user or a merchant performed any action.
+
 ### Response time and file verification
 
 By default, the enabled assistant can begin checking its private file after 600 ms with a nonempty draft in the foreground. In **Settings → On-device assistant**, users can start this check when they open chat. The early check is off by default. Android battery saver or a reported thermal status of moderate or higher suppresses speculative reads. The temperature check uses the [Android thermal status API](https://developer.android.com/reference/android/os/PowerManager#getCurrentThermalStatus()) on Android 10 or later. Choosing guides only persists across restarts and appearance resets. The same choice is available beside the composer.
@@ -30,6 +36,12 @@ The file check reads no conversation text and leaves the inference engine closed
 For a controlled comparison, run only `DialogueDeviceTest#timeColdWarmAndReopenedAssistant` with `syntheticTiming=true` on an isolated debug installation. Use a fresh process for each trial, the same verified file, the same prompt and the same CPU backend. The test releases the engine before the third request. Time markers are cumulative milliseconds from entering the call. The first chunk is internal. The UI displays only the finished, screened answer. Use `syntheticPrepare=true` in a separate run to measure sending after verification. This deliberately excludes preparation time.
 
 Three development trials with E4B on an Android 16 x86-64 emulator measured 7.42, 3.90 and 3.75 seconds for the request after releasing the engine. With process-local verification reuse the same request took 2.42, 2.02 and 2.34 seconds. The initial trial built the native cache. Cold and warm file caches and host load can change these times considerably. These measurements do not establish physical phone performance or a reduction in first launch time.
+
+### UI clock and sequential read experiment
+
+The 120-second generation budget uses the I/O dispatcher and includes waiting for the engine. A native operation already in progress may take longer to unwind. The instrumented conversation journey records the wall clock and the [Compose test clock](https://developer.android.com/develop/ui/compose/testing/synchronization) separately. An earlier run canceled the first draft after roughly 88 seconds. In a subsequent successful run, the first reply's measured wait was 14.9 seconds while the test clock advanced 19.5 seconds. The discrepancy makes the original timing suspect. It does not prove a single cause or a speedup.
+
+Four Android 17 emulator reboots used the same E4B file and a short synthetic question. Ordinary loading took 11.19 and 12.57 seconds to complete the first reply. Reading the packed weights sequentially before engine creation took 13.30 and 12.30 seconds in the intervening trials, counting verification and the extra read. The guest reboot does not flush the host disk cache. Both approaches were much faster than the separate cold-host observations. There was no consistent saving. Keep the extra read confined to the timing test, available with `syntheticReadAhead=true` on a disposable device with an existing engine cache.
 
 ### Android 17 emulator checks
 

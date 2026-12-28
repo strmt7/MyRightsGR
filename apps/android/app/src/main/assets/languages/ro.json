@@ -1322,5 +1322,7 @@
   "The import didn’t finish. Check the file and available storage.": "Importul nu s-a încheiat. Verificați fișierul și spațiul disponibil pe dispozitiv.",
   "We couldn’t load your settings. Please try again.": "Nu am putut încărca setările. Încercați din nou.",
   "Your settings file was damaged. We reset your preferences and turned on screenshot protection. Your cases are stored separately.": "Fișierul de setări era deteriorat. Am resetat preferințele și am blocat capturile de ecran. Cazurile dvs. sunt păstrate separat.",
-  "Screenshots are blocked for now. We couldn’t save this change for next time.": "Capturile de ecran sunt blocate momentan. Nu am putut salva opțiunea pentru următoarea deschidere a aplicației."
+  "Screenshots are blocked for now. We couldn’t save this change for next time.": "Capturile de ecran sunt blocate momentan. Nu am putut salva opțiunea pentru următoarea deschidere a aplicației.",
+  "Draft · Not sent": "Ciornă · Mesaj netrimis",
+  "I can’t send messages, submit requests or check delivery. If you’ve drafted a message here, review it and send it yourself.": "Nu pot trimite mesaje, depune cereri sau verifica dacă au ajuns la destinatar. Dacă ați redactat un mesaj aici, verificați-l și trimiteți-l personal."
 }

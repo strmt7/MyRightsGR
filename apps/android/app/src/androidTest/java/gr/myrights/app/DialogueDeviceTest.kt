@@ -226,6 +226,28 @@ class DialogueDeviceTest {
         }
     }
 
+    // Controlled experiment only. Never read arbitrary cache files or
+    // change the cache. Record the entire cost, including the sequential read.
+    private fun readPackedWeights(context: android.content.Context, pack: ModelPack) {
+        val cache = AssistantFiles(context.noBackupFilesDir, context.cacheDir).cache
+        check(!java.nio.file.Files.isSymbolicLink(cache.toPath()))
+        val file = checkNotNull(cache.listFiles()?.singleOrNull {
+            it.name.startsWith("assistant.litertlm_") && it.name.endsWith("_${pack.size}.xnnpack_cache") &&
+                java.nio.file.Files.isRegularFile(it.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS)
+        })
+        val length = file.length()
+        check(length in 1..pack.size)
+        val buffer = ByteArray(256 * 1024)
+        file.inputStream().use { input ->
+            var remaining = length
+            while (remaining > 0) {
+                val n = input.read(buffer, 0, minOf(remaining, buffer.size.toLong()).toInt())
+                check(n > 0)
+                remaining -= n
+            }
+        }
+    }
+
     @Test fun timeColdWarmAndReopenedAssistant() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("syntheticTiming") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -242,6 +264,12 @@ class DialogueDeviceTest {
                         LocalModels.prepare(context)
                     }
                     val start = android.os.SystemClock.elapsedRealtime()
+                    if (scenario == "cold" && InstrumentationRegistry.getArguments().getString("syntheticReadAhead") == "true") {
+                        LocalModels.prepare(context)
+                        marks["checked"] = android.os.SystemClock.elapsedRealtime() - start
+                        readPackedWeights(context, pack)
+                        marks["prefetched"] = android.os.SystemClock.elapsedRealtime() - start
+                    }
                     val raw = LocalModels.generate(context, request) {
                         marks[it] = android.os.SystemClock.elapsedRealtime() - start
                         when (it) {

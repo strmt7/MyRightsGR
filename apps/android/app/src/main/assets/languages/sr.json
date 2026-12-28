@@ -1322,5 +1322,7 @@
   "The import didn’t finish. Check the file and available storage.": "Увоз није завршен. Проверите датотеку и слободан простор на уређају.",
   "We couldn’t load your settings. Please try again.": "Нисмо успели да учитамо подешавања. Покушајте поново.",
   "Your settings file was damaged. We reset your preferences and turned on screenshot protection. Your cases are stored separately.": "Датотека са подешавањима је оштећена. Вратили смо почетна подешавања и блокирали снимање екрана. Ваши предмети се чувају засебно.",
-  "Screenshots are blocked for now. We couldn’t save this change for next time.": "Снимање екрана је засад блокирано. Нисмо успели да сачувамо овај избор за следеће покретање апликације."
+  "Screenshots are blocked for now. We couldn’t save this change for next time.": "Снимање екрана је засад блокирано. Нисмо успели да сачувамо овај избор за следеће покретање апликације.",
+  "Draft · Not sent": "Нацрт · Није послато",
+  "I can’t send messages, submit requests or check delivery. If you’ve drafted a message here, review it and send it yourself.": "Не могу да шаљем поруке, подносим захтеве нити да проверим да ли су стигли до примаоца. Ако сте овде припремили поруку, прегледајте је и пошаљите сами."
 }

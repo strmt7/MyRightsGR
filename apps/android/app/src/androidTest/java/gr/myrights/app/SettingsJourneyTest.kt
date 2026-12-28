@@ -534,6 +534,31 @@ class SettingsJourneyTest {
         assertTrue(chat.draft.isEmpty() && chat.turns.isEmpty() && chat.proposals.isEmpty())
     }
 
+    @Test fun chatDoesNotSendOrConfirmDeliveryAndKeepsEmergencyPriority() = fixture { scenario ->
+        lateinit var chat: gr.myrights.app.ui.ConversationState
+        scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }
+        compose.onNodeWithText("Βοηθός").performClick()
+        fun send(text: String) {
+            compose.onNodeWithText("Μήνυμα").performTextInput(text)
+            compose.onNodeWithContentDescription("Αποστολή").performClick()
+            compose.waitForIdle()
+        }
+        send("Στείλε το με βάση τον ν. 4053/2012.")
+        val reply = chat.turns.last()
+        assertTrue(reply.standalone)
+        assertNull(reply.generatedBy)
+        assertFalse(reply.isDraft)
+        assertFalse(chat.turns.first().guideContext)
+        compose.onNodeWithText("Δεν μπορώ να στείλω", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("source-src_gr_postal").performScrollTo().assertHasClickAction()
+        send("Το έστειλες;")
+        assertTrue(chat.turns.last().standalone)
+        assertEquals(reply.text, chat.turns.last().text)
+        assertTrue(chat.intake.facts().isEmpty())
+        send("Στείλε το. Κινδυνεύω τώρα!")
+        assertTrue(chat.urgent && chat.turns.last().mine)
+    }
+
     @Test fun publicationsAreAvailableInsideChatWithoutAModel() = fixture { scenario ->
         lateinit var chat: gr.myrights.app.ui.ConversationState
         scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }
@@ -614,23 +639,38 @@ class SettingsJourneyTest {
             compose.onNodeWithContentDescription("Αποστολή").performClick()
         }
         fun awaitReply(count: Int) {
-            compose.waitUntil(90_000) { chat.turns.size == count }
+            val clock = compose.mainClock.currentTime
+            val start = android.os.SystemClock.elapsedRealtime()
+            compose.waitUntil(gr.myrights.app.ui.ASSISTANT_TIMEOUT_MS + 5_000) { chat.turns.size == count }
             compose.waitForIdle()
             val last = chat.turns.last()
-            assertNotNull(last.generatedBy)
+            val elapsed = android.os.SystemClock.elapsedRealtime() - start
+            val frames = compose.mainClock.currentTime - clock
+            InstrumentationRegistry.getInstrumentation().sendStatus(0, android.os.Bundle().apply {
+                putString("stream", "\nSynthetic UI wait wall=${elapsed}ms frames=${frames}ms\n")
+            })
+            assertNotNull("No generated reply after ${elapsed}ms, local response=${last.standalone}", last.generatedBy)
             compose.onNodeWithText(last.text).performScrollTo().assertIsDisplayed()
             assertTrue(chat.intake.facts().isEmpty())
         }
         send("Το δέμα είχε ένα ρολόι. Το ρολόι ήταν σπασμένο. Γράψτε ένα μήνυμα στο κατάστημα.")
         awaitReply(2)
+        assertTrue(chat.turns.last().isDraft)
+        compose.onNodeWithText("Προσχέδιο · Δεν έχει σταλεί").performScrollTo().assertIsDisplayed()
+        send("Στείλε το.")
+        compose.waitForIdle()
+        assertTrue(chat.turns.last().standalone)
+        assertNull(chat.turns.last().generatedBy)
+        compose.onNodeWithText("Δεν μπορώ να στείλω", substring = true).performScrollTo().assertIsDisplayed()
         send("Ποιο αντικείμενο ήταν σπασμένο;")
-        awaitReply(4)
+        awaitReply(6)
+        assertFalse(chat.turns.last().isDraft)
         assertTrue(chat.turns.last().text.contains("ρολόι", ignoreCase = true))
         send("Δώσε μου μια αναλυτική περιγραφή.")
         compose.onNodeWithText("Διακοπή").performClick()
         compose.waitForIdle()
         assertEquals("Δώσε μου μια αναλυτική περιγραφή.", chat.draft)
-        assertEquals(4, chat.turns.size)
+        assertEquals(6, chat.turns.size)
         compose.onNodeWithContentDescription("Διαγραφή συνομιλίας").performClick()
         compose.onNodeWithText("Διαγραφή").performClick()
         compose.waitForIdle()

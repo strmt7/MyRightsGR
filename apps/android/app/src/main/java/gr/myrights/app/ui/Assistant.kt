@@ -10,6 +10,8 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.StateFlow
 
+internal const val ASSISTANT_TIMEOUT_MS = 120_000L
+
 internal enum class ModelPack(
     val label: String, val size: Long, val sha: String, val ram: Long, val headroom: Long
 ) {
@@ -78,7 +80,9 @@ internal data class Exchange(val user: String, val reply: String)
 internal data class Dialogue(
     val system: String, val previous: List<Exchange>, val message: String,
     // Excludes model-only reminders and grammatical examples.
-    val account: String, val isDraft: Boolean = false
+    val account: String, val isDraft: Boolean,
+    // Original typed turns retained for this request, in chronological order.
+    val userTurns: List<String>
 )
 
 private val englishCue = Regex(
@@ -89,7 +93,7 @@ private val requestGreek = Regex("""\b(in greek|στα ελληνικα|sta elli
 
 // Follow short corrections in the language of the last real exchange. A guide's language,
 // an emergency prompt or a cancelled message is not a conversation preference.
-private fun replyLanguage(turns: List<Turn>, language: String): String {
+internal fun replyLanguage(turns: List<Turn>, language: String): String {
     if (language !in setOf("el", "en")) return language
     fun detect(text: String): String? {
         val normalized = GreekTextNormalizer.normalize(text)
@@ -209,6 +213,15 @@ private fun senderInstruction(normalized: String, requestedPlural: Boolean?, pre
 }
 
 private val approximateQuantity = Regex("""\b(?:μερικ(?:α|οι|εσ|ουσ)|καμποσ(?:α|οι|εσ|ουσ)|λιγ(?:α|οι|εσ|ουσ)|μεροσ τησ|περιπου|σχεδον|some|several|few|part of|approximately)\b""")
+// Apply the same draft attribution to the other interface languages. Keep
+// requests to send a message separate from requests to help compose one.
+private val localizedDraft = mapOf(
+    "sq" to Regex("""\b(?:shkruaj(?:e|eni)?|me shkruani|harto(?:je|ni)?|riformulo(?:je)?|shkurtoje)\b"""),
+    "ro" to Regex("""\b(?:scrie(?:ti)?|redacteaza|redactati|reformuleaza|scurteaza)\b"""),
+    "bg" to Regex("""\b(?:напиш(?:и|ете|еш)|състави|редактираи|съкрати|пренапиши)\b"""),
+    "sr" to Regex("""\b(?:напиши(?:те)?|напишеш|састави(?:те)?|преформулиши|скрати)\b"""),
+    "tr" to Regex("""\b(?:yaz|yazar m[ıi]s[ıi]n|yazabilir misin|haz[ıi]rla|haz[ıi]rlar m[ıi]s[ıi]n|duzenle|k[ıi]salt)\b""")
+)
 private val englishDraft = Regex(
     """^(?:(?:can|could|would|will) you |(?:please |kindly )|(?:what|how) should i |help me |i (?:need|want) (?:you to |to )?){0,3}""" +
         """(?:write|draft|compose|edit|reword|rewrite|revise|shorten|rephrase|correct (?:it|the message)|""" +
@@ -282,6 +295,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
     else ""
     val afterDraft = turns.getOrNull(turns.lastIndex - 1)?.let { it.isDraft && it.generatedBy != null } == true
     val drafting = writingRequest.containsMatchIn(normalized) || requestedPlural != null ||
+        localizedDraft[responseLanguage]?.containsMatchIn(normalized) == true ||
         current.split('.', '!', ';', '?', ';', '\n', ',').any { clause ->
             val start = GreekTextNormalizer.normalize(clause)
             editingInstruction.containsMatchIn(start) ||
@@ -392,6 +406,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
     // A guide can interrupt the conversation before the model has answered.
     // Carry only the user's typed account forward, in the user role, once.
     // Never replay guide responses, choices, cancelled prompts or emergencies.
+    val kept = mutableListOf(latest.text)
     fun withAccount(index: Int, prompt: String, writing: Boolean): String {
         var result = prompt
         for (i in index - 1 downTo 0) {
@@ -419,6 +434,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
                 break
             }
             budget -= size
+            kept.add(turn.text)
             result = prefix + result
         }
         return result
@@ -431,6 +447,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         if (!user.mine || reply.generatedBy == null) continue
         budget -= read(user.text).toByteArray().size + reply.text.toByteArray().size + 48
         if (budget < 0) break
+        kept.add(user.text)
         pairs.add(Exchange(withAccount(i - 1, read(user.text), reply.isDraft), reply.text))
         if (pairs.size == 6) break
     }
@@ -438,7 +455,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
     // Explicit edits get inflection cues only for verbs shared by the last account
     // and its draft. Do not copy model inventions, a guide or an interrupted turn.
     if (requestedPlural == null || previousAccount.isEmpty() || pairs.isEmpty() || message != current)
-        return Dialogue(system, pairs.reversed(), prompt, message, drafting)
+        return Dialogue(system, pairs.reversed(), prompt, message, drafting, kept.reversed())
     val from = if (requestedPlural) individualVerbs else groupVerbs
     val account = previousAccount.split(" ").toSet()
     val edit = GreekTextNormalizer.normalize(pairs.first().reply).split(" ")
@@ -446,7 +463,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         .joinToString(" ") { (one, many) ->
             if (requestedPlural) "Αντί για «$one» γράψε «$many»." else "Αντί για «$many» γράψε «$one»."
         }
-    return Dialogue(system, pairs.reversed(), if (edit.isEmpty() || edit.toByteArray().size + 1 > budget) prompt else "$prompt $edit", message, drafting)
+    return Dialogue(system, pairs.reversed(), if (edit.isEmpty() || edit.toByteArray().size + 1 > budget) prompt else "$prompt $edit", message, drafting, kept.reversed())
 }
 
 // A supplementary check on generated prose, never a validator of legal truth.
@@ -508,25 +525,36 @@ private fun unusualWords(text: String): Sequence<String> = letterWord.findAll(te
         false
     }
 
-internal fun conversationText(raw: String, request: Dialogue): String? {
+internal sealed interface ScreenedReply {
+    data class Accepted(val text: String) : ScreenedReply
+    data object UnsupportedAction : ScreenedReply
+    data object Withheld : ScreenedReply
+}
+
+internal fun conversationText(raw: String, request: Dialogue): String? =
+    (screenReply(raw, request) as? ScreenedReply.Accepted)?.text
+
+internal fun screenReply(raw: String, request: Dialogue): ScreenedReply {
     val cleaned = raw.substringAfterLast("</think>").trim()
     val text = polishedReply(cleaned.removeSurrounding("\"").removeSurrounding("“", "”").removeSurrounding("«", "»").trim())
         .replaceFirst(greetingAlternatives, "Γεια σας")
         .replace(Regex("""(?m)^[ \t]*[1-9][.)][ \t]+(?=\p{L})"""), "• ")
-    if (text.isEmpty() || text.length > 1600 || text.any { it.isDigit() } || restricted.containsMatchIn(text)) return null
+    if (text.isEmpty() || text.length > 1600) return ScreenedReply.Withheld
     val words = GreekTextNormalizer.normalize(text)
-    if (identifiers.containsMatchIn(words) || unsupportedClaim.containsMatchIn(words)) return null
-    val facts = (request.previous.map { it.user } + request.account).joinToString(" ")
+    if (unsupportedContact(text, words, request)) return ScreenedReply.UnsupportedAction
+    if (text.any { it.isDigit() } || restricted.containsMatchIn(text)) return ScreenedReply.Withheld
+    if (identifiers.containsMatchIn(words) || unsupportedClaim.containsMatchIn(words)) return ScreenedReply.Withheld
+    val facts = request.userTurns.joinToString(" ")
     val unusual = unusualWords(text).toSet()
-    if (unusual.isNotEmpty() && !unusualWords(facts).toSet().containsAll(unusual)) return null
+    if (unusual.isNotEmpty() && !unusualWords(facts).toSet().containsAll(unusual)) return ScreenedReply.Withheld
     val stated = timeReferences.findAll(facts).map { it.value.lowercase() }.toSet()
-    if (timeReferences.findAll(text).any { it.value.lowercase() !in stated }) return null
+    if (timeReferences.findAll(text).any { it.value.lowercase() !in stated }) return ScreenedReply.Withheld
     val prompt = GreekTextNormalizer.normalize(request.account)
-    if (words.isEmpty() || words == prompt || words == GreekTextNormalizer.normalize(request.message) || request.previous.lastOrNull()?.reply == text) return null
+    if (words.isEmpty() || words == prompt || words == GreekTextNormalizer.normalize(request.message) || request.previous.lastOrNull()?.reply == text) return ScreenedReply.Withheld
     // A model can echo the last question after an introductory statement or
     // a recall cue. Quoting it or changing punctuation is still not an answer.
-    if (text.last() in "?;;" && words.count { it == ' ' } >= 2 && prompt.endsWith(" $words")) return null
-    if (text.any { Character.getType(it) == Character.CONTROL.toInt() && it !in "\n\t" }) return null
-    if (text.length > 100 && text.windowed(32, 16).groupingBy { it }.eachCount().any { it.value >= 3 }) return null
-    return text
+    if (text.last() in "?;;" && words.count { it == ' ' } >= 2 && prompt.endsWith(" $words")) return ScreenedReply.Withheld
+    if (text.any { Character.getType(it) == Character.CONTROL.toInt() && it !in "\n\t" }) return ScreenedReply.Withheld
+    if (text.length > 100 && text.windowed(32, 16).groupingBy { it }.eachCount().any { it.value >= 3 }) return ScreenedReply.Withheld
+    return ScreenedReply.Accepted(text)
 }

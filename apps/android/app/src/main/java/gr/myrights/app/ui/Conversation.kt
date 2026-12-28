@@ -148,7 +148,8 @@ internal data class Turn(
     val text: String, val mine: Boolean = false, val procedureId: String? = null,
     val generatedBy: ModelPack? = null, val guideContext: Boolean = false,
     val lookup: CitationResult? = null,
-    val isDraft: Boolean = false
+    val isDraft: Boolean = false,
+    val standalone: Boolean = false
 )
 
 // Keep the pre-send navigation state only until another action changes the conversation.
@@ -206,11 +207,12 @@ internal class ConversationState {
     fun invalidate() { generation++ }
     fun add(
         text: String, mine: Boolean = false, id: String? = null, generatedBy: ModelPack? = null,
-        guideContext: Boolean = false, lookup: CitationResult? = null, isDraft: Boolean = false
+        guideContext: Boolean = false, lookup: CitationResult? = null, isDraft: Boolean = false,
+        standalone: Boolean = false
     ) {
         if (mine) submitted = null
         if (turns.size >= 48) turns.removeAt(0)
-        turns.add(Turn(text, mine, id, generatedBy, guideContext, lookup, isDraft && generatedBy != null && !mine))
+        turns.add(Turn(text, mine, id, generatedBy, guideContext, lookup, isDraft && generatedBy != null && !mine, standalone))
     }
     fun clear() {
         invalidate()
@@ -321,9 +323,10 @@ internal fun ConversationPage(
         val withModel = runtime != null && selected != null && useModel
         val intent = requestFor(message)
         val lookup = if (intent == Request.Urgent) null else citations.lookup(message)
-        val viaGuide = withModel && intent != Request.Urgent && lookup == null && needsGuide(message, intent)
-        if (!withModel && ready && choice != null && intent != Request.Urgent &&
-            chat.turns.lastOrNull()?.lookup == null) {
+        val action = intent != Request.Urgent && asksToAct(message)
+        val viaGuide = !action && withModel && intent != Request.Urgent && lookup == null && needsGuide(message, intent)
+        if (!action && !withModel && ready && choice != null && intent != Request.Urgent &&
+            chat.turns.lastOrNull()?.let { it.lookup != null || it.standalone } != true) {
             guideReply(choice, catalog, greek, chat.request).takeIf { it.isNotBlank() }?.let {
                 if (chat.turns.lastOrNull() != Turn(it, procedureId = choice.id)) chat.add(it, id = choice.id)
             }
@@ -331,6 +334,11 @@ internal fun ConversationPage(
         chat.submit(message, guideContext = viaGuide)
         chat.urgent = intent == Request.Urgent
         if (chat.urgent) return
+        val replyLocale = replyLanguage(chat.turns, language)
+        if (action) {
+            chat.add(actionLimit(replyLocale), lookup = lookup, standalone = true)
+            return
+        }
         if (lookup != null) {
             chat.add(if (greek) "Πηγές" else tr("Sources"), lookup = lookup)
             return
@@ -360,12 +368,12 @@ internal fun ConversationPage(
                 try {
                     val rawReply = runtime.answer(context.applicationContext, input, selected)
                     if (chat.generation != token || !chat.visible) return@launch
-                    val response = rawReply?.let { conversationText(it, input) }
-                    when {
-                        response != null -> chat.add(response, generatedBy = selected, isDraft = input.isDraft)
-                        rawReply == null -> chat.add(if (greek) "Ο βοηθός δεν μπόρεσε να απαντήσει. Δοκιμάστε ξανά ή συνεχίστε με τους οδηγούς."
+                    when (val response = rawReply?.let { screenReply(it, input) }) {
+                        is ScreenedReply.Accepted -> chat.add(response.text, generatedBy = selected, isDraft = input.isDraft)
+                        ScreenedReply.UnsupportedAction -> chat.add(actionLimit(replyLocale), standalone = true)
+                        null -> chat.add(if (greek) "Ο βοηθός δεν μπόρεσε να απαντήσει. Δοκιμάστε ξανά ή συνεχίστε με τους οδηγούς."
                             else tr("The assistant couldn’t reply. Try again or continue with the guides."))
-                        else -> chat.add(if (greek) "Η απάντηση δεν ήταν αρκετά αξιόπιστη για να εμφανιστεί. Δείτε τον σχετικό οδηγό ή διατυπώστε διαφορετικά την ερώτησή σας."
+                        ScreenedReply.Withheld -> chat.add(if (greek) "Η απάντηση δεν ήταν αρκετά αξιόπιστη για να εμφανιστεί. Δείτε τον σχετικό οδηγό ή διατυπώστε διαφορετικά την ερώτησή σας."
                             else tr("I can’t verify that answer. Let’s check the guide together."))
                     }
                 } finally {
@@ -438,6 +446,11 @@ internal fun ConversationPage(
                         processing -> runtime?.let { AssistantActivity(it, greek, chat.generation) }
                         chat.urgent -> Primary(stringResource(R.string.urgent_text), onClick = emergency)
                         chat.turns.lastOrNull()?.lookup != null -> Unit
+                        chat.turns.lastOrNull()?.standalone == true && !guideExpanded -> {
+                            if (ready || chat.proposals.isNotEmpty()) TextButton({ guideExpanded = true }) {
+                                Text(if (greek) "Συνέχεια στον οδηγό" else tr("Continue in the guide"))
+                            }
+                        }
                         chat.proposals.isNotEmpty() -> {
                             if (useModel) Text(if (greek) "Σχετικοί οδηγοί" else tr("Related guides"), style = fonts.labelLarge)
                             else Text(if (greek) "Ποια κατηγορία αφορά η υπόθεσή σας;" else tr("Which of these fits best?"), style = fonts.titleMedium)

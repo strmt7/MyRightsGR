@@ -1322,5 +1322,7 @@
   "The import didn’t finish. Check the file and available storage.": "Импортирането не завърши. Проверете файла и свободното място на устройството.",
   "We couldn’t load your settings. Please try again.": "Не успяхме да заредим настройките ви. Опитайте отново.",
   "Your settings file was damaged. We reset your preferences and turned on screenshot protection. Your cases are stored separately.": "Файлът с настройките беше повреден. Нулирахме настройките и блокирахме снимките на екрана. Случаите ви се съхраняват отделно.",
-  "Screenshots are blocked for now. We couldn’t save this change for next time.": "Засега снимките на екрана са блокирани. Не успяхме да запазим избора ви за следващото отваряне на приложението."
+  "Screenshots are blocked for now. We couldn’t save this change for next time.": "Засега снимките на екрана са блокирани. Не успяхме да запазим избора ви за следващото отваряне на приложението.",
+  "Draft · Not sent": "Чернова · Не е изпратена",
+  "I can’t send messages, submit requests or check delivery. If you’ve drafted a message here, review it and send it yourself.": "Не мога да изпращам съобщения, да подавам заявления или да проверявам дали са получени. Ако сте подготвили съобщение тук, прегледайте го и го изпратете лично."
 }
