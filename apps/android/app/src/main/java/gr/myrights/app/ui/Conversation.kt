@@ -108,7 +108,8 @@ internal fun requestFor(raw: String): Request {
     fun mentions(vararg roots: String) = tokens.any { t -> roots.any { t.startsWith(it) } }
     return when {
         asksAboutTiming(raw, tokens) -> Request.Deadline
-        mentions("αποδεικ", "δικαιολογ", "χαρτι", "εγγραφ", "evidence", "document", "paperwork", "proof", "xartia", "dikaiolog", "eggrafa", "χρειαζ", "xreiaz", "dokument", "provat", "dovezi", "acte", "документ", "доказ", "belge", "kanit") -> Request.Evidence
+        tokens.joinToString(" ") in setOf("τι χρειαζομαι", "τι θα χρειαστω", "ti xreiazomai", "ti tha xreiasto") -> Request.Evidence
+        mentions("αποδεικ", "δικαιολογ", "χαρτι", "εγγραφο", "εγγραφα", "εγγραφων", "evidence", "document", "paperwork", "proof", "xartia", "dikaiolog", "eggrafa", "eggrafo", "dokument", "provat", "dovezi", "acte", "документ", "доказ", "belge", "kanit") -> Request.Evidence
         mentions("πηγη", "πηγε", "πηγω", "νομο", "αρθρο", "διαταξ", "εγκυκλ", "source", "law", "reference", "article", "statute", "nomos", "piges", "egkykl", "burim", "ligj", "surs", "lege", "източник", "извор", "закон", "kaynak", "kanun") -> Request.Source
         mentions("εξαιρεσ", "περιορισ", "except", "exclusions", "limits", "eksaires", "perjashtim", "exceptii", "изключени", "изуз", "istisna") -> Request.Limits
         tokens.any { it == "μετα" || it == "meta" } || mentions("επειτα", "συνεχεια", "βημα", "next", "then", "vima", "pastaj", "hapi", "urmeaz", "следва", "даље", "sonra") -> Request.Next
@@ -121,6 +122,14 @@ internal fun requestFor(raw: String): Request {
 internal fun needsGuide(text: String, request: Request): Boolean {
     if (request in setOf(Request.Source, Request.Limits, Request.Deadline, Request.Urgent)) return true
     val tokens = GreekTextNormalizer.normalize(text).split(' ')
+    if (request == Request.Evidence) {
+        // "I sent the documents" is useful context. A request for a checklist
+        // must come from the guide, even if a conversational model is installed.
+        val ask = setOf("τι", "ποια", "ποιο", "ποιασ", "ποιαν", "χρειαζομαι", "απαιτουνται",
+            "ti", "poia", "xreiazomai", "what", "which", "need", "required", "duhen", "duhet",
+            "ce", "necesare", "какви", "кои", "која", "потребна", "hangi", "gerekli")
+        if (tokens.size <= 2 || tokens.any { it in ask } || text.trimEnd().lastOrNull() in listOf('?', ';', ';')) return true
+    }
     val sensitive = listOf("δικαιου", "δικαιωμα", "παρανομ", "νομιμ", "νομικ", "αποζημι", "ενστασ", "υποχρε", "οφειλ", "δικαστ", "προθεσμ", "καταγγελ", "αρμοδι",
         "dikaiou", "dikaiwm", "dikaiom", "apozimi", "enstas", "ypoxre", "nomim", "nomik", "paranom", "prothesm", "kataggel", "armodi",
         "deadline", "entitle", "rights", "obligat", "liabil", "appeal", "sue", "statutor", "legal", "illegal", "lawsuit", "authority", "authorities", "compensation",
@@ -260,6 +269,15 @@ internal fun ConversationPage(
             awaitCancellation()
         } finally {
             withContext(NonCancellable) { runtime.release() }
+        }
+    }
+    // Overlap the private file check with composing a message. The model stays
+    // unloaded until Send. Do not start a second read when the draft is submitted.
+    val preparing = foreground && useModel && !chat.urgent && (processing || chat.draft.isNotBlank())
+    LaunchedEffect(runtime, pack, preparing) {
+        if (runtime != null && preparing && !processing) {
+            delay(600)
+            if (chat.draft.isNotBlank()) runtime.prepare(context.applicationContext)
         }
     }
     LaunchedEffect(runtime, foreground, processing, useModel, chat.generation) {

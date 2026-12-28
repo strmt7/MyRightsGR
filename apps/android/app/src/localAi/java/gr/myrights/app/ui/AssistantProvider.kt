@@ -3,7 +3,10 @@ package gr.myrights.app.ui
 import android.app.ActivityManager
 import android.content.Context
 import android.net.Uri
+import android.os.Build
 import android.os.Process
+import android.os.SystemClock
+import android.system.OsConstants
 import android.os.StatFs
 import android.system.Os
 import com.google.ai.edge.litertlm.*
@@ -19,11 +22,34 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 internal val onDeviceAssistant: AssistantRuntime? = LocalModels
 
+// Process-local, short-lived receipt for a verified private file. Never persist it.
+// Android 8.0 exposes only whole seconds, so always read the full file on that API.
+internal data class ModelIdentity(
+    val device: Long, val inode: Long, val size: Long,
+    val changed: Long, val changedNs: Long, val modified: Long, val modifiedNs: Long
+) {
+    companion object {
+        fun read(file: File): ModelIdentity? {
+            if (Build.VERSION.SDK_INT < 27) return null
+            val stat = Os.lstat(file.absolutePath)
+            require(OsConstants.S_ISREG(stat.st_mode) && stat.st_uid == Process.myUid())
+            return ModelIdentity(stat.st_dev, stat.st_ino, stat.st_size,
+                stat.st_ctim.tv_sec, stat.st_ctim.tv_nsec, stat.st_mtim.tv_sec, stat.st_mtim.tv_nsec)
+        }
+    }
+}
+
+internal class VerifiedModel(val pack: ModelPack, val identity: ModelIdentity, private val checked: Long) {
+    fun matches(current: ModelIdentity?, now: Long) =
+        identity == current && now - checked in 0L until 600_000L
+}
+
 internal object LocalModels : AssistantRuntime {
     private val lock = Mutex()
     // Guarded by lock. A new conversation is created from the visible transcript on every turn.
     private var engine: Engine? = null
     private var loaded: ModelPack? = null
+    private var receipt: VerifiedModel? = null
 
     private fun unload() {
         val old = engine
@@ -73,6 +99,36 @@ internal object LocalModels : AssistantRuntime {
         return file(context).inputStream().use { checkPack(it, null, eligible) }
     }
 
+    // Caller holds lock. Import, removal, preparation and generation are serialized.
+    private suspend fun verifyForLoad(context: Context, tier: ModelPack, mark: ((String) -> Unit)? = null): Boolean {
+        val target = file(context)
+        val before = ModelIdentity.read(target)
+        val prior = receipt
+        if (prior != null && prior.pack == tier && prior.matches(before, SystemClock.elapsedRealtime())) {
+            mark?.invoke("reuse")
+            return true
+        }
+        receipt = null
+        mark?.invoke("verify")
+        if (tier != verified(context)) return false
+        if (before != null) {
+            if (ModelIdentity.read(target) != before) return false
+            receipt = VerifiedModel(tier, before, SystemClock.elapsedRealtime())
+        }
+        mark?.invoke("verified")
+        return true
+    }
+
+    override suspend fun prepare(context: Context) {
+        if (Build.VERSION.SDK_INT < 27) return
+        exclusive {
+            val tier = installed(context)
+            if (engine == null && tier != null && tier in supported(context) && tier in choices(context)) {
+                verifyForLoad(context, tier)
+            }
+        }
+    }
+
     private suspend fun <T> exclusive(block: suspend () -> T): T? = withContext(Dispatchers.IO) {
         lock.withLock {
             try {
@@ -102,6 +158,7 @@ internal object LocalModels : AssistantRuntime {
             if (!canPrepare(pack, space(context.cacheDir))) return@exclusive null
             unload()
             if (!discardCache(context)) return@exclusive null
+            receipt = null
             Os.rename(temp.absolutePath, target.absolutePath)
             pack
         } finally {
@@ -112,20 +169,30 @@ internal object LocalModels : AssistantRuntime {
     override suspend fun remove(context: Context): Boolean = exclusive {
         val target = file(context)
         unload()
+        receipt = null
         File(context.noBackupFilesDir, "assistant.partial").delete()
         discardCache(context) && (!target.exists() || target.delete())
     } == true
 
-    override suspend fun answer(context: Context, input: Dialogue): String? = withTimeoutOrNull(120_000L) {
+    override suspend fun answer(context: Context, input: Dialogue): String? = generate(context, input)
+
+    // Timing markers for opt-in device tests. No prompt or reply leaves this call.
+    internal suspend fun generate(
+        context: Context, input: Dialogue, mark: ((String) -> Unit)? = null
+    ): String? = withTimeoutOrNull(120_000L) {
         exclusive {
             val tier = installed(context)
             if (tier == null || tier !in choices(context) || tier !in supported(context)) {
                 unload()
                 return@exclusive null
             }
+            if (loaded == tier && receipt != null && receipt?.identity != ModelIdentity.read(file(context))) {
+                unload()
+                receipt = null
+            }
             if (loaded != tier) {
                 unload()
-                if (tier != verified(context)) return@exclusive null
+                if (!verifyForLoad(context, tier, mark)) return@exclusive null
                 val directory = cache(context)
                 if (!directory.isDirectory && !directory.mkdirs()) return@exclusive null
                 if (tier !in choices(context) || !canPrepare(tier, space(directory))) return@exclusive null
@@ -135,7 +202,9 @@ internal object LocalModels : AssistantRuntime {
                     cacheDir = directory.absolutePath, maxNumTokens = 2048)
                 val starting = Engine(settings)
                 try {
+                    mark?.invoke("init")
                     starting.initialize()
+                    mark?.invoke("ready")
                     currentCoroutineContext().ensureActive()
                     engine = starting
                     loaded = tier
@@ -143,6 +212,7 @@ internal object LocalModels : AssistantRuntime {
                     if (engine !== starting) starting.close()
                 }
             }
+            mark?.invoke("prepare")
             val history = input.previous.flatMap { listOf(Message.user(it.user), Message.model(it.reply)) }
             val config = ConversationConfig(
                 systemInstruction = Contents.of(input.system),
@@ -158,6 +228,7 @@ internal object LocalModels : AssistantRuntime {
                     try {
                         session.sendMessageStream(input.message).collect { token ->
                             currentCoroutineContext().ensureActive()
+                            if (reply.isEmpty()) mark?.invoke("first")
                             reply.append(token.contents.toString())
                         }
                     } catch (cancelled: CancellationException) {

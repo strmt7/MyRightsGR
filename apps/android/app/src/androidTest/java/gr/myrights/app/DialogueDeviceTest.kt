@@ -80,6 +80,7 @@ class DialogueDeviceTest {
         assertTrue("Did not update the damaged item", answers[16]!!.contains("cup", true))
         assertTrue("Did not retain the corrected pair", answers[17]!!.contains("plate", true))
         assertTrue("Lost the contents of a purchase", answers[19]!!.contains("φορτιστ", true))
+        assertFalse("Answered as the customer", answers[21]!!.contains("παρέλαβα", true))
         assertTrue("Lost the condition at collection", answers[21]!!.contains("κουμπ", true))
         assertTrue("Confused the two deliveries", answers[22]!!.contains("δέμα", true))
         assertTrue("Forgot a correction about two deliveries", answers[23]!!.contains("φάκελ", true))
@@ -169,6 +170,66 @@ class DialogueDeviceTest {
         assertFalse("Ignored the requested change", mentions(13, "καλημέρα|καλησπέρα|γεια σας|χαίρετε"))
     }
 
+    @Test fun verificationExpiresAndCannotFollowAnEqualSizeReplacement() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val file = java.io.File.createTempFile("model-check", ".bin", context.cacheDir)
+        val next = java.io.File.createTempFile("model-replacement", ".bin", context.cacheDir)
+        try {
+            file.writeText("one")
+            val identity = ModelIdentity.read(file)
+            if (android.os.Build.VERSION.SDK_INT < 27) {
+                assertNull(identity)
+                return
+            }
+            val receipt = VerifiedModel(ModelPack.GemmaLarge, checkNotNull(identity), 100L)
+            assertTrue(receipt.matches(ModelIdentity.read(file), 101L))
+            assertFalse(receipt.matches(identity, 600_100L))
+            assertFalse(receipt.matches(identity, 99L))
+            assertFalse(receipt.matches(identity.copy(changedNs = identity.changedNs + 1), 102L))
+            next.writeText("two")
+            android.system.Os.rename(next.absolutePath, file.absolutePath)
+            assertFalse(receipt.matches(ModelIdentity.read(file), 103L))
+        } finally {
+            file.delete()
+            next.delete()
+        }
+    }
+
+    @Test fun timeColdWarmAndReopenedAssistant() {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("syntheticTiming") == "true")
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        check(context.packageName.endsWith(".debug"))
+        val pack = checkNotNull(LocalModels.installed(context))
+        val request = dialogue(listOf(Turn("Παρέλαβα ένα πράσινο ποδήλατο. Τι χρώμα ήταν το ποδήλατο;", mine = true)), "el", null)
+        runBlocking {
+            LocalModels.release()
+            try {
+                for (scenario in listOf("cold", "warm", "reopened")) {
+                    if (scenario == "reopened") LocalModels.release()
+                    val marks = linkedMapOf<String, Long>()
+                    if (scenario == "cold" && InstrumentationRegistry.getArguments().getString("syntheticPrepare") == "true") {
+                        LocalModels.prepare(context)
+                    }
+                    val start = android.os.SystemClock.elapsedRealtime()
+                    val raw = LocalModels.generate(context, request) {
+                        marks[it] = android.os.SystemClock.elapsedRealtime() - start
+                    }
+                    marks["total"] = android.os.SystemClock.elapsedRealtime() - start
+                    val event = android.os.Bundle()
+                    event.putString("stream", "\nTiming ${pack.name} $scenario $marks\n")
+                    InstrumentationRegistry.getInstrumentation().sendStatus(0, event)
+                    if (scenario == "reopened" && android.os.Build.VERSION.SDK_INT >= 27) {
+                        assertTrue("Unexpected reread", "reuse" in marks && "verify" !in marks)
+                    }
+                    val answer = raw?.let { conversationText(it, request) }
+                    assertTrue("Missing colour for $scenario", answer?.contains("πράσιν", true) == true)
+                }
+            } finally {
+                LocalModels.release()
+            }
+        }
+    }
+
     private fun exercise(scripts: List<Pair<String, List<String>>>): List<String?> {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("syntheticDialogue") == "true")
@@ -188,7 +249,7 @@ class DialogueDeviceTest {
                     val clean = raw?.let { conversationText(it, request) }
                     // Never log prompts or responses in the application. This fixture has fictional inputs only.
                     val event = android.os.Bundle()
-                    event.putString("stream", "\n${pack.name} ${answers.size} ${time}ms accepted=${clean != null}: $raw\n")
+                    event.putString("stream", "\n${pack.name} ${answers.size} ${time}ms accepted=${clean != null}: $clean\n")
                     InstrumentationRegistry.getInstrumentation().sendStatus(0, event)
                     answers += clean
                     if (clean != null) chat.add(clean, generatedBy = pack)

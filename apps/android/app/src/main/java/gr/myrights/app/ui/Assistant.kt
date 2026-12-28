@@ -30,6 +30,7 @@ internal interface AssistantRuntime {
     fun supported(context: Context): List<ModelPack>
     suspend fun install(context: Context, uri: Uri): ModelPack?
     suspend fun remove(context: Context): Boolean
+    suspend fun prepare(context: Context)
     suspend fun release()
     suspend fun answer(context: Context, input: Dialogue): String?
 }
@@ -59,7 +60,9 @@ internal suspend fun checkPack(
 
 internal data class Exchange(val user: String, val reply: String)
 internal data class Dialogue(
-    val system: String, val previous: List<Exchange>, val message: String
+    val system: String, val previous: List<Exchange>, val message: String,
+    // Excludes model-only reminders and grammatical examples.
+    val account: String
 )
 
 private val englishCue = Regex(
@@ -111,7 +114,7 @@ private val editingInstruction = Regex(
 // An instruction about how to address the company does not make the sender a group.
 private val senderVoice = Regex("""\b(?:πρωτο (?:προσωπο )?(ενικου?|πληθυντικου?)|εκ μερουσ (?:ολων|τησ ομαδασ)|για ολουσ μασ)\b""")
 
-// Optional verb forms for the model. Never replace a word in the transcript or its answer.
+// Optional verb forms for the model. Leave the transcript intact.
 // Give a verb only when the person used it, without introducing a different event.
 private val senderForms = listOf(
     "πλήρωσα" to "πληρώσαμε", "παρήγγειλα" to "παραγγείλαμε",
@@ -119,10 +122,48 @@ private val senderForms = listOf(
     "αγόρασα" to "αγοράσαμε", "πήρα" to "πήραμε", "έκλεισα" to "κλείσαμε",
     "ζήτησα" to "ζητήσαμε", "έλαβα" to "λάβαμε", "έκανα" to "κάναμε",
     "επικοινώνησα" to "επικοινωνήσαμε", "υπέγραψα" to "υπογράψαμε",
+    "έφερα" to "φέραμε", "έγραψα" to "γράψαμε", "έχασα" to "χάσαμε",
+    "επέστρεψα" to "επιστρέψαμε", "κατέθεσα" to "καταθέσαμε", "παρέδωσα" to "παραδώσαμε",
+    "ανέφερα" to "αναφέραμε", "ανέβασα" to "ανεβάσαμε", "υπέβαλα" to "υποβάλαμε",
     "είχα" to "είχαμε", "ήθελα" to "θέλαμε", "θέλω" to "θέλουμε"
 )
 private val groupVerbs = senderForms.associateBy { GreekTextNormalizer.normalize(it.second) }
 private val individualVerbs = senderForms.associateBy { GreekTextNormalizer.normalize(it.first) }
+
+// Small models sometimes append a plural ending to the stressed singular past.
+// Only repair known forms, preserving the person, the tense and quoted passages.
+private val pastPlurals = buildMap {
+    for ((one, many) in senderForms) {
+        if (!one.endsWith("α") || !many.endsWith("αμε") || many == one + "με") continue
+        put(one + "με", many)
+        put(one + "τε", many.dropLast(2) + "τε")
+    }
+}
+private val greekWord = Regex("""(?<![\p{L}\p{M}])[Α-Ωα-ωΆΈΉΊΌΎΏάέήίόύώϊϋΐΰ]+(?![\p{L}\p{M}])""")
+
+private fun polishedReply(text: String): String {
+    if (text.any { it in "«»“”\"'" }) return text
+    return greekWord.replace(text) { match ->
+        val word = match.value
+        val corrected = pastPlurals[word.lowercase()] ?: return@replace word
+        when (word) {
+            word.lowercase() -> corrected
+            word.lowercase().replaceFirstChar { it.uppercase() } -> corrected.replaceFirstChar { it.uppercase() }
+            else -> word
+        }
+    }
+}
+
+// Recall questions can repeat the speaker's own words. Supply the matching
+// polite second person, without changing the question or implying the event happened.
+private fun addressReader(words: String): String {
+    val past = words.split(" ").mapNotNull { individualVerbs[it] }.distinct()
+        .filter { (_, plural) -> plural.endsWith("αμε") }.take(2)
+    if (past.isEmpty()) return ""
+    return past.joinToString(", ", " Απάντησε σε μένα. Αν χρειαστεί να επαναλάβεις κάποιο ρήμα, άλλαξε το πρόσωπο: ", ".") { (one, plural) ->
+        "αντί για «$one» γράψε «${plural.dropLast(2)}τε»"
+    }
+}
 
 private fun senderInstruction(normalized: String, requestedPlural: Boolean?, previous: String): String {
     val words = normalized.split(" ")
@@ -208,7 +249,8 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
     val reminder = if (question && recallQuestion.containsMatchIn(normalized)) {
         "Με βάση όσα σου είπα προηγουμένως, απάντησε στην ερώτηση: "
     } else ""
-    var budget = 3900 - system.toByteArray().size - current.toByteArray().size - reminder.toByteArray().size
+    val address = if (question) addressReader(normalized) else ""
+    var budget = 3900 - address.toByteArray().size - system.toByteArray().size - current.toByteArray().size - reminder.toByteArray().size
     // A guide can interrupt the conversation before the model has answered.
     // Carry only the user's typed account forward, in the user role, once.
     // Never replay guide responses, choices, cancelled prompts or emergencies.
@@ -243,11 +285,11 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         pairs.add(Exchange(withAccount(i - 1, read(user.text)), reply.text))
         if (pairs.size == 6) break
     }
-    val prompt = if (pairs.isEmpty() || message != current) message else reminder + current
+    val prompt = (if (pairs.isEmpty() || message != current) message else reminder + current) + address
     // Explicit edits get inflection cues only for verbs shared by the last account
     // and its draft. Do not copy model inventions, a guide or an interrupted turn.
     if (requestedPlural == null || previousAccount.isEmpty() || pairs.isEmpty() || message != current)
-        return Dialogue(system, pairs.reversed(), prompt)
+        return Dialogue(system, pairs.reversed(), prompt, message)
     val from = if (requestedPlural) individualVerbs else groupVerbs
     val account = previousAccount.split(" ").toSet()
     val edit = GreekTextNormalizer.normalize(pairs.first().reply).split(" ")
@@ -255,7 +297,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         .joinToString(" ") { (one, many) ->
             if (requestedPlural) "Αντί για «$one» γράψε «$many»." else "Αντί για «$many» γράψε «$one»."
         }
-    return Dialogue(system, pairs.reversed(), if (edit.isEmpty() || edit.toByteArray().size + 1 > budget) prompt else "$prompt $edit")
+    return Dialogue(system, pairs.reversed(), if (edit.isEmpty() || edit.toByteArray().size + 1 > budget) prompt else "$prompt $edit", message)
 }
 
 // A supplementary check on generated prose, never a validator of legal truth.
@@ -297,17 +339,17 @@ private val greetingAlternatives = Regex(
 
 internal fun conversationText(raw: String, request: Dialogue): String? {
     val cleaned = raw.substringAfterLast("</think>").trim()
-    val text = cleaned.removeSurrounding("\"").removeSurrounding("“", "”").removeSurrounding("«", "»").trim()
+    val text = polishedReply(cleaned.removeSurrounding("\"").removeSurrounding("“", "”").removeSurrounding("«", "»").trim())
         .replaceFirst(greetingAlternatives, "Γεια σας")
         .replace(Regex("""(?m)^[ \t]*[1-9][.)][ \t]+(?=\p{L})"""), "• ")
     if (text.isEmpty() || text.length > 1600 || text.any { it.isDigit() } || restricted.containsMatchIn(text)) return null
     val words = GreekTextNormalizer.normalize(text)
     if (identifiers.containsMatchIn(words) || unsupportedClaim.containsMatchIn(words)) return null
-    val facts = (request.previous.map { it.user } + request.message).joinToString(" ")
+    val facts = (request.previous.map { it.user } + request.account).joinToString(" ")
     val stated = timeReferences.findAll(facts).map { it.value.lowercase() }.toSet()
     if (timeReferences.findAll(text).any { it.value.lowercase() !in stated }) return null
-    val prompt = GreekTextNormalizer.normalize(request.message)
-    if (words.isEmpty() || words == prompt || request.previous.lastOrNull()?.reply == text) return null
+    val prompt = GreekTextNormalizer.normalize(request.account)
+    if (words.isEmpty() || words == prompt || words == GreekTextNormalizer.normalize(request.message) || request.previous.lastOrNull()?.reply == text) return null
     // A model can echo the last question after an introductory statement or
     // a recall cue. Quoting it or changing punctuation is still not an answer.
     if (text.last() in "?;;" && words.count { it == ' ' } >= 2 && prompt.endsWith(" $words")) return null

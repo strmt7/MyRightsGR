@@ -206,6 +206,12 @@ class AssistantTest {
         val question = dialogue(listOf(ask("Μου τηλεφώνησαν. Πώς με ειδοποίησαν;")), "el", null)
         val draft = dialogue(listOf(ask("Τι να γράψω στο κατάστημα;")), "el", null)
         assertFalse("πρώτο ενικό" in question.system)
+        val recall = dialogue(listOf(ask("Πού κατέθεσα την αίτηση;")), "el", null)
+        assertTrue("καταθέσατε" in recall.message)
+        assertEquals("Πού κατέθεσα την αίτηση;", recall.account)
+        assertNull(conversationText("Που κατέθεσα την αίτηση?", recall))
+        assertNull(conversationText(recall.message, recall))
+        assertFalse("καταθέσατε" in draft.system)
         assertTrue("πρώτο ενικό" in draft.system)
         assertFalse("πρώτο ενικό" in dialogue(listOf(ask("Τι ζήτησε η εταιρεία;")), "el", null).system)
         assertTrue("πρώτο ενικό" in dialogue(listOf(ask("Λάθος. Ζήτησε επισκευή.")), "el", null).system)
@@ -223,6 +229,32 @@ class AssistantTest {
         assertTrue("πρώτο ενικό" in revised.system)
     }
 
+    @Test fun pluralPastRepairsAreConfinedToGeneratedWords() {
+        val request = dialogue(listOf(ask("Έστειλα το αίτημα.")), "el", null)
+        assertEquals("Υπογράψατε και στείλατε την επιστολή.",
+            conversationText("Υπέγραψατε και έστειλατε την επιστολή.", request))
+        assertEquals("Το φέραμε αλλά δεν το παραλάβατε.",
+            conversationText("Το έφεραμε αλλά δεν το παρέλαβατε.", request))
+        assertEquals("Δεν το κάνατε.", conversationText("Δεν το έκανατε.", request))
+        val quotation = "Το μήνυμα έγραφε «Το έφερατε;»."
+        assertEquals(quotation, conversationText(quotation, request))
+        assertEquals("Έστειλα το αίτημα.", request.message)
+    }
+
+    @Test fun documentsAreNotTheSameAsEnrolmentOrAGenericRequestForHelp() {
+        for (text in listOf("Τι δικαιολογητικά χρειάζομαι;", "Ποια έγγραφα απαιτούνται;",
+            "ti xartia xreiazomai", "Which documents do I need?", "Ce acte sunt necesare?",
+            "Какви документи трябват?", "Која документа су потребна?", "Hangi belgeler gerekli?", "Çfarë dokumentesh duhen?")) {
+            assertEquals(text, Request.Evidence, requestFor(text))
+            assertTrue(text, needsGuide(text, requestFor(text)))
+        }
+        for (text in listOf("Μου ακύρωσαν την εγγραφή στο μάθημα.", "Χρειάζομαι βοήθεια με ένα μήνυμα.")) {
+            assertEquals(text, Request.Topic, requestFor(text))
+        }
+        val story = "Έστειλα τα έγγραφα αλλά δεν απάντησαν."
+        assertFalse(needsGuide(story, requestFor(story)))
+    }
+
     @Test fun highRiskContentIsWithheldAndNeverTurnsIntoARecommendation() {
         val input = dialogue(listOf(ask("The order is damaged.")), "en", null)
         listOf("", "Contact me at a@b", "Apply in ten days", "Εντός τριών ημερών",
@@ -235,7 +267,9 @@ class AssistantTest {
         assertEquals("• Ordered\n• Returned", conversationText("1. Ordered\n2. Returned", input))
         assertNull(conversationText("1. Submit within 12 days", input))
         assertEquals("What arrived?", conversationText("<think>private</think>What arrived?", input))
-        assertEquals("It arrived today.", conversationText("It arrived today.", input.copy(message = "It came today.")))
+        val dated = dialogue(listOf(ask("It came today.")), "en", null)
+        assertEquals("It arrived today.", conversationText("It arrived today.", dated))
+        assertNull(conversationText("It arrived today.", input.copy(message = "Use today's date.")))
     }
 
     @Test fun rejectsIncompleteOrUnknownModelsAndReservesSpaceForNativeRuntime() = runBlocking {
