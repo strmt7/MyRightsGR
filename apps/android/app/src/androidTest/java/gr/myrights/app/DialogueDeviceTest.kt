@@ -91,6 +91,28 @@ class DialogueDeviceTest {
         assertTrue("Lost the problem with the window", Regex("clos|shut", RegexOption.IGNORE_CASE).containsMatchIn(answers[27]!!))
     }
 
+    @Test fun draftSenderAndQuantityCanChangeIndependently() {
+        val messages = exercise(listOf(
+            "el" to listOf(
+                "Eixa paraggeilei dyo karekles kai irthe mono mia. Grapse ena syntomo minima sto katastima.",
+                "Lathos. Eixa paraggeilei treis kai irthan dyo. Grapse to se proto eniko."
+            ),
+            "el" to listOf(
+                "Πληρώσαμε για το πρωινό αλλά δεν μας το έφεραν. Γράψε ένα μήνυμα στο ξενοδοχείο σε πρώτο πληθυντικό.",
+                "Γράψε το ξανά σε πρώτο ενικό."
+            )
+        )).map { gr.myrights.retrieval.GreekTextNormalizer.normalize(it!!) }
+        val group = Regex("""\b(?:μασ|εμεισ|θα θελαμε|\p{L}+αμε|\p{L}+ουμε)\b""")
+        val individual = Regex("""\b(?:μου|εγω|παρηγγειλα|παρελαβα|πληρωσα|ηθελα|ειχα)\b""")
+        for (i in listOf(0, 1, 3)) {
+            assertFalse("Unexpected group sender at $i", group.containsMatchIn(messages[i]))
+            assertTrue("Missing individual sender at $i", individual.containsMatchIn(messages[i]))
+        }
+        assertTrue(group.containsMatchIn(messages[2]))
+        assertTrue("τρεισ" in messages[1] && "δυο" in messages[1] && "καρεκλ" in messages[1])
+        assertTrue(messages.drop(2).all { "πρωιν" in it })
+    }
+
     @Test fun correctionsNegationAndMissingFacts() {
         val answers = exercise(listOf(
             "el" to listOf(

@@ -23,6 +23,11 @@ internal object Greeklish {
         "exw" to "έχω", "exo" to "έχω", "mporo" to "μπορώ", "pws" to "πώς", "pos" to "πώς",
         "xoris" to "χωρίς", "agora" to "αγορά", "agorasa" to "αγόρασα", "plirwsa" to "πλήρωσα",
         "plirothika" to "πληρώθηκα", "leipei" to "λείπει", "irthe" to "ήρθε", "eipa" to "είπα",
+        "eixa" to "είχα", "eixame" to "είχαμε", "pariggeila" to "παρήγγειλα",
+        "paraggeilei" to "παραγγείλει", "parelava" to "παρέλαβα", "paralavame" to "παραλάβαμε",
+        "irthan" to "ήρθαν", "dyo" to "δύο", "treis" to "τρεις", "mono" to "μόνο",
+        "proto" to "πρώτο", "prwto" to "πρώτο", "eniko" to "ενικό", "plithyntiko" to "πληθυντικό",
+        "plithintiko" to "πληθυντικό", "emeis" to "εμείς", "lathos" to "λάθος",
         "akoma" to "ακόμα", "pote" to "πότε", "apantisi" to "απάντηση", "poso" to "πόσο")
     private val pairs = mapOf("th" to "θ", "ch" to "χ", "ks" to "ξ", "ps" to "ψ", "ou" to "ου",
         "ai" to "αι", "ei" to "ει", "oi" to "οι", "mp" to "μπ", "nt" to "ντ", "tz" to "τζ",

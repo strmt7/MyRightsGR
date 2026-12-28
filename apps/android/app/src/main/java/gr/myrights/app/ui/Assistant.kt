@@ -107,6 +107,39 @@ private val editingInstruction = Regex(
     """^(?:σε παρακαλω |παρακαλω )?(?:ζητησε|διορθωσε|προσθεσε|αλλαξε|βγαλε|αφαιρεσε|ετοιμασε)\b"""
 )
 
+// Distinguish the sender from the polite plural used to address the recipient.
+// An instruction about how to address the company does not make the sender a group.
+private val senderVoice = Regex("""\b(?:πρωτο (?:προσωπο )?(ενικου?|πληθυντικου?)|εκ μερουσ (?:ολων|τησ ομαδασ)|για ολουσ μασ)\b""")
+
+// Optional verb forms for the model. Never replace a word in the transcript or its answer.
+// Give a verb only when the person used it, without introducing a different event.
+private val senderForms = listOf(
+    "πλήρωσα" to "πληρώσαμε", "παρήγγειλα" to "παραγγείλαμε",
+    "παρέλαβα" to "παραλάβαμε", "έστειλα" to "στείλαμε",
+    "αγόρασα" to "αγοράσαμε", "πήρα" to "πήραμε", "έκλεισα" to "κλείσαμε",
+    "ζήτησα" to "ζητήσαμε", "έλαβα" to "λάβαμε", "έκανα" to "κάναμε",
+    "επικοινώνησα" to "επικοινωνήσαμε", "υπέγραψα" to "υπογράψαμε",
+    "είχα" to "είχαμε", "ήθελα" to "θέλαμε", "θέλω" to "θέλουμε"
+)
+private val groupVerbs = senderForms.associateBy { GreekTextNormalizer.normalize(it.second) }
+private val individualVerbs = senderForms.associateBy { GreekTextNormalizer.normalize(it.first) }
+
+private fun senderInstruction(normalized: String, requestedPlural: Boolean?, previous: String): String {
+    val words = normalized.split(" ")
+    val plural = requestedPlural ?: words.any { it == "εμεισ" || it in groupVerbs }
+    val vocabulary = if (requestedPlural == null || words.any { it in groupVerbs || it in individualVerbs }) words
+        else previous.split(" ")
+    val forms = vocabulary.mapNotNull { groupVerbs[it] }.distinct().take(3)
+    val wording = when {
+        plural -> "Γράφουμε σε πρώτο πληθυντικό (εμείς, μας, θα θέλαμε). "
+        forms.isNotEmpty() -> "Γράψε σε πρώτο ενικό. Άλλαξε τα ρήματα: " +
+            forms.joinToString { (one, many) -> "$many → $one" } + ". Χρησιμοποίησε μου αντί για μας. "
+        "ειχα" in vocabulary -> "Γράψε σε πρώτο ενικό. Κράτησε το «είχα» με το ρήμα όπως το είπα. "
+        else -> "Πες σε πρώτο ενικό τι συνέβη, με τις δικές μου λέξεις. "
+    }
+    return wording + "Ανάφερε το συγκεκριμένο πρόβλημα. "
+}
+
 private val recallQuestion = Regex("""^(?:τι|ποιοσ|ποια|ποιο|ποιεσ|ποιου|ποιων|που|πωσ|ποτε|ποσο|ποσα|θυμασαι|με ποιον|σε ποιον|απο ποιον)\b""")
 
 // Preserve complete pairs. A cancelled request, emergency or unconfirmed guide choice is never
@@ -129,7 +162,12 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
     // A reply to a question addresses the person asking. Only a draft should
     // adopt their voice. Check for writing requests even if they end in '?'.
     val normalized = GreekTextNormalizer.normalize(current)
-    val drafting = writingRequest.containsMatchIn(normalized) ||
+    val requestedPlural = if (responseLanguage == "el") senderVoice.findAll(normalized).lastOrNull()
+        ?.let { !it.groupValues[1].startsWith("ενικ") } else null
+    val previousAccount = if (requestedPlural != null && turns.getOrNull(turns.lastIndex - 1)?.generatedBy != null)
+        turns.getOrNull(turns.lastIndex - 2)?.takeIf { it.mine }?.let { GreekTextNormalizer.normalize(read(it.text)) }.orEmpty()
+    else ""
+    val drafting = writingRequest.containsMatchIn(normalized) || requestedPlural != null ||
         current.split('.', '!', ';', '?', '\n').any { editingInstruction.containsMatchIn(GreekTextNormalizer.normalize(it)) }
     val question = responseLanguage == "el" && !drafting &&
         (current.trimEnd().lastOrNull()?.let { it in "?;;" } == true || recallQuestion.containsMatchIn(normalized))
@@ -146,7 +184,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
             "Μην προσθέτεις ημερομηνίες ή προσωπικά στοιχεία. " +
             "Αν περιγράφω ένα πρόβλημα, ρώτησέ με τι θα ήθελα να γίνει. Μην γράψεις ακόμα μήνυμα."
     } else if (responseLanguage == "el" && turns.any { it.generatedBy != null } &&
-        shortening.containsMatchIn(normalized) && !changedOutcome.containsMatchIn(normalized)) {
+        shortening.containsMatchIn(normalized) && !changedOutcome.containsMatchIn(normalized) && requestedPlural == null) {
         "Απάντησε στα ελληνικά. Edit the last draft in everyday Greek, keeping its wording where possible. " +
             "Cut the introduction, greeting, closing and redundant words. Keep the specific item and problem. " +
             "Include any new request from the user. Return only the shorter message. No dates, names or legal claims."
@@ -155,7 +193,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
             "Βασίσου μόνο στα στοιχεία της συζήτησης και στις διορθώσεις μου. Μην προσθέτεις ημερομηνίες ή προσωπικά στοιχεία. " +
             "Για νομικές συμβουλές και προθεσμίες παρέπεμψε στον οδηγό. " +
             "Αν ζητάω μήνυμα, γράψε μόνο το μήνυμα σαν να είσαι ο πελάτης. " +
-            "Πες σε πρώτο ενικό τι συνέβη, με τις δικές μου λέξεις. Ανάφερε το συγκεκριμένο πρόβλημα. " +
+            senderInstruction(normalized, requestedPlural, previousAccount) +
             "Ζήτησε ευγενικά αυτό που θέλω, μιλώντας στον παραλήπτη στον πληθυντικό. " +
             "Αν δεν ζητώ συγκεκριμένη λύση, ρώτησε πώς να προχωρήσω. Αν ρωτάω κάτι, απάντησε σύντομα και συγκεκριμένα."
     } else "Respond in $lang, unless asked to switch. Use only facts from this conversation, including corrections. " +
@@ -205,7 +243,19 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         pairs.add(Exchange(withAccount(i - 1, read(user.text)), reply.text))
         if (pairs.size == 6) break
     }
-    return Dialogue(system, pairs.reversed(), if (pairs.isEmpty() || message != current) message else reminder + current)
+    val prompt = if (pairs.isEmpty() || message != current) message else reminder + current
+    // Explicit edits get inflection cues only for verbs shared by the last account
+    // and its draft. Do not copy model inventions, a guide or an interrupted turn.
+    if (requestedPlural == null || previousAccount.isEmpty() || pairs.isEmpty() || message != current)
+        return Dialogue(system, pairs.reversed(), prompt)
+    val from = if (requestedPlural) individualVerbs else groupVerbs
+    val account = previousAccount.split(" ").toSet()
+    val edit = GreekTextNormalizer.normalize(pairs.first().reply).split(" ")
+        .filter { it in account }.mapNotNull { from[it] }.distinct().take(3)
+        .joinToString(" ") { (one, many) ->
+            if (requestedPlural) "Αντί για «$one» γράψε «$many»." else "Αντί για «$many» γράψε «$one»."
+        }
+    return Dialogue(system, pairs.reversed(), if (edit.isEmpty() || edit.toByteArray().size + 1 > budget) prompt else "$prompt $edit")
 }
 
 // A supplementary check on generated prose, never a validator of legal truth.

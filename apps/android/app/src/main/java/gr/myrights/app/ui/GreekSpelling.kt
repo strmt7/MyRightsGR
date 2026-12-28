@@ -5,6 +5,7 @@ import gr.myrights.retrieval.GreekTextNormalizer
 // Restore stress and common vowel spellings in everyday vocabulary. Never guess between homophones.
 internal object GreekSpelling {
     private val vocabulary = """
+        καρέκλα καρέκλες τραπέζι τραπέζια γραφείο έπιπλα έπιπλο ντουλάπα ράφι ράφια καναπές κρεβάτι
         θέλω θέλαμε ζητώ ζητάω ζητήσω ήθελα επιθυμώ μπορείτε μπορείς μπορώ μπορείτε γίνεται
         βοήθεια βοηθήστε βοηθήσεις έχω έχει έχουμε έχετε είχα είπα είπαν λέει είπανε έγραψα
         γράψω γράψε στείλω στείλε έστειλα έστειλαν στέλνω τηλεφώνησα πήρα απάντησαν είδα

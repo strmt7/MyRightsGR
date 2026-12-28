@@ -185,6 +185,23 @@ class AssistantTest {
         assertEquals(Request.Next, requestFor("Και μετά;"))
     }
 
+    @Test fun politeAddressAndTheNumberOfSendersAreIndependent() {
+        val single = ask("Grapse to se proto eniko.")
+        val prior = listOf(ask("Παραγγείλαμε ένα φωτιστικό. Γράψε μήνυμα."), answer("Θα θέλαμε μια ενημέρωση."))
+        assertTrue("πρώτο πληθυντικό" in dialogue(prior.take(1), "el", null).system)
+        assertTrue("πρώτο ενικό" in dialogue(prior + single, "el", null).system)
+        assertTrue("πρώτο πληθυντικό" in dialogue(prior + ask("Σε πρώτο πληθυντικό."), "el", null).system)
+        assertTrue("πρώτο ενικό" in dialogue(listOf(ask("Γράψε μήνυμα. Μίλα τους στον πληθυντικό.")), "el", null).system)
+        assertEquals("Grapse to se proto eniko.", single.text)
+        val paid = listOf(ask("Πλήρωσα."), answer("Πλήρωσα και έστειλα μήνυμα."))
+        val edit = dialogue(paid + ask("Σε πρώτο πληθυντικό."), "el", null)
+        assertTrue("πληρώσαμε" in edit.message)
+        assertFalse("στείλαμε" in edit.message)
+        assertEquals("Πλήρωσα και έστειλα μήνυμα.", edit.previous.single().reply)
+        val interrupted = dialogue(paid + ask("Άκυρο") + ask("Σε πρώτο πληθυντικό."), "el", null)
+        assertFalse("πληρώσαμε" in interrupted.message)
+    }
+
     @Test fun aQuestionAndADraftDoNotShareTheSameSpeaker() {
         val question = dialogue(listOf(ask("Μου τηλεφώνησαν. Πώς με ειδοποίησαν;")), "el", null)
         val draft = dialogue(listOf(ask("Τι να γράψω στο κατάστημα;")), "el", null)
