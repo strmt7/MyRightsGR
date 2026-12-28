@@ -243,7 +243,8 @@ private fun DockItem(index: Int, active: Boolean, compact: Boolean, select: (Int
                 scaleY = scaleX
             }, tint)
         }
-        if (!compact) Text(label, color = tint, style = fonts.labelSmall, textAlign = TextAlign.Center)
+        if (!compact) Text(label, Modifier.fillMaxWidth(), color = tint, style = fonts.labelSmall,
+            textAlign = TextAlign.Center)
     }
 }
 

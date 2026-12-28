@@ -715,7 +715,10 @@ class SettingsJourneyTest {
                     val layouts = mutableListOf<TextLayoutResult>()
                     visible[i].performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
                     assertEquals("$code $label", 1, layouts.single().lineCount)
-                    assertFalse("$code $label", layouts.single().hasVisualOverflow)
+                    val result = layouts.single()
+                    assertFalse("$code $label row=$i size=${result.size} constraints=${result.layoutInput.constraints} " +
+                        "overflowX=${result.didOverflowWidth} overflowY=${result.didOverflowHeight} " +
+                        "right=${result.getLineRight(0)} bottom=${result.getLineBottom(0)}", result.hasVisualOverflow)
                 }
             }
         }
