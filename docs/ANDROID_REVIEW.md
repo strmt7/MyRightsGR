@@ -177,6 +177,31 @@ External originals, backups and sent copies are outside the app's control.
 Run again with the actual candidate, including pending work and low storage,
 and verify OEM behaviour on hardware before release.
 
+## Native libraries and 16 KB devices
+
+The [Android page-size guide](https://developer.android.com/guide/practices/page-sizes)
+covers separate requirements for executable segments, library packaging
+and device behaviour. Each release build must pass the following checks.
+
+1. Check the actual AAB with the [release verifier](../tools/compliance/check_release_bundle.py).
+   It checks the bundletool setting for uncompressed libraries and 16 KB alignment.
+2. Run `python tools/compliance/native_layout.py --assistant-apk "$APK"`
+   and `zipalign -c -P 16 4 "$APK"` on the optimized local preview. The
+   [native file checks](../tools/compliance/native_layout.py) compare the
+   packaged ABI and library lists, check load-segment alignment and verify that
+   the final page of a read-only relocation segment cannot cover writable data.
+   An inventory change requires a fresh review of compatibility and notices.
+3. Check `getconf PAGE_SIZE` on a dedicated test emulator before starting the
+   device journeys. Confirm the value is 16384, then test the installation,
+   cold starts, settings, case storage, reset and fallback without a model.
+   Check the model runtime independently, including on physical arm64 devices.
+
+The optimized preview and ordinary AAB built from
+[e8b7452](https://github.com/strmt7/MyRightsGR/commit/e8b745246f9ff5797fa0f112637a0bf61644dd22d5f1057dfd611f82b2f5eb85)
+passed the file checks across 19 and eight packaged libraries respectively.
+On the Android 17 API 37.2 x86-64 image with 16 KB pages the installed preview
+matched the build digest and cold-launched to the Greek welcome screen.
+
 ## Review still needed
 
 Use [Android accessibility testing](https://developer.android.com/guide/topics/ui/accessibility/testing) for TalkBack, switch navigation, keyboard focus and the image masking interaction. Test actual physical phones and tablets with [release-like benchmarks](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview), especially transitions, first composition, large case histories, evidence imports and low-memory recovery. Complete [Google Play billing tests](https://developer.android.com/google/play/billing/test) in a real test track.

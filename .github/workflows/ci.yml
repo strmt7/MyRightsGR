@@ -50,6 +50,8 @@ jobs:
         run: git diff --exit-code -- tests/golden/benchmark_report.json
       - name: Exercise revision and permission checks
         run: python tools/compliance/test_release_bundle.py
+      - name: Exercise native architecture and page-size checks
+        run: python tools/compliance/test_native_layout.py
       - name: Validate release inventory
         run: python tools/compliance/generate_sbom.py --check
       - name: Run compliance, zero-cost & leak gate
@@ -95,6 +97,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print "$apk" > "$RUNNER_TEMP/assistant-manifest.xml"
           python3 tools/compliance/check_assistant_permissions.py "$RUNNER_TEMP/assistant-permissions.txt" "$RUNNER_TEMP/assistant-manifest.xml"
           "$tools/zipalign" -c -P 16 4 "$apk"
+          python3 tools/compliance/native_layout.py --assistant-apk "$apk"
           "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" dex packages --defined-only "$apk" > "$RUNNER_TEMP/assistant-dex.txt"
           python3 tools/compliance/check_assistant_jni.py < "$RUNNER_TEMP/assistant-dex.txt"
           unzip -Z1 "$apk" > "$RUNNER_TEMP/assistant-files.txt"

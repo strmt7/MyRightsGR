@@ -12,8 +12,10 @@ import zipfile
 
 if __package__:
     from .check_all import INTERNET_PERMISSION
+    from .native_layout import verify_archive, verify_config
 else:
     from check_all import INTERNET_PERMISSION
+    from native_layout import verify_archive, verify_config
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "apps/android/app"
@@ -153,12 +155,14 @@ def main() -> None:
     subprocess.run(base + ["validate", target], check=True, stdout=subprocess.DEVNULL)
     manifest = subprocess.check_output(base + ["dump", "manifest", target, "--module=base"])
     verify_manifest(manifest, reporting=args.firebase)
+    verify_config(subprocess.check_output(base + ["dump", "config", target]))
     with zipfile.ZipFile(args.bundle) as bundle:
         names = bundle.namelist()
         require(len(names) == len(set(names)), "Duplicate bundle entries")
         require([name for name in names if name.endswith("/manifest/AndroidManifest.xml")] ==
                 ["base/manifest/AndroidManifest.xml"], "Review every module before accepting a multi-module app")
         verify_play_mapping(bundle)
+        print(f"Checked {verify_archive(bundle, assistant=False)} release libraries for 16 KiB pages")
         verify_revision(bundle.read("base/root/META-INF/version-control-info.textproto"), head)
         expected = {p.relative_to(APP / "src/main/assets").as_posix()
                     for p in (APP / "src/main/assets").rglob("*") if p.is_file()}

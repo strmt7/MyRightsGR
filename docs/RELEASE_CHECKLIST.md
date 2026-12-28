@@ -28,6 +28,7 @@
 - [x] [Audit the seven original Google components](../licenses/GOOGLE_SDK_REVIEW.md), remove the unused Billing extension and verify embedded publisher notices
 - [ ] Publisher accepts the applicable distribution terms and confirms final attribution
 - [ ] Verify a clean build with the [bundle checker](../tools/compliance/check_release_bundle.py) using `--production` against the signed candidate
+- [ ] Verify native libraries and install the final candidate on [16 KB devices](ANDROID_REVIEW.md#native-libraries-and-16-kb-devices), including arm64
 - [ ] Complete physical accessibility, resilience and performance qualification with [device procedures](ANDROID_REVIEW.md)
 
 - [x] Add first-run and Settings controls for local report defaults and introduce reviewed voice input on supported devices
@@ -59,6 +60,7 @@
 - [ ] Provision offline Ed25519 catalog-signing keypair & pin the public verification key as `catalog_public.b64`
 - [ ] Provision offline Android release keystore & enable Play App Signing
 - [ ] Create `myrights_pro_lifetime` in Google Play Console & complete Data Safety + Tax setup
+- [ ] Record the origin of each store image and video and complete the applicable [Play asset declarations](https://support.google.com/googleplay/android-developer/answer/17262077?hl=en)
 - [ ] Complete the government information declaration, include visible sources and independent-app disclosure, and check any account-specific [closed test](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)
 - [ ] Verify that the offline bundle has no Internet permission and test Play Billing IPC on a real device
 - [ ] For an optional configured build verify the [crash reporting checks](PRIVACY_AND_STORE_REVIEW.md), including network traces, disclosure, revocation and no-billing project settings
