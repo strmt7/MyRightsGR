@@ -132,14 +132,14 @@ dependencies {
     constraints {
         // Play Billing also needs transport and encoding. Keep the reviewed shared versions
         // when the optional reporting BOM is absent, without pulling in its runtime.
-        implementation("com.google.android.datatransport:transport-api:5.0.0")
-        implementation("com.google.android.datatransport:transport-backend-cct:5.0.0")
-        implementation("com.google.android.datatransport:transport-runtime:5.0.0")
-        implementation("com.google.android.gms:play-services-basement:18.10.0")
-        implementation("com.google.android.gms:play-services-tasks:18.4.1")
-        implementation("com.google.firebase:firebase-encoders-json:19.0.0")
-        implementation("com.google.firebase:firebase-encoders-proto:17.0.0")
-        implementation("com.google.firebase:firebase-encoders:18.0.0")
+        implementation(libs.transport.api)
+        implementation(libs.transport.backend)
+        implementation(libs.transport.runtime)
+        implementation(libs.play.basement)
+        implementation(libs.play.tasks)
+        implementation(libs.encoding.json)
+        implementation(libs.encoding.proto)
+        implementation(libs.encoding.core)
         for (variant in listOf("debugImplementation", "assistantImplementation")) {
             add(variant, "com.google.guava:guava:33.8.0-android") {
                 because("Use Android Guava for the optional LiteRT runtime")

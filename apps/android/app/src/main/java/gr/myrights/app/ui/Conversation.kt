@@ -64,9 +64,16 @@ private val timingPhrases = listOf(
     "do kada", "do kad", "koliko dana", "ne zaman", "ne kadar sure", "son tarih"
 )
 private val timingRoots = listOf(
-    "προθεσμ", "περιθωρι", "ληγει", "εκπνε", "διορι", "προλαβ", "prothesm", "perithori",
+    "προθεσμ", "περιθωρι", "ληγει", "ληξη", "εκπνε", "προλαβ", "prothesm", "perithori",
     "prolav", "deadline", "expiry", "expires", "expiration", "afat", "termen", "срок", "рок", "suresi"
 )
+// "Πότε" (when) and "ποτέ" (never) are identical after folding accents.
+// For unaccented Greek or Greeklish, use negation within the same clause.
+private val timingClause = Regex("[.,;!?·;\\n]+")
+private val timingWord = Regex("[\\p{L}\\p{M}\\p{Nd}]+")
+private val timingWords = setOf("ποτε", "pote", "when", "until")
+private val negations = setOf("δε", "δεν", "μη", "μην", "ουτε", "de", "den", "mi", "min", "oute")
+
 private fun asksAboutTiming(raw: String, tokens: List<String>): Boolean {
     if (tokens.any { token -> timingRoots.any { token.startsWith(it) } }) return true
     if ("süre" in raw.lowercase() || tokens.zipWithNext().any { (a, b) -> a == "kac" && b.startsWith("gun") }) return true
@@ -74,14 +81,23 @@ private fun asksAboutTiming(raw: String, tokens: List<String>): Boolean {
     if (timingPhrases.any { " $it " in sentence }) return true
     // Keep references to earlier turns in the conversation.
     val history = listOf("when did i", "when i", "ποτε ειπα", "ποτε σου ειπα", "pote sou eipa")
-    return tokens.indices.any { index ->
-        when (tokens[index]) {
-            "until" -> true
-            "ποτε", "pote", "when" -> {
-                val phrase = tokens.subList(index, minOf(index + 3, tokens.size)).joinToString(" ")
-                history.none { phrase == it || phrase.startsWith("$it ") }
+    if (tokens.none { it in timingWords }) return false
+    val original = java.text.Normalizer.normalize(raw.lowercase(), java.text.Normalizer.Form.NFC)
+    return timingClause.split(original).any { part ->
+        val surface = timingWord.findAll(part).map { it.value }.toList()
+        val words = surface.map(GreekTextNormalizer::normalize)
+        words.indices.any timing@{ index ->
+            val word = words[index]
+            if (word == "until") return@timing true
+            if (word !in timingWords) return@timing false
+            val phrase = words.subList(index, minOf(index + 3, words.size)).joinToString(" ")
+            val negated = when (surface[index]) {
+                "ποτέ" -> true
+                "πότε", "when" -> false
+                else -> words.getOrNull(index + 1) in negations ||
+                    words.subList(maxOf(0, index - 5), index).any { it in negations }
             }
-            else -> false
+            !negated && history.none { phrase == it || phrase.startsWith("$it ") }
         }
     }
 }

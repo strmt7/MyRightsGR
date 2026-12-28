@@ -724,21 +724,26 @@ class SettingsJourneyTest {
 
     @Test fun chatConfirmsDateBeforeShowingPostalSourcesAndOpeningTheGuide() = fixture { scenario ->
         tap("Βοηθός")
-        scenario.onActivity {
-            val chat = ViewModelProvider(it)[Session::class.java].intake.chat
-            chat.assistantEnabled = false
-            chat.intake.choose(gr.myrights.app.ui.sectors.single { topic -> topic.key == "courier" })
-        }
+        scenario.onActivity { ViewModelProvider(it)[Session::class.java].intake.chat.assistantEnabled = false }
+        compose.onNodeWithText("Μήνυμα").performTextInput("To dema mou den eftase pote me courier")
+        compose.onNodeWithContentDescription("Αποστολή").performClick()
         compose.waitForIdle()
+        tapSetting("Αποστολές δεμάτων")
         tapSetting("Όχι")
         val date = compose.onNodeWithTag("detail-event_date")
-        date.performScrollTo().performTextReplacement("31/2/2026")
+        date.performScrollTo().performTextReplacement("21/03/20260")
+        compose.onNodeWithText("Συνέχεια").assertIsNotEnabled()
+        date.performTextReplacement("31/2/2026")
         compose.onNodeWithText("Συνέχεια").assertIsNotEnabled()
         date.performTextReplacement("21/3/2026")
         scenario.onActivity {
             assertNull(ViewModelProvider(it)[Session::class.java].intake.chat.intake.facts()["event_date"])
         }
         tapSetting("Συνέχεια")
+        scenario.onActivity {
+            val chat = ViewModelProvider(it)[Session::class.java].intake.chat
+            assertEquals(gr.myrights.app.ui.Request.Topic, chat.request)
+        }
         compose.onNodeWithTag("source-src_gr_postal").performScrollTo().assertHasClickAction()
         tapSetting("Δείτε τον οδηγό")
         scenario.onActivity {

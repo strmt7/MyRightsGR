@@ -143,6 +143,8 @@ class AssistantTest {
 
     @Test fun distinguishFilingWindowsFromDescriptionsAndConversationHistory() {
         for (text in listOf("Πόσο χρόνο έχω για να απαντήσω;", "Προλαβαίνω να κάνω αίτηση;",
+            "Δεν ξέρω πότε μπορώ να κάνω αίτηση.", "Δεν παρέλαβα το δέμα. Πότε μπορώ να υποβάλω αίτηση;",
+            "Ποτέ δεν έλαβα απάντηση. Μέχρι πότε μπορώ να περιμένω;",
             "poses meres exo?", "When can I file?", "How long do I have to file?",
             "Sa kohë kam?", "Câte zile am la dispoziție?", "Колко дни имам?",
             "До када могу да се пријавим?", "Kaç günüm var?", "Ne kadar sürem var?")) {
@@ -150,7 +152,8 @@ class AssistantTest {
             assertTrue(text, needsGuide(text, requestFor(text)))
         }
         for (text in listOf("Πριν τρεις ημέρες τηλεφώνησα στη μεταφορική.", "Η μεταφορική με κάλεσε.",
-            "I emailed them two days ago.", "Are you sure?", "When did I say I called?",
+            "Δεν το παρέλαβα ποτέ.", "Ποτέ δεν με κάλεσαν.", "To dema mou den eftase pote me courier",
+            "Δεν έλαβα ποτε απάντηση", "I emailed them two days ago.", "Are you sure?", "When did I say I called?",
             "Πότε σου είπα ότι τηλεφώνησα;", "I was waiting when I got a text.")) {
             assertEquals(text, Request.Topic, requestFor(text))
             assertFalse(text, needsGuide(text, requestFor(text)))

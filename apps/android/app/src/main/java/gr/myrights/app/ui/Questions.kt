@@ -185,7 +185,9 @@ private fun DetailEntry(field: Question, value: String, greek: Boolean, onValue:
     // Floating labels can clip the actual event being requested on narrow devices.
     if (isDate) Text(question, style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
     OutlinedTextField(
-        value, { onValue(it.take(if (isDate) 10 else 120)) },
+        // A pasted date with trailing digits must fail validation rather than
+        // silently turning its first ten characters into a different date.
+        value, { onValue(it.take(120)) },
         Modifier.fillMaxWidth().testTag("detail-" + field.key).semantics {
             if (isDate) contentDescription = question
         },

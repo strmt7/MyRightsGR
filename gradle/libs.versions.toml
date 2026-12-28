@@ -22,6 +22,15 @@ androidJUnit = "1.3.0"
 uiAutomator = "2.4.1"
 
 [libraries]
+# Shared Play Billing constraints for builds without the reporting BOM.
+transport-api = { module = "com.google.android.datatransport:transport-api", version = "5.0.0" }
+transport-backend = { module = "com.google.android.datatransport:transport-backend-cct", version = "5.0.0" }
+transport-runtime = { module = "com.google.android.datatransport:transport-runtime", version = "5.0.0" }
+play-basement = { module = "com.google.android.gms:play-services-basement", version = "18.10.0" }
+play-tasks = { module = "com.google.android.gms:play-services-tasks", version = "18.4.1" }
+encoding-json = { module = "com.google.firebase:firebase-encoders-json", version = "19.0.0" }
+encoding-proto = { module = "com.google.firebase:firebase-encoders-proto", version = "17.0.0" }
+encoding-core = { module = "com.google.firebase:firebase-encoders", version = "18.0.0" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", version.ref = "liteRtLm" }
