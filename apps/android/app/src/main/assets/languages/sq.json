@@ -1324,5 +1324,12 @@
   "Your settings file was damaged. We reset your preferences and turned on screenshot protection. Your cases are stored separately.": "Skedari i cilësimeve ishte dëmtuar. I rivendosëm cilësimet dhe bllokuam regjistrimin e pamjeve të ekranit. Çështjet tuaja ruhen veçmas.",
   "Screenshots are blocked for now. We couldn’t save this change for next time.": "Për momentin, fotot e ekranit janë të bllokuara. Nuk arritëm ta ruanim këtë zgjedhje për herën tjetër.",
   "Draft · Not sent": "Draft · Nuk është dërguar",
-  "I can’t send messages, submit requests or check delivery. If you’ve drafted a message here, review it and send it yourself.": "Nuk mund të dërgoj mesazhe, të paraqes kërkesa apo të kontrolloj nëse kanë mbërritur. Nëse keni hartuar një mesazh këtu, lexojeni edhe një herë dhe dërgojeni vetë."
+  "I can’t send messages, submit requests or check delivery. If you’ve drafted a message here, review it and send it yourself.": "Nuk mund të dërgoj mesazhe, të paraqes kërkesa apo të kontrolloj nëse kanë mbërritur. Nëse keni hartuar një mesazh këtu, lexojeni edhe një herë dhe dërgojeni vetë.",
+  "Let’s take one item at a time. How many did you expect and how many did you receive?": "Le t’i shohim produktet një nga një. Sa copë prisnit dhe sa morët?",
+  "How many did you receive?": "Sa copë morët?",
+  "How many were you expecting?": "Sa copë prisnit?",
+  "It sounds like you received more than you expected. Is that right?": "Siç e kuptoj, morët më shumë nga sa prisnit. A është kështu?",
+  "Nothing is missing.": "Nuk mungon asgjë.",
+  "You’re missing one.": "Mungon një.",
+  "You’re missing {0}.": "Mungojnë {0}."
 }

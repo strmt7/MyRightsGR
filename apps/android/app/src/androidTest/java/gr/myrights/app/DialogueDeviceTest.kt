@@ -457,6 +457,63 @@ class DialogueDeviceTest {
         assertTrue("Review post-guide messages $problems", problems.isEmpty())
     }
 
+    @Test fun draftsAfterCalculationsReflectTheLatestQuantities() {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("syntheticDialogue") == "true")
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        check(context.packageName.endsWith(".debug"))
+        val cases = listOf(
+            listOf("Παρήγγειλα έξι φλιτζάνια και παρέλαβα τέσσερα. Πόσα λείπουν;",
+                "Λάθος. Παρέλαβα πέντε.", "Γράψε ένα σύντομο μήνυμα στο κατάστημα. Ζήτησε να μου στείλουν ό,τι λείπει."),
+            listOf("Παρήγγειλα οκτώ μπαταρίες και παρέλαβα πέντε. Πόσες λείπουν;",
+                "Γράψε στο κατάστημα και ζήτησε να μου στείλουν τις υπόλοιπες."),
+            listOf("Περιμέναμε πέντε φακέλους και παραλάβαμε τρεις. Πόσοι λείπουν;",
+                "Τελικά παραλάβαμε τέσσερις.", "Γράψε ένα ευγενικό μήνυμα και ρώτησε πότε θα φτάσουν οι υπόλοιποι."),
+            listOf("Eixa paraggeilei dyo karekles, irthe mono mia. Poses leipoun?",
+                "Grapse ena syntomo minima sto katastima."),
+            listOf("I ordered eight towels and received two. How many towels are missing?",
+                "Actually, I received six.", "Write a short note to the shop asking them to ship the rest."),
+            listOf("We ordered five lamps and three arrived. How many are missing?",
+                "Please write a friendly message asking what happened without requesting a refund.")
+        )
+        val expected = listOf("φλιτζαν", "μπαταρι", "φακελ", "καρεκλ", "towel", "lamp")
+        val errors = mutableListOf<Int>()
+        runBlocking {
+            try {
+                for ((i, prompts) in cases.withIndex()) {
+                    val lang = if (i < 4) "el" else "en"
+                    val chat = ConversationState()
+                    for (message in prompts.dropLast(1)) {
+                        val count = checkNotNull(OrderCounts.respond(chat.turns, message, lang))
+                        chat.submit(message)
+                        chat.add(count.answer(lang), orderCount = count)
+                    }
+                    chat.submit(prompts.last())
+                    val input = dialogue(chat.turns, lang, null)
+                    check(input.isDraft && input.order?.count?.missing != null)
+                    val raw = LocalModels.answer(context, input)
+                    val clean = raw?.let { conversationText(it, input) }
+                    val words = gr.myrights.retrieval.GreekTextNormalizer.normalize(clean.orEmpty())
+                    val keepsRequest = when (i) {
+                        0, 1 -> "στειλ" in words || "αποστολ" in words
+                        2 -> "ποτε" in words && "φακοσ" !in words && "μου" !in words.split(' ')
+                        4 -> "ship" in words || "send" in words
+                        5 -> "refund" !in words && words.startsWith("we ") && "what happened" in words
+                        else -> true
+                    }
+                    if (expected[i] !in words || "λειπτ" in words || !keepsRequest ||
+                        clean.orEmpty().split(checkNotNull(input.order).opening).size != 2) errors.add(i)
+                    // Synthetic device fixtures exclusively. Never inspect a live conversation here.
+                    InstrumentationRegistry.getInstrumentation().sendStatus(0, android.os.Bundle().apply {
+                        putString("stream", "\nOrder draft $i accepted=${clean != null}: ${clean.orEmpty()}\n")
+                    })
+                }
+                assertTrue("Unexpected or withheld synthetic drafts $errors", errors.isEmpty())
+            } finally {
+                LocalModels.release()
+            }
+        }
+    }
+
     @Test fun compareCpuConfigurations() {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("syntheticCpu") == "true")

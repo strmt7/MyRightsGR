@@ -1324,5 +1324,12 @@
   "Your settings file was damaged. We reset your preferences and turned on screenshot protection. Your cases are stored separately.": "Fișierul de setări era deteriorat. Am resetat preferințele și am blocat capturile de ecran. Cazurile dvs. sunt păstrate separat.",
   "Screenshots are blocked for now. We couldn’t save this change for next time.": "Capturile de ecran sunt blocate momentan. Nu am putut salva opțiunea pentru următoarea deschidere a aplicației.",
   "Draft · Not sent": "Ciornă · Mesaj netrimis",
-  "I can’t send messages, submit requests or check delivery. If you’ve drafted a message here, review it and send it yourself.": "Nu pot trimite mesaje, depune cereri sau verifica dacă au ajuns la destinatar. Dacă ați redactat un mesaj aici, verificați-l și trimiteți-l personal."
+  "I can’t send messages, submit requests or check delivery. If you’ve drafted a message here, review it and send it yourself.": "Nu pot trimite mesaje, depune cereri sau verifica dacă au ajuns la destinatar. Dacă ați redactat un mesaj aici, verificați-l și trimiteți-l personal.",
+  "Let’s take one item at a time. How many did you expect and how many did you receive?": "Să luăm produsele pe rând. Câte bucăți așteptați și câte ați primit?",
+  "How many did you receive?": "Câte ați primit?",
+  "How many were you expecting?": "Câte trebuia să primiți?",
+  "It sounds like you received more than you expected. Is that right?": "Din ce îmi spuneți, ați primit mai multe decât așteptați. Am înțeles bine?",
+  "Nothing is missing.": "Nu lipsește nimic.",
+  "You’re missing one.": "Lipsește o bucată.",
+  "You’re missing {0}.": "Lipsesc {0}."
 }

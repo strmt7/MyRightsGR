@@ -149,7 +149,9 @@ internal data class Turn(
     val generatedBy: ModelPack? = null, val guideContext: Boolean = false,
     val lookup: CitationResult? = null,
     val isDraft: Boolean = false,
-    val standalone: Boolean = false
+    val standalone: Boolean = false,
+    val orderCount: OrderCount? = null,
+    val draftOrder: OrderDraft? = null
 )
 
 // Keep the pre-send navigation state only until another action changes the conversation.
@@ -208,11 +210,12 @@ internal class ConversationState {
     fun add(
         text: String, mine: Boolean = false, id: String? = null, generatedBy: ModelPack? = null,
         guideContext: Boolean = false, lookup: CitationResult? = null, isDraft: Boolean = false,
-        standalone: Boolean = false
+        standalone: Boolean = false, orderCount: OrderCount? = null, draftOrder: OrderDraft? = null
     ) {
         if (mine) submitted = null
         if (turns.size >= 48) turns.removeAt(0)
-        turns.add(Turn(text, mine, id, generatedBy, guideContext, lookup, isDraft && generatedBy != null && !mine, standalone))
+        turns.add(Turn(text, mine, id, generatedBy, guideContext, lookup, isDraft && generatedBy != null && !mine,
+            standalone || orderCount != null, orderCount, draftOrder.takeIf { isDraft && generatedBy != null && !mine }))
     }
     fun clear() {
         invalidate()
@@ -325,22 +328,30 @@ internal fun ConversationPage(
         val lookup = if (intent == Request.Urgent) null else citations.lookup(message)
         val action = intent != Request.Urgent && asksToAct(message)
         val viaGuide = !action && withModel && intent != Request.Urgent && lookup == null && needsGuide(message, intent)
-        if (!action && !withModel && ready && choice != null && intent != Request.Urgent &&
+        val replyLocale = if (intent == Request.Urgent) language else replyLanguage(chat.turns + Turn(message, mine = true), language)
+        val count = if (!action && lookup == null && intent == Request.Topic && !needsGuide(message, intent))
+            OrderCounts.respond(chat.turns, message, replyLocale) else null
+        if (!action && count == null && !withModel && ready && choice != null && intent != Request.Urgent &&
             chat.turns.lastOrNull()?.let { it.lookup != null || it.standalone } != true) {
             guideReply(choice, catalog, greek, chat.request).takeIf { it.isNotBlank() }?.let {
                 if (chat.turns.lastOrNull() != Turn(it, procedureId = choice.id)) chat.add(it, id = choice.id)
             }
         }
-        chat.submit(message, guideContext = viaGuide)
+        val orderReport = !withModel && !action && lookup == null && intent == Request.Topic &&
+            count == null && OrderCounts.isReport(message, replyLocale)
+        chat.submit(message, guideContext = viaGuide || orderReport)
         chat.urgent = intent == Request.Urgent
         if (chat.urgent) return
-        val replyLocale = replyLanguage(chat.turns, language)
         if (action) {
             chat.add(actionLimit(replyLocale), lookup = lookup, standalone = true)
             return
         }
         if (lookup != null) {
             chat.add(if (greek) "Πηγές" else tr("Sources"), lookup = lookup)
+            return
+        }
+        if (count != null) {
+            chat.add(count.answer(replyLocale), orderCount = count)
             return
         }
         val found = suggestions(message, retriever, catalog, engine, labels, language)
@@ -369,7 +380,8 @@ internal fun ConversationPage(
                     val rawReply = runtime.answer(context.applicationContext, input, selected)
                     if (chat.generation != token || !chat.visible) return@launch
                     when (val response = rawReply?.let { screenReply(it, input) }) {
-                        is ScreenedReply.Accepted -> chat.add(response.text, generatedBy = selected, isDraft = input.isDraft)
+                        is ScreenedReply.Accepted -> chat.add(response.text, generatedBy = selected,
+                            isDraft = input.isDraft, draftOrder = input.order)
                         ScreenedReply.UnsupportedAction -> chat.add(actionLimit(replyLocale), standalone = true)
                         null -> chat.add(if (greek) "Ο βοηθός δεν μπόρεσε να απαντήσει. Δοκιμάστε ξανά ή συνεχίστε με τους οδηγούς."
                             else tr("The assistant couldn’t reply. Try again or continue with the guides."))

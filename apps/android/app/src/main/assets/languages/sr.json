@@ -1324,5 +1324,12 @@
   "Your settings file was damaged. We reset your preferences and turned on screenshot protection. Your cases are stored separately.": "Датотека са подешавањима је оштећена. Вратили смо почетна подешавања и блокирали снимање екрана. Ваши предмети се чувају засебно.",
   "Screenshots are blocked for now. We couldn’t save this change for next time.": "Снимање екрана је засад блокирано. Нисмо успели да сачувамо овај избор за следеће покретање апликације.",
   "Draft · Not sent": "Нацрт · Није послато",
-  "I can’t send messages, submit requests or check delivery. If you’ve drafted a message here, review it and send it yourself.": "Не могу да шаљем поруке, подносим захтеве нити да проверим да ли су стигли до примаоца. Ако сте овде припремили поруку, прегледајте је и пошаљите сами."
+  "I can’t send messages, submit requests or check delivery. If you’ve drafted a message here, review it and send it yourself.": "Не могу да шаљем поруке, подносим захтеве нити да проверим да ли су стигли до примаоца. Ако сте овде припремили поруку, прегледајте је и пошаљите сами.",
+  "Let’s take one item at a time. How many did you expect and how many did you receive?": "Хајде да проверимо један по један производ. Колико комада сте очекивали, а колико сте добили?",
+  "How many did you receive?": "Колико сте добили?",
+  "How many were you expecting?": "Колико сте очекивали?",
+  "It sounds like you received more than you expected. Is that right?": "Изгледа да сте добили више него што сте очекивали. Да ли је тако?",
+  "Nothing is missing.": "Ништа не недостаје.",
+  "You’re missing one.": "Недостаје један комад.",
+  "You’re missing {0}.": "Недостаје још {0}."
 }

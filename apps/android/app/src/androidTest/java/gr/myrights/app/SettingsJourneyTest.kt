@@ -534,6 +534,82 @@ class SettingsJourneyTest {
         assertTrue(chat.draft.isEmpty() && chat.turns.isEmpty() && chat.proposals.isEmpty())
     }
 
+    @Test fun anOrderCorrectionCarriesIntoTheNextDraft() = fixture { scenario ->
+        assumeTrue(InstrumentationRegistry.getArguments().getString("syntheticDialogue") == "true")
+        lateinit var chat: gr.myrights.app.ui.ConversationState
+        scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }
+        compose.onNodeWithText("Βοηθός").performClick()
+        fun send(text: String) {
+            compose.onNodeWithText("Μήνυμα").performTextInput(text)
+            compose.onNodeWithContentDescription("Αποστολή").performClick()
+            compose.waitForIdle()
+        }
+        send("Παρήγγειλα έξι φλιτζάνια και παρέλαβα τέσσερα. Πόσα λείπουν;")
+        assertEquals(2, chat.turns.last().orderCount?.missing)
+        send("Λάθος. Παρέλαβα πέντε.")
+        assertEquals(1, chat.turns.last().orderCount?.missing)
+        send("Γράψε ένα σύντομο μήνυμα στο κατάστημα. Ζήτησε να μου στείλουν ό,τι λείπει.")
+        compose.waitUntil(gr.myrights.app.ui.ASSISTANT_TIMEOUT_MS + 5_000) { chat.turns.size == 6 }
+        compose.waitForIdle()
+        val draft = chat.turns.last()
+        assertTrue(draft.isDraft)
+        val words = gr.myrights.retrieval.GreekTextNormalizer.normalize(draft.text)
+        InstrumentationRegistry.getInstrumentation().sendStatus(0, android.os.Bundle().apply {
+            putString("stream", "\nSynthetic order draft: ${draft.text}\n")
+        })
+        assertTrue("Expected cups", "φλιτζαν" in words)
+        assertTrue("Expected a request for dispatch", "στειλ" in words || "αποστολ" in words)
+        assertFalse("Superseded count", "τεσσερ" in words)
+        assertTrue("Corrected quantity", "πεντε" in words || "ενα" in words.split(" "))
+        assertEquals(1, draft.draftOrder?.count?.missing)
+        send("Γράψε το σε πρώτο πληθυντικό. Ζήτησε να μας στείλουν ό,τι λείπει.")
+        compose.waitUntil(gr.myrights.app.ui.ASSISTANT_TIMEOUT_MS + 5_000) { chat.turns.size == 8 }
+        compose.waitForIdle()
+        val edit = chat.turns.last()
+        InstrumentationRegistry.getInstrumentation().sendStatus(0, android.os.Bundle().apply {
+            putString("stream", "\nSynthetic order edit: ${edit.text}\n")
+        })
+        assertTrue(edit.isDraft)
+        assertTrue(edit.text.startsWith("Παραγγείλαμε έξι φλιτζάνια, αλλά παραλάβαμε μόνο πέντε."))
+        assertTrue("στείλ" in edit.text || "αποστολ" in edit.text)
+        send("Τελικά πόσα λείπουν;")
+        assertEquals(1, chat.turns.last().orderCount?.missing)
+        assertTrue(chat.intake.facts().isEmpty())
+    }
+
+    @Test fun orderArithmeticAsksForMissingFactsAndKeepsThemOutOfTheCase() = fixture { scenario ->
+        lateinit var chat: gr.myrights.app.ui.ConversationState
+        scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }
+        compose.onNodeWithText("Βοηθός").performClick()
+        fun ask(text: String, expected: String, total: Int?) {
+            val size = chat.turns.size
+            compose.onNodeWithText("Μήνυμα").performTextInput(text)
+            compose.onNodeWithContentDescription("Αποστολή").performClick()
+            compose.waitForIdle()
+            assertEquals(size + 2, chat.turns.size)
+            assertEquals(text, chat.turns[size].text)
+            val reply = chat.turns.last()
+            assertTrue(reply.standalone)
+            assertNull(reply.generatedBy)
+            assertEquals(total, requireNotNull(reply.orderCount).missing)
+            assertTrue(reply.text.startsWith(expected))
+            compose.onNodeWithText(reply.text).performScrollTo().assertIsDisplayed()
+            assertTrue(chat.intake.facts().isEmpty())
+            compose.onNodeWithText("Διακοπή").assertDoesNotExist()
+        }
+        ask("Περίμενα επτά φακέλους. Μου έφεραν μερικούς. Πόσοι λείπουν;", "Πόσους παραλάβατε;", null)
+        ask("Πέντε", "Λείπουν δύο.\n7 − 5 = 2", 2)
+        ask("Διόρθωση, παρέλαβα έξι.", "Λείπει ένας.\n7 − 6 = 1", 1)
+        ask("I ordered 12 pens and received 11. How many are missing?", "You’re missing one.", 1)
+        ask("Παρήγγειλα οκτώ καρέκλες, αλλά παρέλαβα έξι τραπέζια. Πόσες λείπουν;", "Ας δούμε ένα είδος", null)
+        ask("Eixa paraggeilei treis kai irthan dyo. Poses leipoun?", "Λείπει μία.", 1)
+        compose.onNodeWithContentDescription("Διαγραφή συνομιλίας").performClick()
+        compose.onNodeWithText("Διαγραφή").performClick()
+        compose.waitForIdle()
+        assertTrue(chat.turns.isEmpty())
+        ask("Παρέλαβα τρεις. Πόσες λείπουν;", "Πόσες περιμένατε;", null)
+    }
+
     @Test fun chatDoesNotSendOrConfirmDeliveryAndKeepsEmergencyPriority() = fixture { scenario ->
         lateinit var chat: gr.myrights.app.ui.ConversationState
         scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }

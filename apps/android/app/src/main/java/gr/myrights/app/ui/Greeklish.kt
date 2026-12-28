@@ -25,6 +25,7 @@ internal object Greeklish {
         "plirothika" to "πληρώθηκα", "leipei" to "λείπει", "irthe" to "ήρθε", "eipa" to "είπα",
         "eixa" to "είχα", "eixame" to "είχαμε", "pariggeila" to "παρήγγειλα",
         "paraggeilei" to "παραγγείλει", "parelava" to "παρέλαβα", "paralavame" to "παραλάβαμε",
+        "leipoun" to "λείπουν", "lipoun" to "λείπουν",
         "irthan" to "ήρθαν", "dyo" to "δύο", "treis" to "τρεις", "mono" to "μόνο",
         "proto" to "πρώτο", "prwto" to "πρώτο", "eniko" to "ενικό", "plithyntiko" to "πληθυντικό",
         "plithintiko" to "πληθυντικό", "emeis" to "εμείς", "lathos" to "λάθος",

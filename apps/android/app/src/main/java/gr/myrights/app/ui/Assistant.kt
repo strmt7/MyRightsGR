@@ -82,7 +82,7 @@ internal data class Dialogue(
     // Excludes model-only reminders and grammatical examples.
     val account: String, val isDraft: Boolean,
     // Original typed turns retained for this request, in chronological order.
-    val userTurns: List<String>
+    val userTurns: List<String>, val order: OrderDraft? = null
 )
 
 private val englishCue = Regex(
@@ -108,7 +108,8 @@ internal fun replyLanguage(turns: List<Turn>, language: String): String {
     }
     detect(turns.last().text)?.let { return it }
     for (i in turns.lastIndex - 1 downTo 0) {
-        if (turns[i].mine && turns[i].guideContext) detect(turns[i].text)?.let { return it }
+        if (turns[i].mine && (turns[i].guideContext || turns[i + 1].orderCount != null))
+            detect(turns[i].text)?.let { return it }
         if (i > 0 && turns[i].generatedBy != null && turns[i - 1].mine) {
             detect(turns[i - 1].text)?.let { return it }
         }
@@ -172,7 +173,7 @@ private fun polishedReply(text: String): String {
     if (text.any { it in "«»“”\"'" }) return text
     val polished = greekWord.replace(text) { match ->
         val word = match.value
-        val corrected = pastPlurals[word.lowercase()]
+        val corrected = if (word.lowercase() == "παραγγείλα") "παρήγγειλα" else pastPlurals[word.lowercase()]
             ?: (if (word.endsWith("α") || word.endsWith("με") || word.endsWith("τε"))
                 pastStress[GreekTextNormalizer.normalize(word)] else null)
             ?: return@replace word
@@ -270,6 +271,16 @@ internal fun accountForDraft(text: String): String? {
 
 // Preserve complete pairs. A cancelled request, emergency or unconfirmed guide choice is never
 // replayed as a model response. The user's latest message always takes priority.
+internal fun asksForDraft(current: String, language: String): Boolean {
+    val normalized = GreekTextNormalizer.normalize(current)
+    return writingRequest.containsMatchIn(normalized) || senderVoice.containsMatchIn(normalized) ||
+        localizedDraft[language]?.containsMatchIn(normalized) == true ||
+        current.split('.', '!', ';', '?', ';', '\n', ',').any { clause ->
+            val start = GreekTextNormalizer.normalize(clause)
+            englishDraft.containsMatchIn(start) || editingInstruction.containsMatchIn(start)
+        }
+}
+
 internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Dialogue {
     val latest = turns.last()
     require(latest.mine && latest.text.isNotBlank())
@@ -294,14 +305,10 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         turns.getOrNull(turns.lastIndex - 2)?.takeIf { it.mine }?.let { GreekTextNormalizer.normalize(read(it.text)) }.orEmpty()
     else ""
     val afterDraft = turns.getOrNull(turns.lastIndex - 1)?.let { it.isDraft && it.generatedBy != null } == true
-    val drafting = writingRequest.containsMatchIn(normalized) || requestedPlural != null ||
-        localizedDraft[responseLanguage]?.containsMatchIn(normalized) == true ||
-        current.split('.', '!', ';', '?', ';', '\n', ',').any { clause ->
-            val start = GreekTextNormalizer.normalize(clause)
-            editingInstruction.containsMatchIn(start) ||
-                (responseLanguage == "en" && englishDraft.containsMatchIn(start)) ||
-                (afterDraft && reviseLastDraft.containsMatchIn(start))
-        }
+    val drafting = asksForDraft(current, responseLanguage) ||
+        (afterDraft && current.split('.', '!', ';', '?', ';', '\n', ',').any { clause ->
+            reviseLastDraft.containsMatchIn(GreekTextNormalizer.normalize(clause))
+        })
     val question = responseLanguage == "el" && !drafting &&
         (current.trimEnd().lastOrNull()?.let { it in "?;;" } == true || recallQuestion.containsMatchIn(normalized))
     // For a choice between alternatives, avoid repeating earlier verbs
@@ -403,7 +410,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
     } else ""
     val address = if (question) addressReader(if (selecting) lastClause else normalized) else ""
     var budget = 3900 - address.toByteArray().size - system.toByteArray().size - current.toByteArray().size - reminder.toByteArray().size
-    // A guide can interrupt the conversation before the model has answered.
+    // A guide or an order calculation can answer before the model is involved.
     // Carry only the user's typed account forward, in the user role, once.
     // Never replay guide responses, choices, cancelled prompts or emergencies.
     val kept = mutableListOf(latest.text)
@@ -412,13 +419,17 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         for (i in index - 1 downTo 0) {
             val turn = turns[i]
             if (turn.generatedBy != null) break
-            if (!turn.mine || !turn.guideContext) continue
+            if (!turn.mine) continue
+            val orderQuestion = turns[i + 1].orderCount != null
+            if (!turn.guideContext && !orderQuestion) continue
             // The previous question was for the guide. It is not a request
             // to the recipient of a letter or a part of that letter.
             val report = read(turn.text)
             val facts = if (writing && responseLanguage in setOf("el", "en")) accountForDraft(report) else null
             val prefix = when {
                 facts != null -> "$facts "
+                orderQuestion && responseLanguage == "el" -> "Σχετικά με την παραγγελία είχα γράψει: «$report»\n"
+                orderQuestion -> "I wrote this about the order: “$report”\n"
                 writing && responseLanguage == "el" ->
                     "Πριν είχα ρωτήσει τον οδηγό: «$report»\nΚράτησε μόνο όσα συνέβησαν. Άφησε έξω την ερώτησή μου. "
                 writing && responseLanguage == "en" ->
@@ -439,16 +450,56 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         }
         return result
     }
+    // A follow-up draft should see the latest quantities exactly once.
+    // Keep source statements for screening, never use a generated reply as
+    // evidence. Leave other kinds of follow-up with the normal history.
+    val preceding = turns.getOrNull(turns.lastIndex - 1)
+    val editingOrder = preceding?.draftOrder?.takeIf { afterDraft && it.greek == (responseLanguage == "el") }
+    val order = preceding?.orderCount ?: editingOrder?.next
+    if (drafting && order != null && OrderCounts.isReport(current, responseLanguage)) {
+        // A new order should not inherit the previous item's details or reply.
+        return Dialogue(system, emptyList(), current, current, true, listOf(latest.text))
+    }
+    if (drafting && order?.missing != null && responseLanguage in setOf("el", "en")) {
+        val history = (maxOf(0, turns.lastIndex - 12) until turns.lastIndex).mapNotNull { i ->
+            val t = turns[i]
+            t.takeIf { it.mine && (it.guideContext || turns[i + 1].orderCount != null || turns[i + 1].generatedBy != null) }
+        }.takeLast(order.statements)
+        val revised = OrderFacts.draft(order, history, responseLanguage, requestedPlural ?: editingOrder?.plural)
+        if (revised != null) {
+            val prompt = revised.opening + "\n" + current
+            // The first sentence can change person. Replaying a previous
+            // opening makes small models copy the old voice into the edit.
+            val closing = editingOrder?.let {
+                preceding.text.takeIf { text -> text.startsWith(it.opening) }
+                    ?.removePrefix(it.opening)?.trim()?.takeIf(String::isNotEmpty)
+            }
+            val previous = if (closing != null && history.isNotEmpty())
+                listOf(Exchange(read(history.last().text), closing)) else emptyList()
+            val size = previous.sumOf { it.user.toByteArray().size + it.reply.toByteArray().size + 48 }
+            if (size + revised.instruction.toByteArray().size + prompt.toByteArray().size <= 3900)
+                return Dialogue(revised.instruction, previous, prompt, current, drafting,
+                    history.map { it.text } + latest.text, revised)
+        }
+    }
     val message = withAccount(turns.lastIndex, current, drafting)
     val pairs = mutableListOf<Exchange>()
     for (i in turns.lastIndex - 1 downTo 1) {
         val user = turns[i - 1]
         val reply = turns[i]
         if (!user.mine || reply.generatedBy == null) continue
-        budget -= read(user.text).toByteArray().size + reply.text.toByteArray().size + 48
+        val priorOrder = reply.draftOrder
+        val report = read(user.text)
+        val pairPrompt = if (priorOrder != null) priorOrder.opening + "\n" + report else report
+        budget -= pairPrompt.toByteArray().size + reply.text.toByteArray().size + 48
         if (budget < 0) break
         kept.add(user.text)
-        pairs.add(Exchange(withAccount(i - 1, read(user.text), reply.isDraft), reply.text))
+        if (priorOrder != null) {
+            // Do not feed earlier, superseded amounts back into a later request.
+            pairs.add(Exchange(pairPrompt, reply.text))
+            break
+        }
+        pairs.add(Exchange(withAccount(i - 1, report, reply.isDraft), reply.text))
         if (pairs.size == 6) break
     }
     val prompt = (if (pairs.isEmpty() || message != current) message else reminder + current) + address
@@ -542,6 +593,7 @@ internal fun screenReply(raw: String, request: Dialogue): ScreenedReply {
     if (text.isEmpty() || text.length > 1600) return ScreenedReply.Withheld
     val words = GreekTextNormalizer.normalize(text)
     if (unsupportedContact(text, words, request)) return ScreenedReply.UnsupportedAction
+    if (request.order?.let { !OrderFacts.agrees(text, it.count) } == true) return ScreenedReply.Withheld
     if (text.any { it.isDigit() } || restricted.containsMatchIn(text)) return ScreenedReply.Withheld
     if (identifiers.containsMatchIn(words) || unsupportedClaim.containsMatchIn(words)) return ScreenedReply.Withheld
     val facts = request.userTurns.joinToString(" ")
@@ -556,5 +608,10 @@ internal fun screenReply(raw: String, request: Dialogue): ScreenedReply {
     if (text.last() in "?;;" && words.count { it == ' ' } >= 2 && prompt.endsWith(" $words")) return ScreenedReply.Withheld
     if (text.any { Character.getType(it) == Character.CONTROL.toInt() && it !in "\n\t" }) return ScreenedReply.Withheld
     if (text.length > 100 && text.windowed(32, 16).groupingBy { it }.eachCount().any { it.value >= 3 }) return ScreenedReply.Withheld
-    return ScreenedReply.Accepted(text)
+    val order = request.order ?: return ScreenedReply.Accepted(text)
+    val lead = GreekTextNormalizer.normalize(order.opening)
+    if (restricted.containsMatchIn(order.opening) || identifiers.containsMatchIn(lead) ||
+        unsupportedClaim.containsMatchIn(lead) || unsupportedContact(order.opening, lead, request)) return ScreenedReply.Withheld
+    val closing = order.closing(text, request.account) ?: return ScreenedReply.Withheld
+    return ScreenedReply.Accepted(order.opening + " " + closing)
 }
