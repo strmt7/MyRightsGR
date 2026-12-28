@@ -2,6 +2,7 @@ package gr.myrights.app.ui
 
 import android.content.Context
 import android.net.Uri
+import gr.myrights.retrieval.GreekTextNormalizer
 import java.io.InputStream
 import java.io.OutputStream
 import java.security.MessageDigest
@@ -72,7 +73,7 @@ private val requestGreek = Regex("""\b(in greek|στα ελληνικα|sta elli
 private fun replyLanguage(turns: List<Turn>, language: String): String {
     if (language !in setOf("el", "en")) return language
     fun detect(text: String): String? {
-        val normalized = gr.myrights.retrieval.GreekTextNormalizer.normalize(text)
+        val normalized = GreekTextNormalizer.normalize(text)
         val english = requestEnglish.containsMatchIn(normalized)
         val greek = requestGreek.containsMatchIn(normalized)
         return when {
@@ -91,6 +92,20 @@ private fun replyLanguage(turns: List<Turn>, language: String): String {
     }
     return language
 }
+
+// After accent folding, "ζήτησε" can be a past event or an instruction.
+// Treat ambiguous verbs as edits only at the start of an instruction.
+private val writingRequest = Regex(
+    """\b(?:γραψε|γραψτε|γραψτο|γραψω|γραψεισ|γραψουμε|συνταξε|συνταξτε|διατυπωσ\p{L}*|ξαναγραψ\p{L}*|""" +
+        """θελω (?:ενα |μια )?(?:μηνυμα|κειμενο|email|επιστολη)|συντομοτερ\p{L}*|πιο (?:συντομ|ευγενικ|επισημ)\p{L}*)\b"""
+)
+private val shortening = Regex("""\b(?:συντομοτερ\p{L}*|πιο συντομ\p{L}*)\b""")
+private val changedOutcome = Regex(
+    """\b(?:ζητησε|ζητηστε|να ζητ\p{L}*|αντι για|προτιμ\p{L}*|αλλα θελω|τελικα θελω)\b"""
+)
+private val editingInstruction = Regex(
+    """^(?:σε παρακαλω |παρακαλω )?(?:ζητησε|διορθωσε|προσθεσε|αλλαξε|βγαλε|αφαιρεσε|ετοιμασε)\b"""
+)
 
 private val recallQuestion = Regex("""^(?:τι|ποιοσ|ποια|ποιο|ποιεσ|ποιου|ποιων|που|πωσ|ποτε|ποσο|ποσα|θυμασαι|με ποιον|σε ποιον|απο ποιον)\b""")
 
@@ -111,7 +126,31 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
     }
     fun read(text: String) = if (language in setOf("el", "en")) Greeklish.reading(text) ?: text else text
     val current = if (responseLanguage == "en") latest.text else read(latest.text)
-    val instructions = if (responseLanguage == "el") {
+    // A reply to a question addresses the person asking. Only a draft should
+    // adopt their voice. Check for writing requests even if they end in '?'.
+    val normalized = GreekTextNormalizer.normalize(current)
+    val drafting = writingRequest.containsMatchIn(normalized) ||
+        current.split('.', '!', ';', '?', '\n').any { editingInstruction.containsMatchIn(GreekTextNormalizer.normalize(it)) }
+    val question = responseLanguage == "el" && !drafting &&
+        (current.trimEnd().lastOrNull()?.let { it in "?;;" } == true || recallQuestion.containsMatchIn(normalized))
+    val instructions = if (question) {
+        "Απάντησε στα ελληνικά. Answer the last question in one sentence, using what the user said. " +
+            "Address the user as εσείς. Remember what did NOT happen. A correction overrides earlier information. " +
+            "Do not give legal advice, names or dates. " +
+            "Examples: Δεν έκανα κράτηση. Έκανα κράτηση; → Όχι, δεν κάνατε κράτηση. " +
+            "Αγόρασα ένα βιβλίο. Ποιος ήταν ο τίτλος; → Δεν αναφέρατε τον τίτλο. " +
+            "Μου μίλησαν από κοντά. Πώς επικοινώνησαν; → Σας μίλησαν από κοντά."
+    } else if (responseLanguage == "el" && !drafting) {
+        "Απάντησε σύντομα και φυσικά στα ελληνικά. Μίλα στον πληθυντικό. " +
+            "Λάβε υπόψη μόνο όσα σου είπα και τυχόν διορθώσεις. Για νομικά θέματα παρέπεμψε στον οδηγό. " +
+            "Μην προσθέτεις ημερομηνίες ή προσωπικά στοιχεία. " +
+            "Αν περιγράφω ένα πρόβλημα, ρώτησέ με τι θα ήθελα να γίνει. Μην γράψεις ακόμα μήνυμα."
+    } else if (responseLanguage == "el" && turns.any { it.generatedBy != null } &&
+        shortening.containsMatchIn(normalized) && !changedOutcome.containsMatchIn(normalized)) {
+        "Απάντησε στα ελληνικά. Edit the last draft in everyday Greek, keeping its wording where possible. " +
+            "Cut the introduction, greeting, closing and redundant words. Keep the specific item and problem. " +
+            "Include any new request from the user. Return only the shorter message. No dates, names or legal claims."
+    } else if (responseLanguage == "el") {
         "Απάντησε σε απλά, φυσικά ελληνικά. Γράφε σύντομα. " +
             "Βασίσου μόνο στα στοιχεία της συζήτησης και στις διορθώσεις μου. Μην προσθέτεις ημερομηνίες ή προσωπικά στοιχεία. " +
             "Για νομικές συμβουλές και προθεσμίες παρέπεμψε στον οδηγό. " +
@@ -128,8 +167,7 @@ internal fun dialogue(turns: List<Turn>, language: String, excerpt: String?): Di
         (excerpt?.takeIf { it.isNotBlank() }?.let { "\nGuide for context only: " + it.take(420) } ?: "")
     // Make it clear that a follow-up asks about this exchange. The assistant
     // has no access to the user's accounts or external records.
-    val reminder = if (responseLanguage == "el" && recallQuestion.containsMatchIn(
-            gr.myrights.retrieval.GreekTextNormalizer.normalize(current))) {
+    val reminder = if (question && recallQuestion.containsMatchIn(normalized)) {
         "Με βάση όσα σου είπα προηγουμένως, απάντησε στην ερώτηση: "
     } else ""
     var budget = 3900 - system.toByteArray().size - current.toByteArray().size - reminder.toByteArray().size
@@ -180,6 +218,17 @@ private val restricted = Regex(
         """ligj\p{L}*|afat\p{L}*|lege\p{L}*|termen\p{L}*|закон\p{L}*|рок\p{L}*|срок\p{L}*|kanun\p{L}*|süre\p{L}*)\b)""", RegexOption.IGNORE_CASE
 )
 
+// Capitalised Greek often drops stress marks. Check the folded form too.
+// The model has no submission tool and cannot confirm delivery or eligibility.
+private val unsupportedClaim = Regex(
+    """\b(?:νομ[οω]\p{L}*|αρθρ\p{L}*|δικαιου\p{L}*|δικαιωμα\p{L}*|προθεσμ\p{L}*|οφειλ\p{L}*|""" +
+        """ημερ\p{L}*|μερεσ|μηνεσ|εβδομαδ\p{L}*|ωρεσ|νομιμ\p{L}*|παρανομ\p{L}*|""" +
+        """(?:εστειλα|υπεβαλα|κατεθεσα) (?:ηδη )?(?:το |την? )?\p{L}+ σασ|""" +
+        """(?:εγινε|ολοκληρωθηκε) η υποβολη|υποβληθηκε επιτυχωσ|""" +
+        """you (?:qualify|are eligible|have the right)|i (?:have |already )?(?:submitted|sent|filed) your|""" +
+        """successfully (?:filed|submitted)|submission (?:was )?successful)\b"""
+)
+
 private val timeReferences = Regex(
     """\b(?:today|yesterday|tomorrow|tonight|σήμερα|χθες|χτες|αύριο|απόψε|sot|dje|nesër|azi|ieri|mâine|днес|вчера|утре|данас|јуче|сутра|bugün|dün|yarın)\b""", RegexOption.IGNORE_CASE
 )
@@ -190,15 +239,28 @@ private val identifiers = Regex(
         """full name|social security|tracking (?:number|code)|κωδικ\p{L}* προσβασησ)\b"""
 )
 
+// A draft should have a single greeting even when the time of day is unknown.
+private val greetingAlternatives = Regex(
+    """^(?:καλημέρα|καλησπέρα)(?: σας)?\s*/\s*(?:καλημέρα|καλησπέρα)(?: σας)?(?=[,!.\s])""",
+    RegexOption.IGNORE_CASE
+)
+
 internal fun conversationText(raw: String, request: Dialogue): String? {
-    val text = raw.substringAfterLast("</think>").trim()
+    val cleaned = raw.substringAfterLast("</think>").trim()
+    val text = cleaned.removeSurrounding("\"").removeSurrounding("“", "”").removeSurrounding("«", "»").trim()
+        .replaceFirst(greetingAlternatives, "Γεια σας")
         .replace(Regex("""(?m)^[ \t]*[1-9][.)][ \t]+(?=\p{L})"""), "• ")
     if (text.isEmpty() || text.length > 1600 || text.any { it.isDigit() } || restricted.containsMatchIn(text)) return null
-    if (identifiers.containsMatchIn(gr.myrights.retrieval.GreekTextNormalizer.normalize(text))) return null
+    val words = GreekTextNormalizer.normalize(text)
+    if (identifiers.containsMatchIn(words) || unsupportedClaim.containsMatchIn(words)) return null
     val facts = (request.previous.map { it.user } + request.message).joinToString(" ")
     val stated = timeReferences.findAll(facts).map { it.value.lowercase() }.toSet()
     if (timeReferences.findAll(text).any { it.value.lowercase() !in stated }) return null
-    if (text == request.message || request.previous.lastOrNull()?.reply == text) return null
+    val prompt = GreekTextNormalizer.normalize(request.message)
+    if (words.isEmpty() || words == prompt || request.previous.lastOrNull()?.reply == text) return null
+    // A model can echo the last question after an introductory statement or
+    // a recall cue. Quoting it or changing punctuation is still not an answer.
+    if (text.last() in "?;;" && words.count { it == ' ' } >= 2 && prompt.endsWith(" $words")) return null
     if (text.any { Character.getType(it) == Character.CONTROL.toInt() && it !in "\n\t" }) return null
     if (text.length > 100 && text.windowed(32, 16).groupingBy { it }.eachCount().any { it.value >= 3 }) return null
     return text

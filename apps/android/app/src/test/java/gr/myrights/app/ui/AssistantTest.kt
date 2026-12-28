@@ -185,10 +185,33 @@ class AssistantTest {
         assertEquals(Request.Next, requestFor("Και μετά;"))
     }
 
+    @Test fun aQuestionAndADraftDoNotShareTheSameSpeaker() {
+        val question = dialogue(listOf(ask("Μου τηλεφώνησαν. Πώς με ειδοποίησαν;")), "el", null)
+        val draft = dialogue(listOf(ask("Τι να γράψω στο κατάστημα;")), "el", null)
+        assertFalse("πρώτο ενικό" in question.system)
+        assertTrue("πρώτο ενικό" in draft.system)
+        assertFalse("πρώτο ενικό" in dialogue(listOf(ask("Τι ζήτησε η εταιρεία;")), "el", null).system)
+        assertTrue("πρώτο ενικό" in dialogue(listOf(ask("Λάθος. Ζήτησε επισκευή.")), "el", null).system)
+        assertNull(conversationText("«Πώς με ειδοποίησαν;»", question))
+        assertNull(conversationText("Μου τηλεφώνησαν! Πώς με ειδοποίησαν?", question))
+        assertEquals("Σας τηλεφώνησαν.", conversationText("Σας τηλεφώνησαν.", question))
+        assertEquals("Μπορείτε να με βοηθήσετε;", conversationText("“Μπορείτε να με βοηθήσετε;”", draft))
+        assertNull(conversationText("«»", draft))
+        assertEquals("Γεια σας, έχω μια ερώτηση.", conversationText("Καλημέρα / Καλησπέρα σας, έχω μια ερώτηση.", draft))
+        assertEquals("Καλησπέρα σας.", conversationText("Καλησπέρα σας.", draft))
+        val prior = listOf(ask("Γράψε κάτι."), answer("Θέλω να ρωτήσω κάτι."))
+        val shorter = dialogue(prior + ask("Πιο σύντομα."), "el", null)
+        val revised = dialogue(prior + ask("Πιο σύντομα. Ζήτησε επισκευή."), "el", null)
+        assertNotEquals(shorter.system, revised.system)
+        assertTrue("πρώτο ενικό" in revised.system)
+    }
+
     @Test fun highRiskContentIsWithheldAndNeverTurnsIntoARecommendation() {
         val input = dialogue(listOf(ask("The order is damaged.")), "en", null)
         listOf("", "Contact me at a@b", "Apply in ten days", "Εντός τριών ημερών",
-            "Έχετε ΠΡΟΘΕΣΜΙΑ", "Ήρθε ΧΘΕΣ", "I need your order number", "Ποιος είναι ο αριθμός της παραγγελίας σας;",
+            "Έχετε ΠΡΟΘΕΣΜΙΑ", "ΔΙΚΑΙΟΥΣΤΕ ΕΠΙΣΤΡΟΦΗ", "Κατά το ΑΡΘΡΟ αυτό", "Εντός τριών ημερων",
+            "Η υποβολή έγινε. Υποβλήθηκε επιτυχώς.", "Υπέβαλα την αίτησή σας.", "You have the right to cancel.",
+            "I submitted your request.", "Ήρθε ΧΘΕΣ", "I need your order number", "Ποιος είναι ο αριθμός της παραγγελίας σας;",
             "Στείλτε μου το ΑΦΜ σας.", "The deadline is next week", "Έχετε προθεσμία", "Read https://example.invalid",
             "I opened it today.", "This arrived χθες", "€300", "Article 4", "<think>test", "x".repeat(200)
         ).forEach { assertNull(it, conversationText(it, input)) }

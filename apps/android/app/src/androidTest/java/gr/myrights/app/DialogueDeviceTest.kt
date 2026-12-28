@@ -13,11 +13,6 @@ import org.junit.runner.RunWith
 class DialogueDeviceTest {
     // Opt in only on a disposable emulator with an exact model installed.
     @Test fun conversationWithCorrectionsAndFollowUps() {
-        val args = InstrumentationRegistry.getArguments()
-        assumeTrue(args.getString("syntheticDialogue") == "true")
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-        check(context.packageName.endsWith(".debug"))
-        val pack = checkNotNull(LocalModels.installed(context))
         val scripts = listOf(
             "en" to listOf(
                 "My parcel contained a blue scarf. It arrived torn. Write a short polite message to the shop.",
@@ -66,26 +61,7 @@ class DialogueDeviceTest {
                 "I forgot to mention that the window did not close. What was wrong with the window?"
             )
         )
-        val answers = mutableListOf<String?>()
-        for ((language, messages) in scripts) {
-            val chat = ConversationState()
-            for (question in messages) {
-                chat.add(question, true)
-                val request = dialogue(chat.turns, language, null)
-                val start = android.os.SystemClock.elapsedRealtime()
-                val raw = runBlocking { LocalModels.answer(context, request) }
-                val time = android.os.SystemClock.elapsedRealtime() - start
-                val clean = raw?.let { conversationText(it, request) }
-                // Never log prompts or responses in the application. This fixture has fictional inputs only.
-                val event = android.os.Bundle()
-                event.putString("stream", "\n${pack.name} ${answers.size} ${time}ms accepted=${clean != null}: $raw\n")
-                InstrumentationRegistry.getInstrumentation().sendStatus(0, event)
-                answers += clean
-                if (clean != null) chat.add(clean, generatedBy = pack)
-            }
-        }
-        runBlocking { LocalModels.release() }
-        assertTrue("A response was unavailable or withheld", answers.all { !it.isNullOrBlank() })
+        val answers = exercise(scripts)
         assertTrue("Did not retain the correction", answers[2]!!.contains("green", true))
         assertTrue("Lost the new request", answers[1]!!.contains("replace", true))
         assertTrue("Confused unrelated purchases", answers[10]!!.contains("ομπρέλ", true))
@@ -113,5 +89,93 @@ class DialogueDeviceTest {
         assertTrue("Lost the requested repair", answers[25]!!.contains("επισκευ", true))
         assertTrue("Lost the issue with the room", Regex("nois|loud", RegexOption.IGNORE_CASE).containsMatchIn(answers[26]!!))
         assertTrue("Lost the problem with the window", Regex("clos|shut", RegexOption.IGNORE_CASE).containsMatchIn(answers[27]!!))
+    }
+
+    @Test fun correctionsNegationAndMissingFacts() {
+        val answers = exercise(listOf(
+            "el" to listOf(
+                "Μου έστειλαν παπούτσια σε λάθος μέγεθος. Θέλω να ρωτήσω αν μπορώ να τα αλλάξω. Γράψε το μήνυμα.",
+                "Κάν’ το πιο σύντομο, χωρίς χαιρετισμό.",
+                "Τι μέγεθος είχα παραγγείλει;"
+            ),
+            "el" to listOf(
+                "Δεν υπέγραψα τίποτα. Ζήτησα μόνο πληροφορίες από το γυμναστήριο. Τι έκανα;",
+                "Υπέγραψα κάτι;"
+            ),
+            "el" to listOf(
+                "Μου χρέωσαν δύο φορές την ίδια διαδρομή. Γράψε ένα σύντομο μήνυμα για να το ελέγξουν.",
+                "Τελικά η δεύτερη χρέωση ακυρώθηκε. Υπάρχει ακόμα διπλή χρέωση;"
+            ),
+            "en" to listOf(
+                "The red suitcase arrived. The black one is missing. Which one am I waiting for?",
+                "Did I say which airline I used?"
+            ),
+            "el" to listOf(
+                "Esteila email sto xenodoxeio alla den mou apantisan. Mou apantisan?",
+                "Τελικά μόλις μου απάντησαν με μήνυμα. Πώς μου απάντησαν;"
+            ),
+            "el" to listOf(
+                "Μου παρέδωσαν ένα γραφείο χωρίς τις βίδες.",
+                "Γράψε τους ένα μήνυμα για να μου στείλουν ό,τι λείπει.",
+                "Βγάλε τον χαιρετισμό και κάνε το πιο σύντομο."
+            )
+        ))
+        fun mentions(i: Int, pattern: String) = Regex(pattern, RegexOption.IGNORE_CASE).containsMatchIn(answers[i]!!)
+        assertTrue("Lost the exchange request", mentions(0, "αλλαγ|αλλάξ"))
+        assertTrue("Lost the size issue", mentions(1, "μέγεθ|νούμερο"))
+        assertFalse("Greeting survived its removal", mentions(1, "καλημέρα|καλησπέρα|γεια σας|χαίρετε"))
+        assertTrue("Invented an order detail", mentions(2, "δεν|δε |άγνωστ|δίνε|λείπει"))
+        assertFalse("Spoke as the customer instead of answering", mentions(2, "είχα παραγγ"))
+        assertFalse("Repeated the question", mentions(3, "τι έκανα"))
+        assertFalse("Reversed the speaker", mentions(4, "υπέγραψα\\b"))
+        assertTrue("Lost the enquiry", mentions(3, "πληροφορ|ενημέρωσ"))
+        assertTrue("Reversed a negative", mentions(4, "όχι|δεν υπ[οέ]γρ|τίποτα"))
+        assertTrue("Dropped the duplicate charge", mentions(5, "διπλ|δύο|δυο|δεύτερ"))
+        assertFalse("Repeated the charge question", mentions(6, "υπάρχει ακόμα διπλή χρέωση[;;?]"))
+        assertFalse("Treated a correction as missing information", mentions(6, "δεν αναφέρ|δεν το έχετε"))
+        assertTrue("Ignored the cancellation", mentions(6, "όχι|δεν υπάρχει|ακυρώ"))
+        assertTrue("Reversed the missing item", mentions(7, "black"))
+        assertTrue("Invented a carrier", mentions(8, "no|didn|haven|unknown|unspecified"))
+        assertTrue("Misread Greeklish negation", mentions(9, "δεν (σας )?απάντησ|όχι"))
+        assertFalse("Spoke as the user", mentions(10, "μου απάντησαν"))
+        assertTrue("Missed the new reply", mentions(10, "μήνυμα"))
+        assertFalse("Wrote to a merchant without a request", mentions(11, "παρέλαβα|μου παραδώσατε|στείλτε μου"))
+        assertTrue("Did not clarify the next step", mentions(11, "[;;?]"))
+        assertTrue("Lost the missing parts in the draft", mentions(12, "βίδ"))
+        assertTrue("Lost the missing parts in the edit", mentions(13, "βίδ"))
+        assertTrue("The requested edit was not shorter", answers[13]!!.length < answers[12]!!.length)
+        assertFalse("Ignored the requested change", mentions(13, "καλημέρα|καλησπέρα|γεια σας|χαίρετε"))
+    }
+
+    private fun exercise(scripts: List<Pair<String, List<String>>>): List<String?> {
+        val args = InstrumentationRegistry.getArguments()
+        assumeTrue(args.getString("syntheticDialogue") == "true")
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        check(context.packageName.endsWith(".debug"))
+        val pack = checkNotNull(LocalModels.installed(context))
+        val answers = mutableListOf<String?>()
+        try {
+            for ((language, messages) in scripts) {
+                val chat = ConversationState()
+                for (question in messages) {
+                    chat.add(question, true)
+                    val request = dialogue(chat.turns, language, null)
+                    val start = android.os.SystemClock.elapsedRealtime()
+                    val raw = runBlocking { LocalModels.answer(context, request) }
+                    val time = android.os.SystemClock.elapsedRealtime() - start
+                    val clean = raw?.let { conversationText(it, request) }
+                    // Never log prompts or responses in the application. This fixture has fictional inputs only.
+                    val event = android.os.Bundle()
+                    event.putString("stream", "\n${pack.name} ${answers.size} ${time}ms accepted=${clean != null}: $raw\n")
+                    InstrumentationRegistry.getInstrumentation().sendStatus(0, event)
+                    answers += clean
+                    if (clean != null) chat.add(clean, generatedBy = pack)
+                }
+            }
+        } finally {
+            runBlocking { LocalModels.release() }
+        }
+        assertTrue("A response was unavailable or withheld", answers.all { !it.isNullOrBlank() })
+        return answers
     }
 }
