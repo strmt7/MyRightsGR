@@ -154,7 +154,6 @@
   "Replies come from the guides. This conversation stays on your device.": "Përgjigjet bazohen te udhëzuesit. Biseda mbetet në pajisjen tuaj.",
   "Which of these fits best?": "Cila nga këto i përshtatet më shumë rastit tuaj?",
   "I can’t confirm a deadline for your case. Check the source before waiting for a reply.": "Nuk mund të konfirmoj afatin për rastin tuaj. Para se të prisni përgjigjen, kontrolloni burimin zyrtar.",
-  "You’ll find more options in the guide.": "Do të gjeni më shumë opsione në udhëzues.",
   "Open the guide": "Hap udhëzuesin",
   "What next?": "Çfarë të bëj më tej?",
   "What do I need?": "Çfarë më duhet?",
@@ -1382,5 +1381,7 @@
   "For computer fraud, use gov.gr to explain what happened in chronological order. Include dates and transaction receipts. Keep the original messages.": "Për mashtrim kompjuterik, tregoni në gov.gr si rrodhën ngjarjet. Shtoni datat dhe dëshmitë e transaksioneve. Ruani mesazhet origjinale.",
   "If someone accessed your computer without permission, use the form for unauthorised access. Note when you noticed it and any alerts you received.": "Nëse dikush ka hyrë pa leje në kompjuterin tuaj, shihni formularin për hyrje të paautorizuar. Shënoni kur e vutë re dhe çfarë njoftimesh morët.",
   "There’s a separate form for financial crime involving digital currency. Have your transaction records and correspondence to hand.": "Për krimet financiare me monedha digjitale ka formular më vete. Mbani gati të dhënat e transaksioneve dhe korrespondencën tuaj.",
-  "If you’re unsure how to proceed or have already made a report, call 11188. Ask whether you also need to visit a police station or lodge a formal criminal complaint, and by when.": "Nëse nuk dini si të veproni ose keni bërë tashmë një raportim, telefononi 11188. Pyesni nëse duhet të shkoni në komisariat apo të bëni kallëzim penal dhe brenda cilit afat."
+  "If you’re unsure how to proceed or have already made a report, call 11188. Ask whether you also need to visit a police station or lodge a formal criminal complaint, and by when.": "Nëse nuk dini si të veproni ose keni bërë tashmë një raportim, telefononi 11188. Pyesni nëse duhet të shkoni në komisariat apo të bëni kallëzim penal dhe brenda cilit afat.",
+  "Other options for this case": "Mundësi të tjera për këtë rast",
+  "One more detail could help us check for other options.": "Me një hollësi tjetër mund të shohim nëse keni edhe mundësi të tjera."
 }

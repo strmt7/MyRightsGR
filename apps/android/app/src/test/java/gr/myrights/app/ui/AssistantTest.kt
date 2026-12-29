@@ -165,6 +165,21 @@ class AssistantTest {
             "Πήγα στο κατάστημα αλλά ήταν κλειστό.", "Are you sure?", "Μπορείς να το πεις πιο απλά;")) assertFalse(text, needsGuide(text, requestFor(text)))
     }
 
+    @Test fun proceduralFollowUpsUseSourcesAndNarrativesStillReachTheAssistant() {
+        for (text in listOf("Και μετά;", "Τι κάνω τώρα;", "Πώς να προχωρήσω;", "Πού απευθύνομαι;",
+            "ti na kanw?", "Ti prepei na kano tora?", "kai twra?", "How do I file this?", "What’s next?",
+            "What should I do about that?", "Çfarë të bëj?", "Cum procedez?", "Какво да направя?",
+            "Шта да радим?", "Şimdi ne yapmalıyım?")) {
+            assertEquals(text, Request.Next, requestFor(text))
+            assertTrue(text, needsGuide(text, requestFor(text)))
+        }
+        for (text in listOf("Μου έγραψαν μετά το μεσημέρι.", "Meta mou eipan oti tha me paroun.",
+            "They called the next day.", "I tried again and then gave up.", "Sonra geri döndüm.")) {
+            assertEquals(text, Request.Topic, requestFor(text))
+            assertFalse(text, needsGuide(text, requestFor(text)))
+        }
+    }
+
     @Test fun distinguishFilingWindowsFromDescriptionsAndConversationHistory() {
         for (text in listOf("Πόσο χρόνο έχω για να απαντήσω;", "Προλαβαίνω να κάνω αίτηση;",
             "Δεν ξέρω πότε μπορώ να κάνω αίτηση.", "Δεν παρέλαβα το δέμα. Πότε μπορώ να υποβάλω αίτηση;",

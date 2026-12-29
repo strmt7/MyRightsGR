@@ -154,7 +154,6 @@
   "Replies come from the guides. This conversation stays on your device.": "Yanıtlar rehberlere dayanır. Sohbetiniz cihazınızda kalır.",
   "Which of these fits best?": "Hangisi durumunuza daha uygun?",
   "I can’t confirm a deadline for your case. Check the source before waiting for a reply.": "Durumunuz için bir süre doğrulayamıyorum. Yanıt beklemeden önce resmî kaynağı kontrol edin.",
-  "You’ll find more options in the guide.": "Kılavuzda daha fazla seçenek bulabilirsiniz.",
   "Open the guide": "Rehberi aç",
   "What next?": "Sırada ne var?",
   "What do I need?": "Ne gerekli?",
@@ -1382,5 +1381,7 @@
   "For computer fraud, use gov.gr to explain what happened in chronological order. Include dates and transaction receipts. Keep the original messages.": "Bilişim yoluyla dolandırıcılıkta gov.gr üzerinden olayları sırasıyla anlatın. Tarihleri ve işlem dekontlarını ekleyin. Mesajların asıllarını saklayın.",
   "If someone accessed your computer without permission, use the form for unauthorised access. Note when you noticed it and any alerts you received.": "Birisi bilgisayarınıza izinsiz eriştiyse bunun için hazırlanan forma bakın. Durumu ne zaman fark ettiğinizi ve hangi uyarıları aldığınızı not edin.",
   "There’s a separate form for financial crime involving digital currency. Have your transaction records and correspondence to hand.": "Dijital para içeren mali suçlar için ayrı bir form var. İşlem kayıtlarınızı ve yazışmalarınızı hazır bulundurun.",
-  "If you’re unsure how to proceed or have already made a report, call 11188. Ask whether you also need to visit a police station or lodge a formal criminal complaint, and by when.": "Nasıl ilerleyeceğinizden emin değilseniz veya olayı zaten bildirdiyseniz 11188’i arayın. Karakola gitmeniz ya da ayrıca şikâyette bulunmanız gerekip gerekmediğini ve varsa son tarihi sorun."
+  "If you’re unsure how to proceed or have already made a report, call 11188. Ask whether you also need to visit a police station or lodge a formal criminal complaint, and by when.": "Nasıl ilerleyeceğinizden emin değilseniz veya olayı zaten bildirdiyseniz 11188’i arayın. Karakola gitmeniz ya da ayrıca şikâyette bulunmanız gerekip gerekmediğini ve varsa son tarihi sorun.",
+  "Other options for this case": "Bu durum için diğer seçenekler",
+  "One more detail could help us check for other options.": "Bir ayrıntı daha paylaşırsanız başka seçenekleriniz olup olmadığını kontrol edebiliriz."
 }

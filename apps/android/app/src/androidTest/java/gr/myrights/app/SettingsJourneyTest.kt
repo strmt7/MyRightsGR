@@ -1123,6 +1123,59 @@ class SettingsJourneyTest {
         compose.onNodeWithText("Άνοιγμα ιστοσελίδας").assertDoesNotExist()
     }
 
+    @Test fun addingADateCanRevealOtherRemediesWithoutLosingTheOriginalConversation() = fixture { scenario ->
+        app.setFixture { it.copy(display = DisplayOptions(assistantEnabled = false, reduceMotion = true)) }
+        openAssistant(scenario)
+        fun ask(text: String) {
+            compose.onNodeWithText("Μήνυμα").performTextInput(text)
+            compose.onNodeWithContentDescription("Αποστολή").performClick()
+            compose.waitForIdle()
+        }
+        ask("Αγορές και εγγυήσεις")
+        compose.onNodeWithTag("chat-topic-consumer").performScrollTo().performClick()
+        tapSetting("Με επιχείρηση")
+        tapSetting("Ναι")
+        tapSetting("Επιλέξτε απάντηση")
+        tapSetting("Μέσω διαδικτύου")
+        tapSetting("Επιλέξτε απάντηση")
+        tapSetting("Το προϊόν είναι ελαττωματικό")
+        tapSetting("Όχι")
+        tapSetting("Να επιλυθεί η διαφορά μου")
+        compose.onNodeWithTag("chat-current-proc_consumer_merchant_step1").assertExists()
+        val date = compose.onNodeWithTag("detail-event_date")
+        date.performScrollTo().performTextReplacement("14/3/2026")
+        val warranty = "proc_consumer_warranty_2y"
+        val withdrawal = "proc_consumer_withdrawal_14d"
+        compose.onNodeWithTag("chat-route-" + warranty).assertDoesNotExist()
+        tapSetting("Συνέχεια")
+        fun choose(id: String) {
+            if (compose.onAllNodes(hasTestTag("chat-current-" + id)).fetchSemanticsNodes().isEmpty()) {
+                compose.onNodeWithTag("chat-route-" + id).performScrollTo().performClick()
+                compose.waitForIdle()
+            }
+            compose.onNodeWithTag("chat-current-" + id).performScrollTo().assertIsDisplayed()
+        }
+        choose(withdrawal)
+        ask("Τι κάνω τώρα;")
+        compose.onNodeWithTag("chat-current-" + withdrawal).assertExists()
+        choose(warranty)
+        scenario.onActivity {
+            val chat = ViewModelProvider(it)[Session::class.java].intake.chat
+            assertEquals(gr.myrights.app.ui.Request.Next, chat.request)
+            assertEquals("2026-03-14", chat.intake.facts()["event_date"])
+            assertTrue(chat.turns.any { turn -> turn.procedureId == withdrawal })
+        }
+        tapSetting("Δείτε τον οδηγό")
+        val catalog = app.catalogRepository.loadActiveCatalog()
+        val engine = gr.myrights.rules.RightsGraphEngine(catalog)
+        scenario.onActivity {
+            val guide = requireNotNull(ViewModelProvider(it)[Session::class.java].intake.chatGuide)
+            assertEquals(warranty, guide.ordered(engine.route(guide.facts())).first().procedure.id)
+            assertTrue(guide.query.isEmpty())
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
     @Test fun chatConfirmsDateBeforeShowingPostalSourcesAndOpeningTheGuide() = fixture { scenario ->
         openAssistant(scenario)
         gr.myrights.app.ui.LocalModels.installed(app)?.let { pack ->

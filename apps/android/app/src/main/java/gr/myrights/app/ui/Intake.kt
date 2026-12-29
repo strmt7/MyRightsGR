@@ -84,7 +84,26 @@ internal val sectors = listOf(
 internal enum class Stage { Start, Details, Results }
 
 @Stable
+private data class GuidePreference(val id: String, val version: String, val facts: Map<String, String>)
+
 internal class Intake {
+    // Presentation only. Re-evaluate the rules on each change. Never inject an answer or promote a past step.
+    private var preferred by mutableStateOf<GuidePreference?>(null)
+    fun prefer(id: String, result: RoutingResult): Boolean {
+        if (result.emergencyTriggered || id in result.earlierContactIds ||
+            result.eligible.none { it.procedure.id == id }) return false
+        preferred = GuidePreference(id, result.catalogVersion, facts())
+        return true
+    }
+
+    fun ordered(result: RoutingResult): List<RouteMatch> {
+        val pick = preferred?.takeIf {
+            it.version == result.catalogVersion && !result.emergencyTriggered &&
+                it.id !in result.earlierContactIds && it.facts == facts()
+        } ?: return result.eligible
+        return result.eligible.sortedByDescending { it.procedure.id == pick.id }
+    }
+
     val description = TextFieldState()
     val chat by lazy { ConversationState() }
     // A guide opened from chat has its own answers and no private conversation text.
@@ -99,6 +118,7 @@ internal class Intake {
             details.forEach { (key, field) ->
                 field.setTextAndPlaceCursorAtEnd(confirmed.detail(key).text.toString())
             }
+            preferred = confirmed.preferred
             stage = at
         }
     }
@@ -129,6 +149,7 @@ internal class Intake {
     private var skipDetails = false
     fun choose(item: Sector, direct: Boolean = false) {
         if (item != sector || answeredFor != query) {
+            preferred = null
             choices.clear()
             details.values.forEach { it.clearText() }
         }
@@ -182,6 +203,7 @@ internal class Intake {
     }
 
     fun answer(key: String, value: String?) {
+        if (answers[key] != value) preferred = null
         val field = details[key]
         if (field != null) field.setTextAndPlaceCursorAtEnd(value.orEmpty())
         else if (value == null) choices.remove(key) else choices[key] = value

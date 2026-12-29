@@ -154,7 +154,6 @@
   "Replies come from the guides. This conversation stays on your device.": "Răspunsurile se bazează pe ghiduri. Conversația rămâne pe dispozitivul dumneavoastră.",
   "Which of these fits best?": "Care dintre acestea descrie cel mai bine situația dvs.?",
   "I can’t confirm a deadline for your case. Check the source before waiting for a reply.": "Nu pot confirma un termen pentru cazul dvs. Verificați sursa oficială înainte de a aștepta un răspuns.",
-  "You’ll find more options in the guide.": "Veți găsi mai multe opțiuni în ghid.",
   "Open the guide": "Deschide ghidul",
   "What next?": "Ce fac mai departe?",
   "What do I need?": "De ce am nevoie?",
@@ -1382,5 +1381,7 @@
   "For computer fraud, use gov.gr to explain what happened in chronological order. Include dates and transaction receipts. Keep the original messages.": "În caz de fraudă informatică, descrieți pe gov.gr faptele în ordine cronologică. Includeți datele și dovezile tranzacțiilor. Păstrați mesajele originale.",
   "If someone accessed your computer without permission, use the form for unauthorised access. Note when you noticed it and any alerts you received.": "Dacă cineva v-a accesat calculatorul fără permisiune, consultați formularul pentru acces ilegal. Notați când ați observat incidentul și ce alerte ați primit.",
   "There’s a separate form for financial crime involving digital currency. Have your transaction records and correspondence to hand.": "Pentru infracțiuni financiare cu monede digitale există un formular separat. Pregătiți datele tranzacțiilor și corespondența.",
-  "If you’re unsure how to proceed or have already made a report, call 11188. Ask whether you also need to visit a police station or lodge a formal criminal complaint, and by when.": "Dacă nu știți ce procedură să urmați sau ați trimis deja o sesizare, sunați la 11188. Întrebați dacă trebuie să mergeți la poliție ori să depuneți și o plângere penală și în ce termen."
+  "If you’re unsure how to proceed or have already made a report, call 11188. Ask whether you also need to visit a police station or lodge a formal criminal complaint, and by when.": "Dacă nu știți ce procedură să urmați sau ați trimis deja o sesizare, sunați la 11188. Întrebați dacă trebuie să mergeți la poliție ori să depuneți și o plângere penală și în ce termen.",
+  "Other options for this case": "Alte opțiuni pentru acest caz",
+  "One more detail could help us check for other options.": "Încă un detaliu ne-ar ajuta să verificăm dacă aveți și alte opțiuni."
 }

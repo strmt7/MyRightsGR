@@ -104,6 +104,38 @@ private fun asksAboutTiming(raw: String, tokens: List<String>): Boolean {
     }
 }
 
+// Short follow-ups refer to the current guide. A time sequence in someone’s story
+// ("they called me the next day") is not a request for instructions.
+private val stepQuestions = setOf(
+    "και τωρα", "τωρα τι", "τι κανω", "και τωρα τι κανω", "και μετα", "μετα τι", "και επειτα", "συνεχεια", "επομενο βημα", "βηματα",
+    "kai tora", "kai twra", "tora ti", "twra ti", "kai meta", "meta ti", "epomeno vima", "epomeno bhma",
+    "now what", "what now", "and now", "and then what", "what next", "what s next", "and then", "next", "next step", "next steps",
+    "po tani", "po pastaj", "hapi tjeter", "si procedez", "ce urmeaza", "а сега", "какво следва",
+    "и сад", "шта даље", "sta dalje", "peki simdi", "sonra ne"
+)
+private val stepPhrases = listOf(
+    "τι να κανω", "τι κανω τωρα", "τι κανω μετα", "τι πρεπει να κανω", "τι μπορω να κανω",
+    "πωσ προχωραω", "πωσ να προχωρησω", "πωσ συνεχιζω", "πωσ το κανω", "πωσ κανω καταγγελια",
+    "πωσ υποβαλλω", "που υποβαλλω", "που να απευθυνθω", "που απευθυνομαι", "που να παω",
+    "ποιο ειναι το επομενο", "ποια ειναι τα βηματα", "δειξε μου τα βηματα",
+    "ti na kano", "ti kanw twra", "ti kano tora", "ti kanw meta", "ti kano meta", "ti na kanw",
+    "ti prepei na kano", "ti prepei na kanw", "ti mporo na kano", "ti mporw na kanw", "pos proxorao",
+    "pws proxwraw", "pos na proxoriso", "pos na proxorhsw", "pou na apefthintho", "pou na apefthyntho",
+    "what should i do", "what do i do", "how do i proceed", "how do i file", "how can i file",
+    "where do i file", "where can i file", "where should i go", "who should i contact", "what are the steps",
+    "what is the next step", "what are my next steps", "what s my next step", "show me the steps", "what can i do next", "what happens next",
+    "si te veproj", "cfare te bej", "si te vazhdoj", "ce fac acum", "ce trebuie sa fac", "cum procedez",
+    "какво да направя", "как да постъпя", "како да поступим", "шта да радим", "sta da radim",
+    "kako da postupim", "ne yapmaliyim", "nasil basvururum", "ne yapacagim"
+)
+
+private fun requestsSteps(tokens: List<String>): Boolean {
+    val sentence = tokens.joinToString(" ").replace('ı', 'i')
+    if (sentence in stepQuestions) return true
+    val padded = " $sentence "
+    return stepPhrases.any { " $it " in padded }
+}
+
 internal fun requestFor(raw: String): Request {
     if (EmergencyDetector.isEmergency(raw)) return Request.Urgent
     val tokens = GreekTextNormalizer.normalize(raw).split(' ')
@@ -114,7 +146,7 @@ internal fun requestFor(raw: String): Request {
         mentions("αποδεικ", "δικαιολογ", "χαρτι", "εγγραφο", "εγγραφα", "εγγραφων", "evidence", "document", "paperwork", "proof", "xartia", "dikaiolog", "eggrafa", "eggrafo", "dokument", "provat", "dovezi", "acte", "документ", "доказ", "belge", "kanit") -> Request.Evidence
         mentions("πηγη", "πηγε", "πηγω", "νομο", "αρθρο", "διαταξ", "εγκυκλ", "source", "law", "reference", "article", "statute", "nomos", "piges", "egkykl", "burim", "ligj", "surs", "lege", "източник", "извор", "закон", "kaynak", "kanun") -> Request.Source
         mentions("εξαιρεσ", "περιορισ", "except", "exclusions", "limits", "eksaires", "perjashtim", "exceptii", "изключени", "изуз", "istisna") -> Request.Limits
-        tokens.any { it == "μετα" || it == "meta" } || mentions("επειτα", "συνεχεια", "βημα", "next", "then", "vima", "pastaj", "hapi", "urmeaz", "следва", "даље", "sonra") -> Request.Next
+        requestsSteps(tokens) -> Request.Next
         else -> Request.Topic
     }
 }
@@ -122,7 +154,7 @@ internal fun requestFor(raw: String): Request {
 // Route requests for an authority, a legal conclusion or timing to the cited guide.
 // A weak language model is never asked to decide whether someone qualifies.
 internal fun needsGuide(text: String, request: Request): Boolean {
-    if (request in setOf(Request.Source, Request.Limits, Request.Deadline, Request.Urgent)) return true
+    if (request in setOf(Request.Next, Request.Source, Request.Limits, Request.Deadline, Request.Urgent)) return true
     val tokens = GreekTextNormalizer.normalize(text).split(' ')
     if (request == Request.Evidence) {
         // "I sent the documents" is useful context. A request for a checklist
@@ -310,7 +342,13 @@ internal fun ConversationPage(
     val route = if (sector != null && question == null && !chat.urgent) remember(catalog, facts, chat.topicText, greek) {
         engine.route(facts, retriever.search(chat.topicText), isGreek = greek)
     } else null
-    val matches = route?.eligible?.filterNot { it.procedure.id in route.earlierContactIds }.orEmpty()
+    val matches = route?.let { result ->
+        state.ordered(result).filterNot { it.procedure.id in result.earlierContactIds }
+    }.orEmpty()
+    val missingDetail = if (sector != null) questions.firstOrNull {
+        it.key in setOf("region", "event_date") && state.isRelevant(it.key) &&
+            it.key in route?.missingCriticalFacts.orEmpty()
+    }?.forTopic(sector.key) else null
     val choice = matches.firstOrNull()?.procedure
     val ready = !chat.urgent && sector != null && chat.proposals.isEmpty()
 
@@ -509,12 +547,12 @@ internal fun ConversationPage(
                             }
                         }
                         ready && choice != null -> {
-                            Text(if (greek) choice.titleEl else tr(choice.titleEn), style = fonts.titleMedium)
+                            Text(if (greek) choice.titleEl else tr(choice.titleEn), Modifier.testTag("chat-current-" + choice.id),
+                                style = fonts.titleMedium)
                             val reply = guideReply(choice, catalog, greek, chat.request)
                             val walk = if (chat.request == Request.Next) currentWalkthrough(choice, catalog) else null
                             if (walk != null) GuideSteps(walk, catalog, greek)
                             else if (reply.isNotBlank()) Text(reply)
-                            if (matches.size > 1) Text(if (greek) "Υπάρχουν κι άλλες επιλογές στον οδηγό." else tr("You’ll find more options in the guide."))
                             if (!gr.myrights.rules.ReviewPolicy.procedure(catalog, choice)) {
                                 Text(stringResource(R.string.unreviewed), style = fonts.bodySmall, color = colors.tertiary)
                             }
@@ -536,17 +574,34 @@ internal fun ConversationPage(
                                     }, { Text(label) })
                                 }
                             }
+                            if (matches.size > 1 && route != null) {
+                                Text(if (greek) "Άλλες διαδικασίες για την ίδια υπόθεση" else tr("Other options for this case"),
+                                    style = fonts.titleSmall)
+                                for (other in matches.drop(1)) {
+                                    val alternative = other.procedure
+                                    val label = if (greek) alternative.titleEl else tr(alternative.titleEn)
+                                    OutlinedButton(onClick = {
+                                        if (state.prefer(alternative.id, route)) {
+                                            if (reply.isNotBlank()) chat.add(reply, id = choice.id)
+                                            chat.add(label, mine = true, guideContext = true)
+                                        }
+                                    }, modifier = Modifier.fillMaxWidth().testTag("chat-route-" + alternative.id)) {
+                                        Text(label)
+                                    }
+                                }
+                            }
+                            if (missingDetail != null) {
+                                Text(if (greek) "Μπορεί να υπάρχει και άλλη διαδικασία. Για να το ελέγξουμε, συμπληρώστε το στοιχείο που λείπει."
+                                    else tr("One more detail could help us check for other options."), style = fonts.bodyMedium)
+                                key(missingDetail.key) { ConfirmDetail(state, missingDetail, greek) }
+                            }
                             References(choice, catalog, greek, walk)
                         }
                         ready -> {
                             // Free text stays out of confirmed facts. Offer the same explicit
                             // date/region confirmation and correction path as the main guide.
-                            val detail = questions.firstOrNull {
-                                it.key in setOf("region", "event_date") && state.isRelevant(it.key) &&
-                                    it.key in route?.missingCriticalFacts.orEmpty()
-                            }?.forTopic(sector.key)
-                            if (detail != null) {
-                                key(detail.key) { ConfirmDetail(state, detail, greek) }
+                            if (missingDetail != null) {
+                                key(missingDetail.key) { ConfirmDetail(state, missingDetail, greek) }
                             } else {
                                 Text(if (greek) "Οι απαντήσεις σας δεν αρκούν για να προτείνω συγκεκριμένη διαδικασία."
                                     else tr("I don’t have enough to suggest a procedure for this situation."))

@@ -154,7 +154,6 @@
   "Replies come from the guides. This conversation stays on your device.": "Одговори се заснивају на водичима. Разговор остаје на вашем уређају.",
   "Which of these fits best?": "Шта најбоље описује вашу ситуацију?",
   "I can’t confirm a deadline for your case. Check the source before waiting for a reply.": "Не могу да потврдим рок за ваш случај. Проверите званични извор пре него што одлучите да сачекате одговор.",
-  "You’ll find more options in the guide.": "У водичу можете погледати и друге могућности.",
   "Open the guide": "Отвори водич",
   "What next?": "Шта даље?",
   "What do I need?": "Шта ми треба?",
@@ -1382,5 +1381,7 @@
   "For computer fraud, use gov.gr to explain what happened in chronological order. Include dates and transaction receipts. Keep the original messages.": "Ако је реч о рачунарској превари, на порталу gov.gr опишите догађаје редом. Наведите датуме и приложите потврде о трансакцијама. Сачувајте изворне поруке.",
   "If someone accessed your computer without permission, use the form for unauthorised access. Note when you noticed it and any alerts you received.": "Ако је неко без дозволе приступио вашем рачунару, погледајте образац за неовлашћени приступ. Забележите када сте то приметили и која сте обавештења добили.",
   "There’s a separate form for financial crime involving digital currency. Have your transaction records and correspondence to hand.": "За финансијске преступе у вези са дигиталним валутама постоји посебан образац. Припремите податке о трансакцијама и преписку.",
-  "If you’re unsure how to proceed or have already made a report, call 11188. Ask whether you also need to visit a police station or lodge a formal criminal complaint, and by when.": "Ако не знате како да поступите или сте већ пријавили случај, позовите 11188. Питајте да ли треба да одете у полицијску станицу или поднесете и кривичну пријаву и у ком року."
+  "If you’re unsure how to proceed or have already made a report, call 11188. Ask whether you also need to visit a police station or lodge a formal criminal complaint, and by when.": "Ако не знате како да поступите или сте већ пријавили случај, позовите 11188. Питајте да ли треба да одете у полицијску станицу или поднесете и кривичну пријаву и у ком року.",
+  "Other options for this case": "Друге могућности за овај случај",
+  "One more detail could help us check for other options.": "Још један податак би нам помогао да проверимо имате ли и других могућности."
 }

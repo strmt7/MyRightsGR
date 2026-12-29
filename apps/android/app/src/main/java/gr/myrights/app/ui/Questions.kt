@@ -378,7 +378,7 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
             }
             val earlier = result.earlierContactIds
             val followUps = result.eligible.filter { it.procedure.id in earlier }.flatMap { it.escalatesTo }.toSet()
-            items(result.eligible, key = { it.procedure.id }) { match ->
+            items(state.ordered(result), key = { it.procedure.id }) { match ->
                 val p = match.procedure
                 val authority = match.authority
                 var more by remember(expand) { mutableStateOf(expand) }
