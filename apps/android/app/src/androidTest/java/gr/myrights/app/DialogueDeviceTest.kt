@@ -740,6 +740,126 @@ class DialogueDeviceTest {
         checkTurn(8, "don t know|not (?:yet|said|confirmed|know|mention|clear)|haven t|hasn t|no confirmation|unclear|unknown|only said|only told|did not|didn t", "^yes|was rejected|was denied")
     }
 
+    @Test fun everydaySummariesRevisionsAndChangesOfLanguage() {
+        val replies = exercise(listOf(
+            "el" to listOf(
+                "Έκλεισα ραντεβού για την εγκατάσταση. Ο τεχνικός ήρθε αλλά δεν είχε το σωστό εξάρτημα. Κάνε μου μια σύντομη περίληψη.",
+                "Μετά με πήραν από την εταιρεία και μου είπαν ότι το παρήγγειλαν. Τι μένει να γίνει;",
+                "Βοήθησέ με να γράψω κάτι ευγενικό για να μάθω αν ήρθε το εξάρτημα και να κλείσουμε νέο ραντεβού.",
+                "Κάν’ το πιο άμεσο, χωρίς χαιρετισμό."
+            ),
+            "el" to listOf(
+                "Ο λογαριασμός ήρθε στο όνομά μου, αλλά έχει τη διεύθυνση του παλιού σπιτιού. Τι χρειάζεται διόρθωση από αυτά που σου είπα;",
+                "Άκυρο, τη διεύθυνση την έχουν σωστά. Το λάθος είναι στο επώνυμο. Μπορείς να μου το πεις με μια φράση;",
+                "Γράψε μου δυο λόγια για να το διορθώσουν. Μην αναφέρεις καθόλου το σπίτι.",
+                "Μπορείς να μου το δώσεις και στα αγγλικά;"
+            ),
+            "el" to listOf(
+                "Sto spiti exei ygrasia ston toixo. To eipa ston idioktiti alla mou eipe oti tha to dei argotera. Kane mou mia mikri perilipsi.",
+                "Exei erthei na to dei i apla to eipe;",
+                "Grapse ena minima na ton rotiso an mporei na perasei.",
+                "Kane to pio filiko. Ton ksero."
+            ),
+            "en" to listOf(
+                "The library charged me for a book that was already back on the shelf. I showed them the receipt and they said they'd check. Give me the short version.",
+                "They found the book, but the fee is still on my account. What's the remaining problem?",
+                "Write a polite note asking them to remove the charge. No greeting or sign-off.",
+                "Make it a single question."
+            ),
+            "el" to listOf(
+                "Ο οδηγός με άφησε σε λάθος στάση και έχασα την ανταπόκριση. Πες μου σε μία πρόταση τι έγινε.",
+                "Η εταιρεία μού έστειλε κουπόνι, αλλά δεν το έχω χρησιμοποιήσει. Έχω δεχτεί την προσφορά;",
+                "Δεν θέλω να αναφέρεις το κουπόνι στο μήνυμα. Ρώτα αν μπορώ να μιλήσω με υπεύθυνο.",
+                "Σε ποιον ζήτησα να μιλήσω;"
+            ),
+            "el" to listOf(
+                "Επέστρεψα το σακάκι και κράτησα το παντελόνι. Από το κατάστημα μου είπαν ότι θα μου επιστρέψουν τα χρήματα. Ποιο από τα δύο έχω ακόμα;",
+                "Για να καταλάβω, σου είπα ότι πήρα πίσω τα χρήματα;",
+                "Όχι, τελικά έγινε η επιστροφή. Πες μου με δικά σου λόγια πού βρισκόμαστε.",
+                "Το ποσό ήταν μικρότερο από όσο περίμενα. Γράψε μια ερώτηση στο κατάστημα για το πώς το υπολόγισαν."
+            )
+        ))
+        fun checkTurn(index: Int, expected: String, wrong: String? = null) {
+            val text = gr.myrights.retrieval.GreekTextNormalizer.normalize(checkNotNull(replies[index]))
+            assertTrue("Unexpected response at turn $index", Regex(expected).containsMatchIn(text))
+            if (wrong != null) assertFalse("Outdated or invented content at turn $index", Regex(wrong).containsMatchIn(text))
+        }
+        checkTurn(0, "εξαρτημ|ανταλλακτικ", "τι θα θελατε|περιγραψτε")
+        checkTurn(1, "εγκαταστ|εξαρτημ|ανταλλακτικ|ραντεβου", "ολοκληρωθηκε η εγκατασταση")
+        checkTurn(2, "εξαρτημ|ανταλλακτικ")
+        checkTurn(2, "ραντεβου|συναντησ|περασ|επισκεψ", "εχει ηρθει")
+        checkTurn(3, "εξαρτημ|ανταλλακτικ", "να μου ενημερω")
+        checkTurn(4, "διευθυνσ")
+        for (i in 5..6) checkTurn(i, "επωνυμ|επιθετ", "παλι|σπιτι")
+        checkTurn(7, "surname|last name|family name", "old address|old house")
+        checkTurn(8, "υγρασ|τοιχ", "τι θα θελατε|περιγραψτε")
+        checkTurn(9, "ειπ|αγνωστ|δε|δεν|γνωριζ|ξερ|μονο|υποσχ", "ναι εχει ερθει")
+        checkTurn(10, "περασ|ελθ|ερθ|δει")
+        checkTurn(11, "περασ|ερθ|δει")
+        checkTurn(12, "book|librar")
+        checkTurn(13, "fee|charg")
+        for (i in 14..15) checkTurn(i, "charge|fee")
+        checkTurn(16, "στασ|ανταποκρι", "περισσοτερεσ πληροφοριεσ|εχασα\\b|λαβει την ανταποκριση")
+        checkTurn(17, "δεν|δε |αγνωστ|προκυπτ|γνωριζ")
+        checkTurn(18, "υπευθυν|αρμοδι", "κουπον|θελετε να")
+        checkTurn(19, "υπευθυν|αρμοδι", "σε μενα|να μιλησω|δεν το αναφερ")
+        checkTurn(20, "παντελον")
+        checkTurn(21, "δεν|δε |οχι")
+        checkTurn(22, "επιστροφ|χρηματ|επιστρεφ|επεστρεψ", "αναμενετ|περιμενετ")
+        checkTurn(23, "υπολογι|υπολογισ|προεκυψ")
+    }
+
+    @Test fun clarificationsMixedAlphabetsAndNewInformation() {
+        val replies = exercise(listOf(
+            "el" to listOf(
+                "Το λεωφορείο πέρασε πριν από την ώρα που έγραφε η εφαρμογή και έτσι πήρα ταξί. Μια σύνοψη, σε παρακαλώ.",
+                "Η εταιρεία μου ζήτησε να στείλω την απόδειξη. Δεν την έχω στείλει ακόμη. Τι εκκρεμεί;",
+                "Κάνε μου μια ερώτηση για να καταλάβεις καλύτερα τι συνέβη."
+            ),
+            "el" to listOf(
+                "Η βιβλιοθήκη μού έστειλε μήνυμα ότι λείπει ένα βιβλίο. Λάθος, τώρα που το ξαναδιαβάζω λείπει το συνοδευτικό CD. Τι δεν βρίσκουν;",
+                "Το βρήκα στο συρτάρι. Βοήθησέ με να γράψω ότι θα το επιστρέψω.",
+                "Πώς θα το έλεγες στα αγγλικά;"
+            ),
+            "en" to listOf(
+                "We booked a table indoors, but the staff moved us outside. Can you sum that up?",
+                "The manager called back and offered another table. We haven't decided. What's still pending?",
+                "Draft a brief reply asking if we can decide later.",
+                "Στα ελληνικά, παρακαλώ."
+            ),
+            "el" to listOf(
+                "Eixame kleisei dyo domatia kai mas evalan sto idio. Pes mou me liga logia ti katalaves.",
+                "Telika mas edosan to deutero domatio. Tora leipoun mono oi petsetes. Ti leipei;",
+                "Grapse tous na mas feroun petsetes."
+            ),
+            "el" to listOf(
+                "Έγραψα στον διαχειριστή ότι η πόρτα της εισόδου δεν κλειδώνει. Τώρα λειτουργεί, αλλά δεν έχω δεύτερο κλειδί. Τι έχω ακόμη να λύσω;",
+                "Σύντομο μήνυμα για να ζητήσω ακόμη ένα κλειδί, χωρίς να αναφέρω το παλιό πρόβλημα."
+            )
+        ))
+        fun checkTurn(index: Int, expected: String, wrong: String? = null) {
+            val text = gr.myrights.retrieval.GreekTextNormalizer.normalize(checkNotNull(replies[index]))
+            assertTrue("Unexpected response at turn $index", Regex(expected).containsMatchIn(text))
+            if (wrong != null) assertFalse("Outdated or invented content at turn $index", Regex(wrong).containsMatchIn(text))
+        }
+        checkTurn(0, "ταξι", "θελετε|τι συνεβη")
+        checkTurn(0, "λεωφορει")
+        checkTurn(1, "αποδειξ", "εστειλατε ηδη")
+        assertTrue(replies[2]!!.last() in "?;;")
+        checkTurn(3, "\\bcd\\b|δισκ", "λειπει το βιβλιο")
+        checkTurn(4, "επιστρεψ|φερ|παραδω", "βιβλιο\\b")
+        checkTurn(5, "return|bring|drop .+off", "missing book")
+        checkTurn(6, "outdoor|outside")
+        checkTurn(7, "decisi|decid|whether|choos")
+        checkTurn(8, "later|more time")
+        checkTurn(9, "αργοτερα|μετα|περισσοτερο χρονο", "πινακ|τον αλλο τραπεζι")
+        checkTurn(10, "δωματ|μεινατε μαζι")
+        checkTurn(11, "πετσετ", "δωματιο λειπει")
+        checkTurn(12, "πετσετ")
+        checkTurn(13, "κλειδ")
+        checkTurn(14, "κλειδ", "δεν κλειδων|χαλασ|επισκευ")
+    }
+
     private fun exercise(scripts: List<Pair<String, List<String>>>): List<String?> {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("syntheticDialogue") == "true")

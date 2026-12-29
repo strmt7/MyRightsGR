@@ -5,6 +5,13 @@ import gr.myrights.retrieval.GreekTextNormalizer
 // Restore stress and common vowel spellings in everyday vocabulary. Never guess between homophones.
 internal object GreekSpelling {
     private val vocabulary = """
+        πετσέτες πετσέτα σεντόνι σεντόνια μαξιλάρι μαξιλάρια κουβέρτα κουβέρτες κλειδί κλειδιά
+        τραπεζιού κράτηση κρατήσεις σέρβις τραπεζομάντιλο μενού ποτήρι εστιατόριο διαμονή διανυκτέρευση
+        έκλεισα κλείσει κλείσαμε είχαμε δεύτερη δεύτερος δωμάτιο δωμάτια καταλάβατε κατάλαβες ερώτηση
+        περίληψη σύνοψη σύντομη σύντομα μικρή δικά λόγια συνοψίσεις πιο άμεσο φιλικό ευγενικό απλό
+        περάσει κοιτάξει έρθει ελέγξει φτιάξει αναλάβει γνωρίζω ξέρω ρωτήσω ρωτήστε ρώτησε
+        ιδιοκτήτης ιδιοκτήτη διαχειριστή διαχειριστής υγρασία τοίχο τοίχος διαμέρισμα σπίτι αργότερα
+        επισκευή επίσκεψη εγκατάσταση πρόβλημα πρόταση περιμένουμε πρόσφατα σήμερα παλιό παλιά
         καρέκλα καρέκλες τραπέζι τραπέζια γραφείο έπιπλα έπιπλο ντουλάπα ράφι ράφια καναπές κρεβάτι
         θέλω θέλαμε ζητώ ζητάω ζητήσω ήθελα επιθυμώ μπορείτε μπορείς μπορώ μπορείτε γίνεται
         βοήθεια βοηθήστε βοηθήσεις έχω έχει έχουμε έχετε είχα είπα είπαν λέει είπανε έγραψα
@@ -88,23 +95,35 @@ internal object GreekSpelling {
     // A final -ο can also be the masculine accusative (τον λογαριασμό).
     // Only fix a definite article next to an unambiguous neuter noun.
     private val neuterArticle = Regex(
-        """\b([Σσ]?[Ττ]ον) (παλτό|σακάκι|μπουφάν|πουκάμισο|καπέλο|φόρεμα|παντελόνι|ποδήλατο|""" +
+        """\b([Σσ]?[Ττ]ον) ((?:(?:άλλο|ίδιο|δικό μου|δεύτερο|πρώτο|αρχικό|νέο|παλιό|σωστό|λάθος) )?(?:τραπέζι|κλειδί|παλτό|σακάκι|μπουφάν|πουκάμισο|καπέλο|φόρεμα|παντελόνι|ποδήλατο|""" +
             """αυτοκίνητο|λεωφορείο|τρένο|πλοίο|αεροπλάνο|εισιτήριο|δωμάτιο|διαμέρισμα|γραφείο|τηλέφωνο|""" +
-            """ψυγείο|πλυντήριο|κατάστημα|ξενοδοχείο|σπίτι|κουτί|δέμα|αίτημα|μήνυμα|αντίγραφο|έγγραφο)\b"""
+            """ψυγείο|πλυντήριο|κατάστημα|ξενοδοχείο|σπίτι|κουτί|δέμα|αίτημα|μήνυμα|αντίγραφο|έγγραφο))\b"""
     )
 
-    private val attribution = Regex("""^Σας (είπατε|αναφέρατε|γράψατε|εξηγήσατε) ότι """)
+    private val attribution = Regex("""^Σας (είπατε|αναφέρατε|γράψατε|εξηγήσατε) (ότι|πως|για) """)
+    private val perfect = Regex("""\b(έχω|έχεις|έχει|έχουμε|έχετε|έχουν|είχε|είχαν|είχαμε|είχατε|είχες|είχα) ήρθει\b""", RegexOption.IGNORE_CASE)
+    // These transitive verbs take an accusative pronoun before an
+    // indirect question. Leave phrases such as «να μου πείτε αν» intact.
+    private val directObject = Regex(
+        """\bνα μου (ενημερώσετε|ενημερώσεις|ενημερώσει|ενημερώσουν|ειδοποιήσετε|ειδοποιήσεις|ειδοποιήσει|ειδοποιήσουν) """ +
+            """(?=αν\b|για\b|όταν\b|πότε\b|μόλις\b|σχετικά\b)"""
+    )
+    private val feminineVowel = Regex(
+        """\b([Σσ]?[Ττ]η) (?=(?:υγρασία|αίτηση|επιστολή|επισκευή|εγκατάσταση|ειδοποίηση|απάντηση|ενημέρωση|απόδειξη|επιστροφή|οφειλή)\b)"""
+    )
     private val askForHelp = Regex(
         """\bνα μου (βοηθήσετε|βοηθήσεις|βοηθήσουν|βοηθήσει)(?=[;;?!.]| (?:με|στο|στην?|να)\b)"""
     )
 
     fun agreement(text: String): String {
-        val wording = text.replaceFirst(attribution, "Μου $1 ότι ").replace(askForHelp, "να με $1")
-        val articles = neuterArticle.replace(wording) { match ->
+        val wording = text.replace(" σας σας ", " σας ").replaceFirst(attribution, "Μου $1 $2 ").replace(askForHelp, "να με $1")
+            .replace(perfect, "$1 έρθει")
+        val withObject = directObject.replace(wording, "να με $1 ")
+        val articles = neuterArticle.replace(withObject) { match ->
             val (article, noun) = match.destructured
             article.dropLast(1) + " " + noun
         }
-        return possessiveStress(articles)
+        return possessiveStress(articles.replace(feminineVowel, "$1ν "))
     }
 
     private val possessive = Regex(

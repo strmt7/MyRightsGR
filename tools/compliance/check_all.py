@@ -43,6 +43,8 @@ ALLOWED_PUBLIC_DOMAINS = {
 INTERNET_PERMISSION = "android.permission.INTERNET"
 
 FORBIDDEN_TEXT_PATTERNS = [
+    # Invisible backspace is not a regex word boundary, even in a Kotlin raw string.
+    (re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]"), "invisible_control_character"),
     (re.compile(r"-----BEGIN (?:OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----"), "private_key"),
     (re.compile(r"(?i)(?:storePassword|keyPassword)\s*=\s*[\"'][^\"']+[\"']"), "hardcoded_keystore_password"),
     (re.compile(r"(?i)\b(firebase-analytics|google-analytics|mixpanel|amplitude|sentry-android|segment\.com|appsflyer|adjust\.com|openai\.com|api\.anthropic\.com)\b"), "forbidden_cloud_or_telemetry_sdk"),

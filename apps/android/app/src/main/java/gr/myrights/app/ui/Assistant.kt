@@ -74,6 +74,8 @@ internal suspend fun checkPack(
     return allowed.singleOrNull { it.size == size && it.sha == hash }
 }
 
+private const val CONTEXT_BYTES = 3900
+
 internal data class Exchange(val user: String, val reply: String)
 internal data class Dialogue(
     val system: String, val previous: List<Exchange>, val message: String,
@@ -82,6 +84,14 @@ internal data class Dialogue(
     // Original typed turns retained for this request, in chronological order.
     val userTurns: List<String>, val order: OrderDraft? = null
 )
+
+// This byte budget is a conservative input bound, not a token count.
+// Do not silently cut a message or the qualification attached to a fact.
+internal fun Dialogue.fitsContext(): Boolean {
+    val size = system.toByteArray().size + message.toByteArray().size +
+        previous.sumOf { it.user.toByteArray().size + it.reply.toByteArray().size + 48 }
+    return previous.size <= 6 && size <= CONTEXT_BYTES
+}
 
 private val englishCue = Regex(
     """(?i)\b(?:i|my|how|what|please|can|write|it|you|the|which|give|help|could|make|they|shorter|again|thanks|yes|no|simpler|instead|actually|more)\b"""
@@ -119,14 +129,14 @@ internal fun replyLanguage(turns: List<Turn>, language: String): String {
 // Treat ambiguous verbs as edits only at the start of an instruction.
 private val writingRequest = Regex(
     """\b(?:γραψε|γραψτε|γραψτο|γραψω|γραψεισ|γραψουμε|συνταξε|συνταξτε|διατυπωσ\p{L}*|ξαναγραψ\p{L}*|""" +
-        """θελω (?:ενα |μια )?(?:μηνυμα|κειμενο|email|επιστολη)|συντομοτερ\p{L}*|πιο (?:συντομ|ευγενικ|επισημ)\p{L}*)\b"""
+        """(?:συντομο|ευγενικο|φιλικο|επισημο) μηνυμα για|θελω (?:ενα |μια )?(?:μηνυμα|κειμενο|email|επιστολη)|συντομοτερ\p{L}*|πιο (?:συντομ|ευγενικ|επισημ)\p{L}*)\b"""
 )
 private val shortening = Regex("""\b(?:συντομοτερ\p{L}*|πιο συντομ\p{L}*)\b""")
 private val changedOutcome = Regex(
     """\b(?:ζητησε|ζητηστε|να ζητ\p{L}*|αντι για|προτιμ\p{L}*|αλλα θελω|τελικα θελω)\b"""
 )
 private val editingInstruction = Regex(
-    """^(?:σε παρακαλω |παρακαλω )?(?:ζητησε|διορθωσε|προσθεσε|αλλαξε|βγαλε|αφαιρεσε|ετοιμασε)\b"""
+    """^(?:σε παρακαλω |παρακαλω )?(?:ζητησε|ρωτα|ρωτησε|διορθωσε|προσθεσε|αλλαξε|βγαλε|αφαιρεσε|ετοιμασε)\b"""
 )
 
 // Distinguish the sender from the polite plural used to address the recipient.
@@ -147,6 +157,10 @@ private val senderForms = listOf(
     "έμαθα" to "μάθαμε", "ακύρωσα" to "ακυρώσαμε",
     "μίλησα" to "μιλήσαμε", "άκουσα" to "ακούσαμε", "διάβασα" to "διαβάσαμε",
     "κράτησα" to "κρατήσαμε", "άνοιξα" to "ανοίξαμε", "διάλεξα" to "διαλέξαμε",
+    "πήγα" to "πήγαμε", "έφτασα" to "φτάσαμε",
+    "άφησα" to "αφήσαμε", "παρατήρησα" to "παρατηρήσαμε", "συμφώνησα" to "συμφωνήσαμε",
+    "προσπάθησα" to "προσπαθήσαμε", "περίμενα" to "περιμέναμε", "έδειξα" to "δείξαμε",
+    "ταξίδεψα" to "ταξιδέψαμε", "επισκέφτηκα" to "επισκεφτήκαμε",
     "είχα" to "είχαμε", "ήθελα" to "θέλαμε", "θέλω" to "θέλουμε"
 )
 private val groupVerbs = senderForms.associateBy { GreekTextNormalizer.normalize(it.second) }
@@ -202,8 +216,12 @@ private fun polishedReply(text: String): String {
 
 // Recall questions can repeat the speaker's own words. Supply the matching
 // polite second person, without changing the question or implying the event happened.
-private fun addressReader(words: String): String {
-    val past = words.split(" ").mapNotNull { individualVerbs[it] }.distinct()
+private fun addressReader(words: String, recap: Boolean = false): String {
+    val past = words.split(" ").mapNotNull {
+        // «Σου είπα» in a question refers to this exchange. In a report
+        // it can describe what was said to the other party.
+        if (recap && it == "ειπα") "είπα" to "είπαμε" else individualVerbs[it]
+    }.distinct()
         .filter { (_, plural) -> plural.endsWith("αμε") }.take(2)
     if (past.isEmpty()) return ""
     return past.joinToString(", ", " Απάντησε σε μένα. Αν χρειαστεί να επαναλάβεις κάποιο ρήμα, άλλαξε το πρόσωπο: ", ".") { (one, plural) ->
@@ -245,15 +263,15 @@ private val englishDraft = Regex(
 // "Without a greeting" is an edit only immediately after a generated message.
 // Do not treat a question or a past request as an instruction to speak as the sender.
 private val reviseLastDraft = Regex(
-    """^(?:πιο (?:απλα|λιτα|φιλικα|φυσικα|ανεπισημα)|κρατησε (?:μονο|το|την)|μην? (?:ζητησεισ|γραψεισ|αναφερεισ|πεισ|βαλεισ)|χωρισ (?:χαιρετισμο|εισαγωγη|ευχαριστιεσ|αναφορα)|ρωτησε μονο|""" +
+    """^(?:(?:(?:καν|κανε) (?:το|την) )?πιο (?:απλα|λιτα|φιλικα|φυσικα|ανεπισημα|φιλικο|αμεσο|απλο|λιτο|φυσικο|ανεπισημο)|κρατησε (?:μονο|το|την)|μην? (?:ζητησεισ|γραψεισ|αναφερεισ|πεισ|βαλεισ)|χωρισ (?:χαιρετισμο|εισαγωγη|ευχαριστιεσ|αναφορα)|ρωτησε μονο|""" +
         """(?:θελω|θα ηθελα) (?:μονο )?να (?:τουσ )?(?:ρωτησω|ζητησω)|""" +
-        """(?:please )?(?:simplify it|more concise|plainer|simpler|remove|leave out|change|add|no greeting|without (?:a |the )?greeting|""" +
+        """(?:please )?(?:simplify it|make (?:it|that) (?:a |one |just |only )|more concise|plainer|simpler|remove|leave out|change|add|no greeting|without (?:a |the )?greeting|""" +
         """(?:do not|don t) (?:ask|mention|say|include)))\b"""
 )
 // Distinguish an explicit request to the recipient from a request to write a message.
 // Never select a remedy on the user's behalf.
 private val askedForOutcome = Regex(
-    """\b(?:ζητησ\p{L}*|ζητα\p{L}*|ρωτησ\p{L}*|να (?:μασ |μου )?(?:το |τα |τη |την |τον |τουσ |τισ )?""" +
+    """\b(?:ζητησ\p{L}*|ζητα\p{L}*|ρωτησ\p{L}*|ρωτα|να (?:μασ |μου )?(?:το |τα |τη |την |τον |τουσ |τισ )?""" +
         """(?:στειλ|αλλαξ|επισκευασ|ελεγξ|κανουν|δωσουν|πουν|δουν|ερθουν|μαθω|δηλωσ|επιστρεψ|φερουν|διορθωσ)\p{L}*|""" +
         """(?:θελω|προτιμω|θελαμε|ηθελα) (?:μια |μονο )?(?:επισκευη|αλλαγη|αντικατασταση|επιστροφη|ελεγχο))\b"""
 )
@@ -274,6 +292,11 @@ private val recallQuestion = Regex("""^(?:τι|ποιοσ|ποια|ποιο|πο
 // Use the user's standalone statements in a draft. If the facts and the
 // question are inseparable, keep the full account for context.
 private val sentenceBoundary = Regex("""(?<=[.!;;?])\s+|\n+""")
+private val instructionOnly = Regex(
+    """^(?:γραψε|γραψτε|ρωτα|συνταξε|φτιαξε (?:μου )?(?:ενα )?μηνυμα|πιο (?:συντομα|συντομο|επισημα|φιλικα)|""" +
+        """(?:please )?(?:draft|write|rephrase|rewrite|shorten|make it shorter))\b"""
+)
+
 private val guideQuestion = Regex(
     """^(?:τι|ποιοσ|ποια|ποιο|ποιον|που|πωσ|ποτε|ποσο|ποσα|""" +
         """what|which|who|where|how|when|can i|am i|do i|is there)\b"""
@@ -288,26 +311,51 @@ internal fun accountForDraft(text: String): String? {
 // user's statements in order, never a model's guesses. Stay in the user role,
 // use complete sentences and fall back to the bounded pair history if needed.
 internal fun reportedEvents(text: String): String? {
-    val statements = text.trim().split(sentenceBoundary).filterNot { sentence ->
-        sentence.endsWith('?') || sentence.endsWith(';') ||
+    val statements = text.trim().split(sentenceBoundary).map { sentence ->
+        // The instruction may follow a report after a comma, especially
+        // in dictated input. Keep the report, never the trailing command.
+        val head = sentence.substringBeforeLast(',')
+        val tail = sentence.substringAfterLast(',')
+        if (head != sentence && !sentence.contains('«') && !sentence.contains('"') &&
+            (recapRequest(tail) != null || asksForClarification(tail))) head.trimEnd() else sentence
+    }.filterNot { sentence ->
+        val normalized = GreekTextNormalizer.normalize(sentence)
+        recapRequest(sentence) != null || asksForClarification(sentence) ||
+            requestsTranslation(normalized) || instructionOnly.containsMatchIn(normalized) || sentence.endsWith('?') || sentence.endsWith(';') ||
             (sentence.endsWith(';') && sentence.any { it in 'Α'..'ώ' }) ||
             (sentence.lastOrNull()?.isLetter() == true &&
-                guideQuestion.containsMatchIn(GreekTextNormalizer.normalize(sentence)))
+                guideQuestion.containsMatchIn(normalized))
     }
     return statements.takeIf { it.any { s -> s.count(Char::isLetter) >= 5 } }?.joinToString(" ")
 }
 
 private val correctionCue = Regex(
     """^(?:my mistake|i (?:made a mistake|was wrong|got (?:it|that) wrong)|correction|sorry i meant|""" +
-        """actually i (?:meant|wanted|got it wrong)|to correct|λαθοσ|εκανα λαθοσ|λαθοσ μου|διορθωση|ηθελα να πω)\b"""
+        """actually i (?:meant|wanted|got it wrong)|to correct|ακυρο|λαθοσ|εκανα λαθοσ|λαθοσ μου|διορθωση|ηθελα να πω)\b"""
 )
+
+// An explicit retraction cancels the last report. A correction can be
+// narrower. Preserve unrelated earlier reports and the user's own wording.
+private val retraction = Regex(
+    """^\s*(?:άκυρο|ακυρο|scratch that|disregard that|ignore (?:that|my last message))\s*[,.:!–—-]+\s*""",
+    RegexOption.IGNORE_CASE
+)
+
+internal fun currentReports(user: List<String>): List<String> = buildList {
+    for (line in user) {
+        val withdrawn = retraction.find(line)
+        if (withdrawn != null && isNotEmpty()) removeAt(lastIndex)
+        val account = if (withdrawn != null) line.substring(withdrawn.range.last + 1) else line
+        reportedEvents(account)?.let { add(it) }
+    }
+}
 
 private fun draftHistory(
     user: List<String>, language: String, current: String, system: String
 ): String? {
     if (user.isEmpty() || language !in setOf("el", "en")) return null
     if (user.any { asksForDraft(it, language) }) return null
-    val statements = user.mapNotNull(::reportedEvents)
+    val statements = currentReports(user)
     if (statements.isEmpty()) return null
     val ell = language == "el"
     val correction = statements.indexOfLast { correctionCue.containsMatchIn(GreekTextNormalizer.normalize(it)) }
@@ -331,7 +379,7 @@ private fun draftHistory(
         appendLine()
         append(current)
     }
-    return text.takeIf { it.toByteArray().size + system.toByteArray().size <= 3900 }
+    return text.takeIf { it.toByteArray().size + system.toByteArray().size <= CONTEXT_BYTES }
 }
 
 private data class FocusedQuestion(val message: String, val restated: Boolean)
@@ -384,15 +432,27 @@ private fun focusQuestion(
     return FocusedQuestion(structured, revised)
 }
 
+// A subject following an ambiguous past/imperative verb usually describes
+// someone else's action. Do not speak as the sender in a reported event.
+private val reportsAction = Regex(
+    """^(?:ρωτησε|ζητησε|διορθωσε|αλλαξε|προσθεσε|αφαιρεσε|ετοιμασε) (?:ο|η|το καταστημα|ηδη|κανεισ|καποιοσ|καποια)\b"""
+)
+
 // Preserve complete pairs. A cancelled request, emergency or unconfirmed guide choice is never
 // replayed as a model response. The user's latest message always takes priority.
+private val quotedPassage = Regex("""«[^»]*»|“[^”]*”|"[^"]*"|‘[^’]*’""")
+
 internal fun asksForDraft(current: String, language: String): Boolean {
-    val normalized = GreekTextNormalizer.normalize(current)
+    val instruction = current.replace(quotedPassage, " ")
+    val normalized = GreekTextNormalizer.normalize(instruction)
+    if (recapRequest(current.substringAfterLastForRequest()) != null || asksForClarification(current)) return false
     return writingRequest.containsMatchIn(normalized) || senderVoice.containsMatchIn(normalized) ||
         localizedDraft[language]?.containsMatchIn(normalized) == true ||
-        current.split('.', '!', ';', '?', ';', '\n', ',').any { clause ->
+        instruction.split('.', '!', ';', '?', ';', '\n', ',').any { clause ->
             val start = GreekTextNormalizer.normalize(clause)
-            englishDraft.containsMatchIn(start) || editingInstruction.containsMatchIn(start)
+            val pastQuestion = reportsAction.containsMatchIn(start)
+            clause.trimStart().firstOrNull() !in listOf('«', '“', '"', '‘') &&
+                (englishDraft.containsMatchIn(start) || !pastQuestion && editingInstruction.containsMatchIn(start))
         }
 }
 
@@ -426,7 +486,12 @@ private fun buildDialogue(turns: List<Turn>, language: String, excerpt: String?)
     val revising = afterDraft && current.split('.', '!', ';', '?', ';', '\n', ',').any { clause ->
         reviseLastDraft.containsMatchIn(GreekTextNormalizer.normalize(clause))
     }
-    val drafting = asksForDraft(current, responseLanguage) || revising
+    val translating = afterDraft && responseLanguage in setOf("el", "en") && requestsTranslation(normalized)
+    val recap = if (!revising && !translating && responseLanguage in setOf("el", "en"))
+        recapRequest(current.substringAfterLastForRequest()) else null
+    val clarifying = !revising && !translating && responseLanguage in setOf("el", "en") &&
+        asksForClarification(current)
+    val drafting = translating || revising || !clarifying && recap == null && asksForDraft(current, responseLanguage)
     val question = responseLanguage == "el" && !drafting &&
         (current.trimEnd().lastOrNull()?.let { it in "?;;" } == true || recallQuestion.containsMatchIn(normalized))
     // For a choice between alternatives, avoid repeating earlier verbs
@@ -445,7 +510,13 @@ private fun buildDialogue(turns: List<Turn>, language: String, excerpt: String?)
         turns[i].mine && turns[i + 1].generatedBy != null &&
             turns[i].text.trimEnd().lastOrNull()?.let { it in "?;;" } == true
     }
-    val instructions = if (count && approximateQuantity.containsMatchIn(normalized)) {
+    val instructions = if (translating) {
+        translateDraftInstruction(responseLanguage == "el")
+    } else if (clarifying) {
+        clarifyInstruction(responseLanguage == "el")
+    } else if (recap != null) {
+        recap.instruction(responseLanguage == "el")
+    } else if (count && approximateQuantity.containsMatchIn(normalized)) {
         "Answer in $lang. An approximate or partial amount is unknown, not zero. " +
             "Ask one brief question to clarify the vague quantity. No object names, numbers or advice. " +
             if (responseLanguage == "el")
@@ -510,6 +581,11 @@ private fun buildDialogue(turns: List<Turn>, language: String, excerpt: String?)
             "Λάβε υπόψη μόνο όσα σου είπα και τυχόν διορθώσεις. Για νομικά θέματα παρέπεμψε στον οδηγό. " +
             "Μην προσθέτεις ημερομηνίες ή προσωπικά στοιχεία. " +
             "Αν περιγράφω ένα πρόβλημα, ρώτησέ με τι θα ήθελα να γίνει. Μην γράψεις ακόμα μήνυμα."
+    } else if (responseLanguage == "el" && drafting && !afterDraft &&
+        Regex("""\b(?:να γραψω|να πω|γραψε (?:τουσ |του |τησ |μου )?) ?οτι\b""").containsMatchIn(normalized)) {
+        "Γράψε μόνο το σύντομο μήνυμά μου στον παραλήπτη, σε φυσικά ελληνικά, σαν να του μιλώ απευθείας. " +
+            "Ξεκίνησε από αυτό που μόλις συνέβη και πες αυτό που ζήτησα. " +
+            "Χωρίς αναδρομή, ερώτηση, ονόματα, ημερομηνίες ή νέες πληροφορίες."
     } else if (responseLanguage == "el" && drafting && afterDraft && askOnly.containsMatchIn(normalized)) {
         "Απάντησε στα ελληνικά με μία μόνο ερώτηση που να μπορώ να στείλω στην υπηρεσία. " +
             "Κράτησε το συγκεκριμένο αίτημα και το αντικείμενο. Χωρίς ιστορικό, εισαγωγή ή αναφορά σε ό,τι δεν ζητώ. " +
@@ -525,6 +601,11 @@ private fun buildDialogue(turns: List<Turn>, language: String, excerpt: String?)
             "Cut the introduction, greeting, closing and redundant words. Keep the specific item and problem. " +
             (if (revising) "Keep the sender's voice and the request to the recipient. Do not change μου to μας. " else "") +
             "Include any new request from the user. Return only the shorter message. No dates, names or legal claims."
+    } else if (responseLanguage == "el" && revising && requestedPlural == null &&
+        Regex("""\b(?:φιλικ[οα]|στον ενικο|ανεπισημ[οα])\b""").containsMatchIn(normalized)) {
+        "Ξαναγράψε το τελευταίο μήνυμα όπως θα το έγραφα εγώ σε κάποιον που γνωρίζω. " +
+            "Απευθύνσου απευθείας στον παραλήπτη σε φιλικό ύφος. Αν του μιλάω στον ενικό, γράψε «μπορείς» αντί για «μπορείτε». " +
+            "Πες με απλά ελληνικά τι χρειάζομαι χωρίς να επαναλάβεις τι μου είχε πει. Μόνο το μήνυμα, χωρίς ονόματα, ημερομηνίες ή νέες πληροφορίες."
     } else if (responseLanguage == "el" && revising && requestedPlural == null && !changedOutcome.containsMatchIn(normalized)) {
         "Απάντησε στα ελληνικά. Edit the preceding draft, keeping the sender's voice and request. " +
             "Apply only the changes I asked for. Keep what is still wrong. Do not say a planned action happened. " +
@@ -539,6 +620,10 @@ private fun buildDialogue(turns: List<Turn>, language: String, excerpt: String?)
             "Address the business directly in the polite plural. Use my wording and corrections. " +
             senderInstruction(normalized, requestedPlural, previousAccount) +
             ending + "Two short sentences. No names, dates, legal claims or invented facts."
+    } else if (responseLanguage == "en" && drafting && afterDraft &&
+        Regex("""\b(?:one|a single|just a|only a) question\b""").containsMatchIn(normalized)) {
+        "Write the last message to the recipient as a single short question in English. " +
+            "Preserve the request and its subject. No greeting, names, dates, extra facts or legal claims."
     } else if (responseLanguage == "en" && drafting && afterDraft) {
         "Write only the finished message to the recipient. Two short sentences in plain English. " +
             "Start with the current problem alone. Leave out the history of the edits and anything already resolved. " +
@@ -546,8 +631,8 @@ private fun buildDialogue(turns: List<Turn>, language: String, excerpt: String?)
             "No names, dates, invented details or legal claims."
     } else if (responseLanguage == "en" && drafting && askWhether.containsMatchIn(normalized)) {
         val speaker = when {
-            Regex("""(?:we|us|our|ours)""").containsMatchIn(normalized) -> "Write for us. Use we or our. "
-            Regex("""(?:i|me|my|mine)""").containsMatchIn(normalized) -> "Write for me alone. Use I or my. "
+            Regex("""\b(?:we|us|our|ours)\b""").containsMatchIn(normalized) -> "Write for us. Use we or our. "
+            Regex("""\b(?:i|me|my|mine)\b""").containsMatchIn(normalized) -> "Write for me alone. Use I or my. "
             else -> ""
         }
         "Respond in English with one short, polite question. " + speaker +
@@ -570,6 +655,27 @@ private fun buildDialogue(turns: List<Turn>, language: String, excerpt: String?)
         "Refer legal questions to the guides. Answer briefly. If asked to write or edit, output only the finished message. " +
         "For a message to someone, greet them, explain what happened in first person and make the requested change. " +
         "Finish with a polite request. If no outcome was specified, ask how to proceed."
+    if (translating) {
+        val original = turns[turns.lastIndex - 1].text
+        // A word in the draft can have several senses. Give it context from
+        // the speaker's own reports, never from another generated message.
+        val reports = turns.indices.reversed().drop(1).take(12).mapNotNull { i ->
+            val t = turns[i]
+            if (!t.mine || turns[i + 1].generatedBy == null) return@mapNotNull null
+            val report = read(t.text)
+            if (asksForDraft(report, responseLanguage) || requestsTranslation(GreekTextNormalizer.normalize(report))) null
+            else reportedEvents(report)
+        }.reversed()
+        val facts = currentReports(reports)
+        val correction = facts.indexOfLast { correctionCue.containsMatchIn(GreekTextNormalizer.normalize(it)) }
+        val context = facts.drop(correction.coerceAtLeast(0)).takeLast(2).joinToString(" ")
+        val prompt = if (responseLanguage == "el")
+            "Για τα συμφραζόμενα μόνο: $context\n\nΜήνυμα για μετάφραση:\n$original"
+        else "Context only: $context\n\nMessage to translate:\n$original"
+        val text = if (context.isNotEmpty() && prompt.toByteArray().size + instructions.toByteArray().size <= CONTEXT_BYTES)
+            prompt else original
+        return Dialogue(instructions, emptyList(), text, current, true, listOf(latest.text))
+    }
     val system = instructions +
         (excerpt?.takeIf { it.isNotBlank() }?.let { "\nGuide for context only: " + it.take(420) } ?: "")
     // Make it clear that a follow-up asks about this exchange. The assistant
@@ -580,7 +686,7 @@ private fun buildDialogue(turns: List<Turn>, language: String, excerpt: String?)
         "Με βάση όσα σου είπα προηγουμένως, απάντησε στην ερώτηση: "
     } else ""
     val address = if (question) addressReader(if (selecting) lastClause else normalized) else ""
-    var budget = 3900 - address.toByteArray().size - system.toByteArray().size - current.toByteArray().size - reminder.toByteArray().size
+    var budget = CONTEXT_BYTES - address.toByteArray().size - system.toByteArray().size - current.toByteArray().size - reminder.toByteArray().size
     // A guide or an order calculation can answer before the model is involved.
     // Carry only the user's typed account forward, in the user role, once.
     // Never replay guide responses, choices, cancelled prompts or emergencies.
@@ -648,7 +754,7 @@ private fun buildDialogue(turns: List<Turn>, language: String, excerpt: String?)
             val previous = if (closing != null && history.isNotEmpty())
                 listOf(Exchange(read(history.last().text), closing)) else emptyList()
             val size = previous.sumOf { it.user.toByteArray().size + it.reply.toByteArray().size + 48 }
-            if (size + revised.instruction.toByteArray().size + prompt.toByteArray().size <= 3900)
+            if (size + revised.instruction.toByteArray().size + prompt.toByteArray().size <= CONTEXT_BYTES)
                 return Dialogue(revised.instruction, previous, prompt, current, drafting,
                     history.map { it.text } + latest.text, revised)
         }
@@ -687,10 +793,31 @@ private fun buildDialogue(turns: List<Turn>, language: String, excerpt: String?)
         val prior = pairs.first()
         val account = draftHistory(before, responseLanguage, prior.user, system)
         if (account != null && account.toByteArray().size + prior.reply.toByteArray().size + 48 +
-            current.toByteArray().size + system.toByteArray().size <= 3900)
+            current.toByteArray().size + system.toByteArray().size <= CONTEXT_BYTES)
             return Dialogue(system, listOf(Exchange(account, prior.reply)), current, current, true, kept.reversed())
     }
     val prompt = (if (pairs.isEmpty() || message != current) message else reminder + current) + address
+    if (recap != null || clarifying) {
+        // Summarise the reader's account. Feeding the model its own previous
+        // summary as another fact can amplify a misunderstanding over time.
+        val notes = currentReports(kept.reversed().map(::read)).joinToString("\n")
+        val cues = if (recap == Recap.Story && responseLanguage == "el")
+            addressReader(GreekTextNormalizer.normalize(notes), recap = true) else ""
+        val writing = if (system.toByteArray().size + cues.toByteArray().size + notes.toByteArray().size <= CONTEXT_BYTES)
+            system + cues else system
+        if (notes.isNotEmpty() && notes.toByteArray().size + writing.toByteArray().size <= CONTEXT_BYTES)
+            return Dialogue(writing, emptyList(), notes, current, false, kept.reversed())
+        return Dialogue(system, pairs.reversed(), message, current, false, kept.reversed())
+    }
+    if (afterDraft && question && personQuestion.containsMatchIn(lastClause) &&
+        message == current && lastClause == normalized && pairs.isNotEmpty()) {
+        val instruction = "Ποιο πρόσωπο ή ποιον φορέα ανέφερα στο αίτημά μου; Απάντησε με την ιδιότητα μόνο, στα ελληνικά. " +
+            "Παράδειγμα: Αν έγραψα ότι θα ήθελα να δω τον διευθυντή, απάντησε «Τον διευθυντή.» " +
+            "Μην υποθέσεις ότι έχει σταλεί μήνυμα. Αν δεν ξέρεις, πες ότι δεν το ανέφερα. Χωρίς ονόματα ή συμβουλές."
+        val intent = "Το αίτημά μου: " + pairs.first().user + "\nΕρώτηση: " + current
+        if (intent.toByteArray().size + instruction.toByteArray().size <= CONTEXT_BYTES)
+            return Dialogue(instruction, emptyList(), intent, current, false, kept.reversed())
+    }
     if (!drafting && !afterDraft && message == current && !count) {
         val focus = focusQuestion(current, responseLanguage, lastClause, address)
         if (focus != null && focus.message.toByteArray().size <= prompt.toByteArray().size + budget)

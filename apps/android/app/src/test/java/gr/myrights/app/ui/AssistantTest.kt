@@ -10,6 +10,91 @@ class AssistantTest {
     private fun answer(text: String) = Turn(text, generatedBy = pack)
     private fun ask(text: String) = Turn(text, mine = true)
 
+    @Test fun summariesQuestionsAndLettersHaveDifferentReaders() {
+        val history = listOf(ask("Έφτασα στο ξενοδοχείο. Ποιος έχει το κλειδί;"), answer("Η ρεσεψιόν έχει κλειδί."))
+        val query = dialogue(history + ask("Περιμένω ακόμη. Κάνε μια σύντομη περίληψη."), "el", null)
+        assertFalse(query.isDraft)
+        assertTrue(query.previous.isEmpty())
+        assertEquals("Έφτασα στο ξενοδοχείο.\nΠεριμένω ακόμη.", query.message)
+        assertFalse("ρεσεψιόν" in query.message)
+        assertFalse(dialogue(history + ask("Γράψε μου μια περίληψη."), "el", null).isDraft)
+        assertFalse(dialogue(history + ask("Κάνε μου μια ερώτηση."), "el", null).isDraft)
+        assertEquals(Recap.Story, recapRequest(Greeklish.reading("Kane mou mia mikri perilipsi.")!!))
+        assertEquals(Recap.Pending, recapRequest("Τι απομένει να γίνει;"))
+        assertEquals(Recap.Pending, recapRequest("What’s still pending?"))
+        assertTrue(dialogue(history + ask("Γράψε στο ξενοδοχείο τι εκκρεμεί."), "el", null).isDraft)
+        assertTrue(dialogue(history + ask("Ρώτα αν μπορώ να περάσω."), "el", null).isDraft)
+        assertFalse(dialogue(history + ask("Ρώτησε ο υπάλληλος αν έφτασα;"), "el", null).isDraft)
+        assertEquals("Ο τεχνικός ήρθε", reportedEvents("Ο τεχνικός ήρθε, κάνε μια περίληψη."))
+        assertNull(recapRequest("Ο υπάλληλος είπε «κάνε μου μια περίληψη»."))
+        assertNull(recapRequest("They sent a summary in one sentence."))
+        assertFalse(dialogue(history + ask("Του έστειλες κάτι;"), "el", null).isDraft)
+        assertTrue(asksToAct("Του έστειλες κάτι;"))
+    }
+
+    @Test fun aRecapDoesNotTreatARequestToWriteAsAnEvent() {
+        val history = listOf(ask("Έφτασε το δέμα."), answer("Το παραλάβατε."),
+            ask("Γράψε στο κατάστημα."), answer("Τι μου στείλατε;").copy(isDraft = true))
+        val summary = dialogue(history + ask("Περίληψη"), "el", null)
+        assertEquals("Έφτασε το δέμα.", summary.message)
+        assertFalse(asksForDraft("Απάντησε «γράψε μου ξανά». Ποιος το είπε;", "el"))
+        assertTrue(asksForDraft("Γράψε «Θα ήθελα περισσότερες πληροφορίες».", "el"))
+        assertFalse(asksForDraft("She replied “write it again”.", "en"))
+        assertTrue(summary.fitsContext())
+        assertFalse(summary.copy(message = "€".repeat(1500)).fitsContext())
+        assertFalse(summary.copy(previous = List(7) { Exchange("a", "b") }).fitsContext())
+    }
+
+    @Test fun cancellingOneReportDoesNotWithdrawEveryPreviousFact() {
+        val first = "Μου ήρθε χρέωση."
+        val history = listOf(first, "Το ποσό ήταν λάθος.", "Άκυρο, η ημερομηνία ήταν λάθος.")
+        assertEquals(listOf(first, "η ημερομηνία ήταν λάθος."), currentReports(history))
+        assertEquals(listOf(first, "Άκυρο εισιτήριο εμφανίζεται στην οθόνη."),
+            currentReports(listOf(first, "Άκυρο εισιτήριο εμφανίζεται στην οθόνη.")))
+        assertEquals(listOf(first), currentReports(listOf(first, "Another charge.", "Scratch that!")))
+        val chat = history.flatMap { listOf(ask(it), answer("Λάθος ποσό.")) }
+        val draft = dialogue(chat + ask("Γράψε μήνυμα για διόρθωση."), "el", null)
+        assertTrue(draft.isDraft)
+        assertTrue(draft.previous.isEmpty())
+        assertFalse("ποσό" in draft.message)
+        assertTrue("ημερομηνία" in draft.message)
+    }
+
+    @Test fun translationUsesAnActualDraftAndSpeakerContext() {
+        val text = "Could you keep our booking?"
+        val changes = listOf(
+            ask("We booked a table. What did I tell you?"), answer("Not an event."),
+            ask("Write them a note."), answer(text).copy(isDraft = true)
+        )
+        val el = dialogue(changes + ask("Πώς θα το έλεγες στα ελληνικά;"), "en", null)
+        assertTrue(el.isDraft)
+        assertTrue(el.previous.isEmpty())
+        assertTrue(el.message.endsWith(text))
+        assertTrue("We booked a table." in el.message)
+        assertFalse("Not an event." in el.message)
+        assertFalse("What did I tell you" in el.message)
+        assertFalse(dialogue(changes + ask("What is a booking in Greek?"), "en", null).isDraft)
+        assertFalse(dialogue(changes + answer("Other text") + ask("Στα ελληνικά, παρακαλώ."), "en", null).isDraft)
+        val context = listOf(ask("x".repeat(900)), answer("new."), ask("y".repeat(900)), answer("fine."))
+        val large = dialogue(context + changes.drop(2) + ask("in Greek"), "en", null)
+        assertTrue(large.message.toByteArray().size + large.system.toByteArray().size <= 3900)
+        assertNull(conversationText("I sent the note.", el))
+        val revised = listOf(ask("I left my coat at the airport."), answer("A coat."),
+            ask("Scratch that, I left my bag at the station."), answer("At the station."),
+            ask("Write a message for me."), answer("Has anyone seen my bag?").copy(isDraft = true))
+        val translation = dialogue(revised + ask("In Greek."), "en", null)
+        assertFalse("airport" in translation.message)
+        assertTrue("station" in translation.message)
+    }
+
+    @Test fun aShortEnglishRequestKeepsTheSenderAndUsesWholeWords() {
+        fun system(text: String) = dialogue(listOf(ask(text)), "en", null).system
+        assertTrue("Use we or our" in system("Write a message asking if we can reschedule."))
+        assertTrue("Use I or my" in system("Write a note asking whether my parcel has arrived."))
+        val neutral = system("Draft a message asking if the museum is open.")
+        assertFalse("Use we or our" in neutral || "Use I or my" in neutral)
+    }
+
     @Test fun rememberedConversationPreservesRolesButNeverTreatsGuidanceAsUserFacts() {
         val history = listOf(ask("I ordered a lamp"), answer("What happened?"),
             ask("It was a chair, sorry."), answer("What is wrong with the chair?"),
@@ -54,7 +139,11 @@ class AssistantTest {
         }
         chat.add("summarize", true)
         val before = chat.generation
-        val history = dialogue(chat.turns, "en", null).previous
+        val summary = dialogue(chat.turns, "en", null)
+        assertTrue(summary.previous.isEmpty())
+        assertEquals((24..29).joinToString("\n") { "event $it" }, summary.message)
+        assertFalse(summary.isDraft)
+        val history = dialogue(chat.turns.dropLast(1) + ask("What was your last reply?"), "en", null).previous
         assertEquals(6, history.size)
         assertEquals(Exchange("event 29", "response 29"), history.last())
         chat.clear()

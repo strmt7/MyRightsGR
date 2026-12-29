@@ -67,6 +67,16 @@ All 12 groups passed together in 327.04 seconds. For 141 timed replies, the medi
 
 These are synthetic development cases on a shared x86-64 API 37.2 emulator with 12 GB configured RAM, six virtual cores and the two-thread E4B CPU backend. They were used to adjust prompts, vocabulary and checks. They are not independent validation, do not measure performance on physical phones, and do not establish fluency across all seven languages. No model weights changed.
 
+### Summaries, corrected drafts and translations
+
+A recap uses the reader’s own reports. It omits earlier generated answers, standalone drafting instructions and separate questions. An explicit retraction with punctuation such as “Scratch that,” withdraws the last report in this view. It leaves the visible transcript intact. A translation request immediately after a draft retains the draft and, where available, up to two recent reports to help distinguish meanings. Neither operation records a fact or sends the text. If the assembled input exceeds the byte budget the runtime declines it instead of discarding the end of the user’s message.
+
+A later run on the same development emulator passed all 14 opt-in model groups in 396.42 seconds. Of 180 timed turns, including 39 new ones, none was withheld or unavailable. The median was 1,858 ms, the nearest-rank 90th percentile 3,175 ms and the first call 9,949 ms. The same ten guide and order requests were excluded from the timing distribution. Storage was already in use for earlier runs. This was not a cold-storage startup measurement.
+
+In earlier iterations the model repeated a withdrawn address in a draft and translated a restaurant table as a data table. The new checks cover both. They verify selected content and omissions. They cannot rule out other errors. The model still sometimes includes a resolved detail, omits part of the background or uses stiff wording. Independent testing with unseen conversations and native speakers is outstanding.
+
+Three separate on-screen tests passed in 47.09 seconds, including replacing a translation request, checking that its superseded answer leaves the visible history, and verifying that a draft does not change the confirmed case facts.
+
 ### Matched conversation trials on Android 17
 
 On 28 December 2026 the [conversation tests](../apps/android/app/src/androidTest/java/gr/myrights/app/DialogueDeviceTest.kt) and prompts recorded in [31c64d4](https://github.com/strmt7/MyRightsGR/tree/31c64d48adfa0cdacaadf6ed61dfeb9030129118bb0c251422967c58fbc2f1c4) were used with five local files. The Qwen3.5 files were enabled only in an isolated debug experiment using their exact sizes and SHA-256 digests. The [registry](../data/model_registry.json) records the source revisions. No Qwen3.5 file is selectable in a distributed build.

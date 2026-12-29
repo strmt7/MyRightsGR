@@ -223,6 +223,7 @@ internal object LocalModels : AssistantRuntime {
         // Only profiling builds can request a different CPU configuration.
         require(cpuThreads == 2 || (cpuThreads in 1..4 &&
             context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0))
+        if (!input.fitsContext()) return null
         return exclusive(answering = true) {
             val tier = installed(context)
             if (tier == null || (expected != null && tier != expected) || tier !in choices(context) || tier !in supported(context)) {

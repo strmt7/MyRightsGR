@@ -636,6 +636,48 @@ class SettingsJourneyTest {
         assertTrue(chat.draft.isEmpty() && chat.turns.isEmpty() && chat.proposals.isEmpty())
     }
 
+    @Test fun draftTranslationCanBeReplacedWithoutChangingCaseFacts() = fixture { scenario ->
+        assumeTrue(InstrumentationRegistry.getArguments().getString("syntheticDialogue") == "true")
+        lateinit var chat: gr.myrights.app.ui.ConversationState
+        scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }
+        compose.onNodeWithText("Βοηθός").performClick()
+        fun reply(size: Int, draft: Boolean): String {
+            compose.waitUntil(gr.myrights.app.ui.ASSISTANT_MAX_WAIT_MS + 5_000) {
+                chat.turns.size == size && chat.turns.last().generatedBy != null
+            }
+            compose.waitForIdle()
+            val last = chat.turns.last()
+            assertEquals(draft, last.isDraft)
+            compose.onNodeWithText(last.text).performScrollTo().assertIsDisplayed()
+            assertTrue(chat.intake.facts().isEmpty())
+            return gr.myrights.retrieval.GreekTextNormalizer.normalize(last.text)
+        }
+        fun send(text: String) {
+            compose.onNodeWithText("Μήνυμα").performTextInput(text)
+            compose.onNodeWithContentDescription("Αποστολή").performClick()
+        }
+        send("Το δωμάτιό μου δεν έχει πετσέτες. Πες μου με δικά σου λόγια τι λείπει.")
+        assertTrue("πετσετ" in reply(2, false))
+        send("Γράψε στη ρεσεψιόν να μου φέρουν πετσέτες.")
+        assertTrue("πετσετ" in reply(4, true))
+        val translate = "Στα αγγλικά, παρακαλώ."
+        send(translate)
+        assertTrue("towel" in reply(6, true))
+        compose.onNodeWithTag("chat-transcript").performScrollToNode(hasContentDescription("Διόρθωση μηνύματος"))
+        compose.onNodeWithContentDescription("Διόρθωση μηνύματος").performScrollTo().performClick()
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction() and
+            androidx.compose.ui.test.hasText(translate)).performTextReplacement("Πιο σύντομα, στα ελληνικά.")
+        compose.onNodeWithText("Αποστολή ξανά").performClick()
+        compose.waitUntil(10_000) { chat.turns.none { it.text == translate } }
+        assertTrue("πετσετ" in reply(6, true))
+        assertTrue(chat.turns.none { "towel" in it.text.lowercase() })
+        send("Τους έστειλες κάτι;")
+        compose.waitForIdle()
+        assertTrue(chat.turns.last().standalone)
+        assertNull(chat.turns.last().generatedBy)
+        compose.onNodeWithText("Δεν μπορώ να στείλω", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun anOrderCorrectionCarriesIntoTheNextDraft() = fixture { scenario ->
         assumeTrue(InstrumentationRegistry.getArguments().getString("syntheticDialogue") == "true")
         lateinit var chat: gr.myrights.app.ui.ConversationState
