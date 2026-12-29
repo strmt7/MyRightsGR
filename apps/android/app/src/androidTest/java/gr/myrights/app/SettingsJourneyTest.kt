@@ -601,7 +601,7 @@ class SettingsJourneyTest {
         send("Λάθος. Παρέλαβα πέντε.")
         assertEquals(1, chat.turns.last().orderCount?.missing)
         send("Γράψε ένα σύντομο μήνυμα στο κατάστημα. Ζήτησε να μου στείλουν ό,τι λείπει.")
-        compose.waitUntil(gr.myrights.app.ui.ASSISTANT_TIMEOUT_MS + 5_000) { chat.turns.size == 6 }
+        compose.waitUntil(gr.myrights.app.ui.ASSISTANT_MAX_WAIT_MS + 5_000) { chat.turns.size == 6 }
         compose.waitForIdle()
         val draft = chat.turns.last()
         assertTrue(draft.isDraft)
@@ -615,7 +615,7 @@ class SettingsJourneyTest {
         assertTrue("Corrected quantity", "πεντε" in words || "ενα" in words.split(" "))
         assertEquals(1, draft.draftOrder?.count?.missing)
         send("Γράψε το σε πρώτο πληθυντικό. Ζήτησε να μας στείλουν ό,τι λείπει.")
-        compose.waitUntil(gr.myrights.app.ui.ASSISTANT_TIMEOUT_MS + 5_000) { chat.turns.size == 8 }
+        compose.waitUntil(gr.myrights.app.ui.ASSISTANT_MAX_WAIT_MS + 5_000) { chat.turns.size == 8 }
         compose.waitForIdle()
         val edit = chat.turns.last()
         InstrumentationRegistry.getInstrumentation().sendStatus(0, android.os.Bundle().apply {
@@ -769,7 +769,7 @@ class SettingsJourneyTest {
         fun awaitReply(count: Int) {
             val clock = compose.mainClock.currentTime
             val start = android.os.SystemClock.elapsedRealtime()
-            compose.waitUntil(gr.myrights.app.ui.ASSISTANT_TIMEOUT_MS + 5_000) { chat.turns.size == count }
+            compose.waitUntil(gr.myrights.app.ui.ASSISTANT_MAX_WAIT_MS + 5_000) { chat.turns.size == count }
             compose.waitForIdle()
             val last = chat.turns.last()
             val elapsed = android.os.SystemClock.elapsedRealtime() - start

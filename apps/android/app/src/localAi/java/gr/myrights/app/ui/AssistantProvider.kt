@@ -21,7 +21,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 
 internal val onDeviceAssistant: AssistantRuntime? = LocalModels
 
@@ -49,6 +48,7 @@ internal class VerifiedModel(val pack: ModelPack, val identity: ModelIdentity, p
 
 internal object LocalModels : AssistantRuntime {
     private val lock = Mutex()
+    @Volatile private var startup = ModelStartup(0L, 0L)
     private val stage = MutableStateFlow<AssistantProgress>(AssistantProgress.Idle)
     override val progress = stage.asStateFlow()
     // Refresh all open screens, even if an operation outlives its initiating window.
@@ -119,15 +119,18 @@ internal object LocalModels : AssistantRuntime {
         }
         receipt = null
         mark?.invoke("verify")
+        val began = SystemClock.elapsedRealtime()
         var percent = 0
         stage.value = AssistantProgress.Checking(0)
         val checked = verified(context) { bytes ->
             val next = (bytes * 100L / tier.size).coerceAtMost(99).toInt()
             if (next != percent) {
                 percent = next
+                startup = ModelStartup(began, SystemClock.elapsedRealtime())
                 stage.value = AssistantProgress.Checking(next)
             }
         }
+        startup = ModelStartup(began, SystemClock.elapsedRealtime())
         if (tier != checked) return false
         if (before != null) {
             if (ModelIdentity.read(target) != before) return false
@@ -151,11 +154,12 @@ internal object LocalModels : AssistantRuntime {
         }
     }
 
-    private suspend fun <T> exclusive(timeoutMs: Long? = null, block: suspend () -> T): T? =
+    private suspend fun <T> exclusive(answering: Boolean = false, block: suspend () -> T): T? =
         withContext(Dispatchers.IO) {
             // Use the clock of the worker running the native code, independent
             // of the UI frame clock. Waiting for the engine counts too.
-            if (timeoutMs == null) locked(block) else withTimeoutOrNull(timeoutMs) { locked(block) }
+            if (answering) awaitAssistant(SystemClock::elapsedRealtime, { startup }) { locked(block) }
+            else locked(block)
         }
 
     private suspend fun <T> locked(block: suspend () -> T): T? = lock.withLock {
@@ -219,7 +223,7 @@ internal object LocalModels : AssistantRuntime {
         // Only profiling builds can request a different CPU configuration.
         require(cpuThreads == 2 || (cpuThreads in 1..4 &&
             context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0))
-        return exclusive(timeoutMs = ASSISTANT_TIMEOUT_MS) {
+        return exclusive(answering = true) {
             val tier = installed(context)
             if (tier == null || (expected != null && tier != expected) || tier !in choices(context) || tier !in supported(context)) {
                 unload()
@@ -246,6 +250,7 @@ internal object LocalModels : AssistantRuntime {
                     starting.initialize()
                     mark?.invoke("ready")
                     currentCoroutineContext().ensureActive()
+                    startup = startup.copy(ready = SystemClock.elapsedRealtime())
                     engine = starting
                     loaded = tier
                     loadedThreads = cpuThreads

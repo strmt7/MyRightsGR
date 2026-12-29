@@ -151,12 +151,42 @@ internal fun requestFor(raw: String): Request {
     }
 }
 
+// A statement about papers may be followed by a question about what
+// happened. Permit only concrete past events. A separate question, a request
+// for a checklist, an obligation or a legal topic still needs the guide.
+private val documentRequirement = Regex(
+    """\b(?:πρεπει|χρειαζ\p{L}*|απαιτ\p{L}*|απαραιτητ\p{L}*|ισχυ\p{L}*|εγκυρ\p{L}*|νομ\p{L}*|αρθρ\p{L}*|""" +
+        """διαταξ\p{L}*|πηγ\p{L}*|θεσμ\p{L}*|κανον\p{L}*|υποβ\p{L}*|εξαιρεσ\p{L}*|""" +
+        """need\p{L}*|should|must|required?|requirements?|valid\p{L}*|rules?|laws?|regulation\p{L}*|""" +
+        """statute\p{L}*|articles?|sources?|exceptions?|submit\p{L}*|αρκ\p{L}*)\b"""
+)
+
+private val pastDocumentQuestion = Regex(
+    """^(?:(?:σου |σασ )?(?:ειπα|ανεφερα|εγραψα) (?:αν |οτι )?|αρα |τελικα )?""" +
+        """(?:(?:τι |ποια |ποιο )?(?:(?:τα |το )?(?:εγγραφ[αο] |χαρτια |δικαιολογητικα |αντιγραφ[αο] ))?""" +
+        """(?:τουσ |μου )?(?:τα |το )?(?:εστειλα|στειλαμε|εστειλαν|ελαβε|ελαβαν|ελαβα|πηρα|πηραν|παρελαβαν|παρελαβα|παραλαβαμε)""" +
+        """(?: (?:(?:τα |το )?(?:εγγραφ[αο]|χαρτια|δικαιολογητικα|αντιγραφ[αο])(?: μου| μασ)?|τελικα))?""" +
+        """|(?:(?:did|have) i (?:say |tell you |mention )(?:if |whether |that )?)?""" +
+        """(?:(?:what|which) (?:documents? |papers? )?)?(?:(?:did|have) )?(?:they|i|we) """ +
+        """(?:send|sent|receive|received|get|got|keep|kept|return(?:ed)?)""" +
+        """(?: (?:it|them|anything|(?:the |my |our )?(?:documents?|papers?|paperwork|copies)))?)$"""
+)
+
+private fun recallsPaperwork(text: String): Boolean {
+    val spoken = Greeklish.reading(text) ?: text
+    val question = spoken.trim().trimEnd('?', ';', ';')
+    if (question.any { it in "?;;" } || documentRequirement.containsMatchIn(GreekTextNormalizer.normalize(question)))
+        return false
+    val part = question.substringAfterLast('.').substringAfterLast('!').substringAfterLast('\n')
+    return pastDocumentQuestion.matches(GreekTextNormalizer.normalize(part))
+}
+
 // Route requests for an authority, a legal conclusion or timing to the cited guide.
 // A weak language model is never asked to decide whether someone qualifies.
 internal fun needsGuide(text: String, request: Request): Boolean {
     if (request in setOf(Request.Next, Request.Source, Request.Limits, Request.Deadline, Request.Urgent)) return true
     val tokens = GreekTextNormalizer.normalize(text).split(' ')
-    if (request == Request.Evidence) {
+    if (request == Request.Evidence && !recallsPaperwork(text)) {
         // "I sent the documents" is useful context. A request for a checklist
         // must come from the guide, even if a conversational model is installed.
         val ask = setOf("τι", "ποια", "ποιο", "ποιασ", "ποιαν", "χρειαζομαι", "απαιτουνται",
@@ -192,7 +222,7 @@ internal data class Turn(
 // Corrections replace a typed exchange. They never undo a confirmed guide answer.
 private data class Submitted(
     val prompt: Turn, val proposals: List<Sector>, val topic: String, val intent: Request, val urgent: Boolean,
-    val position: StepPosition?, val suggested: SuggestedAnswer?
+    val position: StepPosition?, val suggested: SuggestedAnswer?, val intake: Intake
 )
 
 internal class ConversationState {
@@ -213,8 +243,16 @@ internal class ConversationState {
         val prior = suggested
         draft = ""
         add(message, true, guideContext = guideContext)
-        submitted = Submitted(turns.last(), proposals, topicText, request, urgent, position, prior)
+        submitted = Submitted(turns.last(), proposals, topicText, request, urgent, position, prior, intake)
         suggested = answer
+        if (startsNewCase(message)) {
+            intake = Intake()
+            proposals = emptyList()
+            topicText = message
+            request = Request.Topic
+            position = null
+            suggested = null
+        }
     }
 
     fun showChoices() {
@@ -244,6 +282,7 @@ internal class ConversationState {
         urgent = saved.urgent
         position = saved.position
         suggested = saved.suggested
+        intake = saved.intake
         return true
     }
 
@@ -421,18 +460,20 @@ internal fun ConversationPage(
         if (raw.isBlank() || job != null || !foreground) return
         val message = raw.trim()
         focus.clearFocus()
+        val fresh = startsNewCase(message)
+        val priorTurns = if (fresh) emptyList() else activeCaseTurns(chat.turns)
         val selected = pack
         val withModel = runtime != null && selected != null && useModel
         val intent = requestFor(message)
         val lookup = if (intent == Request.Urgent) null else citations.lookup(message)
         val action = intent != Request.Urgent && asksToAct(message)
-        val move = if (ready && choice != null && !action && lookup == null &&
+        val move = if (!fresh && ready && choice != null && !action && lookup == null &&
             (intent == Request.Next || intent == Request.Topic)) stepCommand(message) else null
         val guideVisible = chat.turns.lastOrNull()?.let {
             it.lookup != null || (!guideExpanded && (it.standalone ||
                 (it.generatedBy != null && (question != null || choice != null && chat.request == Request.Topic))))
         } != true
-        if (ready && guideVisible && intent != Request.Urgent && lookup == null && !action) {
+        if (!fresh && ready && guideVisible && intent != Request.Urgent && lookup == null && !action) {
             val answer = activeField?.suggestAnswer(message, facts)
             if (answer != null) {
                 chat.submit(message, answer = answer)
@@ -447,9 +488,9 @@ internal fun ConversationPage(
             return
         }
         val viaGuide = !action && withModel && intent != Request.Urgent && lookup == null && needsGuide(message, intent)
-        val replyLocale = if (intent == Request.Urgent) language else replyLanguage(chat.turns + Turn(message, mine = true), language)
+        val replyLocale = if (intent == Request.Urgent) language else replyLanguage(priorTurns + Turn(message, mine = true), language)
         val count = if (!action && lookup == null && intent == Request.Topic && !needsGuide(message, intent))
-            OrderCounts.respond(chat.turns, message, replyLocale) else null
+            OrderCounts.respond(priorTurns, message, replyLocale) else null
         if (!action && count == null && guideVisible && intent != Request.Urgent && (!withModel || page != null)) {
             saveReply()
         }
@@ -461,7 +502,7 @@ internal fun ConversationPage(
             chat.position = null
             return
         }
-        if (page != null) chat.position = page.copy(boundary = null)
+        if (!fresh && page != null) chat.position = page.copy(boundary = null)
         if (action) {
             chat.add(actionLimit(replyLocale), lookup = lookup, standalone = true)
             return
@@ -477,7 +518,7 @@ internal fun ConversationPage(
         val found = suggestions(message, retriever, catalog, engine, labels, language)
         if (found.isNotEmpty() && found.first() != sector) chat.position = null
         if (runtime != null && selected != null && useModel) {
-            val sameTopic = sector != null && (found.isEmpty() || found.first() == sector)
+            val sameTopic = !fresh && sector != null && (found.isEmpty() || found.first() == sector)
             if (found.isNotEmpty()) {
                 chat.proposals = if (sameTopic) emptyList() else found
                 chat.topicText = message
@@ -518,7 +559,7 @@ internal fun ConversationPage(
         }
         val normalized = GreekTextNormalizer.normalize(message)
         val exact = labels.keys.firstOrNull { GreekTextNormalizer.normalize(labels.getValue(it)) == normalized }
-        if (sector != null && intent != Request.Topic && exact == null &&
+        if (!fresh && sector != null && intent != Request.Topic && exact == null &&
             (found.isEmpty() || found.first() == sector)) {
             chat.request = intent
             chat.proposals = emptyList()

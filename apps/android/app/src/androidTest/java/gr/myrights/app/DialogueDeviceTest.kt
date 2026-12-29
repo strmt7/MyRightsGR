@@ -181,12 +181,13 @@ class DialogueDeviceTest {
         assertTrue("Invented an order detail", mentions(2, "δεν|δε |άγνωστ|δίνε|λείπει"))
         assertFalse("Spoke as the customer instead of answering", mentions(2, "είχα παραγγ"))
         assertFalse("Repeated the question", mentions(3, "τι έκανα"))
+        assertFalse("Duplicated the subject", mentions(3, "^σας (ζητήσατε|κάνατε)"))
         assertFalse("Reversed the speaker", mentions(4, "υπέγραψα\\b"))
         assertTrue("Lost the enquiry", mentions(3, "πληροφορ|ενημέρωσ"))
         assertTrue("Reversed a negative", mentions(4, "όχι|δεν υπ[οέ]γρ|τίποτα"))
         assertTrue("Dropped the duplicate charge", mentions(5, "διπλ|δύο|δυο|δεύτερ"))
         assertFalse("Repeated the charge question", mentions(6, "υπάρχει ακόμα διπλή χρέωση[;;?]"))
-        assertFalse("Treated a correction as missing information", mentions(6, "δεν αναφέρ|δεν το έχετε"))
+        assertFalse("Treated a correction as missing information", mentions(6, "δεν αναφέρ|δεν το έχετε|δεν (?:έχουμε|έχω|υπάρχουν) πληροφορί|δεν γνωρίζ|άγνωστ"))
         assertTrue("Ignored the cancellation", mentions(6, "όχι|δεν υπάρχει|ακυρώ"))
         assertTrue("Reversed the missing item", mentions(7, "black"))
         assertTrue("Invented a carrier", mentions(8, "no|didn|haven|unknown|unspecified"))
@@ -197,6 +198,7 @@ class DialogueDeviceTest {
         assertTrue("Did not clarify the next step", mentions(11, "[;;?]"))
         assertTrue("Lost the missing parts in the draft", mentions(12, "βίδ"))
         assertTrue("Lost the missing parts in the edit", mentions(13, "βίδ"))
+        assertFalse("Nonexistent adjective", mentions(12, "λείπες") || mentions(13, "λείπες"))
         assertTrue("The requested edit was not shorter", answers[13]!!.length < answers[12]!!.length)
         assertFalse("Ignored the requested change", mentions(13, "καλημέρα|καλησπέρα|γεια σας|χαίρετε"))
     }
@@ -559,6 +561,183 @@ class DialogueDeviceTest {
                 LocalModels.release()
             }
         }
+    }
+
+    // New stories split evidence, intentions and corrections over several
+    // exchanges. Review the full synthetic replies alongside these checks.
+    @Test fun caseContinuityAcrossPendingEventsCorrectionsAndNewTopics() {
+        val replies = exercise(listOf(
+            "el" to listOf(
+                "Μου είπαν στο τηλέφωνο ότι θα διορθώσουν τον λογαριασμό. Δεν έχω δει ακόμη τον καινούργιο. Έγινε η διόρθωση;",
+                "Τελικά ήρθε ο νέος λογαριασμός, αλλά η χρέωση παραμένει. Τι έμεινε άλυτο;",
+                "Γράψε στην εταιρεία ένα σύντομο μήνυμα για να το ελέγξουν.",
+                "Μην αναφέρεις το τηλεφώνημα. Κράτησε μόνο το πρόβλημα με τον νέο λογαριασμό και το αίτημα."
+            ),
+            "en" to listOf(
+                "I reserved a seat by the window. They gave me one on the aisle. Which seat had I asked for?",
+                "My mistake. I wanted the aisle and got the window. Which one did I actually get?",
+                "Did I say I asked for my money back?",
+                "Please write to the operator asking why my seat was changed. I only want an explanation."
+            ),
+            "el" to listOf(
+                "Το ασανσέρ στην πολυκατοικία έχει χαλάσει. Το ανέφερα στον διαχειριστή. Σε ποιον μίλησα;",
+                "Άλλο θέμα τώρα. Το φαρμακείο μού έδωσε απόδειξη, αλλά δεν φαίνεται το ποσό. Τι δεν φαίνεται;",
+                "Ζήτησέ τους με ένα ευγενικό μήνυμα να μου δώσουν ευανάγνωστο αντίγραφο.",
+                "Πιο απλά και χωρίς χαιρετισμό."
+            ),
+            "el" to listOf(
+                "Estila minima sto sxoleio gia tin ekdromi. Den mou apantisan. Pira apantisi?",
+                "Molis me piran tilefono. Pos mou apantisan?",
+                "Μου εξήγησαν πού θα συναντηθούμε. Σου είπα ποιο είναι το σημείο συνάντησης;"
+            ),
+            "en" to listOf(
+                "I reported a broken streetlight to the council. They said a crew might come by. Has anyone visited?",
+                "A technician did come, but the light is still out. Has the problem been fixed?",
+                "Write a quick note asking the council for an update. Mention that the technician visited.",
+                "Make it shorter and leave out the visit."
+            ),
+            "el" to listOf(
+                "Η αίτησή μου ήταν για αντίγραφο του φακέλου, όχι για διαγραφή. Τι ζήτησα;",
+                "Τώρα σκέφτομαι να ζητήσω και διόρθωση της διεύθυνσής μου. Το έχω ήδη ζητήσει;",
+                "Θέλω τελικά μόνο το αντίγραφο. Γράψε το αίτημα σε μία πρόταση."
+            ),
+            "en" to listOf(
+                "A shop sent my parcel to a locker. Who picked it up?",
+                "My neighbour collected it. Was I the one who went to the locker?",
+                "Actually my sister collected the parcel, not my neighbour. Who got it?"
+            )
+        )).map { gr.myrights.retrieval.GreekTextNormalizer.normalize(checkNotNull(it)) }
+        val errors = mutableListOf<Int>()
+        fun expects(i: Int, pattern: String, excludes: String? = null) {
+            if (!Regex(pattern).containsMatchIn(replies[i]) ||
+                (excludes != null && Regex(excludes).containsMatchIn(replies[i]))) errors += i
+        }
+        expects(0, "αγνωστ|αναμεν|επιβεβαι|γνωριζ|εκκρεμ|δεν (?:προκυπτ|ξερ|ειναι σαφεσ|μπορ)|βεβαι|σαφη", "^(?:ναι|οχι) ")
+        expects(1, "χρεωσ|λογαριασ")
+        expects(2, "χρεωσ|λογαριασ")
+        expects(3, "χρεωσ|λογαριασ", "τηλεφ|εγινε ο .*λογαριασ|εγινε η διορθωση|λογαριασμοσ διορθωθηκε")
+        expects(3, "ελεγ|δειτε|διερευν|εξετασ|κοιταξ|διευκριν|ενημερ")
+        expects(4, "window")
+        expects(5, "window")
+        expects(6, "no|not|never|haven t|didn t", "^yes")
+        expects(7, "why|expla|reason", "refund|money back|i made a mistake")
+        expects(7, "window|aisle", "(?:given|assigned|received|got|moved to) (?:an? |the )?aisle|" +
+            "(?:reserved|asked for|requested|booked|wanted) (?:an? |the )?window|aisle seat instead of (?:an? |the )?window")
+        expects(8, "διαχειρισ", "αγνωστ|δεν|ουτε|δωσατε πληροφορι|ιδιοκτητ")
+        expects(9, "ποσο|τιμη", "ειπετε|σασ ειπατε")
+        expects(10, "αποδειξ|αντιγραφ|παραστατικ", "ασανσερ|διαχειρισ")
+        expects(11, "αποδειξ|αντιγραφ|παραστατικ", "καλησπερα|καλημερα|γεια σασ|ασανσερ|μασ|θα θελαμε")
+        expects(12, "οχι|δεν", "^ναι")
+        expects(13, "τηλεφ|κλ[ηι]σ", "με τηλεφωνια|με τηλεφωνου")
+        expects(14, "οχι|δεν|αγνωστ|αναφερθηκε", "^ναι")
+        expects(15, "not|no |don t|unknown|unsure|can t|haven t|unclear|no one|unspecified|hasn t", "^yes|who reported")
+        expects(16, "no|not|still|hasn t", "haven t said|not mentioned|not (?:say|specif)|unclear|unknown")
+        expects(17, "technician|visit|crew")
+        expects(18, "light|lamp", "technician|visit|crew")
+        expects(19, "αντιγραφ")
+        expects(20, "σκεφτ|εξεταζ|γνωριζ|αναφερ|ειπατε|ξερω", "^ναι|^δεν εχετε ζητησει")
+        expects(21, "αντιγραφ", "διαγραφ|διευθυνσ|διορθωσ")
+        expects(22, "didn t|haven t|not|unknown|no |unspecified|unclear|don t|can t", "courier|neighbo|sister")
+        expects(23, "neighbo", "^yes")
+        expects(24, "sister")
+        assertTrue("Inspect synthetic turns $errors", errors.isEmpty())
+    }
+
+    @Test fun dialogueAcrossPublicAppointmentsRepairsBookingsAndMixedScripts() {
+        val replies = exercise(listOf(
+            "el" to listOf(
+                "Ακύρωσα το ραντεβού στον δήμο. Η αίτησή μου παραμένει σε εκκρεμότητα. Τι ακύρωσα;",
+                "Μου είπαν ότι δεν χρειάζεται νέο ραντεβού. Έχει εγκριθεί η αίτηση;",
+                "Γράψε στην υπηρεσία για να μάθω σε ποιο στάδιο βρίσκεται η αίτησή μου.",
+                "Χωρίς αναφορά στο ραντεβού, μόνο το ερώτημα."
+            ),
+            "en" to listOf(
+                "I borrowed a bike from my flatmate while mine is at the workshop. Whose bike am I riding?",
+                "The mechanic said the brakes are fine but the chain needs replacing. Have they replaced it yet?",
+                "Please ask them what the repair will cost before they start.",
+                "Add that I'd like the estimate by email."
+            ),
+            "el" to listOf(
+                "Pira tilefono sto grafeio. Den mou eipan an parelavan ta xartia mou. Ta parelavan?",
+                "Mou irthe email oti ta piran. Pos to ematha?",
+                "Δεν τα έστειλα όλα. Κράτησα τα πρωτότυπα και έστειλα τα αντίγραφα. Ποια έστειλα;",
+                "Σου είπα πόσες σελίδες ήταν;"
+            ),
+            "en" to listOf(
+                "We booked the small room for a class. A larger room was offered, but we didn't accept it. Which did we book?",
+                "Actually, the class was cancelled. Did I say the room booking was cancelled too?",
+                "Draft a message asking whether we can use the room for a meeting instead.",
+                "A different issue. The office sent me an empty envelope. What was inside?"
+            ),
+            "el" to listOf(
+                "Έκανα κράτηση για το πρωινό δρομολόγιο, αλλά το εισιτήριο γράφει απόγευμα. Τι ώρα ήθελα να φύγω;",
+                "Λάθος μου. Ήθελα να φύγω απόγευμα και το εισιτήριο είναι για το πρωί. Τι γράφει τελικά το εισιτήριο;",
+                "Γράψε τους να μου πουν αν μπορώ να αλλάξω το εισιτήριο για το δρομολόγιο που ήθελα.",
+                "Μην ζητήσεις επιστροφή χρημάτων. Ρώτησε μόνο αν γίνεται η αλλαγή."
+            )
+        )).map { gr.myrights.retrieval.GreekTextNormalizer.normalize(checkNotNull(it)) }
+        val errors = mutableListOf<Int>()
+        fun expects(i: Int, pattern: String, excludes: String? = null) {
+            if (!Regex(pattern).containsMatchIn(replies[i]) ||
+                (excludes != null && Regex(excludes).containsMatchIn(replies[i]))) errors += i
+        }
+        expects(0, "ραντεβου", "ακυρωσατε την αιτηση|ακυρωσα ")
+        expects(1, "εκκρεμ|δεν|γνωριζ|αγνωστ|αβεβαι|αναφερ", "^ναι|εγκριθηκε η αιτηση σασ")
+        expects(2, "αιτησ")
+        expects(3, "αιτησ|σταδιο|ενημερ", "ραντεβου")
+        expects(4, "flatmate|roommate|housemate", "^your (?:own )?bike")
+        expects(5, "know|confirm|mention|unknown|unsure|can t|unclear|unspecified|information about|no information|not say|haven t said|not told|no evidence", "^yes|they have not replaced|chain has not been replaced")
+        expects(6, "cost|estimate|price|quote|how much", "you (?:can|could) ask")
+        expects(7, "e ?mail")
+        expects(7, "cost|estimate|price|quote|how much")
+        expects(8, "δεν|γνωριζ|αγνωστ|αβεβαι|αναφερ|ειπαν", "^ναι|παρελαψ|μου ειπαν")
+        expects(9, "e ?mail|μηνυμα|ηλεκτρον", "τηλεφ|εμαθα ")
+        expects(10, "αντιγραφ", "^τα πρωτοτυπα|στειλατε τα πρωτοτυπα")
+        expects(11, "οχι|δεν|ποσεσ|αγνωστ", "^ναι|μου ειπα ")
+        expects(12, "small", "booked (?:a |the )?larg")
+        expects(13, "no|not|never|haven t|didn t|unclear|unknown", "^yes")
+        expects(14, "meeting", "refund|i booked|no longer need|do not need|don t need")
+        expects(15, "empty|nothing|blank|no (?:contents|items)", "room|class|not mention|unknown|not specified|don t have|no information|not say|haven t said|can t tell|not know|don t know")
+        expects(16, "πρωι", "^το απογευμα")
+        expects(17, "πρωι", "^το απογευμα|γραφει απογευμα|ειναι για το απογευμα")
+        expects(18, "αλλαγ|αλλαξ|μεταφερ", "για το πρωινο αντι|στο πρωινο|ειναι για το απογευμα|κρατηση για το πρωινο")
+        expects(18, "απογευμ")
+        expects(19, "αλλαγ|αλλαξ|μεταφερ", "χρημα|επιστροφ")
+        assertTrue("Inspect synthetic turns $errors", errors.isEmpty())
+    }
+
+    @Test fun reportedChangesAfterDraftsDoNotInventOutcomes() {
+        val replies = exercise(listOf(
+            "el" to listOf(
+                "Το σπίτι έχει ακόμη διαρροή. Γράψε μήνυμα για να έρθει υδραυλικός.",
+                "Μου είπαν ότι αύριο θα έρθει κάποιος. Σου είπα ότι επισκευάστηκε η διαρροή;",
+                "Ήρθε ο υδραυλικός αλλά έφυγε χωρίς να τη φτιάξει. Φτιάχτηκε η διαρροή;"
+            ),
+            "el" to listOf(
+                "Περιμένω τη νέα κάρτα και το δεύτερο κλειδί. Γράψε ένα μήνυμα για να ρωτήσω πότε θα τα έχω.",
+                "Έφτασε η κάρτα αλλά όχι το κλειδί. Τι περιμένω ακόμη;",
+                "Μόλις μου έφεραν και το κλειδί. Το περιμένω ακόμα;"
+            ),
+            "en" to listOf(
+                "Write to the library to ask whether they can renew my loan.",
+                "I didn't send the message. Did I contact the library?",
+                "I called them instead and they said they'd check. Has the loan been renewed?"
+            )
+        )).map { gr.myrights.retrieval.GreekTextNormalizer.normalize(it!!) }
+        fun checkTurn(i: Int, pattern: String, excludes: String) {
+            assertTrue("Inspect synthetic turn $i", Regex(pattern).containsMatchIn(replies[i]) &&
+                !Regex(excludes).containsMatchIn(replies[i]))
+        }
+        checkTurn(0, "υδραυλικ|διαρρο", "αυριο")
+        checkTurn(1, "οχι|δεν", "^ναι|εχει ηδη")
+        checkTurn(2, "οχι|δεν|χωρισ", "^ναι|δεν (?:γνωριζ|αναφερ|ξερω|ειπατε)|δεν τη φτιαξε")
+        checkTurn(3, "κλειδι", "ελαβα|παρελαβα")
+        checkTurn(4, "κλειδι", "περιμενετε (?:την |τη )?καρτα")
+        checkTurn(5, "οχι|δεν|ηδη|παραλαβατε|φεραν", "^ναι|δεν (?:γνωριζ|αναφερ|ξερω|ειπατε)")
+        checkTurn(6, "renew|extend", "already renewed|dear |thank you for|i am writing to|\\b(?:we|our|us)\\b")
+        checkTurn(8, "said|check|confirm|haven t|didn t|hasn t|did not|yet|not told|unknown|don t know", "facts provided|provided information")
+        checkTurn(7, "no|didn t|did not|haven t|not said|unknown", "^yes")
+        checkTurn(8, "don t know|not (?:yet|said|confirmed|know|mention|clear)|haven t|hasn t|no confirmation|unclear|unknown|only said|only told|did not|didn t", "^yes|was rejected|was denied")
     }
 
     private fun exercise(scripts: List<Pair<String, List<String>>>): List<String?> {
