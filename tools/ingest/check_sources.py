@@ -17,7 +17,7 @@ EU_ROOT = "https://publications.europa.eu/resource/cellar/"
 GREEK_PUBLICATION = re.compile(
     r"https://api\.et\.gr/api(LAW/1|FEK/[12])/([0-9]{4})/([1-9][0-9]*)/pdf(?:#page=([1-9][0-9]{0,5}))?"
 )
-EU_ORIGINAL = re.compile(
+EU_DOCUMENT = re.compile(
     re.escape(EU_ROOT) + r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\.[0-9]+\.[0-9]+/"
     r"DOC_([1-9][0-9]{0,3})(?:#page=([1-9][0-9]{0,5}))?"
 )
@@ -25,15 +25,23 @@ EU_ORIGINAL = re.compile(
 
 def eu_document(record: dict) -> re.Match | None:
     code = record.get("celex")
-    if not isinstance(code, str) or not re.fullmatch(r"3[0-9]{4}[RLH][0-9]{4}", code):
+    if not isinstance(code, str) or not re.fullmatch(
+        r"3[0-9]{4}[RLH][0-9]{4}|0[0-9]{4}[RLH][0-9]{4}-[0-9]{8}", code
+    ):
         return None
-    return EU_ORIGINAL.fullmatch(record["url"])
+    if code.startswith("0"):
+        try:
+            if date.fromisoformat(code[11:]).year < int(code[1:5]):
+                return None
+        except ValueError:
+            return None
+    return EU_DOCUMENT.fullmatch(record["url"])
 
 
 def matching_titles(record: dict) -> bool:
     """Compare both displayed references to an already validated CELEX code."""
     code = record["celex"]
-    year, kind, number = code[1:5], code[5], str(int(code[6:]))
+    year, kind, number = code[1:5], code[5], str(int(code[6:10]))
     numbers = {f"{year}/{number}", f"{number}/{year}"}
     if int(year) < 2000:
         numbers.add(f"{year[2:]}/{number}")
@@ -41,6 +49,11 @@ def matching_titles(record: dict) -> bool:
              "H": ("Σύσταση", "Recommendation")}
     for locale, name in zip(("el", "en"), names[kind], strict=True):
         title = record.get(f"title_{locale}") or ""
+        if code.startswith("0"):
+            day = date.fromisoformat(code[11:]).strftime("%d.%m.%Y")
+            kind_label = "ενοποιημένο" if locale == "el" else "consolidated"
+            if day not in title or kind_label not in title.casefold():
+                return False
         found = re.search(r"(?<!\d)[0-9]+/[0-9]+(?!\d)", title)
         if not found or found[0] not in numbers or name.casefold() not in title.casefold():
             return False
@@ -82,14 +95,17 @@ def check_archive(root: Path, sources: list[dict]) -> list[str]:
             if office:
                 # Different parts of one act can have different URLs and hashes.
                 # A CELEX match alone does not identify a PDF, page or language.
+                code = record["celex"]
+                edition = date.fromisoformat(code[11:]).isoformat() if code.startswith("0") else None
+                basis = "eu-consolidation" if edition else "official-journal"
                 row = db.execute("""
-                    SELECT 1 FROM eu_files e JOIN timeline t ON t.url=e.url
+                    SELECT e.publication FROM eu_files e JOIN timeline t ON t.url=e.url
                     JOIN pages p ON p.sha=t.sha JOIN documents d ON d.sha=t.sha
                     WHERE e.celex=? AND e.url=? AND e.publication=t.source_date
-                    AND t.basis='official-journal' AND t.status='in-range' AND t.sha=?
+                    AND t.basis=? AND t.status='in-range' AND t.sha=?
                     AND p.page=? AND p.page<=d.pages LIMIT 1
-                """, (record["celex"], url.partition("#")[0], digest, int(office[2] or 1))).fetchone()
-                if row is None:
+                """, (code, url.partition("#")[0], basis, digest, int(office[2] or 1))).fetchone()
+                if row is None or (edition and edition != row[0]):
                     problems.append(f"{record['id']}: no matching EU publication, date and page")
                 else:
                     anchors += 1

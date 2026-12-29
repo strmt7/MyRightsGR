@@ -14,6 +14,6 @@ Start with the latest stable Android image. For this revision that is Android 17
 
 ## Evidence boundaries
 
-The catalog builder checks 163 source records, 42 authority records, 72 procedures, 27 edges and 50 templates. The deterministic benchmark uses 348 synthetic cases. The benchmark cannot establish the correctness of a legal interpretation or the fluency of generated replies. A clickable source action does not establish that the external service is available.
+The catalog builder checks 171 source records, 42 authority records, 72 procedures, 27 edges and 50 templates. The deterministic benchmark uses 348 synthetic cases. The benchmark cannot establish the correctness of a legal interpretation or the fluency of generated replies. A clickable source action does not establish that the external service is available.
 
 The production check must remain blocked until the publisher, signing and qualified review requirements are met. Follow [the privacy review](PRIVACY_AND_STORE_REVIEW.md) before testing a configured reporting build. Use [the release checklist](RELEASE_CHECKLIST.md) for the actual distribution artifact.

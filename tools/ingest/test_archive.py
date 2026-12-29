@@ -98,6 +98,35 @@ class ArchiveTest(unittest.TestCase):
             db.commit()
         self.assertTrue(check_archive(self.root, [fixture]))
 
+    def test_consolidation_date_and_status_cannot_be_borrowed_from_a_journal(self):
+        base = "https://publications.europa.eu/resource/cellar/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee.0001.01/DOC_2"
+        edition = dict(self.record, celex="02020R0999-20210131", url=base + "#page=2")
+        with closing(sqlite3.connect(self.db)) as db:
+            db.executescript("""
+                CREATE TABLE eu_files(celex,publication,url);
+                ALTER TABLE timeline ADD COLUMN source_date;
+                ALTER TABLE timeline ADD COLUMN basis;
+            """)
+            db.execute("INSERT INTO eu_files VALUES(?,'2021-01-31',?)", (edition["celex"], base))
+            db.execute("UPDATE timeline SET url=?,source_date='2021-01-31',basis='official-journal'", (base,))
+            db.commit()
+            self.assertTrue(check_archive(self.root, [edition]))
+            db.execute("UPDATE timeline SET basis='eu-consolidation'")
+            db.commit()
+            self.assertFalse(check_archive(self.root, [edition]))
+            for invalid in ("02020R0999-20210130", "02020R0999-20210229", "32020R0999", "02020R0999"):
+                db.execute("UPDATE eu_files SET celex=?", (invalid,))
+                db.commit()
+                self.assertTrue(check_archive(self.root, [dict(edition, celex=invalid)]))
+
+    def test_consolidation_titles_distinguish_the_version_in_both_languages(self):
+        entry = {"celex": "02011L0083-20260927",
+                 "title_el": "Οδηγία 2011/83 · Ενοποιημένο κείμενο 27.09.2026",
+                 "title_en": "Directive 2011/83 · Consolidated text 27.09.2026"}
+        self.assertTrue(matching_titles(entry))
+        self.assertFalse(matching_titles(dict(entry, title_el="Οδηγία 2011/83 · 27.09.2026")))
+        self.assertFalse(matching_titles(dict(entry, celex="02011L0083-20220528")))
+
     def test_celex_has_to_match_both_displayed_acts(self):
         entry = {"celex": "31993L0013", "title_el": "Οδηγία 93/13", "title_en": "Directive 93/13"}
         self.assertTrue(matching_titles(entry))

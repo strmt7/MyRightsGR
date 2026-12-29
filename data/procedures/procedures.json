@@ -232,8 +232,8 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_withdrawal_14d",
-    "source_ids": ["src_law_2251_1994", "src_eu_2011_83", "src_law_5317_2026", "src_law_4933_2022", "src_withdrawal_exceptions", "src_goods_return", "src_synigoros_katanaloti", "src_ombudsman_competence", "src_ecc_scope", "src_ecc_el"],
-    "version": "1.2.0",
+    "source_ids": ["src_law_2251_1994", "src_eu_2011_83", "src_law_5317_2026", "src_law_4933_2022", "src_withdrawal_exceptions", "src_goods_return", "src_synigoros_katanaloti", "src_ombudsman_competence", "src_ecc_scope", "src_ecc_el", "src_rights_2011", "src_rights_changes", "src_rights_online"],
+    "version": "1.2.1",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
@@ -248,7 +248,9 @@
           "text_en": "For a distance or off-premises purchase, note when you received the goods or entered into the service contract. If items in one order arrived separately, use the date the last item arrived.",
           "source_ids": [
             "src_law_4933_2022",
-            "src_eu_2011_83"
+            "src_eu_2011_83",
+            "src_rights_2011",
+            "src_rights_changes"
           ],
           "link_id": "src_law_4933_2022"
         },
@@ -257,7 +259,10 @@
           "text_en": "Check the exceptions first. If you have the right to withdraw, you usually have 14 calendar days to tell the seller. You have 30 days for an unsolicited home visit or a sales excursion organised by the seller.",
           "source_ids": [
             "src_withdrawal_exceptions",
-            "src_law_4933_2022"
+            "src_law_4933_2022",
+            "src_rights_2011",
+            "src_rights_changes",
+            "src_eu_2011_83"
           ],
           "link_id": "src_withdrawal_exceptions"
         },
@@ -266,7 +271,8 @@
           "text_en": "Tell the seller clearly that you’re withdrawing and identify the order. If you bought on a website or app, look for the withdrawal option, enter the details and confirm. Save the acknowledgement with the date and time.",
           "source_ids": [
             "src_law_5317_2026",
-            "src_eu_2011_83"
+            "src_eu_2011_83",
+            "src_rights_online"
           ],
           "link_id": "src_law_5317_2026"
         },
@@ -275,7 +281,8 @@
           "text_en": "Unless the seller offered to collect the goods, send them back promptly, within 14 calendar days of telling the seller you’re withdrawing. Keep proof of posting and check who pays for the return.",
           "source_ids": [
             "src_goods_return",
-            "src_eu_2011_83"
+            "src_eu_2011_83",
+            "src_rights_2011"
           ],
           "link_id": "src_goods_return"
         },
@@ -284,7 +291,8 @@
           "text_en": "The seller must refund you without undue delay, normally within 14 days of your notice. Check whether the refund includes the standard delivery charge.",
           "source_ids": [
             "src_eu_2011_83",
-            "src_law_4933_2022"
+            "src_law_4933_2022",
+            "src_rights_2011"
           ]
         },
         {
@@ -292,7 +300,8 @@
           "text_en": "Check the refund. Unless the seller offered to collect the goods, they can wait until they receive them or you provide proof of posting, whichever comes first. Ask for a written explanation of any shortfall.",
           "source_ids": [
             "src_eu_2011_83",
-            "src_law_4933_2022"
+            "src_law_4933_2022",
+            "src_rights_2011"
           ],
           "link_id": "src_eu_2011_83"
         },
@@ -4192,24 +4201,108 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "information_only",
-      "official_url": "https://eur-lex.europa.eu/EL/legal-content/glossary/geoblocking.html",
+      "official_url": "https://digital-strategy.ec.europa.eu/el/policies/geoblocking",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-26"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_geo_redirect",
-    "source_ids": ["src_geo", "src_ecc_scope", "src_eu_geo"],
-    "version": "1.1.0",
+    "source_ids": ["src_geo", "src_ecc_scope", "src_eu_geo", "src_geo_rules", "src_first_contact_eu", "src_market_report_options", "src_market_monitoring", "src_geo_enforcement", "src_ecc_question", "src_ecc_contact", "src_ecc_authorisation", "src_ecc_el", "src_ecc_filing"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "next_step_el": "Κρατήστε στιγμιότυπα των διαθέσιμων επιλογών πριν και μετά την αλλαγή χώρας, χωρίς στοιχεία πληρωμής. Για αγορά από άλλη χώρα δείτε αν μπορεί να βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή.",
-    "next_step_en": "Save screenshots of the options before and after changing country, leaving out payment details. For a cross-border purchase, check whether the European Consumer Centre can help.",
-    "reading_source_id": "src_geo"
+    "next_step_el": "Βρείτε την έδρα του πωλητή στους όρους του καταστήματος. Αν η αγορά δεν ολοκληρώθηκε, μπορείτε να ζητήσετε πληροφορίες ακόμη κι αν δεν έχετε απόδειξη.",
+    "next_step_en": "Check the shop’s terms to see where the seller is based. If you couldn’t complete the purchase, you can still ask for information without a receipt.",
+    "reading_source_id": "src_geo",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Δείτε αν η αγορά αφορά περισσότερες από μία χώρες. Ο κανονισμός δεν καλύπτει περιπτώσεις που αφορούν αποκλειστικά μία χώρα. Εξαιρούνται επίσης ορισμένες υπηρεσίες, όπως οι οπτικοακουστικές.",
+          "text_en": "Check whether more than one country is involved. The regulation excludes purely domestic situations and certain services, such as audiovisual services.",
+          "source_ids": [
+            "src_geo",
+            "src_eu_geo",
+            "src_geo_rules"
+          ],
+          "link_id": "src_geo"
+        },
+        {
+          "text_el": "Ανοίξτε ξανά τη σελίδα που επιλέξατε. Σημειώστε αν μεταφερθήκατε σε έκδοση άλλης χώρας χωρίς να συμφωνήσετε ρητά. Ακόμη κι αν συμφωνήσατε, ελέγξτε αν μπορείτε να επιστρέψετε εύκολα στην αρχική έκδοση.",
+          "text_en": "Open the page you chose again. Note whether the shop sent you to another country’s version without your express consent. Even if you agreed, check whether you can easily return to the original version.",
+          "source_ids": [
+            "src_eu_geo",
+            "src_geo_rules"
+          ],
+          "link_id": "src_eu_geo"
+        },
+        {
+          "text_el": "Αν ο πωλητής επικαλείται νομική υποχρέωση, ζητήστε να εξηγήσει ποιος κανόνας επιβάλλει τον περιορισμό. Η εξήγηση πρέπει να είναι σαφής και στη γλώσσα της σελίδας που προσπαθήσατε να ανοίξετε.",
+          "text_en": "If the seller says the restriction is required by law, ask which rule makes it necessary. The explanation should be clear and in the language of the page you tried to open.",
+          "source_ids": [
+            "src_geo_rules",
+            "src_eu_geo"
+          ],
+          "link_id": "src_geo_rules"
+        },
+        {
+          "text_el": "Γράψτε στον πωλητή τι συνέβη, πότε και τι ζητάτε να αλλάξει. Επισυνάψτε το μήνυμα που είδατε, αφού κρύψετε προσωπικά στοιχεία. Κρατήστε αντίγραφο και την απάντηση.",
+          "text_en": "Write to the seller. Explain what happened, when and what you want them to change. Attach the message you saw after hiding any personal details. Keep a copy and the reply.",
+          "source_ids": [
+            "src_first_contact_eu"
+          ],
+          "link_id": "src_first_contact_eu"
+        },
+        {
+          "text_el": "Αν ο πωλητής έχει έδρα στην Ελλάδα, μπορείτε να ζητήσετε έλεγχο μέσω του gov.gr. Επιλέξτε επώνυμη ή ανώνυμη καταγγελία και περιγράψτε ποια άλλη χώρα αφορά η υπόθεση. Ο έλεγχος δεν εξασφαλίζει αποζημίωση.",
+          "text_en": "If the seller is based in Greece, you can report the restriction on gov.gr. Choose whether to give your name and explain how another country is involved. An investigation does not guarantee compensation.",
+          "source_ids": [
+            "src_market_report_options",
+            "src_market_monitoring",
+            "src_geo_enforcement"
+          ],
+          "link_id": "src_market_report_options"
+        },
+        {
+          "text_el": "Μένετε στην Ελλάδα και ο πωλητής έχει έδρα σε άλλη χώρα της ΕΕ, στη Νορβηγία ή στην Ισλανδία; Αν δεν μπορέσατε να κάνετε την αγορά, ρωτήστε το Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας πώς μπορείτε να προχωρήσετε.",
+          "text_en": "Do you live in Greece and is the seller based in another EU country, Norway or Iceland? If you couldn’t make the purchase, ask the European Consumer Centre in Greece what you can do next.",
+          "source_ids": [
+            "src_ecc_question",
+            "src_ecc_contact",
+            "src_ecc_scope",
+            "src_geo_enforcement"
+          ],
+          "link_id": "src_ecc_question"
+        },
+        {
+          "text_el": "Αν έχετε ήδη σύμβαση με τον πωλητή στο εξωτερικό και το θέμα δεν λύθηκε γραπτώς, ελέγξτε αν το ΕΚΚ Ελλάδας μπορεί να μεσολαβήσει. Συγκεντρώστε το αποδεικτικό της συναλλαγής, την αλληλογραφία και την υπογεγραμμένη εξουσιοδότηση.",
+          "text_en": "If you already have a contract with the seller abroad and writing to them didn’t resolve the issue, check whether ECC Greece can mediate. Gather proof of the transaction, your correspondence and the signed authorisation.",
+          "source_ids": [
+            "src_ecc_authorisation",
+            "src_ecc_el",
+            "src_ecc_scope",
+            "src_geo_enforcement"
+          ],
+          "link_id": "src_ecc_authorisation"
+        },
+        {
+          "text_el": "Αν η υπόθεση πληροί τις προϋποθέσεις του ΕΚΚ Ελλάδας, συμπληρώστε την αναφορά με τα στοιχεία σας και τα στοιχεία του πωλητή. Εξηγήστε ποια λύση ζητάτε, προσθέστε τα δικαιολογητικά και κρατήστε την επιβεβαίωση υποβολής.",
+          "text_en": "If your case meets ECC Greece’s requirements, enter your details and the seller’s on the complaint form. Explain what outcome you want, attach the documents and keep the submission confirmation.",
+          "source_ids": [
+            "src_ecc_filing",
+            "src_ecc_el",
+            "src_ecc_scope",
+            "src_geo_enforcement"
+          ],
+          "link_id": "src_ecc_filing"
+        }
+      ]
+    }
   },
   {
     "id": "proc_geo_payment",
@@ -4265,24 +4358,108 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "information_only",
-      "official_url": "https://eur-lex.europa.eu/EL/legal-content/glossary/geoblocking.html",
+      "official_url": "https://digital-strategy.ec.europa.eu/el/policies/geoblocking",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-26"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_geo_payment",
-    "source_ids": ["src_geo", "src_ecc_scope", "src_eu_geo"],
-    "version": "1.1.0",
+    "source_ids": ["src_geo", "src_ecc_scope", "src_eu_geo", "src_geo_rules", "src_geo_payments", "src_first_contact_eu", "src_market_report_options", "src_market_monitoring", "src_geo_enforcement", "src_ecc_question", "src_ecc_contact", "src_ecc_authorisation", "src_ecc_el", "src_ecc_filing"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "next_step_el": "Κρατήστε στιγμιότυπα των διαθέσιμων επιλογών πριν και μετά την αλλαγή χώρας, χωρίς στοιχεία πληρωμής. Για αγορά από άλλη χώρα δείτε αν μπορεί να βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή.",
-    "next_step_en": "Save screenshots of the options before and after changing country, leaving out payment details. For a cross-border purchase, check whether the European Consumer Centre can help.",
-    "reading_source_id": "src_geo"
+    "next_step_el": "Βρείτε την έδρα του πωλητή στους όρους του καταστήματος. Αν η αγορά δεν ολοκληρώθηκε, μπορείτε να ζητήσετε πληροφορίες ακόμη κι αν δεν έχετε απόδειξη.",
+    "next_step_en": "Check the shop’s terms to see where the seller is based. If you couldn’t complete the purchase, you can still ask for information without a receipt.",
+    "reading_source_id": "src_geo",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Δείτε αν η αγορά αφορά περισσότερες από μία χώρες. Ο κανονισμός δεν καλύπτει περιπτώσεις που αφορούν αποκλειστικά μία χώρα. Εξαιρούνται επίσης ορισμένες υπηρεσίες, όπως οι οπτικοακουστικές.",
+          "text_en": "Check whether more than one country is involved. The regulation excludes purely domestic situations and certain services, such as audiovisual services.",
+          "source_ids": [
+            "src_geo",
+            "src_eu_geo",
+            "src_geo_rules"
+          ],
+          "link_id": "src_geo"
+        },
+        {
+          "text_el": "Για κάρτα, συγκρίνετε το σήμα και την κατηγορία της με όσα δέχεται το κατάστημα. Για κάρτα, ηλεκτρονική μεταφορά ή άμεση χρέωση, ελέγξτε επίσης το νόμισμα και αν ολοκληρώθηκε η ταυτοποίηση που ζητήθηκε.",
+          "text_en": "For a card, check that the shop accepts the same brand and card type. For cards, electronic credit transfers and direct debits, also check the currency and whether you completed any required authentication.",
+          "source_ids": [
+            "src_geo_payments",
+            "src_eu_geo"
+          ],
+          "link_id": "src_geo_payments"
+        },
+        {
+          "text_el": "Ρωτήστε αν η απόρριψη οφείλεται στη χώρα έκδοσης της κάρτας ή στη χώρα του λογαριασμού σας στην ΕΕ. Ένα μήνυμα αποτυχίας από μόνο του δεν δείχνει την αιτία. Μη στείλετε αριθμό κάρτας ή κωδικό επιβεβαίωσης.",
+          "text_en": "Ask whether the payment failed because of the EU country where the card was issued or the account is held. An error message alone may not tell you why. Never send your card number or a verification code.",
+          "source_ids": [
+            "src_geo_rules",
+            "src_geo_payments"
+          ],
+          "link_id": "src_geo_rules"
+        },
+        {
+          "text_el": "Γράψτε στον πωλητή τι συνέβη, πότε και τι ζητάτε να αλλάξει. Επισυνάψτε το μήνυμα που είδατε, αφού κρύψετε προσωπικά στοιχεία. Κρατήστε αντίγραφο και την απάντηση.",
+          "text_en": "Write to the seller. Explain what happened, when and what you want them to change. Attach the message you saw after hiding any personal details. Keep a copy and the reply.",
+          "source_ids": [
+            "src_first_contact_eu"
+          ],
+          "link_id": "src_first_contact_eu"
+        },
+        {
+          "text_el": "Αν ο πωλητής έχει έδρα στην Ελλάδα, μπορείτε να ζητήσετε έλεγχο μέσω του gov.gr. Επιλέξτε επώνυμη ή ανώνυμη καταγγελία και περιγράψτε ποια άλλη χώρα αφορά η υπόθεση. Ο έλεγχος δεν εξασφαλίζει αποζημίωση.",
+          "text_en": "If the seller is based in Greece, you can report the restriction on gov.gr. Choose whether to give your name and explain how another country is involved. An investigation does not guarantee compensation.",
+          "source_ids": [
+            "src_market_report_options",
+            "src_market_monitoring",
+            "src_geo_enforcement"
+          ],
+          "link_id": "src_market_report_options"
+        },
+        {
+          "text_el": "Μένετε στην Ελλάδα και ο πωλητής έχει έδρα σε άλλη χώρα της ΕΕ, στη Νορβηγία ή στην Ισλανδία; Αν δεν μπορέσατε να κάνετε την αγορά, ρωτήστε το Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας πώς μπορείτε να προχωρήσετε.",
+          "text_en": "Do you live in Greece and is the seller based in another EU country, Norway or Iceland? If you couldn’t make the purchase, ask the European Consumer Centre in Greece what you can do next.",
+          "source_ids": [
+            "src_ecc_question",
+            "src_ecc_contact",
+            "src_ecc_scope",
+            "src_geo_enforcement"
+          ],
+          "link_id": "src_ecc_question"
+        },
+        {
+          "text_el": "Αν έχετε ήδη σύμβαση με τον πωλητή στο εξωτερικό και το θέμα δεν λύθηκε γραπτώς, ελέγξτε αν το ΕΚΚ Ελλάδας μπορεί να μεσολαβήσει. Συγκεντρώστε το αποδεικτικό της συναλλαγής, την αλληλογραφία και την υπογεγραμμένη εξουσιοδότηση.",
+          "text_en": "If you already have a contract with the seller abroad and writing to them didn’t resolve the issue, check whether ECC Greece can mediate. Gather proof of the transaction, your correspondence and the signed authorisation.",
+          "source_ids": [
+            "src_ecc_authorisation",
+            "src_ecc_el",
+            "src_ecc_scope",
+            "src_geo_enforcement"
+          ],
+          "link_id": "src_ecc_authorisation"
+        },
+        {
+          "text_el": "Αν η υπόθεση πληροί τις προϋποθέσεις του ΕΚΚ Ελλάδας, συμπληρώστε την αναφορά με τα στοιχεία σας και τα στοιχεία του πωλητή. Εξηγήστε ποια λύση ζητάτε, προσθέστε τα δικαιολογητικά και κρατήστε την επιβεβαίωση υποβολής.",
+          "text_en": "If your case meets ECC Greece’s requirements, enter your details and the seller’s on the complaint form. Explain what outcome you want, attach the documents and keep the submission confirmation.",
+          "source_ids": [
+            "src_ecc_filing",
+            "src_ecc_el",
+            "src_ecc_scope",
+            "src_geo_enforcement"
+          ],
+          "link_id": "src_ecc_filing"
+        }
+      ]
+    }
   },
   {
     "id": "proc_geo_pickup",
@@ -4338,24 +4515,108 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "information_only",
-      "official_url": "https://eur-lex.europa.eu/EL/legal-content/glossary/geoblocking.html",
+      "official_url": "https://digital-strategy.ec.europa.eu/el/policies/geoblocking",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-26"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_geo_pickup",
-    "source_ids": ["src_geo", "src_ecc_scope", "src_eu_geo"],
-    "version": "1.1.0",
+    "source_ids": ["src_geo", "src_ecc_scope", "src_eu_geo", "src_geo_rules", "src_first_contact_eu", "src_market_report_options", "src_market_monitoring", "src_geo_enforcement", "src_ecc_question", "src_ecc_contact", "src_ecc_authorisation", "src_ecc_el", "src_ecc_filing"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "next_step_el": "Κρατήστε στιγμιότυπα των διαθέσιμων επιλογών πριν και μετά την αλλαγή χώρας, χωρίς στοιχεία πληρωμής. Για αγορά από άλλη χώρα δείτε αν μπορεί να βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή.",
-    "next_step_en": "Save screenshots of the options before and after changing country, leaving out payment details. For a cross-border purchase, check whether the European Consumer Centre can help.",
-    "reading_source_id": "src_geo"
+    "next_step_el": "Βρείτε την έδρα του πωλητή στους όρους του καταστήματος. Αν η αγορά δεν ολοκληρώθηκε, μπορείτε να ζητήσετε πληροφορίες ακόμη κι αν δεν έχετε απόδειξη.",
+    "next_step_en": "Check the shop’s terms to see where the seller is based. If you couldn’t complete the purchase, you can still ask for information without a receipt.",
+    "reading_source_id": "src_geo",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Δείτε αν η αγορά αφορά περισσότερες από μία χώρες. Ο κανονισμός δεν καλύπτει περιπτώσεις που αφορούν αποκλειστικά μία χώρα. Εξαιρούνται επίσης ορισμένες υπηρεσίες, όπως οι οπτικοακουστικές.",
+          "text_en": "Check whether more than one country is involved. The regulation excludes purely domestic situations and certain services, such as audiovisual services.",
+          "source_ids": [
+            "src_geo",
+            "src_eu_geo",
+            "src_geo_rules"
+          ],
+          "link_id": "src_geo"
+        },
+        {
+          "text_el": "Ελέγξτε πού παραδίδει ήδη ο πωλητής ή σε ποιο σημείο έχετε συμφωνήσει να παραλάβετε. Δεν είναι υποχρεωμένος να προσθέσει νέο σημείο παραλαβής ή να στείλει το προϊόν στη χώρα σας.",
+          "text_en": "Check where the seller already delivers or where you’ve agreed to collect the goods. The seller does not have to add a collection point or ship to your country.",
+          "source_ids": [
+            "src_eu_geo",
+            "src_geo_rules"
+          ],
+          "link_id": "src_eu_geo"
+        },
+        {
+          "text_el": "Κρατήστε τους όρους που ίσχυαν για το ίδιο προϊόν και σημείο παραλαβής. Αν η επιλογή χάθηκε όταν δηλώσατε τη χώρα κατοικίας σας, σημειώστε σε ποιο βήμα έγινε αυτό και ζητήστε να σας εξηγήσουν γιατί.",
+          "text_en": "Save the terms for that product and collection point. If the option disappeared when you entered your country of residence, note where this happened during checkout and ask why.",
+          "source_ids": [
+            "src_geo_rules",
+            "src_eu_geo"
+          ],
+          "link_id": "src_geo_rules"
+        },
+        {
+          "text_el": "Γράψτε στον πωλητή τι συνέβη, πότε και τι ζητάτε να αλλάξει. Επισυνάψτε το μήνυμα που είδατε, αφού κρύψετε προσωπικά στοιχεία. Κρατήστε αντίγραφο και την απάντηση.",
+          "text_en": "Write to the seller. Explain what happened, when and what you want them to change. Attach the message you saw after hiding any personal details. Keep a copy and the reply.",
+          "source_ids": [
+            "src_first_contact_eu"
+          ],
+          "link_id": "src_first_contact_eu"
+        },
+        {
+          "text_el": "Αν ο πωλητής έχει έδρα στην Ελλάδα, μπορείτε να ζητήσετε έλεγχο μέσω του gov.gr. Επιλέξτε επώνυμη ή ανώνυμη καταγγελία και περιγράψτε ποια άλλη χώρα αφορά η υπόθεση. Ο έλεγχος δεν εξασφαλίζει αποζημίωση.",
+          "text_en": "If the seller is based in Greece, you can report the restriction on gov.gr. Choose whether to give your name and explain how another country is involved. An investigation does not guarantee compensation.",
+          "source_ids": [
+            "src_market_report_options",
+            "src_market_monitoring",
+            "src_geo_enforcement"
+          ],
+          "link_id": "src_market_report_options"
+        },
+        {
+          "text_el": "Μένετε στην Ελλάδα και ο πωλητής έχει έδρα σε άλλη χώρα της ΕΕ, στη Νορβηγία ή στην Ισλανδία; Αν δεν μπορέσατε να κάνετε την αγορά, ρωτήστε το Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας πώς μπορείτε να προχωρήσετε.",
+          "text_en": "Do you live in Greece and is the seller based in another EU country, Norway or Iceland? If you couldn’t make the purchase, ask the European Consumer Centre in Greece what you can do next.",
+          "source_ids": [
+            "src_ecc_question",
+            "src_ecc_contact",
+            "src_ecc_scope",
+            "src_geo_enforcement"
+          ],
+          "link_id": "src_ecc_question"
+        },
+        {
+          "text_el": "Αν έχετε ήδη σύμβαση με τον πωλητή στο εξωτερικό και το θέμα δεν λύθηκε γραπτώς, ελέγξτε αν το ΕΚΚ Ελλάδας μπορεί να μεσολαβήσει. Συγκεντρώστε το αποδεικτικό της συναλλαγής, την αλληλογραφία και την υπογεγραμμένη εξουσιοδότηση.",
+          "text_en": "If you already have a contract with the seller abroad and writing to them didn’t resolve the issue, check whether ECC Greece can mediate. Gather proof of the transaction, your correspondence and the signed authorisation.",
+          "source_ids": [
+            "src_ecc_authorisation",
+            "src_ecc_el",
+            "src_ecc_scope",
+            "src_geo_enforcement"
+          ],
+          "link_id": "src_ecc_authorisation"
+        },
+        {
+          "text_el": "Αν η υπόθεση πληροί τις προϋποθέσεις του ΕΚΚ Ελλάδας, συμπληρώστε την αναφορά με τα στοιχεία σας και τα στοιχεία του πωλητή. Εξηγήστε ποια λύση ζητάτε, προσθέστε τα δικαιολογητικά και κρατήστε την επιβεβαίωση υποβολής.",
+          "text_en": "If your case meets ECC Greece’s requirements, enter your details and the seller’s on the complaint form. Explain what outcome you want, attach the documents and keep the submission confirmation.",
+          "source_ids": [
+            "src_ecc_filing",
+            "src_ecc_el",
+            "src_ecc_scope",
+            "src_geo_enforcement"
+          ],
+          "link_id": "src_ecc_filing"
+        }
+      ]
+    }
   },
   {
     "id": "proc_debt_frequency",

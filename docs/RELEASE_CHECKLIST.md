@@ -6,7 +6,7 @@
 - [x] Monorepo layout mirroring PDF B/17 (no `services/api`)
 - [x] Proprietary `LICENSE`, bilingual EULAs, `license-policy.json`, `THIRD_PARTY_NOTICES.md`
 - [x] Zero-leak / zero-cost / license compliance script (`tools/compliance/check_all.py`)
-- [x] Validated catalog structure with 42 directory entries under 31 headings, 72 draft procedures, 163 sources and 50 templates
+- [x] Validated catalog structure with 42 directory entries under 31 headings, 72 draft procedures, 171 sources and 50 templates
 - [x] Deterministic Rights Graph engine + golden test suite (348 synthetic scenarios)
 - [ ] Owner reviews repository access and the [no-cost CI conditions](LAUNCH_EVIDENCE.md)
 - [ ] Owner confirms ADR-001 (Native Android Kotlin/Compose) and `applicationId`
@@ -52,7 +52,7 @@
 - [ ] Publish the approved privacy policy at an accessible public URL and confirm the store listing, business contact and app agree
 - [x] Exercise review, staging, signing and rejection of changed or stale evidence with fictional inputs
 - [ ] Reconcile the independent review digest and signed production catalog with the actual distribution assets
-- [ ] Independent Greek legal review of all 163 sources, 72 procedures, 50 templates, 24 time limits, eligibility and destinations
+- [ ] Independent Greek legal review of all 171 sources, 72 procedures, 50 templates, 24 time limits, eligibility and destinations
 - [ ] Walk through each guide and applicable channel in all languages with verified results, including information-only destinations
 - [ ] Verify full reset, launcher upgrade, storage failures, offline recovery and screen capture controls on the delivery build
 - [ ] Replace all `[LEGAL_ENTITY_OR_OWNER_NAME]` / email placeholders

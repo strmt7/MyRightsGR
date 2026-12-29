@@ -41,9 +41,25 @@ class LibraryIndexTest {
         assertEquals(listOf("src_gdpr_2016_679"), both.ids)
         assertEquals(listOf("32001R9999"), both.missing)
         assertTrue(both.laws.isEmpty())
-        for (other in listOf("32016R0679R(01)", "02016R0679-20160504", "32016R06790", "x32016r0679", "32016R0679-2018"))
+        for (other in listOf("32016R0679R(01)", "02011L0083", "02011L0083-2026092", "02011L0083-202609279", "32016R06790", "x32016r0679", "32016R0679-2018"))
             assertNull(other, chat.lookup(other))
         assertTrue(sources("32016R067").isEmpty())
+    }
+
+    @Test fun aConsolidationNeedsItsOwnDateAndNeverReplacesTheOriginal() {
+        val chat = CitationIndex(catalog.sources)
+        val version = "02011L0083-20260927"
+        val act = "32011L0083"
+        val different = "02011L0083-20220528"
+        assertEquals(setOf("src_eu_2011_83"), sources(version))
+        assertEquals(setOf("src_rights_2011"), sources(act))
+        assertTrue(sources(different).isEmpty())
+        assertTrue(sources("02011L0083").isEmpty())
+        assertTrue(sources("02011L0083-2026092").isEmpty())
+        val result = checkNotNull(chat.lookup("CELEX: $version, $act, $different"))
+        assertEquals(listOf("src_eu_2011_83", "src_rights_2011"), result.ids)
+        assertEquals(listOf(different), result.missing)
+        assertTrue(result.laws.isEmpty())
     }
 
     @Test fun chatReturnsExactPublicationsAndReportsMissingNumbersSeparately() {

@@ -13,10 +13,11 @@ internal val lawPrefix = Regex(
 private fun citationKeys(text: String): Set<String> =
     citationPattern.findAll(text).map { it.groupValues[1] + "/" + it.groupValues[2] }.toSet()
 
-// Sector 3 acts from the Official Journal. Keep amended and consolidated
-// identifiers distinct. Never guess a document from a fragment of a code.
+// Sector 3 denotes an act, sector 0 an edition for reference. A partial
+// number, another consolidation date or a corrigendum cannot stand in for either.
+private const val euCode = """(?:3[0-9]{4}[RLH][0-9]{4}|0[0-9]{4}[RLH][0-9]{4}-[0-9]{8})"""
 private val euIdentifier = Regex(
-    """(?<![\p{L}\d])(?:CELEX\s*:?\s*)?(3[0-9]{4}[RLH][0-9]{4})(?![\p{L}\d(]|-\d)""",
+    """(?<![\p{L}\d])(?:CELEX\s*:?\s*)?($euCode)(?![\p{L}\d(]|-\d)""",
     RegexOption.IGNORE_CASE
 )
 
@@ -29,9 +30,10 @@ internal class LibraryQuery(raw: String) {
 }
 
 internal class LibraryEntry(parts: List<String>, references: List<String>) {
-    private val words = GreekTextNormalizer.normalize((parts + references).joinToString(" "))
+    private val celex = references.filterTo(hashSetOf()) { euIdentifier.matches(it) }
+    // Normalization would split the version suffix and allow an incomplete query.
+    private val words = GreekTextNormalizer.normalize((parts + references.filterNot { it in celex }).joinToString(" "))
     private val citations = references.flatMapTo(hashSetOf(), ::citationKeys)
-    private val celex = references.filterTo(hashSetOf()) { it.length == 10 && euIdentifier.matches(it) }
     private val numbers = Regex("""(?<!\d)\d+(?!\d)""").findAll(words).map { it.value }.toHashSet()
 
     fun matches(query: LibraryQuery): Boolean =

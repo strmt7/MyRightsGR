@@ -49,6 +49,22 @@ class GuideCoverageTest {
         return state
     }
 
+    @Test fun geoBlockingGuidesSeparateAnEnquiryBeforePurchaseFromAnExistingContract() {
+        val sources = catalog.sources.associateBy { it.id }
+        for (issue in listOf("redirect", "payment", "pickup")) {
+            val p = catalog.procedures.single { it.id == "proc_geo_$issue" }
+            val links = requireNotNull(p.walkthrough).items.mapNotNull { it.linkId }
+            val contact = links.indexOf("src_ecc_question")
+            assertTrue(issue, contact >= 0)
+            assertTrue(issue, links.indexOf("src_ecc_authorisation") > contact)
+            assertTrue(issue, links.indexOf("src_ecc_filing") > links.indexOf("src_ecc_authorisation"))
+            assertTrue(issue, "src_market_report_options" in links)
+            assertEquals(issue, issue == "payment", "src_geo_payments" in links)
+            assertEquals("https://webforms.eccnet.eu/el/greece/contact", sources.getValue(links[contact]).url)
+            assertEquals("https://webforms.eccnet.eu/el/greece/complaint", sources.getValue("src_ecc_filing").url)
+        }
+    }
+
     @Test fun changingThePrivacyIssueDropsOnlyAnswersThatNoLongerApply() {
         val form = Intake()
         form.choose(sectors.single { it.key == "privacy" })

@@ -325,17 +325,17 @@
   },
   {
     "id": "guide_geo",
-    "name_el": "EUR-Lex · Γεωγραφικός αποκλεισμός",
-    "name_en": "EUR-Lex · Geo-blocking",
+    "name_el": "Ευρωπαϊκή Επιτροπή · Γεωγραφικός αποκλεισμός",
+    "name_en": "European Commission · Geo-blocking",
     "jurisdiction": "EU",
     "sector": "geo",
-    "official_domain": "eur-lex.europa.eu",
-    "official_url": "https://eur-lex.europa.eu/EL/legal-content/glossary/geoblocking.html",
+    "official_domain": "digital-strategy.ec.europa.eu",
+    "official_url": "https://digital-strategy.ec.europa.eu/el/policies/geoblocking",
     "official_email": null,
     "hotline": null,
     "requires_taxisnet": false,
     "allows_anonymous": false,
-    "verified_at": "2026-12-27"
+    "verified_at": "2026-12-29"
   },
   {
     "id": "guide_lease",
