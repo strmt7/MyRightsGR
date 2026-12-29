@@ -1,10 +1,11 @@
 # Grouping the directory
 
-The 42 catalog entries currently appear under 31 headings. The count is for navigation. It includes the existing emergency entry, local government directory and European information service. It is not a census of legal entities. A heading does not make different divisions interchangeable.
+The 43 catalog entries currently appear under 31 headings. The count is for navigation. It includes the existing emergency entry, local government directory and European information service. It is not a census of legal entities. A heading does not make different divisions interchangeable.
 
 | Heading | Included links | Basis |
 | --- | --- | --- |
 | Market control and consumer protection | Consumer Ombudsman, consumer complaints, European Consumer Centre Greece, debt-related calls | [Law 5255/2025](https://api.et.gr/apiLAW/1/2025/5255/pdf) assigns consumer and debtor protection functions and transfers the services. [ECC Greece](https://www.eccgreece.gr/el) describes its operation by the Consumer Ombudsman. The information page still uses the former ministry branding. |
+| Bank of Greece | Banking supervision and private insurance supervision | Compare the [commercial bank channel](https://www.bankofgreece.gr/xristika/forma-epikoinwnias?subject=39) with the [insurer form](https://www.bankofgreece.gr/xristika/forma-ypovolhs-kataggelias-kata-asfalistikhs-epixeirhshs). The two divisions have distinct filing requirements. |
 | RAAEY | Regulator and energy mediation | The [mediation service](https://www.gov.gr/el/services/1001909/ellenikos-energeiakos-diamesolabetes) uses the regulator’s platform. |
 | AADE | Dispute Resolution Directorate and citizen reports | [Directorate](https://www.aade.gr/taxonomy/term/29328) and [reporting service](https://www.aade.gr/sites/default/files/kataggelies/index.html). |
 | e-EFKA | Committees and uninsured work | [Insurance and contributions](https://www.e-efka.gov.gr/el/sychnes-eroteseis/sychnes-eroteseis-kai-apanteseis/elegchos-asphalises-kai-eisphoron). |

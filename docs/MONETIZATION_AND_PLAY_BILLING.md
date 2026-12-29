@@ -19,7 +19,7 @@ Read the [component and transaction fee review](../licenses/GOOGLE_SDK_REVIEW.md
 | Full Rights Graph routing (EL / EN / Greeklish) | ✓ | ✓ |
 | Clarifying questions with "Unknown" abstention | ✓ | ✓ |
 | 112 & Greek emergency helpline directory | ✓ | ✓ |
-| Directory with 42 entries and reference links | ✓ | ✓ |
+| Directory with 43 entries and reference links | ✓ | ✓ |
 | Plain-text draft copy & safe handoff consent gate | ✓ | ✓ |
 | Active cases in encrypted local vault | Up to **2** | **Unlimited** |
 | Encrypted Evidence Vault attachments (SHA-256) | — | ✓ |

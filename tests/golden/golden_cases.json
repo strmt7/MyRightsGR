@@ -4058,6 +4058,7 @@
     "input_text": "Αμφισβητούμενη χρέωση κάρτας σε τράπεζα #0",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": false,
       "financial_proceedings": false
     },
@@ -4084,6 +4085,7 @@
     "input_text": "Disputed bank fee or card charge #1",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": false,
       "financial_proceedings": false
     },
@@ -4110,6 +4112,7 @@
     "input_text": "Αμφισβητούμενη χρέωση κάρτας σε τράπεζα #2",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": false,
       "financial_proceedings": false
     },
@@ -4136,6 +4139,7 @@
     "input_text": "Disputed bank fee or card charge #3",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": false,
       "financial_proceedings": false
     },
@@ -4162,6 +4166,7 @@
     "input_text": "Αμφισβητούμενη χρέωση κάρτας σε τράπεζα #4",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": false,
       "financial_proceedings": false
     },
@@ -4188,8 +4193,12 @@
     "input_text": "Disputed bank fee or card charge #5",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": true,
       "financial_proceedings": false,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
       "participating_provider": true,
       "policy_or_restructuring": false
     },
@@ -4216,8 +4225,12 @@
     "input_text": "Αμφισβητούμενη χρέωση κάρτας σε τράπεζα #6",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": true,
       "financial_proceedings": false,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
       "participating_provider": true,
       "policy_or_restructuring": false
     },
@@ -4244,8 +4257,12 @@
     "input_text": "Disputed bank fee or card charge #7",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": true,
       "financial_proceedings": false,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
       "participating_provider": true,
       "policy_or_restructuring": false
     },
@@ -4272,8 +4289,12 @@
     "input_text": "Αμφισβητούμενη χρέωση κάρτας σε τράπεζα #8",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": true,
       "financial_proceedings": false,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
       "participating_provider": true,
       "policy_or_restructuring": false
     },
@@ -4300,8 +4321,12 @@
     "input_text": "Disputed bank fee or card charge #9",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": true,
       "financial_proceedings": false,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
       "participating_provider": true,
       "policy_or_restructuring": false
     },
@@ -4328,7 +4353,15 @@
     "input_text": "Άρνηση αποζημίωσης από ασφαλιστική εταιρεία #0",
     "confirmed_facts": {
       "sector": "insurance",
-      "prior_company_contact": true
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": true,
+      "court_filed": false,
+      "insurance_receipt": true,
+      "insurance_in_time": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4353,7 +4386,15 @@
     "input_text": "Private health insurance denied claim #1",
     "confirmed_facts": {
       "sector": "insurance",
-      "prior_company_contact": true
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": true,
+      "court_filed": false,
+      "insurance_receipt": true,
+      "insurance_in_time": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4378,7 +4419,15 @@
     "input_text": "Άρνηση αποζημίωσης από ασφαλιστική εταιρεία #2",
     "confirmed_facts": {
       "sector": "insurance",
-      "prior_company_contact": true
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": true,
+      "court_filed": false,
+      "insurance_receipt": true,
+      "insurance_in_time": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4403,7 +4452,15 @@
     "input_text": "Private health insurance denied claim #3",
     "confirmed_facts": {
       "sector": "insurance",
-      "prior_company_contact": true
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": true,
+      "court_filed": false,
+      "insurance_receipt": true,
+      "insurance_in_time": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4428,7 +4485,15 @@
     "input_text": "Άρνηση αποζημίωσης από ασφαλιστική εταιρεία #4",
     "confirmed_facts": {
       "sector": "insurance",
-      "prior_company_contact": true
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": true,
+      "court_filed": false,
+      "insurance_receipt": true,
+      "insurance_in_time": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4453,7 +4518,15 @@
     "input_text": "Private health insurance denied claim #5",
     "confirmed_facts": {
       "sector": "insurance",
-      "prior_company_contact": true
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": true,
+      "court_filed": false,
+      "insurance_receipt": true,
+      "insurance_in_time": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -8480,8 +8553,12 @@
     "input_text": "Court already examined the dispute",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": true,
       "financial_proceedings": true,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
       "participating_provider": true,
       "policy_or_restructuring": false
     },
@@ -8504,6 +8581,7 @@
     "input_text": "Participant status unknown",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": true,
       "financial_proceedings": false
     },
@@ -8526,8 +8604,12 @@
     "input_text": "Provider does not participate",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": true,
       "financial_proceedings": false,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
       "participating_provider": false,
       "policy_or_restructuring": false
     },
@@ -8550,8 +8632,12 @@
     "input_text": "Request for debt restructuring",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": true,
       "financial_proceedings": false,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
       "participating_provider": true,
       "policy_or_restructuring": true
     },
@@ -8569,12 +8655,452 @@
   },
   {
     "id": "GC-0330",
+    "family": "finance",
+    "language": "el",
+    "input_text": "Δήλωσα τη ζημιά και θέλω να παραπονεθώ για πρώτη φορά.",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_insurer_first"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "finance",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0331",
+    "family": "finance",
+    "language": "el",
+    "input_text": "Πέρασαν 50 ημέρες από την αιτίαση χωρίς απάντηση. Θέλω έλεγχο.",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "review",
+      "insurance_reply_problem": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_insurer_supervision"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "finance",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0332",
+    "family": "finance",
+    "language": "el",
+    "input_text": "Θέλω αναλυτική κατάσταση της οφειλής από τον διαχειριστή.",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "statement",
+      "borrower_role": true,
+      "statement_provided": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_servicer_breakdown"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "finance",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0333",
+    "family": "finance",
+    "language": "el",
+    "input_text": "Έχω ήδη λάβει τα στοιχεία του δανείου.",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "statement",
+      "borrower_role": true,
+      "statement_provided": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "banking_finance"
+    ],
+    "expected_procedure_ids": [
+      "proc_servicer_records"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "finance",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0334",
+    "family": "finance",
+    "language": "en",
+    "input_text": "The insurer has already resolved it",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": false,
+      "insurance_goal": "review",
+      "insurance_reply_problem": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "finance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0335",
+    "family": "finance",
+    "language": "en",
+    "input_text": "No evidence of a late or unsubstantiated reply",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "review",
+      "insurance_reply_problem": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "finance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0336",
+    "family": "finance",
+    "language": "en",
+    "input_text": "No stated role in the insurance policy",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": false,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "review",
+      "insurance_reply_problem": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "finance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0337",
+    "family": "finance",
+    "language": "en",
+    "input_text": "Insurance action already before a court",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": true,
+      "court_filed": true,
+      "insurance_receipt": true,
+      "insurance_in_time": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "finance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0338",
+    "family": "finance",
+    "language": "en",
+    "input_text": "Private mediation outside the filing period",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": true,
+      "court_filed": false,
+      "insurance_receipt": true,
+      "insurance_in_time": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "finance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0339",
+    "family": "finance",
+    "language": "en",
+    "input_text": "Commercial policy",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": false,
+      "insurer_in_gr": true,
+      "court_filed": false,
+      "insurance_receipt": true,
+      "insurance_in_time": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "finance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0340",
+    "family": "finance",
+    "language": "en",
+    "input_text": "Insurer based abroad",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": false,
+      "court_filed": false,
+      "insurance_receipt": true,
+      "insurance_in_time": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "finance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0341",
+    "family": "finance",
+    "language": "en",
+    "input_text": "Insurance transaction without valid proof",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": true,
+      "court_filed": false,
+      "insurance_receipt": false,
+      "insurance_in_time": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "finance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0342",
+    "family": "finance",
+    "language": "en",
+    "input_text": "Ineligible business",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "complaint",
+      "prior_company_contact": true,
+      "financial_proceedings": false,
+      "finance_unresolved": true,
+      "bank_applicant": false,
+      "bank_in_time": true,
+      "participating_provider": true,
+      "policy_or_restructuring": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "finance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0343",
+    "family": "finance",
+    "language": "en",
+    "input_text": "Financial mediation outside its filing period",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "complaint",
+      "prior_company_contact": true,
+      "financial_proceedings": false,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": false,
+      "participating_provider": true,
+      "policy_or_restructuring": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "finance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0344",
+    "family": "finance",
+    "language": "en",
+    "input_text": "Bank dispute already settled",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "complaint",
+      "prior_company_contact": true,
+      "financial_proceedings": false,
+      "finance_unresolved": false,
+      "bank_applicant": true,
+      "bank_in_time": true,
+      "participating_provider": true,
+      "policy_or_restructuring": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "finance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0345",
+    "family": "finance",
+    "language": "en",
+    "input_text": "Unauthorised third party",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "statement",
+      "borrower_role": false,
+      "statement_provided": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "finance",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0346",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check financial_proceedings",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": true,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
       "participating_provider": true,
       "policy_or_restructuring": false
     },
@@ -8594,14 +9120,18 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0331",
+    "id": "GC-0347",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check participating_provider",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": true,
       "financial_proceedings": false,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
       "policy_or_restructuring": false
     },
     "expected_emergency": false,
@@ -8620,14 +9150,18 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0332",
+    "id": "GC-0348",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check policy_or_restructuring",
     "confirmed_facts": {
       "sector": "banking",
+      "bank_request": "complaint",
       "prior_company_contact": true,
       "financial_proceedings": false,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
       "participating_provider": true
     },
     "expected_emergency": false,
@@ -8646,7 +9180,97 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0333",
+    "id": "GC-0349",
+    "family": "banking",
+    "language": "en",
+    "input_text": "Missing check finance_unresolved",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "complaint",
+      "prior_company_contact": true,
+      "financial_proceedings": false,
+      "bank_applicant": true,
+      "bank_in_time": true,
+      "participating_provider": true,
+      "policy_or_restructuring": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "finance_unresolved"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "banking",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0350",
+    "family": "banking",
+    "language": "en",
+    "input_text": "Missing check bank_in_time",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "complaint",
+      "prior_company_contact": true,
+      "financial_proceedings": false,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "participating_provider": true,
+      "policy_or_restructuring": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "bank_in_time"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "banking",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0351",
+    "family": "banking",
+    "language": "en",
+    "input_text": "Missing check bank_applicant",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "complaint",
+      "prior_company_contact": true,
+      "financial_proceedings": false,
+      "finance_unresolved": true,
+      "bank_in_time": true,
+      "participating_provider": true,
+      "policy_or_restructuring": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "bank_applicant"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "banking",
+      "unknown",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0352",
     "family": "privacy",
     "language": "el",
     "input_text": "Με καλούν για διαφημίσεις ενώ έχω γραφτεί στο μητρώο.",
@@ -8671,7 +9295,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0334",
+    "id": "GC-0353",
     "family": "privacy",
     "language": "el",
     "input_text": "Μου στέλνουν διαφημιστικά SMS παρά την αντίρρησή μου.",
@@ -8696,7 +9320,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0335",
+    "id": "GC-0354",
     "family": "privacy",
     "language": "el",
     "input_text": "Κάμερα καταγράφει την είσοδο του διαμερίσματός μου.",
@@ -8721,7 +9345,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0336",
+    "id": "GC-0355",
     "family": "privacy_system",
     "language": "en",
     "input_text": "Access to my Schengen Information System record",
@@ -8747,7 +9371,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0337",
+    "id": "GC-0356",
     "family": "privacy_system",
     "language": "en",
     "input_text": "Correct my national visa record",
@@ -8773,7 +9397,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0338",
+    "id": "GC-0357",
     "family": "privacy_system",
     "language": "en",
     "input_text": "Who holds the Eurodac record?",
@@ -8799,7 +9423,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0339",
+    "id": "GC-0358",
     "family": "privacy_system",
     "language": "en",
     "input_text": "Ask to have my EKANA entry removed",
@@ -8825,7 +9449,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0340",
+    "id": "GC-0359",
     "family": "digital_services",
     "language": "en",
     "input_text": "Report illegal content",
@@ -8850,7 +9474,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0341",
+    "id": "GC-0360",
     "family": "digital_services",
     "language": "en",
     "input_text": "The platform suspended my account",
@@ -8875,7 +9499,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0342",
+    "id": "GC-0361",
     "family": "digital_services",
     "language": "en",
     "input_text": "No way to flag content in Greece",
@@ -8901,7 +9525,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0343",
+    "id": "GC-0362",
     "family": "digital_services",
     "language": "en",
     "input_text": "Where do I file from another EU country?",
@@ -8927,7 +9551,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0344",
+    "id": "GC-0363",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about privacy_issue",
@@ -8949,7 +9573,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0345",
+    "id": "GC-0364",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about privacy_issue",
@@ -8972,7 +9596,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0346",
+    "id": "GC-0365",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about privacy_system",
@@ -8995,7 +9619,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0347",
+    "id": "GC-0366",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about digital_issue",
@@ -9017,7 +9641,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0348",
+    "id": "GC-0367",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about digital_in_greece",

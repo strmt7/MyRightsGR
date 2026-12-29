@@ -215,10 +215,35 @@ internal class Intake {
                     else -> true
                 }
             }
-            "banking" -> return when (key) {
-                "participating_provider", "policy_or_restructuring" ->
-                    choices["prior_company_contact"] == "true" && choices["financial_proceedings"] == "false"
-                else -> true
+            "banking" -> {
+                val statement = choices["bank_request"] == "statement"
+                val complaint = choices["bank_request"] == "complaint"
+                val contacted = complaint && choices["prior_company_contact"] == "true"
+                val unresolved = contacted && choices["finance_unresolved"] == "true"
+                return when (key) {
+                    "borrower_role" -> statement
+                    "statement_provided" -> statement && choices["borrower_role"] == "true"
+                    "prior_company_contact" -> complaint
+                    "finance_unresolved" -> contacted
+                    "financial_proceedings" -> unresolved || (complaint && choices["prior_company_contact"] == "false")
+                    "bank_applicant", "bank_in_time", "participating_provider", "policy_or_restructuring" ->
+                        unresolved && choices["financial_proceedings"] == "false"
+                    else -> true
+                }
+            }
+            "insurance" -> {
+                val covered = choices["insurance_role"] == "true"
+                val contacted = covered && choices["prior_company_contact"] == "true"
+                val unresolved = contacted && choices["finance_unresolved"] == "true"
+                return when (key) {
+                    "prior_company_contact" -> covered
+                    "finance_unresolved" -> contacted
+                    "insurance_goal" -> unresolved
+                    "insurance_reply_problem" -> unresolved && choices["insurance_goal"] == "review"
+                    "insurance_private", "insurer_in_gr", "insurance_receipt", "insurance_in_time", "court_filed" ->
+                        unresolved && choices["insurance_goal"] == "mediation"
+                    else -> true
+                }
             }
             "public_admin" -> Unit
             else -> return true

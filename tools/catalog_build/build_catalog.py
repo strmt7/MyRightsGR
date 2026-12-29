@@ -76,6 +76,7 @@ def detect_requires_cycles(edges: list[dict[str, Any]]) -> list[str]:
 DRAFT_FIELDS = frozenset({
     "sender_name", "sender_contact", "recipient_name", "order_ref",
     "order_number", "purchase_ref", "complaint_ref", "line_number",
+    "policy_number", "postal_address", "contact_email",
     "tracking_number", "supply_number", "bank_ref", "booking_ref",
     "flight_number", "case_number", "correspondence_ref", "request_details",
     "event_date", "desired_remedy", "summary", "today",

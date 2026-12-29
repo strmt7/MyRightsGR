@@ -88,6 +88,21 @@ object DraftFields {
                 "НОМЕР НА ПАРТИДАТА ОТ ФАКТУРАТА", "БРОЈ МЕРНОГ МЕСТА СА РАЧУНА",
                 "FATURADAKİ TESİSAT NUMARASI"
             )
+            DraftField.POLICY_NUMBER -> Label(
+                "ΑΡΙΘΜΟΣ ΑΣΦΑΛΙΣΤΗΡΙΟΥ", "POLICY NUMBER",
+                "NUMRI I POLICËS SË SIGURIMIT", "NUMĂRUL POLIȚEI",
+                "НОМЕР НА ПОЛИЦАТА", "БРОЈ ПОЛИСЕ", "POLİÇE NUMARASI"
+            )
+            DraftField.POSTAL_ADDRESS -> Label(
+                "ΤΑΧΥΔΡΟΜΙΚΗ ΔΙΕΥΘΥΝΣΗ", "POSTAL ADDRESS",
+                "ADRESA POSTARE", "ADRESĂ POȘTALĂ",
+                "ПОЩЕНСКИ АДРЕС", "ПОШТАНСКА АДРЕСА", "POSTA ADRESİ"
+            )
+            DraftField.CONTACT_EMAIL -> Label(
+                "ΔΙΕΥΘΥΝΣΗ EMAIL", "CONTACT EMAIL",
+                "ADRESA E EMAILIT", "ADRESĂ DE E-MAIL",
+                "ИМЕЙЛ ЗА КОНТАКТ", "АДРЕСА Е-ПОШТЕ", "E-POSTA ADRESİ"
+            )
             DraftField.BANK_REF -> Label(
                 "ΑΡΙΘΜΟΣ ΣΥΝΑΛΛΑΓΗΣ Ή ΣΥΜΒΑΣΗΣ", "TRANSACTION OR AGREEMENT NUMBER",
                 "NUMRI I TRANSAKSIONIT OSE I KONTRATËS", "NUMĂRUL TRANZACȚIEI SAU AL CONTRACTULUI",

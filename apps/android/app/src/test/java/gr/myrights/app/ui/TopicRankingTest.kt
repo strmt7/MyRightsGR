@@ -92,6 +92,24 @@ class TopicRankingTest {
         }
     }
 
+    @Test fun theSubjectOfAComplaintMattersEvenWhenDifferentServicesShareARegulator() {
+        for ((key, phrases) in mapOf(
+            "insurance" to listOf("Ο ασφαλιστής δεν απάντησε στην αιτίαση", "έλεγχος ασφαλιστικής",
+                "I want to report my insurer", "Η ασφαλιστική απέρριψε το αίτημά μου"),
+            "bank_supervision" to listOf("Τραπεζική εποπτεία", "εποπτεία τραπεζών", "bank supervision"),
+            "banking" to listOf("Ανάλυση της οφειλής από τον διαχειριστή του δανείου",
+                "Θέλω αναλυτική κατάσταση για το δάνειο", "loan servicer", "ypoloipo daneiou"),
+            "debt" to listOf("Με παίρνουν από εισπρακτική για ξένο χρέος", "debt calls")
+        )) {
+            for (phrase in phrases) {
+                val topics = suggestions(phrase, retriever, catalog, engine)
+                assertEquals(phrase, key, topics.firstOrNull()?.key)
+                assertTrue(engine.route(emptyMap(), retriever.search(phrase)).abstained)
+            }
+        }
+        assertFalse(suggestions("ζημιά", retriever, catalog, engine).any { it.key == "insurance" })
+    }
+
     @Test fun eitherLanguageOfEveryTopicLabelFindsItsOwnCategory() {
         for (sector in sectors) {
             for (label in listOf(sector.el, sector.en)) {

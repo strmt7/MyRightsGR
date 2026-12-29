@@ -97,7 +97,7 @@
     "hotline": null,
     "requires_taxisnet": true,
     "allows_anonymous": false,
-    "verified_at": "2026-12-24"
+    "verified_at": "2026-12-29"
   },
   {
     "id": "hli",
@@ -381,8 +381,8 @@
   },
   {
     "id": "guide_bank",
-    "name_el": "Τράπεζα της Ελλάδος · Εποπτεία",
-    "name_en": "Bank of Greece · Supervision",
+    "name_el": "Τράπεζα της Ελλάδος · Εποπτεία τραπεζών",
+    "name_en": "Bank of Greece · Banking supervision",
     "jurisdiction": "GR",
     "sector": "bank",
     "official_domain": "www.bankofgreece.gr",
@@ -391,7 +391,7 @@
     "hotline": null,
     "requires_taxisnet": false,
     "allows_anonymous": false,
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-29"
   },
   {
     "id": "adae",
@@ -588,5 +588,19 @@
     "requires_taxisnet": false,
     "allows_anonymous": false,
     "verified_at": "2026-12-27"
+  },
+  {
+    "id": "guide_insurance",
+    "name_el": "Τράπεζα της Ελλάδος · Εποπτεία ιδιωτικής ασφάλισης",
+    "name_en": "Bank of Greece · Insurance supervision",
+    "jurisdiction": "GR",
+    "sector": "insurance",
+    "official_domain": "www.bankofgreece.gr",
+    "official_url": "https://www.bankofgreece.gr/kiries-leitourgies/epopteia/epopteia-idiwtikhs-asfalishs/kataggelies-aitiaseis-idiwtikh-asfalish",
+    "official_email": null,
+    "hotline": null,
+    "requires_taxisnet": false,
+    "allows_anonymous": false,
+    "verified_at": "2026-12-29"
   }
 ]

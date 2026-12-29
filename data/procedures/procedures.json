@@ -1722,9 +1722,30 @@
     "summary_en": "Before approaching the Hellenic Financial Ombudsman (hobis.gr), write to the complaints team at your bank, investment firm or loan servicer.",
     "keywords": ["τραπεζα", "δανειο", "καρτα", "χρεωση καρτας", "προμηθεια", "λογαριασμος", "servicer", "bank", "loan", "credit card", "chargeback", "fee", "trapeza", "daneio", "karta"],
     "predicates": [
-      { "fact_key": "sector", "op": "equals", "value": "banking", "critical": true },
-      { "fact_key": "financial_proceedings", "op": "equals", "value": false, "critical": true },
-      { "fact_key": "prior_company_contact", "op": "equals", "value": false, "critical": true }
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "banking",
+        "critical": true
+      },
+      {
+        "fact_key": "bank_request",
+        "op": "equals",
+        "value": "complaint",
+        "critical": true
+      },
+      {
+        "fact_key": "financial_proceedings",
+        "op": "equals",
+        "value": false,
+        "critical": true
+      },
+      {
+        "fact_key": "prior_company_contact",
+        "op": "equals",
+        "value": false,
+        "critical": true
+      }
     ],
     "exclusions_el": ["Αν έχετε διαφορά με ασφαλιστική εταιρεία, επιλέξτε «Ιδιωτική ασφάλιση»."],
     "exclusions_en": ["If your dispute is with an insurer, choose Private insurance."],
@@ -1735,24 +1756,84 @@
     "deadline_rule": {"trigger_event": "complaint_submitted_date", "amount": 1, "unit": "calendar_years", "is_verified": false, "suspends_other_deadlines": false, "note_el": "Η προθεσμία για να ζητήσετε μεσολάβηση είναι 1 έτος από τότε που υποβάλατε το παράπονο στον πάροχο. Μετρά η ημερομηνία του παραπόνου σας, όχι της απάντησης.", "note_en": "You have 1 year to request mediation, counted from the date you complained to the provider. Use the date of your complaint, even if the reply came later.", "source_ids": ["src_hobis", "src_hobis_scope"]},
     "channel": {
       "channel_type": "email_handoff",
-      "official_url": "https://hobis.gr/",
+      "official_url": "https://api.et.gr/apiFEK/2/2019/1613/pdf#page=3",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_bank_written_complaint",
-    "source_ids": ["src_hobis", "src_hobis_scope", "src_eu_adr"],
-    "version": "1.1.0",
+    "source_ids": ["src_hobis", "src_hobis_scope", "src_eu_adr", "src_bank_replies", "src_payment_replies", "src_bank_scope", "src_servicer_complaints", "src_servicer_mediation"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Για μεσολάβηση, ελέγξτε τον κατάλογο των παρόχων που συμμετέχουν. Κρατήστε το αποδεικτικό του πρώτου παραπόνου και εξηγήστε ποιο ποσό ή ποια ενέργεια αμφισβητείτε.",
     "next_step_en": "For mediation, check the list of participating providers. Keep proof of your first complaint and specify the amount or action you dispute.",
-    "reading_source_id": "src_hobis_scope"
+    "reading_source_id": "src_bank_replies",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Βρείτε στην επίσημη ιστοσελίδα της τράπεζας την ενότητα «Παράπονα». Περιγράψτε τη συναλλαγή, την ημερομηνία, τη χρέωση που αμφισβητείτε και τι ζητάτε να διορθωθεί.",
+          "text_en": "Find the complaints section on your bank’s website. Give the transaction date, identify the disputed charge and explain how you want the bank to put things right.",
+          "source_ids": [
+            "src_bank_replies"
+          ]
+        },
+        {
+          "text_el": "Χρησιμοποιήστε τον τρόπο υποβολής που ορίζει το ίδρυμα. Προτιμήστε γραπτό παράπονο και ζητήστε επιβεβαίωση παραλαβής. Επισυνάψτε μόνο το σχετικό απόσπασμα της κίνησης. Μην κοινοποιήσετε κωδικούς.",
+          "text_en": "Use a channel the provider lists. A written complaint gives you a record. Ask for confirmation of receipt, attach only the relevant part of your statement and keep your passwords private.",
+          "source_ids": [
+            "src_bank_replies"
+          ]
+        },
+        {
+          "text_el": "Για παράπονο σχετικά με δικαιώματα ή υποχρεώσεις των άρθρων 38 έως 101 του ν. 4537/2018 για υπηρεσίες πληρωμών, η απάντηση οφείλεται μέσα σε 15 εργάσιμες ημέρες από την παραλαβή.",
+          "text_en": "For a payment service complaint about rights or obligations under Articles 38–101 of Greek Law 4537/2018, the provider has 15 business days from receipt to reply.",
+          "source_ids": [
+            "src_payment_replies"
+          ],
+          "link_id": "src_payment_replies"
+        },
+        {
+          "text_el": "Αν κατ’ εξαίρεση ο πάροχος πληρωμών καθυστερεί για λόγους που δεν ελέγχει, πρέπει να σας εξηγήσει γιατί και να ορίσει πότε θα απαντήσει οριστικά. Το όριο είναι 35 εργάσιμες ημέρες συνολικά από την παραλαβή.",
+          "text_en": "Exceptionally, if the delay is beyond the payment provider’s control, it must explain why and give a date for the final reply. The overall limit is 35 business days from receipt.",
+          "source_ids": [
+            "src_payment_replies"
+          ]
+        },
+        {
+          "text_el": "Για τα τραπεζικά παράπονα που διέπει η ενότητα Ε της ΠΕΕ 157/1/2019, ο γενικός χρόνος απάντησης είναι 45 ημερολογιακές ημέρες από την υποβολή. Σε σοβαρό κώλυμα ζητήστε την αιτία της καθυστέρησης και τον αναμενόμενο χρόνο απάντησης.",
+          "text_en": "For bank complaints under section E of Bank of Greece Act 157/1/2019, the general reply period is 45 calendar days from filing. If there is a serious delay, ask for the reason and the expected reply date.",
+          "source_ids": [
+            "src_bank_replies",
+            "src_bank_scope"
+          ],
+          "link_id": "src_bank_replies"
+        },
+        {
+          "text_el": "Αν το παράπονο αφορά διαχειριστή δανείου, απευθυνθείτε στην υπηρεσία παραπόνων του. Η διαδικασία του άρθρου 31 είναι δωρεάν. Κρατήστε το αίτημα και την απάντηση.",
+          "text_en": "For a loan servicer, use its own complaints service. The Article 31 procedure is free. Keep your complaint and the reply.",
+          "source_ids": [
+            "src_servicer_complaints"
+          ],
+          "link_id": "src_servicer_complaints"
+        },
+        {
+          "text_el": "Αν δεν βρεθεί λύση, ελέγξτε αν ο πάροχος συμμετέχει στον ΕΧΜ. Για διαχειριστή δανείου ρωτήστε με ποιον αναγνωρισμένο φορέα επίλυσης διαφορών συνεργάζεται.",
+          "text_en": "If the issue remains, check whether the provider takes part in the Ombudsman scheme. Ask a loan servicer which recognised dispute resolution body it works with.",
+          "source_ids": [
+            "src_hobis_scope",
+            "src_servicer_mediation"
+          ],
+          "link_id": "src_hobis_scope"
+        }
+      ]
+    }
   },
   {
     "id": "proc_hobis_mediation",
@@ -1762,15 +1843,64 @@
     "territorial_scope": "GR",
     "title_el": "Προσφυγή στον Ελληνικό Χρηματοοικονομικό Μεσολαβητή",
     "title_en": "Can the Financial Ombudsman help?",
-    "summary_el": "Ελέγξτε αν το ίδρυμα συμμετέχει στη διαδικασία και αν τηρείτε την προθεσμία που αναφέρει ο Μεσολαβητής. Θα χρειαστείτε την ημερομηνία του αρχικού παραπόνου. Δείτε τους περιορισμούς για υποθέσεις που έχουν ήδη παραπεμφθεί σε δικαστήριο ή σε άλλον φορέα επίλυσης διαφορών.",
-    "summary_en": "Check whether your provider participates. Find the date of your first complaint and compare it with the time limit on the Ombudsman’s website. Check the exclusions for cases already considered by a court or another dispute resolution body.",
+    "summary_el": "Αν το παράπονό σας έμεινε άλυτο, μπορείτε να ζητήσετε δωρεάν μεσολάβηση. Βρείτε το αρχικό παράπονο και ελέγξτε την ημερομηνία υποβολής του.",
+    "summary_en": "If your complaint is still unresolved, you can ask for free mediation. Find your first complaint and check when you made it.",
     "keywords": ["χρηματοοικονομικος μεσολαβητης", "hobis", "εχμ", "τραπεζα", "τραπεζικος μεσολαβητης", "financial ombudsman", "banking dispute"],
     "predicates": [
-      { "fact_key": "sector", "op": "equals", "value": "banking", "critical": true },
-      { "fact_key": "financial_proceedings", "op": "equals", "value": false, "critical": true },
-      { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true },
-      { "fact_key": "participating_provider", "op": "equals", "value": true, "critical": true },
-      { "fact_key": "policy_or_restructuring", "op": "equals", "value": false, "critical": true }
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "banking",
+        "critical": true
+      },
+      {
+        "fact_key": "bank_request",
+        "op": "equals",
+        "value": "complaint",
+        "critical": true
+      },
+      {
+        "fact_key": "prior_company_contact",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "finance_unresolved",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "financial_proceedings",
+        "op": "equals",
+        "value": false,
+        "critical": true
+      },
+      {
+        "fact_key": "bank_applicant",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "participating_provider",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "policy_or_restructuring",
+        "op": "equals",
+        "value": false,
+        "critical": true
+      },
+      {
+        "fact_key": "bank_in_time",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      }
     ],
     "exclusions_el": ["Ο Ελληνικός Χρηματοοικονομικός Μεσολαβητής (ΕΧΜ) δεν εξετάζει θέματα εμπορικής πολιτικής του παρόχου ή ρύθμισης οφειλών.", "Η υπόθεση εξαιρείται αν την εξετάζει ή την έχει ήδη εξετάσει δικαστήριο ή άλλος φορέας εξωδικαστικής επίλυσης διαφορών."],
     "exclusions_en": ["The Ombudsman doesn’t handle complaints about general business policy or debt restructuring.", "The Ombudsman cannot take a case that a court or another dispute resolution body is considering or has already examined."],
@@ -1793,24 +1923,87 @@
     },
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://hobis.gr/ombudsman/",
+      "official_url": "https://hobis.gr/cmplnts/form?lang=el",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": true,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-27"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_hobis_request",
-    "source_ids": ["src_hobis", "src_hobis_scope", "src_eu_adr"],
-    "version": "1.1.0",
+    "source_ids": ["src_hobis", "src_hobis_scope", "src_eu_adr", "src_servicer_mediation", "src_hobis_form", "src_hobis_paper"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "next_step_el": "Για μεσολάβηση, ελέγξτε τον κατάλογο των παρόχων που συμμετέχουν. Κρατήστε το αποδεικτικό του πρώτου παραπόνου και εξηγήστε ποιο ποσό ή ποια ενέργεια αμφισβητείτε.",
-    "next_step_en": "For mediation, check the list of participating providers. Keep proof of your first complaint and specify the amount or action you dispute.",
-    "reading_source_id": "src_hobis"
+    "next_step_el": "Κρατήστε τον αριθμό της υπόθεσης. Αν ο Μεσολαβητής ζητήσει διευκρινίσεις, αναφέρετε τον αριθμό αυτό στην απάντησή σας.",
+    "next_step_en": "Keep your case reference. Quote it if the Ombudsman asks for more information.",
+    "reading_source_id": "src_hobis",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Ξεκινήστε από την υπηρεσία παραπόνων του παρόχου. Αν η διαφορά παραμένει, βρείτε την ημερομηνία του παραπόνου σας. Από εκείνη την ημέρα έχετε ένα έτος για να απευθυνθείτε στον ΕΧΜ.",
+          "text_en": "Start with the provider’s complaints team. If the dispute continues, find the date you complained. You have one year from that date to contact the Financial Ombudsman.",
+          "source_ids": [
+            "src_hobis",
+            "src_hobis_scope"
+          ],
+          "link_id": "src_hobis"
+        },
+        {
+          "text_el": "Ελέγξτε αν το ίδρυμα έχει εγκατάσταση στην Ελλάδα και συμμετέχει στη διαδικασία. Η μεσολάβηση είναι δωρεάν για ιδιώτες και επιχειρήσεις με ετήσιο κύκλο εργασιών έως 3 εκατομμύρια ευρώ.",
+          "text_en": "Check that the provider is established in Greece and participates in the scheme. Mediation is free for individuals and businesses with annual turnover of up to €3 million.",
+          "source_ids": [
+            "src_hobis_scope"
+          ],
+          "link_id": "src_hobis_scope"
+        },
+        {
+          "text_el": "Για διαχειριστή δανείου, ζητήστε να σας κατονομάσει τον φορέα με τον οποίο συνεργάζεται. Μπορεί να είναι ο ΕΧΜ ή άλλος αναγνωρισμένος φορέας επίλυσης διαφορών.",
+          "text_en": "Ask a loan servicer to name the body it works with. This may be the Financial Ombudsman or another recognised dispute resolution body.",
+          "source_ids": [
+            "src_servicer_mediation",
+            "src_hobis_scope"
+          ],
+          "link_id": "src_servicer_mediation"
+        },
+        {
+          "text_el": "Ο ΕΧΜ δεν εξετάζει υποθέσεις που κρίθηκαν ή εξετάζονται από δικαστήριο ή άλλο φορέα επίλυσης διαφορών. Εξαιρούνται επίσης η ρύθμιση οφειλής και η εμπορική πολιτική, όπως το ύψος μιας προμήθειας ή η άρνηση δανείου.",
+          "text_en": "The Ombudsman cannot take a case a court or another dispute resolution body has considered or is considering. Debt restructuring and business policy, such as fee levels or a refusal to lend, are also excluded.",
+          "source_ids": [
+            "src_hobis_scope"
+          ]
+        },
+        {
+          "text_el": "Ετοιμάστε το αρχικό παράπονο, αποδεικτικό υποβολής, τυχόν απάντηση και τα σχετικά σημεία της σύμβασης ή της κίνησης. Περιγράψτε τι πήγε στραβά και ποια λύση ζητάτε.",
+          "text_en": "Gather your complaint, proof of filing, any reply and the relevant parts of the agreement or statement. Explain what went wrong and what outcome you want.",
+          "source_ids": [
+            "src_hobis_scope",
+            "src_hobis_form"
+          ]
+        },
+        {
+          "text_el": "Για ηλεκτρονική υποβολή, ανοίξτε τη φόρμα και συνδεθείτε με Taxisnet. Ελέγξτε τον πάροχο, τα στοιχεία και τα συνημμένα. Υποβάλετε το παράπονο και κρατήστε την επιβεβαίωση.",
+          "text_en": "To file online, open the form and sign in with Taxisnet. Check the provider, details and attachments. Submit your complaint and save the confirmation.",
+          "source_ids": [
+            "src_hobis_form",
+            "src_hobis"
+          ],
+          "link_id": "src_hobis_form"
+        },
+        {
+          "text_el": "Αν είστε ιδιώτης και δεν μπορείτε να συνδεθείτε, επιλέξτε «Λήψη» στο έντυπο για φυσικά πρόσωπα. Ακολουθήστε τις οδηγίες του εντύπου και κρατήστε αντίγραφο με αποδεικτικό αποστολής.",
+          "text_en": "If you’re applying as an individual and can’t sign in, select “Λήψη” to download the paper form. Follow its instructions and keep a copy and proof of sending.",
+          "source_ids": [
+            "src_hobis_paper"
+          ],
+          "link_id": "src_hobis_paper"
+        }
+      ]
+    }
   },
   {
     "id": "proc_insurance_dispute",
@@ -1818,14 +2011,72 @@
     "category": "banking_finance",
     "remedy_type": "mediation_adr",
     "territorial_scope": "GR",
-    "title_el": "Διαφορά με την ασφαλιστική σας εταιρεία",
-    "title_en": "A dispute with your insurer",
+    "title_el": "Μεσολάβηση σε διαφορά με ασφαλιστική εταιρεία",
+    "title_en": "Mediation in a dispute with your insurer",
     "summary_el": "Για θέμα ασφάλισης αυτοκινήτου, υγείας ή κατοικίας, στείλτε πρώτα γραπτό παράπονο στην ασφαλιστική σας εταιρεία. Αν δεν βρεθεί λύση, δείτε αν μπορεί να μεσολαβήσει ο Συνήγορος του Καταναλωτή.",
     "summary_en": "For a car, health or home insurance dispute, complain to your insurer in writing first. If that doesn’t resolve the issue, check whether the Consumer Ombudsman can mediate.",
     "keywords": ["ασφαλεια", "ασφαλιστικη", "αποζημιωση ασφαλειας", "συμβολαιο υγειας", "αυτοκινητο", "insurance", "insurer", "claim denied", "asfaleia", "asfalistiki"],
     "predicates": [
-      { "fact_key": "sector", "op": "equals", "value": "insurance", "critical": true },
-      { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true }
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "insurance",
+        "critical": true
+      },
+      {
+        "fact_key": "insurance_role",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "prior_company_contact",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "finance_unresolved",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "insurance_goal",
+        "op": "equals",
+        "value": "mediation",
+        "critical": true
+      },
+      {
+        "fact_key": "insurance_private",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "insurer_in_gr",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "insurance_receipt",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "court_filed",
+        "op": "equals",
+        "value": false,
+        "critical": true
+      },
+      {
+        "fact_key": "insurance_in_time",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      }
     ],
     "exclusions_el": ["Τα θέματα ιδιωτικής ασφάλισης εξετάζονται χωριστά από τις τραπεζικές διαφορές που αναλαμβάνει ο Ελληνικός Χρηματοοικονομικός Μεσολαβητής."],
     "exclusions_en": ["Private insurance disputes follow a separate process from banking and investment complaints handled by the Hellenic Financial Ombudsman."],
@@ -1835,15 +2086,15 @@
     "evidence_checklist_en": ["Insurance policy", "Claim notification or letter refusing the claim", "Receipts for expenses", "Earlier correspondence with your insurer"],
     "deadline_rule": {
       "trigger_event": "knowledge_date",
-      "amount": null,
+      "amount": 1,
       "unit": "calendar_years",
       "is_verified": false,
       "suspends_other_deadlines": false,
-      "note_el": "Η ασφαλιστική έχει 50 ημερολογιακές ημέρες από την υποβολή της αιτίασης για αιτιολογημένη γραπτή απάντηση. Για τον Συνήγορο του Καταναλωτή ισχύει χωριστή προθεσμία 1 έτους από την πλήρη γνώση της βλαπτικής πράξης ή παράλειψης. Ελέγξτε χωριστά την παραγραφή της αξίωσής σας.",
-      "note_en": "The insurer has 50 calendar days from your formal complaint to give a reasoned written reply. The Consumer Ombudsman has a separate filing limit of 1 year from full knowledge of the harmful act or omission. Check the limitation period for your insurance claim separately.",
+      "note_el": "Για την αναφορά στον Συνήγορο έχετε ένα έτος από την πλήρη γνώση της πράξης ή παράλειψης που σας έβλαψε. Ελέγξτε χωριστά πότε παραγράφεται η αξίωσή σας.",
+      "note_en": "You have one year to contact the Ombudsman from the day you knew the full facts of the act or omission that harmed you. Check the limitation period for your claim separately.",
       "source_ids": [
         "src_synigoros_katanaloti",
-        "src_insurer_complaints"
+        "src_ombudsman_limit"
       ]
     },
     "channel": {
@@ -1854,18 +2105,76 @@
       "requires_taxisnet": true,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-27"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": true,
     "template_id": "tpl_consumer_ombudsman_adr",
-    "source_ids": ["src_synigoros_katanaloti", "src_insurer_complaints", "src_eu_adr"],
-    "version": "1.1.0",
+    "source_ids": ["src_synigoros_katanaloti", "src_insurer_complaints", "src_eu_adr", "src_ombudsman_limit", "src_ombudsman_finance", "src_ombudsman_competence", "src_no_email_ombudsman"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "next_step_el": "Αν διαφωνείτε με τον χειρισμό της ζημιάς, στείλτε χωριστή γραπτή αιτίαση στην ασφαλιστική. Η αναγγελία ζημιάς από μόνη της δεν αρκεί.",
-    "next_step_en": "If you disagree with how the insurer handled your claim, send a separate written complaint. Reporting the loss alone doesn’t count as a complaint.",
-    "reading_source_id": "src_insurer_complaints"
+    "next_step_el": "Φυλάξτε αντίγραφο της αναφοράς. Αν προταθεί συμβιβασμός, ελέγξτε τι καλύπτει και τι σημαίνει για τυχόν άλλες αξιώσεις σας πριν συμφωνήσετε.",
+    "next_step_en": "Keep a copy of the complaint. Before accepting a settlement, check what it covers and how it affects any other claims.",
+    "reading_source_id": "src_ombudsman_finance",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Ελέγξτε ότι πρόκειται για ιδιωτική σας ασφάλιση σε εταιρεία με έδρα στην Ελλάδα. Βρείτε το ασφαλιστήριο, το παραστατικό και το γραπτό παράπονο. Εξηγήστε τι δεν λύθηκε μετά την επικοινωνία σας.",
+          "text_en": "Check that this is a personal policy with an insurer based in Greece. Find the policy, proof of the transaction and your written complaint. Explain what remains unresolved.",
+          "source_ids": [
+            "src_ombudsman_finance",
+            "src_ombudsman_competence",
+            "src_insurer_complaints"
+          ],
+          "link_id": "src_ombudsman_finance"
+        },
+        {
+          "text_el": "Βεβαιωθείτε ότι δεν έχει ξεκινήσει δικαστική διαδικασία για την ίδια διαφορά. Ο Συνήγορος βοηθά να βρεθεί κοινά αποδεκτή λύση.",
+          "text_en": "Check that no court proceedings have started over the same dispute. The Ombudsman helps both sides reach an agreement.",
+          "source_ids": [
+            "src_ombudsman_competence",
+            "src_synigoros_katanaloti"
+          ],
+          "link_id": "src_ombudsman_competence"
+        },
+        {
+          "text_el": "Σημειώστε πότε μάθατε πλήρως τι έκανε ή παρέλειψε να κάνει η επιχείρηση και πώς σας έβλαψε. Έχετε ένα έτος από τότε για την αναφορά. Μην περιμένετε την απάντηση της επιχείρησης αν κινδυνεύετε να χάσετε την προθεσμία.",
+          "text_en": "Note when you learned the full facts about what the business did or failed to do and how it harmed you. You have one year from then to file. Don’t wait for a reply if that could make you miss the deadline.",
+          "source_ids": [
+            "src_ombudsman_limit",
+            "src_synigoros_katanaloti"
+          ],
+          "link_id": "src_ombudsman_limit"
+        },
+        {
+          "text_el": "Περιγράψτε με ημερομηνίες τι συνέβη, τη ζημιά και τη λύση που ζητάτε. Επισυνάψτε το παραστατικό και την αλληλογραφία. Η επιχείρηση θα λάβει αυτούσιο το κείμενο της αναφοράς σας. Αφαιρέστε όσα προσωπικά στοιχεία δεν χρειάζονται.",
+          "text_en": "Give a dated account of what happened, the harm you suffered and what you want the business to do. Attach your receipt and correspondence. The business will get the full text of your complaint. Remove unnecessary personal details.",
+          "source_ids": [
+            "src_synigoros_katanaloti"
+          ]
+        },
+        {
+          "text_el": "Νέα αναφορά με email δεν γίνεται δεκτή. Αν δεν μπορείτε να χρησιμοποιήσετε την ηλεκτρονική φόρμα, δείτε στην επίσημη σελίδα πώς θα καταθέσετε την αναφορά ταχυδρομικά ή αυτοπροσώπως.",
+          "text_en": "New complaints aren’t accepted by email. If you can’t use the online form, check the official page for postal and in-person filing instructions.",
+          "source_ids": [
+            "src_no_email_ombudsman",
+            "src_synigoros_katanaloti"
+          ],
+          "link_id": "src_no_email_ombudsman"
+        },
+        {
+          "text_el": "Για ηλεκτρονική υποβολή, ανοίξτε τη φόρμα και συνδεθείτε με Taxisnet. Ελέγξτε την αναφορά και τα συνημμένα πριν την υποβάλετε. Όποιον τρόπο κι αν επιλέξετε, κρατήστε αντίγραφο και αποδεικτικό παραλαβής.",
+          "text_en": "To file online, open the form and sign in with Taxisnet. Review the complaint and attachments before submitting. However you file, keep a copy and proof of receipt.",
+          "source_ids": [
+            "src_synigoros_katanaloti",
+            "src_ombudsman_limit"
+          ],
+          "link_id": "src_synigoros_katanaloti"
+        }
+      ]
+    }
   },
   {
     "id": "proc_airline_eu261_step1",
@@ -4679,18 +4988,97 @@
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-26"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": true,
     "template_id": "tpl_debt_frequency",
-    "source_ids": ["src_debt", "src_gr_debt"],
-    "version": "1.1.0",
+    "source_ids": ["src_debt", "src_gr_debt", "src_debt_privacy", "src_debt_register", "src_debt_calls", "src_servicer_calls", "src_debt_records", "src_bar_directory", "src_market_report_options", "src_market_monitoring", "src_consumer_wizard", "src_aaeapk_mykataggelies"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Ζητήστε γραπτώς από τον πιστωτή να σας πει ποια εταιρεία ανέλαβε την ενημέρωση. Συγκρίνετε τις ημερομηνίες με το ιστορικό κλήσεων.",
     "next_step_en": "Ask the creditor in writing which company it asked to contact you. Compare the dates with your call history.",
-    "reading_source_id": "src_debt"
+    "reading_source_id": "src_debt",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Ανοίξτε το ιστορικό κλήσεων. Σημειώστε ημέρα, ώρα, αν απαντήσατε και για ποια οφειλή σάς κάλεσαν. Ξεχωρίστε τις αναπάντητες κλήσεις από τις συνομιλίες.",
+          "text_en": "Open your call log. Note the date, time, whether you answered and which debt the call concerned. Keep missed calls separate from conversations.",
+          "source_ids": [
+            "src_debt",
+            "src_debt_privacy"
+          ],
+          "link_id": "src_debt"
+        },
+        {
+          "text_el": "Ζητήστε το ονοματεπώνυμο και την ιδιότητα του καλούντος, την επωνυμία της εταιρείας και τον αριθμό μητρώου της. Στα «Μητρώα» ανοίξτε το «Μητρώο Εταιρειών Ενημέρωσης Οφειλετών» και συγκρίνετε τα στοιχεία.",
+          "text_en": "Ask for the caller’s name and role, the company name and its registration number. Under “Μητρώα”, open “Μητρώο Εταιρειών Ενημέρωσης Οφειλετών” and compare the details.",
+          "source_ids": [
+            "src_debt_register",
+            "src_gr_debt"
+          ],
+          "link_id": "src_debt_register"
+        },
+        {
+          "text_el": "Η εταιρεία ενημέρωσης μπορεί να τηλεφωνεί αφού περάσουν δέκα ημέρες από τότε που η οφειλή έγινε ληξιπρόθεσμη, εργάσιμες ημέρες από τις 09:00 έως τις 20:00. Στον χώρο εργασίας σας μόνο αν δηλώσατε αυτόν τον αριθμό ως μοναδικό τηλέφωνο επικοινωνίας.",
+          "text_en": "A debt notification company may call after ten days have passed since the debt fell due, on working days from 09:00 to 20:00. It may call your workplace only if you gave that number as your sole contact number.",
+          "source_ids": [
+            "src_debt_calls",
+            "src_gr_debt"
+          ],
+          "link_id": "src_debt_calls"
+        },
+        {
+          "text_el": "Ελέγξτε αν σας ενοχλούν συχνότερα από μία φορά κάθε δεύτερη ημέρα. Ο κανόνας συχνότητας ισχύει και για δικηγόρο που επικοινωνεί για λογαριασμό πιστωτή. Για αγοραστές και διαχειριστές πιστώσεων δείτε και το άρθρο 13 του ν. 5072/2023.",
+          "text_en": "Check for contact more than once every other day. This frequency limit also applies to a lawyer contacting you for a creditor. For credit purchasers and servicers see also Article 13 of Greek Law 5072/2023.",
+          "source_ids": [
+            "src_servicer_calls",
+            "src_debt_calls"
+          ],
+          "link_id": "src_servicer_calls"
+        },
+        {
+          "text_el": "Αν είστε ο οφειλέτης, ζητήστε από την εταιρεία ενημέρωσης αντίγραφο με τα στοιχεία των τηλεφωνικών επικοινωνιών σας. Πρέπει να σας το δώσει δωρεάν μέσα σε δέκα ημέρες. Συγκρίνετέ το με το ιστορικό σας.",
+          "text_en": "If you are the debtor, ask the notification company for a copy of the call details. It must supply this free of charge within ten days. Compare it with your call log.",
+          "source_ids": [
+            "src_debt_records",
+            "src_debt_privacy"
+          ],
+          "link_id": "src_debt_records"
+        },
+        {
+          "text_el": "Αν σας κάλεσε δικηγόρος, εντοπίστε τον σύλλογο στον οποίο ανήκει και ρωτήστε πώς υποβάλλεται αναφορά. Τα επόμενα βήματα αφορούν κλήσεις από εταιρείες.",
+          "text_en": "For calls from a lawyer, find their bar association and ask how to file a report. The following steps concern calls from companies.",
+          "source_ids": [
+            "src_bar_directory",
+            "src_debt_calls"
+          ],
+          "link_id": "src_bar_directory"
+        },
+        {
+          "text_el": "Για οχλήσεις από εταιρεία, επιλέξτε επώνυμη ή ανώνυμη καταγγελία καταναλωτή, ανάλογα με τις διαθέσιμες επιλογές. Περιορίστε τα συνημμένα στις επίμαχες κλήσεις. Καλύψτε άσχετες επαφές και αριθμούς.",
+          "text_en": "For calls from a company, choose a named or anonymous consumer report where available. Include only the calls in question. Hide unrelated contacts and numbers.",
+          "source_ids": [
+            "src_market_report_options",
+            "src_market_monitoring",
+            "src_debt_privacy"
+          ],
+          "link_id": "src_market_report_options"
+        },
+        {
+          "text_el": "Στον Οδηγό Καταγγελίας επιλέξτε χώρα και αναζητήστε την ενημέρωση οφειλετών. Περιγράψτε ποιος κάλεσε, πότε και τι συνέβη. Ελέγξτε την καταγγελία, υποβάλετέ τη και κρατήστε την επιβεβαίωση.",
+          "text_en": "In the complaint wizard choose the country and look for the section on contact with debtors. Say who called, when and what happened. Check the report, submit it and save the confirmation.",
+          "source_ids": [
+            "src_consumer_wizard",
+            "src_debt",
+            "src_aaeapk_mykataggelies"
+          ],
+          "link_id": "src_consumer_wizard"
+        }
+      ]
+    }
   },
   {
     "id": "proc_debt_third",
@@ -4747,24 +5135,100 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "information_only",
-      "official_url": "https://kataggelies.mindev.gov.gr/%CE%B5%CE%BD%CE%B7%CE%BC%CE%AD%CF%81%CF%89%CF%83%CE%B7-%CE%BA%CE%B1%CF%84%CE%B1%CE%BD%CE%B1%CE%BB%CF%89%CF%84%CF%8E%CE%BD/%CE%BB%CE%BF%CE%B9%CF%80%CE%AC-%CF%87%CF%81%CE%B7%CE%BC%CE%B1%CF%84%CE%BF-%CE%BF%CE%B9%CE%BA%CE%BF%CE%BD%CE%BF%CE%BC%CE%B9%CE%BA%CE%AC/",
+      "official_url": "https://www.dpa.gr/enimerwtiko/thematikes_enotites/xrimatopistotika/etairiesenimerwshsofeiletwn/faq_eeo",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-26"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": true,
     "template_id": "tpl_debt_third",
-    "source_ids": ["src_debt", "src_gr_debt"],
-    "version": "1.1.0",
+    "source_ids": ["src_debt", "src_gr_debt", "src_debt_records", "src_debt_privacy", "src_gdpr_2016_679", "src_dpa_gr", "src_dpa_general", "src_dpa_kinds", "src_dpa_portal"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "next_step_el": "Ζητήστε γραπτώς από τον πιστωτή να σας πει ποια εταιρεία ανέλαβε την ενημέρωση. Συγκρίνετε τις ημερομηνίες με το ιστορικό κλήσεων.",
-    "next_step_en": "Ask the creditor in writing which company it asked to contact you. Compare the dates with your call history.",
-    "reading_source_id": "src_debt"
+    "next_step_el": "Αν το τηλέφωνο είναι δικό σας και αναζητούν άλλον, ζητήστε να διορθώσουν την καταχώριση. Φυλάξτε το αίτημα και σημειώστε αν σας ξανακάλεσαν.",
+    "next_step_en": "If they keep calling your number for someone else, ask them to correct their records. Keep your request and note any further calls.",
+    "reading_source_id": "src_debt_privacy",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Σημειώστε πότε έγινε η κλήση, ποιος απάντησε και τι ακριβώς ειπώθηκε για την οφειλή. Διευκρινίστε αν ο συνομιλητής ήταν εγγυητής ή συνοφειλέτης. Αρκεί η ιδιότητά του για τις σημειώσεις σας.",
+          "text_en": "Note when the call took place, who answered and exactly what was said about the debt. Was the person a guarantor or joint debtor? Their role is enough for your notes.",
+          "source_ids": [
+            "src_gr_debt",
+            "src_debt_records"
+          ],
+          "link_id": "src_gr_debt"
+        },
+        {
+          "text_el": "Ξεχωρίστε την καταγραφή της κλήσης από την αποκάλυψη της οφειλής. Ο οφειλέτης και το άλλο πρόσωπο που απάντησε μπορούν να ζητήσουν πρόσβαση στα δεδομένα που αφορούν τον καθένα, αφού ταυτοποιηθούν.",
+          "text_en": "Recording a call and disclosing a debt are separate issues. The debtor and the person who answered can each request access to their own data after confirming their identity.",
+          "source_ids": [
+            "src_debt_privacy",
+            "src_debt_records",
+            "src_gdpr_2016_679"
+          ],
+          "link_id": "src_debt_privacy"
+        },
+        {
+          "text_el": "Αν αναζητούν άλλον στο τηλέφωνό σας, γράψτε στον πιστωτή ή στην εταιρεία από επίσημο κανάλι. Δείξτε με τα αναγκαία μόνο στοιχεία ότι η γραμμή είναι δική σας και δεν έχετε σχέση με την οφειλή. Ζητήστε διόρθωση, διαγραφή ή περιορισμό χρήσης του αριθμού.",
+          "text_en": "If they’re trying to reach someone else, write to the creditor or company through an official channel. Show only what is needed to prove the line is yours and you have no connection to the debt. Ask them to correct, delete or restrict use of your number.",
+          "source_ids": [
+            "src_gdpr_2016_679",
+            "src_debt_privacy"
+          ],
+          "link_id": "src_gdpr_2016_679"
+        },
+        {
+          "text_el": "Αν οι κλήσεις συνεχιστούν και δεν ικανοποιηθεί το αίτημά σας ή περάσει η προθεσμία χωρίς απάντηση, επιλέξτε καταγγελία για παραβίαση δικαιώματος. Επισυνάψτε το αίτημα και τυχόν απάντηση.",
+          "text_en": "If the calls continue and your request is refused or the reply period expires, choose a complaint about a breach of your data rights. Attach your request and any reply.",
+          "source_ids": [
+            "src_dpa_gr",
+            "src_debt_privacy"
+          ],
+          "link_id": "src_dpa_gr"
+        },
+        {
+          "text_el": "Αν θεωρείτε ότι αποκαλύφθηκαν στοιχεία της οφειλής χωρίς νόμιμο λόγο, ζητήστε εξηγήσεις και εξετάστε τη γενική καταγγελία στην Αρχή. Η φόρμα για διαφημιστικές κλήσεις αφορά άλλο θέμα.",
+          "text_en": "If you believe debt details were disclosed unlawfully, ask for an explanation and check the authority’s general complaint form. The marketing calls form covers a different issue.",
+          "source_ids": [
+            "src_dpa_general",
+            "src_dpa_kinds",
+            "src_gdpr_2016_679"
+          ],
+          "link_id": "src_dpa_general"
+        },
+        {
+          "text_el": "Συνδεθείτε στην πύλη της Αρχής ως πολίτης με τους κωδικούς σας στο Taxisnet. Επιλέξτε «Υποβολή καταγγελίας».",
+          "text_en": "Sign in to the authority’s portal as an individual with your Taxisnet account. Choose “Υποβολή καταγγελίας” to file a complaint.",
+          "source_ids": [
+            "src_dpa_portal",
+            "src_dpa_kinds"
+          ],
+          "link_id": "src_dpa_portal"
+        },
+        {
+          "text_el": "Περιγράψτε το περιστατικό με ημερομηνίες και εξηγήστε τι θεωρείτε παράνομο. Στα «Συνημμένα» προσθέστε τα σχετικά αποδεικτικά και σημειώστε πού ακριβώς φαίνεται το πρόβλημα.",
+          "text_en": "Give dates and explain what you think was unlawful. Attach evidence under “Συνημμένα” and mark the passages that show the problem.",
+          "source_ids": [
+            "src_dpa_general"
+          ]
+        },
+        {
+          "text_el": "Ελέγξτε τα υποχρεωτικά πεδία και τα συνημμένα. Υποβάλετε τη φόρμα και κρατήστε την επιβεβαίωση. Αν δεν μπορείτε να συνδεθείτε για λόγο που μπορείτε να τεκμηριώσετε, δείτε στην Αρχή τους εναλλακτικούς τρόπους υποβολής.",
+          "text_en": "Check the required fields and attachments. Submit the form and keep the confirmation. If you can document why you can’t sign in, check the authority’s alternative filing methods.",
+          "source_ids": [
+            "src_dpa_kinds"
+          ],
+          "link_id": "src_dpa_kinds"
+        }
+      ]
+    }
   },
   {
     "id": "proc_debt_hidden",
@@ -4827,24 +5291,84 @@
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-26"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": true,
     "template_id": "tpl_debt_hidden",
-    "source_ids": ["src_debt", "src_gr_debt"],
-    "version": "1.1.0",
+    "source_ids": ["src_debt", "src_gr_debt", "src_debt_privacy", "src_debt_records", "src_debt_register", "src_market_report_options", "src_market_monitoring", "src_consumer_wizard", "src_aaeapk_mykataggelies"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Ζητήστε γραπτώς από τον πιστωτή να σας πει ποια εταιρεία ανέλαβε την ενημέρωση. Συγκρίνετε τις ημερομηνίες με το ιστορικό κλήσεων.",
     "next_step_en": "Ask the creditor in writing which company it asked to contact you. Compare the dates with your call history.",
-    "reading_source_id": "src_debt"
+    "reading_source_id": "src_debt",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Σημειώστε ημέρα, ώρα και διάρκεια. Κρατήστε στιγμιότυπο με την ένδειξη απόκρυψης. Καταγράψτε με δικά σας λόγια πώς συστήθηκε ο καλών και για ποιον είπε ότι ενεργεί.",
+          "text_en": "Note the date, time and duration. Save a screenshot showing that the number was withheld. In your own words, record how the caller introduced themselves and who they said they represented.",
+          "source_ids": [
+            "src_debt",
+            "src_debt_privacy"
+          ],
+          "link_id": "src_debt"
+        },
+        {
+          "text_el": "Η εταιρεία ενημέρωσης οφειλετών οφείλει να εμφανίζει τον αριθμό της. Αν δεν ξέρετε ποιος κάλεσε, επικοινωνήστε με τον πιστωτή από επίσημο κανάλι και ζητήστε να ταυτοποιήσει την εταιρεία.",
+          "text_en": "A debt notification company must display its number. If you don’t know who called, use the creditor’s official contact details to ask which company was appointed.",
+          "source_ids": [
+            "src_gr_debt",
+            "src_debt_records"
+          ],
+          "link_id": "src_gr_debt"
+        },
+        {
+          "text_el": "Ζητήστε το ονοματεπώνυμο και την ιδιότητα του καλούντος, την επωνυμία της εταιρείας και τον αριθμό μητρώου της. Στα «Μητρώα» ανοίξτε το «Μητρώο Εταιρειών Ενημέρωσης Οφειλετών» και συγκρίνετε τα στοιχεία.",
+          "text_en": "Ask for the caller’s name and role, the company name and its registration number. Under “Μητρώα”, open “Μητρώο Εταιρειών Ενημέρωσης Οφειλετών” and compare the details.",
+          "source_ids": [
+            "src_debt_register",
+            "src_gr_debt"
+          ],
+          "link_id": "src_debt_register"
+        },
+        {
+          "text_el": "Για έλεγχο συγκεκριμένης καταγγελίας, ο οφειλέτης μπορεί να ζητήσει από τον πάροχο τηλεφωνίας τα στοιχεία του άρθρου 6 παρ. 8. Χορηγούνται δωρεάν εντός δέκα ημερών από την αίτηση, μόνο εφόσον τηρούνται για τη χρέωση. Η ταυτοποίηση δεν είναι βέβαιη.",
+          "text_en": "To investigate a specific complaint, the debtor can ask the phone provider for the details in Article 6(8). The provider must supply them free within ten days of the request only if kept for billing. The caller may remain unidentified.",
+          "source_ids": [
+            "src_debt_records"
+          ],
+          "link_id": "src_debt_records"
+        },
+        {
+          "text_el": "Για οχλήσεις από εταιρεία, επιλέξτε επώνυμη ή ανώνυμη καταγγελία καταναλωτή, ανάλογα με τις διαθέσιμες επιλογές. Περιορίστε τα συνημμένα στις επίμαχες κλήσεις. Καλύψτε άσχετες επαφές και αριθμούς.",
+          "text_en": "For calls from a company, choose a named or anonymous consumer report where available. Include only the calls in question. Hide unrelated contacts and numbers.",
+          "source_ids": [
+            "src_market_report_options",
+            "src_market_monitoring",
+            "src_debt_privacy"
+          ],
+          "link_id": "src_market_report_options"
+        },
+        {
+          "text_el": "Στον Οδηγό Καταγγελίας επιλέξτε χώρα και αναζητήστε την ενημέρωση οφειλετών. Περιγράψτε ποιος κάλεσε, πότε και τι συνέβη. Ελέγξτε την καταγγελία, υποβάλετέ τη και κρατήστε την επιβεβαίωση.",
+          "text_en": "In the complaint wizard choose the country and look for the section on contact with debtors. Say who called, when and what happened. Check the report, submit it and save the confirmation.",
+          "source_ids": [
+            "src_consumer_wizard",
+            "src_debt",
+            "src_aaeapk_mykataggelies"
+          ],
+          "link_id": "src_consumer_wizard"
+        }
+      ]
+    }
   },
   {
     "id": "proc_bank_report",
     "authority_id": "guide_bank",
     "category": "bank_supervision",
-    "remedy_type": "information",
+    "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
     "title_el": "Αναφορά για εποπτικό έλεγχο τράπεζας",
     "title_en": "Report a financial institution to the regulator",
@@ -4894,25 +5418,72 @@
     ],
     "deadline_rule": null,
     "channel": {
-      "channel_type": "information_only",
-      "official_url": "https://www.bankofgreece.gr/kiries-leitourgies/epopteia/pistwtika-idrymata/kataggelies-sthn-tte",
+      "channel_type": "web_handoff",
+      "official_url": "https://www.bankofgreece.gr/xristika/forma-epikoinwnias?subject=39",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-26"
+      "verified_at": "2026-12-29",
+      "summary_limit": 10000
     },
     "lawyer_recommended": false,
     "template_id": "tpl_bank_report",
-    "source_ids": ["src_bank", "src_hobis_scope", "src_gr_supervision"],
-    "version": "1.1.0",
+    "source_ids": ["src_bank", "src_hobis_scope", "src_gr_supervision", "src_bank_form"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Για προσωπική διαφορά, απευθυνθείτε χωριστά στην τράπεζα. Κρατήστε την απάντηση για τυχόν αίτημα μεσολάβησης.",
     "next_step_en": "For an individual dispute, contact the bank separately. Keep its reply in case you request mediation.",
-    "reading_source_id": "src_bank"
+    "reading_source_id": "src_bank",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Ελέγξτε την επωνυμία του ιδρύματος στη σύμβαση και αν υπάγεται στην εποπτεία της Τράπεζας της Ελλάδος. Η φόρμα αυτού του οδηγού αφορά εμπορικές τράπεζες.",
+          "text_en": "Check the institution’s legal name on the agreement and whether the Bank of Greece supervises it. The form here is for commercial banks.",
+          "source_ids": [
+            "src_gr_supervision",
+            "src_bank"
+          ],
+          "link_id": "src_gr_supervision"
+        },
+        {
+          "text_el": "Περιγράψτε την πρακτική που ζητάτε να ελεγχθεί. Για παράδειγμα, αν μια προμήθεια δεν φαινόταν στο τιμολόγιο της τράπεζας, γράψτε πού κοιτάξατε και πότε χρεωθήκατε. Το ύψος της προμήθειας δεν ελέγχεται εδώ.",
+          "text_en": "Describe the practice you want investigated. If a fee was missing from the bank’s published tariff, say where you looked and when you were charged. This review does not cover the amount of the fee.",
+          "source_ids": [
+            "src_bank"
+          ],
+          "link_id": "src_bank"
+        },
+        {
+          "text_el": "Για υπολογισμό τόκων, απάτη ή διαφωνία για τη σύμβαση, ζητήστε πρώτα λύση από την τράπεζα. Ελέγξτε χωριστά αν χωρεί μεσολάβηση. Για οχλήσεις επιλέξτε τον οδηγό για κλήσεις οφειλών.",
+          "text_en": "For an interest calculation, fraud or a contract dispute, contact your bank first. Check mediation separately. For repeated debt calls use the debt calls guide.",
+          "source_ids": [
+            "src_hobis_scope",
+            "src_bank"
+          ],
+          "link_id": "src_hobis_scope"
+        },
+        {
+          "text_el": "Ανοίξτε τη φόρμα και ελέγξτε ότι το θέμα αφορά εμπορικές τράπεζες. Γράψτε την επωνυμία, τις ημερομηνίες, την πρακτική και την απάντηση που λάβατε σε έως 10.000 χαρακτήρες.",
+          "text_en": "Open the form and check that the subject is commercial banks. In up to 10,000 characters, give the bank’s name, dates, practice and any reply you received.",
+          "source_ids": [
+            "src_bank_form"
+          ],
+          "link_id": "src_bank_form"
+        },
+        {
+          "text_el": "Συμπληρώστε ονοματεπώνυμο, email και τον κωδικό της εικόνας. Αφαιρέστε περιττά προσωπικά στοιχεία από το κείμενο. Υποβάλετε τη φόρμα και κρατήστε αντίγραφο και τυχόν επιβεβαίωση.",
+          "text_en": "Enter your name, email and the code in the image. Remove unnecessary personal details from the text. Submit the form and keep a copy and any confirmation.",
+          "source_ids": [
+            "src_bank_form"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "proc_bank_mediation",
@@ -4975,18 +5546,81 @@
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-26"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_bank_mediation",
-    "source_ids": ["src_bank", "src_hobis_scope", "src_hobis", "src_eu_adr"],
-    "version": "1.1.0",
+    "source_ids": ["src_bank", "src_hobis_scope", "src_hobis", "src_eu_adr", "src_servicer_mediation", "src_hobis_form", "src_hobis_paper"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Για μεσολάβηση, ελέγξτε τον κατάλογο των παρόχων που συμμετέχουν. Κρατήστε το αποδεικτικό του πρώτου παραπόνου και εξηγήστε ποιο ποσό ή ποια ενέργεια αμφισβητείτε.",
     "next_step_en": "For mediation, check the list of participating providers. Keep proof of your first complaint and specify the amount or action you dispute.",
-    "reading_source_id": "src_hobis"
+    "reading_source_id": "src_hobis",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Ξεκινήστε από την υπηρεσία παραπόνων του παρόχου. Αν η διαφορά παραμένει, βρείτε την ημερομηνία του παραπόνου σας. Από εκείνη την ημέρα έχετε ένα έτος για να απευθυνθείτε στον ΕΧΜ.",
+          "text_en": "Start with the provider’s complaints team. If the dispute continues, find the date you complained. You have one year from that date to contact the Financial Ombudsman.",
+          "source_ids": [
+            "src_hobis",
+            "src_hobis_scope"
+          ],
+          "link_id": "src_hobis"
+        },
+        {
+          "text_el": "Ελέγξτε αν το ίδρυμα έχει εγκατάσταση στην Ελλάδα και συμμετέχει στη διαδικασία. Η μεσολάβηση είναι δωρεάν για ιδιώτες και επιχειρήσεις με ετήσιο κύκλο εργασιών έως 3 εκατομμύρια ευρώ.",
+          "text_en": "Check that the provider is established in Greece and participates in the scheme. Mediation is free for individuals and businesses with annual turnover of up to €3 million.",
+          "source_ids": [
+            "src_hobis_scope"
+          ],
+          "link_id": "src_hobis_scope"
+        },
+        {
+          "text_el": "Για διαχειριστή δανείου, ζητήστε να σας κατονομάσει τον φορέα με τον οποίο συνεργάζεται. Μπορεί να είναι ο ΕΧΜ ή άλλος αναγνωρισμένος φορέας επίλυσης διαφορών.",
+          "text_en": "Ask a loan servicer to name the body it works with. This may be the Financial Ombudsman or another recognised dispute resolution body.",
+          "source_ids": [
+            "src_servicer_mediation",
+            "src_hobis_scope"
+          ],
+          "link_id": "src_servicer_mediation"
+        },
+        {
+          "text_el": "Ο ΕΧΜ δεν εξετάζει υποθέσεις που κρίθηκαν ή εξετάζονται από δικαστήριο ή άλλο φορέα επίλυσης διαφορών. Εξαιρούνται επίσης η ρύθμιση οφειλής και η εμπορική πολιτική, όπως το ύψος μιας προμήθειας ή η άρνηση δανείου.",
+          "text_en": "The Ombudsman cannot take a case a court or another dispute resolution body has considered or is considering. Debt restructuring and business policy, such as fee levels or a refusal to lend, are also excluded.",
+          "source_ids": [
+            "src_hobis_scope"
+          ]
+        },
+        {
+          "text_el": "Ετοιμάστε το αρχικό παράπονο, αποδεικτικό υποβολής, τυχόν απάντηση και τα σχετικά σημεία της σύμβασης ή της κίνησης. Περιγράψτε τι πήγε στραβά και ποια λύση ζητάτε.",
+          "text_en": "Gather your complaint, proof of filing, any reply and the relevant parts of the agreement or statement. Explain what went wrong and what outcome you want.",
+          "source_ids": [
+            "src_hobis_scope",
+            "src_hobis_form"
+          ]
+        },
+        {
+          "text_el": "Για ηλεκτρονική υποβολή, ανοίξτε τη φόρμα και συνδεθείτε με Taxisnet. Ελέγξτε τον πάροχο, τα στοιχεία και τα συνημμένα. Υποβάλετε το παράπονο και κρατήστε την επιβεβαίωση.",
+          "text_en": "To file online, open the form and sign in with Taxisnet. Check the provider, details and attachments. Submit your complaint and save the confirmation.",
+          "source_ids": [
+            "src_hobis_form",
+            "src_hobis"
+          ],
+          "link_id": "src_hobis_form"
+        },
+        {
+          "text_el": "Αν είστε ιδιώτης και δεν μπορείτε να συνδεθείτε, επιλέξτε «Λήψη» στο έντυπο για φυσικά πρόσωπα. Ακολουθήστε τις οδηγίες του εντύπου και κρατήστε αντίγραφο με αποδεικτικό αποστολής.",
+          "text_en": "If you’re applying as an individual and can’t sign in, select “Λήψη” to download the paper form. Follow its instructions and keep a copy and proof of sending.",
+          "source_ids": [
+            "src_hobis_paper"
+          ],
+          "link_id": "src_hobis_paper"
+        }
+      ]
+    }
   },
   {
     "id": "proc_dpa_processing",
@@ -6643,6 +7277,635 @@
             "src_dsa_other_country",
             "src_eett_dsa_routes"
           ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "proc_insurer_first",
+    "authority_id": "guide_insurance",
+    "category": "banking_finance",
+    "remedy_type": "individual_redress",
+    "territorial_scope": "GR",
+    "title_el": "Γραπτό παράπονο στην ασφαλιστική εταιρεία",
+    "title_en": "Write a formal complaint to your insurer",
+    "summary_el": "Αν διαφωνείτε με τον τρόπο που χειρίστηκε την υπόθεσή σας η ασφαλιστική, εξηγήστε γραπτώς τι συνέβη και τι ζητάτε να αλλάξει. Αυτό το παράπονο λέγεται «αιτίαση».",
+    "summary_en": "If you disagree with how the insurer handled your case, explain in writing what happened and what you want it to change. In Greek this formal complaint is called an «αιτίαση».",
+    "keywords": [
+      "ασφαλιστική",
+      "ασφαλιστήριο",
+      "αιτίαση",
+      "ασφάλιστρα",
+      "ασφαλιστική αποζημίωση",
+      "insurance",
+      "insurer",
+      "insurance claim",
+      "policyholder",
+      "asfalistiki",
+      "aitiasi"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "insurance",
+        "critical": true
+      },
+      {
+        "fact_key": "insurance_role",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "prior_company_contact",
+        "op": "equals",
+        "value": false,
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Η αναγγελία ζημιάς, το αίτημα αποζημίωσης ή μια απλή ερώτηση δεν αρκούν ως αιτίαση."
+    ],
+    "exclusions_en": [
+      "Reporting a loss, making a claim or simply asking a question does not count as a formal complaint."
+    ],
+    "warnings_el": [
+      "Πριν στείλετε αντίγραφα, καλύψτε όσες ιατρικές πληροφορίες δεν χρειάζονται για την υπόθεση."
+    ],
+    "warnings_en": [
+      "Before sharing copies of documents, cover any medical details that aren’t needed for the complaint."
+    ],
+    "evidence_checklist_el": [
+      "Ασφαλιστήριο συμβόλαιο",
+      "Αναγγελία ζημιάς ή επιστολή απόρριψης",
+      "Αλληλογραφία με την ασφαλιστική"
+    ],
+    "evidence_checklist_en": [
+      "Insurance policy",
+      "Claim notification or letter refusing the claim",
+      "Earlier correspondence with your insurer"
+    ],
+    "deadline_rule": {
+      "trigger_event": "complaint_submitted_date",
+      "amount": 50,
+      "unit": "calendar_days",
+      "is_verified": false,
+      "suspends_other_deadlines": false,
+      "note_el": "Η ασφαλιστική πρέπει να απαντήσει γραπτώς και αιτιολογημένα μέσα σε 50 ημερολογιακές ημέρες από την υποβολή της αιτίασης.",
+      "note_en": "The insurer must give a written reply explaining its decision within 50 calendar days of your formal complaint.",
+      "source_ids": [
+        "src_insurer_complaints",
+        "src_insurer_procedure"
+      ]
+    },
+    "channel": {
+      "channel_type": "email_handoff",
+      "official_url": "https://www.bankofgreece.gr/kiries-leitourgies/epopteia/epopteia-idiwtikhs-asfalishs/kataggelies-aitiaseis-idiwtikh-asfalish",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-29"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_insurer_first",
+    "source_ids": [
+      "src_insurer_complaints",
+      "src_insurer_procedure",
+      "src_insurer_officer",
+      "src_ombudsman_finance",
+      "src_synigoros_katanaloti",
+      "src_ombudsman_limit",
+      "src_insurer_report"
+    ],
+    "version": "1.2.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24",
+    "next_step_el": "Σημειώστε πότε υποβάλατε την αιτίαση. Αν η διαφορά παραμένει, επιλέξτε αν θέλετε μεσολάβηση ή έλεγχο από την Τράπεζα της Ελλάδος.",
+    "next_step_en": "Note when you filed the complaint. If the problem persists, decide whether to seek mediation or ask the Bank of Greece to investigate.",
+    "reading_source_id": "src_insurer_complaints",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Βρείτε τον αριθμό του ασφαλιστηρίου, την αναγγελία της ζημιάς και την απόφαση που αμφισβητείτε. Ξεχωρίστε το αίτημα πληρωμής από τη διαμαρτυρία για τον χειρισμό του.",
+          "text_en": "Find your policy number, loss notification and the decision you dispute. Separate your claim for payment from your complaint about how it was handled.",
+          "source_ids": [
+            "src_insurer_complaints"
+          ],
+          "link_id": "src_insurer_complaints"
+        },
+        {
+          "text_el": "Στον ιστότοπο της ασφαλιστικής αναζητήστε «Αιτιάσεις». Βρείτε πώς παραλαμβάνει γραπτά παράπονα ο αρμόδιος υπεύθυνος της εταιρείας.",
+          "text_en": "Look for “Αιτιάσεις” on the insurer’s website. Check how to send a written complaint to the company’s complaints officer.",
+          "source_ids": [
+            "src_insurer_officer",
+            "src_insurer_procedure"
+          ],
+          "link_id": "src_insurer_officer"
+        },
+        {
+          "text_el": "Γράψτε «Αιτίαση» στο θέμα, εξηγήστε με τι διαφωνείτε και τι ζητάτε. Στείλτε μόνο τα αναγκαία έγγραφα με τον τρόπο που ορίζει η εταιρεία. Ζητήστε επιβεβαίωση παραλαβής.",
+          "text_en": "Put “Αιτίαση” in the subject, explain what you disagree with and what you want. Send only essential documents through the channel the insurer specifies. Ask for confirmation of receipt.",
+          "source_ids": [
+            "src_insurer_procedure",
+            "src_insurer_officer"
+          ]
+        },
+        {
+          "text_el": "Σημειώστε την ημερομηνία υποβολής. Μέσα σε 50 ημερολογιακές ημέρες η ασφαλιστική πρέπει να απαντήσει γραπτώς και να εξηγήσει την απόφασή της.",
+          "text_en": "Note the filing date. Within 50 calendar days the insurer must reply in writing and explain its decision.",
+          "source_ids": [
+            "src_insurer_procedure",
+            "src_insurer_complaints"
+          ],
+          "link_id": "src_insurer_procedure"
+        },
+        {
+          "text_el": "Αν θέλετε συμβιβασμό, ελέγξτε έγκαιρα αν μπορεί να μεσολαβήσει ο Συνήγορος του Καταναλωτή. Το έτος για την αναφορά μετρά από την πλήρη γνώση της βλαπτικής πράξης ή παράλειψης.",
+          "text_en": "For a settlement, check promptly whether the Consumer Ombudsman can mediate. The one-year filing period starts when you know the full facts of the act or omission that harmed you.",
+          "source_ids": [
+            "src_ombudsman_finance",
+            "src_synigoros_katanaloti",
+            "src_ombudsman_limit"
+          ],
+          "link_id": "src_ombudsman_finance"
+        },
+        {
+          "text_el": "Αν το πρόβλημα παραμένει και δεν πήρατε έγκαιρη ή τεκμηριωμένη απάντηση, δείτε τη διαδικασία καταγγελίας στην Τράπεζα της Ελλάδος. Η Τράπεζα εξετάζει εποπτικά ζητήματα.",
+          "text_en": "If the problem persists and the reply was late, missing or unsubstantiated, check the Bank of Greece reporting procedure. The Bank examines supervisory issues.",
+          "source_ids": [
+            "src_insurer_report",
+            "src_insurer_complaints"
+          ],
+          "link_id": "src_insurer_report"
+        }
+      ]
+    }
+  },
+  {
+    "id": "proc_insurer_supervision",
+    "authority_id": "guide_insurance",
+    "category": "banking_finance",
+    "remedy_type": "supervisory_complaint",
+    "territorial_scope": "GR",
+    "title_el": "Καταγγελία ασφαλιστικής στην Τράπεζα της Ελλάδος",
+    "title_en": "Report an insurer to the Bank of Greece",
+    "summary_el": "Αν η ασφαλιστική δεν απάντησε εμπρόθεσμα ή δεν τεκμηρίωσε την απάντησή της και το πρόβλημα παραμένει, μπορείτε να ζητήσετε εποπτικό έλεγχο.",
+    "summary_en": "If the insurer missed the reply deadline or gave no reasons for its answer and the problem persists, you can ask for a supervisory review.",
+    "keywords": [
+      "ασφαλιστική",
+      "αιτίαση",
+      "αιτιάσεις",
+      "καταγγελία ασφαλιστικής",
+      "έλεγχος ασφαλιστικής",
+      "insurance",
+      "insurer",
+      "insurance complaint",
+      "report insurer",
+      "kataggelia asfalistikis"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "insurance",
+        "critical": true
+      },
+      {
+        "fact_key": "insurance_role",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "prior_company_contact",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "finance_unresolved",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "insurance_goal",
+        "op": "equals",
+        "value": "review",
+        "critical": true
+      },
+      {
+        "fact_key": "insurance_reply_problem",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Η Τράπεζα της Ελλάδος ασκεί εποπτεία. Δεν μεσολαβεί για την επίλυση της δικής σας διαφοράς ούτε επιδικάζει αποζημιώσεις."
+    ],
+    "exclusions_en": [
+      "The Bank of Greece supervises financial institutions. It doesn’t mediate individual disputes or award compensation."
+    ],
+    "warnings_el": [
+      "Πριν στείλετε αντίγραφα, καλύψτε όσες ιατρικές πληροφορίες δεν χρειάζονται για την υπόθεση."
+    ],
+    "warnings_en": [
+      "Before sharing copies of documents, cover any medical details that aren’t needed for the complaint."
+    ],
+    "evidence_checklist_el": [
+      "Ασφαλιστήριο συμβόλαιο",
+      "Αναγγελία ζημιάς ή επιστολή απόρριψης",
+      "Αλληλογραφία με την ασφαλιστική",
+      "Αιτίαση, αποδεικτικό υποβολής και τυχόν απάντηση"
+    ],
+    "evidence_checklist_en": [
+      "Insurance policy",
+      "Claim notification or letter refusing the claim",
+      "Earlier correspondence with your insurer",
+      "Your formal complaint, proof of filing and any reply"
+    ],
+    "deadline_rule": {
+      "trigger_event": "complaint_submitted_date",
+      "amount": 50,
+      "unit": "calendar_days",
+      "is_verified": false,
+      "suspends_other_deadlines": false,
+      "note_el": "Η ασφαλιστική πρέπει να απαντήσει γραπτώς και αιτιολογημένα μέσα σε 50 ημερολογιακές ημέρες από την υποβολή της αιτίασης.",
+      "note_en": "The insurer must give a written reply explaining its decision within 50 calendar days of your formal complaint.",
+      "source_ids": [
+        "src_insurer_complaints",
+        "src_insurer_procedure"
+      ]
+    },
+    "channel": {
+      "channel_type": "web_handoff",
+      "official_url": "https://www.bankofgreece.gr/xristika/forma-ypovolhs-kataggelias-kata-asfalistikhs-epixeirhshs",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-29",
+      "summary_limit": 10000
+    },
+    "lawyer_recommended": false,
+    "template_id": null,
+    "source_ids": [
+      "src_insurer_complaints",
+      "src_insurer_procedure",
+      "src_insurer_report",
+      "src_ombudsman_finance",
+      "src_synigoros_katanaloti",
+      "src_ombudsman_limit"
+    ],
+    "version": "1.2.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24",
+    "next_step_el": "Για συμβιβασμό με την ασφαλιστική, ελέγξτε χωριστά τις προϋποθέσεις και την προθεσμία του Συνηγόρου του Καταναλωτή.",
+    "next_step_en": "To seek a settlement with your insurer, check the Consumer Ombudsman’s conditions and filing deadline separately.",
+    "reading_source_id": "src_insurer_complaints",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Ελέγξτε την ημερομηνία της γραπτής αιτίασης. Αν έμεινε αναπάντητη για 50 ημερολογιακές ημέρες ή η απάντηση δεν ήταν τεκμηριωμένη, σημειώστε ακριβώς τι παραμένει άλυτο.",
+          "text_en": "Check the date of your written complaint. If 50 calendar days passed without a reply, or the insurer gave no supporting reasons, note exactly what is still unresolved.",
+          "source_ids": [
+            "src_insurer_procedure",
+            "src_insurer_complaints"
+          ],
+          "link_id": "src_insurer_procedure"
+        },
+        {
+          "text_el": "Περιγράψτε ποια παράλειψη ζητάτε να ελεγχθεί και με ποια ιδιότητα κάνετε την καταγγελία. Η Τράπεζα της Ελλάδος δεν ερμηνεύει το συμβόλαιο και δεν αποφασίζει αν θα πληρωθεί η αποζημίωση.",
+          "text_en": "Describe what you want investigated and your role under the policy. The Bank of Greece cannot interpret the contract or decide whether your claim should be paid.",
+          "source_ids": [
+            "src_insurer_complaints"
+          ],
+          "link_id": "src_insurer_complaints"
+        },
+        {
+          "text_el": "Στη φόρμα δηλώστε ότι υποβάλατε αιτίαση και γράψτε πότε. Επιλέξτε θέμα, λόγο και ασφαλιστική εταιρεία. Στο πεδίο «Καταγγελία» έχετε έως 10.000 χαρακτήρες.",
+          "text_en": "Confirm on the form that you complained to the insurer and give the date. Choose the subject, reason and insurer. The “Καταγγελία” field allows up to 10,000 characters.",
+          "source_ids": [
+            "src_insurer_report"
+          ],
+          "link_id": "src_insurer_report"
+        },
+        {
+          "text_el": "Αν επισυνάψετε έγγραφα, συγκεντρώστε την αιτίαση, το αποδεικτικό και την απάντηση σε ένα αρχείο ZIP έως 10 MB. Αφαιρέστε άσχετα ιατρικά στοιχεία.",
+          "text_en": "If you attach documents, put the complaint, proof of filing and any reply in one ZIP file of up to 10 MB. Remove unrelated medical information.",
+          "source_ids": [
+            "src_insurer_report"
+          ]
+        },
+        {
+          "text_el": "Συμπληρώστε ονοματεπώνυμο, email, τηλέφωνο και ιδιότητα. Διαβάστε την ενημέρωση για τα προσωπικά δεδομένα, συμπληρώστε τον κωδικό της εικόνας και ελέγξτε τη φόρμα. Μετά την υποβολή κρατήστε την επιβεβαίωση.",
+          "text_en": "Enter your name, email, phone and role. Read the privacy notice, enter the image code and review the form. After filing, save the confirmation.",
+          "source_ids": [
+            "src_insurer_report"
+          ]
+        },
+        {
+          "text_el": "Αν θέλετε συμβιβασμό, ελέγξτε έγκαιρα αν μπορεί να μεσολαβήσει ο Συνήγορος του Καταναλωτή. Το έτος για την αναφορά μετρά από την πλήρη γνώση της βλαπτικής πράξης ή παράλειψης.",
+          "text_en": "For a settlement, check promptly whether the Consumer Ombudsman can mediate. The one-year filing period starts when you know the full facts of the act or omission that harmed you.",
+          "source_ids": [
+            "src_ombudsman_finance",
+            "src_synigoros_katanaloti",
+            "src_ombudsman_limit"
+          ],
+          "link_id": "src_ombudsman_finance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "proc_servicer_breakdown",
+    "authority_id": "guide_bank",
+    "category": "banking_finance",
+    "remedy_type": "individual_redress",
+    "territorial_scope": "GR",
+    "title_el": "Αναλυτική κατάσταση οφειλής από τον διαχειριστή του δανείου",
+    "title_en": "Ask your loan servicer for a full breakdown of your debt",
+    "summary_el": "Ζητήστε δωρεάν τις συμβάσεις, το ιστορικό πληρωμών και τον υπολογισμό του επιτοκίου. Ελέγξτε χωριστά κεφάλαιο, τόκους, προμήθειες και έξοδα.",
+    "summary_en": "You can ask for your agreements, payment history and the interest rate calculation free of charge. Check the principal, interest, fees and expenses separately.",
+    "keywords": [
+      "διαχειριστής δανείου",
+      "ανάλυση οφειλής",
+      "υπόλοιπο δανείου",
+      "δάνειο",
+      "διαχειριστής πιστώσεων",
+      "servicer",
+      "loan servicer",
+      "mortgage statement",
+      "loan breakdown",
+      "analysi ofeilis",
+      "daneio",
+      "danio"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "banking",
+        "critical": true
+      },
+      {
+        "fact_key": "bank_request",
+        "op": "equals",
+        "value": "statement",
+        "critical": true
+      },
+      {
+        "fact_key": "borrower_role",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "statement_provided",
+        "op": "equals",
+        "value": false,
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Αν ο διαχειριστής σάς έχει ήδη ειδοποιήσει ότι όλα τα στοιχεία είναι διαθέσιμα στον λογαριασμό σας, ελέγξτε τα εκεί. Για τα ίδια στοιχεία που σας έδωσε εκτός συστήματος ισχύει εξάμηνη αναμονή."
+    ],
+    "exclusions_en": [
+      "If your servicer has told you the full records are in your account, check there first. There is a six-month wait before you can ask for the same records supplied outside the system."
+    ],
+    "warnings_el": [
+      "Μην αλλάξετε τις καταβολές σας με δική σας εκτίμηση για τους τόκους. Αν ο διαχειριστής δεν ανταποκριθεί, ζητήστε νομική εκτίμηση με βάση το αίτημα και τις ημερομηνίες."
+    ],
+    "warnings_en": [
+      "Don’t change your payments based on your own estimate of the interest due. If the servicer fails to respond, take your request and the relevant dates to a lawyer."
+    ],
+    "evidence_checklist_el": [
+      "Στοιχεία της σύμβασης και αποδείξεις πληρωμών",
+      "Τυχόν εξουσιοδότηση, προηγούμενο αίτημα ή ειδοποίηση διαθεσιμότητας"
+    ],
+    "evidence_checklist_en": [
+      "Loan agreement details and proof of payments",
+      "Any authorisation, earlier request or notice that the records are available"
+    ],
+    "deadline_rule": {
+      "trigger_event": "statement_requested_date",
+      "amount": 45,
+      "unit": "calendar_days",
+      "is_verified": false,
+      "suspends_other_deadlines": false,
+      "note_el": "Ο διαχειριστής έχει 45 ημέρες για να χορηγήσει τα στοιχεία που ζητήσατε. Κρατήστε αποδεικτικό με την ημερομηνία του αιτήματος.",
+      "note_en": "The servicer has 45 days to supply the records. Keep dated proof of your request.",
+      "source_ids": [
+        "src_servicer_breakdown",
+        "src_servicer_faq"
+      ]
+    },
+    "channel": {
+      "channel_type": "email_handoff",
+      "official_url": "https://www.keyd.gov.gr/wp-content/uploads/2026/11/FAQ_SERVICERS_27_11_2026.pdf#page=1",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-29"
+    },
+    "lawyer_recommended": false,
+    "template_id": "tpl_servicer_statement",
+    "source_ids": [
+      "src_servicer_breakdown",
+      "src_servicer_faq",
+      "src_servicer_complaints"
+    ],
+    "version": "1.2.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24",
+    "next_step_el": "Αν λείπουν στοιχεία, καταγράψτε ποια είναι και ζητήστε γραπτώς να συμπληρωθούν. Φυλάξτε την απόδειξη υποβολής και ό,τι λάβατε.",
+    "next_step_en": "If anything is missing, list the gaps and ask in writing for the missing records. Keep proof of your request and everything you received.",
+    "reading_source_id": "src_servicer_breakdown",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Βεβαιωθείτε από την τελευταία ενημέρωση ποια εταιρεία διαχειρίζεται το δάνειο. Βρείτε το επίσημο κανάλι της. Αν ενεργείτε για άλλον, ελέγξτε την εξουσιοδότησή σας.",
+          "text_en": "Check the latest notice for the name of the company servicing the loan. Find its official contact channel. If acting for the borrower, check your authorisation.",
+          "source_ids": [
+            "src_servicer_faq",
+            "src_servicer_breakdown"
+          ],
+          "link_id": "src_servicer_faq"
+        },
+        {
+          "text_el": "Στο αίτημα αναφέρετε τη σύμβαση και ζητήστε αντίγραφα με τις τροποποιήσεις, ιστορικό όλων των καταβολών, τρόπο υπολογισμού του επιτοκίου και ανάλυση της οφειλής ανά χρέωση.",
+          "text_en": "Identify the agreement. Ask for copies including all amendments, a full payment history, the interest rate calculation and a breakdown of the debt by charge.",
+          "source_ids": [
+            "src_servicer_breakdown"
+          ],
+          "link_id": "src_servicer_breakdown"
+        },
+        {
+          "text_el": "Δηλώστε και ταχυδρομική και ηλεκτρονική διεύθυνση. Στείλτε το αίτημα στον διαχειριστή, κρατήστε αποδεικτικό με ημερομηνία και ελέγξτε αν σας απάντησε μέσα στις 45 ημέρες. Τα στοιχεία χορηγούνται δωρεάν.",
+          "text_en": "Include both your postal and email addresses. Send the request to the servicer, keep dated proof and check for a reply within 45 days. The records are free.",
+          "source_ids": [
+            "src_servicer_breakdown"
+          ]
+        },
+        {
+          "text_el": "Αν σας παραπέμψουν στον ηλεκτρονικό λογαριασμό σας, συνδεθείτε από την επίσημη σελίδα του διαχειριστή. Ελέγξτε αν βρίσκετε όλα τα στοιχεία και αποθηκεύστε τα με την ημερομηνία λήψης.",
+          "text_en": "If directed to your online account, sign in through the servicer’s official website. Check that every requested item is there and save a dated copy.",
+          "source_ids": [
+            "src_servicer_breakdown",
+            "src_servicer_faq"
+          ]
+        },
+        {
+          "text_el": "Για ελλείψεις, στείλτε συγκεκριμένη λίστα στην υπηρεσία παραπόνων. Αν οι 45 ημέρες πέρασαν χωρίς ανταπόκριση, δείξτε τα έγγραφα σε δικηγόρο για να ελέγξει αν και για ποιο διάστημα αναστέλλεται η τοκοφορία.",
+          "text_en": "Send a list of missing records to the complaints team. If 45 days passed with no response, show the documents to a lawyer to check whether interest stops accruing and for how long.",
+          "source_ids": [
+            "src_servicer_complaints",
+            "src_servicer_breakdown"
+          ],
+          "link_id": "src_servicer_complaints"
+        }
+      ]
+    }
+  },
+  {
+    "id": "proc_servicer_records",
+    "authority_id": "guide_bank",
+    "category": "banking_finance",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Έλεγχος των στοιχείων που σας έδωσε ο διαχειριστής",
+    "title_en": "Check the records your loan servicer supplied",
+    "summary_el": "Αν ο διαχειριστής σάς έχει ήδη ειδοποιήσει ότι όλα τα στοιχεία είναι διαθέσιμα στον λογαριασμό σας, ελέγξτε τα εκεί. Για τα ίδια στοιχεία που σας έδωσε εκτός συστήματος ισχύει εξάμηνη αναμονή.",
+    "summary_en": "If your servicer has told you the full records are in your account, check there first. There is a six-month wait before you can ask for the same records supplied outside the system.",
+    "keywords": [
+      "διαχειριστής δανείου",
+      "ανάλυση οφειλής",
+      "υπόλοιπο δανείου",
+      "δάνειο",
+      "διαχειριστής πιστώσεων",
+      "servicer",
+      "loan servicer",
+      "mortgage statement",
+      "loan breakdown",
+      "analysi ofeilis",
+      "daneio",
+      "danio"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "banking",
+        "critical": true
+      },
+      {
+        "fact_key": "bank_request",
+        "op": "equals",
+        "value": "statement",
+        "critical": true
+      },
+      {
+        "fact_key": "borrower_role",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "statement_provided",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      }
+    ],
+    "exclusions_el": [],
+    "exclusions_en": [],
+    "warnings_el": [
+      "Μην αλλάξετε τις καταβολές σας με δική σας εκτίμηση για τους τόκους. Αν ο διαχειριστής δεν ανταποκριθεί, ζητήστε νομική εκτίμηση με βάση το αίτημα και τις ημερομηνίες."
+    ],
+    "warnings_en": [
+      "Don’t change your payments based on your own estimate of the interest due. If the servicer fails to respond, take your request and the relevant dates to a lawyer."
+    ],
+    "evidence_checklist_el": [
+      "Στοιχεία της σύμβασης και αποδείξεις πληρωμών",
+      "Τυχόν εξουσιοδότηση, προηγούμενο αίτημα ή ειδοποίηση διαθεσιμότητας"
+    ],
+    "evidence_checklist_en": [
+      "Loan agreement details and proof of payments",
+      "Any authorisation, earlier request or notice that the records are available"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://www.keyd.gov.gr/wp-content/uploads/2026/11/FAQ_SERVICERS_27_11_2026.pdf#page=1",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-29"
+    },
+    "lawyer_recommended": false,
+    "template_id": null,
+    "source_ids": [
+      "src_servicer_breakdown",
+      "src_servicer_faq",
+      "src_servicer_complaints"
+    ],
+    "version": "1.2.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24",
+    "next_step_el": "Αν λείπουν στοιχεία, καταγράψτε ποια είναι και ζητήστε γραπτώς να συμπληρωθούν. Φυλάξτε την απόδειξη υποβολής και ό,τι λάβατε.",
+    "next_step_en": "If anything is missing, list the gaps and ask in writing for the missing records. Keep proof of your request and everything you received.",
+    "reading_source_id": "src_servicer_breakdown",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Βρείτε την ειδοποίηση του διαχειριστή. Αν επιβεβαιώνει ότι διαθέτει όλα τα στοιχεία στο σύστημα προσωποποιημένης πληροφόρησης, ελέγξτε τα εκεί πριν κάνετε οποιαδήποτε άλλη ενέργεια.",
+          "text_en": "Find the servicer’s notice. If it confirms that all records are in your personal account, check them there before taking any other action.",
+          "source_ids": [
+            "src_servicer_breakdown"
+          ],
+          "link_id": "src_servicer_breakdown"
+        },
+        {
+          "text_el": "Συγκρίνετε το ιστορικό με τις αποδείξεις πληρωμής και τις τροποποιήσεις της σύμβασης. Αναζητήστε χωριστά κεφάλαιο, συμβατικούς τόκους, τόκους υπερημερίας, προμήθειες, έξοδα και άλλες επιβαρύνσεις.",
+          "text_en": "Compare the records with payment receipts and amendments to the agreement. Look for separate amounts for principal, contractual and default interest, commissions, expenses and other charges.",
+          "source_ids": [
+            "src_servicer_faq",
+            "src_servicer_breakdown"
+          ],
+          "link_id": "src_servicer_faq"
+        },
+        {
+          "text_el": "Μην υποβάλετε νέο αίτημα για τα ίδια πλήρη στοιχεία που έχουν αναρτηθεί και για τα οποία ενημερωθήκατε. Αν δεν είναι διαθέσιμα στο σύστημα, για επανάληψη του ίδιου αιτήματος πρέπει να περάσουν τουλάχιστον έξι μήνες από την τελευταία χορήγηση.",
+          "text_en": "Don’t reapply for complete online records you were notified about. For records unavailable online, wait at least six months from when the same records were last supplied before requesting them again.",
+          "source_ids": [
+            "src_servicer_breakdown"
+          ]
+        },
+        {
+          "text_el": "Αν λείπει έγγραφο ή καταβολή, σημειώστε ημερομηνία και ποσό. Γράψτε στον διαχειριστή τι λείπει από την απάντηση και ζητήστε συμπλήρωση. Κρατήστε το αρχικό αίτημα και την ειδοποίηση.",
+          "text_en": "If a document or payment is missing, note the date and amount. Write to the servicer identifying the gap in its reply and ask it to complete the record. Keep the original request and notice.",
+          "source_ids": [
+            "src_servicer_complaints",
+            "src_servicer_breakdown"
+          ],
+          "link_id": "src_servicer_complaints"
         }
       ]
     }

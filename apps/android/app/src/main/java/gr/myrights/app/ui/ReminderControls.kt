@@ -27,6 +27,7 @@ private fun triggerLabel(key: String, greek: Boolean): String? = when (key) {
     "knowledge_date" -> if (greek) "Πότε μάθατε για το περιστατικό;" else tr("When did you first learn what happened?")
     "notification_date" -> if (greek) "Πότε σας κοινοποιήθηκε η πράξη;" else tr("When were you formally notified of the decision?")
     "complaint_submitted_date" -> if (greek) "Πότε υποβάλατε το παράπονό σας;" else tr("When did you submit your complaint?")
+    "statement_requested_date" -> if (greek) "Πότε ζητήσατε τα στοιχεία της οφειλής;" else tr("When did you ask for the debt records?")
     "request_received_date" -> if (greek) "Πότε παρέλαβε ο υπεύθυνος επεξεργασίας το αίτημά σας;" else tr("When did the data controller receive your request?")
     else -> null
 }

@@ -17,7 +17,7 @@ class DirectoryTest {
         for (locale in listOf("el", "en", "sq", "ro", "bg", "sr", "tr")) for (alpha in listOf(true, false)) {
             val rows = directoryGroups(catalog.authorities, locale, alpha)
             assertEquals(31, rows.size)
-            assertEquals(7, rows.count { it.links.size > 1 })
+            assertEquals(8, rows.count { it.links.size > 1 })
             assertEquals(rows.size, rows.map { it.id }.distinct().size)
             assertEquals(records, rows.flatMap { it.links }.sortedBy { it.id })
         }
@@ -31,6 +31,8 @@ class DirectoryTest {
         assertEquals(setOf("efka", "efka_work"), ids("ανασφάλιστη"))
         assertEquals(setOf("solvit_greece", "coast"), ids("MyCoast"))
         assertEquals(setOf("cybercrime_police", "internal_affairs", "economic_crime"), ids("προστασίας του πολίτη"))
+        assertEquals(setOf("guide_bank", "guide_insurance"), ids("ιδιωτικής ασφάλισης"))
+        assertEquals(ids("ιδιωτικής ασφάλισης"), ids("εποπτεία τραπεζών"))
         assertEquals(4, ids("eccgreece.gr").size)
         assertEquals(3, ids("οργανωμένα ταξίδια").size)
         assertEquals(setOf("raaey", "energy_mediation"), ids("ΡΑΑΕΥ"))

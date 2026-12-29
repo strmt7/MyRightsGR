@@ -589,5 +589,41 @@
     "body_el": "Προς την Αρχή Πολιτικής Αεροπορίας\n\nΣας γράφω για την πτήση {{flight_number}}. Παρακαλώ να εξετάσετε το περιστατικό και την επικοινωνία μου με την αεροπορική εταιρεία.\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
     "body_en": "To the Hellenic Civil Aviation Authority\n\nPlease review what happened on flight {{flight_number}} and my correspondence with the airline.\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
     "source_ids": ["src_eu261_hcaa"]
+  },
+  {
+    "id": "tpl_insurer_first",
+    "title_el": "Αιτίαση προς την ασφαλιστική εταιρεία",
+    "title_en": "Formal complaint to the insurer",
+    "required_facts": [
+      "sender_name",
+      "recipient_name",
+      "policy_number",
+      "sender_contact",
+      "summary"
+    ],
+    "body_el": "Προς: {{recipient_name}}\n{{today}}\n\nΥπόψη του υπευθύνου αιτιάσεων\nΘέμα: Αιτίαση για το ασφαλιστήριο {{policy_number}}\n\n{{summary}}\n\nΠαρακαλώ να καταχωρίσετε την αιτίασή μου και να επιβεβαιώσετε την παραλαβή της. Ζητώ να εξετάσετε τα παραπάνω και να μου εξηγήσετε γραπτώς την απόφασή σας.\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
+    "body_en": "To: {{recipient_name}}\n{{today}}\n\nFor the attention of the complaints officer\nSubject: Formal complaint about policy {{policy_number}}\n\n{{summary}}\n\nPlease register my complaint and confirm receipt. I would like you to review the points above and explain your decision in writing.\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
+    "source_ids": [
+      "src_insurer_complaints",
+      "src_insurer_procedure"
+    ]
+  },
+  {
+    "id": "tpl_servicer_statement",
+    "title_el": "Αίτημα αναλυτικών στοιχείων δανείου",
+    "title_en": "Request for detailed loan records",
+    "required_facts": [
+      "sender_name",
+      "recipient_name",
+      "bank_ref",
+      "postal_address",
+      "contact_email",
+      "summary"
+    ],
+    "body_el": "Προς: {{recipient_name}}\n{{today}}\n\nΘέμα: Στοιχεία της σύμβασης {{bank_ref}}\n\n{{summary}}\n\nΜε βάση το άρθρο 37Α του ν. 5072/2023, παρακαλώ να μου χορηγήσετε χωρίς επιβάρυνση τις συμβάσεις, τις πρόσθετες πράξεις και τις τροποποιήσεις τους, το αναλυτικό ιστορικό όλων των καταβολών και τον τρόπο υπολογισμού του ισχύοντος επιτοκίου.\nΖητώ επίσης αναλυτική κατάσταση της οφειλής, όπου να αναγράφονται χωριστά το ανεξόφλητο κεφάλαιο, οι συμβατικοί τόκοι, οι τόκοι υπερημερίας, οι προμήθειες, τα έξοδα και κάθε άλλη επιβάρυνση.\n\nΤαχυδρομική διεύθυνση: {{postal_address}}\nΗλεκτρονική διεύθυνση: {{contact_email}}\n\nΜε εκτίμηση,\n{{sender_name}}",
+    "body_en": "To: {{recipient_name}}\n{{today}}\n\nSubject: Records for loan agreement {{bank_ref}}\n\n{{summary}}\n\nUnder Article 37A of Greek Law 5072/2023, please provide, free of charge, the agreements, addenda and amendments, a detailed history of all payments and the method used to calculate the current interest rate.\nPlease also send a statement showing the outstanding principal, contractual interest, default interest, commissions, expenses and any other charges separately.\n\nPostal address: {{postal_address}}\nEmail address: {{contact_email}}\n\nKind regards,\n{{sender_name}}",
+    "source_ids": [
+      "src_servicer_breakdown"
+    ]
   }
 ]

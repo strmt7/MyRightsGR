@@ -125,7 +125,24 @@ internal val questions = listOf(
         )),
     Question("digital_in_greece", "Όταν προέκυψε το πρόβλημα, βρισκόσασταν στην Ελλάδα; Για νομικό πρόσωπο, είχε εγκατάσταση στην Ελλάδα;",
         "Were you in Greece when the problem arose? For a legal entity, was it established in Greece?"),
+    Question("bank_request", "Τι χρειάζεστε από την τράπεζα ή τον διαχειριστή του δανείου;", "What do you need from your bank or loan servicer?", listOf(
+        Choice("complaint", "Να κάνω παράπονο ή να ζητήσω μεσολάβηση", "Make a complaint or request mediation"),
+        Choice("statement", "Να ζητήσω ανάλυση οφειλής από τον διαχειριστή του δανείου", "Get a debt breakdown from my loan servicer")
+    )),
+    Question("borrower_role", "Είστε ο δανειολήπτης ή έχετε νόμιμη εξουσιοδότηση να ενεργήσετε για λογαριασμό του;", "Are you the borrower or legally authorised to act for the borrower?"),
+    Question("statement_provided", "Σας ειδοποίησαν ότι όλα τα στοιχεία είναι διαθέσιμα στον λογαριασμό σας ή σας έδωσαν τα ίδια στοιχεία εκτός συστήματος πριν από λιγότερο από έξι μήνες;", "Were you told the complete records are in your account, or did you receive the same records outside the system less than six months ago?"),
+    Question("insurance_role", "Είστε ασφαλισμένος, έχετε συνάψει την ασφάλιση ή είστε δικαιούχος του ασφαλίσματος;", "Are you the insured person, the policyholder or a beneficiary of the policy?"),
     Question("prior_company_contact", "Έχετε στείλει γραπτώς το παράπονό σας στην εταιρεία;", "Have you already sent the company a written complaint?"),
+    Question("finance_unresolved", "Παραμένει το πρόβλημα μετά το παράπονό σας;", "Is the issue still unresolved after your complaint?"),
+    Question("insurance_goal", "Πώς θέλετε να προχωρήσετε με την ασφαλιστική;", "How would you like to take the matter further with your insurer?", listOf(
+        Choice("mediation", "Να ζητήσω μεσολάβηση για να βρεθεί λύση", "Seek mediation to settle the dispute"),
+        Choice("review", "Να ζητήσω έλεγχο από την Τράπεζα της Ελλάδος", "Ask the Bank of Greece to investigate")
+    )),
+    Question("insurance_reply_problem", "Πέρασαν 50 ημερολογιακές ημέρες χωρίς απάντηση ή λάβατε απάντηση χωρίς τεκμηρίωση;", "Did 50 calendar days pass without a reply, or did the insurer reply without giving reasons?"),
+    Question("insurance_private", "Η ασφάλιση αφορά προσωπικές σας ανάγκες και όχι την επαγγελματική σας δραστηριότητα;", "Is the policy for personal use, unrelated to your work or business?"),
+    Question("insurer_in_gr", "Η ασφαλιστική εταιρεία έχει την έδρα της στην Ελλάδα;", "Is the insurance company based in Greece?"),
+    Question("insurance_receipt", "Έχετε νόμιμο παραστατικό για τη συναλλαγή με την ασφαλιστική;", "Do you have a valid receipt or equivalent document from the insurer?"),
+    Question("insurance_in_time", "Είστε ακόμη μέσα στο έτος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε να κάνει η ασφαλιστική σε βάρος σας;", "Are you still within one year of learning the full facts about what the insurer did or failed to do that harmed you?"),
     Question("privacy_unresolved", "Η απάντηση δεν σας κάλυψε ή πέρασε η προθεσμία χωρίς απάντηση; Υπολογίστε και τυχόν παράταση που σας εξήγησαν εγκαίρως.",
         "Was the reply unsatisfactory, or has the time for a reply passed? Allow for any extension the organisation explained in time."),
     Question("energy_on_portal", "Υποβάλατε το παράπονο και στην πλατφόρμα MyRAE για την ενέργεια;",
@@ -145,6 +162,8 @@ internal val questions = listOf(
     Question("purchase_proof", "Έχετε κάποιο αποδεικτικό αγοράς, όπως απόδειξη ή επιβεβαίωση παραγγελίας;", "Do you have proof of purchase such as a receipt or order confirmation?"),
     Question("court_filed", "Έχει κινηθεί δικαστική διαδικασία για την ίδια υπόθεση, ακόμη κι αν έχει ήδη ολοκληρωθεί;", "Have court proceedings ever started over this matter, even if they’ve since ended?"),
     Question("financial_proceedings", "Έχετε απευθυνθεί σε δικαστήριο ή άλλο φορέα επίλυσης διαφορών που εξετάζει ή έχει εξετάσει την υπόθεση;", "Is a court or another dispute resolution body looking into this, or has one already done so?"),
+    Question("bank_applicant", "Υποβάλλετε το παράπονο ως ιδιώτης ή για επιχείρηση με ετήσιο κύκλο εργασιών έως 3 εκατομμύρια ευρώ;", "Are you applying as an individual or for a business with annual turnover of up to €3 million?"),
+    Question("bank_in_time", "Είστε ακόμη μέσα στο έτος από τότε που υποβάλατε το παράπονο στον πάροχο; Μετρήστε από το παράπονο, όχι από την απάντηση.", "Are you still within one year of complaining to the provider? Count from your complaint, even if the reply came later."),
     Question("participating_provider", "Συμμετέχει το χρηματοπιστωτικό ίδρυμα στην Ελλάδα στη διαδικασία του Ελληνικού Χρηματοοικονομικού Μεσολαβητή;", "Does your financial provider in Greece take part in the Hellenic Financial Ombudsman scheme?"),
     Question("policy_or_restructuring", "Το αίτημά σας αφορά την εμπορική πολιτική του ιδρύματος ή τη ρύθμιση οφειλών;", "Is your request about the provider’s business policies or restructuring a debt?"),
     Question("pending_in_court", "Εκκρεμεί η υπόθεση σε δικαστήριο;", "Is the case currently before a court?"),
@@ -191,7 +210,8 @@ internal fun Question.forTopic(topic: String): Question {
         "energy" -> "στον πάροχο ή στον διαχειριστή του δικτύου" to tr("your supplier or network operator")
         "flight" -> "στην αεροπορική εταιρεία" to tr("the airline")
         "consumer" -> "στον πωλητή" to tr("the seller")
-        "insurance" -> "στην ασφαλιστική εταιρεία" to tr("your insurer")
+        "insurance" -> return copy(el = "Υποβάλατε γραπτή αιτίαση στην ασφαλιστική; Η αναγγελία ζημιάς ή η αίτηση αποζημίωσης από μόνη της δεν αρκεί.",
+            en = tr("Have you made a formal complaint in writing to the insurer? Reporting a loss or filing a claim alone doesn’t count."))
         "privacy" -> return copy(el = "Έχετε ήδη υποβάλει το αίτημά σας στον οργανισμό που χρησιμοποιεί τα δεδομένα σας;",
             en = tr("Have you already made this request to the organisation that uses your data?"))
         else -> return this

@@ -60,8 +60,12 @@ class IntakeTest {
     @Test fun pastBankProceedingsInvalidateEligibilityAnswers() {
         val state = Intake()
         state.choose(sectors.first { it.key == "banking" })
+        state.answer("bank_request", "complaint")
         state.answer("prior_company_contact", "true")
+        state.answer("finance_unresolved", "true")
         state.answer("financial_proceedings", "false")
+        state.answer("bank_applicant", "true")
+        state.answer("bank_in_time", "true")
         state.answer("participating_provider", "true")
         state.answer("policy_or_restructuring", "false")
         assertEquals("proc_hobis_mediation", engine.route(state.facts()).eligible.single().procedure.id)
@@ -70,6 +74,59 @@ class IntakeTest {
         assertFalse("participating_provider" in state.facts())
         state.answer("financial_proceedings", "false")
         assertTrue(engine.route(state.facts()).abstained)
+    }
+
+    @Test fun aStatementRequestCannotInheritMediationAnswersOrRepeatRequestsByDefault() {
+        val state = Intake()
+        state.choose(sectors.first { it.key == "banking" })
+        fun route() = engine.route(state.facts()).eligible.singleOrNull()?.procedure?.id
+        state.answer("bank_request", "complaint")
+        state.answer("prior_company_contact", "false")
+        state.answer("financial_proceedings", "false")
+        assertEquals("proc_bank_complaint_step1", route())
+        state.answer("bank_request", "statement")
+        assertEquals(setOf("bank_request", "sector"), state.facts().keys)
+        state.answer("borrower_role", "true")
+        assertNull(route())
+        state.answer("statement_provided", "true")
+        assertEquals("proc_servicer_records", route())
+        state.answer("statement_provided", "false")
+        assertEquals("proc_servicer_breakdown", route())
+        state.answer("borrower_role", "false")
+        assertFalse("statement_provided" in state.answers)
+        assertNull(route())
+        state.answer("bank_request", "complaint")
+        assertFalse("borrower_role" in state.answers)
+        assertNull(route())
+    }
+
+    @Test fun insurerComplaintReviewAndMediationEachRequireTheirOwnAnswers() {
+        val state = Intake()
+        state.choose(sectors.first { it.key == "insurance" })
+        fun route() = engine.route(state.facts()).eligible.singleOrNull()?.procedure?.id
+        state.answer("insurance_role", "true")
+        state.answer("prior_company_contact", "false")
+        assertEquals("proc_insurer_first", route())
+        state.answer("prior_company_contact", "true")
+        state.answer("finance_unresolved", "true")
+        assertNull(route())
+        state.answer("insurance_goal", "mediation")
+        val specific = listOf("insurance_private", "insurer_in_gr", "insurance_receipt", "insurance_in_time", "court_filed")
+        for (k in specific) state.answer(k, (k != "court_filed").toString())
+        assertEquals("proc_insurance_dispute", route())
+        state.answer("insurance_goal", "review")
+        assertTrue(specific.none { it in state.answers || state.isRelevant(it) })
+        assertNull(route())
+        state.answer("insurance_reply_problem", "false")
+        assertNull(route())
+        state.answer("insurance_reply_problem", "true")
+        assertEquals("proc_insurer_supervision", route())
+        state.answer("finance_unresolved", "false")
+        assertTrue(listOf("insurance_goal", "insurance_reply_problem").none { it in state.answers })
+        assertNull(route())
+        state.answer("insurance_role", "")
+        assertEquals(setOf("sector"), state.facts().keys)
+        assertNull(route())
     }
 
     @Test fun dateMustExistAndUseTheDisplayedFormat() {

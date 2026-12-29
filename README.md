@@ -10,7 +10,7 @@ Greek is the default. Tap the flag to choose Ελληνικά, English, Shqip, R
 
 Under Services, open Sources to browse all guides or search by topic, law or time limit. Reading is available without starting a case. See the [guide review](docs/GUIDE_REVIEW.md).
 
-The offline catalog contains 72 draft procedures, 171 sources, 42 directory entries under 31 headings, 27 relationships and 50 templates. Some entries point to official reading material only. This catalog covers selected situations. It does not contain every Greek law, circular or authority. See the [release checklist](docs/RELEASE_CHECKLIST.md) and [deployment decision and plan](docs/FUTURE_IMPLEMENTATION_PLAN.md).
+The offline catalog contains 76 draft procedures, 191 sources, 43 directory entries under 31 headings, 29 relationships and 52 templates. Some entries point to official reading material only. This catalog covers selected situations. It does not contain every Greek law, circular or authority. See the [release checklist](docs/RELEASE_CHECKLIST.md) and [deployment decision and plan](docs/FUTURE_IMPLEMENTATION_PLAN.md).
 
 ## Privacy and capabilities
 
@@ -54,4 +54,4 @@ licenses/              Proprietary licensing docs, bilingual EULAs, third-party 
 
 Use JDK 17, the checked-in wrapper, Android SDK 37.2 and Build Tools 37.0.0. The Python checks use the packages pinned in [tools/requirements.txt](tools/requirements.txt). See the [verification commands](docs/FUTURE_IMPLEMENTATION_PLAN.md#verification) and [device review](docs/ANDROID_REVIEW.md). Optional research and indexing assistants are interchangeable.
 
-The synthetic suite covers 348 examples. It replays 130 distinct sets of confirmed facts. The [seed interpretation](docs/FUTURE_IMPLEMENTATION_PLAN.md#reading-the-seed-results) explains the 35 examples with earlier contact steps. It cannot certify legal correctness, recognition of free text, live authority responses, accessibility or performance on physical devices.
+The synthetic suite covers 367 examples. It replays 149 distinct sets of confirmed facts. The [seed interpretation](docs/FUTURE_IMPLEMENTATION_PLAN.md#reading-the-seed-results) explains the 28 examples with earlier contact steps. It cannot certify legal correctness, recognition of free text, live authority responses, accessibility or performance on physical devices.

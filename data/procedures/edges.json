@@ -65,5 +65,19 @@
     "to": "proc_ecc_greece_cross_border",
     "relation": "alternative_to",
     "note": "Check cross-border eligibility separately."
+  },
+  {
+    "from": "proc_insurer_first",
+    "to": "proc_insurance_dispute",
+    "relation": "escalates_to",
+    "initial_contact": true,
+    "note": "Check the conditions for consumer mediation after the written complaint."
+  },
+  {
+    "from": "proc_insurer_first",
+    "to": "proc_insurer_supervision",
+    "relation": "escalates_to",
+    "initial_contact": true,
+    "note": "Check the explanation and timing of any reply before requesting supervision."
   }
 ]

@@ -8,6 +8,7 @@ import java.util.Locale
 // Navigation only. A shared card never changes a recipient, official URL or sign-in requirement.
 // See docs/DIRECTORY.md for sources. Unknown IDs retain their own card until reviewed.
 private enum class Parent(vararg val members: String) {
+    CentralBank("guide_bank", "guide_insurance"),
     Consumer("synigoros_katanaloti", "aaeapk_mykataggelies", "ecc_greece", "guide_debt"),
     Energy("raaey", "energy_mediation"),
     Revenue("aade", "aade_reports"),
@@ -17,6 +18,7 @@ private enum class Parent(vararg val members: String) {
     Europe("guide_bus", "guide_tour", "guide_terms");
 
     fun title(el: Boolean): String = when (this) {
+        CentralBank -> if (el) "Τράπεζα της Ελλάδος" else tr("Bank of Greece")
         Consumer -> if (el) "Ανεξάρτητη Αρχή Ελέγχου της Αγοράς και Προστασίας του Καταναλωτή"
             else tr("Independent Authority for Market Control and Consumer Protection")
         Energy -> if (el) "Ρυθμιστική Αρχή Αποβλήτων, Ενέργειας και Υδάτων (ΡΑΑΕΥ)"

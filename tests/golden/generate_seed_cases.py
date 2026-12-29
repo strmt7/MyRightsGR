@@ -228,8 +228,14 @@ def build_cases() -> list[dict]:
         )
 
     # 7. Banking, Insurance & EU261 Flights (24 cases)
-    bank = dict(sector="banking", prior_company_contact=False, financial_proceedings=False)
-    mediation = {**bank, "prior_company_contact": True, "participating_provider": True, "policy_or_restructuring": False}
+    bank = dict(sector="banking", bank_request="complaint", prior_company_contact=False, financial_proceedings=False)
+    mediation = dict(bank, prior_company_contact=True, finance_unresolved=True, bank_applicant=True,
+                     bank_in_time=True, participating_provider=True, policy_or_restructuring=False)
+    insured = dict(sector="insurance", insurance_role=True, prior_company_contact=True, finance_unresolved=True)
+    settlement = dict(insured, insurance_goal="mediation", insurance_private=True, insurer_in_gr=True,
+                      court_filed=False, insurance_receipt=True, insurance_in_time=True)
+    supervision = dict(insured, insurance_goal="review", insurance_reply_problem=True)
+    request = dict(sector="banking", bank_request="statement", borrower_role=True, statement_provided=False)
     for i in range(10):
         prior = i >= 5
         add(
@@ -245,7 +251,7 @@ def build_cases() -> list[dict]:
             "insurance",
             "el" if i % 2 == 0 else "en",
             f"Άρνηση αποζημίωσης από ασφαλιστική εταιρεία #{i}" if i % 2 == 0 else f"Private health insurance denied claim #{i}",
-            {"sector": "insurance", "prior_company_contact": True},
+            settlement.copy(),
             ["proc_insurance_dispute"],
             cats=["banking_finance"],
         )
@@ -523,7 +529,31 @@ def build_cases() -> list[dict]:
         ("Request for debt restructuring", mediation, {"policy_or_restructuring": True}),
     ]:
         add("mediation_boundary", "en", text, {**base, **changes}, [], abstain=True)
-    for key in ["financial_proceedings", "participating_provider", "policy_or_restructuring"]:
+    for text, data, expected in [
+        ("Δήλωσα τη ζημιά και θέλω να παραπονεθώ για πρώτη φορά.",
+         dict(sector="insurance", insurance_role=True, prior_company_contact=False), "proc_insurer_first"),
+        ("Πέρασαν 50 ημέρες από την αιτίαση χωρίς απάντηση. Θέλω έλεγχο.", supervision, "proc_insurer_supervision"),
+        ("Θέλω αναλυτική κατάσταση της οφειλής από τον διαχειριστή.", request, "proc_servicer_breakdown"),
+        ("Έχω ήδη λάβει τα στοιχεία του δανείου.", dict(request, statement_provided=True), "proc_servicer_records"),
+    ]:
+        add("finance", "el", text, data, [expected], cats=["banking_finance"], tags=["finance", "exact"])
+    for text, data in [
+        ("The insurer has already resolved it", dict(supervision, finance_unresolved=False)),
+        ("No evidence of a late or unsubstantiated reply", dict(supervision, insurance_reply_problem=False)),
+        ("No stated role in the insurance policy", dict(supervision, insurance_role=False)),
+        ("Insurance action already before a court", dict(settlement, court_filed=True)),
+        ("Private mediation outside the filing period", dict(settlement, insurance_in_time=False)),
+        ("Commercial policy", dict(settlement, insurance_private=False)),
+        ("Insurer based abroad", dict(settlement, insurer_in_gr=False)),
+        ("Insurance transaction without valid proof", dict(settlement, insurance_receipt=False)),
+        ("Ineligible business", dict(mediation, bank_applicant=False)),
+        ("Financial mediation outside its filing period", dict(mediation, bank_in_time=False)),
+        ("Bank dispute already settled", dict(mediation, finance_unresolved=False)),
+        ("Unauthorised third party", dict(request, borrower_role=False)),
+    ]:
+        add("finance", "en", text, data, [], abstain=True)
+    for key in ["financial_proceedings", "participating_provider", "policy_or_restructuring",
+                "finance_unresolved", "bank_in_time", "bank_applicant"]:
         incomplete = {k: v for k, v in mediation.items() if k != key}
         add("banking", "en", "Missing check " + key, incomplete, [], missing=[key],
             abstain=True, tags=["banking", "unknown", "exact"])

@@ -1284,6 +1284,61 @@ class SettingsJourneyTest {
         compose.onNodeWithTag(service).performScrollTo().assertIsDisplayed().assertHasClickAction()
     }
 
+    @Test fun insuranceMediationAnswersDoNotCarryOverToTheSupervisoryForm() = fixture { scenario ->
+        openUnpinnedTopic("Ιδιωτική ασφάλιση")
+        val page = compose.onNodeWithTag("guide-page")
+        for (field in listOf("insurance_role", "prior_company_contact", "finance_unresolved")) {
+            answerGuide(field, "Ναι")
+        }
+        answerGuide("insurance_goal", "Να ζητήσω μεσολάβηση για να βρεθεί λύση")
+        answerGuide("insurance_private", "Ναι")
+        answerGuide("insurance_in_time", "Ναι")
+        answerGuide("insurance_goal", "Να ζητήσω έλεγχο από την Τράπεζα της Ελλάδος")
+        answerGuide("insurance_reply_problem", "Ναι")
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[Session::class.java].intake
+            assertEquals("review", state.facts()["insurance_goal"])
+            assertFalse("insurance_private" in state.facts())
+            assertFalse("insurance_in_time" in state.facts())
+        }
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        compose.onNodeWithText("Συνέχεια").performScrollTo().performClick()
+        compose.waitForIdle()
+        for (link in listOf("src_insurer_procedure", "src_insurer_report")) {
+            val tag = "source-$link"
+            page.performScrollToNode(hasTestTag(tag))
+            compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
+    @Test fun borrowerWithRecordsSeesTheReviewStepsInsteadOfAnotherRequest() = fixture { scenario ->
+        openUnpinnedTopic("Τράπεζες και δάνεια")
+        val page = compose.onNodeWithTag("guide-page")
+        answerGuide("bank_request", "Να κάνω παράπονο ή να ζητήσω μεσολάβηση")
+        answerGuide("prior_company_contact", "Ναι")
+        answerGuide("finance_unresolved", "Ναι")
+        answerGuide("bank_request", "Να ζητήσω ανάλυση οφειλής από τον διαχειριστή του δανείου")
+        answerGuide("borrower_role", "Ναι")
+        answerGuide("statement_provided", "Ναι")
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[Session::class.java].intake
+            assertEquals("statement", state.facts()["bank_request"])
+            assertFalse("prior_company_contact" in state.facts())
+            assertFalse("finance_unresolved" in state.facts())
+        }
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        compose.onNodeWithText("Συνέχεια").performScrollTo().performClick()
+        compose.waitForIdle()
+        val title = "Έλεγχος των στοιχείων που σας έδωσε ο διαχειριστής"
+        page.performScrollToNode(hasTextExactly(title))
+        compose.onNodeWithText(title).performScrollTo().assertIsDisplayed()
+        val tag = "source-src_servicer_breakdown"
+        page.performScrollToNode(hasTestTag(tag))
+        compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
     @Test fun changingPostalAnswersRemovesIrrelevantFollowUps() = fixture { scenario ->
         openTopic("Αποστολές δεμάτων")
         val page = compose.onNodeWithTag("guide-page")

@@ -6,8 +6,8 @@
 - [x] Monorepo layout mirroring PDF B/17 (no `services/api`)
 - [x] Proprietary `LICENSE`, bilingual EULAs, `license-policy.json`, `THIRD_PARTY_NOTICES.md`
 - [x] Zero-leak / zero-cost / license compliance script (`tools/compliance/check_all.py`)
-- [x] Validated catalog structure with 42 directory entries under 31 headings, 72 draft procedures, 171 sources and 50 templates
-- [x] Deterministic Rights Graph engine + golden test suite (348 synthetic scenarios)
+- [x] Validated catalog structure with 43 directory entries under 31 headings, 76 draft procedures, 191 sources and 52 templates
+- [x] Deterministic Rights Graph engine + golden test suite (367 synthetic scenarios)
 - [ ] Owner reviews repository access and the [no-cost CI conditions](LAUNCH_EVIDENCE.md)
 - [ ] Owner confirms ADR-001 (Native Android Kotlin/Compose) and `applicationId`
 
@@ -44,7 +44,7 @@
 - [ ] Reconcile the archive through 27 December 2026 by publisher, series, year, gaps, ambiguous dates, access and reuse rights
 - [ ] Verify OCR samples, provenance and compressed storage before connecting eligible texts, amendments and translations to the assistant
 - [ ] Physical Android profiling on 4 / 6 / 8 / 12 GB RAM devices (`tests/device/`)
-- [ ] Expand `tests/golden/` from 348 synthetic cases to ≥2,000 lawyer-reviewed cases
+- [ ] Expand `tests/golden/` from 367 synthetic cases to ≥2,000 lawyer-reviewed cases
 - [ ] AI red-team test suite (PDF injection, fake citations, recipient spoofing)
 
 ## P3 — Production Launch
@@ -52,7 +52,7 @@
 - [ ] Publish the approved privacy policy at an accessible public URL and confirm the store listing, business contact and app agree
 - [x] Exercise review, staging, signing and rejection of changed or stale evidence with fictional inputs
 - [ ] Reconcile the independent review digest and signed production catalog with the actual distribution assets
-- [ ] Independent Greek legal review of all 171 sources, 72 procedures, 50 templates, 24 time limits, eligibility and destinations
+- [ ] Independent Greek legal review of all 191 sources, 76 procedures, 52 templates, 27 timing notes, eligibility and destinations
 - [ ] Walk through each guide and applicable channel in all languages with verified results, including information-only destinations
 - [ ] Verify full reset, launcher upgrade, storage failures, offline recovery and screen capture controls on the delivery build
 - [ ] Replace all `[LEGAL_ENTITY_OR_OWNER_NAME]` / email placeholders
