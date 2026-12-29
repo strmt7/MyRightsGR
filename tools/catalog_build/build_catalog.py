@@ -15,6 +15,7 @@ from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 if __package__:
     from .review_policy import LANGUAGES, athens_day, release_input, review_digest
@@ -112,6 +113,24 @@ def validate_draft_pair(template: dict[str, Any]) -> list[str]:
     return errors
 
 
+def web_host(url: str) -> str:
+    try:
+        parts = urlsplit(url)
+        if (parts.scheme != "https" or parts.username is not None or parts.port not in (443, None)
+                or re.search(r"[\s\\]", url) or any(x in url.lower() for x in
+                    ("login.gsis.gr", "taxisnet", "oauth/authorize", "captcha"))):
+            return ""
+        return parts.hostname or ""
+    except ValueError:
+        return ""
+
+
+def primary_url(auth: dict[str, Any], url: str) -> bool:
+    host = web_host(url)
+    domain = auth["official_domain"].lower()
+    return bool(domain and host and (host == domain or host.endswith("." + domain)))
+
+
 def validate_catalog(catalog: dict[str, Any]) -> list[str]:
     errors: list[str] = []
 
@@ -126,7 +145,7 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
         return [f"Catalog schema error: {exc}"]
 
     source_ids = {s["id"] for s in catalog["sources"]}
-    authority_ids = {a["id"] for a in catalog["authorities"]}
+    registry = {a["id"]: a for a in catalog["authorities"]}
     procedure_ids = {p["id"] for p in catalog["procedures"]}
     template_ids = {t["id"] for t in catalog["templates"]}
 
@@ -162,7 +181,14 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
         if not auth["official_url"].startswith("https://"):
             errors.append(f"Authority {auth['id']} official_url must use HTTPS")
         domain = auth["official_domain"]
-        if domain not in auth["official_url"]:
+        for address in auth.get("service_urls", []):
+            if not web_host(address) or not any(
+                p["authority_id"] == auth["id"] and p["channel"].get("official_url") == address
+                and p["channel"].get("channel_type") in {"web_handoff", "manual_fallback"}
+                for p in catalog["procedures"]
+            ):
+                errors.append(f"Authority {auth['id']} needs a matching service channel")
+        if not primary_url(auth, auth["official_url"]):
             errors.append(
                 f"Authority {auth['id']} domain '{domain}' not found in official_url '{auth['official_url']}'"
             )
@@ -170,7 +196,7 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
     templates = {t["id"]: t for t in catalog["templates"]}
     for proc in catalog["procedures"]:
         pid = proc["id"]
-        if proc["authority_id"] not in authority_ids:
+        if proc["authority_id"] not in registry:
             errors.append(f"Procedure {pid} references unknown authority_id: {proc['authority_id']}")
         if not proc.get("source_ids"):
             errors.append(f"Procedure {pid} must cite at least one source_id")
@@ -233,6 +259,15 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
         if len(proc.get("evidence_checklist_el", [])) != len(proc.get("evidence_checklist_en", [])):
             errors.append(f"Procedure {pid} needs matching checklist rows in both languages")
         ch = proc.get("channel", {})
+        authority = registry.get(proc["authority_id"])
+        target = ch.get("official_url", "")
+        if authority and ch.get("channel_type") in {"web_handoff", "manual_fallback"} and not primary_url(authority, target):
+            services = authority.get("service_urls", [])
+            linked = {item.get("link_id") for item in (walk or {}).get("items", [])}
+            if target not in services or not any(
+                s["id"] in linked and s["url"] == target for s in catalog["sources"]
+            ):
+                errors.append(f"Procedure {pid} needs the exact official service address and a link to it")
         if "summary_limit" in ch:
             limit = ch["summary_limit"]
             links = {item.get("link_id") for item in (walk or {}).get("items", [])}

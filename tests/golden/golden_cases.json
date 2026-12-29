@@ -3176,14 +3176,15 @@
     "input_text": "Υπερβολικός εκκαθαριστικός λογαριασμός ρεύματος #6",
     "confirmed_facts": {
       "sector": "energy",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "energy_on_portal": false
     },
     "expected_emergency": false,
     "expected_categories": [
       "energy_water"
     ],
     "expected_procedure_ids": [
-      "proc_raaey_energy_complaint"
+      "proc_energy_provider_step1"
     ],
     "expected_missing_facts": [],
     "expected_abstain": false,
@@ -3201,14 +3202,15 @@
     "input_text": "Electricity bill dispute with supplier #7",
     "confirmed_facts": {
       "sector": "energy",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "energy_on_portal": false
     },
     "expected_emergency": false,
     "expected_categories": [
       "energy_water"
     ],
     "expected_procedure_ids": [
-      "proc_raaey_energy_complaint"
+      "proc_energy_provider_step1"
     ],
     "expected_missing_facts": [],
     "expected_abstain": false,
@@ -3226,7 +3228,8 @@
     "input_text": "Υπερβολικός εκκαθαριστικός λογαριασμός ρεύματος #8",
     "confirmed_facts": {
       "sector": "energy",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "energy_on_portal": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3251,7 +3254,8 @@
     "input_text": "Electricity bill dispute with supplier #9",
     "confirmed_facts": {
       "sector": "energy",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "energy_on_portal": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3276,7 +3280,8 @@
     "input_text": "Υπερβολικός εκκαθαριστικός λογαριασμός ρεύματος #10",
     "confirmed_facts": {
       "sector": "energy",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "energy_on_portal": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3301,7 +3306,8 @@
     "input_text": "Electricity bill dispute with supplier #11",
     "confirmed_facts": {
       "sector": "energy",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "energy_on_portal": true
     },
     "expected_emergency": false,
     "expected_categories": [

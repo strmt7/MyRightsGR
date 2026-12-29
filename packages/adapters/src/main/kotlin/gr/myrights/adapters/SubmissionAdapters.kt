@@ -3,7 +3,6 @@ package gr.myrights.adapters
 import gr.myrights.domain.*
 import gr.myrights.rules.CatalogFreshnessGuard
 import gr.myrights.rules.ReviewPolicy
-import java.net.URI
 import java.time.Instant
 
 data class HandoffRequest(
@@ -28,24 +27,7 @@ sealed interface HandoffDecision {
  * Blocks HTTP, lookalike domains, user-info tricks, and automated Taxisnet logins.
  */
 object DomainAllowlistValidator {
-    private val blockedAutomationFragments = listOf("login.gsis.gr", "taxisnet", "oauth/authorize", "captcha")
-
-    fun isAllowedUrl(url: String, authority: AuthorityRecord): Boolean {
-        val uri = try {
-            URI(url)
-        } catch (_: Exception) {
-            return false
-        }
-        if (uri.scheme?.lowercase() != "https") return false
-        if (uri.userInfo != null) return false
-        val host = uri.host?.lowercase() ?: return false
-        val official = authority.officialDomain.lowercase()
-        val domainMatches = host == official || host.endsWith(".$official")
-        if (!domainMatches) return false
-        val lower = url.lowercase()
-        if (blockedAutomationFragments.any { lower.contains(it) }) return false
-        return true
-    }
+    fun isAllowedUrl(url: String, authority: AuthorityRecord): Boolean = authority.acceptsWebUrl(url)
 
     fun isAllowedEmail(email: String, authority: AuthorityRecord): Boolean {
         val trimmed = email.trim().lowercase()
@@ -116,10 +98,11 @@ object SubmissionSafetyGate {
         }
         return when (ch.channelType) {
             "web_handoff", "manual_fallback" -> {
-                if (!DomainAllowlistValidator.isAllowedUrl(request.recipient, request.authority)) {
+                if (request.recipient != ch.officialUrl ||
+                    !DomainAllowlistValidator.isAllowedUrl(request.recipient, request.authority)) {
                     HandoffDecision.Blocked(
                         "DOMAIN_NOT_ALLOWLISTED",
-                        "Target URL does not match official domain ${request.authority.officialDomain}."
+                        "Target URL does not match the official service for this procedure."
                     )
                 } else {
                     HandoffDecision.Approved(consent.payloadHash, request.recipient, ch.channelType)

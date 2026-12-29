@@ -1,5 +1,6 @@
 package gr.myrights.domain
 
+import java.net.URI
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
@@ -34,8 +35,25 @@ data class AuthorityRecord(
     val hotline: String? = null,
     @SerialName("requires_taxisnet") val requiresTaxisnet: Boolean = false,
     @SerialName("allows_anonymous") val allowsAnonymous: Boolean = false,
-    @SerialName("verified_at") val verifiedAt: String
-)
+    @SerialName("verified_at") val verifiedAt: String,
+    @SerialName("service_urls") val serviceUrls: List<String> = emptyList()
+) {
+    // An authority can also operate a service on a different domain. Permit
+    // only the listed address, never its other paths, subdomains or email.
+    fun acceptsWebUrl(url: String, primaryOnly: Boolean = false): Boolean {
+        val uri = runCatching { URI(url) }.getOrNull() ?: return false
+        if (!uri.scheme.equals("https", ignoreCase = true) || uri.rawUserInfo != null ||
+            uri.port !in setOf(-1, 443)) return false
+        val host = uri.host?.lowercase() ?: return false
+        val primary = officialDomain.lowercase()
+        if (primary.isBlank() || automatedAccess.any { url.contains(it, ignoreCase = true) }) return false
+        return host == primary || host.endsWith(".$primary") || (!primaryOnly && url in serviceUrls)
+    }
+
+    private companion object {
+        val automatedAccess = listOf("login.gsis.gr", "taxisnet", "oauth/authorize", "captcha")
+    }
+}
 
 @Serializable
 data class PredicateRule(
@@ -172,10 +190,23 @@ data class CatalogPackage(
     fun authorityById(id: String): AuthorityRecord? = authorities.firstOrNull { it.id == id }
     fun sourceById(id: String): SourceRecord? = sources.firstOrNull { it.id == id }
     fun procedureById(id: String): ProcedureRecord? = procedures.firstOrNull { it.id == id }
+    /** Additional service endpoints must also appear as a cited action in this procedure. */
+    fun hasValidWebDestination(p: ProcedureRecord): Boolean {
+        if (p.channel.channelType !in setOf("web_handoff", "manual_fallback")) return true
+        val authority = authorities.singleOrNull { it.id == p.authorityId } ?: return false
+        val target = p.channel.officialUrl
+        if (authority.acceptsWebUrl(target, primaryOnly = true)) return true
+        return authority.acceptsWebUrl(target) && linksToChannel(p)
+    }
+
     /** Only the cited form itself can supply a limit on its summary field. */
     fun hasValidFormLimit(p: ProcedureRecord): Boolean {
         val limit = p.channel.summaryLimit ?: return true
         if (p.channel.channelType != "web_handoff" || limit !in 1..100_000) return false
+        return linksToChannel(p)
+    }
+
+    private fun linksToChannel(p: ProcedureRecord): Boolean {
         val walk = p.walkthrough ?: return false
         if (!walk.isBoundTo(p.sourceIds, p.readingSourceId)) return false
         return walk.items.mapNotNull { it.linkId }.any { id ->

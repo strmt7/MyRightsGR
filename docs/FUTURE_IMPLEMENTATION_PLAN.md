@@ -65,9 +65,13 @@ Then check the 31 information-only guides that have templates. Demonstrate where
 
 The first eight [walkthroughs](GUIDE_REVIEW.md#following-a-guide) include both the provider and escalation stages for telecommunications and postal services. A written complaint alone could previously cause an escalation suggestion. The guide and chat now ask for the remaining facts. Check unresolved problems, negative answers, missing references, the postal committee step and later corrections. The 15 positive EETT examples in the synthetic seed now supply those confirmations. A separate test checks all 108 combinations of true, false and unknown for these two paths. Compare results only against the corresponding revision.
 
-The private publication index now covers 3001 consecutive numbers, 2371/1996 through 5371/2026, across 2992 distinct PDFs. The new year contributed 77 documents and 82 laws with five additional title pages. Continue independent source discovery, readback and reconciliation before OCR. Keep the public package independent of the private files.
+Three more walkthroughs distinguish first contact, energy complaint follow-up, mediation and the alternatives for a water bill. The supplier and portal answers have nine combinations including omissions. A change to an earlier answer clears a hidden portal answer. A different domain used by the same authority requires the exact service address and a supporting link in the procedure. Keep these records in the independent legal review.
+
+The private publication register now covers 3093 consecutive law numbers, 2279/1995 through 5371/2026, across 3074 distinct PDFs. The private Android test index last packaged starts in 1996. A continuous range of numbered laws does not establish coverage of circulars, decrees, amendments or all official publications. Continue independent source discovery, readback and reconciliation before OCR. Keep the public package independent of the private files.
 
 ### 2. Qualify the assistant and the legal collection
+
+The [December 29 assistant changes](MOBILE_MODEL_REVIEW.md#following-a-changing-account) passed twelve synthetic dialogue groups and two real UI journeys on an emulator. Maintain separate trials for the first answer and subsequent turns. Verify changes in user intent, unanswered questions and the cost of loading on real hardware. Independent evaluation of unseen examples remains open.
 
 | Work | Evidence required before it can ship |
 | --- | --- |

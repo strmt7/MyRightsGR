@@ -1019,25 +1019,50 @@ class SettingsJourneyTest {
         compose.runOnIdle { assertEquals(text, state.text.toString()) }
     }
 
+    private fun answerGuide(field: String, reply: String) {
+        val panel = hasTestTag("question-" + field)
+        compose.onNodeWithTag("guide-page").performScrollToNode(panel)
+        compose.onNode(hasTextExactly(reply) and hasAnyAncestor(panel)).performScrollTo().performClick()
+        compose.waitForIdle()
+    }
+
+    @Test fun energyFollowUpNeedsAPortalComplaintAndShowsTheMediationLink() = fixture { scenario ->
+        openTopic("Ηλεκτρικό ρεύμα και φυσικό αέριο")
+        val page = compose.onNodeWithTag("guide-page")
+        answerGuide("prior_company_contact", "Ναι")
+        answerGuide("energy_on_portal", "Ναι")
+        answerGuide("prior_company_contact", "Όχι")
+        compose.onNodeWithTag("question-energy_on_portal").assertDoesNotExist()
+        answerGuide("prior_company_contact", "Ναι")
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[Session::class.java].intake
+            assertFalse("energy_on_portal" in state.facts())
+        }
+        answerGuide("energy_on_portal", "Ναι")
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        compose.onNodeWithText("Συνέχεια").performScrollTo().performClick()
+        compose.waitForIdle()
+        val title = "Πώς προχωρά το παράπονό σας στο MyRAE"
+        page.performScrollToNode(hasTextExactly(title))
+        compose.onNodeWithText(title).performScrollTo().assertIsDisplayed()
+        val service = "source-src_energy_enomos"
+        page.performScrollToNode(hasTestTag(service))
+        compose.onNodeWithTag(service).performScrollTo().assertIsDisplayed().assertHasClickAction()
+    }
+
     @Test fun changingPostalAnswersRemovesIrrelevantFollowUps() = fixture { scenario ->
         openTopic("Αποστολές δεμάτων")
         val page = compose.onNodeWithTag("guide-page")
-        fun answer(field: String, reply: String) {
-            val panel = hasTestTag("question-" + field)
-            page.performScrollToNode(panel)
-            compose.onNode(hasTextExactly(reply) and hasAnyAncestor(panel)).performScrollTo().performClick()
-            compose.waitForIdle()
-        }
         for (field in listOf("prior_company_contact", "eett_unresolved", "postal_in_time", "postal_committee")) {
-            answer(field, "Ναι")
+            answerGuide(field, "Ναι")
         }
         scenario.onActivity {
             val state = ViewModelProvider(it)[Session::class.java].intake
             assertEquals("true", state.facts()["postal_committee"])
         }
-        answer("postal_in_time", "Όχι")
+        answerGuide("postal_in_time", "Όχι")
         compose.onNodeWithTag("question-postal_committee").assertDoesNotExist()
-        answer("postal_in_time", "Ναι")
+        answerGuide("postal_in_time", "Ναι")
         page.performScrollToNode(hasTestTag("question-postal_committee"))
         scenario.onActivity {
             val state = ViewModelProvider(it)[Session::class.java].intake

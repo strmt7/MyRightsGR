@@ -49,6 +49,24 @@ class ReviewInputTest(unittest.TestCase):
         digest = review_digest(data, self.packs if packs is None else packs)
         return release_input(data, self.record if record is None else record, digest, self.now.date(), self.now)
 
+    def test_external_service_requires_the_same_link_in_guide_and_authority(self):
+        p = self.cat["procedures"][0]
+        address = "https://portal.example.net/apply"
+        p["channel"]["official_url"] = address
+        self.assertTrue(builder.validate_catalog(self.cat))
+        self.cat["authorities"][0]["service_urls"] = [address]
+        self.assertTrue(builder.validate_catalog(self.cat))
+        p["walkthrough"] = dict(alternatives=False, items=[
+            dict(text_el="Διαβάστε τη φόρμα.", text_en="Read the form.", source_ids=["s"], link_id="s"),
+            dict(text_el="Κρατήστε αντίγραφο.", text_en="Keep a copy.", source_ids=["s"])
+        ])
+        self.assertTrue(builder.validate_catalog(self.cat))
+        self.cat["sources"][0]["url"] = address
+        self.assertEqual([], builder.validate_catalog(self.cat))
+        for url in (address + "/again", "https://portal.example.net/", "https://example.org.invalid/"):
+            p["channel"]["official_url"] = url
+            self.assertTrue(builder.validate_catalog(self.cat))
+
     def test_walkthrough_binds_each_translation_and_destination(self):
         step = dict(source_ids=["s"], text_el="Ελέγξτε την πράξη.", text_en="Check the decision.", link_id="s")
         walk = dict(alternatives=False, items=[step, dict(source_ids=["s"], text_el="Κρατήστε αντίγραφο.",

@@ -46,12 +46,12 @@
   },
   {
     "id": "tpl_energy_billing_dispute",
-    "title_el": "Παράπονο για ρεύμα, φυσικό αέριο ή νερό",
-    "title_en": "Complaint about an electricity, gas or water supply",
+    "title_el": "Παράπονο για την παροχή ρεύματος ή φυσικού αερίου",
+    "title_en": "Complaint about an electricity or gas supply",
     "required_facts": ["sender_name", "recipient_name", "order_ref", "event_date", "summary"],
     "body_el": "Προς: {{recipient_name}}\nΘέμα: Παράπονο για την παροχή {{order_ref}}\n\nΗμερομηνία λογαριασμού ή περιστατικού: {{event_date}}\n\n{{summary}}\n\nΠαρακαλώ να επιβεβαιώσετε γραπτώς την παραλαβή του παραπόνου μου και να μου δώσετε αριθμό πρωτοκόλλου.\n\nΖητώ να ελέγξετε τα στοιχεία της παροχής {{order_ref}} και να μου απαντήσετε αναλυτικά. Αν το ζήτημα αφορά χρέωση, θα ήθελα να γνωρίζω πώς προέκυψε το ποσό και σε ποια περίοδο αντιστοιχεί.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
     "body_en": "To: {{recipient_name}}\nSubject: Service complaint for account {{order_ref}}\n\nDate of bill or incident: {{event_date}}\n\n{{summary}}\n\nPlease confirm receipt in writing and send me a complaint reference number.\n\nI would like you to review the records for account {{order_ref}} and reply in detail. If a charge is in question, please explain how it was calculated and which billing period it covers.\n\nKind regards,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
-    "source_ids": ["src_raaey"]
+    "source_ids": ["src_energy_portal", "src_energy_myrae", "src_energy_registration"]
   },
   {
     "id": "tpl_gdpr_request",
@@ -556,12 +556,12 @@
   },
   {
     "id": "tpl_raaey_energy_complaint",
-    "title_el": "Παράπονο για παροχή ενέργειας μέσω MyRAAEY",
-    "title_en": "Energy service complaint through MyRAAEY",
+    "title_el": "Συμπληρωματικά στοιχεία για το παράπονό μου στο MyRAE",
+    "title_en": "Further details about my MyRAE complaint",
     "required_facts": ["sender_name", "order_ref", "summary"],
-    "body_el": "Παράπονο για παροχή ενέργειας μέσω MyRAAEY\n\nΓια την παροχή {{order_ref}} θα ήθελα να εξετάσετε το παρακάτω ζήτημα και να μου απαντήσετε γραπτώς.\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
-    "body_en": "Energy service complaint through MyRAAEY\n\nPlease look into the issue below with supply {{order_ref}} and reply in writing.\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
-    "source_ids": ["src_raaey", "src_energy_myrae", "src_energy_mediation"]
+    "body_el": "Συμπληρωματικά στοιχεία για το παράπονό μου στο MyRAE\n\nΣχετικά με το παράπονό μου για την παροχή {{order_ref}}, παρακαλώ να εξετάσετε τα παρακάτω σημεία και να μου απαντήσετε γραπτώς.\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
+    "body_en": "Further details about my MyRAE complaint\n\nI’m following up on my complaint about supply {{order_ref}}. Please look into the points below and reply in writing.\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
+    "source_ids": ["src_energy_portal", "src_energy_myrae", "src_energy_enomos"]
   },
   {
     "id": "tpl_water_utility_raaey",
@@ -570,7 +570,7 @@
     "required_facts": ["sender_name", "order_ref", "summary"],
     "body_el": "Προς την υπηρεσία ύδρευσης\n\nΣας γράφω για την παροχή νερού {{order_ref}}. Παρακαλώ να ελέγξετε το ζήτημα που περιγράφω και να με ενημερώσετε για τις ενέργειές σας.\n\n{{summary}}\n\nΜε εκτίμηση,\n{{sender_name}}\n{{sender_contact}}",
     "body_en": "To the water supplier\n\nI’m writing about water supply {{order_ref}}. Please investigate the issue below and let me know what steps you take.\n\n{{summary}}\n\nKind regards,\n{{sender_name}}\n{{sender_contact}}",
-    "source_ids": ["src_raaey", "src_synigoros_politi"]
+    "source_ids": ["src_water_portal", "src_water_notice", "src_eydap_customer_service", "src_eyath_meter"]
   },
   {
     "id": "tpl_dpa_complaint",

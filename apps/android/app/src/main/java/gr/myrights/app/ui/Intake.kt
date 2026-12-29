@@ -186,6 +186,7 @@ internal class Intake {
                     else -> true
                 }
             }
+            "energy" -> return key != "energy_on_portal" || choices["prior_company_contact"] == "true"
             "telecom", "courier" -> {
                 val contacted = choices["prior_company_contact"] == "true"
                 val pending = contacted && choices["eett_unresolved"] == "true"

@@ -103,6 +103,8 @@ internal val questions = listOf(
         Choice("warranty", "Έχω πρόβλημα με την εγγύηση", "I’m having trouble with the warranty"), Choice("digital_content", "Το πρόβλημα αφορά ψηφιακό περιεχόμενο ή εφαρμογή", "I have a problem with digital content")
     )),
     Question("prior_company_contact", "Έχετε στείλει γραπτώς το παράπονό σας στην εταιρεία;", "Have you already sent the company a written complaint?"),
+    Question("energy_on_portal", "Υποβάλατε το παράπονο και στην πλατφόρμα MyRAE για την ενέργεια;",
+        "Did you file the complaint on the MyRAE energy portal?"),
     Question("eett_unresolved", "Το πρόβλημα παραμένει άλυτο;", "Is the problem still unresolved?"),
     Question("telecom_reference", "Έχετε τον μοναδικό αριθμό αναφοράς που έδωσε ο πάροχος στο παράπονό σας;", "Do you have the reference number your provider gave you for this complaint?"),
     Question("postal_in_time", "Στείλατε το παράπονο μέσα σε έξι μήνες από τότε που η εταιρεία παρέλαβε το δέμα για αποστολή;", "Did you complain within six months of the company taking the parcel for delivery?"),

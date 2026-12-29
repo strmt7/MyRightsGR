@@ -193,8 +193,8 @@ def build_cases() -> list[dict]:
             "energy",
             "el" if i % 2 == 0 else "en",
             f"Υπερβολικός εκκαθαριστικός λογαριασμός ρεύματος #{i}" if i % 2 == 0 else f"Electricity bill dispute with supplier #{i}",
-            {"sector": "energy", "prior_company_contact": prior},
-            ["proc_raaey_energy_complaint"] if prior else ["proc_energy_provider_step1"],
+            {"sector": "energy", "prior_company_contact": prior, **({"energy_on_portal": i >= 8} if prior else {})},
+            ["proc_raaey_energy_complaint"] if i >= 8 else ["proc_energy_provider_step1"],
             cats=["energy_water"],
         )
     for i in range(8):

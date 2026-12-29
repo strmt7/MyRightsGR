@@ -60,7 +60,7 @@ object ReviewPolicy {
     }
 
     fun handoff(catalog: CatalogPackage, p: ProcedureRecord, now: Instant = Instant.now()): Boolean {
-        if (p.channel.autoSubmitSupported ||
+        if (p.channel.autoSubmitSupported || !catalog.hasValidWebDestination(p) ||
             p.channel.channelType !in setOf("web_handoff", "email_handoff", "manual_fallback")) return false
         if (p.templateId == null) return p.remedyType != "formal_appeal" && procedure(catalog, p, now)
         return draftTemplate(catalog, p, now) != null

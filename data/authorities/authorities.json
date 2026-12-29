@@ -63,11 +63,12 @@
     "sector": "energy_water",
     "official_domain": "raaey.gr",
     "official_url": "https://www.raaey.gr/",
+    "service_urls": ["https://my.rae.gr/"],
     "official_email": null,
     "hotline": null,
     "requires_taxisnet": false,
     "allows_anonymous": false,
-    "verified_at": "2026-12-24"
+    "verified_at": "2026-12-29"
   },
   {
     "id": "dpa",

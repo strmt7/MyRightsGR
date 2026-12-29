@@ -107,12 +107,13 @@ class GuideCoverageTest {
         assertNull(ReviewPolicy.formSummaryLimit(catalog, catalog.procedures.first { it.channel.channelType == "email_handoff" }, now))
     }
 
-    @Test fun eettNeedsAllRelevantAnswersAndForgetsThoseHiddenByACorrection() {
+    @Test fun followUpNeedsAllRelevantAnswersAndForgetsThoseHiddenByACorrection() {
         for ((topic, fields) in mapOf(
+            "energy" to listOf("prior_company_contact", "energy_on_portal"),
             "telecom" to listOf("prior_company_contact", "eett_unresolved", "telecom_reference"),
             "courier" to listOf("prior_company_contact", "eett_unresolved", "postal_in_time", "postal_committee")
         )) {
-            val target = "proc_eett_${topic}_escalation"
+            val target = if (topic == "energy") "proc_raaey_energy_complaint" else "proc_eett_${topic}_escalation"
             val baseline = mapOf("sector" to topic, "event_date" to "2026-03-01")
             fun suggests(facts: Map<String, String>) = engine.route(facts)
                 .eligible.any { it.procedure.id == target }

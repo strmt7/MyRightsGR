@@ -772,8 +772,8 @@
     "territorial_scope": "GR",
     "title_el": "Παράπονο στον πάροχο ενέργειας ή στον διαχειριστή δικτύου",
     "title_en": "Report an electricity or gas problem",
-    "summary_el": "Πριν απευθυνθείτε στη ΡΑΑΕΥ, γράψτε στον προμηθευτή ή στον διαχειριστή του δικτύου (ΔΕΔΔΗΕ για το ρεύμα). Εξηγήστε το πρόβλημα με τη μέτρηση, τον λογαριασμό ή τη διακοπή της παροχής.",
-    "summary_en": "For a disputed meter reading, billing error or disconnection, write to your supplier or network operator (HEDNO for electricity) before contacting RAAEY.",
+    "summary_el": "Για χρέωση ή όρο της σύμβασης απευθυνθείτε στον προμηθευτή. Για μετρήσεις ή πρόβλημα στο δίκτυο απευθυνθείτε στον διαχειριστή του. Μπορείτε να τους γράψετε μέσω MyRAE.",
+    "summary_en": "Contact your supplier about a charge or a contract term. For a meter reading or a network problem, contact the network operator. You can write to either through MyRAE.",
     "keywords": ["ρευμα", "ηλεκτρικο", "φυσικο αεριο", "δεη", "δεδδηε", "ενεργεια", "λογαριασμος ρευματος", "εκκαθαριστικος", "electricity", "gas", "energy", "power bill", "raaey", "revma", "energeia"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "energy", "critical": true }
@@ -786,25 +786,65 @@
     "evidence_checklist_en": ["Bill and supply number", "Photo of the meter", "Contract showing the agreed tariff", "Complaint reference number"],
     "deadline_rule": null,
     "channel": {
-      "channel_type": "email_handoff",
-      "official_url": "https://www.raaey.gr/",
+      "channel_type": "web_handoff",
+      "official_url": "https://my.rae.gr/",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_energy_billing_dispute",
-    "source_ids": ["src_raaey", "src_energy_myrae", "src_energy_mediation", "src_energy_portal", "src_gr_energy", "src_gr_regulator"],
-    "version": "1.1.0",
+    "source_ids": ["src_raaey", "src_energy_myrae", "src_energy_mediation", "src_energy_portal", "src_gr_energy", "src_gr_regulator", "src_energy_registration"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "next_step_el": "Αν η απάντηση στο MyRAAEY δεν λύνει το θέμα, κρατήστε τον αριθμό του παραπόνου και την απάντηση για τυχόν αίτηση διαμεσολάβησης.",
-    "next_step_en": "If the reply in MyRAAEY leaves the issue unresolved, keep the complaint number and reply in case you request mediation.",
-    "reading_source_id": "src_energy_portal"
+    "next_step_el": "Βρείτε τον αριθμό παροχής στον λογαριασμό. Αν έχετε ήδη υποβάλει το ίδιο παράπονο στο MyRAE, ανοίξτε το για να δείτε αν υπάρχει απάντηση.",
+    "next_step_en": "Find the supply number on your bill. If you have already filed this complaint on MyRAE, open it to check for a reply.",
+    "reading_source_id": "src_energy_portal",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Βρείτε στον λογαριασμό τον προμηθευτή, τον αριθμό παροχής και την περίοδο χρέωσης. Αν υποβάλλετε για πρώτη φορά παράπονο στο MyRAE, δημιουργήστε προφίλ στην πλατφόρμα.",
+          "text_en": "Find the supplier, supply number and billing period on your bill. If this is your first MyRAE complaint, set up a profile on the portal.",
+          "source_ids": [
+            "src_energy_registration",
+            "src_energy_myrae"
+          ],
+          "link_id": "src_energy_registration"
+        },
+        {
+          "text_el": "Συνδεθείτε και δείτε αν υπάρχει ήδη αίτημα για το ίδιο θέμα. Αν δεν υπάρχει, επιλέξτε τον προμηθευτή ή τον διαχειριστή του δικτύου που αφορά το παράπονο.",
+          "text_en": "Sign in and check for an existing report about the same issue. If there isn’t one, select the supplier or network operator your complaint concerns.",
+          "source_ids": [
+            "src_energy_portal",
+            "src_energy_myrae"
+          ],
+          "link_id": "src_energy_portal"
+        },
+        {
+          "text_el": "Περιγράψτε τι συνέβη και τι ζητάτε να ελεγχθεί. Για αμφισβητούμενη χρέωση αναφέρετε τη συγκεκριμένη γραμμή του λογαριασμού. Επισυνάψτε μόνο τα σχετικά έγγραφα και ελέγξτε τα πριν από την υποβολή.",
+          "text_en": "Explain what happened and what you want checked. If you dispute a charge, point to the exact line on the bill. Attach only relevant documents and check them before submitting.",
+          "source_ids": [
+            "src_energy_portal",
+            "src_energy_registration"
+          ]
+        },
+        {
+          "text_el": "Υποβάλετε το παράπονο και αποθηκεύστε την επιβεβαίωση. Κρατήστε τον αριθμό του αιτήματος και την απάντηση που θα λάβετε. Αν δεν βλέπετε επιβεβαίωση, ελέγξτε πρώτα τα αιτήματά σας.",
+          "text_en": "Submit the complaint and save the confirmation. Keep the report number and any reply. If there’s no confirmation, check your list of reports before trying again.",
+          "source_ids": [
+            "src_energy_myrae",
+            "src_energy_portal"
+          ],
+          "link_id": "src_energy_myrae"
+        }
+      ]
+    }
   },
   {
     "id": "proc_raaey_energy_complaint",
@@ -812,42 +852,122 @@
     "category": "energy_water",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
-    "title_el": "Παρακολούθηση αιτήματος στην πλατφόρμα MyRAAEY",
-    "title_en": "Follow up through MyRAAEY",
-    "summary_el": "Στο MyRAAEY επιλέξτε τον προμηθευτή ή τον διαχειριστή του δικτύου που αφορά το πρόβλημα. Εξηγήστε τι έχετε ζητήσει και επισυνάψτε τα σχετικά έγγραφα. Αν δεν βρεθεί λύση, ελέγξτε αν η διαφορά σας καλύπτεται από τον Ελληνικό Ενεργειακό Διαμεσολαβητή.",
-    "summary_en": "In MyRAAEY, choose the supplier or network operator involved. Explain what you asked for and add the relevant documents. If the issue remains unresolved, check whether the Hellenic Energy Ombudsman can consider it.",
+    "title_el": "Πώς προχωρά το παράπονό σας στο MyRAE",
+    "title_en": "Track your energy complaint on MyRAE",
+    "summary_el": "Ανοίξτε το παράπονο που υποβάλατε μέσω MyRAE και διαβάστε την απάντηση του προμηθευτή ή του διαχειριστή. Αν το ζήτημα παραμένει άλυτο, δείτε πότε μπορεί να βοηθήσει ο Ελληνικός Ενεργειακός Διαμεσολαβητής.",
+    "summary_en": "Open your MyRAE complaint and read the reply from the supplier or network operator. If the issue is still unresolved, check whether you can use the Hellenic Energy Ombudsman’s mediation service.",
     "keywords": ["ρααευ", "ραε", "ρευμα", "αεριο", "my.rae.gr", "raaey", "energy regulator"],
     "predicates": [
-      { "fact_key": "sector", "op": "equals", "value": "energy", "critical": true },
-      { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true }
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "energy",
+        "critical": true
+      },
+      {
+        "fact_key": "prior_company_contact",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "energy_on_portal",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      }
     ],
-    "exclusions_el": ["Αν ζητάτε αποζημίωση, ελέγξτε αν χρειάζεται και διαμεσολάβηση, για παράδειγμα από τον Συνήγορο του Καταναλωτή."],
-    "exclusions_en": ["If you’re seeking compensation, check whether you also need mediation, for example through the Consumer Ombudsman."],
+    "exclusions_el": ["Η καταχώριση παραπόνου στο MyRAE δεν ξεκινά από μόνη της διαδικασία διαμεσολάβησης."],
+    "exclusions_en": ["Filing a MyRAE complaint does not start mediation automatically."],
     "warnings_el": [],
     "warnings_en": [],
     "evidence_checklist_el": ["Αριθμός παροχής", "Αντίγραφα των λογαριασμών", "Αλληλογραφία με τον προμηθευτή ή τον διαχειριστή του δικτύου"],
     "evidence_checklist_en": ["Supply number", "Copies of your bills", "Previous correspondence with the supplier or network operator"],
     "deadline_rule": null,
     "channel": {
-      "channel_type": "information_only",
+      "channel_type": "web_handoff",
       "official_url": "https://my.rae.gr/",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-27"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_raaey_energy_complaint",
-    "source_ids": ["src_raaey", "src_energy_myrae", "src_energy_mediation", "src_energy_portal", "src_gr_energy", "src_gr_regulator"],
-    "version": "1.1.0",
+    "source_ids": ["src_raaey", "src_energy_myrae", "src_energy_mediation", "src_energy_portal", "src_gr_energy", "src_gr_regulator", "src_energy_enomos", "src_energy_mediation_rules"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "next_step_el": "Αν η απάντηση στο MyRAAEY δεν λύνει το θέμα, κρατήστε τον αριθμό του παραπόνου και την απάντηση για τυχόν αίτηση διαμεσολάβησης.",
-    "next_step_en": "If the reply in MyRAAEY leaves the issue unresolved, keep the complaint number and reply in case you request mediation.",
-    "reading_source_id": "src_energy_portal"
+    "next_step_el": "Βρείτε το αρχικό αίτημα και την τελευταία απάντηση στο MyRAE. Αν δεν υπάρχει απάντηση, ελέγξτε την πορεία του αιτήματος πριν καταχωρίσετε νέο παράπονο.",
+    "next_step_en": "Find the original complaint and the latest reply on MyRAE. If there is no reply, check the status before filing again.",
+    "reading_source_id": "src_energy_portal",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Συνδεθείτε στο MyRAE και ανοίξτε το παράπονο που έχετε ήδη υποβάλει. Δείτε αν έχει απαντήσει ο προμηθευτής ή ο διαχειριστής του δικτύου. Κρατήστε τον αριθμό του αιτήματος.",
+          "text_en": "Sign in to MyRAE and open your existing complaint. Check for a reply from the supplier or the network operator. Keep the reference number.",
+          "source_ids": [
+            "src_energy_portal",
+            "src_energy_myrae",
+            "src_energy_enomos"
+          ],
+          "link_id": "src_energy_portal"
+        },
+        {
+          "text_el": "Συγκρίνετε την απάντηση με όσα ζητήσατε. Αν λύθηκε το πρόβλημα, αποθηκεύστε την απάντηση. Αν διαφωνείτε, εξηγήστε στο ίδιο αίτημα τι έμεινε άλυτο και ποια στοιχεία το δείχνουν.",
+          "text_en": "Compare the reply with what you asked for. If it resolves the issue, save it. If you disagree, explain in the same complaint what is still wrong and what evidence supports your view.",
+          "source_ids": [
+            "src_energy_myrae",
+            "src_energy_enomos"
+          ]
+        },
+        {
+          "text_el": "Αν απορρίψετε απάντηση για τρίτη φορά, το MyRAE σημειώνει «μη αποδεκτή απάντηση». Εφόσον η διαφορά καλύπτεται από την υπηρεσία, θα δείτε την επιλογή για αίτηση διαμεσολάβησης.",
+          "text_en": "If you reject a reply for the third time, MyRAE shows “μη αποδεκτή απάντηση” (reply not accepted). If the service covers your type of dispute, an option to apply for mediation appears.",
+          "source_ids": [
+            "src_energy_enomos",
+            "src_energy_mediation"
+          ],
+          "link_id": "src_energy_enomos"
+        },
+        {
+          "text_el": "Πριν προχωρήσετε, διαβάστε τα άρθρα 1–4 του Κανονισμού. Η διαμεσολάβηση είναι δωρεάν και γίνεται στα ελληνικά. Ελέγξτε την ημερομηνία που υποβάλατε το αρχικό παράπονο στο MyRAE.",
+          "text_en": "Read articles 1–4 of the rules before you apply. Mediation is free and takes place in Greek. Check the date you first filed the complaint on MyRAE.",
+          "source_ids": [
+            "src_energy_mediation_rules",
+            "src_energy_mediation"
+          ],
+          "link_id": "src_energy_mediation_rules"
+        },
+        {
+          "text_el": "Ο Διαμεσολαβητής μπορεί να αρνηθεί να εξετάσει τη διαφορά, μεταξύ άλλων, αν έχει περάσει πάνω από ένα έτος από τότε, αν το ποσό είναι κάτω από 100 € ή αν τη διαφορά εξετάζει ή έχει εξετάσει δικαστήριο ή άλλος εγγεγραμμένος φορέας εναλλακτικής επίλυσης διαφορών.",
+          "text_en": "The Ombudsman can decline a case if, for example, more than a year has passed since that date, the amount in dispute is under €100, or a court or another registered dispute resolution body is examining the case or has already examined it.",
+          "source_ids": [
+            "src_energy_mediation_rules"
+          ]
+        },
+        {
+          "text_el": "Αν θέλετε να ζητήσετε διαμεσολάβηση, επιλέξτε την αίτηση στο MyRAE. Στο ENOMOS συμπληρώστε τα στοιχεία που λείπουν, εξηγήστε γιατί ζητάτε διαμεσολάβηση και περιγράψτε τη λύση που επιδιώκετε.",
+          "text_en": "To request mediation, select the application in MyRAE. In ENOMOS, complete the remaining fields, explain why you need mediation and describe the outcome you want.",
+          "source_ids": [
+            "src_energy_mediation",
+            "src_energy_enomos"
+          ],
+          "link_id": "src_energy_mediation"
+        },
+        {
+          "text_el": "Υποβάλετε την αίτηση ηλεκτρονικά ή εκτυπώστε την και στείλτε τη στη ΡΑΑΕΥ με το ταχυδρομείο. Κρατήστε το αποδεικτικό. Το ENOMOS θα σας ενημερώσει με email αν θα ξεκινήσει η διαδικασία. Μπορείτε να την παρακολουθείτε στο MyRAE.",
+          "text_en": "Submit online or print the application and post it to RAAEY. Keep proof of submission. ENOMOS will email you to say whether mediation will start. You can track progress in MyRAE.",
+          "source_ids": [
+            "src_energy_enomos"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "proc_water_utility_raaey",
@@ -857,8 +977,8 @@
     "territorial_scope": "GR_LOCAL",
     "title_el": "Υποβολή παραπόνου για υπηρεσίες ύδρευσης",
     "title_en": "Where to take a water supply complaint",
-    "summary_el": "Υποβάλετε πρώτα το παράπονό σας στην τοπική υπηρεσία ύδρευσης, όπως η ΕΥΔΑΠ, η ΕΥΑΘ ή η ΔΕΥΑ της περιοχής σας. Αν δεν βρεθεί λύση, ελέγξτε αν μπορεί να παρέμβει η ΡΑΑΕΥ ή ο Συνήγορος του Πολίτη.",
-    "summary_en": "Start with your local water supplier, such as EYDAP, EYATH or a municipal water company (DEYA). If the issue remains unresolved, check whether RAAEY or the Greek Ombudsman can help.",
+    "summary_el": "Ελέγξτε ποιος εκδίδει τον λογαριασμό νερού. Μπορείτε να απευθυνθείτε στην υπηρεσία ύδρευσης ή να υποβάλετε το παράπονό σας μέσω MyRAAEY. Η πλατφόρμα το διαβιβάζει στον αρμόδιο πάροχο.",
+    "summary_en": "Check who issued your water bill. You can contact that supplier directly or file your complaint on MyRAAEY, which forwards it to the supplier responsible.",
     "keywords": ["νερο", "υδρευση", "ευδαπ", "ευαθ", "δευα", "water", "water bill", "eydap", "eyath", "deya", "nero", "ydrefsi"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "water", "critical": true },
@@ -866,31 +986,82 @@
     ],
     "exclusions_el": ["Η εφαρμογή δεν μπορεί να προσδιορίσει την αρμόδια αρχή χωρίς την περιοχή και τον πάροχο ύδρευσης."],
     "exclusions_en": ["The app can’t identify the right authority without knowing the area and who supplies the water."],
-    "warnings_el": ["Επιβεβαιώστε ποια υπηρεσία σάς παρέχει νερό και ελέγξτε τον ισχύοντα κανονισμό της ΡΑΑΕΥ."],
-    "warnings_en": ["Confirm which water company serves your area and check RAAEY’s current rules."],
+    "warnings_el": ["Κρατήστε αντίγραφο του αιτήματος και τον αριθμό καταχώρισης, αν σας δοθεί."],
+    "warnings_en": ["Keep a copy of the request and its reference number, if you receive one."],
     "evidence_checklist_el": ["Λογαριασμός νερού", "Φωτογραφία του υδρομέτρου", "Περιοχή ή δήμος της παροχής"],
     "evidence_checklist_en": ["Water bill", "Photo of the water meter", "Area or municipality where the property is located"],
     "deadline_rule": null,
     "channel": {
-      "channel_type": "information_only",
-      "official_url": "https://www.raaey.gr/",
+      "channel_type": "web_handoff",
+      "official_url": "https://my.raaey.gr/",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_water_utility_raaey",
-    "source_ids": ["src_raaey", "src_synigoros_politi", "src_eyath_bills", "src_gr_regulator"],
-    "version": "1.1.0",
+    "source_ids": ["src_raaey", "src_eyath_bills", "src_gr_regulator", "src_water_portal", "src_water_notice", "src_eydap_customer_service", "src_eyath_meter"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Για ασυνήθιστα υψηλό λογαριασμό νερού, ζητήστε να ελεγχθούν ο αριθμός του υδρομετρητή, οι ενδείξεις και οι ημερομηνίες καταμέτρησης.",
     "next_step_en": "For an unusually high water bill, ask the supplier to check the meter number, readings and dates they were taken.",
-    "reading_source_id": "src_synigoros_politi"
+    "reading_source_id": "src_water_portal",
+    "walkthrough": {
+      "alternatives": true,
+      "items": [
+        {
+          "text_el": "Για να υποβάλετε παράπονο μέσω MyRAAEY, βρείτε στον λογαριασμό τον πάροχο και την παροχή σας. Περιγράψτε τι συνέβη και τι ζητάτε. Ελέγξτε τα στοιχεία πριν τα υποβάλετε. Το αίτημα διαβιβάζεται στον πάροχο.",
+          "text_en": "To complain through MyRAAEY, look up your supplier and supply details on the bill. Explain what happened and what you want the supplier to do. Check your details before sending. The portal forwards your complaint to the supplier.",
+          "source_ids": [
+            "src_water_portal",
+            "src_water_notice",
+            "src_gr_regulator"
+          ],
+          "link_id": "src_water_portal"
+        },
+        {
+          "text_el": "Αν ο λογαριασμός είναι της ΕΥΔΑΠ, ανοίξτε τη φόρμα επικοινωνίας. Στην «Κατηγορία» επιλέξτε «Θέματα Λογαριασμών» για χρεώσεις ή «Θέματα Ύδρευσης» για πρόβλημα στην παροχή. Συμπληρώστε τη φόρμα και κρατήστε την επιβεβαίωση.",
+          "text_en": "For an EYDAP bill, open the contact form. Under “Κατηγορία”, choose “Θέματα Λογαριασμών” for charges or “Θέματα Ύδρευσης” for a water supply issue. Complete the form and keep the confirmation.",
+          "source_ids": [
+            "src_eydap_customer_service"
+          ],
+          "link_id": "src_eydap_customer_service"
+        },
+        {
+          "text_el": "Για έλεγχο υδρομέτρου από την ΕΥΑΘ, συνδεθείτε στο MyEyathPortal με τους κωδικούς TAXISnet. Επιλέξτε «Αιτήσεις» → «Νέο Αίτημα» → «Έλεγχος Λειτουργίας / Αντικατάσταση Υδρομέτρου». Ελέγξτε τους όρους πριν υποβάλετε το αίτημα.",
+          "text_en": "For an EYATH meter check, sign in to MyEyathPortal with TAXISnet. Choose “Αιτήσεις” → “Νέο Αίτημα” → “Έλεγχος Λειτουργίας / Αντικατάσταση Υδρομέτρου” (meter check or replacement). Review the terms before you submit.",
+          "source_ids": [
+            "src_eyath_meter",
+            "src_eyath_bills"
+          ],
+          "link_id": "src_eyath_meter"
+        },
+        {
+          "text_el": "Αν σας εξυπηρετεί ο δήμος ή η δημοτική επιχείρηση ύδρευσης (ΔΕΥΑ), γράψτε στην υπηρεσία που αναφέρεται στον λογαριασμό. Ζητήστε αριθμό πρωτοκόλλου και γραπτή απάντηση. Μπορείτε επίσης να χρησιμοποιήσετε το MyRAAEY.",
+          "text_en": "If your municipality or its water company (DEYA) supplies your water, write to the service on your bill. Ask for a reference number and a written reply. You can also use MyRAAEY.",
+          "source_ids": [
+            "src_water_notice",
+            "src_water_portal"
+          ],
+          "link_id": "src_water_notice"
+        },
+        {
+          "text_el": "Αν θεωρείτε ότι ο πάροχος παραβίασε υποχρέωση που καλύπτει το άρθρο 34 παρ. 1 του ν. 4001/2011, δείτε την τροποποίησή του στο άρθρο 17 του ν. 5037/2023. Για καταγγελία στη ΡΑΑΕΥ χρειάζεται έννομο συμφέρον. Εξηγήστε πώς σας αφορά η παράβαση και επισυνάψτε τα σχετικά στοιχεία. Η διαβίβαση στον πάροχο δεν σημαίνει ότι η ΡΑΑΕΥ αποφάσισε επί της καταγγελίας.",
+          "text_en": "If you believe your supplier breached a duty covered by article 34(1) of Law 4001/2011, read the amendment in article 17 of Law 5037/2023. A complaint to RAAEY requires a legal interest. Explain how the breach affects you and attach supporting evidence. Forwarding to a supplier does not mean RAAEY has ruled on the complaint.",
+          "source_ids": [
+            "src_gr_regulator",
+            "src_water_notice",
+            "src_water_portal"
+          ],
+          "link_id": "src_gr_regulator"
+        }
+      ]
+    }
   },
   {
     "id": "proc_gdpr_dsr_controller",

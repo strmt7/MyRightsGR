@@ -10,7 +10,7 @@
   { "from": "proc_eett_telecom_escalation", "to": "proc_synigoros_katanaloti_adr", "relation": "alternative_to", "note": "EETT supervisory vs Ombudsman individual ADR mediation." },
   { "from": "proc_courier_company_step1", "to": "proc_eett_courier_escalation", "relation": "escalates_to", "initial_contact": true, "note": "Review the postal complaint procedure and the provider response." },
   { "from": "proc_eett_courier_escalation", "to": "proc_synigoros_katanaloti_adr", "relation": "alternative_to", "note": "EETT operator oversight vs Consumer Ombudsman mediation." },
-  { "from": "proc_energy_provider_step1", "to": "proc_raaey_energy_complaint", "relation": "escalates_to", "initial_contact": true, "note": "Escalate to RAAEY after prior supplier complaint." },
+  { "from": "proc_energy_provider_step1", "to": "proc_raaey_energy_complaint", "relation": "escalates_to", "initial_contact": true, "note": "Follow an existing MyRAE report and check the conditions for mediation." },
   { "from": "proc_gdpr_dsr_controller", "to": "proc_dpa_complaint", "relation": "escalates_to", "initial_contact": true, "note": "Check the exercise of data rights before reviewing the complaint process." },
   { "from": "proc_bank_complaint_step1", "to": "proc_hobis_mediation", "relation": "escalates_to", "initial_contact": true, "note": "Check the mediation criteria after the written complaint." },
   { "from": "proc_hobis_mediation", "to": "proc_insurance_dispute", "relation": "conflicts_with", "note": "Banking/investment (HOBIS) vs private insurance (Consumer Ombudsman)." },

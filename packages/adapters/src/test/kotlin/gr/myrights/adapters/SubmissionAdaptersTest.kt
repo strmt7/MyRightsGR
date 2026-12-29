@@ -30,6 +30,29 @@ class SubmissionAdaptersTest {
     }
 
     @Test
+    fun anAdditionalServiceIsBoundToOneCitedAddressAndDoesNotChangeEmail() {
+        val catalog = loadRealCatalog()
+        val authority = requireNotNull(catalog.authorityById("raaey"))
+        val energy = requireNotNull(catalog.procedureById("proc_raaey_energy_complaint"))
+        val service = energy.channel.officialUrl
+        assertEquals("https://my.rae.gr/", service)
+        assertTrue(DomainAllowlistValidator.isAllowedUrl(service, authority))
+        assertFalse(DomainAllowlistValidator.isAllowedUrl(service + "extra", authority))
+        val sample = authority.copy(serviceUrls = listOf("https://example.invalid/"))
+        assertTrue(DomainAllowlistValidator.isAllowedUrl("https://example.invalid/", sample))
+        assertFalse(DomainAllowlistValidator.isAllowedEmail("test@example.invalid", sample))
+        assertTrue(catalog.hasValidWebDestination(energy))
+        assertFalse(catalog.hasValidWebDestination(energy.copy(walkthrough = null)))
+        assertFalse(catalog.copy(authorities = listOf(authority.copy(serviceUrls = emptyList())))
+            .hasValidWebDestination(energy))
+        assertFalse(catalog.copy(sources = catalog.sources.filterNot { it.url == service })
+            .hasValidWebDestination(energy))
+        for (procedure in catalog.procedures) {
+            assertTrue(procedure.id, catalog.hasValidWebDestination(procedure))
+        }
+    }
+
+    @Test
     fun savedDraftLabelsAreRecognisedAfterALanguageChange() {
         val dir = listOf(File("../../apps/android/app/src/main/assets/languages"),
             File("apps/android/app/src/main/assets/languages")).first { it.isDirectory }
