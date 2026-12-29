@@ -75,6 +75,9 @@ def detect_requires_cycles(edges: list[dict[str, Any]]) -> list[str]:
 # Fields supplied to draftFromTemplate by the case editor.
 DRAFT_FIELDS = frozenset({
     "sender_name", "sender_contact", "recipient_name", "order_ref",
+    "order_number", "purchase_ref", "complaint_ref", "line_number",
+    "tracking_number", "supply_number", "bank_ref", "booking_ref",
+    "flight_number", "case_number", "correspondence_ref", "request_details",
     "event_date", "desired_remedy", "summary", "today",
 })
 DRAFT_TOKEN = re.compile(r"\{\{([a-zA-Z0-9_]+)}}")
@@ -104,6 +107,8 @@ def validate_draft_pair(template: dict[str, Any]) -> list[str]:
             errors.append(f"{label} needs a body")
             continue
         fields[language] = set(DRAFT_TOKEN.findall(body))
+        if not fields[language].issuperset(template.get("required_facts", [])):
+            errors.append(f"{label} omits a required field")
         if fields[language] - DRAFT_FIELDS:
             errors.append(f"{label} has unsupported draft fields")
         if re.search(r"[{}]", DRAFT_TOKEN.sub("", body)):

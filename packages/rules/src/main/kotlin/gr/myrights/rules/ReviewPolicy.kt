@@ -54,7 +54,7 @@ object ReviewPolicy {
         if (!procedure(catalog, p, now)) return null
         val template = catalog.templates.singleOrNull { it.id == id } ?: return null
         return template.takeIf {
-            it.reviewStatus == "reviewed" && it.bodyEl.isNotBlank() && it.bodyEn.isNotBlank() &&
+            it.reviewStatus == "reviewed" && it.validatedFields() != null &&
                 p.sourceIds.containsAll(it.sourceIds) && sources(catalog, it.sourceIds, now.atZone(zone).toLocalDate())
         }
     }

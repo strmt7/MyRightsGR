@@ -1,6 +1,7 @@
 package gr.myrights.inference
 
 import gr.myrights.domain.CatalogPackage
+import gr.myrights.domain.DraftField
 import gr.myrights.domain.OutputOrigin
 
 enum class DeviceAiTier {
@@ -81,7 +82,7 @@ class DeterministicFallbackEngine : LocalInferenceEngine {
         values: Map<String, String>
     ): String {
         // Interpret placeholders only in the template. User text is literal.
-        return Regex("""\{\{([a-zA-Z0-9_]+)}}""").replace(templateBody) { token ->
+        return DraftField.placeholder.replace(templateBody) { token ->
             val key = token.groupValues[1]
             values[key]?.ifBlank { "[$key]" } ?: token.value
         }

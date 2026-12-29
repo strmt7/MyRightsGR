@@ -54,7 +54,10 @@ import androidx.compose.ui.Modifier
 import gr.myrights.app.diagnostics.CrashConsent
 import gr.myrights.app.diagnostics.CrashQueue
 import gr.myrights.app.diagnostics.Sharing
+import gr.myrights.adapters.DraftFields
 import gr.myrights.app.ui.CrashPrompt
+import gr.myrights.app.ui.initialLetter
+import gr.myrights.domain.validatedFields
 import gr.myrights.app.ui.CrashControls
 import gr.myrights.app.ui.theme.MyRightsTheme
 import androidx.lifecycle.ViewModelProvider
@@ -148,6 +151,37 @@ class SettingsJourneyTest {
     private fun verify(expected: DisplayOptions) {
         instrumentation.waitForIdleSync()
         assertEquals(expected, app.committed().display)
+    }
+
+    @Test fun allLetterFieldsRenderAndBlockUnfinishedMailOnAndroid() = fixture {
+        val catalog = app.catalogRepository.loadActiveCatalog()
+        val sample = gr.myrights.domain.CaseRecord(
+            "letter-example", "Test", "My text", "test", "test", catalog.catalogVersion,
+            createdAtIso = "2026-03-07T10:00:00Z", updatedAtIso = "2026-03-07T10:00:00Z"
+        )
+        val engine = gr.myrights.inference.DeterministicFallbackEngine()
+        assertTrue(catalog.templates.isNotEmpty())
+        for (code in listOf("el", "en", "sq", "ro", "bg", "sr", "tr")) {
+            val pack = if (code in listOf("el", "en")) emptyMap() else
+                app.assets.open("languages/$code.json").bufferedReader().use {
+                    gr.myrights.app.data.CatalogVerifier.json.decodeFromString<Map<String, String>>(it.readText())
+                }
+            for (letter in catalog.templates) {
+                val label = "$code / ${letter.id}"
+                val fields = checkNotNull(letter.validatedFields()) { label }
+                val initial = initialLetter(sample, letter, code) { pack[it] ?: it }
+                for (field in fields) {
+                    val marker = DraftFields.prompt(field, code) ?: continue
+                    assertTrue("$label / $field", marker in initial)
+                    assertFalse(label, DraftFields.readyForEmail(initial))
+                }
+                val body = if (code == "el") letter.bodyEl else
+                    gr.myrights.app.ui.translatedLines(letter.bodyEn) { pack[it] ?: it }
+                val filled = engine.draftFromTemplate(body, fields.associate { it.key to "Filled" })
+                assertTrue(label, DraftFields.readyForEmail(filled))
+                assertFalse(label, "{{" in filled || "}}" in filled)
+            }
+        }
     }
 
     @Test fun archivedCaseKeepsTheLastDraftAndCannotBeEditedAfterRecreation() = fixture { scenario ->

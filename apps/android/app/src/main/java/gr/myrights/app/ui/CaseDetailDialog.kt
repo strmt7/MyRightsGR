@@ -40,10 +40,8 @@ import gr.myrights.adapters.SubmissionSafetyGate
 import gr.myrights.app.MyRightsApplication
 import gr.myrights.app.reminders.DeadlineReminderWorker
 import gr.myrights.domain.*
-import gr.myrights.inference.DeterministicFallbackEngine
 import gr.myrights.rules.ReviewPolicy
 import java.time.Instant
-import java.time.LocalDate
 import java.util.UUID
 
 private fun handoffProblem(code: String, greek: Boolean): String = when (code) {
@@ -95,30 +93,9 @@ internal fun CaseDetailDialog(
     val canHandOff = !archived && reviewed && ReviewPolicy.handoff(catalog, procedure)
     val template = if (reviewed) ReviewPolicy.draftTemplate(catalog, procedure) else null
     var confirmDelete by remember(caseRecord) { mutableStateOf(false) }
-    val engine = remember { DeterministicFallbackEngine() }
-
-    val original = remember(caseRecord.id, caseRecord.savedDraft, isGreek, template) {
-        fun confirmed(key: String) = caseRecord.facts[key]?.takeIf {
-            it.key == key && it.provenance == FactProvenance.USER_CONFIRMED
-        }?.value
-        val base = if (template != null) {
-            engine.draftFromTemplate(
-                if (isGreek) template.bodyEl else translatedLines(template.bodyEn),
-                mapOf(
-                    "sender_name" to (confirmed("sender_name") ?: if (isGreek) "[ΟΝΟΜΑΤΕΠΩΝΥΜΟ]" else tr("[FULL NAME]")),
-                    "sender_contact" to (confirmed("sender_contact") ?: if (isGreek) "[EMAIL Ή ΤΗΛΕΦΩΝΟ]" else tr("[EMAIL OR PHONE]")),
-                    "recipient_name" to (if (isGreek) "[ΕΠΩΝΥΜΙΑ Ή ΟΝΟΜΑ]" else tr("[NAME OR ORGANISATION]")),
-                    "order_ref" to (confirmed("order_ref") ?: if (isGreek) "[ΑΡΙΘΜΟΣ ΠΑΡΑΓΓΕΛΙΑΣ Ή ΑΝΑΦΟΡΑΣ]" else tr("[ORDER OR REFERENCE NUMBER]")),
-                    "event_date" to (confirmed("event_date")?.let(::canonicalDate)?.let { displayDate(it, isGreek) } ?: if (isGreek) "[ΗΜΕΡΟΜΗΝΙΑ]" else tr("[DATE]")),
-                    "desired_remedy" to (confirmed("desired_remedy") ?: if (isGreek) "[ΤΙ ΖΗΤΑΤΕ]" else tr("[WHAT YOU ARE ASKING FOR]")),
-                    "summary" to caseRecord.description,
-                    "today" to displayDate(LocalDate.now().toString(), isGreek)
-                )
-            )
-        } else {
-            caseRecord.description
-        }
-        caseRecord.savedDraft ?: base
+    val language = LocalLanguage.current
+    val original = remember(caseRecord, language, template) {
+        initialLetter(caseRecord, template, language)
     }
     val draft = remember(session, caseRecord.id, archived, original) {
         if (archived) CaseDraft(original) else session.editing?.withOriginal(original) ?: CaseDraft(original)

@@ -1,12 +1,14 @@
 # Review of the offline guides
 
-29 December 2026 · Catalogue 2026.12.29.4 · Engineering and editorial review. Independent legal and language decisions remain open.
+29 December 2026 · Catalogue 2026.12.29.5 · Engineering and editorial review. Independent legal and language decisions remain open.
 
 ## What readers can do
 
 In the directory, open Sources. The guide view lists all 61 procedures without asking for case details. The time limit view lists 24 procedures with timing notes, including repeat guidance for later steps in the same dispute. Search accepts a subject, guide title or law number. These notes describe who must act, the relevant event and exceptions. They cannot establish an individual date. A missing note does not mean there is no deadline.
 
 For each guide, compare its title, initial action, exceptions, evidence, next step or time limit, precise reading link and any template. Open the source in its own browser before acting. A source may be an explanatory document. The filing method, recipient, form, authentication and evidence must be verified separately. A guide remaining readable after expiry does not authorise a deadline or a submission. The app suppresses additional timing advice and follow-up instructions when the underlying review date passes.
+
+For letters, compare the flight number on a complaint to the aviation authority with the booking reference on a claim to the airline. Repeat with a shipment, a supply point and a previous complaint. Only a confirmed fact for that exact field can fill it. Check an untouched draft after changing languages, then change languages again with an unsaved edit and with a saved letter. The edits must survive both changes. A dated letter and its remaining prompts must be checked before use.
 
 ### Following a guide
 

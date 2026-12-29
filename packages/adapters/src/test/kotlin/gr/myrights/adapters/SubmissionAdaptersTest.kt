@@ -54,20 +54,23 @@ class SubmissionAdaptersTest {
 
     @Test
     fun savedDraftLabelsAreRecognisedAfterALanguageChange() {
-        val dir = listOf(File("../../apps/android/app/src/main/assets/languages"),
-            File("apps/android/app/src/main/assets/languages")).first { it.isDirectory }
-        val packs = dir.listFiles().orEmpty().filter { it.extension == "json" }
-        assertTrue(packs.isNotEmpty())
-        packs.forEach { pack ->
-            val markers = json.decodeFromString<Map<String, String>>(pack.readText()).filterKeys {
-                it.startsWith("[") && it.endsWith("]")
-            }
-            assertEquals(6, markers.size)
-            markers.forEach { (english, translated) ->
-                assertFalse(DraftFields.readyForEmail("Sample $translated."))
-                assertFalse(DraftFields.readyForEmail("Sample $english."))
+        for (language in listOf("el", "en", "sq", "ro", "bg", "sr", "tr")) {
+            for (field in DraftField.entries) {
+                val marker = DraftFields.prompt(field, language)
+                if (field == DraftField.TODAY || field == DraftField.SUMMARY) {
+                    assertNull(marker)
+                } else {
+                    assertNotNull(marker)
+                    assertFalse("$language / $field", DraftFields.readyForEmail("Sample $marker."))
+                }
+                assertFalse(DraftFields.readyForEmail("Sample {{${field.key}}}"))
+                assertFalse(DraftFields.readyForEmail("Sample [${field.key}]"))
             }
         }
+        assertFalse(DraftFields.readyForEmail("Sample [ΑΡΙΘΜΟΣ ΠΑΡΑΓΓΕΛΙΑΣ Ή ΑΝΑΦΟΡΑΣ]."))
+        assertFalse(DraftFields.readyForEmail("Sample [SİPARİŞ VEYA BAŞVURU NUMARASI]."))
+        assertFalse(DraftFields.readyForEmail("Sample [ booking  reference ]."))
+        assertFalse(DraftFields.readyForEmail("Sample {{ booking_ref }}."))
         assertTrue(DraftFields.readyForEmail("Article [12] of the regulation [EU]."))
         assertTrue(DraftFields.readyForEmail("A note [see invoice] and {{literal}}."))
     }

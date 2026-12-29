@@ -181,6 +181,14 @@ class RightsGraphEngineTest {
         assertNull(ReviewPolicy.draftTemplate(reviewed.copy(templates = listOf(tpl)), local, now))
         assertNull(ReviewPolicy.draftTemplate(reviewed.copy(templates = listOf(letter, letter)), local, now))
         assertNull(ReviewPolicy.draftTemplate(reviewed.copy(templates = listOf(letter.copy(bodyEl = ""))), local, now))
+        for (invalid in listOf(
+            letter.copy(bodyEn = "{{booking_ref}}", bodyEl = "{{flight_number}}"),
+            letter.copy(requiredFacts = listOf("supply_number")),
+            letter.copy(bodyEn = "{{future_ref}}", bodyEl = "{{future_ref}}"),
+            letter.copy(bodyEl = "{booking_ref}")
+        )) {
+            assertNull(ReviewPolicy.draftTemplate(reviewed.copy(templates = listOf(invalid)), local, now))
+        }
         assertNull(ReviewPolicy.draftTemplate(reviewed.copy(templates = listOf(
             letter.copy(sourceIds = listOf("other")))), local, now))
         assertNull(ReviewPolicy.draftTemplate(reviewed, local, Instant.parse("2027-01-16T00:00:00Z")))
