@@ -91,7 +91,6 @@ internal fun Welcome(greek: Boolean, draft: Boolean, accept: () -> Unit) {
 }
 
 private val lines = listOf(
-    Triple("112", "Έκτακτη ανάγκη", "Emergency services"),
     Triple("100", "Αστυνομία", "Police"),
     Triple("166", "ΕΚΑΒ", "Ambulance"),
     Triple("199", "Πυροσβεστική", "Fire service"),
@@ -101,24 +100,61 @@ private val lines = listOf(
 )
 
 @Composable
-internal fun EmergencyPage(greek: Boolean, close: () -> Unit, dial: (String) -> Unit) {
+internal fun EmergencyPage(greek: Boolean, close: () -> Unit, open: (android.content.Intent) -> Boolean) {
+    var unavailable by rememberSaveable { mutableStateOf<String?>(null) }
+    val scroll = rememberScrollState()
+    LaunchedEffect(unavailable) { if (unavailable != null) scroll.scrollTo(0) }
+
+    fun request(number: String, sms: Boolean = false) {
+        // Only the destination goes to the system dialer or SMS composer.
+        val intent = if (sms) {
+            require(number == "112")
+            android.content.Intent(android.content.Intent.ACTION_SENDTO, android.net.Uri.parse("smsto:112"))
+        } else android.content.Intent(android.content.Intent.ACTION_DIAL, android.net.Uri.fromParts("tel", number, null))
+        unavailable = if (open(intent)) null else if (sms) "sms" else number
+    }
+
     PageDialog(if (greek) "Άμεση βοήθεια" else tr("Urgent help"), greek, close) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(pageInsets),
+        Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(pageInsets),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Notice(if (greek) "Αν κινδυνεύετε, καλέστε αμέσως το 112. Πατήστε έναν αριθμό για να τον δείτε στο τηλέφωνό σας. Η κλήση ξεκινά μόνο αν πατήσετε το κουμπί κλήσης."
-                else tr("If you’re in immediate danger, call 112. Tap a number to open it in your phone app. You decide when to make the call."), urgent = true)
-            for ((number, el, en) in lines) {
-                val first = number == "112"
-                Surface(onClick = { dial(number) }, shape = MaterialTheme.shapes.medium,
-                    color = if (first) colors.error else colors.surface) {
-                    Row(Modifier.fillMaxWidth().padding(17.dp), verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Icon(Icons.Outlined.Call, null)
-                        Text(if (greek) el else tr(en), Modifier.weight(1f), style = fonts.titleSmall)
-                        Text(number, style = fonts.titleLarge)
+            unavailable?.let { value ->
+                Box(Modifier.semantics { liveRegion = LiveRegionMode.Assertive }) {
+                    val message = if (value == "sms") {
+                        if (greek) "Δεν άνοιξαν τα μηνύματα. Στείλτε SMS στο 112 από κινητό ή ζητήστε από κάποιον να καλέσει."
+                        else tr("Messages didn’t open. Text 112 from a mobile phone or ask someone to call.")
+                    } else {
+                        if (greek) "Δεν άνοιξε η εφαρμογή κλήσεων. Καλέστε το $value από άλλο τηλέφωνο."
+                        else tr("The phone app didn’t open. Call {0} from another phone.", value)
                     }
+                    Notice(message, urgent = true)
                 }
             }
+            EmergencyAction("112", if (greek) "Έκτακτη ανάγκη" else tr("Emergency services"),
+                Icons.Outlined.Call, colors.error) { request("112") }
+            EmergencyAction("112", if (greek) "Γραπτό μήνυμα (SMS)" else tr("Text message (SMS)"),
+                Icons.Outlined.Sms, colors.errorContainer) { request("112", sms = true) }
+            Text(if (greek) "Αν δεν μπορείτε να μιλήσετε, γράψτε σε SMS τι έγινε, πού, πότε και αν υπάρχουν τραυματίες."
+                else tr("If you can’t speak, text what happened, where, when and whether anyone is injured."),
+                style = fonts.bodyMedium)
+            Text(if (greek) "Εσείς ξεκινάτε την κλήση ή στέλνετε το μήνυμα στην εφαρμογή που ανοίγει."
+                else tr("You make the call or send the text in the app that opens."),
+                style = fonts.bodySmall, color = colors.onSurfaceVariant)
+            HorizontalDivider()
+            lines.forEach { (number, el, en) ->
+                EmergencyAction(number, if (greek) el else tr(en), Icons.Outlined.Call, colors.surface) { request(number) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmergencyAction(number: String, label: String, icon: ImageVector, background: Color, click: () -> Unit) {
+    Surface(onClick = click, shape = MaterialTheme.shapes.medium, color = background) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(icon, null)
+            Text(label, Modifier.weight(1f), style = fonts.titleSmall)
+            Text(number, style = fonts.titleLarge, softWrap = false)
         }
     }
 }

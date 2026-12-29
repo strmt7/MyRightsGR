@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "catalog_version": "2026.12.29.3",
+  "catalog_version": "2026.12.29.4",
   "created_at": "2026-12-29T00:00:00Z",
   "expires_at": "2027-03-29T00:00:00Z",
   "status": "draft",
@@ -356,7 +356,7 @@
       "title_en": "112 — European Emergency Number (Greece)",
       "url": "https://civilprotection.gov.gr/112/pote-pos-kalo",
       "legal_reference": "Γενική Γραμματεία Πολιτικής Προστασίας · Πότε και πώς καλώ το 112",
-      "retrieved_at": "2026-12-26",
+      "retrieved_at": "2026-12-29",
       "effective_from": "2000-01-01",
       "effective_to": null,
       "next_review": "2027-06-24",
@@ -867,7 +867,7 @@
       "url": "https://www.gov.gr/el/sdg/healthcare/national-emergency-numbers",
       "legal_reference": "Δείτε ποια υπηρεσία μπορείτε να καλέσετε ανάλογα με το περιστατικό.",
       "legal_reference_en": "Find the right emergency service for the situation.",
-      "retrieved_at": "2026-12-27",
+      "retrieved_at": "2026-12-29",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -941,7 +941,7 @@
       "title_en": "Greek Law 4727/2020 · Article 217",
       "url": "https://api.et.gr/apiLAW/1/2020/4727/pdf#page=122",
       "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
-      "retrieved_at": "2026-12-27",
+      "retrieved_at": "2026-12-29",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -1639,6 +1639,51 @@
       "review_status": "draft_needs_legal_review",
       "content_hash": "ref_only_energy_mediation_rules",
       "legal_reference_en": "Articles 1–4 · Disputes covered and grounds for refusal"
+    },
+    {
+      "id": "src_emergency_text",
+      "title_el": "112 · Επικοινωνία με γραπτό μήνυμα",
+      "title_en": "112 · Getting help by text",
+      "url": "https://civilprotection.gov.gr/112/faq-frequently-asked-questions",
+      "legal_reference": "Στοιχεία που χρειάζεται το 112 για να στείλει βοήθεια",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_emergency_text",
+      "legal_reference_en": "What 112 needs to know to send help"
+    },
+    {
+      "id": "src_sos_women",
+      "title_el": "Γραμμή SOS 15900",
+      "title_en": "SOS helpline 15900",
+      "url": "https://isotita.gr/thlefoniki-grammi-sos/",
+      "legal_reference": "Γενική Γραμματεία Ισότητας και Ανθρωπίνων Δικαιωμάτων · Υποστήριξη γυναικών που υφίστανται βία",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_sos_women",
+      "legal_reference_en": "General Secretariat for Equality and Human Rights · Support for women experiencing violence"
+    },
+    {
+      "id": "src_sos_children",
+      "title_el": "Εθνική Γραμμή για τα Παιδιά SOS 1056",
+      "title_en": "National children’s helpline 1056",
+      "url": "https://www.hamogelo.gr/gr/el/sos-1056/",
+      "legal_reference": "Το Χαμόγελο του Παιδιού · Βοήθεια για παιδιά και ενηλίκους που ανησυχούν για την ασφάλεια παιδιού",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_sos_children",
+      "legal_reference_en": "The Smile of the Child · Help for children and adults concerned about a child’s safety"
     }
   ],
   "authorities": [
@@ -2297,28 +2342,80 @@
       "deadline_rule": null,
       "channel": {
         "channel_type": "phone_emergency",
-        "official_url": "https://www.gov.gr/",
+        "official_url": "https://civilprotection.gov.gr/112/pote-pos-kalo",
         "official_email": null,
         "phone": "112",
         "requires_taxisnet": false,
         "allows_anonymous": true,
         "auto_submit_supported": false,
-        "verified_at": "2026-12-24"
+        "verified_at": "2026-12-29"
       },
       "lawyer_recommended": false,
       "template_id": null,
       "source_ids": [
         "src_emergency_112",
         "src_emergency_numbers",
-        "src_gr_emergency"
+        "src_gr_emergency",
+        "src_emergency_text",
+        "src_sos_women",
+        "src_sos_children"
       ],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-06-24",
       "next_step_el": "Πείτε πού βρίσκεστε, τι συνέβη, πότε και αν υπάρχουν τραυματίες. Αν δεν μπορείτε να μιλήσετε, στείλτε SMS στο 112.",
       "next_step_en": "Give your location, what happened, when and whether anyone is hurt. If you can’t speak, text 112.",
-      "reading_source_id": "src_emergency_112"
+      "reading_source_id": "src_emergency_112",
+      "walkthrough": {
+        "alternatives": true,
+        "items": [
+          {
+            "text_el": "Σε άμεσο κίνδυνο καλέστε το 112 τώρα. Πείτε πού χρειάζεται βοήθεια και τι έχει συμβεί. Απαντήστε στις ερωτήσεις του χειριστή. Η κλήση είναι δωρεάν.",
+            "text_en": "In immediate danger, call 112 now. Say where help is needed and what happened. Answer the operator’s questions. The call is free.",
+            "source_ids": [
+              "src_emergency_112",
+              "src_gr_emergency"
+            ],
+            "link_id": "src_emergency_112"
+          },
+          {
+            "text_el": "Αν δεν μπορείτε να μιλήσετε, στείλτε SMS στο 112. Γράψτε τι έγινε, πού, πότε και αν υπάρχουν τραυματίες. Ελέγξτε ότι πατήσατε «Αποστολή» στην εφαρμογή μηνυμάτων.",
+            "text_en": "If you can’t speak, text 112. Include what happened, where, when and whether anyone is injured. Make sure you tap Send in your messaging app.",
+            "source_ids": [
+              "src_emergency_text",
+              "src_emergency_112"
+            ],
+            "link_id": "src_emergency_text"
+          },
+          {
+            "text_el": "Μπορείτε να καλέσετε και απευθείας την Αστυνομία στο 100, το ΕΚΑΒ στο 166, την Πυροσβεστική στο 199 ή το Λιμενικό στο 108.",
+            "text_en": "You can also call the police on 100, an ambulance on 166, the fire service on 199 or the coast guard on 108.",
+            "source_ids": [
+              "src_emergency_numbers"
+            ],
+            "link_id": "src_emergency_numbers"
+          },
+          {
+            "text_el": "Αν είστε γυναίκα και υφίσταστε βία, μπορείτε να καλέσετε το 15900 για υποστήριξη, όλο το εικοσιτετράωρο. Αν κινδυνεύετε τώρα, καλέστε πρώτα το 112.",
+            "text_en": "Women experiencing violence can call 15900 for support at any time. If you’re in immediate danger, call 112 first.",
+            "source_ids": [
+              "src_sos_women",
+              "src_emergency_112"
+            ],
+            "link_id": "src_sos_women"
+          },
+          {
+            "text_el": "Αν είστε παιδί και χρειάζεστε βοήθεια ή αν ανησυχείτε για ένα παιδί, καλέστε το 1056. Αν το παιδί κινδυνεύει τώρα, καλέστε πρώτα το 112.",
+            "text_en": "Call 1056 if you’re a child who needs help or you’re worried about a child. If a child is in immediate danger, call 112 first.",
+            "source_ids": [
+              "src_sos_children",
+              "src_emergency_112"
+            ],
+            "link_id": "src_sos_children"
+          }
+        ]
+      }
     },
     {
       "id": "proc_consumer_merchant_step1",

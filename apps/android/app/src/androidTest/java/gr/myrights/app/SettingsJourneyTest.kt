@@ -998,6 +998,45 @@ class SettingsJourneyTest {
         }
     }
 
+    @Test fun emergencyContactsOpenOnlyBlankSystemActionsAndOfferAFallback() = fixture { scenario ->
+        val requests = mutableListOf<android.content.Intent>()
+        var available = false
+        scenario.onActivity { activity ->
+            activity.setContent {
+                MyRightsTheme {
+                    // Capture intents inside this test. Never involve a real dialer or SMS app.
+                    gr.myrights.app.ui.EmergencyPage(true, {}) { intent ->
+                        requests.add(intent)
+                        available
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        assertTrue(requests.isEmpty())
+        fun tap(label: String, uri: String) {
+            val before = requests.size
+            compose.onNodeWithText(label).performScrollTo().assertIsDisplayed().performClick()
+            compose.runOnIdle {
+                assertEquals(before + 1, requests.size)
+                val intent = requests.last()
+                assertEquals(if (uri.startsWith("tel:")) android.content.Intent.ACTION_DIAL else
+                    android.content.Intent.ACTION_SENDTO, intent.action)
+                assertEquals(uri, intent.dataString)
+                assertNull(intent.extras)
+                assertNull(intent.clipData)
+            }
+        }
+        tap("Γραπτό μήνυμα (SMS)", "smsto:112")
+        compose.onNodeWithText("Δεν άνοιξαν τα μηνύματα", substring = true).assertIsDisplayed()
+        tap("Έκτακτη ανάγκη", "tel:112")
+        compose.onNodeWithText("Δεν άνοιξε η εφαρμογή κλήσεων", substring = true).assertIsDisplayed()
+        compose.runOnIdle { available = true }
+        tap("Γραπτό μήνυμα (SMS)", "smsto:112")
+        compose.onNodeWithText("Δεν άνοιξε η εφαρμογή κλήσεων", substring = true).assertDoesNotExist()
+        for (number in listOf("100", "166", "199", "108", "15900", "1056")) tap(number, "tel:$number")
+    }
+
     @Test fun draftSummaryCountsSelectionsWithoutCuttingTheOriginal() = fixture { scenario ->
         val state = androidx.compose.foundation.text.input.TextFieldState()
         scenario.onActivity { activity ->

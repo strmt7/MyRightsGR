@@ -362,7 +362,7 @@ fun MyRightsAppRoot(
     }
 
 
-    if (showEmergencyDialog) EmergencyPage(isGreek, { showEmergencyDialog = false }) { openDialer(context, it) }
+    if (showEmergencyDialog) EmergencyPage(isGreek, { showEmergencyDialog = false }) { openContactApp(context, it) }
     if (showProSheet) {
         val consent = remember(activity) { CheckoutConsent() }
         DisposableEffect(consent) { onDispose { consent.close() } }
@@ -374,9 +374,16 @@ fun MyRightsAppRoot(
 }
 
 internal fun openDialer(context: android.content.Context, number: String) {
-    try {
-        context.startActivity(Intent(Intent.ACTION_DIAL, "tel:$number".toUri()))
-    } catch (_: android.content.ActivityNotFoundException) {
+    if (!openContactApp(context, Intent(Intent.ACTION_DIAL, "tel:$number".toUri()))) {
         Toast.makeText(context, number, Toast.LENGTH_LONG).show()
     }
+}
+
+private fun openContactApp(context: android.content.Context, intent: Intent): Boolean = try {
+    context.startActivity(intent)
+    true
+} catch (_: android.content.ActivityNotFoundException) {
+    false
+} catch (_: SecurityException) {
+    false
 }
