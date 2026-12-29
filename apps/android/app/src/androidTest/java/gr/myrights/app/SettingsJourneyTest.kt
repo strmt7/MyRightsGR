@@ -2,6 +2,7 @@ package gr.myrights.app
 
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsSelected
@@ -117,6 +118,14 @@ class SettingsJourneyTest {
         compose.onNodeWithText("Μήνυμα").assertIsDisplayed()
     }
 
+    private fun openTopic(label: String) {
+        val tile = hasTextExactly(label) and hasAnyAncestor(hasTestTag("home-list"))
+        compose.onNodeWithTag("home-list").performScrollToNode(tile)
+        compose.onNode(tile).assertIsDisplayed().performTouchInput { click() }
+        compose.waitForIdle()
+        compose.onNodeWithTag("guide-page").assertIsDisplayed()
+    }
+
     private fun enterSettings() {
         compose.onNodeWithText("Ρυθμίσεις").assertIsDisplayed().performClick()
         compose.waitForIdle()
@@ -150,19 +159,29 @@ class SettingsJourneyTest {
         try {
             scenario.recreate()
             compose.waitForIdle()
-            tap("Υποθέσεις")
-            tap(old.title)
+            val cases = compose.onNodeWithTag("case-list")
+            fun selectItem(label: String) {
+                cases.performScrollToNode(androidx.compose.ui.test.hasText(label))
+                compose.onNodeWithText(label).performScrollTo().assertIsDisplayed().performClick()
+                compose.waitForIdle()
+            }
+            compose.onNode(hasTextExactly("Υποθέσεις") or hasContentDescription("Υποθέσεις")).performClick()
+            selectItem(old.title)
             val text = "Νεότερο κείμενο"
             compose.onNodeWithText("Αρχικό κείμενο").performScrollTo().performTextReplacement(text)
             compose.waitForIdle()
             val question = "Να αρχειοθετηθεί η υπόθεση;"
             fun requestArchive() {
                 tapSetting("Αρχειοθέτηση υπόθεσης")
+                // The platform attaches a second window while the keyboard is closing.
+                // Wait for that window, without tapping Archive a second time.
+                compose.waitUntil(8000) { compose.onNodeWithText(question).isDisplayed() }
                 compose.onNodeWithText(question).assertIsDisplayed()
-                compose.onNodeWithText("Αρχειοθέτηση").assertIsDisplayed().assertHasClickAction()
+                compose.onNodeWithText("Το προσχέδιο θα αποθηκευτεί", substring = true).assertExists()
+                compose.onNodeWithText("Αρχειοθέτηση").performScrollTo().assertIsDisplayed().assertHasClickAction()
             }
             requestArchive()
-            compose.onNodeWithText("Άκυρο").assertIsDisplayed().performClick()
+            compose.onNodeWithText("Άκυρο").performScrollTo().assertIsDisplayed().performClick()
             // Cancelling must leave the action visible. Restoring editor
             // focus here can scroll it off screen before the next tap.
             compose.waitForIdle()
@@ -180,10 +199,10 @@ class SettingsJourneyTest {
             assertTrue(archived.submissions.isEmpty())
             scenario.recreate()
             compose.waitForIdle()
-            tapSetting("Ενεργές")
+            selectItem("Ενεργές")
             compose.onNodeWithText(old.title).assertDoesNotExist()
-            tapSetting("Αρχειοθετημένες")
-            tap(old.title)
+            selectItem("Αρχειοθετημένες")
+            selectItem(old.title)
             compose.onNodeWithText(text).performScrollTo().assertIsDisplayed()
             compose.onNodeWithText("Αποθήκευση").assertDoesNotExist()
             compose.onNodeWithText("Αρχειοθέτηση υπόθεσης").assertDoesNotExist()
@@ -288,8 +307,9 @@ class SettingsJourneyTest {
     }
 
     @Test fun guideKeepsNavigationVisibleUntilDateIsTapped() = fixture { scenario ->
-        tap("Αποστολές δεμάτων")
+        openTopic("Αποστολές δεμάτων")
         val date = compose.onNodeWithTag("detail-event_date")
+        compose.onNodeWithTag("guide-page").performScrollToNode(hasTestTag("detail-event_date"))
         date.performScrollTo()
         device.waitForIdle(2000)
         compose.onNodeWithText("Ρυθμίσεις").assertIsDisplayed()
@@ -976,15 +996,64 @@ class SettingsJourneyTest {
         }
     }
 
+    @Test fun draftSummaryCountsSelectionsWithoutCuttingTheOriginal() = fixture { scenario ->
+        val state = androidx.compose.foundation.text.input.TextFieldState()
+        scenario.onActivity { activity ->
+            activity.setContent {
+                MyRightsTheme {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        gr.myrights.app.ui.CaseDraftField(state, false, "", true, 1000)
+                    }
+                }
+            }
+        }
+        val text = "π".repeat(999) + "📦"
+        compose.onNodeWithTag("case-draft").performTextReplacement(text)
+        compose.onNodeWithText("Σύνοψη για τη φόρμα · 1001 / 1000").assertExists()
+        compose.onNodeWithText("Το κείμενο ξεπερνά", substring = true).assertExists()
+        compose.runOnIdle { state.edit { selection = androidx.compose.ui.text.TextRange(1, text.length) } }
+        compose.onNodeWithText("Επιλεγμένο κείμενο · 1000 / 1000").assertExists()
+        compose.onNodeWithText("Το κείμενο ξεπερνά", substring = true).assertDoesNotExist()
+        compose.runOnIdle { assertEquals(text, state.text.toString()) }
+    }
+
+    @Test fun changingPostalAnswersRemovesIrrelevantFollowUps() = fixture { scenario ->
+        openTopic("Αποστολές δεμάτων")
+        val page = compose.onNodeWithTag("guide-page")
+        fun answer(field: String, reply: String) {
+            val panel = hasTestTag("question-" + field)
+            page.performScrollToNode(panel)
+            compose.onNode(hasTextExactly(reply) and hasAnyAncestor(panel)).performScrollTo().performClick()
+            compose.waitForIdle()
+        }
+        for (field in listOf("prior_company_contact", "eett_unresolved", "postal_in_time", "postal_committee")) {
+            answer(field, "Ναι")
+        }
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[Session::class.java].intake
+            assertEquals("true", state.facts()["postal_committee"])
+        }
+        answer("postal_in_time", "Όχι")
+        compose.onNodeWithTag("question-postal_committee").assertDoesNotExist()
+        answer("postal_in_time", "Ναι")
+        page.performScrollToNode(hasTestTag("question-postal_committee"))
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[Session::class.java].intake
+            assertFalse("postal_committee" in state.answers)
+        }
+    }
+
     @Test fun guideRetainsAnswersAcrossEveryTabAndEmergencyOverlay() = fixture { scenario ->
-        tap("Αποστολές δεμάτων")
-        val yes = compose.onNodeWithText("Ναι")
-        yes.assertIsDisplayed().performTouchInput { click() }
+        openTopic("Αποστολές δεμάτων")
+        val yes = compose.onNode(hasTextExactly("Ναι") and hasAnyAncestor(hasTestTag("question-prior_company_contact")))
+        compose.onNodeWithTag("guide-page").performScrollToNode(hasTestTag("question-prior_company_contact"))
+        yes.performScrollTo().assertIsDisplayed().performTouchInput { click() }
         compose.waitForIdle()
         yes.assertIsSelected()
         scenario.onActivity {
             assertEquals("true", ViewModelProvider(it)[Session::class.java].intake.answers["prior_company_contact"])
         }
+        compose.onNodeWithTag("guide-page").performScrollToNode(hasTextExactly("Συνέχεια"))
         compose.onNodeWithText("Συνέχεια").performScrollTo().assertIsDisplayed().performClick()
         compose.waitForIdle()
         assertTrue(device.wait(Until.hasObject(By.text("Αλλαγή απαντήσεων")), 8000))
@@ -997,7 +1066,10 @@ class SettingsJourneyTest {
         compose.waitForIdle()
         for ((target, title) in listOf("Υποθέσεις" to "Οι υποθέσεις μου", "Φορείς" to "Φορείς και υπηρεσίες",
             "Ρυθμίσεις" to "Δικαιώματα Pro", "Αρχική" to "Αλλαγή απαντήσεων")) {
-            tap(target)
+            // The dock uses labelled icons when a translated title would be clipped.
+            compose.onNode(hasTextExactly(target) or hasContentDescription(target))
+                .assertIsDisplayed().performClick()
+            compose.waitForIdle()
             assertTrue(target, device.wait(Until.hasObject(By.text(title)), 8000))
         }
         scenario.onActivity {
@@ -1007,8 +1079,8 @@ class SettingsJourneyTest {
         }
         device.pressBack()
         compose.waitForIdle()
-        assertTrue(device.wait(Until.hasObject(By.text("Ναι")), 8000))
-        compose.onNodeWithText("Ναι").assertIsSelected()
+        compose.onNodeWithTag("guide-page").performScrollToNode(hasTestTag("question-prior_company_contact"))
+        yes.assertIsSelected()
         device.pressBack()
         compose.waitForIdle()
         assertTrue(device.wait(Until.hasObject(By.text("Τι χρειάζεστε;")), 8000))
@@ -1224,10 +1296,12 @@ class SettingsJourneyTest {
     }
 
     @Test fun completeAMissingDateAndReachTheLawWithoutRestarting() = fixture { scenario ->
-        tap("Αποστολές δεμάτων")
-        compose.onNodeWithText("Όχι").performClick()
-        tapSetting("Συνέχεια")
+        openTopic("Αποστολές δεμάτων")
         val page = compose.onNodeWithTag("guide-page")
+        page.performScrollToNode(hasTestTag("question-prior_company_contact"))
+        compose.onNodeWithText("Όχι").performScrollTo().performClick()
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        tapSetting("Συνέχεια")
         val date = compose.onNodeWithTag("detail-event_date")
         page.performScrollToNode(hasTestTag("detail-event_date"))
         compose.onNodeWithText("Πότε παρέλαβε η εταιρεία το δέμα για αποστολή;").assertExists()
@@ -1373,6 +1447,13 @@ class SettingsJourneyTest {
         search("2848/2001")
         compose.onNodeWithText("Δεν βρέθηκε νόμος στο ευρετήριο.").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("source-gazette-2848").assertDoesNotExist()
+        if (InstrumentationRegistry.getArguments().getString("gazette1996") == "true") {
+            search("Ν. 2378/1996")
+            compose.onNodeWithText("ΦΕΚ Α΄ 36", substring = true).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText("PDF · Σελίδα 4 από\u00a08").performScrollTo().assertIsDisplayed()
+            search("2433/1996")
+            compose.onNodeWithText("PDF · Σελίδα 3 από\u00a012").performScrollTo().assertIsDisplayed()
+        }
         search("23/01/1997")
         compose.onNodeWithText("Νόμος 2453/1997").performScrollTo().assertIsDisplayed()
         search("2582/1998")

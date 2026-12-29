@@ -73,7 +73,7 @@ internal class Session : ViewModel() {
     val caseSearch = TextFieldState()
     var caseFilter by mutableStateOf(CaseFilter.All)
     var preparation by mutableStateOf<PreparationDraft?>(null)
-    var editing by mutableStateOf<String?>(null)
+    var editing: CaseDraft? = null
     val redaction = RedactionSession()
     private var selectedCase by mutableStateOf<String?>(null)
 

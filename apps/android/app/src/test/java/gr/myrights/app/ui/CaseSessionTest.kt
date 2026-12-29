@@ -1,5 +1,7 @@
 package gr.myrights.app.ui
 
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.ui.text.TextRange
 import gr.myrights.domain.CaseRecord
 import gr.myrights.domain.CaseState
 import gr.myrights.domain.EvidenceItem
@@ -15,14 +17,14 @@ class CaseSessionTest {
         for (next in listOf("second", null)) {
             val session = Session()
             session.caseId = record.id
-            session.editing = "Unsaved"
+            session.editing = CaseDraft("Unsaved")
             session.preparation = PreparationDraft(record.id, "Checklist", emptyList())
             session.redaction.open(record.id, image)
             val edit = requireNotNull(session.redaction.active)
             edit.areas.add(RedactionArea.centered(640, 480))
 
             session.caseId = record.id
-            assertEquals("Unsaved", session.editing)
+            assertEquals("Unsaved", session.editing?.field?.text.toString())
             assertEquals("Checklist", session.preparation?.label)
             assertSame(edit, session.redaction.active)
             assertEquals(1, edit.areas.size)
@@ -32,6 +34,34 @@ class CaseSessionTest {
             assertNull(session.preparation)
             assertNull(session.redaction.active)
         }
+    }
+
+    @Test fun draftSelectionCountsOnlyThePassageAndNeverTruncatesTheLetter() {
+        val raw = "A\r\nΈνα 🟢\nΩ"
+        val draft = CaseDraft(raw)
+        assertEquals(10, summaryLength(raw))
+        draft.field.edit { selection = TextRange(9, 3) }
+        assertEquals("Ένα 🟢", draft.field.copyRange(true))
+        assertEquals(6, summaryLength(raw, 3, 9))
+        assertEquals(raw, draft.field.copyRange(false))
+        assertEquals(raw, draft.field.text.toString())
+        draft.field.edit { selection = TextRange(2) }
+        assertEquals(raw, draft.field.copyRange(true))
+    }
+
+    @Test fun savedEditsRetainTheCursorAndUnsavedEditsSurviveTemplateChanges() {
+        val initial = CaseDraft("Προς την εταιρεία")
+        val english = initial.withOriginal("To the company")
+        assertEquals("To the company", english.field.text.toString())
+        english.field.setTextAndPlaceCursorAtEnd("Personal edit")
+        english.field.edit { selection = TextRange(4, 8) }
+        val switched = english.withOriginal("Προς την εταιρεία")
+        assertSame(english.field, switched.field)
+        assertEquals("Personal edit", switched.field.text.toString())
+        val saved = switched.withOriginal("Personal edit")
+        assertSame(switched.field, saved.field)
+        assertEquals(TextRange(4, 8), saved.field.selection)
+        assertEquals("Personal edit", saved.initial)
     }
 
     @Test fun aLateDismissalCannotClearANewEditOfTheSameImage() {

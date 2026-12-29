@@ -233,6 +233,12 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
         if len(proc.get("evidence_checklist_el", [])) != len(proc.get("evidence_checklist_en", [])):
             errors.append(f"Procedure {pid} needs matching checklist rows in both languages")
         ch = proc.get("channel", {})
+        if "summary_limit" in ch:
+            limit = ch["summary_limit"]
+            links = {item.get("link_id") for item in (walk or {}).get("items", [])}
+            if (type(limit) is not int or not 1 <= limit <= 100_000 or ch.get("channel_type") != "web_handoff"
+                    or not any(s["id"] in links and s["url"] == ch.get("official_url") for s in catalog["sources"])):
+                errors.append(f"Procedure {pid} needs a valid summary limit bound to its official web form")
         if ch.get("auto_submit_supported"):
             errors.append(f"Procedure {pid} sets auto_submit_supported=true (blocked without verified API approval)")
         if not ch.get("official_url", "").startswith("https://"):

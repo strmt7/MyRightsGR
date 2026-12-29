@@ -1,6 +1,6 @@
 # Review of the offline guides
 
-28 December 2026 · Catalogue 2026.12.28.1 · Engineering and editorial review. Independent legal and language decisions remain open.
+29 December 2026 · Catalogue 2026.12.29.1 · Engineering and editorial review. Independent legal and language decisions remain open.
 
 ## What readers can do
 
@@ -10,12 +10,14 @@ For each guide, compare its title, initial action, exceptions, evidence, next st
 
 ### Following a guide
 
-The first four expanded guides contain 18 instructions. The tax and e-EFKA guides show the order of the steps. The neighbourhood and online crime guides show alternatives. Open the guide from the topic list, a matching result, a saved case for this catalogue or the assistant’s next-step control. Check that the service button sits under its instruction and that the full references are still available. A button opens only a fixed reading address. No answer or attachment goes with it.
+Eight expanded guides contain 34 instructions. The tax and e-EFKA guides show the order of the steps. The neighbourhood and online crime guides show alternatives. Open the guide from the topic list, a matching result, a saved case for this catalogue or the assistant’s next-step control. Check that the service button sits under its instruction and that the full references are still available. A button opens only a fixed reading address. No answer or attachment goes with it.
 
 * For [tax appeals](https://www.aade.gr/endikofaneis-prosfyges), compare [A.1165/2022](https://www.aade.gr/egkyklioi-kai-apofaseis/1165-22-11-2022) with the current Code and check the document certification requirements and filing receipt.
 * For [e-EFKA administrative appeals](https://mitos.gov.gr/index.php/ΔΔ:Άσκηση_ενδικοφανούς_προσφυγής_κατά_Διοικητικής_Πράξης_του_e-ΕΦΚΑ), distinguish the issuing office from the local office lookup. Check the separate pension and lump-sum procedure and the decision itself. No form or time limit applies to every type of decision.
 * For local problems, match building work, café seating, beach access, [regional environmental reporting](https://www.gov.gr/el/services/1000817/anaphora-kataggelia-gia-themata-periballontos-kai-klimatikes-allages) and [quiet hours](https://www.astynomia.gr/odigos-tou-politi/chrisimes-symvoules/diafores/poies-einai-oi-ores-koinis-isychias/) to their own sources. Check [Law 5305/2026, Article 19](https://api.et.gr/apiLAW/1/2026/5305/pdf#page=12) for the change to MyStreet.
 * For [online crime](https://cybercrimeunit.gov.gr/instructions/), check the three named reporting services, steps for immediate financial loss and any separate requirement to attend or file a complaint.
+* For a [phone or internet complaint](https://www.eett.gr/katanalotes/tilefonia-amp-diadiktyo/diacheirisi-kataggelion/), first check the written complaint, the unresolved issue and the unique provider reference. Compare the [EETT form](https://www.eett.gr/katanalotes/tilefonia-amp-diadiktyo/diacheirisi-kataggelion/ypovoli-kataggelias-gia-tilefonia-amp-diadiktyo/) with [Article 133](https://api.et.gr/apiLAW/1/2020/4727/pdf#page=78) on separate mediation.
+* For [postal services](https://www.eett.gr/katanalotes/tachydromikes-ypiresies/diacheirisi-kataggelion/), confirm the time of the written complaint and the request to convene the carrier’s committee before recommending escalation. Check [Article 14](https://api.et.gr/apiLAW/1/2012/4053/pdf#page=8) and the [postal form](https://www.eett.gr/katanalotes/tachydromikes-ypiresies/diacheirisi-kataggelion/ypovoli-kataggelias-tachydromikon-ypiresion/). A request to the committee and receipt of its findings are different events.
 
 The review digest covers the order, alternatives, per-step citations, link destinations and each translation. The builder checks unique steps and links and requires each link to have a citation in its own step. The Android importer checks the same relationships. Old packages without expanded steps use the concise follow-up. Stale instructions stay hidden. Run `SettingsJourneyTest#everyWalkthroughHasReadableStepsAndNamedLinksInAllLanguages` with `disposableVault=true` to test layout at double font scale and 244 dp of content width.
 
@@ -37,7 +39,7 @@ python tools/ingest/export_gazette.py --archive "$ARCHIVE" --output "$INDEX" --f
 ./gradlew --offline --max-workers=1 "-PmyrightsGazette=$INDEX" :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest :apps:android:app:assembleAssistant :apps:android:app:bundleRelease
 ```
 
-3. Use a disposable debug install with an empty vault. Run `SettingsJourneyTest#gazetteReadingStaysSeparateFromCaseFacts` with `disposableVault=true` and `gazetteFixture=true` only when the index includes the original 1997–2026 test references. Verify wrong years, dates and multi-law issues. No browser launch is required for this test. Validate the original PDFs separately.
+3. Use a disposable debug install with an empty vault. Run `SettingsJourneyTest#gazetteReadingStaysSeparateFromCaseFacts` with `disposableVault=true` and `gazetteFixture=true` only when the index includes the original 1997–2026 test references. Set `gazette1996=true` to check two additional second titles, [Law 2378 in A 36](https://api.et.gr/apiFEK/1/1996/36/pdf#page=4) and [Law 2433 in A 180](https://api.et.gr/apiFEK/1/1996/180/pdf#page=3), when that year is present. Verify wrong years, dates and multi-law issues. No browser launch is required for this test. Validate the original PDFs separately.
 4. Check that the selected debug and assistant APKs contain exactly the supplied `assets/gazette.mrg`. Build again without the property and check that neither contains it. The release bundle must exclude it in both builds. A checksum detects transfer damage. It cannot certify authorship, legal accuracy, rights or currency.
 
 The [official API](https://search.et.gr/el/ypiresia-api-fek/) documents access to issues. Review the [site terms](https://search.et.gr/el/oroi-xrisis/), rights in individual works and database reuse separately before any distribution or training. The private file contains numerical metadata and integrity digests only. Keep the original material, local index, paths, receipts and any device captures outside version control.
@@ -53,6 +55,8 @@ The category browser offers the guides even when answers are missing or no rule 
 ## Letters and external actions
 
 A reviewed guide can offer a local letter only when its own template and cited sources pass review. An information-only guide has no electronic submission route. A user can still work on notes while a letter is unavailable. A published catalogue must pass independent review and signature checks before any of these letters can be relied on.
+
+For the EETT forms, compare the live summary field and its current character limit with the case editor. The 29 December check found 1500 for phone and internet and 1000 for postal services. Each form accepted up to five supporting files of up to 2 MB each. Verify the form again at filing. The counter measures the selected text, or the full draft without a selection. Check multiline text and characters outside the basic multilingual plane. Copying an excerpt must preserve the letter for saving and export. Private notes can exceed the summary limit. No counter may appear for an expired, superseded or different form.
 
 For each language compare the letter and subject with the guide, recipient, actual role of the sender and intended remedy. The test suite fills the fields with artificial values and removes each one in turn. It also checks field labels left in a saved draft after a language change. The editor flags unfinished fields and blocks email until they are addressed. The user can save a work in progress. A browser action opens a website without sending the draft. Neither action establishes that a complaint was filed.
 

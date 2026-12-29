@@ -77,7 +77,7 @@ internal object CatalogVerifier {
         require(catalog.procedures.all { p ->
             catalog.authorityById(p.authorityId) != null && p.sourceIds.isNotEmpty() &&
                 p.sourceIds.all { catalog.sourceById(it) != null } &&
-                p.readingSourceId in p.sourceIds &&
+                p.readingSourceId in p.sourceIds && catalog.hasValidFormLimit(p) &&
                 p.walkthrough?.isBoundTo(p.sourceIds, p.readingSourceId) != false &&
                 (p.nextStepEl.isNullOrBlank() == p.nextStepEn.isNullOrBlank()) &&
                 (!p.nextStepEn.isNullOrBlank() || p.deadlineRule != null) &&

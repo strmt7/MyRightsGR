@@ -457,13 +457,50 @@
     "lawyer_recommended": false,
     "template_id": "tpl_telecom_dispute",
     "source_ids": ["src_eett_telecom", "src_telecom_form", "src_gr_telecom"],
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Αν το πρόβλημα παραμένει, σημειώστε στη φόρμα της ΕΕΤΤ ποια χρέωση ή βλάβη δεν λύθηκε και τι σας απάντησε ο πάροχος.",
     "next_step_en": "If the issue persists, specify the unresolved charge or fault on the EETT form and include any reply from the provider.",
-    "reading_source_id": "src_eett_telecom"
+    "reading_source_id": "src_eett_telecom",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Στον λογαριασμό ή στη σύμβασή σας θα βρείτε πώς δέχεται ο πάροχος γραπτά παράπονα. Αν τηλεφωνήσατε και το πρόβλημα δεν λύθηκε, στείλτε το και γραπτώς.",
+          "text_en": "Check your bill or contract for the provider’s complaints address or form. If a call didn’t settle the issue, follow up in writing.",
+          "source_ids": [
+            "src_eett_telecom"
+          ],
+          "link_id": "src_eett_telecom"
+        },
+        {
+          "text_el": "Για λάθος χρέωση αναφέρετε τον αριθμό του λογαριασμού, το ποσό και γιατί το αμφισβητείτε. Για βλάβη γράψτε πότε άρχισε και αν συνεχίζεται. Εξηγήστε τι ζητάτε να διορθωθεί.",
+          "text_en": "For a disputed charge, give the bill number, the amount and why you think it’s wrong. For a fault, say when it started and whether it’s still happening. Explain what you want fixed.",
+          "source_ids": [
+            "src_eett_telecom"
+          ]
+        },
+        {
+          "text_el": "Κρατήστε αντίγραφο με την ημερομηνία αποστολής. Αν δεν λάβατε αριθμό αναφοράς, ζητήστε τον από τον πάροχο. Θα τον χρειαστείτε για την καταγγελία στην ΕΕΤΤ.",
+          "text_en": "Keep a dated copy. If the provider hasn’t given you a reference number, ask for it. You’ll need it to report the problem to EETT.",
+          "source_ids": [
+            "src_eett_telecom",
+            "src_telecom_form"
+          ]
+        },
+        {
+          "text_el": "Ο πάροχος έχει 20 ημερολογιακές ημέρες για να σας απαντήσει γραπτώς. Αν η απάντηση δεν λύνει το πρόβλημα ή η προθεσμία περάσει χωρίς απάντηση, δείτε τη φόρμα της ΕΕΤΤ.",
+          "text_en": "The provider has 20 calendar days to reply in writing. If the reply doesn’t resolve the issue or the time runs out without a reply, check EETT’s complaint form.",
+          "source_ids": [
+            "src_telecom_form",
+            "src_eett_telecom"
+          ],
+          "link_id": "src_telecom_form"
+        }
+      ]
+    }
   },
   {
     "id": "proc_eett_telecom_escalation",
@@ -478,7 +515,9 @@
     "keywords": ["εεττ", "τηλεπικοινωνιες", "καταγγελια παροχου", "ιντερνετ βλαβη", "eett", "telecom complaint", "katalipsi", "kataggelia eett"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "telecom", "critical": true },
-      { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true }
+      { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true },
+      { "fact_key": "eett_unresolved", "op": "equals", "value": true, "critical": true },
+      { "fact_key": "telecom_reference", "op": "equals", "value": true, "critical": true }
     ],
     "exclusions_el": ["Η ΕΕΤΤ δεν έχει δικαστική αρμοδιότητα και δεν επιδικάζει αποζημιώσεις."],
     "exclusions_en": ["EETT regulates providers. It has no judicial powers and cannot award damages."],
@@ -495,18 +534,58 @@
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-27"
+      "verified_at": "2026-12-29",
+      "summary_limit": 1500
     },
     "lawyer_recommended": false,
     "template_id": "tpl_eett_telecom_escalation",
-    "source_ids": ["src_eett_telecom", "src_telecom_form", "src_gr_telecom"],
-    "version": "1.1.0",
+    "source_ids": ["src_eett_telecom", "src_telecom_form", "src_gr_telecom", "src_synigoros_katanaloti"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Αν το πρόβλημα παραμένει, σημειώστε στη φόρμα της ΕΕΤΤ ποια χρέωση ή βλάβη δεν λύθηκε και τι σας απάντησε ο πάροχος.",
     "next_step_en": "If the issue persists, specify the unresolved charge or fault on the EETT form and include any reply from the provider.",
-    "reading_source_id": "src_telecom_form"
+    "reading_source_id": "src_telecom_form",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Βρείτε το γραπτό παράπονο προς τον πάροχο, την ημερομηνία και τον αριθμό αναφοράς. Ελέγξτε τι σας απάντησε. Αν δεν απάντησε, δείτε αν πέρασαν οι 20 ημερολογιακές ημέρες που έχει στη διάθεσή του.",
+          "text_en": "Find your written complaint to the provider, its date and reference number. Check the reply. If you haven’t heard back, see whether the 20 calendar days allowed for a reply have passed.",
+          "source_ids": [
+            "src_eett_telecom",
+            "src_telecom_form"
+          ],
+          "link_id": "src_eett_telecom"
+        },
+        {
+          "text_el": "Στη φόρμα της ΕΕΤΤ δηλώστε τη σύνδεση και επιλέξτε κατηγορία. Η σύνοψη χωρά έως 1500 χαρακτήρες. Αναφέρετε πότε γράψατε στον πάροχο, τον αριθμό αναφοράς και τι ακριβώς μένει να λυθεί.",
+          "text_en": "On EETT’s form, identify the line and choose a category. The summary can be up to 1500 characters long. Include the date you wrote to the provider, the reference number and exactly what is still wrong.",
+          "source_ids": [
+            "src_telecom_form"
+          ],
+          "link_id": "src_telecom_form"
+        },
+        {
+          "text_el": "Επιλέξτε τα έγγραφα που τεκμηριώνουν το παράπονο. Η φόρμα δέχεται έως 5 αρχεία, το πολύ 2 MB το καθένα. Μετά την υποβολή κρατήστε αντίγραφο και τον αριθμό πρωτοκόλλου της ΕΕΤΤ.",
+          "text_en": "Choose the documents that support your complaint. You can attach up to 5 files of up to 2 MB each. After submitting, save a copy and EETT’s registration number.",
+          "source_ids": [
+            "src_telecom_form"
+          ]
+        },
+        {
+          "text_el": "Αν διαφωνείτε με τον πάροχο για την εφαρμογή της σύμβασής σας, δείτε αν μπορεί να μεσολαβήσει ο Συνήγορος του Καταναλωτή. Πρόκειται για χωριστή διαδικασία. Η ΕΕΤΤ δεν επιδικάζει αποζημίωση.",
+          "text_en": "For a dispute about how your provider has applied the contract, check whether the Consumer Ombudsman can mediate. This is a separate option. EETT cannot award compensation.",
+          "source_ids": [
+            "src_synigoros_katanaloti",
+            "src_gr_telecom",
+            "src_telecom_form"
+          ],
+          "link_id": "src_synigoros_katanaloti"
+        }
+      ]
+    }
   },
   {
     "id": "proc_courier_company_step1",
@@ -555,13 +634,50 @@
     "lawyer_recommended": false,
     "template_id": "tpl_courier_damaged_parcel",
     "source_ids": ["src_eett_postal", "src_postal_steps", "src_gr_postal"],
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Πριν απευθυνθείτε στην ΕΕΤΤ, κρατήστε το αρχικό παράπονο και το αίτημα να εξετάσει το θέμα η επιτροπή της εταιρείας. Επισυνάψτε και το πόρισμα, αν το έχετε.",
     "next_step_en": "Before contacting EETT, gather your original complaint and your request for the company’s committee to hear the dispute. Include its findings if available.",
-    "reading_source_id": "src_postal_steps"
+    "reading_source_id": "src_postal_steps",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Βρείτε το αποδεικτικό αποστολής και την ημερομηνία που η εταιρεία παρέλαβε το δέμα. Για ζημιά κρατήστε τη συσκευασία και φωτογραφίστε την μαζί με το περιεχόμενο.",
+          "text_en": "Find the dispatch receipt and the date the carrier took the parcel. If it arrived damaged, keep the packaging and photograph it along with the contents.",
+          "source_ids": [
+            "src_postal_steps",
+            "src_eett_postal"
+          ]
+        },
+        {
+          "text_el": "Μέσα σε έξι μήνες από τότε που η εταιρεία παρέλαβε το δέμα για αποστολή, στείλτε της γραπτό παράπονο. Δηλώστε αν στείλατε εσείς το δέμα ή αν περιμένατε να το παραλάβετε. Γράψτε τον αριθμό αποστολής, τι συνέβη και τι ζητάτε.",
+          "text_en": "Write to the carrier within six months of the date it took the parcel for delivery. Say whether you sent it or were expecting it. Give the tracking number, describe what happened and explain what you want the carrier to do.",
+          "source_ids": [
+            "src_postal_steps",
+            "src_eett_postal"
+          ],
+          "link_id": "src_postal_steps"
+        },
+        {
+          "text_el": "Φυλάξτε το παράπονο και την απόδειξη αποστολής του. Η ΕΕΤΤ αναφέρει προθεσμία 15 εργάσιμων ημερών για την επίλυση του θέματος από την υποβολή του παραπόνου. Αν χρειαστούν επιπλέον στοιχεία, η προθεσμία είναι 40 εργάσιμες ημέρες.",
+          "text_en": "Keep the complaint and proof that you sent it. EETT gives the carrier 15 working days from the complaint to resolve the issue, or 40 working days if it needs more information.",
+          "source_ids": [
+            "src_postal_steps"
+          ]
+        },
+        {
+          "text_el": "Αν δεν λάβετε απάντηση ή το θέμα παραμένει ανοιχτό, αναζητήστε στον Χάρτη Υποχρεώσεων της εταιρείας πώς να ζητήσετε να συνεδριάσει η Επιτροπή Επίλυσης Διαφορών. Κρατήστε το αίτημά σας.",
+          "text_en": "If you get no reply or the issue remains open, look in the carrier’s consumer charter for how to ask its dispute resolution committee to meet. Keep a copy of your request.",
+          "source_ids": [
+            "src_postal_steps",
+            "src_gr_postal"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "proc_eett_courier_escalation",
@@ -576,7 +692,10 @@
     "keywords": ["εεττ", "courier", "δεμα", "χαμενο", "κατεστραμμενο", "ταχυδρομεια", "eett", "postal dispute"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "courier", "critical": true },
-      { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true }
+      { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true },
+      { "fact_key": "eett_unresolved", "op": "equals", "value": true, "critical": true },
+      { "fact_key": "postal_in_time", "op": "equals", "value": true, "critical": true },
+      { "fact_key": "postal_committee", "op": "equals", "value": true, "critical": true }
     ],
     "exclusions_el": ["Η ΕΕΤΤ ελέγχει αν η εταιρεία τηρεί τους κανόνες. Αν ζητάτε αποζημίωση, εξετάστε και τη δυνατότητα διαμεσολάβησης από τον Συνήγορο του Καταναλωτή."],
     "exclusions_en": ["EETT checks whether operators follow the rules. If you’re seeking compensation, you can also ask whether the Consumer Ombudsman can mediate."],
@@ -593,18 +712,57 @@
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-27"
+      "verified_at": "2026-12-29",
+      "summary_limit": 1000
     },
     "lawyer_recommended": false,
     "template_id": "tpl_eett_courier_escalation",
     "source_ids": ["src_eett_postal", "src_postal_steps", "src_gr_postal"],
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Πριν απευθυνθείτε στην ΕΕΤΤ, κρατήστε το αρχικό παράπονο και το αίτημα να εξετάσει το θέμα η επιτροπή της εταιρείας. Επισυνάψτε και το πόρισμα, αν το έχετε.",
     "next_step_en": "Before contacting EETT, gather your original complaint and your request for the company’s committee to hear the dispute. Include its findings if available.",
-    "reading_source_id": "src_eett_postal"
+    "reading_source_id": "src_eett_postal",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Πριν απευθυνθείτε στην ΕΕΤΤ, ελέγξτε ότι έχετε στείλει εμπρόθεσμα το γραπτό παράπονο και ζητήσει να εξεταστεί από την επιτροπή της εταιρείας. Έχετε δικαίωμα να παρευρεθείτε στη συνεδρίαση. Η επιτροπή οφείλει να σας στείλει το πόρισμα.",
+          "text_en": "Before you contact EETT, check that you complained in writing on time and asked for the carrier’s committee to hear the dispute. You can attend the meeting. The committee must send you its findings.",
+          "source_ids": [
+            "src_postal_steps",
+            "src_eett_postal"
+          ],
+          "link_id": "src_postal_steps"
+        },
+        {
+          "text_el": "Αν διαφωνείτε με το πόρισμα ή η εταιρεία δεν έλυσε το πρόβλημα, συμπληρώστε τη φόρμα της ΕΕΤΤ. Αναφέρετε την εταιρεία, την υπηρεσία, την περιοχή και, αν υπάρχει, τον αριθμό αποστολής.",
+          "text_en": "If you disagree with the findings or the carrier hasn’t resolved the issue, fill in EETT’s form. Give the carrier’s name, the service, the area and the tracking number if you have one.",
+          "source_ids": [
+            "src_eett_postal",
+            "src_postal_steps",
+            "src_gr_postal"
+          ],
+          "link_id": "src_eett_postal"
+        },
+        {
+          "text_el": "Συνοψίστε το περιστατικό σε έως 1000 χαρακτήρες. Στο πεδίο για την προηγούμενη επικοινωνία γράψτε πότε κάνατε το παράπονο, τι ζητήσατε από την επιτροπή και με ποιο σημείο της απάντησης διαφωνείτε, αν λάβατε απάντηση.",
+          "text_en": "Describe what happened in up to 1000 characters. In the section on previous contact, give the date you complained, what you asked the committee to do and, if you received a reply, which part you disagree with.",
+          "source_ids": [
+            "src_eett_postal"
+          ]
+        },
+        {
+          "text_el": "Επιλέξτε τα έγγραφα που τεκμηριώνουν το παράπονο. Η φόρμα δέχεται έως 5 αρχεία, το πολύ 2 MB το καθένα. Μετά την υποβολή κρατήστε αντίγραφο και τον αριθμό πρωτοκόλλου της ΕΕΤΤ.",
+          "text_en": "Choose the documents that support your complaint. You can attach up to 5 files of up to 2 MB each. After submitting, save a copy and EETT’s registration number.",
+          "source_ids": [
+            "src_eett_postal"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "proc_energy_provider_step1",

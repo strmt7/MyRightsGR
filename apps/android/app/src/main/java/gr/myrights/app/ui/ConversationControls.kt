@@ -91,7 +91,7 @@ internal fun MessageBubble(
 
 @Composable
 internal fun ConfirmClear(greek: Boolean, dismiss: () -> Unit, clear: () -> Unit) {
-    AppAlertDialog(
+    DecisionDialog(
         onDismissRequest = dismiss,
         title = { Text(if (greek) "Να διαγραφεί η συνομιλία;" else tr("Clear this conversation?")) },
         text = { Text(if (greek) "Θα διαγραφούν οριστικά τα μηνύματα και το τυχόν προσχέδιό σας."

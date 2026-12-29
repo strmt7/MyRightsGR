@@ -165,7 +165,8 @@ def build_cases() -> list[dict]:
                 f"Telecom provider overbilled my fiber line #{i}",
                 f"Provlima me logariasmo tilepikoinonies internet #{i}",
             ][i % 3],
-            {"sector": "telecom", "prior_company_contact": prior},
+            {"sector": "telecom", "prior_company_contact": prior,
+             **({"eett_unresolved": True, "telecom_reference": True} if prior else {})},
             ["proc_eett_telecom_escalation"] if prior else ["proc_telecom_provider_step1"],
             cats=["telecom_postal"],
         )
@@ -179,7 +180,8 @@ def build_cases() -> list[dict]:
                 f"Damaged courier parcel shipment #{i}",
                 f"Katesrammeno dema courier xameno #{i}",
             ][i % 3],
-            {"sector": "courier", "event_date": "2026-12-01", "prior_company_contact": prior},
+            {"sector": "courier", "event_date": "2026-12-01", "prior_company_contact": prior,
+             **({"eett_unresolved": True, "postal_in_time": True, "postal_committee": True} if prior else {})},
             ["proc_eett_courier_escalation"] if prior else ["proc_courier_company_step1"],
             cats=["telecom_postal"],
         )

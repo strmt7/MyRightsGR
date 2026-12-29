@@ -103,6 +103,10 @@ internal val questions = listOf(
         Choice("warranty", "Έχω πρόβλημα με την εγγύηση", "I’m having trouble with the warranty"), Choice("digital_content", "Το πρόβλημα αφορά ψηφιακό περιεχόμενο ή εφαρμογή", "I have a problem with digital content")
     )),
     Question("prior_company_contact", "Έχετε στείλει γραπτώς το παράπονό σας στην εταιρεία;", "Have you already sent the company a written complaint?"),
+    Question("eett_unresolved", "Το πρόβλημα παραμένει άλυτο;", "Is the problem still unresolved?"),
+    Question("telecom_reference", "Έχετε τον μοναδικό αριθμό αναφοράς που έδωσε ο πάροχος στο παράπονό σας;", "Do you have the reference number your provider gave you for this complaint?"),
+    Question("postal_in_time", "Στείλατε το παράπονο μέσα σε έξι μήνες από τότε που η εταιρεία παρέλαβε το δέμα για αποστολή;", "Did you complain within six months of the company taking the parcel for delivery?"),
+    Question("postal_committee", "Ζητήσατε να εξετάσει το παράπονό σας η Επιτροπή Επίλυσης Διαφορών της εταιρείας;", "Have you asked the company’s dispute resolution committee to look into your complaint?"),
     Question("unresolved", "Εξακολουθεί να υπάρχει πρόβλημα μετά την επικοινωνία σας με τον πωλητή;", "Is the problem still unresolved after you wrote to the seller?"),
     Question("seller_location", "Πού έχει την έδρα του ο πωλητής;", "Where is the seller based?", listOf(
         Choice("gr", "Ελλάδα", "Greece"), Choice("other_eu", "Άλλη χώρα της ΕΕ", "Another EU country"),
@@ -241,7 +245,9 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
             val value = state.answers[field.key]
             when (field.key) {
                 "event_date", "region" -> DetailEntry(field, state.detail(field.key), greek)
-                else -> Panel(if (LocalOptions.current.reduceMotion) Modifier else Modifier.animateItem()) {
+                else -> Panel(Modifier.testTag("question-" + field.key).then(
+                    if (LocalOptions.current.reduceMotion) Modifier else Modifier.animateItem()
+                )) {
                     Text(title, style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
                     if (field.key == "participating_provider") {
                         Text(if (greek) "Στην ιστοσελίδα του Μεσολαβητή θα βρείτε τις προϋποθέσεις και τα ιδρύματα που συμμετέχουν."

@@ -120,7 +120,14 @@ internal fun CaseDetailDialog(
         }
         caseRecord.savedDraft ?: base
     }
-    val draftText = if (archived) original else session.editing ?: original
+    val draft = remember(session, caseRecord.id, archived, original) {
+        if (archived) CaseDraft(original) else session.editing?.withOriginal(original) ?: CaseDraft(original)
+    }
+    SideEffect {
+        if (session.caseId == caseRecord.id) session.editing = draft.takeUnless { archived }
+    }
+    val draftText = draft.field.text.toString()
+    val formLimit = procedure?.let { ReviewPolicy.formSummaryLimit(catalog, it) }
     val unfinished = remember(draftText) { DraftFields.unfinished(draftText) }
     var confirmLeave by remember { mutableStateOf(false) }
     var confirmClose by remember(caseRecord) { mutableStateOf(false) }
@@ -307,17 +314,7 @@ internal fun CaseDetailDialog(
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
-                OutlinedTextField(
-                    value = draftText,
-                    onValueChange = { if (!archived) session.editing = it.take(100_000) },
-                    readOnly = archived,
-                    label = { Text(if (isGreek) "Τι συνέβη;" else tr("What happened?")) },
-                    placeholder = { Text(draftPrompt(caseRecord.procedureId, isGreek)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    minLines = 4,
-                    maxLines = 8,
-                    textStyle = MaterialTheme.typography.bodySmall
-                )
+                CaseDraftField(draft.field, archived, draftPrompt(caseRecord.procedureId, isGreek), isGreek, formLimit)
                 Text(if (isGreek) "Αν αποθηκεύσετε PDF ή ZIP, το αρχείο θα περιέχει ό,τι γράψετε εδώ."
                     else tr("Anything you write here will appear in the PDF or ZIP you save."), style = fonts.bodySmall)
 
@@ -334,16 +331,23 @@ internal fun CaseDetailDialog(
                     OutlinedButton(
                         onClick = {
                             val cb = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                            val clip = ClipData.newPlainText("MyRightsGR Draft", draftText)
+                            val content = draft.field.copyRange(allowSelection = formLimit != null)
+                            val clip = ClipData.newPlainText("MyRightsGR Draft", content)
                             clip.description.extras = android.os.PersistableBundle().apply {
                                 putBoolean("android.content.extra.IS_SENSITIVE", true)
                             }
                             cb.setPrimaryClip(clip)
-                            Toast.makeText(context, if (isGreek) "Το κείμενο αντιγράφηκε." else tr("Draft copied."), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, if (isGreek) "Το κείμενο αντιγράφηκε." else tr("Text copied."), Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text(if (isGreek) "Αντιγραφή" else tr("Copy"))
+                        val selection = formLimit != null && !draft.field.selection.collapsed
+                        Text(when {
+                            selection && isGreek -> "Αντιγραφή επιλογής"
+                            selection -> tr("Copy selection")
+                            isGreek -> "Αντιγραφή"
+                            else -> tr("Copy")
+                        })
                     }
                     if (!archived) TextButton(onClick = {
                         if (onUpdateCase(caseRecord.copy(savedDraft = draftText, updatedAtIso = Instant.now().toString()))) {
@@ -483,7 +487,7 @@ internal fun CaseDetailDialog(
         }
     }
 
-    if (confirmLeave) AppAlertDialog(
+    if (confirmLeave) DecisionDialog(
         onDismissRequest = { confirmLeave = false },
         title = { Text(if (isGreek) "Να αποθηκευτούν οι αλλαγές σας;" else tr("Save your changes?")) },
         confirmButton = {
@@ -493,12 +497,11 @@ internal fun CaseDetailDialog(
         },
         dismissButton = { TextButton(onDismiss) { Text(if (isGreek) "Έξοδος χωρίς αποθήκευση" else tr("Leave without saving")) } }
     )
-    if (confirmClose) AppAlertDialog(
+    if (confirmClose) DecisionDialog(
         onDismissRequest = { confirmClose = false },
         title = { Text(if (isGreek) "Να αρχειοθετηθεί η υπόθεση;" else tr("Archive this case?")) },
         text = { Text(if (isGreek) "Το προσχέδιο θα αποθηκευτεί και οι υπενθυμίσεις θα σταματήσουν. Θα μπορείτε να διαβάσετε την υπόθεση, αλλά δεν θα μπορείτε να την αλλάξετε ή να την επαναφέρετε στις ενεργές. Η αρχειοθέτηση δεν επηρεάζει τυχόν αίτημά σας στον φορέα."
-            else tr("Your draft will be saved and reminders will stop. You can still read this case, but you won’t be able to edit or reopen it. Archiving won’t affect any request you’ve submitted."),
-            modifier = Modifier.verticalScroll(rememberScrollState())) },
+            else tr("Your draft will be saved and reminders will stop. You can still read this case, but you won’t be able to edit or reopen it. Archiving won’t affect any request you’ve submitted.")) },
         confirmButton = {
             TextButton(onClick = {
                 if (!caseRecord.awaitingReconciliation && caseRecord.state.canTransitionTo(CaseState.CLOSED) &&
@@ -511,7 +514,7 @@ internal fun CaseDetailDialog(
         },
         dismissButton = { TextButton({ confirmClose = false }) { Text(if (isGreek) "Άκυρο" else tr("Cancel")) } }
     )
-    if (confirmDelete) AppAlertDialog(
+    if (confirmDelete) DecisionDialog(
         onDismissRequest = { confirmDelete = false },
         title = { Text(if (isGreek) "Να διαγραφούν οριστικά η υπόθεση και τα αποδεικτικά της;" else tr("Permanently delete this case and its evidence?")) },
         confirmButton = { TextButton(onClick = { onDeleteCase(caseRecord.id) }) { Text(if (isGreek) "Διαγραφή" else tr("Delete")) } },

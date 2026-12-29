@@ -29,6 +29,9 @@ object ReviewPolicy {
         }
     }
 
+    fun formSummaryLimit(catalog: CatalogPackage, p: ProcedureRecord, now: Instant = Instant.now()): Int? =
+        p.channel.summaryLimit?.takeIf { catalog.hasValidFormLimit(p) && currentGuidance(catalog, p, now) }
+
     private fun effective(source: SourceRecord, today: LocalDate): Boolean = runCatching {
         val begins = source.effectiveFrom?.let(LocalDate::parse)
         val ends = source.effectiveTo?.let(LocalDate::parse)

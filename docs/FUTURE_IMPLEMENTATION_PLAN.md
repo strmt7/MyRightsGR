@@ -59,6 +59,12 @@ Start with the three information-only guides that also lack a template. All thre
 
 Then check the 31 information-only guides that have templates. Demonstrate where the user takes each document and how the app handles an unknown recipient. For the manual cybercrime route, confirm the official next step and evidence-preservation instructions. For all 27 relationships, test both directions where relevant and ensure an alternative is never described as a required escalation.
 
+#### Progress on 29 December
+
+The first eight [walkthroughs](GUIDE_REVIEW.md#following-a-guide) include both the provider and escalation stages for telecommunications and postal services. A written complaint alone could previously cause an escalation suggestion. The guide and chat now ask for the remaining facts. Check unresolved problems, negative answers, missing references, the postal committee step and later corrections. The 15 positive EETT examples in the synthetic seed now supply those confirmations. A separate test checks all 108 combinations of true, false and unknown for these two paths. Compare results only against the corresponding revision.
+
+The private publication index now covers 3001 consecutive numbers, 2371/1996 through 5371/2026, across 2992 distinct PDFs. The new year contributed 77 documents and 82 laws with five additional title pages. Continue independent source discovery, readback and reconciliation before OCR. Keep the public package independent of the private files.
+
 ### 2. Qualify the assistant and the legal collection
 
 | Work | Evidence required before it can ship |

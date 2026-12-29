@@ -28,6 +28,12 @@
       "items": {
         "type": "object",
         "properties": {
+          "channel": {
+            "type": "object",
+            "properties": {
+              "summary_limit": { "type": "integer", "minimum": 1, "maximum": 100000 }
+            }
+          },
           "walkthrough": {
             "type": "object", "additionalProperties": false,
             "required": ["alternatives", "items"],

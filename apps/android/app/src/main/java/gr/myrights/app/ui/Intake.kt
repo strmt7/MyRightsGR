@@ -186,6 +186,18 @@ internal class Intake {
                     else -> true
                 }
             }
+            "telecom", "courier" -> {
+                val contacted = choices["prior_company_contact"] == "true"
+                val pending = contacted && choices["eett_unresolved"] == "true"
+                val postal = sector?.key == "courier" && pending
+                return when (key) {
+                    "eett_unresolved" -> contacted
+                    "telecom_reference" -> sector?.key == "telecom" && pending
+                    "postal_in_time" -> postal
+                    "postal_committee" -> postal && choices["postal_in_time"] == "true"
+                    else -> true
+                }
+            }
             "banking" -> return when (key) {
                 "participating_provider", "policy_or_restructuring" ->
                     choices["prior_company_contact"] == "true" && choices["financial_proceedings"] == "false"

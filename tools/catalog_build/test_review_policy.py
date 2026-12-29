@@ -71,6 +71,23 @@ class ReviewInputTest(unittest.TestCase):
         walk["items"][1]["link_id"] = "s"
         self.assertTrue(builder.validate_catalog(self.cat))
 
+    def test_summary_limit_is_exclusive_to_the_linked_form(self):
+        p = self.cat["procedures"][0]
+        self.cat["sources"][0]["url"] = p["channel"]["official_url"]
+        p["walkthrough"] = dict(alternatives=False, items=[
+            dict(source_ids=["s"], text_el="Ελέγξτε την πράξη.", text_en="Check the decision.", link_id="s"),
+            dict(source_ids=["s"], text_el="Κρατήστε αντίγραφο.", text_en="Keep a copy.")])
+        p["channel"]["summary_limit"] = 1500
+        self.assertEqual([], builder.validate_catalog(self.cat))
+        for change in (dict(summary_limit=-1), dict(summary_limit=True), dict(summary_limit="3"),
+                       dict(summary_limit=100001), dict(channel_type="email_handoff"),
+                       dict(official_url="https://example.org/other")):
+            candidate = deepcopy(self.cat)
+            candidate["procedures"][0]["channel"].update(change)
+            self.assertTrue(builder.validate_catalog(candidate), change)
+        del p["walkthrough"]
+        self.assertTrue(builder.validate_catalog(self.cat))
+
     def test_digest_binds_channels_graph_legal_fields_and_translations(self):
         candidate = self.submit()
         self.assertEqual(self.cat["status"], "draft")

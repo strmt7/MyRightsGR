@@ -87,7 +87,7 @@ internal fun CasePreparation(
                 style = fonts.labelSmall, color = colors.onSurfaceVariant)
         }
     }
-    if (discard) AppAlertDialog(
+    if (discard) DecisionDialog(
         onDismissRequest = { discard = false },
         title = { Text(if (greek) "Να απορριφθούν οι αλλαγές σας;" else tr("Discard your changes?")) },
         confirmButton = { TextButton({ session.preparation = null }) { Text(if (greek) "Απόρριψη" else tr("Discard")) } },

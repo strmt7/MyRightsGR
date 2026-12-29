@@ -2241,7 +2241,9 @@
     "input_text": "Telecom provider overbilled my fiber line #1",
     "confirmed_facts": {
       "sector": "telecom",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "telecom_reference": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2291,7 +2293,9 @@
     "input_text": "Λάθος χρέωση σε λογαριασμό κινητής/internet #3",
     "confirmed_facts": {
       "sector": "telecom",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "telecom_reference": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2341,7 +2345,9 @@
     "input_text": "Provlima me logariasmo tilepikoinonies internet #5",
     "confirmed_facts": {
       "sector": "telecom",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "telecom_reference": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2391,7 +2397,9 @@
     "input_text": "Telecom provider overbilled my fiber line #7",
     "confirmed_facts": {
       "sector": "telecom",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "telecom_reference": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2441,7 +2449,9 @@
     "input_text": "Λάθος χρέωση σε λογαριασμό κινητής/internet #9",
     "confirmed_facts": {
       "sector": "telecom",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "telecom_reference": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2727,7 +2737,10 @@
     "confirmed_facts": {
       "sector": "courier",
       "event_date": "2026-12-01",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "postal_in_time": true,
+      "postal_committee": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2753,7 +2766,10 @@
     "confirmed_facts": {
       "sector": "courier",
       "event_date": "2026-12-01",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "postal_in_time": true,
+      "postal_committee": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2779,7 +2795,10 @@
     "confirmed_facts": {
       "sector": "courier",
       "event_date": "2026-12-01",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "postal_in_time": true,
+      "postal_committee": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2805,7 +2824,10 @@
     "confirmed_facts": {
       "sector": "courier",
       "event_date": "2026-12-01",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "postal_in_time": true,
+      "postal_committee": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2831,7 +2853,10 @@
     "confirmed_facts": {
       "sector": "courier",
       "event_date": "2026-12-01",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "postal_in_time": true,
+      "postal_committee": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2857,7 +2882,10 @@
     "confirmed_facts": {
       "sector": "courier",
       "event_date": "2026-12-01",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "postal_in_time": true,
+      "postal_committee": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2883,7 +2911,10 @@
     "confirmed_facts": {
       "sector": "courier",
       "event_date": "2026-12-01",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "postal_in_time": true,
+      "postal_committee": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2909,7 +2940,10 @@
     "confirmed_facts": {
       "sector": "courier",
       "event_date": "2026-12-01",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "postal_in_time": true,
+      "postal_committee": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2935,7 +2969,10 @@
     "confirmed_facts": {
       "sector": "courier",
       "event_date": "2026-12-01",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "postal_in_time": true,
+      "postal_committee": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -2961,7 +2998,10 @@
     "confirmed_facts": {
       "sector": "courier",
       "event_date": "2026-12-01",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "postal_in_time": true,
+      "postal_committee": true
     },
     "expected_emergency": false,
     "expected_categories": [

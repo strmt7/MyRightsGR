@@ -21,6 +21,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -95,7 +96,7 @@ internal fun CasesTab(
     }
     val active = cases.count { it.state != CaseState.CLOSED }
     val max = PlayBillingManager.FREE_MAX_ACTIVE_CASES
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    LazyColumn(Modifier.fillMaxSize().testTag("case-list"), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item { Heading(stringResource(R.string.cases_title)) }
         if (!isPro && cases.isNotEmpty()) item {
             Surface(onClick = onUpgrade, shape = MaterialTheme.shapes.medium) {
@@ -444,12 +445,11 @@ internal fun SettingsTab(
     if (privacy) PrivacyPolicy(isGreek) { privacy = false }
     if (showLicenses) LicenseReader(isGreek) { showLicenses = false }
     val erase = confirmErase
-    if (erase != null) AppAlertDialog(
+    if (erase != null) DecisionDialog(
         onDismissRequest = { confirmErase = null },
         title = { Text(if (isGreek) "Να διαγραφούν όλα τα δεδομένα;" else tr("Delete all app data?")) },
         text = { Text(if (isGreek) "Το Android θα κλείσει την εφαρμογή και θα διαγράψει οριστικά τις υποθέσεις, τα συνημμένα, τις υπενθυμίσεις και τις ρυθμίσεις σας. Θα αφαιρεθούν επίσης οι ενημερώσεις των οδηγών και το αντίγραφο του μοντέλου AI που τυχόν προσθέσατε. Τα αρχεία που αποθηκεύσατε αλλού και οι αγορές σας στο Google Play θα παραμείνουν."
-            else tr("Android will close the app and permanently erase your cases, attachments, reminders and settings. This also removes guide updates and the app’s copy of any AI model you added. Files saved elsewhere and Google Play purchases are unaffected."),
-            modifier = Modifier.verticalScroll(rememberScrollState())) },
+            else tr("Android will close the app and permanently erase your cases, attachments, reminders and settings. This also removes guide updates and the app’s copy of any AI model you added. Files saved elsewhere and Google Play purchases are unaffected.")) },
         confirmButton = {
             Button({ confirmErase = null; erase() }, colors = ButtonDefaults.buttonColors(containerColor = colors.error)) {
                 Text(if (isGreek) "Διαγραφή" else tr("Delete"))

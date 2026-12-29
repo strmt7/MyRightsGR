@@ -66,7 +66,8 @@ data class ChannelCapability(
     @SerialName("requires_taxisnet") val requiresTaxisnet: Boolean = false,
     @SerialName("allows_anonymous") val allowsAnonymous: Boolean = false,
     @SerialName("auto_submit_supported") val autoSubmitSupported: Boolean = false,
-    @SerialName("verified_at") val verifiedAt: String
+    @SerialName("verified_at") val verifiedAt: String,
+    @SerialName("summary_limit") val summaryLimit: Int? = null
 )
 
 /** Instructions in reading order. Alternatives describe different situations, never a sequence. */
@@ -171,6 +172,17 @@ data class CatalogPackage(
     fun authorityById(id: String): AuthorityRecord? = authorities.firstOrNull { it.id == id }
     fun sourceById(id: String): SourceRecord? = sources.firstOrNull { it.id == id }
     fun procedureById(id: String): ProcedureRecord? = procedures.firstOrNull { it.id == id }
+    /** Only the cited form itself can supply a limit on its summary field. */
+    fun hasValidFormLimit(p: ProcedureRecord): Boolean {
+        val limit = p.channel.summaryLimit ?: return true
+        if (p.channel.channelType != "web_handoff" || limit !in 1..100_000) return false
+        val walk = p.walkthrough ?: return false
+        if (!walk.isBoundTo(p.sourceIds, p.readingSourceId)) return false
+        return walk.items.mapNotNull { it.linkId }.any { id ->
+            sources.singleOrNull { it.id == id }?.url == p.channel.officialUrl
+        }
+    }
+
     fun templateById(id: String): LetterTemplate? = templates.firstOrNull { it.id == id }
 }
 

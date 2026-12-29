@@ -5,6 +5,8 @@ import gr.myrights.domain.CatalogPackage
 import gr.myrights.domain.ProcedureRecord
 import gr.myrights.domain.TriState
 import gr.myrights.rules.RightsGraphEngine
+import gr.myrights.rules.ReviewPolicy
+import java.time.Instant
 import java.io.File
 import org.junit.Assert.*
 import org.junit.Test
@@ -84,6 +86,71 @@ class GuideCoverageTest {
         assertEquals(catalog.procedures.map { it.id }.toSet(), ids)
     }
 
+    @Test fun summaryLimitsFollowOnlyCurrentGuidanceAndTheExactForm() {
+        val now = Instant.parse(catalog.createdAt).plusSeconds(120)
+        for ((topic, limit) in mapOf("telecom" to 1500, "courier" to 1000)) {
+            val p = catalog.procedures.single { it.id == "proc_eett_${topic}_escalation" }
+            assertEquals(limit, ReviewPolicy.formSummaryLimit(catalog, p, now))
+            assertNull(ReviewPolicy.formSummaryLimit(catalog, p, Instant.parse(catalog.expiresAt)))
+            for (changed in listOf(
+                p.copy(channel = p.channel.copy(officialUrl = p.channel.officialUrl + "other")),
+                p.copy(channel = p.channel.copy(channelType = "email_handoff")),
+                p.copy(channel = p.channel.copy(summaryLimit = 0)),
+                p.copy(channel = p.channel.copy(summaryLimit = 100_001)),
+                p.copy(walkthrough = null)
+            )) {
+                val different = catalog.copy(procedures = listOf(changed))
+                assertFalse(different.hasValidFormLimit(changed))
+                assertNull(ReviewPolicy.formSummaryLimit(different, changed, now))
+            }
+        }
+        assertNull(ReviewPolicy.formSummaryLimit(catalog, catalog.procedures.first { it.channel.channelType == "email_handoff" }, now))
+    }
+
+    @Test fun eettNeedsAllRelevantAnswersAndForgetsThoseHiddenByACorrection() {
+        for ((topic, fields) in mapOf(
+            "telecom" to listOf("prior_company_contact", "eett_unresolved", "telecom_reference"),
+            "courier" to listOf("prior_company_contact", "eett_unresolved", "postal_in_time", "postal_committee")
+        )) {
+            val target = "proc_eett_${topic}_escalation"
+            val baseline = mapOf("sector" to topic, "event_date" to "2026-03-01")
+            fun suggests(facts: Map<String, String>) = engine.route(facts)
+                .eligible.any { it.procedure.id == target }
+
+            // Even restored case data with an inconsistent combination of facts must be safe.
+            fun visit(i: Int, facts: Map<String, String>) {
+                if (i == fields.size) {
+                    assertEquals(facts.toString(), fields.all { facts[it] == "true" }, suggests(facts))
+                    return
+                }
+                visit(i + 1, facts)
+                for (value in listOf("false", "true")) visit(i + 1, facts + (fields[i] to value))
+            }
+            visit(0, baseline)
+
+            for ((i, field) in fields.withIndex()) {
+                for (answer in listOf(null, "", "false")) {
+                    val state = Intake()
+                    state.choose(sectors.single { it.key == topic })
+                    assertTrue(fields.drop(1).none(state::isRelevant))
+                    fields.forEach { key ->
+                        assertTrue(key, state.isRelevant(key))
+                        state.answer(key, "true")
+                    }
+                    assertTrue(topic, suggests(state.facts()))
+                    state.answer(field, answer)
+                    assertFalse(topic, suggests(state.facts()))
+                    for (hidden in fields.drop(i + 1)) {
+                        assertFalse(hidden, state.isRelevant(hidden))
+                        assertFalse(hidden, hidden in state.answers)
+                    }
+                    state.answer(field, "true")
+                    assertEquals(topic, i == fields.lastIndex, suggests(state.facts()))
+                }
+            }
+        }
+    }
+
     @Test fun changingASelectionPreservesFactsAndDropsStalePreferences() {
         val state = Intake()
         state.choose(sectors.first { it.key == "consumer" })
@@ -111,7 +178,10 @@ class GuideCoverageTest {
         assertEquals(facts, state.facts())
         assertEquals(result.eligible, state.ordered(result))
 
-        val escalated = engine.route(mapOf("sector" to "telecom", "prior_company_contact" to "true"))
+        val escalated = engine.route(mapOf(
+            "sector" to "telecom", "prior_company_contact" to "true",
+            "eett_unresolved" to "true", "telecom_reference" to "true"
+        ))
         assertTrue(escalated.earlierContactIds.isNotEmpty())
         assertFalse(state.prefer(escalated.earlierContactIds.first(), escalated))
     }

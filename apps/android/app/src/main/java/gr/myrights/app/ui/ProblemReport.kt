@@ -176,7 +176,7 @@ internal fun ProblemReport(el: Boolean, version: String, dismiss: () -> Unit) {
             }
         }
     }
-    if (discard) AppAlertDialog(onDismissRequest = { discard = false },
+    if (discard) DecisionDialog(onDismissRequest = { discard = false },
         title = { Text(if (el) "Να κλείσει η αναφορά;" else tr("Close report?")) },
         text = { Text(if (el) "Θα χαθεί το πρόχειρο κείμενο. Αν αποθηκεύσατε αρχείο, θα παραμείνει στη θέση του."
             else tr("Your draft will be cleared. Any file you saved will stay where you put it.")) },
