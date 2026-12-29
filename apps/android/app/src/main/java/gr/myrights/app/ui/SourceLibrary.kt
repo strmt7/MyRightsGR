@@ -154,6 +154,7 @@ internal fun Publication(
     Text(if (greek) source.titleEl else tr(source.titleEn), style = fonts.titleMedium)
     Text(if (greek) source.legalReference else source.legalReferenceEn?.let { tr(it) } ?: source.legalReference,
         style = fonts.bodyMedium)
+    source.celex?.let { code -> Text("CELEX $code", style = fonts.bodySmall) }
     Text((if (greek) "Τελευταία πρόσβαση στις " else tr("Accessed on ")) +
         displayDate(source.retrievedAt, greek), style = fonts.bodySmall)
     ReferenceLink(source.id, catalog, greek)

@@ -19,7 +19,8 @@ data class SourceRecord(
     @SerialName("reuse_status") val reuseStatus: String,
     @SerialName("review_status") val reviewStatus: String,
     @SerialName("content_hash") val contentHash: String,
-    @SerialName("legal_reference_en") val legalReferenceEn: String? = null
+    @SerialName("legal_reference_en") val legalReferenceEn: String? = null,
+    val celex: String? = null
 )
 
 @Serializable
@@ -50,8 +51,8 @@ data class AuthorityRecord(
         return host == primary || host.endsWith(".$primary") || (!primaryOnly && url in serviceUrls)
     }
 
-    private companion object {
-        val automatedAccess = listOf("login.gsis.gr", "taxisnet", "oauth/authorize", "captcha")
+    companion object {
+        private val automatedAccess = listOf("login.gsis.gr", "taxisnet", "oauth/authorize", "captcha")
     }
 }
 

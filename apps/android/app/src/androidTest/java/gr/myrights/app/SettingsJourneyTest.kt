@@ -792,6 +792,11 @@ class SettingsJourneyTest {
         compose.onNodeWithTag("source-src_gr_postal").performScrollTo().assertHasClickAction()
         assertTrue(chat.intake.facts().isEmpty())
         assertNull(chat.turns.last().generatedBy)
+        send("Το CELEX:32016R0679 πού οδηγεί;")
+        compose.onNodeWithTag("source-src_gdpr_2016_679").performScrollTo().assertHasClickAction()
+        compose.onNodeWithText("CELEX 32016R0679").performScrollTo().assertIsDisplayed()
+        assertTrue(chat.intake.facts().isEmpty())
+        assertNull(chat.turns.last().generatedBy)
         send("Ν. 9999/2024")
         compose.onNodeWithText("9999/2024 · Δεν βρέθηκε στη βιβλιοθήκη").performScrollTo().assertIsDisplayed()
         send("κινδυνεύω τώρα 4053/2012")
@@ -1828,6 +1833,11 @@ class SettingsJourneyTest {
         compose.onNodeWithText("Δεν βρέθηκε οδηγός").performScrollTo().assertIsDisplayed()
         compose.onNodeWithContentDescription("Εκκαθάριση αναζήτησης").performScrollTo().performClick()
         compose.onNodeWithText("Δεν βρέθηκε οδηγός").assertDoesNotExist()
+        compose.onNodeWithTag("library-Sources").performScrollTo().performClick().assertIsSelected()
+        compose.onNodeWithTag("library-search").performTextReplacement("celex:32016R0679")
+        compose.waitForIdle()
+        compose.onNodeWithText("CELEX 32016R0679").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("source-src_gdpr_2016_679").performScrollTo().assertHasClickAction()
         assertTrue(app.vaultStore.loadCases().isEmpty())
     }
 

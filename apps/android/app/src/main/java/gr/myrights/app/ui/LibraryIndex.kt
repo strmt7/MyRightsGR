@@ -13,21 +13,31 @@ internal val lawPrefix = Regex(
 private fun citationKeys(text: String): Set<String> =
     citationPattern.findAll(text).map { it.groupValues[1] + "/" + it.groupValues[2] }.toSet()
 
+// Sector 3 acts from the Official Journal. Keep amended and consolidated
+// identifiers distinct. Never guess a document from a fragment of a code.
+private val euIdentifier = Regex(
+    """(?<![\p{L}\d])(?:CELEX\s*:?\s*)?(3[0-9]{4}[RLH][0-9]{4})(?![\p{L}\d(]|-\d)""",
+    RegexOption.IGNORE_CASE
+)
+
 internal class LibraryQuery(raw: String) {
     private val stripped = lawPrefix.replace(raw, " ")
     val citations = citationKeys(stripped)
-    val terms = GreekTextNormalizer.normalize(citationPattern.replace(stripped, " "))
+    val celex = euIdentifier.findAll(stripped).map { it.groupValues[1].uppercase() }.toSet()
+    val terms = GreekTextNormalizer.normalize(citationPattern.replace(euIdentifier.replace(stripped, " "), " "))
         .split(' ').filter(String::isNotBlank)
 }
 
 internal class LibraryEntry(parts: List<String>, references: List<String>) {
     private val words = GreekTextNormalizer.normalize((parts + references).joinToString(" "))
     private val citations = references.flatMapTo(hashSetOf(), ::citationKeys)
+    private val celex = references.filterTo(hashSetOf()) { it.length == 10 && euIdentifier.matches(it) }
     private val numbers = Regex("""(?<!\d)\d+(?!\d)""").findAll(words).map { it.value }.toHashSet()
 
     fun matches(query: LibraryQuery): Boolean =
-        citations.containsAll(query.citations) && query.terms.all { term ->
+        citations.containsAll(query.citations) && celex.containsAll(query.celex) && query.terms.all { term ->
             if (term.all(Char::isDigit)) term in numbers
+            else if (term.any(Char::isDigit)) term in words.split(' ')
             else GreekTextNormalizer.matchesDirectory(words, listOf(term))
         }
 }
@@ -36,7 +46,7 @@ internal class LibraryIndex(catalog: CatalogPackage) {
     val related = catalog.procedures.flatMap { p -> p.sourceIds.map { it to p } }.groupBy({ it.first }, { it.second })
 
     private fun references(s: SourceRecord) = listOfNotNull(
-        s.titleEl, s.titleEn, tr(s.titleEn), s.legalReference, s.legalReferenceEn, s.legalReferenceEn?.let { tr(it) }
+        s.titleEl, s.titleEn, tr(s.titleEn), s.celex, s.legalReference, s.legalReferenceEn, s.legalReferenceEn?.let { tr(it) }
     ).distinct()
 
     private val references = catalog.sources.associate { it.id to references(it) }
@@ -72,6 +82,8 @@ internal class CitationIndex(sources: List<SourceRecord>) {
         citationKeys(source.titleEl).map { it to source }
     }.groupBy({ it.first }, { it.second })
 
+    private val byCelex = sources.filter { it.celex != null }.groupBy { it.celex }
+
     fun lookup(message: String): CitationResult? {
         val text = calendarDate.replace(message, " ")
         val explicit = legalCue.containsMatchIn(text)
@@ -81,6 +93,11 @@ internal class CitationIndex(sources: List<SourceRecord>) {
         val starts = lawPrefix.findAll(text).associate { it.range.last + 1 to it.range.first }
         val laws = linkedSetOf<String>()
         val matched = linkedMapOf<String, MutableSet<String>>()
+        for (match in euIdentifier.findAll(text)) {
+            val code = match.groupValues[1].uppercase()
+            val ids = matched.getOrPut(code) { linkedSetOf() }
+            byCelex[code].orEmpty().mapTo(ids) { it.id }
+        }
         for (match in citationPattern.findAll(text)) {
             val (a, b) = match.destructured
             val key = "$a/$b"

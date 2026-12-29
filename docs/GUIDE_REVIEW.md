@@ -1,6 +1,6 @@
 # Review of the offline guides
 
-29 December 2026 · Catalogue 2026.12.29.6 · Engineering and editorial review. Independent legal and language decisions remain open.
+29 December 2026 · Catalogue 2026.12.29.7 · Engineering and editorial review. Independent legal and language decisions remain open.
 
 ## What readers can do
 
@@ -9,6 +9,12 @@ In the directory, open Sources. The guide view lists all 61 procedures without a
 For each guide, compare its title, initial action, exceptions, evidence, next step or time limit, precise reading link and any template. Open the source in its own browser before acting. A source may be an explanatory document. The filing method, recipient, form, authentication and evidence must be verified separately. A guide remaining readable after expiry does not authorise a deadline or a submission. The app suppresses additional timing advice and follow-up instructions when the underlying review date passes.
 
 For letters, compare the flight number on a complaint to the aviation authority with the booking reference on a claim to the airline. Repeat with a shipment, a supply point and a previous complaint. Only a confirmed fact for that exact field can fill it. Check an untouched draft after changing languages, then change languages again with an unsaved edit and with a saved letter. The edits must survive both changes. A dated letter and its remaining prompts must be checked before use.
+
+### Finding EU legislation
+
+Search for `CELEX:32016R0679` in the source library and in chat. Both should show the GDPR, its identifier and a link to the original Greek PDF. An amendment, corrigendum or consolidation can have a different identifier. The app deliberately matches only the indexed act. Entering a reference must not confirm case facts.
+
+The 29 December check of catalogue 2026.12.29.7 bound 13 Greek-language EU originals to their CELEX identifiers and specific PDF parts in the [Publications Office repository](https://op.europa.eu/en/web/cellar). Run `python tools/ingest/check_sources.py --archive <archive-directory>` to check the stored bytes against the exact identifiers, publication dates, URLs and page records. The check covered 47 EU and Greek references in 37 distinct PDFs. It does not resolve later amendments or establish which text applied to a particular incident.
 
 ### Following a guide
 

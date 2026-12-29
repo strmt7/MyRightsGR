@@ -15,6 +15,37 @@ class LibraryIndexTest {
         library.sources.filterValues { it.matches(q) }.keys.map { it.id }.toSet()
     }
 
+    @Test fun authorityContactRecordsRoundTripWithTheGeneratedSerializer() {
+        val codec = gr.myrights.domain.AuthorityRecord.serializer()
+        val json = CatalogVerifier.json
+        catalog.authorities.forEach { authority ->
+            assertEquals(authority, json.decodeFromString(codec, json.encodeToString(codec, authority)))
+        }
+    }
+
+    @Test fun europeanIdentifiersMatchWholeOfficialActsOnly() {
+        val chat = CitationIndex(catalog.sources)
+        val acts = catalog.sources.filter { it.celex != null }
+        assertTrue(acts.size >= 13)
+        for (source in acts) {
+            val code = requireNotNull(source.celex)
+            val group = acts.filter { it.celex == code }.map { it.id }.toSet()
+            for (request in listOf(code, "CELEX $code", "celex:" + code.lowercase())) {
+                assertEquals(group, sources(request))
+                assertEquals(group, chat.lookup(request)?.ids?.toSet())
+            }
+            assertTrue(source.contentHash.startsWith("sha256:"))
+            assertTrue(source.url.startsWith("https://publications.europa.eu/resource/cellar/"))
+        }
+        val both = requireNotNull(chat.lookup("CELEX:32016R0679, 2016/679, CELEX 32001R9999"))
+        assertEquals(listOf("src_gdpr_2016_679"), both.ids)
+        assertEquals(listOf("32001R9999"), both.missing)
+        assertTrue(both.laws.isEmpty())
+        for (other in listOf("32016R0679R(01)", "02016R0679-20160504", "32016R06790", "x32016r0679", "32016R0679-2018"))
+            assertNull(other, chat.lookup(other))
+        assertTrue(sources("32016R067").isEmpty())
+    }
+
     @Test fun chatReturnsExactPublicationsAndReportsMissingNumbersSeparately() {
         val index = CitationIndex(catalog.sources)
         for (prefix in listOf("Ν.", "νόμου ", "nomos ", "Law ", "Ligji ", "Legea ", "Закон ", "Kanun ")) {
