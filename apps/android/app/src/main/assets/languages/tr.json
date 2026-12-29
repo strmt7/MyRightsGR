@@ -1288,7 +1288,7 @@
   "No matching law in this index.": "Bu dizinde aramanızla eşleşen bir kanun bulunamadı.",
   "The law index couldn’t be opened.": "Kanun dizini açılamadı.",
   "The original Greek text may have been amended since publication.": "Yunanca asıl metin yayımlandıktan sonra değişmiş olabilir.",
-  "Laws {0} to {1}, published on or before {2}.": "{0} ile {1} arasındaki kanunlar. {2} tarihine kadar yayımlananları kapsar.",
+  "Laws cited in the guides and published by {0}.": "Rehberlerde geçen ve {0} tarihine kadar yayımlanan kanunlar.",
   "Which situation applies to you?": "Sizin durumunuz hangisi?",
   "Steps to take": "İzlenecek adımlar",
   "AADE · Decision A.1165/2022": "AADE · A.1165/2022 sayılı karar",

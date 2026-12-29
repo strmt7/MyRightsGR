@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="delivery_intro">Οι οδηγοί είναι ήδη στη συσκευή σας. Εδώ μπορείτε να προσθέσετε ό,τι άλλο χρειάζεστε.</string>
+    <string name="delivery_engine">Συνομιλία στη συσκευή</string>
+    <string name="delivery_explain_engine">Για να συνομιλήσετε με τον βοηθό, χρειάζεστε το πρόσθετο και ένα συμβατό μοντέλο. Οι απαντήσεις παράγονται στη συσκευή σας.</string>
+    <string name="delivery_import">Στις ρυθμίσεις του βοηθού μπορείτε να επιλέξετε συμβατό μοντέλο από τα αρχεία σας.</string>
+    <string name="delivery_laws">Ευρετήριο νόμων</string>
+    <string name="delivery_explain_laws">Βρείτε το ΦΕΚ ενός νόμου που αναφέρεται στους οδηγούς. Η αναζήτηση γίνεται στη συσκευή σας. Για να ανοίξετε το ΦΕΚ, χρειάζεστε σύνδεση στο διαδίκτυο.</string>
+    <string name="delivery_models">Μοντέλα συνομιλίας</string>
+    <string name="delivery_replace">Το νέο μοντέλο θα αντικαταστήσει το προηγούμενο αφού ελεγχθούν όλα τα αρχεία.</string>
+    <string name="delivery_need">Για την εγκατάσταση χρειάζεστε %1$s ελεύθερο χώρο.</string>
+    <string name="delivery_download">Λήψη</string>
+    <string name="delivery_install">Εγκατάσταση</string>
+    <string name="delivery_installed">Εγκαταστάθηκε</string>
+    <string name="delivery_remove">Κατάργηση</string>
+    <string name="delivery_cancel">Ακύρωση</string>
+    <string name="delivery_continue">Συνέχεια</string>
+    <string name="delivery_retry">Νέα προσπάθεια</string>
+    <string name="delivery_play">Λήψη από το Google Play</string>
+    <string name="delivery_privacy">Για τη λήψη, το Google Play λαμβάνει τεχνικά στοιχεία της συσκευής και την έκδοση της εφαρμογής. Οι συνομιλίες και οι υποθέσεις σας παραμένουν στη συσκευή. Αν χρησιμοποιήσετε δεδομένα κινητής, ενδέχεται να χρεωθείτε από τον πάροχό σας.</string>
+    <string name="delivery_pending">Σε αναμονή</string>
+    <string name="delivery_progress">Λήψη σε εξέλιξη</string>
+    <string name="delivery_transfer">Γίνεται εγκατάσταση</string>
+    <string name="delivery_verifying">Ελέγχονται τα αρχεία</string>
+    <string name="delivery_wifi">Η λήψη θα συνεχιστεί μόλις συνδεθείτε σε Wi-Fi. Μπορείτε να επιλέξετε δεδομένα κινητής στο Google Play.</string>
+    <string name="delivery_confirm">Για να συνεχιστεί η λήψη, χρειάζεται επιβεβαίωση στο Google Play.</string>
+    <string name="delivery_stopping">Ζητήθηκε ακύρωση</string>
+    <string name="delivery_cancelled">Η λήψη ακυρώθηκε.</string>
+    <string name="delivery_space">Δεν υπάρχει αρκετός χώρος. Ελευθερώστε χώρο στη συσκευή και δοκιμάστε ξανά.</string>
+    <string name="delivery_network">Η σύνδεση διακόπηκε. Ελέγξτε το δίκτυό σας και δοκιμάστε ξανά.</string>
+    <string name="delivery_unavailable">Η λήψη δεν είναι διαθέσιμη. Ελέγξτε αν έχετε εγκαταστήσει την εφαρμογή από το Google Play και αν υπάρχει ενημέρωση.</string>
+    <string name="delivery_failure">Η λήψη δεν ολοκληρώθηκε. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="delivery_invalid">Τα αρχεία δεν πέρασαν τον έλεγχο. Κατεβάστε τα ξανά.</string>
+    <string name="delivery_removing">Τα αρχεία διαγράφονται</string>
+    <string name="delivery_cleanup">Κάποια αρχεία λήψης παρέμειναν στη συσκευή. Δοκιμάστε ξανά να τα διαγράψετε.</string>
+    <string name="delivery_stop_failed">Η ακύρωση δεν επιβεβαιώθηκε. Ελέγξτε την πορεία της λήψης.</string>
+    <string name="delivery_remove_files">Διαγραφή αρχείων λήψης</string>
+    <string name="delivery_remove_laws">Χωρίς το ευρετήριο δεν θα μπορείτε να αναζητάτε ΦΕΚ με αριθμό νόμου. Μπορείτε να το κατεβάσετε ξανά.</string>
+    <string name="delivery_remove_model">Θα διαγραφούν μόνο τα αρχεία λήψης. Το εγκατεστημένο μοντέλο θα παραμείνει στη συσκευή.</string>
+    <string name="delivery_manage">Ρυθμίσεις βοηθού</string>
+    <string name="delivery_unsupported">Η συσκευή σας δεν υποστηρίζει τα διαθέσιμα μοντέλα συνομιλίας. Μπορείτε να κάνετε αναζήτηση και να ακολουθείτε τους οδηγούς.</string>
+</resources>

@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "MyRightsGR-SBOM",
-  "documentNamespace": "https://myrights.gr/spdx/e771b15019f6cda4dc1cee332f599905124b2bcfca7fd42dcd139f4c84548cfa",
+  "documentNamespace": "https://myrights.gr/spdx/383cfa9ed170c9c9ae5877908dfe370cd32e2f4b0e3f442a84739d90c71aee23",
   "creationInfo": {
-    "created": "2026-12-29T16:19:19Z",
+    "created": "2026-12-29T17:54:06Z",
     "creators": [
       "Tool: myrightsgr-generate-sbom-2.0"
     ],
@@ -2544,38 +2544,38 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-Module-b5b54718d042878d",
+      "SPDXID": "SPDXRef-Module-23a32404466c7ff9",
       "name": "com.google.android.datatransport:transport-backend-cct",
-      "versionInfo": "5.0.0",
+      "versionInfo": "5.0.1",
       "filesAnalyzed": false,
-      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-backend-cct/5.0.0/",
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-backend-cct/5.0.1/",
       "licenseDeclared": "Apache-2.0",
       "licenseConcluded": "NOASSERTION",
       "copyrightText": "NOASSERTION",
-      "sourceInfo": "POM SHA256 4424a67757c6d95c939143ce2046c80be2557792dc1194d78ae7cd1868261189. See runtime-metadata.json for provenance.",
+      "sourceInfo": "POM SHA256 19fe0b9586337cade376bfe123b3cbeb76131fc1e5419c38e1c1c1594acc3dad. See runtime-metadata.json for provenance.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:maven/com.google.android.datatransport/transport-backend-cct@5.0.0"
+          "referenceLocator": "pkg:maven/com.google.android.datatransport/transport-backend-cct@5.0.1"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-Module-315dea647f35e4e2",
+      "SPDXID": "SPDXRef-Module-2bbbf5d9cfc06b2f",
       "name": "com.google.android.datatransport:transport-runtime",
-      "versionInfo": "5.0.0",
+      "versionInfo": "5.0.1",
       "filesAnalyzed": false,
-      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-runtime/5.0.0/",
+      "downloadLocation": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-runtime/5.0.1/",
       "licenseDeclared": "Apache-2.0",
       "licenseConcluded": "NOASSERTION",
       "copyrightText": "NOASSERTION",
-      "sourceInfo": "POM SHA256 2afb0efcc093ff8d5076b034ffb5b0bd945a83471d66e67ad5ab9d68830d47f8. See runtime-metadata.json for provenance.",
+      "sourceInfo": "POM SHA256 3bd1034c9568c92433bd6b56c7aeeb59a2766003c13d852f67a9d387a95fea14. See runtime-metadata.json for provenance.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:maven/com.google.android.datatransport/transport-runtime@5.0.0"
+          "referenceLocator": "pkg:maven/com.google.android.datatransport/transport-runtime@5.0.1"
         }
       ]
     },
@@ -4094,12 +4094,12 @@
     {
       "spdxElementId": "SPDXRef-App",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Module-b5b54718d042878d"
+      "relatedSpdxElement": "SPDXRef-Module-23a32404466c7ff9"
     },
     {
       "spdxElementId": "SPDXRef-App",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Module-315dea647f35e4e2"
+      "relatedSpdxElement": "SPDXRef-Module-2bbbf5d9cfc06b2f"
     },
     {
       "spdxElementId": "SPDXRef-App",

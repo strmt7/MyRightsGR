@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a private reading index from checked Gazette A publications.
+"""Build a private, sparse reading index from checked, cited Gazette A publications.
 
 No network, user documents, text extraction, new legal rules or approvals.
 The private archive is read-only. Recheck originals once per distinct issue.
@@ -13,22 +13,17 @@ import io
 import os
 import re
 import sqlite3
-import struct
 import tempfile
 from contextlib import closing
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-MAGIC = b"MRGFEK1\n"
-HEADER = struct.Struct(">8sIII")  # format, cutoff (YYYYMMDD), first law, count
-ENTRY = struct.Struct(">IHHH")  # publication day, issue, title page, PDF pages
+from gazette_scope import ENTRY, FIRST_YEAR, HEADER, MAGIC, MAX_NUMBER, ROOT, selection, validate
+
 COLUMNS = (
     "Αριθμός", "Έτος", "ΦΕΚ Α΄", "Ημερομηνία", "Πρωτότυπο", "SHA-256",
     "Bytes", "Σελίδες", "Έλεγχος αρχείου", "Έναρξη UTC", "Σελίδα PDF",
 )
-MAX_NUMBER = 99_999
-FIRST_YEAR = 1975
 
 
 def _positive(value: str, maximum: int) -> int:
@@ -97,7 +92,8 @@ def _compare(root: Path, cutoff: date, first: int, last: int, records) -> None:
             WHERE t.status='in-range' AND t.cutoff=? AND t.source_date<=?
             AND a.n BETWEEN ? AND ? ORDER BY a.n
         """, (cutoff.isoformat(), cutoff.isoformat(), first, last)).fetchall()
-        if rows != records:
+        required = {row[0] for row in records}
+        if [row for row in rows if row[0] in required] != records:
             raise ValueError("Gazette dates, title pages or original file records do not agree")
 
 
@@ -105,21 +101,33 @@ def _ymd(day: date) -> int:
     return day.year * 10000 + day.month * 100 + day.day
 
 
-def build(root: Path, cutoff: date, first: int, last: int) -> bytes:
-    if not (FIRST_YEAR <= cutoff.year <= 2099 and 1 <= first <= last <= MAX_NUMBER):
-        raise ValueError("Invalid cutoff or law range")
+def build(root: Path, cutoff: date) -> bytes:
+    if not FIRST_YEAR <= cutoff.year <= 2099:
+        raise ValueError("Invalid cutoff")
+    refs = selection()
     register = root / "VerifiedLaws.csv"
     with register.open("rb") as stream:
-        raw = stream.read((last - first + 1) * 512 + 1024)
+        raw = stream.read(MAX_NUMBER * 512 + 1024)
         if stream.read(1):
-            raise ValueError("Register exceeds the requested range")
-    records = _records(raw, cutoff, first, last)
+            raise ValueError("Oversized register")
+    numbers = [row[0] for row in csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
+               if row][1:]
+    if not numbers:
+        raise ValueError("Empty law register")
+    first = _positive(numbers[0], MAX_NUMBER)
+    last = _positive(numbers[-1], MAX_NUMBER)
+    # Check the whole register for gaps and conflicts, then retain only the
+    # directly cited originals. Never read or package unrelated PDF content.
+    records = [row for row in _records(raw, cutoff, first, last) if row[0] in refs]
+    if len(records) != len(refs):
+        raise ValueError("Required laws missing from the checked register")
     _compare(root, cutoff, first, last, records)
-
-    body = bytearray(HEADER.pack(MAGIC, _ymd(cutoff), first, len(records)))
+    body = bytearray(HEADER.pack(MAGIC, _ymd(cutoff), len(records)))
     binding = hashlib.sha256()
     verified = set()
     for law, year, issue, day, url, digest, size, pages, page in records:
+        if refs[law][0].sha != digest or refs[law][0].year != year:
+            raise ValueError(f"Catalog and Gazette disagree for law {law}")
         if digest not in verified:
             path = root / "pdf" / f"{digest}.pdf"
             with path.open("rb") as stream:
@@ -129,22 +137,24 @@ def build(root: Path, cutoff: date, first: int, last: int) -> bytes:
                 if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
                     raise ValueError(f"PDF bytes differ for law {law}")
             verified.add(digest)
-        body += ENTRY.pack(_ymd(date.fromisoformat(day)), issue, page, pages)
+        body += ENTRY.pack(law, _ymd(date.fromisoformat(day)), issue, page, pages)
         binding.update(bytes.fromhex(digest))
     # Do not keep a read transaction open during a large sequential read.
     _compare(root, cutoff, first, last, records)
     body += binding.digest()
     body += hashlib.sha256(body).digest()
-    return bytes(body)
+    payload = bytes(body)
+    validate(payload)
+    return payload
 
 
-def export(root: Path, output: Path, cutoff: date, first: int, last: int) -> None:
+def export(root: Path, output: Path, cutoff: date) -> None:
     root = root.resolve(strict=True)
     target = output.resolve()
     if (target.suffix != ".mrg" or target.is_relative_to(ROOT) or target.is_relative_to(root)
             or target.exists() or output.is_symlink()):
         raise ValueError("Choose a new private .mrg file outside the repository and archive")
-    payload = build(root, cutoff, first, last)
+    payload = build(root, cutoff)
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as handle:
         temp = Path(handle.name)
@@ -161,7 +171,7 @@ def export(root: Path, output: Path, cutoff: date, first: int, last: int) -> Non
         finally:
             handle.close()
             temp.unlink(missing_ok=True)
-    print(f"Checked {last - first + 1} laws, {first} through {last}. Index size {len(payload)} bytes.")
+    print(f"Checked {HEADER.unpack_from(payload)[2]} cited laws. Index size {len(payload)} bytes.")
 
 
 def main() -> int:
@@ -169,13 +179,11 @@ def main() -> int:
     parser.add_argument("--archive", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--cutoff", required=True, type=date.fromisoformat)
-    parser.add_argument("--first", required=True, type=int)
-    parser.add_argument("--last", required=True, type=int)
     args = parser.parse_args()
     try:
-        export(args.archive, args.output, args.cutoff, args.first, args.last)
+        export(args.archive, args.output, args.cutoff)
     except (csv.Error, OSError, sqlite3.Error, ValueError, OverflowError) as error:
-        print(f"Gazette export failed ({type(error).__name__}). Check the date, range, register and originals.")
+        print(f"Gazette export failed ({type(error).__name__}). Check the date, scope, register and originals.")
         return 1
     return 0
 

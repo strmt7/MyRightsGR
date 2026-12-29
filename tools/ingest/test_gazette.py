@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import export_gazette as gazette
+from gazette_scope import Reference, validate
 
 
 class GazetteTest(unittest.TestCase):
@@ -54,6 +55,12 @@ class GazetteTest(unittest.TestCase):
                                   2, "OK", "2004-01-01T10:00:00+00:00", title])
             db.commit()
         self.save(self.rows)
+        self.refs = {row[0]: [Reference(row[1], row[5], row[2], row[-1], "src_test", ("proc_test",))]
+                     for row in self.rows}
+        for target in ("export_gazette.selection", "gazette_scope.selection"):
+            selector = patch(target, return_value=self.refs)
+            selector.start()
+            self.addCleanup(selector.stop)
 
     def save(self, rows):
         with self.csv.open("w", encoding="utf-8-sig", newline="") as out:
@@ -62,24 +69,24 @@ class GazetteTest(unittest.TestCase):
             writer.writerows(rows)
 
     def build(self):
-        return gazette.build(self.root, self.cutoff, 1, 3)
+        return gazette.build(self.root, self.cutoff)
 
     def test_numeric_only_snapshot_is_deterministic_with_shared_issue_and_reversed_dates(self):
         payload = self.build()
-        self.assertEqual(len(payload), 20 + 30 + 64)
-        self.assertEqual(gazette.HEADER.unpack_from(payload), (b"MRGFEK1\n", 20031231, 1, 3))
-        self.assertEqual(gazette.ENTRY.unpack_from(payload, 30), (20010216, 4, 2, 2))
+        self.assertEqual(len(payload), 16 + 42 + 64)
+        self.assertEqual(gazette.HEADER.unpack_from(payload), (b"MRGFEK2\n", 20031231, 3))
+        self.assertEqual(gazette.ENTRY.unpack_from(payload, 30), (2, 20010216, 4, 2, 2))
         self.assertEqual(hashlib.sha256(payload[:-32]).digest(), payload[-32:])
         pins = b"".join(bytes.fromhex(r[5]) for r in self.rows)
         self.assertEqual(hashlib.sha256(pins).digest(), payload[-64:-32])
         self.assertNotIn(b"https:", payload)
         self.assertNotIn(b"PDF", payload)
-        gazette.export(self.root, self.output, self.cutoff, 1, 3)
+        gazette.export(self.root, self.output, self.cutoff)
         self.assertEqual(payload, self.output.read_bytes())
         for unsafe in (self.output, self.root / "another.mrg", gazette.ROOT / "private.mrg",
                        self.output.with_suffix(".pdf")):
             with self.subTest(path=unsafe.name), self.assertRaises(ValueError):
-                gazette.export(self.root, unsafe, self.cutoff, 1, 3)
+                gazette.export(self.root, unsafe, self.cutoff)
 
     def test_rejects_truncation_ambiguity_or_noncanonical_metadata(self):
         for rows in (self.rows[:-1], self.rows[1:], self.rows[::-1], self.rows + [self.rows[-1]]):
@@ -96,6 +103,30 @@ class GazetteTest(unittest.TestCase):
                 copy[1][column] = bad
                 self.save(copy)
                 self.build()
+
+    def test_export_is_sparse_and_fails_closed_on_scope_drift(self):
+        del self.refs[2]
+        data = self.build()
+        self.assertEqual([1, 3], [r[0] for r in gazette.ENTRY.iter_unpack(data[16:-64])])
+        validate(data)
+        for change in (0, 2, 3, 4):
+            altered = bytearray(data[:-32])
+            altered[19] = change
+            with self.assertRaises(ValueError):
+                validate(bytes(altered) + hashlib.sha256(altered).digest())
+        self.refs[2] = self.refs[3]
+        with self.assertRaises(ValueError):
+            validate(data)
+        with self.assertRaises(ValueError):
+            self.build()
+
+    def test_uncited_original_is_not_read_or_copied(self):
+        del self.refs[3]
+        (self.folder / f"{self.rows[2][5]}.pdf").unlink()
+        validate(self.build())
+        self.refs[1] = [Reference(2001, "b" * 64, 4, 1, "src_test", ("proc_test",))]
+        with self.assertRaises(ValueError):
+            self.build()
 
     def test_receipt_requires_title_and_timeline_evidence(self):
         for operation in [
@@ -126,14 +157,14 @@ class GazetteTest(unittest.TestCase):
                 db.commit()
 
         with patch.object(gazette, "_compare", side_effect=modify), self.assertRaises(ValueError):
-            gazette.export(self.root, self.output, self.cutoff, 1, 3)
+            gazette.export(self.root, self.output, self.cutoff)
         self.assertFalse(self.output.exists())
 
     def test_same_size_replacement_fails_before_publication(self):
         pdf = next(self.folder.glob("*.pdf"))
         pdf.write_bytes(pdf.read_bytes()[:-1] + b"X")
         with self.assertRaises(ValueError):
-            gazette.export(self.root, self.output, self.cutoff, 1, 3)
+            gazette.export(self.root, self.output, self.cutoff)
         self.assertFalse(self.output.exists())
 
 

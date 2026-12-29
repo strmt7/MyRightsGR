@@ -36,7 +36,7 @@ class ReleaseBundleTest(unittest.TestCase):
         for name, data in [
             ("base/assets/snapshot.MRG", b"truncated"),
             ("base/assets/readings/renamed.dat", b"MRGFEK1\nexample"),
-            ("base/res/raw/law_index", b"MRGFEK1\nexample"),
+            ("base/res/raw/law_index", b"MRGFEK2\nexample"),
             ("base/assets/VerifiedLaws.csv", b"example"),
             ("base/assets/LawsGR.sqlite3-wal", b"example"),
         ]:

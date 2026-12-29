@@ -79,6 +79,20 @@ FIREBASE = {
 }
 
 
+def workspace_files(root: Path = ROOT):
+    # Prune scratch trees before walking them. Android intermediates can
+    # contain thousands of files and private multi-GB test packs.
+    def fail(error):
+        raise error
+
+    for folder, directories, files in root.walk(on_error=fail):
+        directories[:] = [name for name in directories if name not in SKIP_DIRS]
+        for name in files:
+            path = folder / name
+            if path.is_file():
+                yield path
+
+
 def scan_leaks_and_zero_cost() -> list[str]:
     issues: list[str] = []
     tracking = subprocess.run(["git", "ls-files", "-z", "--", "google-services.json", "**/google-services.json"],
@@ -86,19 +100,20 @@ def scan_leaks_and_zero_cost() -> list[str]:
     if tracking.returncode or tracking.stdout:
         issues.append("[private_google_configuration] inspect the Git index")
     archive = subprocess.run(
-        ["git", "ls-files", "-z", "--", ":(icase)*.mrg", ":(icase)*VerifiedLaws.csv", ":(icase)*LawsGR.sqlite3*"],
+        ["git", "ls-files", "-z", "--", ":(icase)*.mrg", ":(icase)*VerifiedLaws.csv", ":(icase)*LawsGR.sqlite3*",
+         ":(icase)*.litertlm", ":(icase)*.gguf", ":(icase)*.safetensors", ":(icase)*.onnx",
+         "apps/android/playpacks/build/", ":(icase)*.apks"],
         cwd=ROOT, capture_output=True,
     )
     if archive.returncode or archive.stdout:
-        issues.append("[private_law_archive] inspect the Git index")
+        issues.append("[private_archive_or_model] inspect the Git index")
     # Keep workstation-specific terms private. Never echo matched text in CI logs.
     terms_file = ROOT / ".git" / "private-terms"
     terms = terms_file.read_text(encoding="utf-8").splitlines() if terms_file.is_file() else []
     private_patterns = [re.compile(r"\b" + re.escape(t.strip()) + r"\b", re.I) for t in terms if t.strip()]
-    for path in ROOT.rglob("*"):
-        if not path.is_file():
-            continue
-        if any(part in SKIP_DIRS for part in path.parts):
+    for path in workspace_files():
+        if path.suffix.lower() in {".litertlm", ".safetensors", ".gguf", ".onnx", ".mrg", ".apks"}:
+            issues.append("[private_input] keep private inputs outside source trees")
             continue
         if path.suffix.lower() in SKIP_EXTS:
             continue
@@ -116,7 +131,8 @@ def scan_leaks_and_zero_cost() -> list[str]:
         except UnicodeDecodeError:
             continue
 
-        if rel in {"apps/android/app/gradle.lockfile", "apps/android/app/reporting.lockfile"}:
+        if rel in {"apps/android/app/gradle.lockfile", "apps/android/app/reporting.lockfile",
+                   "apps/android/app/delivery.lockfile", "apps/android/conversation/gradle.lockfile"}:
             libraries = {line.partition("=")[0] for line in text.splitlines() if line.startswith("com.google.firebase:")}
             permitted = FIREBASE if rel.endswith("reporting.lockfile") else {
                 item for item in FIREBASE if ":firebase-encoders" in item
@@ -190,7 +206,15 @@ def check_license_policy() -> list[str]:
     if actual != expected:
         issues.append("[sdk_inventory] Review changed Android SDK terms and versions")
     notices = json.loads((POLICY_PATH.parent / "embedded-notices.json").read_bytes())
-    if not actual.issubset(notices) or not notices.keys() <= inventory.keys():
+    preview = json.loads((POLICY_PATH.parent / "evaluation-metadata.json").read_bytes())
+    delivery = {entry["artifact"] + ":" + entry["version"] for entry in policy["evaluation_only_play_sdks"]
+                if entry["license"] == "LicenseRef-Play-Core-SDK" and entry["distribution_review"] == "pending"}
+    if (delivery != {coord for coord in preview if coord.startswith("com.google.android.play:")}
+            or len(delivery) != len(policy["evaluation_only_play_sdks"])
+            or delivery & inventory.keys()):
+        issues.append("[sdk_inventory] Review changed evaluation-only Play components")
+    if (not (actual | delivery).issubset(notices) or not notices.keys() <= inventory.keys() | preview.keys()
+            or any(notices[key]["archive_sha256"] != preview[key]["archive_sha256"] for key in notices.keys() & preview.keys())):
         issues.append("[sdk_notices] Missing or stale publisher attribution")
     for record in notices.values():
         if set(record) != {"archive_sha256", "notice_sha256"} or not all(
@@ -211,9 +235,8 @@ def check_license_policy() -> list[str]:
             issues.append("[license] Unapproved runtime license")
 
     # Check Gradle dependency files do not contain copyleft or dynamic '+' versions
-    dep_files = list(ROOT.rglob("*.gradle.kts")) + list(ROOT.rglob("libs.versions.toml"))
-    for df in dep_files:
-        if any(part in SKIP_DIRS for part in df.parts):
+    for df in workspace_files():
+        if not df.name.endswith(".gradle.kts") and df.name != "libs.versions.toml":
             continue
         text = df.read_text(encoding="utf-8")
         rel = df.relative_to(ROOT).as_posix()

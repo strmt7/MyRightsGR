@@ -23,10 +23,12 @@ androidJUnit = "1.3.0"
 uiAutomator = "2.4.1"
 
 [libraries]
+play-asset-delivery = { module = "com.google.android.play:asset-delivery", version = "2.3.0" }
+play-feature-delivery = { module = "com.google.android.play:feature-delivery", version = "2.1.0" }
 # Shared Play Billing constraints for builds without the reporting BOM.
 transport-api = { module = "com.google.android.datatransport:transport-api", version = "5.0.0" }
-transport-backend = { module = "com.google.android.datatransport:transport-backend-cct", version = "5.0.0" }
-transport-runtime = { module = "com.google.android.datatransport:transport-runtime", version = "5.0.0" }
+transport-backend = { module = "com.google.android.datatransport:transport-backend-cct", version = "5.0.1" }
+transport-runtime = { module = "com.google.android.datatransport:transport-runtime", version = "5.0.1" }
 play-basement = { module = "com.google.android.gms:play-services-basement", version = "18.12.1" }
 play-tasks = { module = "com.google.android.gms:play-services-tasks", version = "18.4.1" }
 encoding-json = { module = "com.google.firebase:firebase-encoders-json", version = "19.0.0" }
@@ -34,6 +36,11 @@ encoding-proto = { module = "com.google.firebase:firebase-encoders-proto", versi
 encoding-core = { module = "com.google.firebase:firebase-encoders", version = "18.0.0" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+guava-android = { module = "com.google.guava:guava", version = "33.8.0-android" }
+gson = { module = "com.google.code.gson:gson", version = "2.15.0" }
+errorprone = { module = "com.google.errorprone:error_prone_annotations", version = "2.54.0" }
+jspecify = { module = "org.jspecify:jspecify", version = "1.0.1" }
+kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
 litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", version.ref = "liteRtLm" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidRunner" }
 androidx-test-junit = { module = "androidx.test.ext:junit", version.ref = "androidJUnit" }

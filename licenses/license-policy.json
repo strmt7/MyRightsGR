@@ -1,5 +1,5 @@
 {
-  "policy_version": "1.2.0",
+  "policy_version": "1.3.0",
   "owner_license": "Proprietary-All-Rights-Reserved",
   "allowlist_spdx": [
     "MIT",
@@ -104,5 +104,25 @@
   "permitted_fees": [
     "owner_paid_google_play_registration_once",
     "google_play_billing_purchase_commission"
+  ],
+  "evaluation_only_play_sdks": [
+    {
+      "artifact": "com.google.android.play:asset-delivery",
+      "version": "2.3.0",
+      "license": "LicenseRef-Play-Core-SDK",
+      "distribution_review": "pending"
+    },
+    {
+      "artifact": "com.google.android.play:core-common",
+      "version": "2.0.4",
+      "license": "LicenseRef-Play-Core-SDK",
+      "distribution_review": "pending"
+    },
+    {
+      "artifact": "com.google.android.play:feature-delivery",
+      "version": "2.1.0",
+      "license": "LicenseRef-Play-Core-SDK",
+      "distribution_review": "pending"
+    }
   ]
 }

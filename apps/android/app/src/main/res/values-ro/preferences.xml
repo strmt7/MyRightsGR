@@ -1,6 +1,7 @@
 <resources>
     <string name="menu_home">Ecranul principal</string>
     <string name="menu_guides">Ghiduri și dosare</string>
+    <string name="menu_downloads">Descărcări</string>
     <string name="menu_assistant">Asistent pe dispozitiv</string>
     <string name="menu_privacy">Confidențialitate și diagnosticare</string>
     <string name="menu_storage">Copii de rezervă și ștergere</string>

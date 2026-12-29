@@ -1,6 +1,10 @@
 # Small models on Android
 
-Decision record, 28 December 2026. The release build uses local guided conversation. It includes neither generative weights nor the debug LiteRT-LM engine. Keep access to the guides on Android 8 and later even when voice or inference is unavailable.
+Decision record, 29 December 2026. The release build uses local guided conversation. It includes neither generative weights nor the debug LiteRT-LM engine. Keep access to the guides on Android 8 and later even when voice or inference is unavailable.
+
+## On-demand installation
+
+[Play delivery](PLAY_DELIVERY.md) provides the conversation engine as an on-demand feature in a separate build. A compatible user can request a registered model in parts, import a local copy or stay with the guides. In the delivery preview the native implementation is loaded only after Play installs the feature. Both installation paths verify the same complete file and use the same local conversation runtime. The app can read a separate index of the Greek laws cited by the guides. Looking up a publication does not update model weights or establish the current law. Neither the delivery build nor an adapted model is approved for release.
 
 ## On-device conversation preview
 

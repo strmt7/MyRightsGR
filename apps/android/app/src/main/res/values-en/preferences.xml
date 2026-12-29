@@ -1,6 +1,7 @@
 <resources>
     <string name="menu_home">Home screen</string>
     <string name="menu_guides">Guides and cases</string>
+    <string name="menu_downloads">Downloads</string>
     <string name="menu_assistant">On-device assistant</string>
     <string name="menu_privacy">Privacy and diagnostics</string>
     <string name="menu_storage">Backups and deletion</string>

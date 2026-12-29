@@ -694,15 +694,15 @@
     "pom_sha256": "80982ced169f05958ae19f862f6e571ca6f384036cbbc068866cd943b9346778",
     "url": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-api/5.0.0/transport-api-5.0.0.pom"
   },
-  "com.google.android.datatransport:transport-backend-cct:5.0.0": {
+  "com.google.android.datatransport:transport-backend-cct:5.0.1": {
     "declared": "Apache-2.0",
-    "pom_sha256": "4424a67757c6d95c939143ce2046c80be2557792dc1194d78ae7cd1868261189",
-    "url": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-backend-cct/5.0.0/transport-backend-cct-5.0.0.pom"
+    "pom_sha256": "19fe0b9586337cade376bfe123b3cbeb76131fc1e5419c38e1c1c1594acc3dad",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-backend-cct/5.0.1/transport-backend-cct-5.0.1.pom"
   },
-  "com.google.android.datatransport:transport-runtime:5.0.0": {
+  "com.google.android.datatransport:transport-runtime:5.0.1": {
     "declared": "Apache-2.0",
-    "pom_sha256": "2afb0efcc093ff8d5076b034ffb5b0bd945a83471d66e67ad5ab9d68830d47f8",
-    "url": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-runtime/5.0.0/transport-runtime-5.0.0.pom"
+    "pom_sha256": "3bd1034c9568c92433bd6b56c7aeeb59a2766003c13d852f67a9d387a95fea14",
+    "url": "https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-runtime/5.0.1/transport-runtime-5.0.1.pom"
   },
   "com.google.android.gms:play-services-base:18.5.0": {
     "declared": "LicenseRef-Android-SDK-License-Agreement",

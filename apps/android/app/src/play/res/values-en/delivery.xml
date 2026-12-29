@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="delivery_intro">Your guides are already on this device. Choose any extras you’d like to add.</string>
+    <string name="delivery_engine">On-device chat</string>
+    <string name="delivery_explain_engine">Chat needs this add-on and a compatible model. The assistant writes its replies on your device.</string>
+    <string name="delivery_import">To use a model you already have, choose a compatible file in the assistant settings.</string>
+    <string name="delivery_laws">Index of laws</string>
+    <string name="delivery_explain_laws">Find the Gazette issue for a law cited in the guides. You can search offline. You’ll need an internet connection to open the original.</string>
+    <string name="delivery_models">Chat models</string>
+    <string name="delivery_replace">The new model will replace the previous one once all files have been verified.</string>
+    <string name="delivery_need">Installation needs %1$s of free space.</string>
+    <string name="delivery_download">Download</string>
+    <string name="delivery_install">Install</string>
+    <string name="delivery_installed">Installed</string>
+    <string name="delivery_remove">Remove</string>
+    <string name="delivery_cancel">Cancel</string>
+    <string name="delivery_continue">Continue</string>
+    <string name="delivery_retry">Try again</string>
+    <string name="delivery_play">Download from Google Play</string>
+    <string name="delivery_privacy">For this download, Google Play receives device information and the app version. Your chats and cases stay on the device. Your carrier may charge for mobile data.</string>
+    <string name="delivery_pending">Queued</string>
+    <string name="delivery_progress">Downloading</string>
+    <string name="delivery_transfer">Installing</string>
+    <string name="delivery_verifying">Verifying files</string>
+    <string name="delivery_wifi">The download will resume on Wi-Fi. You can choose mobile data in Google Play.</string>
+    <string name="delivery_confirm">Confirm the download in Google Play to continue.</string>
+    <string name="delivery_stopping">Cancellation requested</string>
+    <string name="delivery_cancelled">Download cancelled.</string>
+    <string name="delivery_space">There isn’t enough room. Free up some space on your device and try again.</string>
+    <string name="delivery_network">Connection lost. Check your network and try again.</string>
+    <string name="delivery_unavailable">This download is unavailable. Check that you installed the app from Google Play and look for updates.</string>
+    <string name="delivery_failure">The download didn’t finish. Try again shortly.</string>
+    <string name="delivery_invalid">The files couldn’t be verified. Download them again.</string>
+    <string name="delivery_removing">Removing files</string>
+    <string name="delivery_cleanup">Some downloaded files are still on your device. Try removing them again.</string>
+    <string name="delivery_stop_failed">Cancellation hasn’t been confirmed. Check the download status.</string>
+    <string name="delivery_remove_files">Delete downloaded files</string>
+    <string name="delivery_remove_laws">Without the index you won’t be able to look up Gazette issues by law number. You can download it again.</string>
+    <string name="delivery_remove_model">Only the downloaded parts will be deleted. Your installed model will stay on this device.</string>
+    <string name="delivery_manage">Assistant settings</string>
+    <string name="delivery_unsupported">This device can’t run the available chat models. You can still search and use the guides.</string>
+</resources>

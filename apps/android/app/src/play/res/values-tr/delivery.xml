@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="delivery_intro">Rehberler zaten cihazınızda. İhtiyacınız olan diğer özellikleri buradan ekleyebilirsiniz.</string>
+    <string name="delivery_engine">Cihazda sohbet</string>
+    <string name="delivery_explain_engine">Asistanla sohbet etmek için bu eklenti ve uyumlu bir model gerekir. Asistan yanıtları cihazınızda hazırlar.</string>
+    <string name="delivery_import">Asistan ayarlarından cihazınızda kayıtlı uyumlu bir model dosyası seçebilirsiniz.</string>
+    <string name="delivery_laws">Kanun dizini</string>
+    <string name="delivery_explain_laws">Rehberlerde adı geçen bir kanunun Yunanistan Resmî Gazetesi’nin hangi sayısında yayımlandığını bulun. Çevrimdışı arama yapabilirsiniz. Belgeyi açmak için internet bağlantısı gerekir.</string>
+    <string name="delivery_models">Sohbet modelleri</string>
+    <string name="delivery_replace">Tüm dosyalar doğrulandıktan sonra yeni model eskisinin yerini alır.</string>
+    <string name="delivery_need">Kurulum için %1$s boş alan gerekir.</string>
+    <string name="delivery_download">İndir</string>
+    <string name="delivery_install">Yükle</string>
+    <string name="delivery_installed">Yüklendi</string>
+    <string name="delivery_remove">Kaldır</string>
+    <string name="delivery_cancel">İptal</string>
+    <string name="delivery_continue">Devam</string>
+    <string name="delivery_retry">Tekrar dene</string>
+    <string name="delivery_play">Google Play’den indir</string>
+    <string name="delivery_privacy">Google Play indirme için cihazınızla ilgili teknik bilgileri ve uygulama sürümünü alır. Sohbetleriniz ve dosyalarınız cihazda kalır. Operatörünüz mobil veri ücreti alabilir.</string>
+    <string name="delivery_pending">Sırada</string>
+    <string name="delivery_progress">İndiriliyor</string>
+    <string name="delivery_transfer">Yükleniyor</string>
+    <string name="delivery_verifying">Dosyalar doğrulanıyor</string>
+    <string name="delivery_wifi">Wi-Fi’ye bağlandığınızda indirme devam eder. Google Play’de mobil veriyi de seçebilirsiniz.</string>
+    <string name="delivery_confirm">Devam etmek için indirmeyi Google Play’de onaylayın.</string>
+    <string name="delivery_stopping">İptal istendi</string>
+    <string name="delivery_cancelled">İndirme iptal edildi.</string>
+    <string name="delivery_space">Yeterli alan yok. Cihazınızda yer açıp tekrar deneyin.</string>
+    <string name="delivery_network">Bağlantı kesildi. Ağınızı kontrol edip tekrar deneyin.</string>
+    <string name="delivery_unavailable">İndirme kullanılamıyor. Uygulamayı Google Play’den yüklediğinizden emin olun ve güncellemeleri kontrol edin.</string>
+    <string name="delivery_failure">İndirme tamamlanamadı. Biraz sonra tekrar deneyin.</string>
+    <string name="delivery_invalid">Dosyalar doğrulanamadı. Yeniden indirin.</string>
+    <string name="delivery_removing">Dosyalar siliniyor</string>
+    <string name="delivery_cleanup">İndirilen bazı dosyalar hâlâ cihazınızda. Tekrar silmeyi deneyin.</string>
+    <string name="delivery_stop_failed">İptal işlemi onaylanmadı. İndirme durumunu kontrol edin.</string>
+    <string name="delivery_remove_files">İndirilen dosyaları sil</string>
+    <string name="delivery_remove_laws">Dizin olmadan Resmî Gazete’de kanun numarasıyla arama yapamazsınız. Dizini tekrar indirebilirsiniz.</string>
+    <string name="delivery_remove_model">Yalnızca indirilen parçalar silinir. Yüklediğiniz model cihazınızda kalır.</string>
+    <string name="delivery_manage">Asistan ayarları</string>
+    <string name="delivery_unsupported">Cihazınız mevcut sohbet modellerini desteklemiyor. Arama yapabilir ve rehberleri kullanabilirsiniz.</string>
+</resources>

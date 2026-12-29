@@ -33,7 +33,7 @@ private object Publications {
 
 @Composable
 internal fun rememberGazette(): GazetteState {
-    if (!BuildConfig.PRIVATE_GAZETTE) return GazetteState.Disabled
+    if (!BuildConfig.PRIVATE_GAZETTE) return rememberPlayGazette()
     val assets = LocalContext.current.applicationContext.assets
     return produceState<GazetteState>(GazetteState.Loading, assets) {
         value = withContext(Dispatchers.IO) {
@@ -62,10 +62,9 @@ internal fun GazetteStatus(state: GazetteState, greek: Boolean) {
 
 @Composable
 internal fun GazetteScope(index: Gazette, greek: Boolean) {
-    val first = index.firstCitation
-    val last = index.lastCitation
-    Text(if (greek) "Από τον ν. $first έως τον ν. $last. Δημοσιεύσεις έως και τις ${index.cutoff.short()}."
-        else tr("Laws {0} to {1}, published on or before {2}.", first, last, index.cutoff.short()),
+    val date = index.cutoff.short()
+    Text(if (greek) "Νόμοι που αναφέρονται στους οδηγούς και δημοσιεύτηκαν έως τις $date."
+        else tr("Laws cited in the guides and published by {0}.", date),
         style = fonts.bodySmall, color = colors.onSurfaceVariant)
 }
 

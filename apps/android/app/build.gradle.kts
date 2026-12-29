@@ -1,8 +1,6 @@
 import groovy.json.JsonSlurper
-import java.nio.ByteBuffer
 import java.nio.file.Files
 import java.security.MessageDigest
-import java.time.LocalDate
 import java.util.HexFormat
 import java.util.zip.ZipFile
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
@@ -16,7 +14,14 @@ plugins {
 // A clean checkout is an offline preview. Never infer permission to connect
 // or upload mappings from the mere presence of a developer configuration.
 val gazetteIndex = providers.gradleProperty("myrightsGazette")
+val delivery = providers.gradleProperty("myrightsPlayDelivery").orNull
+val playPreview = delivery != null
+val playData = delivery?.takeUnless { it == "true" }?.let {
+    rootProject.file("apps/android/playpacks/build/inputs/$it")
+}
+require(!playPreview || !gazetteIndex.isPresent) { "Select exactly one delivery path for the Gazette" }
 val reporting = providers.gradleProperty("myrightsFirebase").orNull == "true"
+require(!playPreview || !reporting) { "Play evaluation runs without reporting" }
 val publishMapping = providers.gradleProperty("myrightsUploadMapping").orNull == "true"
 require(!publishMapping || reporting) { "Mapping upload requires a configured Firebase build" }
 if (reporting) {
@@ -30,12 +35,20 @@ if (reporting) {
 
 android {
     namespace = "gr.myrights.app"
+    if (playPreview) {
+        dynamicFeatures += setOf(":apps:android:conversation")
+        assetPacks += rootProject.findProject(":apps:android:playpacks")?.childProjects?.values
+            ?.map { it.path }.orEmpty()
+    }
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
+        // Bundletool requires identical ABI sets in every native module. LiteRT
+        // omits 32-bit x86. Keep ARMv7 guides and both 64-bit architectures.
+        if (playPreview) ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         applicationId = "gr.myrights.app"
         manifestPlaceholders["launcherTitle"] = "@string/app_name"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -96,6 +109,26 @@ android {
     }
 
     sourceSets {
+        if (playPreview) {
+            getByName("test").kotlin.directories.add("src/playTest/java")
+            getByName("androidTest").kotlin.directories.add("src/playAndroidTest/java")
+        }
+        for (type in listOf("debug", "assistant")) {
+            getByName(type).apply {
+                if (playPreview) {
+                    kotlin.directories.add("src/play/java")
+                    res.directories.add("src/play/res")
+                    assets.directories.add("src/play/assets")
+                    playData?.let { assets.directories.add(it.resolve("index").path) }
+                } else {
+                    assets.directories.add("src/bundledEngine/assets")
+                    kotlin.directories.addAll(listOf(
+                        "src/device/java", "src/bundledEngine/java", "../conversation/src/main/java"
+                    ))
+                }
+            }
+        }
+        getByName("release").kotlin.directories.add("src/device/java")
         getByName("debug").kotlin.directories.addAll(listOf("src/localAi/java", "src/offline/java"))
         getByName("release").apply {
             kotlin.directories.add(if (reporting) "src/reporting/java" else "src/offline/java")
@@ -134,8 +167,17 @@ android {
 
 dependencies {
     // The local evaluation APK shares its engine with instrumented tests.
-    debugImplementation(libs.litertlm.android)
-    add("assistantImplementation", libs.litertlm.android)
+    for (variant in listOf("debugImplementation", "assistantImplementation")) {
+        if (playPreview) {
+            // The standalone ListenableFuture JAR and Android Guava contain
+            // the same class. Resolve it once in the base shared by both splits.
+            add(variant, libs.guava.android)
+            add(variant, libs.play.feature.delivery)
+            add(variant, libs.play.asset.delivery)
+        } else {
+            add(variant, libs.litertlm.android)
+        }
+    }
     constraints {
         // Play Billing also needs transport and encoding. Keep the reviewed shared versions
         // when the optional reporting BOM is absent, without pulling in its runtime.
@@ -148,9 +190,11 @@ dependencies {
         implementation(libs.encoding.proto)
         implementation(libs.encoding.core)
         for (variant in listOf("debugImplementation", "assistantImplementation")) {
-            add(variant, "com.google.guava:guava:33.8.0-android") {
-                because("Use Android Guava for the optional LiteRT runtime")
-            }
+            add(variant, libs.guava.android)
+            add(variant, libs.gson)
+            add(variant, libs.errorprone)
+            add(variant, libs.jspecify)
+            add(variant, libs.kotlin.reflect)
         }
     }
     implementation(project(":packages:domain"))
@@ -186,6 +230,9 @@ dependencies {
         releaseImplementation(libs.firebase.crashlytics)
     }
 
+    // The isolated classifier benchmark references the engine API directly.
+    // The test APK must never supply engine code to a Play split installation.
+    if (playPreview) androidTestCompileOnly(libs.litertlm.android)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.junit)
@@ -194,8 +241,12 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 }
 
-// Lock the runtime graph used to produce the distributable app, including transitive modules.
-configurations.matching { it.name == "releaseRuntimeClasspath" }.configureEach {
+// Record the actual transitive graph of each package, including the code split.
+if (playPreview) dependencyLocking.lockFile.set(layout.projectDirectory.file("delivery.lockfile"))
+configurations.matching {
+    (!playPreview && it.name == "releaseRuntimeClasspath") ||
+        (!reporting && it.name == "assistantRuntimeClasspath")
+}.configureEach {
     resolutionStrategy.activateDependencyLocking()
 }
 
@@ -219,13 +270,24 @@ abstract class CollectEmbeddedNotices : DefaultTask() {
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
     abstract val graph: RegularFileProperty
 
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val evaluation: RegularFileProperty
+
+    @get:Input abstract val runtime: Property<String>
+
     @get:OutputDirectory
     abstract val destination: DirectoryProperty
 
     @TaskAction
     fun collect() {
-        val coordinates = graph.get().asFile.readLines().filter { it.endsWith("=releaseRuntimeClasspath") }
+        val coordinates = graph.get().asFile.readLines()
+            .filter { runtime.get() in it.substringAfter('=', "").split(',') }
             .map { it.substringBefore('=') }.toSet()
+        val evaluationPins = (JsonSlurper().parse(evaluation.get().asFile) as Map<*, *>)
+            .filterKeys { it in coordinates }.entries.associate { (key, value) ->
+                key.toString().substringAfter(':').replace(':', '-') to (value as Map<*, *>)["archive_sha256"]
+            }.toMutableMap()
+        check((runtime.get() == "releaseRuntimeClasspath") == evaluationPins.isEmpty())
         val expected = (JsonSlurper().parse(inventory.get().asFile) as Map<*, *>)
             .filterKeys { it in coordinates }
         val remaining = expected.entries.associateBy {
@@ -240,14 +302,36 @@ abstract class CollectEmbeddedNotices : DefaultTask() {
         fun hash(bytes: ByteArray) = HexFormat.of().formatHex(digest.digest(bytes))
         for (archive in archives.files) {
             ZipFile(archive).use { zip ->
+                val coordinatePin = evaluationPins.remove(archive.nameWithoutExtension)
+                val fingerprint by lazy {
+                    digest.reset()
+                    val buffer = ByteArray(128 * 1024)
+                    archive.inputStream().use { input ->
+                        while (true) {
+                            val count = input.read(buffer)
+                            if (count < 0) break
+                            digest.update(buffer, 0, count)
+                        }
+                    }
+                    HexFormat.of().formatHex(digest.digest())
+                }
+                if (coordinatePin != null) check(fingerprint == coordinatePin) {
+                    "Changed evaluation dependency: ${archive.name}"
+                }
                 val entry = zip.getEntry("third_party_licenses.txt")
+                    ?: zip.getEntry("THIRD_PARTY_NOTICE.txt")
                     ?: zip.getEntry("META-INF/androidx/datastore/datastore-preferences-external-protobuf/LICENSE.txt")
+                    ?: (if (coordinatePin != null) zip.getEntry("META-INF/LICENSE") else null)
                     ?: return@use
                 if (entry.size == 0L) return@use
-                val record = checkNotNull(remaining.remove(hash(archive.readBytes()))) {
+                val record = checkNotNull(remaining.remove(fingerprint)) {
                     "Review publisher notices for ${archive.name}"
                 }
-                val bytes = zip.getInputStream(entry).use { it.readBytes() }
+                val text = zip.getInputStream(entry).use { it.readBytes() }
+                val bytes = if (entry.name == "THIRD_PARTY_NOTICE.txt") {
+                    zip.getInputStream(checkNotNull(zip.getEntry("LICENSE"))).use { it.readBytes() } +
+                        "\n\n".toByteArray() + text
+                } else text
                 val id = hash(bytes)
                 check(id == (record.value as Map<*, *>)["notice_sha256"])
                 val name = "$id.txt"
@@ -255,7 +339,9 @@ abstract class CollectEmbeddedNotices : DefaultTask() {
                 lines += "${record.key}\t$name\n"
             }
         }
-        check(remaining.isEmpty()) { "Missing reviewed release archives" }
+        check(remaining.isEmpty() && evaluationPins.isEmpty()) {
+            "Missing artifacts from the locked dependency graph"
+        }
         output.resolve("index.tsv").writeText(lines.sorted().joinToString(""))
         output.listFiles()?.filter { it.name != "index.tsv" && it.name !in written }?.forEach {
             check(it.isFile && it.delete())
@@ -263,21 +349,58 @@ abstract class CollectEmbeddedNotices : DefaultTask() {
     }
 }
 
-val collectEmbeddedNotices = tasks.register<CollectEmbeddedNotices>("collectEmbeddedNotices") {
-    graph.set(layout.projectDirectory.file(if (reporting) "reporting.lockfile" else "gradle.lockfile"))
+// A dynamic feature depends on the base. Its runtime graph therefore
+// includes both modules, without adding the engine to the base runtime.
+val playNoticeInputs = if (playPreview) {
+    val inputs = configurations.dependencyScope("playNoticeScope")
+    dependencies.add(inputs.name, dependencies.project(mapOf(
+        "path" to ":apps:android:conversation", "configuration" to "evaluationNoticeInputs"
+    )))
+    configurations.resolvable("playNoticeArchives") { extendsFrom(inputs.get()) }
+} else null
+
+fun noticeTask(name: String, preview: Boolean) = tasks.register<CollectEmbeddedNotices>(name) {
+    val configuration = if (preview) "assistantRuntimeClasspath" else "releaseRuntimeClasspath"
+    val lock = when {
+        preview && playPreview -> "../conversation/gradle.lockfile"
+        !preview && reporting -> "reporting.lockfile"
+        else -> "gradle.lockfile"
+    }
+    runtime.set(configuration)
+    graph.set(layout.projectDirectory.file(lock))
     inventory.set(rootProject.layout.projectDirectory.file("licenses/embedded-notices.json"))
-    destination.set(layout.buildDirectory.dir("generated/thirdPartyAssets"))
-    archives.from(configurations.named("releaseRuntimeClasspath").map { runtime ->
-        runtime.incoming.artifactView { componentFilter { it is ModuleComponentIdentifier } }.files
-    })
+    evaluation.set(rootProject.layout.projectDirectory.file("licenses/evaluation-metadata.json"))
+    destination.set(layout.buildDirectory.dir("generated/$name"))
+    if (preview && playNoticeInputs != null) {
+        archives.from(playNoticeInputs)
+    } else {
+        archives.from(configurations.named(configuration).map { resolved ->
+            resolved.incoming.artifactView { componentFilter { it is ModuleComponentIdentifier } }.files
+        })
+    }
 }
+
+val collectEmbeddedNotices = noticeTask("collectEmbeddedNotices", preview = false)
+val collectEvaluationNotices = noticeTask("collectEvaluationNotices", preview = true)
 
 // Optional, private evaluation asset. Never expose a directory of research
 // files as an asset source and never attach this task to a release variant.
 @org.gradle.work.DisableCachingByDefault(because = "Private publication index")
+// The archive can grow independently. Apply the same citation policy to
+// either preview, even if a pack was staged before the catalog changed.
 abstract class PrepareGazetteIndex : DefaultTask() {
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
     abstract val index: RegularFileProperty
+
+    @get:InputFile @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val verifier: RegularFileProperty
+
+    @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val catalog: ConfigurableFileCollection
+
+    @get:Input abstract val python: Property<String>
+    @get:Input abstract val onDemand: Property<Boolean>
+    @get:Inject abstract val runner: ExecOperations
 
     @get:OutputDirectory
     abstract val destination: DirectoryProperty
@@ -285,29 +408,18 @@ abstract class PrepareGazetteIndex : DefaultTask() {
     @TaskAction
     fun prepare() {
         val file = index.get().asFile
-        require(file.extension == "mrg" && file.length() in 94L..1_000_074L) { "Invalid Gazette index" }
-        val bytes = file.inputStream().use { it.readNBytes(1_000_075) }
-        val buffer = ByteBuffer.wrap(bytes)
-        require(bytes.size in 94..1_000_074 && ByteArray(8).also { buffer.get(it) }
-            .contentEquals("MRGFEK1\n".toByteArray())) { "Unknown Gazette format" }
-        val cutoff = buffer.int
-        val first = buffer.int
-        val count = buffer.int
-        require(first in 1..99_999 && count in 1..(100_000 - first) && bytes.size == 84 + 10 * count)
-        val digest = MessageDigest.getInstance("SHA-256")
-        digest.update(bytes, 0, bytes.size - 32)
-        require(MessageDigest.isEqual(digest.digest(), bytes.copyOfRange(bytes.size - 32, bytes.size))) {
-            "Changed Gazette index"
+        require(file.length() in 94L..917_570L && !Files.isSymbolicLink(file.toPath()))
+        val bytes = file.inputStream().use { it.readNBytes(917_571) }
+        runner.exec {
+            commandLine(python.get(), verifier.get().asFile.absolutePath, "--verify-stdin")
+            standardInput = bytes.inputStream()
         }
-        fun day(value: Int) = LocalDate.of(value / 10_000, value / 100 % 100, value % 100)
-            .also { require(it.year in 1975..2099) }
-        val end = day(cutoff)
-        repeat(count) {
-            require(day(buffer.int) <= end)
-            val issue = buffer.short.toInt() and 0xffff
-            val page = buffer.short.toInt() and 0xffff
-            val pages = buffer.short.toInt() and 0xffff
-            require(issue > 0 && page in 1..pages)
+        if (onDemand.get()) {
+            // Mark successful validation without copying any data into base.
+            val report = destination.file("verified.sha256").get().asFile
+            report.parentFile.mkdirs()
+            report.writeText(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)))
+            return
         }
         val directory = destination.get().asFile
         check(!Files.isSymbolicLink(directory.toPath()))
@@ -319,18 +431,42 @@ abstract class PrepareGazetteIndex : DefaultTask() {
     }
 }
 
-val prepareGazette = if (gazetteIndex.isPresent) tasks.register<PrepareGazetteIndex>("prepareGazetteIndex") {
-    val source = rootProject.file(gazetteIndex.get()).canonicalFile
-    require(!source.toPath().startsWith(rootProject.projectDir.canonicalFile.toPath())) {
+val playGazette = rootProject.findProject(":apps:android:playpacks:mr_laws_1")?.projectDir
+    ?.resolve("src/main/assets/mr_laws_1.bin")
+val privateGazette = gazetteIndex.orNull?.let {
+    val source = rootProject.file(it).canonicalFile
+    require(source.extension == "mrg" && !source.toPath().startsWith(rootProject.projectDir.canonicalFile.toPath())) {
         "Keep the private Gazette index outside the repository"
     }
-    index.set(source)
-    destination.set(layout.buildDirectory.dir("generated/privateGazette"))
-} else null
+    source
+}
+val prepareGazette = (privateGazette ?: playGazette)?.let { source ->
+    tasks.register<PrepareGazetteIndex>("prepareGazetteIndex") {
+        index.set(source)
+        verifier.set(rootProject.file("tools/ingest/gazette_scope.py"))
+        catalog.from(rootProject.file("data/sources/sources.json"), rootProject.file("data/procedures/procedures.json"))
+        python.set(providers.gradleProperty("myrightsPython").orElse("python"))
+        onDemand.set(playPreview)
+        destination.set(layout.buildDirectory.dir(if (playPreview) "reports/gazette" else "generated/privateGazette"))
+    }
+}
+if (playGazette != null && prepareGazette != null) {
+    tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(prepareGazette) }
+}
+
+// These externally staged data and model weights are private evaluation inputs.
+// They may only enter test-signed bundles. A production profile needs its own
+// approved inventory, rights review and store tests.
+if (playPreview) {
+    tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+        doFirst { error("Private Play inputs are restricted to debug and assistant bundles") }
+    }
+}
 
 androidComponents.onVariants { variant ->
-    if (prepareGazette != null && variant.buildType in setOf("assistant", "debug")) {
+    if (!playPreview && prepareGazette != null && variant.buildType in setOf("assistant", "debug")) {
         variant.sources.assets?.addGeneratedSourceDirectory(prepareGazette, PrepareGazetteIndex::destination)
     }
-    variant.sources.assets?.addGeneratedSourceDirectory(collectEmbeddedNotices, CollectEmbeddedNotices::destination)
+    val notices = if (variant.buildType == "release") collectEmbeddedNotices else collectEvaluationNotices
+    variant.sources.assets?.addGeneratedSourceDirectory(notices, CollectEmbeddedNotices::destination)
 }

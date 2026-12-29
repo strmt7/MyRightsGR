@@ -9,11 +9,10 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.catalog_build.review_policy import review_gaps
 
+ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "apps/android/app/src/main/assets"
 ANDROID = "{http://schemas.android.com/apk/res/android}"
 

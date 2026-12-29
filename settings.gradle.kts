@@ -1,3 +1,7 @@
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+import java.util.HexFormat
+
 pluginManagement {
     repositories {
         google()
@@ -51,4 +55,47 @@ fun org.gradle.api.artifacts.Configuration.updateBuildTools() {
 gradle.beforeProject {
     buildscript.configurations.named("classpath") { updateBuildTools() }
     configurations.matching { it.name == "androidLintTool" }.configureEach { updateBuildTools() }
+}
+
+// Play preview modules have no role in a clean, offline checkout. The property is
+// either "true" (engine only) or a content address from tools/play/stage_delivery.py.
+providers.gradleProperty("myrightsPlayDelivery").orNull?.let { digest ->
+    require(digest == "true" || digest.matches(Regex("[a-f0-9]{64}"))) { "Invalid Play delivery selection" }
+    include(":apps:android:conversation")
+    if (digest != "true") {
+        val root = file("apps/android/playpacks/build/inputs/$digest")
+        val manifest = root.resolve("index/delivery.json")
+        fun checked(path: File) = path.canonicalFile == path.absoluteFile
+        require(checked(root) && checked(manifest) && manifest.length() in 1..8192)
+        require(manifest.parentFile.listFiles()?.toList() == listOf(manifest))
+        val data = manifest.readBytes()
+        require(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data)) == digest)
+        val index = JsonSlurper().parse(data) as Map<*, *>
+        require(index["version"] == 1)
+        val names = mutableSetOf<String>()
+        val counts = mapOf("laws" to 1, "e2b" to 2, "e4b" to 3)
+        for (row in index["content"] as List<*>) {
+            row as Map<*, *>
+            val id = row["id"] as String
+            val parts = row["parts"] as List<*>
+            require(counts[id] == parts.size)
+            for ((i, part) in parts.withIndex()) {
+                part as Map<*, *>
+                val name = "mr_${id}_${i + 1}"
+                require(part["pack"] == name && names.add(name))
+                val projectRoot = root.resolve(name)
+                val file = projectRoot.resolve("src/main/assets/$name.bin")
+                require(checked(file) && file.isFile && file.parentFile.listFiles()?.toList() == listOf(file))
+                require(file.length() in 1..1_250_000_000L && file.length() == (part["bytes"] as Number).toLong())
+                val path = ":apps:android:playpacks:$name"
+                include(path)
+                project(path).apply {
+                    projectDir = projectRoot
+                    // Never execute a build script from the staged data.
+                    buildFileName = "../../../../pack.gradle.kts"
+                }
+            }
+        }
+        require(names.isNotEmpty())
+    }
 }

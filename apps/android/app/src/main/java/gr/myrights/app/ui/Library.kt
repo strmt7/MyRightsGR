@@ -281,6 +281,7 @@ internal enum class SettingsSection(val title: Int, val icon: ImageVector) {
     Appearance(R.string.appearance, Icons.Outlined.Palette),
     Home(R.string.menu_home, Icons.Outlined.Widgets),
     Guides(R.string.menu_guides, Icons.AutoMirrored.Outlined.MenuBook),
+    Downloads(R.string.menu_downloads, Icons.Outlined.Download),
     Assistant(R.string.menu_assistant, Icons.Outlined.AutoAwesome),
     Privacy(R.string.menu_privacy, Icons.Outlined.Lock),
     Support(R.string.menu_support, Icons.AutoMirrored.Outlined.HelpOutline),
@@ -329,7 +330,13 @@ internal fun SettingsTab(
     val hasAssistant = runtime != null && (runtime.currentInventory().hasFiles ||
         remember(runtime, app) { runtime.supported(app).isNotEmpty() })
     var section by rememberSaveable { mutableStateOf<SettingsSection?>(null) }
-    val sections = SettingsSection.entries.filter { it != SettingsSection.Assistant || hasAssistant }
+    val sections = SettingsSection.entries.filter {
+        when (it) {
+            SettingsSection.Assistant -> hasAssistant
+            SettingsSection.Downloads -> deliveryEnabled
+            else -> true
+        }
+    }
     var tiles by rememberSaveable { mutableStateOf(false) }
     var report by rememberSaveable { mutableStateOf(false) }
     var privacy by rememberSaveable { mutableStateOf(false) }
@@ -394,6 +401,7 @@ internal fun SettingsTab(
                 when (page) {
                     SettingsSection.Appearance, SettingsSection.Home, SettingsSection.Guides ->
                         Personalization(isGreek, page) { tiles = true }
+                    SettingsSection.Downloads -> DownloadSettings { section = SettingsSection.Assistant }
                     SettingsSection.Assistant -> runtime?.let { AssistantSettings(it, isGreek) }
                     SettingsSection.Support -> Panel {
                         FilledTonalButton({ report = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.report_problem)) }

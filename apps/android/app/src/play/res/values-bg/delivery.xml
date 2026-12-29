@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="delivery_intro">Указанията вече са на устройството ви. Тук можете да добавите каквото още ви е нужно.</string>
+    <string name="delivery_engine">Чат на устройството</string>
+    <string name="delivery_explain_engine">За да разговаряте с асистента, ви трябват тази добавка и съвместим модел. Асистентът подготвя отговорите на устройството ви.</string>
+    <string name="delivery_import">В настройките на асистента можете да изберете съвместим модел от файловете си.</string>
+    <string name="delivery_laws">Указател на законите</string>
+    <string name="delivery_explain_laws">Открийте в кой брой на гръцкия държавен вестник е публикуван закон, посочен в ръководствата. Можете да търсите офлайн. За да отворите броя, ви трябва интернет.</string>
+    <string name="delivery_models">Модели за чат</string>
+    <string name="delivery_replace">Новият модел ще замени предишния след проверка на всички файлове.</string>
+    <string name="delivery_need">За инсталирането са нужни %1$s свободно място.</string>
+    <string name="delivery_download">Изтегляне</string>
+    <string name="delivery_install">Инсталиране</string>
+    <string name="delivery_installed">Инсталирано</string>
+    <string name="delivery_remove">Премахване</string>
+    <string name="delivery_cancel">Отказ</string>
+    <string name="delivery_continue">Продължаване</string>
+    <string name="delivery_retry">Нов опит</string>
+    <string name="delivery_play">Изтегляне от Google Play</string>
+    <string name="delivery_privacy">За изтеглянето Google Play получава технически данни за устройството и версията на приложението. Разговорите и случаите ви остават на устройството. Операторът ви може да таксува мобилния трафик.</string>
+    <string name="delivery_pending">В изчакване</string>
+    <string name="delivery_progress">Изтегляне…</string>
+    <string name="delivery_transfer">Инсталиране…</string>
+    <string name="delivery_verifying">Проверка на файловете</string>
+    <string name="delivery_wifi">Изтеглянето ще продължи, когато се свържете с Wi-Fi. В Google Play можете да изберете мобилни данни.</string>
+    <string name="delivery_confirm">Потвърдете изтеглянето в Google Play, за да продължите.</string>
+    <string name="delivery_stopping">Поискано е прекратяване</string>
+    <string name="delivery_cancelled">Изтеглянето е отменено.</string>
+    <string name="delivery_space">Няма достатъчно място. Освободете място на устройството и опитайте отново.</string>
+    <string name="delivery_network">Връзката прекъсна. Проверете мрежата си и опитайте отново.</string>
+    <string name="delivery_unavailable">Изтеглянето не е достъпно. Проверете дали сте инсталирали приложението от Google Play и дали има актуализации.</string>
+    <string name="delivery_failure">Изтеглянето не завърши. Опитайте отново след малко.</string>
+    <string name="delivery_invalid">Проверката на файловете не бе успешна. Изтеглете ги отново.</string>
+    <string name="delivery_removing">Изтриване на файловете</string>
+    <string name="delivery_cleanup">Някои от изтеглените файлове останаха на устройството. Опитайте да ги изтриете отново.</string>
+    <string name="delivery_stop_failed">Отмяната не е потвърдена. Проверете докъде е стигнало изтеглянето.</string>
+    <string name="delivery_remove_files">Изтриване на изтеглените файлове</string>
+    <string name="delivery_remove_laws">Без указателя няма да можете да търсите по номер на закон в Държавен вестник. Можете да го изтеглите отново.</string>
+    <string name="delivery_remove_model">Ще се изтрият само изтеглените части. Инсталираният модел ще остане на устройството.</string>
+    <string name="delivery_manage">Настройки на асистента</string>
+    <string name="delivery_unsupported">Устройството ви не поддържа наличните модели за чат. Можете да търсите и да ползвате указанията.</string>
+</resources>

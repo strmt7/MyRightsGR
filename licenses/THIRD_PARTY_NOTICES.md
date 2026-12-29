@@ -38,13 +38,17 @@ Test APKs must remain separate from the distributable app. The release lock and 
 
 ## Optional on-device AI
 
-LiteRT-LM 0.21.0 runs in the isolated Android assistant preview and debug builds. The [runtime](https://github.com/google-ai-edge/LiteRT-LM/tree/v0.21.0) is licensed under Apache 2.0. Review its native dependencies and notices separately before distribution. No model weights ship with the application. The [model registry](../data/model_registry.json) records the artifact evaluated locally. A model licence does not approve the software, weights, output quality or redistribution of a future pack.
+LiteRT-LM 0.21.0 runs in the isolated Android assistant preview and debug builds. The [runtime](https://github.com/google-ai-edge/LiteRT-LM/tree/v0.21.0) is licensed under Apache 2.0. Review its native dependencies and notices separately before distribution. The offline application ships without model weights. A private Play evaluation can supply separately staged weights on request. The [model registry](../data/model_registry.json) records the artifact evaluated locally. A model licence does not approve the software, weights, output quality or redistribution of a future pack.
 
 | Candidate | Reported License | Status |
 | --- | --- | --- |
 | `llama.cpp` | MIT | Planned NDK spike — not bundled yet |
 | `Qwen/Qwen3.5-2B` | Apache-2.0 (model card) | Candidate baseline — NOT approved for production |
 | `microsoft/Aion-1.0-Instruct-2.3B` | MIT (model card) | Greek language NOT confirmed in official card — NOT approved |
+
+## Optional Play installation
+
+The [additional archive inventory](evaluation-metadata.json) covers the assistant runtime, its supporting libraries and the Play Core clients used for private evaluations. The build obtains original third-party text from the pinned archives, including the native features. See the [Play component review](GOOGLE_SDK_REVIEW.md#on-demand-installation-in-private-evaluations) for redistribution, cost and native licence checks.
 
 ## Attribution Note
 

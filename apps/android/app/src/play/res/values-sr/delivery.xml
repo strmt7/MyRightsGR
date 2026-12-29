@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="delivery_intro">Водичи су већ на уређају. Овде можете да додате шта вам још треба.</string>
+    <string name="delivery_engine">Ћаскање на уређају</string>
+    <string name="delivery_explain_engine">За разговор са помоћником потребни су вам овај додатак и одговарајући модел. Помоћник саставља одговоре на вашем уређају.</string>
+    <string name="delivery_import">У подешавањима помоћника можете да изаберете одговарајући модел из својих датотека.</string>
+    <string name="delivery_laws">Регистар закона</string>
+    <string name="delivery_explain_laws">Пронађите број грчког службеног гласила у ком је објављен закон из водича. За претрагу вам не треба интернет, али је веза потребна да бисте отворили документ.</string>
+    <string name="delivery_models">Модели за ћаскање</string>
+    <string name="delivery_replace">Нови модел ће заменити претходни тек када се провере све датотеке.</string>
+    <string name="delivery_need">За инсталацију је потребно %1$s слободног простора.</string>
+    <string name="delivery_download">Преузми</string>
+    <string name="delivery_install">Инсталирај</string>
+    <string name="delivery_installed">Инсталирано</string>
+    <string name="delivery_remove">Уклони</string>
+    <string name="delivery_cancel">Откажи</string>
+    <string name="delivery_continue">Настави</string>
+    <string name="delivery_retry">Покушај поново</string>
+    <string name="delivery_play">Преузимање са Google Play-а</string>
+    <string name="delivery_privacy">При преузимању Google Play добија техничке податке о уређају и верзији апликације. Разговори и предмети остају на уређају. Оператер може да вам наплати пренос мобилних података.</string>
+    <string name="delivery_pending">На чекању</string>
+    <string name="delivery_progress">Преузимање је у току</string>
+    <string name="delivery_transfer">Инсталација је у току</string>
+    <string name="delivery_verifying">Провера датотека</string>
+    <string name="delivery_wifi">Преузимање се наставља када се повежете на Wi-Fi. У Google Play-у можете да изаберете мобилне податке.</string>
+    <string name="delivery_confirm">Потврдите преузимање у Google Play-у да бисте наставили.</string>
+    <string name="delivery_stopping">Затражено је отказивање</string>
+    <string name="delivery_cancelled">Преузимање је отказано.</string>
+    <string name="delivery_space">Нема довољно простора. Ослободите простор на уређају и покушајте поново.</string>
+    <string name="delivery_network">Веза је прекинута. Проверите мрежу и покушајте поново.</string>
+    <string name="delivery_unavailable">Преузимање није доступно. Проверите да ли сте инсталирали апликацију са Google Play-а и да ли има ажурирања.</string>
+    <string name="delivery_failure">Преузимање није завршено. Покушајте поново за који тренутак.</string>
+    <string name="delivery_invalid">Провера датотека није успела. Преузмите их поново.</string>
+    <string name="delivery_removing">Брисање датотека</string>
+    <string name="delivery_cleanup">Неке преузете датотеке су остале на уређају. Покушајте поново да их обришете.</string>
+    <string name="delivery_stop_failed">Отказивање није потврђено. Проверите ток преузимања.</string>
+    <string name="delivery_remove_files">Обриши преузете датотеке</string>
+    <string name="delivery_remove_laws">Без регистра нећете моћи да претражујете Службени лист по броју закона. Регистар можете преузети поново.</string>
+    <string name="delivery_remove_model">Бришу се само преузети делови. Инсталирани модел остаје на уређају.</string>
+    <string name="delivery_manage">Подешавања асистента</string>
+    <string name="delivery_unsupported">Ваш уређај не подржава доступне моделе за ћаскање. И даље можете да претражујете и користите водиче.</string>
+</resources>

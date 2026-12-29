@@ -1,6 +1,8 @@
 package gr.myrights.app
 
+import android.content.Context
 import android.os.Build
+import gr.myrights.app.ui.attachDelivery
 import android.os.Bundle
 import android.view.Window
 import android.view.WindowManager
@@ -27,6 +29,11 @@ class MainActivity : AppCompatActivity() {
     private val dialogWindows = mutableSetOf<Window>()
     internal var captureBlocked by mutableStateOf(true)
         private set
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        attachDelivery(this)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()

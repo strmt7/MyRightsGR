@@ -49,7 +49,7 @@ def verify_no_gazette(bundle: zipfile.ZipFile) -> None:
                 "Private archive file in release")
         if leaf and ("/assets/" in name or "/res/raw" in name):
             with bundle.open(name) as stream:
-                require(stream.read(8) != b"MRGFEK1\n", "Private Gazette index in release")
+                require(stream.read(6) != b"MRGFEK", "Private Gazette index in release")
 
 
 def verify_revision(metadata: bytes, head: bytes) -> None:
@@ -182,7 +182,7 @@ def main() -> None:
                     if name.startswith("base/assets/") and not name.endswith("/")}
         lock = APP / ("reporting.lockfile" if args.firebase else "gradle.lockfile")
         graph = {line.partition("=")[0] for line in lock.read_text().splitlines()
-                 if line.endswith("=releaseRuntimeClasspath")}
+                 if "releaseRuntimeClasspath" in line.partition("=")[2].split(",")}
         records = json.loads((ROOT / "licenses/embedded-notices.json").read_bytes())
         notices = verify_notices(bundle, {key: item for key, item in records.items() if key in graph})
         require(packaged == expected | notices, "Review missing or unexpected release assets")

@@ -1288,7 +1288,7 @@
   "No matching law in this index.": "В този указател няма закон, който да отговаря на търсенето.",
   "The law index couldn’t be opened.": "Указателят на законите не може да се отвори.",
   "The original Greek text may have been amended since publication.": "Възможно е след публикуването да са направени промени в оригиналния текст на гръцки език.",
-  "Laws {0} to {1}, published on or before {2}.": "От закон № {0} до закон № {1}. Включени са публикации до {2} включително.",
+  "Laws cited in the guides and published by {0}.": "Закони, цитирани в ръководствата и обнародвани до {0} включително.",
   "Which situation applies to you?": "Кой е вашият случай?",
   "Steps to take": "Как да постъпите",
   "AADE · Decision A.1165/2022": "AADE · Решение A.1165/2022",

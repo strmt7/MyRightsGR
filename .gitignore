@@ -56,3 +56,6 @@ service-account*.json
 *.mrg
 VerifiedLaws.csv
 LawsGR.sqlite3*
+*.safetensors
+*.onnx
+*.apks

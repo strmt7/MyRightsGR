@@ -17,16 +17,18 @@ internal data class GazetteLaw(
 internal class Gazette private constructor(
     val cutoff: LocalDate, private val entries: List<GazetteLaw>
 ) {
-    val first get() = entries.first().number
-    val last get() = entries.last().number
-    val firstCitation get() = entries.first().citation
-    val lastCitation get() = entries.last().citation
     val size get() = entries.size
-    private val newestFirst = entries.asReversed()
+    private val newestFirst = entries.sortedWith(
+        compareByDescending<GazetteLaw> { it.published }.thenByDescending { it.number }
+    )
+
+    // Law numbers are sparse. Never infer a citation from an adjacent row.
+    private fun byNumber(number: Int): GazetteLaw? =
+        entries.getOrNull(entries.binarySearchBy(number) { it.number })
 
     fun find(key: String): GazetteLaw? {
         val (number, year) = exact.matchEntire(key.trim())?.destructured ?: return null
-        return entries.getOrNull(number.toInt() - first)?.takeIf { it.published.year == year.toInt() }
+        return byNumber(number.toInt())?.takeIf { it.published.year == year.toInt() }
     }
 
     /** Match a whole law number, law/year, publication year or date. Never
@@ -39,7 +41,7 @@ internal class Gazette private constructor(
         find(stripped)?.let { return listOf(it) }
         if (single.matches(stripped)) {
             val value = stripped.toInt()
-            val law = entries.getOrNull(value - first)
+            val law = byNumber(value)
             if (explicit || value !in 1975..cutoff.year) return listOfNotNull(law)
             // A bare year can itself also be a law number.
             return newestFirst.filter { it.published.year == value || it == law }
@@ -61,8 +63,8 @@ internal class Gazette private constructor(
         private val exact = Regex("""([1-9][0-9]{0,4})\s*/\s*([0-9]{4})""")
         private val dayFirst = Regex("""([0-9]{1,2})[./-]([0-9]{1,2})[./-]([0-9]{4})""")
         private val isoDate = Regex("""([0-9]{4})-([0-9]{2})-([0-9]{2})""")
-        private const val HEADER = 20
-        private const val ENTRY = 10
+        private const val HEADER = 16
+        private const val ENTRY = 14
         private const val PROOF = 32
         private const val MAX_NUMBER = 99_999
         private fun day(value: Int): LocalDate =
@@ -76,11 +78,10 @@ internal class Gazette private constructor(
             val data = DataInputStream(input.buffered())
             val header = ByteArray(HEADER).also(data::readFully)
             val h = ByteBuffer.wrap(header)
-            require(ByteArray(8).also { h.get(it) }.contentEquals("MRGFEK1\n".toByteArray()))
+            require(ByteArray(8).also { h.get(it) }.contentEquals("MRGFEK2\n".toByteArray()))
             val cutoff = day(h.int)
-            val first = h.int
             val count = h.int
-            require(first in 1..MAX_NUMBER && count in 1..MAX_NUMBER - first + 1)
+            require(count in 1..65535)
             val body = ByteArray(count * ENTRY + PROOF).also(data::readFully)
             val expected = ByteArray(32).also(data::readFully)
             require(data.read() == -1)
@@ -91,7 +92,11 @@ internal class Gazette private constructor(
             val buffer = ByteBuffer.wrap(body)
             val sheets = HashMap<Int, Pair<LocalDate, Int>>()
             val locations = HashSet<Long>()
-            val rows = List(count) { index ->
+            var previous = 0
+            val rows = List(count) {
+                val number = buffer.int
+                require(number in (previous + 1)..MAX_NUMBER)
+                previous = number
                 val published = day(buffer.int)
                 val issue = buffer.short.toInt() and 0xffff
                 val page = buffer.short.toInt() and 0xffff
@@ -101,7 +106,7 @@ internal class Gazette private constructor(
                 val sheet = published to pages
                 require(sheets.getOrPut(key) { sheet } == sheet)
                 require(locations.add((key.toLong() shl 16) or page.toLong()))
-                GazetteLaw(first + index, published, issue, page, pages)
+                GazetteLaw(number, published, issue, page, pages)
             }
             return Gazette(cutoff, rows)
         }

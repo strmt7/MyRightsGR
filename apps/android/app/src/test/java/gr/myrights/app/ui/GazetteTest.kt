@@ -9,23 +9,24 @@ import org.junit.Test
 
 class GazetteTest {
     private fun sample(
-        day: Int = 20000103, issue: Int = 1, page: Int = 4, pages: Int = 8, cutoff: Int = 20001231
+        day: Int = 20000103, issue: Int = 1, page: Int = 4, pages: Int = 8, cutoff: Int = 20001231,
+        last: Int = 2005, version: Int = 2
     ): ByteArray {
         val out = ByteArrayOutputStream()
         DataOutputStream(out).use {
-            it.writeBytes("MRGFEK1\n")
+            it.writeBytes("MRGFEK$version\n")
             it.writeInt(cutoff)
-            it.writeInt(1999)
             it.writeInt(3)
-            fun row(date: Int, number: Int, start: Int, total: Int) {
+            fun row(law: Int, date: Int, number: Int, start: Int, total: Int) {
+                it.writeInt(law)
                 it.writeInt(date)
                 it.writeShort(number)
                 it.writeShort(start)
                 it.writeShort(total)
             }
-            row(20000103, 1, 1, 8)
-            row(day, issue, page, pages)
-            row(20000102, 2, 1, 6)
+            row(1999, 20000103, 1, 1, 8)
+            row(2000, day, issue, page, pages)
+            row(last, 20000102, 2, 1, 6)
             it.write(ByteArray(32))
         }
         val payload = out.toByteArray()
@@ -36,8 +37,10 @@ class GazetteTest {
         val index = Gazette.read(sample().inputStream())
         assertEquals(3, index.size)
         assertEquals(LocalDate.of(2000, 12, 31), index.cutoff)
-        assertEquals("1999/2000", index.firstCitation)
-        assertEquals("2001/2000", index.lastCitation)
+        assertEquals(listOf(2000, 1999, 2005), index.search("").map { it.number })
+        assertNull(index.find("2001/2000"))
+        assertTrue(index.search("Ν. 2001").isEmpty())
+        assertEquals("2005/2000", index.find("2005/2000")?.citation)
         val law = checkNotNull(index.find("2000 / 2000"))
         assertEquals("https://api.et.gr/apiFEK/1/2000/1/pdf#page=4", law.link)
         assertEquals(1, index.find("1999/2000")?.page)
@@ -57,6 +60,7 @@ class GazetteTest {
         val data = sample()
         for (bad in listOf(data.copyOf(0), data.copyOf(data.size - 1), data + 0.toByte(),
             data.clone().apply { this[23]++ }, data.clone().apply { this[lastIndex]++ },
+            sample(version = 1), sample(last = 2000), sample(last = 1998), sample(last = 100000),
             sample(page = 1), sample(page = 0), sample(page = 9), sample(issue = 0),
             sample(day = 20000102), sample(day = 20000230), sample(pages = 9), sample(cutoff = 20000102))) {
             assertThrows(Exception::class.java) { Gazette.read(bad.inputStream()) }

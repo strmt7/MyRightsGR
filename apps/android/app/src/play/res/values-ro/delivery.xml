@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="delivery_intro">Ghidurile sunt deja pe dispozitiv. Alegeți ce mai doriți să adăugați.</string>
+    <string name="delivery_engine">Conversații pe dispozitiv</string>
+    <string name="delivery_explain_engine">Pentru a discuta cu asistentul, aveți nevoie de această extensie și de un model compatibil. Asistentul formulează răspunsurile pe dispozitivul dvs.</string>
+    <string name="delivery_import">În setările asistentului puteți alege un model compatibil dintre fișierele dvs.</string>
+    <string name="delivery_laws">Indexul legilor</string>
+    <string name="delivery_explain_laws">Aflați în ce număr al Monitorului Oficial al Greciei a apărut o lege menționată în ghiduri. Puteți căuta și offline. Pentru a deschide documentul, aveți nevoie de internet.</string>
+    <string name="delivery_models">Modele pentru conversații</string>
+    <string name="delivery_replace">Noul model îl va înlocui pe cel anterior după verificarea tuturor fișierelor.</string>
+    <string name="delivery_need">Pentru instalare aveți nevoie de %1$s de spațiu liber.</string>
+    <string name="delivery_download">Descărcați</string>
+    <string name="delivery_install">Instalați</string>
+    <string name="delivery_installed">Instalat</string>
+    <string name="delivery_remove">Eliminați</string>
+    <string name="delivery_cancel">Anulați</string>
+    <string name="delivery_continue">Continuați</string>
+    <string name="delivery_retry">Reîncercați</string>
+    <string name="delivery_play">Descărcare din Google Play</string>
+    <string name="delivery_privacy">Pentru descărcare, Google Play primește date tehnice despre dispozitiv și versiunea aplicației. Conversațiile și cazurile dvs. rămân pe dispozitiv. Operatorul vă poate taxa pentru datele mobile.</string>
+    <string name="delivery_pending">În așteptare</string>
+    <string name="delivery_progress">Se descarcă</string>
+    <string name="delivery_transfer">Se instalează</string>
+    <string name="delivery_verifying">Se verifică fișierele</string>
+    <string name="delivery_wifi">Descărcarea va continua când vă conectați la Wi-Fi. Puteți alege datele mobile în Google Play.</string>
+    <string name="delivery_confirm">Confirmați descărcarea în Google Play pentru a continua.</string>
+    <string name="delivery_stopping">S-a cerut anularea</string>
+    <string name="delivery_cancelled">Descărcarea a fost anulată.</string>
+    <string name="delivery_space">Nu este suficient spațiu. Eliberați spațiu pe dispozitiv și reîncercați.</string>
+    <string name="delivery_network">Conexiunea s-a întrerupt. Verificați rețeaua și reîncercați.</string>
+    <string name="delivery_unavailable">Descărcarea nu este disponibilă. Verificați dacă ați instalat aplicația din Google Play și dacă există actualizări.</string>
+    <string name="delivery_failure">Descărcarea nu s-a încheiat. Încercați din nou în câteva momente.</string>
+    <string name="delivery_invalid">Fișierele nu au putut fi verificate. Descărcați-le din nou.</string>
+    <string name="delivery_removing">Se șterg fișierele</string>
+    <string name="delivery_cleanup">Unele fișiere descărcate au rămas pe dispozitiv. Încercați să le ștergeți din nou.</string>
+    <string name="delivery_stop_failed">Anularea nu a fost confirmată. Verificați starea descărcării.</string>
+    <string name="delivery_remove_files">Ștergeți fișierele descărcate</string>
+    <string name="delivery_remove_laws">Fără index nu puteți căuta în Monitorul Oficial după numărul legii. Puteți descărca din nou indexul.</string>
+    <string name="delivery_remove_model">Se vor șterge doar fișierele descărcate. Modelul instalat va rămâne pe dispozitiv.</string>
+    <string name="delivery_manage">Setări asistent</string>
+    <string name="delivery_unsupported">Dispozitivul nu acceptă modelele de conversație disponibile. Puteți folosi în continuare căutarea și ghidurile.</string>
+</resources>

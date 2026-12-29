@@ -55,26 +55,25 @@ The review digest covers the order, alternatives, per-step citations, link desti
 
 ## Private law index
 
-On an authorised evaluation device, go to **Directory → Sources → Laws**. At a large text size, open the selected filter to see the other choices. Enter a law number, a number and year, a year of publication or a date. A bare year can also match a law number. Add the law prefix to specify a number. The list is ordered by descending law number. Dates can be out of order. An issue may contain several laws starting on different pages.
+On an authorised evaluation device, open **Directory → Sources → Laws**. At a large text size, open the selected filter to see the other choices. Enter a law number, a number and year, a year of publication or a date. A bare year can also match a law number. Add the law prefix to specify a number. The list sorts by publication date, then law number, newest first. An issue may contain several laws starting on different pages.
 
-Chat also accepts an explicit citation such as “Πού θα βρω τον ν. 2848/2000;”. Check issue A 237, dated 31 October 2000, PDF page 5 of 12. The previous law begins on page 1. The link opens the original Greek issue in an external viewer only on request. The viewer may ignore the page fragment. The lookup works offline. Opening the PDF may require Internet access. The app supplies only the fixed publication URL. It never includes the prompt or case details in that link.
+Ask “Πού θα βρω τον ν. 2251/1994;” in chat. Check [issue A 191, dated 16 November 1994](https://api.et.gr/apiFEK/1/1994/191/pdf). The lookup works offline. On request the app opens the original Greek issue in an external viewer. The viewer may need Internet access and may ignore the page fragment. The URL contains no prompts or case details.
 
-This is a numerical publication index. It does not contain a full text search, translations of the statutes, later amendments or a decision about which law applies. Missing results can reflect the limited range, missing evidence or a different instrument. No result can add a confirmed fact, assign a recipient or set a deadline.
+The private archive covers publications beyond the scope of the app. The app index selects only original Greek laws that its procedures cite directly, with publication details and file hashes. It excludes unrelated laws even when a number falls between two results. A missing result says nothing about a person's rights. Other instruments, such as EU regulations, remain available through their guide citations. The index contains no PDF text, translations of statutes or consolidated amendments. Results cannot add a confirmed fact, assign a recipient or set a deadline.
 
 ### Reproduce a private evaluation
 
-1. Use a private archive with a contiguous checked register, dated publication records, page receipts and original PDFs. The [exporter](../tools/ingest/export_gazette.py) checks the selected range against the complete register, rehashes each distinct file and checks the database again. Supply the actual endpoints from that register. Choose a new output file outside both the archive and repository.
-2. Run the following in a local shell with the indicated environment variables. Keep the local build outputs and configuration private.
+1. Use a private archive with a contiguous checked register, dated publication records, page receipts and original PDFs. The [exporter](../tools/ingest/export_gazette.py) checks register consistency, rehashes the selected originals and rechecks the database. The [selection check](../tools/ingest/gazette_scope.py) binds every entry and the ordered file digests to the current catalog. A changed set of citations requires a fresh export. Choose a new output file outside both the archive and repository.
+2. Run the following in a local shell. Keep build inputs and outputs private.
 
 ```sh
-python tools/ingest/export_gazette.py --archive "$ARCHIVE" --output "$INDEX" --first "$FIRST" --last "$LAST" --cutoff 2026-12-27
+python tools/ingest/export_gazette.py --archive "$ARCHIVE" --output "$INDEX" --cutoff 2026-12-27
 ./gradlew --offline --max-workers=1 "-PmyrightsGazette=$INDEX" :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest :apps:android:app:assembleAssistant :apps:android:app:bundleRelease
 ```
 
-3. Use a disposable debug install with an empty vault. Run `SettingsJourneyTest#gazetteReadingStaysSeparateFromCaseFacts` with `disposableVault=true` and `gazetteFixture=true` only when the index includes the original 1997–2026 test references. Set `gazette1996=true` to check two additional second titles, [Law 2378 in A 36](https://api.et.gr/apiFEK/1/1996/36/pdf#page=4) and [Law 2433 in A 180](https://api.et.gr/apiFEK/1/1996/180/pdf#page=3), when that year is present. Verify wrong years, dates and multi-law issues. No browser launch is required for this test. Validate the original PDFs separately.
-4. Check that the selected debug and assistant APKs contain exactly the supplied `assets/gazette.mrg`. Build again without the property and check that neither contains it. The release bundle must exclude it in both builds. A checksum detects transfer damage. It cannot certify authorship, legal accuracy, rights or currency.
-
-The [official API](https://search.et.gr/el/ypiresia-api-fek/) documents access to issues. Review the [site terms](https://search.et.gr/el/oroi-xrisis/), rights in individual works and database reuse separately before any distribution or training. The private file contains numerical metadata and integrity digests only. Keep the original material, local index, paths, receipts and any device captures outside version control.
+3. Use a disposable debug install with an empty vault. Run `SettingsJourneyTest#gazetteReadingStaysSeparateFromCaseFacts` with `disposableVault=true` and `gazetteFixture=true`. Check the year, calendar date, PDF page and issue. Check that the unrelated Law 2848/2000 stays out of the results. Validate the original PDFs separately.
+4. Check that the debug and assistant APKs contain exactly the supplied `assets/gazette.mrg`. Build again without the property and check that neither contains it. The release bundle must exclude it in both builds. A checksum detects transfer damage. It cannot certify authorship, legal accuracy, rights or currency.
+5. For a separate trial with an on-demand index, follow [Play delivery](PLAY_DELIVERY.md). Use one delivery method per build.
 
 ## Coverage checks
 

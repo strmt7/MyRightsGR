@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="delivery_intro">Udhëzuesit janë tashmë në pajisjen tuaj. Këtu mund të shtoni çfarë ju nevojitet tjetër.</string>
+    <string name="delivery_engine">Biseda në pajisje</string>
+    <string name="delivery_explain_engine">Për të biseduar me asistentin, ju duhen kjo shtojcë dhe një model i përshtatshëm. Përgjigjet përgatiten në pajisjen tuaj.</string>
+    <string name="delivery_import">Te cilësimet e asistentit mund të zgjidhni një model të përshtatshëm nga skedarët tuaj.</string>
+    <string name="delivery_laws">Indeksi i ligjeve</string>
+    <string name="delivery_explain_laws">Gjeni numrin e Fletores Zyrtare greke ku është botuar një ligj i përmendur në udhëzues. Mund të kërkoni pa internet. Për të hapur dokumentin ju duhet lidhje interneti.</string>
+    <string name="delivery_models">Modelet për biseda</string>
+    <string name="delivery_replace">Modeli i ri do të zëvendësojë të mëparshmin pasi të jenë kontrolluar të gjithë skedarët.</string>
+    <string name="delivery_need">Për instalimin ju duhen %1$s hapësirë e lirë.</string>
+    <string name="delivery_download">Shkarko</string>
+    <string name="delivery_install">Instalo</string>
+    <string name="delivery_installed">U instalua</string>
+    <string name="delivery_remove">Hiq</string>
+    <string name="delivery_cancel">Anulo</string>
+    <string name="delivery_continue">Vazhdo</string>
+    <string name="delivery_retry">Provo përsëri</string>
+    <string name="delivery_play">Shkarkim nga Google Play</string>
+    <string name="delivery_privacy">Për shkarkimin, Google Play merr të dhëna teknike të pajisjes dhe versionin e aplikacionit. Bisedat dhe çështjet tuaja mbeten në pajisje. Operatori mund t’ju tarifojë për internetin celular.</string>
+    <string name="delivery_pending">Në pritje</string>
+    <string name="delivery_progress">Po shkarkohet</string>
+    <string name="delivery_transfer">Po instalohet</string>
+    <string name="delivery_verifying">Po kontrollohen skedarët</string>
+    <string name="delivery_wifi">Shkarkimi do të vazhdojë kur të lidheni me Wi-Fi. Në Google Play mund të zgjidhni edhe internetin celular.</string>
+    <string name="delivery_confirm">Për të vazhduar, konfirmoni shkarkimin në Google Play.</string>
+    <string name="delivery_stopping">U kërkua anulimi</string>
+    <string name="delivery_cancelled">Shkarkimi u anulua.</string>
+    <string name="delivery_space">Nuk ka hapësirë të mjaftueshme. Lironi pak hapësirë në pajisje dhe provoni përsëri.</string>
+    <string name="delivery_network">Lidhja u ndërpre. Kontrolloni rrjetin dhe provoni përsëri.</string>
+    <string name="delivery_unavailable">Shkarkimi nuk është i disponueshëm. Sigurohuni që e keni instaluar aplikacionin nga Google Play dhe kontrolloni për përditësime.</string>
+    <string name="delivery_failure">Shkarkimi nuk përfundoi. Provoni përsëri pas pak.</string>
+    <string name="delivery_invalid">Skedarët nuk kaluan kontrollin. Shkarkojini përsëri.</string>
+    <string name="delivery_removing">Po fshihen skedarët</string>
+    <string name="delivery_cleanup">Disa skedarë të shkarkuar mbetën në pajisje. Provoni t’i fshini përsëri.</string>
+    <string name="delivery_stop_failed">Anulimi nuk u konfirmua. Kontrolloni ecurinë e shkarkimit.</string>
+    <string name="delivery_remove_files">Fshi skedarët e shkarkuar</string>
+    <string name="delivery_remove_laws">Pa indeksin nuk mund të kërkoni në Fletoren Zyrtare sipas numrit të ligjit. Mund ta shkarkoni përsëri.</string>
+    <string name="delivery_remove_model">Do të fshihen vetëm pjesët e shkarkuara. Modeli i instaluar do të mbetet në pajisje.</string>
+    <string name="delivery_manage">Cilësimet e asistentit</string>
+    <string name="delivery_unsupported">Pajisja juaj nuk i mbështet modelet e disponueshme për biseda. Mund të kërkoni dhe të përdorni udhëzuesit.</string>
+</resources>

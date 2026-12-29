@@ -1,6 +1,9 @@
 package gr.myrights.app
 
 import android.app.Application
+import android.content.Context
+import gr.myrights.app.ui.installDelivery
+import gr.myrights.app.ui.restoreDelivery
 import gr.myrights.app.billing.PlayBillingManager
 import gr.myrights.app.data.CatalogRepository
 import gr.myrights.app.diagnostics.CrashConsent
@@ -20,8 +23,14 @@ class MyRightsApplication : Application() {
         private set
     internal val diagnostics = ReportDiagnostics()
 
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        installDelivery(this)
+    }
+
     override fun onCreate() {
         super.onCreate()
+        restoreDelivery(this)
         settings = SettingsStore(settingsDataStore(this), diagnostics)
         settings.load()
         catalogRepository = CatalogRepository(this)

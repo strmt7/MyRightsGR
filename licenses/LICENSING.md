@@ -37,6 +37,8 @@ See [license-policy.json](license-policy.json). Automated gate `tools/compliance
 - Strong/weak copyleft: `GPL-*`, `AGPL-*`, `LGPL-*`, `MPL-*`, `EUPL-*`, `CC-BY-SA-*`
 - Commercial-hostile/restricted: `SSPL-*`, `BSL-*`, `CC-BY-NC-*`, `CC-BY-ND-*`, `RESEARCH-ONLY`, `UNKNOWN`, `PROPRIETARY-THIRD-PARTY` (except explicitly approved platform SDKs such as `Google-Play-Billing-SDK` under the Android SDK License Agreement).
 
+Private evaluations have a separate [inventory](evaluation-metadata.json) and [Play SDK review](GOOGLE_SDK_REVIEW.md#on-demand-installation-in-private-evaluations). Their inclusion in a test bundle gives no production approval or right to relicense an upstream work.
+
 ## 5. End-User Legal Documents
 
 - [Greek EULA & Terms (DRAFT)](EULA_EL.md)

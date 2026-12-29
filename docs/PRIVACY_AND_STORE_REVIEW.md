@@ -8,6 +8,14 @@ Welcome keeps language, emergency contacts and privacy controls available before
 
 The notice does not authorize legal practice or remove the need for review of the actual outputs under [article 36 of the Greek Lawyers’ Code](https://www.dsa.gr/sites/default/files/news/attached/n._4194-2013_-_kwdikas_dikigorwn_fek_a_208.pdf#page=10). Keep material limits visible before a purchase or consequential action under [articles 6 and 7 of the Unfair Commercial Practices Directive](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02005L0029-20260927). Identify AI at the point of interaction under [AI Act article 50](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50). Keep official sources and independence clear in the [Google Play listing](https://support.google.com/googleplay/android-developer/answer/9514050). Confirm the final presentation with Greek counsel.
 
+## On-demand downloads in a private Play evaluation
+
+The [optional delivery configuration](PLAY_DELIVERY.md) is separate from the offline build and from crash reporting. It adds a user-initiated download choice. Before confirmation, explain the item, storage and possible mobile data charges. Download consent is separate from the first-use acknowledgement and crash reporting. No prompt, case text, attachment or personal identifier is passed to the Play delivery clients by app code.
+
+Google describes the handling of device metadata and the app version for [feature modules](https://developer.android.com/guide/playcore/feature-delivery) and [asset packs](https://developer.android.com/guide/playcore/asset-delivery). Play uses these to select content and maintain it across updates. Google's tables also describe encryption, no third-party sharing and a retention period without a stated duration. The app does not request any language splits. Play's separate process can communicate even when the app has no Internet permission. Removing local files cannot erase Play's own records.
+
+Before any store test, recheck the published SDK disclosures, publisher agreement, legal basis, recipients, retention details, local storage, update behaviour and the actual Data safety answers. Distinguish the app's local model, the Play-managed download and the separately configured crash service. Do not infer the contents of store traffic from a local bundletool run.
+
 ## What helps development
 
 1. After an approved Play distribution, use [Android vitals](https://developer.android.com/google/play/vitals) in Play Console. The Play service can provide crash and ANR clusters for participating devices without an app analytics SDK, a publisher backend or a separate service subscription. [Google describes who contributes](https://support.google.com/googleplay/android-developer/answer/9859174?hl=en). Users make this choice in Android. The app cannot make it for them.

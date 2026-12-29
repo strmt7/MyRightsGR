@@ -10,7 +10,7 @@ import android.os.SystemClock
 import android.system.OsConstants
 import android.os.StatFs
 import android.system.Os
-import com.google.ai.edge.litertlm.*
+import java.io.InputStream
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -22,7 +22,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-internal val onDeviceAssistant: AssistantRuntime? = LocalModels
+internal val onDeviceAssistant: AssistantRuntime? get() = LocalModels.takeIf { engineAvailable }
 
 // Process-local, short-lived receipt for a verified private file. Never persist it.
 // Android 8.0 exposes only whole seconds, so always read the full file on that API.
@@ -55,7 +55,7 @@ internal object LocalModels : AssistantRuntime {
     private val revision = MutableStateFlow(0L)
     override val storageRevision = revision.asStateFlow()
     // Guarded by lock. A new conversation is created from the visible transcript on every turn.
-    private var engine: Engine? = null
+    private var engine: ConversationEngine? = null
     private var loaded: ModelPack? = null
     private var loadedThreads = 0
     private var receipt: VerifiedModel? = null
@@ -176,16 +176,30 @@ internal object LocalModels : AssistantRuntime {
         }
     }
 
-    override suspend fun install(context: Context, uri: Uri): ModelPack? = exclusive {
-        if (uri.scheme != "content") return@exclusive null
+    override suspend fun install(context: Context, uri: Uri): ModelPack? {
+        if (uri.scheme != "content") return null
+        return installFrom(context, null) { context.contentResolver.openInputStream(uri) }
+    }
+
+    // Play delivery and manual import have exactly the same activation boundary.
+    // Open the stream only after acquiring the model lock and confirming device support.
+    internal suspend fun installFrom(
+        context: Context, expected: ModelPack?, open: () -> InputStream?
+    ): ModelPack? = exclusive {
+        val allowed = supported(context).filter { expected == null || it == expected }
+        if (allowed.isEmpty() || !engineAvailable) return@exclusive null
         val files = files(context)
         val target = files.model
         val temp = files.partial
         try {
             java.nio.file.Files.deleteIfExists(temp.toPath())
-            val pack = context.contentResolver.openInputStream(uri)?.use { source ->
+            val pack = open()?.use { source ->
                 temp.outputStream().use { out ->
-                    checkPack(source, out, supported(context)) { space(context.noBackupFilesDir) }
+                    checkPack(source, out, allowed, bytesChecked = { bytes ->
+                        if (expected != null) stage.value = AssistantProgress.Checking(
+                            ((bytes * 100) / expected.size).coerceIn(0, 100).toInt()
+                        )
+                    }) { space(context.noBackupFilesDir) }
                         ?.also { out.fd.sync() }
                 }
             } ?: return@exclusive null
@@ -241,14 +255,11 @@ internal object LocalModels : AssistantRuntime {
                 if (!directory.isDirectory && !directory.mkdirs()) return@exclusive null
                 if (tier !in choices(context) || !canPrepare(tier, space(directory))) return@exclusive null
                 currentCoroutineContext().ensureActive()
-                val settings = EngineConfig(modelPath = file(context).absolutePath,
-                    backend = Backend.CPU(threadCount = cpuThreads),
-                    cacheDir = directory.absolutePath, maxNumTokens = 2048)
-                val starting = Engine(settings)
+                val starting = newConversationEngine(context)
                 try {
                     stage.value = AssistantProgress.Loading
                     mark?.invoke("init")
-                    starting.initialize()
+                    starting.initialize(file(context).absolutePath, directory.absolutePath, cpuThreads)
                     mark?.invoke("ready")
                     currentCoroutineContext().ensureActive()
                     startup = startup.copy(ready = SystemClock.elapsedRealtime())
@@ -261,32 +272,11 @@ internal object LocalModels : AssistantRuntime {
             }
             stage.value = AssistantProgress.Reading
             mark?.invoke("prepare")
-            val history = input.previous.flatMap { listOf(Message.user(it.user), Message.model(it.reply)) }
-            val config = ConversationConfig(
-                systemInstruction = Contents.of(input.system),
-                initialMessages = history,
-                maxOutputToken = 192,
-                samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.1, seed = 0),
-                extraContext = mapOf("enable_thinking" to false),
-                thinkingConfig = ThinkingConfig(enableThinking = false)
-            )
             try {
-                checkNotNull(engine).createConversation(config).use { session ->
-                    val reply = StringBuilder()
-                    try {
-                        session.sendMessageStream(input.message).collect { token ->
-                            currentCoroutineContext().ensureActive()
-                            if (reply.isEmpty()) {
-                                stage.value = AssistantProgress.Writing
-                                mark?.invoke("first")
-                            }
-                            reply.append(token.contents.toString())
-                        }
-                    } catch (cancelled: CancellationException) {
-                        try { session.cancelProcess() } catch (_: IllegalStateException) { /* Already closed. */ }
-                        throw cancelled
-                    }
-                    reply.toString()
+                val history = input.previous.map { it.user to it.reply }
+                checkNotNull(engine).complete(input.system, history, input.message) {
+                    stage.value = AssistantProgress.Writing
+                    mark?.invoke("first")
                 }
             } catch (failure: Exception) {
                 unload()

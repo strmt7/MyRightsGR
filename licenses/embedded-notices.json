@@ -7,8 +7,24 @@
     "archive_sha256": "6b337b7c7231ac09fa0eb60d7dba45d4f33f1912875192d2a5ec282c136ddbbb",
     "notice_sha256": "6b6b0489a9b01034455651c8bde80e98380ea6dff31f516aade99897cb497168"
   },
-  "com.google.android.datatransport:transport-runtime:5.0.0": {
-    "archive_sha256": "88f7db549974ddb062d039c909d60955ae8f39c3b54d0fa97021274a948dad1c",
+  "com.google.ai.edge.litert:litert-api:2.5.0": {
+    "archive_sha256": "ffcd81fae1229d5d5f71be3922b645bd4d38d3489bef32a009eae6e5338208a0",
+    "notice_sha256": "71ba97c0039c4bb44ab2404b64cd87b686ed716dfe5fe0ec73df65c06488be68"
+  },
+  "com.google.ai.edge.litert:litert-gpu:2.5.0": {
+    "archive_sha256": "9556fb717c5b250be58ec49ddfc7f8e50b987ebc085ccaa11ee0a05b57a77cd6",
+    "notice_sha256": "71ba97c0039c4bb44ab2404b64cd87b686ed716dfe5fe0ec73df65c06488be68"
+  },
+  "com.google.ai.edge.litert:litert-ynnpack:2.5.0": {
+    "archive_sha256": "65caeba494f78e7e7181a708eb670a4cd8ac7366b4e136e5f0ffbe1f0ce9aff4",
+    "notice_sha256": "71ba97c0039c4bb44ab2404b64cd87b686ed716dfe5fe0ec73df65c06488be68"
+  },
+  "com.google.ai.edge.litertlm:litertlm-android:0.21.0": {
+    "archive_sha256": "d1a875b6087d9eacbc9bc08a8e516f3a4165184ab65b0a31cb4dfc22f086650b",
+    "notice_sha256": "fa5815ea9fee53377191322f8f5be94c60297585302445e58d2d88e76213d263"
+  },
+  "com.google.android.datatransport:transport-runtime:5.0.1": {
+    "archive_sha256": "9ed8bb2fb515cfd59fc28ab0e09070b2acc8f4f4862e4ab1e1f2d3c8384517ba",
     "notice_sha256": "5c733d3e2ea6117b49c1f0a773702bf1c5a3a38b7fc2ff2299dc6931cfc0013b"
   },
   "com.google.android.gms:play-services-base:18.5.0": {
@@ -31,6 +47,18 @@
     "archive_sha256": "e8e3a012e50209f80ce2d988ad3b31927d20fee155d0b6538859bc0d903673d2",
     "notice_sha256": "9737f0368fab4ef7d0ed4ea19e4a1b014eee309af6f723975a6595bc58adaeb6"
   },
+  "com.google.android.play:asset-delivery:2.3.0": {
+    "archive_sha256": "ed21fdcebdcf62e315f4baee3555bc8223ee7b9d66d11a3a204c52a94734b5a5",
+    "notice_sha256": "11e6e759b1d57cdf3208e086bb45b6f14106a8836e548942f21b62c931fff872"
+  },
+  "com.google.android.play:core-common:2.0.4": {
+    "archive_sha256": "36400824014fc61d9379b13dd1ab13f6514847fb04347c0fdfe618bace78f3ed",
+    "notice_sha256": "138a7af1814b6787d5f072db3e24df7903396b918f1815c8043d4806be14ea07"
+  },
+  "com.google.android.play:feature-delivery:2.1.0": {
+    "archive_sha256": "085bd4632ccf96ceafcbfb10219ae57d604c5f680a2ea3bf860fe2b289afe5ad",
+    "notice_sha256": "283fa4adb488e7820ef553cdd2f56daaa52e6a21d57decad9d2e5885ced77321"
+  },
   "com.google.firebase:firebase-crashlytics:21.1.1": {
     "archive_sha256": "ea98c267072b6a4477879c3a45b80d8fbfae76081e86cdc0152f64f44d3bdc6a",
     "notice_sha256": "ac63c586da5581e12893509eb9f81dc1267805367bb8212e8a0e64cae541c9ab"
@@ -42,5 +70,13 @@
   "com.google.firebase:firebase-sessions:4.0.3": {
     "archive_sha256": "48456ca61e2bf1b72ef7fa9247d27c51afe1a742a85a474e58a73aff6ac3b407",
     "notice_sha256": "5c733d3e2ea6117b49c1f0a773702bf1c5a3a38b7fc2ff2299dc6931cfc0013b"
+  },
+  "com.google.guava:failureaccess:1.0.3": {
+    "archive_sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+    "notice_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "com.google.guava:guava:33.8.0-android": {
+    "archive_sha256": "c88b3bd93382316b00a387b629d2cc2620119e16c46554b07fa14e9aa07f990e",
+    "notice_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
   }
 }
