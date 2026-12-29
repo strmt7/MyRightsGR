@@ -51,7 +51,15 @@ class TopicRankingTest {
             "water" to listOf("Ήρθε φουσκωμένος ο λογαριασμός νερού", "kopi nerou", "The water meter is wrong"),
             "banking" to listOf("Χρεώθηκε δύο φορές η κάρτα μου", "xreosi kartas", "My debit card was charged twice"),
             "labour" to listOf("Ο εργοδότης μου χρωστάει δεδουλευμένα", "me apolysan xthes", "My boss hasn't paid me"),
-            "privacy" to listOf("Θέλω αντίγραφο των προσωπικών μου δεδομένων", "prosopika dedomena", "They leaked my personal data"),
+            "privacy" to listOf(
+                "Θέλω αντίγραφο των προσωπικών μου δεδομένων", "prosopika dedomena", "They leaked my personal data",
+                "Μου στέλνουν διαφημιστικά SMS", "anepithimites kliseis", "I want my Eurodac record",
+                "Με παίρνουν τηλέφωνο για διαφημίσεις", "Someone published my data", "Με τραβάει η κάμερα του γείτονα"
+            ),
+            "digital_services" to listOf(
+                "Η πλατφόρμα αφαίρεσε την ανάρτησή μου", "katevasan tin anartisi",
+                "The platform suspended my account", "How do I report illegal content?"
+            ),
             "insurance" to listOf("Δεν με αποζημιώνει η ασφαλιστική", "asfalistirio aftokinitou", "My insurer won't pay"),
             "flight" to listOf("Ακύρωσαν την πτήση μας", "kathysterisi ptisis", "My plane was late"),
             "public_admin" to listOf("Η δημόσια υπηρεσία δεν απαντά", "dimosia ypiresia", "My local council ignored me"),

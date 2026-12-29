@@ -47,6 +47,7 @@
     <string name="topic_labour">Work</string>
     <string name="topic_water">Water</string>
     <string name="topic_privacy">Personal data</string>
+    <string name="topic_digital_services">Online platforms</string>
     <string name="topic_insurance">Private insurance</string>
     <string name="topic_flight">Flights</string>
     <string name="topic_public_admin">Public services</string>

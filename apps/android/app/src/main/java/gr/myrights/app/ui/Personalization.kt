@@ -204,32 +204,4 @@ internal fun TileEditor(greek: Boolean, dismiss: () -> Unit) {
 }
 
 @Composable
-internal fun Sector.localized(): String = stringResource(when (key) {
-    "consumer" -> R.string.topic_consumer
-    "courier" -> R.string.topic_courier
-    "telecom" -> R.string.topic_telecom
-    "energy" -> R.string.topic_energy
-    "banking" -> R.string.topic_banking
-    "labour" -> R.string.topic_labour
-    "water" -> R.string.topic_water
-    "privacy" -> R.string.topic_privacy
-    "insurance" -> R.string.topic_insurance
-    "flight" -> R.string.topic_flight
-    "public_admin" -> R.string.topic_public_admin
-    "tax" -> R.string.topic_tax
-    "social_security" -> R.string.topic_social_security
-    "food_health" -> R.string.topic_food_health
-    "property_environment" -> R.string.topic_property_environment
-    "fraud_criminal" -> R.string.topic_fraud_criminal
-    "ferry" -> R.string.topic_ferry
-    "rail" -> R.string.topic_rail
-    "bus" -> R.string.topic_bus
-    "tour" -> R.string.topic_tour
-    "lease" -> R.string.topic_lease
-    "health" -> R.string.topic_health
-    "terms" -> R.string.topic_terms
-    "geo" -> R.string.topic_geo
-    "debt" -> R.string.topic_debt
-    "bank_supervision" -> R.string.topic_bank_supervision
-    else -> R.string.topics
-})
+internal fun Sector.localized(): String = stringResource(titleId)

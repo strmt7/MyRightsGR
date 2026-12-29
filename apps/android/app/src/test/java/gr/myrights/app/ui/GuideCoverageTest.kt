@@ -49,6 +49,66 @@ class GuideCoverageTest {
         return state
     }
 
+    @Test fun changingThePrivacyIssueDropsOnlyAnswersThatNoLongerApply() {
+        val form = Intake()
+        form.choose(sectors.single { it.key == "privacy" })
+        fun routes() = engine.route(form.facts()).eligible.map { it.procedure.id }.toSet()
+        assertTrue(routes().isEmpty())
+        form.answer("privacy_issue", "rights")
+        form.answer("prior_company_contact", "true")
+        assertTrue(form.isRelevant("privacy_unresolved"))
+        assertEquals(setOf("proc_gdpr_dsr_controller"), routes())
+        for (answer in listOf("false", "", "true")) {
+            form.answer("privacy_unresolved", answer)
+            assertEquals(answer == "true", "proc_dpa_complaint" in routes())
+        }
+        form.answer("prior_company_contact", "false")
+        assertFalse("privacy_unresolved" in form.answers)
+        form.answer("privacy_issue", "systems")
+        assertFalse("prior_company_contact" in form.answers)
+        assertTrue(form.isRelevant("privacy_system"))
+        assertTrue(routes().isEmpty())
+        for (system in listOf("vis", "sis", "ekana", "eurodac")) {
+            form.answer("privacy_system", system)
+            assertEquals(setOf("proc_dpa_$system"), routes())
+        }
+        for (channel in listOf("calls", "messages", "processing")) {
+            form.answer("privacy_issue", channel)
+            assertFalse("privacy_system" in form.answers)
+            assertEquals(setOf("proc_dpa_$channel"), routes())
+        }
+        form.answer("privacy_issue", "rights")
+        assertFalse(form.isRelevant("privacy_unresolved"))
+        assertEquals(setOf("proc_gdpr_dsr_controller"), routes())
+        form.answer("privacy_issue", null)
+        assertTrue(routes().isEmpty())
+    }
+
+    @Test fun reportingContentOrAppealingNeverSelectsTheRegulatorForm() {
+        val form = Intake()
+        form.choose(sectors.single { it.key == "digital_services" })
+        fun routes() = engine.route(form.facts()).eligible.map { it.procedure }
+        fun filing() = routes().single().id
+        for (action in listOf("report", "appeal")) {
+            form.answer("digital_issue", "complaint")
+            assertTrue(form.isRelevant("digital_in_greece"))
+            assertTrue(routes().isEmpty())
+            form.answer("digital_in_greece", "")
+            assertTrue(routes().isEmpty())
+            form.answer("digital_in_greece", "false")
+            assertEquals("proc_dsa_coordinator", filing())
+            assertFalse(routes().single().hasAuthorityDestination)
+            form.answer("digital_in_greece", "true")
+            assertEquals("proc_dsa_platform", filing())
+            assertTrue(routes().single().hasAuthorityDestination)
+            assertEquals(5000, ReviewPolicy.formSummaryLimit(catalog, routes().single(), Instant.parse(catalog.createdAt)))
+            form.answer("digital_issue", action)
+            assertFalse("digital_in_greece" in form.answers)
+            assertFalse(routes().single().hasAuthorityDestination)
+            assertEquals(if (action == "report") "proc_dsa_notice" else "proc_dsa_platform_review", filing())
+        }
+    }
+
     @Test fun everyProcedureIsReachableAndNoUnknownCriticalAnswerCanQualify() {
         val ids = mutableSetOf<String>()
         for (p in catalog.procedures) {

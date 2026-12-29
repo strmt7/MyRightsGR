@@ -14,6 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EU_ROOT = "https://publications.europa.eu/resource/cellar/"
+GREEK_PUBLICATION = re.compile(
+    r"https://api\.et\.gr/api(LAW/1|FEK/[12])/([0-9]{4})/([1-9][0-9]*)/pdf(?:#page=([1-9][0-9]{0,5}))?"
+)
 EU_ORIGINAL = re.compile(
     re.escape(EU_ROOT) + r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\.[0-9]+\.[0-9]+/"
     r"DOC_([1-9][0-9]{0,3})(?:#page=([1-9][0-9]{0,5}))?"
@@ -60,7 +63,7 @@ def check_archive(root: Path, sources: list[dict]) -> list[str]:
                 continue
             pin = record.get("content_hash") or ""
             digest = pin.removeprefix("sha256:")
-            ref = re.fullmatch(r"https://api\.et\.gr/api(FEK|LAW)/1/(\d{4})/([1-9]\d*)/pdf(?:#page=([1-9]\d{0,5}))?", url)
+            ref = GREEK_PUBLICATION.fullmatch(url)
             office = eu_document(record) if eu else None
             if not (office if eu else ref) or not re.fullmatch(r"sha256:[a-f0-9]{64}", pin):
                 problems.append(f"{record['id']}: missing or malformed official publication pin")
@@ -91,19 +94,35 @@ def check_archive(root: Path, sources: list[dict]) -> list[str]:
                 else:
                     anchors += 1
                 continue
-            kind, year, number, page = ref.groups()
+            publication, year, number, page = ref.groups()
+            kind, series = publication.split("/")
+            # A matching download URL is insufficient if the printed issue
+            # belongs to another year, number or series in the Gazette.
+            if kind == "FEK":
+                row = db.execute("""
+                    SELECT 1 FROM headings h JOIN timeline t ON t.url=h.url AND t.sha=h.sha
+                    JOIN pages p ON p.sha=t.sha JOIN documents d ON d.sha=p.sha
+                    WHERE h.url=? AND h.sha=? AND h.series=? AND h.year=?
+                    AND h.issue=? AND h.printed=h.issue AND t.status='in-range'
+                    AND p.page=? AND p.page<=d.pages LIMIT 1
+                """, (url.partition("#")[0], digest, int(series), int(year), int(number), int(page or 1))).fetchone()
+                if row is None:
+                    problems.append(f"{record['id']}: no matching printed issue, series and page")
+                else:
+                    anchors += 1
+                continue
             # An apiLAW publication can also be archived by its exact Gazette
             # issue. Match the printed header as well as the hash in that case.
             row = db.execute("""
                 SELECT 1 FROM timeline t JOIN pages p USING(sha)
                 JOIN documents d USING(sha)
                 WHERE t.sha=? AND t.status='in-range' AND p.page=? AND p.page<=d.pages
-                AND (t.url=? OR (?='LAW' AND EXISTS (
+                AND (t.url=? OR EXISTS (
                     SELECT 1 FROM headings h WHERE h.sha=t.sha AND h.url=t.url
                     AND h.series=1 AND h.kind='law' AND h.year=? AND h.number=?
                     AND h.printed=h.issue AND h.url='https://api.et.gr/apiFEK/1/'||h.year||'/'||h.issue||'/pdf'
-                ))) LIMIT 1
-            """, (digest, int(page or 1), url.partition("#")[0], kind, int(year), int(number))).fetchone()
+                )) LIMIT 1
+            """, (digest, int(page or 1), url.partition("#")[0], int(year), int(number))).fetchone()
             if row is None:
                 problems.append(f"{record['id']}: no matching in-range official publication and page")
             else:
@@ -118,7 +137,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     evidence = parser.add_mutually_exclusive_group()
     evidence.add_argument("--archive", type=Path, help="Local LawsGR directory, opened read-only")
-    evidence.add_argument("--evidence-dir", type=Path, help="Local PDFs named fek-NUMBER.pdf or CELEX-DOC_N.pdf")
+    evidence.add_argument("--evidence-dir", type=Path, help="Local PDFs named fek-NUMBER.pdf, fek-2-YEAR-ISSUE.pdf or CELEX-DOC_N.pdf")
     args = parser.parse_args()
     sources = json.loads((ROOT / "data" / "sources" / "sources.json").read_text(encoding="utf-8"))
     today = date.today()
@@ -130,15 +149,18 @@ def main() -> int:
         digest = s.get("content_hash") or ""
         eu = s["url"].startswith(EU_ROOT) or "celex" in s
         if eu or digest.startswith("sha256:"):
-            match = eu_document(s) if eu else re.fullmatch(
-                r"https://api\.et\.gr/api(?:FEK|LAW)/1/\d{4}/([1-9]\d*)/pdf(?:#page=[1-9]\d{0,5})?", s["url"]
-            )
+            match = eu_document(s) if eu else GREEK_PUBLICATION.fullmatch(s["url"])
             if not match or not re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
                 errors.append(f"{s['id']}: invalid publication reference or digest")
             elif eu and not matching_titles(s):
                 errors.append(f"{s['id']}: CELEX does not match the act in both titles")
             elif args.evidence_dir:
-                name = f"{s['celex']}-DOC_{match[1]}.pdf" if eu else f"fek-{match[1]}.pdf"
+                if eu:
+                    name = f"{s['celex']}-DOC_{match[1]}.pdf"
+                elif match[1] == "FEK/2":
+                    name = f"fek-2-{match[2]}-{match[3]}.pdf"
+                else:
+                    name = f"fek-{match[3]}.pdf"
                 pdf = args.evidence_dir / name
                 if pdf not in checked:
                     try:

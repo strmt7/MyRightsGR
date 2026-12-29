@@ -76,3 +76,6 @@ debt|en|debt recovery phone calls|collection agency harassment|collector called 
 bank_supervision|el|τραπεζική εποπτεία|εποπτικός έλεγχος τράπεζας|πιστωτικά ιδρύματα και ΤτΕ
 bank_supervision|el-Latn|trapeziki epopteia|elegxos trapezon|epoptikos elegxos
 bank_supervision|en|banking regulation|bank supervision authority|financial oversight
+digital_services|el|παράνομο περιεχόμενο σε πλατφόρμα|αναστολή λογαριασμού κοινωνικού δικτύου|ένσταση για διαγραφή ανάρτησης
+digital_services|el-Latn|anafora paranomou periexomenou|kleidoma logariasmou se platforma|enstasi gia diagrafi anartisis
+digital_services|en|illegal content on a platform|social media account suspended|appeal a post removal

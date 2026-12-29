@@ -74,7 +74,11 @@ internal object TopicVocabulary {
         group("αυθαίρετο", "αυθαίρετα αυθαίρετη αυθαιρεσία afthaireto aythaireto authaireto")
         group("απάτη", "απάτης απάτες εξαπάτηση εξαπάτησαν ξεγέλασαν eksapatisan exapatisan scammed scammer scams")
         group("privacy", "απόρρητο δεδομένα δεδομένων dedomenon")
-        group("κάμερες", "κάμερα kamera cameras cctv")
+        group("κάμερες", "κάμερα κάμερας καμερών kamera kameres camera cameras cctv βιντεοεπιτήρηση βιντεοεπιτήρησης")
+        group("πλατφόρμα", "πλατφόρμες πλατφόρμας πλατφορμών platforma platformes")
+        group("τηλεμάρκετινγκ", "τηλεπωλήσεις τηλεπωλήσεων τηλεπώληση robocall robocalls tilemarketing")
+        group("eurodac", "ευρωντάκ eurodak")
+        group("schengen", "σένγκεν schenghen sengken")
 
         group("πτήση", "πτήσεις πτήσης πτήσεων αεροπλάνο αεροπορικά αεροπορικής ptisi ptisis ptiseis aeroplano plane flights airlines")
         group("πλοίο", "πλοίου πλοία πλοίων καραβιού καράβια ακτοπλοϊκή ploiou ploia karaviou ferries")
@@ -97,6 +101,42 @@ internal object TopicVocabulary {
             "xathike irthe parelava lost damaged missing arrived delivered delivery shipment tracking"
     ).toSet()
 
+    // A channel on its own says little. Match a nearby purpose in either
+    // order, including inflected nouns and Greeklish. Keep such expansions
+    // local to search and out of emergency detection, case facts and speech.
+    private val promotion = words(
+        "διαφημίσεις διαφήμιση διαφημιστική διαφημιστικό διαφημιστικά διαφημιστικές διαφημιστικών " +
+            "προωθητικό προωθητικά προωθητική προωθητικές πωλήσεις " +
+            "diafimiseis diafimisi diafimish diafimises diafimisis " +
+            "diafimistika diafimistikes spam sales marketing unsolicited promotional adverts advertising ads"
+    ).toSet()
+    private val voice = words(
+        "τηλέφωνο τηλέφωνα τηλεφώνημα τηλεφωνήματα καλούν κάλεσαν καλούνε τηλεφωνούν τηλεφωνούνε " +
+            "κλήσεις κλήση κλήσεων κλήσης τηλεφωνική τηλεφωνικές tilefono tilefona tilefonimata kliseis " +
+            "kaloun kalesan tilefonoun call calls called calling robocall robocalls"
+    ).toSet()
+    private val message = words(
+        "μήνυμα μηνύματα μαιλ μέιλ email emails sms text texts messages newsletter newsletters " +
+            "minyma minima minimata minymata mail mails"
+    ).toSet()
+    private val moderation = words(
+        "removed suspended banned blocked deleted censored moderating moderation reporting reported " +
+            "κατέβασαν διέγραψαν απέκλεισαν αφαίρεσαν αναφορά περιορισμό"
+    ).toSet()
+    private val online = words("post posts platform platforms upload uploads αναρτήσεις ανάρτηση ανάρτησης δημοσίευση").toSet()
+
+    private fun near(input: List<String>, left: Set<String>, right: Set<String>): Boolean {
+        val radius = 4
+        var a = -radius - 1
+        var b = -radius - 1
+        for ((i, term) in input.withIndex()) {
+            if (term in left) a = i
+            if (term in right) b = i
+            if (a != b && i - a <= radius && i - b <= radius) return true
+        }
+        return false
+    }
+
     // Phrases use the same normalized positions as the input. Avoid matching
     // isolated words like "data" (mobile data) or "public" (public transport).
     private val phrases = mapOf(
@@ -113,6 +153,9 @@ internal object TopicVocabulary {
     fun terms(words: List<String>, phrase: String): Set<String> = buildSet {
         for (word in words) add(aliases[word] ?: word)
         if (words.singleOrNull() == "work") add("labour")
+        if (near(words, voice, promotion)) add("telemarketing")
+        if (near(words, message, promotion)) add("spam")
+        if (near(words, online, moderation)) add("dsa")
         for ((key, term) in phrases) if (" $key " in phrase) add(term)
         // A package can be a parcel or a holiday. A bare word is insufficient.
         if (words.any { it == "πακετο" || it == "package" || it == "paketo" } &&

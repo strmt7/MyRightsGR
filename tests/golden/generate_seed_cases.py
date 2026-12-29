@@ -218,11 +218,12 @@ def build_cases() -> list[dict]:
             "el" if i % 3 == 0 else ("en" if i % 3 == 1 else "greeklish"),
             [
                 f"Θέλω διαγραφή προσωπικών δεδομένων GDPR #{i}",
-                f"Company ignores GDPR erasure request #{i}",
+                f"I want my data erased under the GDPR #{i}",
                 f"Diagrafi prosopika dedomena gdpr #{i}",
             ][i % 3],
-            {"sector": "privacy", "prior_company_contact": prior},
-            ["proc_dpa_complaint"] if prior else ["proc_gdpr_dsr_controller"],
+            {"sector": "privacy", "privacy_issue": "rights", "prior_company_contact": prior,
+             **({"privacy_unresolved": i >= 15} if prior else {})},
+            ["proc_dpa_complaint"] if i >= 15 else ["proc_gdpr_dsr_controller"],
             cats=["privacy"],
         )
 
@@ -526,6 +527,43 @@ def build_cases() -> list[dict]:
         incomplete = {k: v for k, v in mediation.items() if k != key}
         add("banking", "en", "Missing check " + key, incomplete, [], missing=[key],
             abstain=True, tags=["banking", "unknown", "exact"])
+    for issue, text in [
+        ("calls", "Με καλούν για διαφημίσεις ενώ έχω γραφτεί στο μητρώο."),
+        ("messages", "Μου στέλνουν διαφημιστικά SMS παρά την αντίρρησή μου."),
+        ("processing", "Κάμερα καταγράφει την είσοδο του διαμερίσματός μου."),
+    ]:
+        add("privacy", "el", text, {"sector": "privacy", "privacy_issue": issue},
+            ["proc_dpa_" + issue], cats=["privacy"], tags=["privacy", "exact"])
+    systems = {"sector": "privacy", "privacy_issue": "systems"}
+    for system, text in [
+        ("sis", "Access to my Schengen Information System record"),
+        ("vis", "Correct my national visa record"),
+        ("eurodac", "Who holds the Eurodac record?"),
+        ("ekana", "Ask to have my EKANA entry removed"),
+    ]:
+        add("privacy_system", "en", text, {**systems, "privacy_system": system},
+            ["proc_dpa_" + system], cats=["privacy"], tags=["privacy_system", "exact"])
+    platform = {"sector": "digital_services"}
+    for issue, where, key, text in [
+        ("report", None, "notice", "Report illegal content"),
+        ("appeal", None, "platform_review", "The platform suspended my account"),
+        ("complaint", True, "platform", "No way to flag content in Greece"),
+        ("complaint", False, "coordinator", "Where do I file from another EU country?"),
+    ]:
+        facts = {**platform, "digital_issue": issue}
+        if where is not None:
+            facts["digital_in_greece"] = where
+        add("digital_services", "en", text, facts, ["proc_dsa_" + key],
+            cats=["digital_services"], tags=["digital_services", "exact"])
+    for facts, missing in [
+        ({"sector": "privacy"}, ["privacy_issue"]),
+        ({"sector": "privacy", "prior_company_contact": True}, ["privacy_issue"]),
+        (systems, ["privacy_system"]),
+        (platform, ["digital_issue"]),
+        ({**platform, "digital_issue": "complaint"}, ["digital_in_greece"]),
+    ]:
+        add("privacy_boundaries", "en", "I am unsure about " + missing[0], facts, [],
+            missing=missing, abstain=True)
     return cases
 
 

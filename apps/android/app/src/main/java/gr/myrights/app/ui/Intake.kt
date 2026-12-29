@@ -1,5 +1,6 @@
 package gr.myrights.app.ui
 
+import androidx.annotation.StringRes
 import gr.myrights.app.R
 import androidx.compose.ui.res.stringResource
 
@@ -48,37 +49,44 @@ import gr.myrights.retrieval.GreekTextNormalizer
 import gr.myrights.retrieval.LocalBm25Retriever
 import gr.myrights.rules.*
 
-internal data class Sector(val key: String, val el: String, val en: String, val icon: ImageVector) {
+internal data class Sector(
+    val key: String,
+    val el: String,
+    val en: String,
+    val icon: ImageVector,
+    @StringRes val titleId: Int
+) {
     fun label(greek: Boolean) = if (greek) el else en
 }
 
 internal val sectors = listOf(
-    Sector("consumer", "Αγορές και εγγυήσεις", "Shopping", Icons.Outlined.ShoppingBag),
-    Sector("courier", "Αποστολές δεμάτων", "Parcels", Icons.Outlined.LocalShipping),
-    Sector("telecom", "Τηλεφωνία και διαδίκτυο", "Phone and internet", Icons.Outlined.CellTower),
-    Sector("energy", "Ηλεκτρικό ρεύμα και φυσικό αέριο", "Gas and electricity", Icons.Outlined.Bolt),
-    Sector("banking", "Τράπεζες και δάνεια", "Banking", Icons.Outlined.AccountBalance),
-    Sector("labour", "Εργασιακές σχέσεις", "Work", Icons.Outlined.WorkOutline),
-    Sector("water", "Ύδρευση", "Water", Icons.Outlined.WaterDrop),
-    Sector("privacy", "Προσωπικά δεδομένα", "Personal data", Icons.Outlined.Lock),
-    Sector("insurance", "Ιδιωτική ασφάλιση", "Private insurance", Icons.Outlined.HealthAndSafety),
-    Sector("flight", "Αεροπορικά ταξίδια", "Flights", Icons.Outlined.Flight),
-    Sector("public_admin", "Δημόσιες υπηρεσίες", "Public services", Icons.Outlined.Apartment),
-    Sector("tax", "Φορολογικές διαφορές", "Tax", Icons.AutoMirrored.Outlined.ReceiptLong),
-    Sector("social_security", "e-ΕΦΚΑ", "e-EFKA", Icons.Outlined.Badge),
-    Sector("food_health", "Ασφάλεια τροφίμων", "Food safety", Icons.Outlined.Restaurant),
-    Sector("property_environment", "Δόμηση και περιβάλλον", "Building permits", Icons.Outlined.HomeWork),
-    Sector("fraud_criminal", "Ηλεκτρονικό έγκλημα", "Online fraud", Icons.Outlined.GppBad),
-    Sector("ferry", "Ακτοπλοΐα", "Ferries", Icons.Outlined.DirectionsBoat),
-    Sector("rail", "Σιδηροδρομικά ταξίδια", "Trains", Icons.Outlined.Train),
-    Sector("bus", "Λεωφορεία", "Bus and coach", Icons.Outlined.DirectionsBus),
-    Sector("tour", "Οργανωμένα ταξίδια", "Package holidays", Icons.Outlined.Luggage),
-    Sector("lease", "Μίσθωση ακινήτου", "Renting", Icons.Outlined.Key),
-    Sector("health", "Δικαιώματα ασθενών", "Hospitals", Icons.Outlined.LocalHospital),
-    Sector("terms", "Όροι συμβάσεων", "Contract terms", Icons.AutoMirrored.Outlined.Article),
-    Sector("geo", "Αγορές εντός ΕΕ", "EU shopping", Icons.Outlined.Public),
-    Sector("debt", "Ενημέρωση οφειλετών", "Debt collection calls", Icons.AutoMirrored.Outlined.PhoneCallback),
-    Sector("bank_supervision", "Τραπεζική εποπτεία", "Bank oversight", Icons.Outlined.AssuredWorkload)
+    Sector("consumer", "Αγορές και εγγυήσεις", "Shopping", Icons.Outlined.ShoppingBag, R.string.topic_consumer),
+    Sector("courier", "Αποστολές δεμάτων", "Parcels", Icons.Outlined.LocalShipping, R.string.topic_courier),
+    Sector("telecom", "Τηλεφωνία και διαδίκτυο", "Phone and internet", Icons.Outlined.CellTower, R.string.topic_telecom),
+    Sector("energy", "Ηλεκτρικό ρεύμα και φυσικό αέριο", "Gas and electricity", Icons.Outlined.Bolt, R.string.topic_energy),
+    Sector("banking", "Τράπεζες και δάνεια", "Banking", Icons.Outlined.AccountBalance, R.string.topic_banking),
+    Sector("labour", "Εργασιακές σχέσεις", "Work", Icons.Outlined.WorkOutline, R.string.topic_labour),
+    Sector("water", "Ύδρευση", "Water", Icons.Outlined.WaterDrop, R.string.topic_water),
+    Sector("privacy", "Προσωπικά δεδομένα", "Personal data", Icons.Outlined.Lock, R.string.topic_privacy),
+    Sector("digital_services", "Διαδικτυακές πλατφόρμες", "Online platforms", Icons.Outlined.Language, R.string.topic_digital_services),
+    Sector("insurance", "Ιδιωτική ασφάλιση", "Private insurance", Icons.Outlined.HealthAndSafety, R.string.topic_insurance),
+    Sector("flight", "Αεροπορικά ταξίδια", "Flights", Icons.Outlined.Flight, R.string.topic_flight),
+    Sector("public_admin", "Δημόσιες υπηρεσίες", "Public services", Icons.Outlined.Apartment, R.string.topic_public_admin),
+    Sector("tax", "Φορολογικές διαφορές", "Tax", Icons.AutoMirrored.Outlined.ReceiptLong, R.string.topic_tax),
+    Sector("social_security", "e-ΕΦΚΑ", "e-EFKA", Icons.Outlined.Badge, R.string.topic_social_security),
+    Sector("food_health", "Ασφάλεια τροφίμων", "Food safety", Icons.Outlined.Restaurant, R.string.topic_food_health),
+    Sector("property_environment", "Δόμηση και περιβάλλον", "Building permits", Icons.Outlined.HomeWork, R.string.topic_property_environment),
+    Sector("fraud_criminal", "Ηλεκτρονικό έγκλημα", "Online fraud", Icons.Outlined.GppBad, R.string.topic_fraud_criminal),
+    Sector("ferry", "Ακτοπλοΐα", "Ferries", Icons.Outlined.DirectionsBoat, R.string.topic_ferry),
+    Sector("rail", "Σιδηροδρομικά ταξίδια", "Trains", Icons.Outlined.Train, R.string.topic_rail),
+    Sector("bus", "Λεωφορεία", "Bus and coach", Icons.Outlined.DirectionsBus, R.string.topic_bus),
+    Sector("tour", "Οργανωμένα ταξίδια", "Package holidays", Icons.Outlined.Luggage, R.string.topic_tour),
+    Sector("lease", "Μίσθωση ακινήτου", "Renting", Icons.Outlined.Key, R.string.topic_lease),
+    Sector("health", "Δικαιώματα ασθενών", "Hospitals", Icons.Outlined.LocalHospital, R.string.topic_health),
+    Sector("terms", "Όροι συμβάσεων", "Contract terms", Icons.AutoMirrored.Outlined.Article, R.string.topic_terms),
+    Sector("geo", "Αγορές εντός ΕΕ", "EU shopping", Icons.Outlined.Public, R.string.topic_geo),
+    Sector("debt", "Ενημέρωση οφειλετών", "Debt collection calls", Icons.AutoMirrored.Outlined.PhoneCallback, R.string.topic_debt),
+    Sector("bank_supervision", "Τραπεζική εποπτεία", "Bank oversight", Icons.Outlined.AssuredWorkload, R.string.topic_bank_supervision)
 )
 
 internal enum class Stage { Start, Details, Results }
@@ -186,6 +194,14 @@ internal class Intake {
                     else -> true
                 }
             }
+            "privacy" -> return when (key) {
+                "privacy_system" -> choices["privacy_issue"] == "systems"
+                "prior_company_contact" -> choices["privacy_issue"] == "rights"
+                "privacy_unresolved" -> choices["privacy_issue"] == "rights" &&
+                    choices["prior_company_contact"] == "true"
+                else -> true
+            }
+            "digital_services" -> return key != "digital_in_greece" || choices["digital_issue"] == "complaint"
             "energy" -> return key != "energy_on_portal" || choices["prior_company_contact"] == "true"
             "telecom", "courier" -> {
                 val contacted = choices["prior_company_contact"] == "true"
@@ -258,7 +274,8 @@ private val topicHints = mapOf(
     "rail" to "tren treni trenul влак железниц возов",
     "bus" to "autobus autobuz автобус otobus",
     "tax" to "tatim impozit данък порез vergi",
-    "privacy" to "privatesi confidential поверител приватност gizlilik",
+    "privacy" to "privatesi confidential поверител приватност gizlilik рекламни reklamuese spam eurodac ekana schengen",
+    "digital_services" to "platform platformat платформа платформу платформе platforma",
     "fraud_criminal" to "mashtrim frauda измам превар dolandir"
 ).mapValues { GreekTextNormalizer.normalize(it.value).split(' ') }
 

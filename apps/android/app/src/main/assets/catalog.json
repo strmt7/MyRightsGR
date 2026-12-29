@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "catalog_version": "2026.12.29.7",
+  "catalog_version": "2026.12.29.8",
   "created_at": "2026-12-29T00:00:00Z",
   "expires_at": "2027-03-29T00:00:00Z",
   "status": "draft",
@@ -1922,6 +1922,555 @@
       "review_status": "draft_needs_legal_review",
       "content_hash": "ref_only_consumer_wizard",
       "legal_reference_en": "First step on the official complaints portal."
+    },
+    {
+      "id": "src_dpa_wizard",
+      "title_el": "ΑΠΔΠΧ · Βοήθεια για το αίτημά σας",
+      "title_en": "HDPA · Help with a data rights request",
+      "url": "https://www.dpa.gr/el/polites/gkpd/wizard_politon",
+      "legal_reference": "Ποια στοιχεία θα χρειαστεί ο οργανισμός για να εξετάσει το αίτημά σας",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_dpa_wizard",
+      "legal_reference_en": "What the organisation needs to consider your request"
+    },
+    {
+      "id": "src_dpa_portal",
+      "title_el": "ΑΠΔΠΧ · Σύνδεση στην πύλη",
+      "title_en": "HDPA · Sign in to the portal",
+      "url": "https://www.dpa.gr/el/syndesi/prosvasi",
+      "legal_reference": "Σύνδεση ως πολίτης με τους προσωπικούς σας κωδικούς Taxisnet",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_dpa_portal",
+      "legal_reference_en": "Sign in as an individual with your own Taxisnet credentials"
+    },
+    {
+      "id": "src_dpa_general",
+      "title_el": "ΑΠΔΠΧ · Γενική καταγγελία",
+      "title_en": "HDPA · General complaint",
+      "url": "https://www.dpa.gr/el/syndesi/polites/kataggelia/general",
+      "legal_reference": "Πότε χρησιμοποιείτε τη γενική φόρμα και πώς τεκμηριώνετε το περιστατικό",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_dpa_general",
+      "legal_reference_en": "When to use the general form and how to document the incident"
+    },
+    {
+      "id": "src_dpa_calls",
+      "title_el": "ΑΠΔΠΧ · Διαφημιστικές κλήσεις",
+      "title_en": "HDPA · Marketing calls",
+      "url": "https://www.dpa.gr/el/syndesi/polites/kataggelia/phone_calls",
+      "legal_reference": "Στοιχεία συνδρομητή, μητρώο του άρθρου 11, αντιρρήσεις και καταγραφή κλήσεων",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_dpa_calls",
+      "legal_reference_en": "Subscriber details, the Article 11 opt-out register, objections and call details"
+    },
+    {
+      "id": "src_dpa_spam",
+      "title_el": "ΑΠΔΠΧ · Διαφημιστικά email και SMS",
+      "title_en": "HDPA · Marketing emails and texts",
+      "url": "https://www.dpa.gr/el/syndesi/polites/kataggelia/spam_email_sms",
+      "legal_reference": "Οι ερωτήσεις της φόρμας για τη συγκατάθεση, προηγούμενες συναλλαγές και αντιρρήσεις",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_dpa_spam",
+      "legal_reference_en": "Questions about consent, earlier transactions and objections"
+    },
+    {
+      "id": "src_dpa_systems",
+      "title_el": "ΑΠΔΠΧ · Σένγκεν, VIS, Eurodac και ΕΚΑΝΑ",
+      "title_en": "HDPA · Schengen, VIS, Eurodac and EKANA",
+      "url": "https://www.dpa.gr/el/syndesi/polites/kataggelia/schengen_VIS_eurodac",
+      "legal_reference": "Η ειδική φόρμα προσφυγής μετά από αίτημα στον υπεύθυνο επεξεργασίας",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_dpa_systems",
+      "legal_reference_en": "The dedicated form for complaints following a request to the data controller"
+    },
+    {
+      "id": "src_eett_dsa",
+      "title_el": "ΕΕΤΤ · Καταγγελία για ενδιάμεση ψηφιακή υπηρεσία",
+      "title_en": "EETT · Complaint about a digital intermediary",
+      "url": "https://www.eett.gr/psifiakes-ypiresies/diacheirisi-kataggelion-2/ypovoli-kataggelias-gia-endiameses-psifiakes-ypiresies/",
+      "legal_reference": "Ποια ζητήματα εξετάζει η ΕΕΤΤ βάσει της Πράξης για τις Ψηφιακές Υπηρεσίες και ποια στοιχεία ζητά η φόρμα",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eett_dsa",
+      "legal_reference_en": "What EETT examines under the Digital Services Act and what to include in the form"
+    },
+    {
+      "id": "src_sis_access",
+      "title_el": "Ελληνική Αστυνομία · Πρόσβαση, διόρθωση και διαγραφή στο SIS",
+      "title_en": "Hellenic Police · Access, correction and deletion in SIS",
+      "url": "https://www.astynomia.gr/elliniki-astynomia/eidikes-ypiresies/diefthynsi-diethnous-astynomikis-synergasias-d-d-a-s/systima-pliroforion-schengen-schengen-information-system-s-i-s/askisi-dikaiomaton-ypokeimenon-dedomenon-dikaioma-prosvasis-diorthosis-diagrafis/",
+      "legal_reference": "Πώς υποβάλλετε αίτηση στο Τμήμα SIRENE Ελλάδας",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_sis_access",
+      "legal_reference_en": "How to apply to the Greek SIRENE Bureau"
+    },
+    {
+      "id": "src_vis_access",
+      "title_el": "Υπουργείο Εξωτερικών · Δεδομένα αιτούντων θεώρηση",
+      "title_en": "Ministry of Foreign Affairs · Visa applicants’ data",
+      "url": "https://www.mfa.gr/services/theoriseis-schengen/plirofories-gia-tin-epexergasia-prosopikon-dedomenon-kanonismos-gia-tin-prostasia-prosopikon-dedomenon-plirofories-se-aitountes-theorisi/",
+      "legal_reference": "Έντυπα για πρόσβαση, διόρθωση ή διαγραφή στο ελληνικό σύστημα θεωρήσεων N.VIS",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_vis_access",
+      "legal_reference_en": "Forms for access, correction or deletion in Greece’s national visa system (N.VIS)"
+    },
+    {
+      "id": "src_ekana_removal",
+      "title_el": "Ελληνική Αστυνομία · Αίτημα διαγραφής από τον ΕΚΑΝΑ",
+      "title_en": "Hellenic Police · Request for removal from EKANA",
+      "url": "https://www.astynomia.gr/odigos-tou-politi/dikaiologitika/themata-allodapon/ethnikos-katalogos-anepithymiton-allodapon-e-k-an-a-systima-pliroforion-sengken-n-s-i-s/",
+      "legal_reference": "Αρμόδια υπηρεσία και δικαιολογητικά για διαγραφή από τον Εθνικό Κατάλογο Ανεπιθύμητων Αλλοδαπών",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_ekana_removal",
+      "legal_reference_en": "Where to apply for removal from the national list of inadmissible foreign nationals and which documents to include"
+    },
+    {
+      "id": "src_dpa_calls_rules",
+      "title_el": "ΑΠΔΠΧ · Πώς σταματάτε τις κλήσεις από εκπροσώπους εταιρειών",
+      "title_en": "HDPA · Opting out of live marketing calls",
+      "url": "https://www.dpa.gr/el/enimerwtiko/thematikes_enotites/proothisiproiontwn/thlefwnikes_kliseis_proothisi",
+      "legal_reference": "Αντίρρηση σε συγκεκριμένη εταιρεία ή εγγραφή στο μητρώο του παρόχου τηλεφωνίας",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_dpa_calls_rules",
+      "legal_reference_en": "Object to a specific company or join your phone provider’s opt-out register"
+    },
+    {
+      "id": "src_eprivacy_art11",
+      "title_el": "Ν. 3471/2006 · Άρθρο 11",
+      "title_en": "Greek Law 3471/2006 · Article 11",
+      "url": "https://api.et.gr/apiLAW/1/2006/3471/pdf#page=5",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:ac9868f8256311552f6af3e0a5ef7c44fa66055332365ff3bdbaa17ed6770ae3",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_eprivacy_amendment",
+      "title_el": "Ν. 3917/2011 · Άρθρο 16",
+      "title_en": "Greek Law 3917/2011 · Article 16",
+      "url": "https://api.et.gr/apiLAW/1/2011/3917/pdf#page=5",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:2b1917730dac06169046938fb001aa862c09fcb1d418d314f77fa5ed633d4246",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_dsa_coordinator",
+      "title_el": "Ν. 5099/2024 · Άρθρο 4",
+      "title_en": "Greek Law 5099/2024 · Article 4",
+      "url": "https://api.et.gr/apiLAW/1/2024/5099/pdf#page=3",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:dc3d470cfbcc07ac734f373ac38bfbec760faae53f99a9c1bacb0b33ed0891cc",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_dsa_art53",
+      "title_el": "Κανονισμός 2022/2065 · Άρθρο 53",
+      "title_en": "Regulation 2022/2065 · Article 53",
+      "url": "https://publications.europa.eu/resource/cellar/3ff67256-55c4-11ed-92ed-01aa75ed71a1.0005.01/DOC_1#page=82",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:f2cd8d62d8b9cdf5cc951933ff108f05ab01c5d5e8a9eda7b508e57a8c5b9e98",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
+      "celex": "32022R2065"
+    },
+    {
+      "id": "src_sis_1861",
+      "title_el": "Κανονισμός 2018/1861 · Άρθρο 53",
+      "title_en": "Regulation 2018/1861 · Article 53",
+      "url": "https://publications.europa.eu/resource/cellar/e4787e73-f9ec-11e8-a96d-01aa75ed71a1.0005.01/DOC_1#page=31",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:c12ac2e13dbe9e14c2dd0c7e22ec621821585c95ff9ba63f2956b33e92cacb2f",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
+      "celex": "32018R1861"
+    },
+    {
+      "id": "src_sis_1862",
+      "title_el": "Κανονισμός 2018/1862 · Άρθρο 67",
+      "title_en": "Regulation 2018/1862 · Article 67",
+      "url": "https://publications.europa.eu/resource/cellar/75ca2f4f-f9ed-11e8-a96d-01aa75ed71a1.0005.01/DOC_1#page=40",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:e50ff37e6265c80b48899319cb616e15e76e6224272f04468bed813091df2a63",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
+      "celex": "32018R1862"
+    },
+    {
+      "id": "src_vis_767",
+      "title_el": "Κανονισμός 767/2008 · Άρθρο 38",
+      "title_en": "Regulation 767/2008 · Article 38",
+      "url": "https://publications.europa.eu/resource/cellar/4de2b1b9-645c-44b2-8097-540d85bdd115.0005.01/DOC_1#page=17",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:6d99f1c655e97bc661ff88c42372bcdc90b4eae52caef29f3dd56eb7f3a058e3",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
+      "celex": "32008R0767"
+    },
+    {
+      "id": "src_vis_1134",
+      "title_el": "Κανονισμός 2021/1134 · Άρθρο 1",
+      "title_en": "Regulation 2021/1134 · Article 1",
+      "url": "https://publications.europa.eu/resource/cellar/68218285-e374-11eb-895a-01aa75ed71a1.0005.01/DOC_1#page=53",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:8213e81dd4288ef6ba91a178785bc4e424d3405815e3817bd509f3399b337d91",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
+      "celex": "32021R1134"
+    },
+    {
+      "id": "src_eurodac_1358",
+      "title_el": "Κανονισμός 2024/1358 · Άρθρο 43",
+      "title_en": "Regulation 2024/1358 · Article 43",
+      "url": "https://publications.europa.eu/resource/cellar/f319c5f2-17d5-11ef-a251-01aa75ed71a1.0005.01/DOC_1#page=49",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:f8b9c59a4d1b8b653c121a9fc1d227d67ed0e4aa07ec87091f76ee8aaba759a5",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
+      "celex": "32024R1358"
+    },
+    {
+      "id": "src_dsa_other_country",
+      "title_el": "Ευρωπαϊκή Επιτροπή · Συντονιστές Ψηφιακών Υπηρεσιών",
+      "title_en": "European Commission · Digital Services Coordinators",
+      "url": "https://digital-strategy.ec.europa.eu/el/policies/dsa-dscs",
+      "legal_reference": "Ποιος συντονιστής είναι αρμόδιος σε κάθε κράτος μέλος",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_dsa_other_country",
+      "legal_reference_en": "Find the coordinator for each EU country"
+    },
+    {
+      "id": "src_dpa_complaint_check",
+      "title_el": "ΑΠΔΠΧ · Έλεγχος πριν από την καταγγελία",
+      "title_en": "HDPA · Check before you file",
+      "url": "https://www.dpa.gr/el/wizard_kataggelion",
+      "legal_reference": "Ο ψηφιακός βοηθός της Αρχής δείχνει ποια στοιχεία χρειάζονται.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_dpa_complaint_check",
+      "legal_reference_en": "The authority’s online tool lists the evidence you’ll need."
+    },
+    {
+      "id": "src_dpa_portal_help",
+      "title_el": "ΑΠΔΠΧ · Τεχνική βοήθεια για την πύλη",
+      "title_en": "HDPA · Technical help with the portal",
+      "url": "https://www.dpa.gr/el/form/contact",
+      "legal_reference": "Η φόρμα υποστήριξης αφορά μόνο τεχνικά προβλήματα με τις ηλεκτρονικές υπηρεσίες.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_dpa_portal_help",
+      "legal_reference_en": "The support form is for technical problems with online services only."
+    },
+    {
+      "id": "src_eurodac_requests",
+      "title_el": "Ν. 5307/2026 · Άρθρο 252",
+      "title_en": "Greek Law 5307/2026 · Article 252",
+      "url": "https://api.et.gr/apiLAW/1/2026/5307/pdf#page=114",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:27b3c693ae0db6cd43fcb308a06ba390c52e20adf4e64f957477ed3945b06f9a",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_ekana_mitos",
+      "title_el": "Μίτος · Διαγραφή μέτρου από ΕΚΑΝΑ ή N.SIS",
+      "title_en": "Mitos · Removal of an EKANA or N.SIS measure",
+      "url": "https://mitos.gov.gr/index.php/%CE%94%CE%94%3A%CE%95%CE%BE%CE%AD%CF%84%CE%B1%CF%83%CE%B7_%CE%B1%CE%B9%CF%84%CE%B7%CE%BC%CE%AC%CF%84%CF%89%CE%BD_%CE%B3%CE%B9%CE%B1_%CF%84%CE%B7_%CE%B4%CE%B9%CE%B1%CE%B3%CF%81%CE%B1%CF%86%CE%AE_%CE%B4%CE%B9%CE%BF%CE%B9%CE%BA%CE%B7%CF%84%CE%B9%CE%BA%CF%8E%CE%BD_%CE%BC%CE%AD%CF%84%CF%81%CF%89%CE%BD_%CE%B1%CF%80%CF%8C_%CF%84%CE%BF%CE%BD_%CE%95.%CE%9A.%CE%91%CE%9D.%CE%91_%CE%AE_%CF%84%CE%BF_%CE%95%CE%B8%CE%BD%CE%B9%CE%BA%CF%8C_%CE%A3%CF%8D%CF%83%CF%84%CE%B7%CE%BC%CE%B1_%CE%A0%CE%BB%CE%B7%CF%81%CE%BF%CF%86%CE%BF%CF%81%CE%B9%CF%8E%CE%BD_Schengen",
+      "legal_reference": "Αρμόδιες υπηρεσίες, δικαιολογητικά και νομικό πλαίσιο για τη διαγραφή διοικητικού μέτρου",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_ekana_mitos",
+      "legal_reference_en": "Where to apply, what to provide and the rules for lifting an administrative measure"
+    },
+    {
+      "id": "src_ekana_2012",
+      "title_el": "ΦΕΚ Β΄ 2805/2012 · ΕΚΑΝΑ, άρθρο 3",
+      "title_en": "Gazette B 2805/2012 · EKANA, Article 3",
+      "url": "https://api.et.gr/apiFEK/2/2012/2805/pdf#page=2",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:11f1a3819de2ad86b3384dd9d9d92be6629ea62edc44ae53e966e1af10ff9dc4",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_ekana_2017",
+      "title_el": "ΦΕΚ Β΄ 1140/2017 · Τροποποίηση της απόφασης για τον ΕΚΑΝΑ",
+      "title_en": "Gazette B 1140/2017 · Amendment to the EKANA decision",
+      "url": "https://api.et.gr/apiFEK/2/2017/1140/pdf#page=2",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:e98ffed3136236b330bf9bdf76ac2f7b2815e1290703dc5984f1c99a306df645",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_eurodac_services",
+      "title_el": "Ν. 5307/2026 · Άρθρο 246",
+      "title_en": "Greek Law 5307/2026 · Article 246",
+      "url": "https://api.et.gr/apiLAW/1/2026/5307/pdf#page=113",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:27b3c693ae0db6cd43fcb308a06ba390c52e20adf4e64f957477ed3945b06f9a",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    },
+    {
+      "id": "src_eurodac_contact",
+      "title_el": "ΑΠΔΠΧ · Δεδομένα στο Eurodac",
+      "title_en": "HDPA · Data in Eurodac",
+      "url": "https://www.dpa.gr/el/enimerwtiko/thematikes_enotites/megales_baseisdedomenon/Eurodac/dikaiwmata_upokeimenwn",
+      "legal_reference": "Πληροφορίες για πρόσβαση, διόρθωση ή διαγραφή και στοιχεία επικοινωνίας της Υπηρεσίας Ασύλου",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eurodac_contact",
+      "legal_reference_en": "Access, correction, erasure and contact details for the Asylum Service"
+    },
+    {
+      "id": "src_vis_access_form",
+      "title_el": "ΥΠΕΞ · Έντυπο πρόσβασης στο N.VIS",
+      "title_en": "Foreign ministry · N.VIS access form",
+      "url": "https://www.mfa.gr/archive/1/docs/schengen/VIS_aitisi_prosvasis_request_for_info.pdf",
+      "legal_reference": "Δίγλωσση αίτηση και οδηγίες αποστολής για πρόσβαση στα στοιχεία σας",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_vis_access_form",
+      "legal_reference_en": "Bilingual access request and instructions for sending it"
+    },
+    {
+      "id": "src_vis_correction_form",
+      "title_el": "ΥΠΕΞ · Έντυπο διόρθωσης ή διαγραφής στο N.VIS",
+      "title_en": "Foreign ministry · N.VIS correction or erasure form",
+      "url": "https://www.mfa.gr/archive/1/docs/schengen/VIS_aitisi_diagrafis_request_for_correction_or_deletion.pdf",
+      "legal_reference": "Δίγλωσση αίτηση για διόρθωση ή διαγραφή, δικαιολογητικά και διεύθυνση αποστολής",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_vis_correction_form",
+      "legal_reference_en": "Bilingual request for correction or erasure, supporting documents and delivery address"
+    },
+    {
+      "id": "src_eett_dsa_routes",
+      "title_el": "ΕΕΤΤ · Πού απευθύνεστε για πρόβλημα με πλατφόρμα",
+      "title_en": "EETT · Where to take a problem with a platform",
+      "url": "https://www.eett.gr/psifiakes-ypiresies/diacheirisi-kataggelion-2/",
+      "legal_reference": "Αναφορά περιεχομένου, αμφισβήτηση απόφασης και καταγγελία για παραβίαση της Πράξης για τις Ψηφιακές Υπηρεσίες",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_eett_dsa_routes",
+      "legal_reference_en": "How to report content, challenge a decision or complain about a breach of the Digital Services Act"
+    },
+    {
+      "id": "src_dsa_dispute_bodies",
+      "title_el": "Ευρωπαϊκή Επιτροπή · Φορείς εξωδικαστικής επίλυσης για πλατφόρμες",
+      "title_en": "European Commission · Out-of-court bodies for platform disputes",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/dsa-out-court-dispute-settlement",
+      "legal_reference": "Πιστοποιημένοι φορείς ανά αντικείμενο και γλώσσα. Ο κατάλογος είναι στα αγγλικά.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_dsa_dispute_bodies",
+      "legal_reference_en": "Certified bodies by area of expertise and language. The directory is in English."
+    },
+    {
+      "id": "src_dsa_art16",
+      "title_el": "Κανονισμός 2022/2065 · Άρθρο 16",
+      "title_en": "Regulation 2022/2065 · Article 16",
+      "url": "https://publications.europa.eu/resource/cellar/3ff67256-55c4-11ed-92ed-01aa75ed71a1.0005.01/DOC_1#page=50",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:f2cd8d62d8b9cdf5cc951933ff108f05ab01c5d5e8a9eda7b508e57a8c5b9e98",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
+      "celex": "32022R2065"
+    },
+    {
+      "id": "src_dsa_art20",
+      "title_el": "Κανονισμός 2022/2065 · Άρθρο 20",
+      "title_en": "Regulation 2022/2065 · Article 20",
+      "url": "https://publications.europa.eu/resource/cellar/3ff67256-55c4-11ed-92ed-01aa75ed71a1.0005.01/DOC_1#page=53",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:f2cd8d62d8b9cdf5cc951933ff108f05ab01c5d5e8a9eda7b508e57a8c5b9e98",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
+      "celex": "32022R2065"
+    },
+    {
+      "id": "src_dsa_art21",
+      "title_el": "Κανονισμός 2022/2065 · Άρθρο 21",
+      "title_en": "Regulation 2022/2065 · Article 21",
+      "url": "https://publications.europa.eu/resource/cellar/3ff67256-55c4-11ed-92ed-01aa75ed71a1.0005.01/DOC_1#page=54",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:f2cd8d62d8b9cdf5cc951933ff108f05ab01c5d5e8a9eda7b508e57a8c5b9e98",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
+      "celex": "32022R2065"
     }
   ],
   "authorities": [
@@ -4882,17 +5431,14 @@
       "territorial_scope": "GR_EU",
       "title_el": "Αίτημα για τα προσωπικά σας δεδομένα",
       "title_en": "Make a request about your personal data",
-      "summary_el": "Απευθυνθείτε στον υπεύθυνο επεξεργασίας των δεδομένων σας. Εξηγήστε ποιο δικαίωμα θέλετε να ασκήσετε και κρατήστε αποδεικτικό παραλαβής του αιτήματος.",
-      "summary_en": "Write to the organisation responsible for processing your data (the data controller). Say which right you want to exercise and keep proof that it received your request.",
+      "summary_el": "Εξηγήστε στον οργανισμό που χρησιμοποιεί τα δεδομένα σας τι ζητάτε. Κρατήστε ένα αντίγραφο ή σημειώστε πότε και πώς υποβάλατε το αίτημα.",
+      "summary_en": "Tell the organisation using your data what you want it to do. Keep a copy or note when and how you made the request.",
       "keywords": [
         "προσωπικα δεδομενα",
         "gdpr",
         "διαγραφη",
         "προσβαση",
         "διορθωση",
-        "spam",
-        "τηλεμαρκετινγκ",
-        "καμερες",
         "privacy",
         "data deletion",
         "erasure",
@@ -4905,6 +5451,12 @@
           "fact_key": "sector",
           "op": "equals",
           "value": "privacy",
+          "critical": true
+        },
+        {
+          "fact_key": "privacy_issue",
+          "op": "equals",
+          "value": "rights",
           "critical": true
         }
       ],
@@ -4921,13 +5473,13 @@
         "Share only what’s needed to verify your identity. Avoid sending your full social security number (AMKA) or a copy of your ID with unnecessary details visible."
       ],
       "evidence_checklist_el": [
-        "Το αίτημά σας με αναφορά στο σχετικό άρθρο του ΓΚΠΔ (GDPR)",
-        "Ημερομηνία και αποδεικτικό αποστολής",
+        "Τι ακριβώς ζητήσατε και ποια δεδομένα αφορά το αίτημα",
+        "Πότε και πώς υποβάλατε το αίτημα, με τυχόν αποδεικτικό παραλαβής",
         "Στοιχεία του υπευθύνου επεξεργασίας ή του υπευθύνου προστασίας δεδομένων (DPO)"
       ],
       "evidence_checklist_en": [
-        "Your request and the relevant GDPR article",
-        "Date and proof of sending",
+        "What you asked for and which data the request concerns",
+        "When and how you made the request, with any proof of receipt",
         "Contact details for the data controller or data protection officer (DPO)"
       ],
       "deadline_rule": {
@@ -4945,28 +5497,76 @@
       },
       "channel": {
         "channel_type": "email_handoff",
-        "official_url": "https://www.dpa.gr/",
+        "official_url": "https://www.dpa.gr/el/polites/gkpd/wizard_politon",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
         "allows_anonymous": false,
         "auto_submit_supported": false,
-        "verified_at": "2026-12-24"
+        "verified_at": "2026-12-29"
       },
       "lawyer_recommended": false,
       "template_id": "tpl_gdpr_request",
       "source_ids": [
         "src_gdpr_2016_679",
         "src_dpa_gr",
-        "src_dpa_kinds"
+        "src_dpa_kinds",
+        "src_dpa_wizard"
       ],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "next_step_el": "Για καταγγελία παραβίασης δικαιώματος, δείξτε πότε και πώς ασκήσατε πρώτα το δικαίωμα στον φορέα. Εξηγήστε τι έμεινε αναπάντητο.",
-      "next_step_en": "For a complaint about a data right, show when and how you first exercised it with the organisation. Explain what it left unanswered.",
-      "reading_source_id": "src_dpa_kinds"
+      "next_step_el": "Αν έχετε ήδη υποβάλει αίτημα, ελέγξτε την απάντηση ή πότε πρέπει να τη λάβετε. Αν το ζήτημα λύθηκε, δεν χρειάζεται νέα ενέργεια.",
+      "next_step_en": "If you’ve already asked, check the reply or when it’s due. If the matter is resolved, there’s no need to apply again.",
+      "reading_source_id": "src_dpa_wizard",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Ξεκαθαρίστε τι ζητάτε. Για παράδειγμα, θέλετε αντίγραφο των δεδομένων σας, διόρθωση μιας εγγραφής ή διαγραφή; Το εργαλείο της Αρχής σάς βοηθά να ετοιμάσετε το αίτημα.",
+            "text_en": "Decide what you want the organisation to do. Do you need a copy of your data, a correction or erasure? The authority’s tool can help you put the request together.",
+            "source_ids": [
+              "src_dpa_wizard",
+              "src_gdpr_2016_679"
+            ],
+            "link_id": "src_dpa_wizard"
+          },
+          {
+            "text_el": "Στην ενημέρωση για τα προσωπικά δεδομένα βρείτε ποιος είναι ο υπεύθυνος επεξεργασίας. Στείλτε εκεί το αίτημα ή απευθυνθείτε στον υπεύθυνο προστασίας δεδομένων, αν υπάρχει.",
+            "text_en": "Look in the privacy notice for the organisation responsible for your data. Send it your request or contact its data protection officer, if it has one.",
+            "source_ids": [
+              "src_dpa_kinds",
+              "src_gdpr_2016_679"
+            ]
+          },
+          {
+            "text_el": "Προσδιορίστε τον λογαριασμό ή τη συναλλαγή που αφορά το αίτημα. Δώστε μόνο τα απαραίτητα στοιχεία. Κρατήστε το κείμενο και, αν γίνεται, απόδειξη ότι το παρέλαβαν.",
+            "text_en": "Identify the account or transaction involved. Give only the details needed. Keep your request and, if possible, proof that it was received.",
+            "source_ids": [
+              "src_gdpr_2016_679",
+              "src_dpa_gr"
+            ]
+          },
+          {
+            "text_el": "Ελέγξτε την ημερομηνία παραλαβής. Το άρθρο 12 παρ. 3 του ΓΚΠΔ προβλέπει απάντηση χωρίς αδικαιολόγητη καθυστέρηση, το αργότερο σε έναν μήνα. Για παράταση έως δύο επιπλέον μήνες χρειάζεται αιτιολογημένη ενημέρωση μέσα στον πρώτο μήνα.",
+            "text_en": "Check when the request arrived. Article 12(3) of the GDPR calls for a reply without undue delay and within one month. An extension of up to two more months requires notice and reasons within the first month.",
+            "source_ids": [
+              "src_gdpr_2016_679"
+            ],
+            "link_id": "src_gdpr_2016_679"
+          },
+          {
+            "text_el": "Αν η απάντηση δεν σας καλύπτει ή περάσει η προθεσμία χωρίς απάντηση, επιλέξτε στην Αρχή την καταγγελία για παραβίαση δικαιώματος. Εξηγήστε τι δεν λύθηκε.",
+            "text_en": "If the reply falls short or the response period ends without a reply, choose the authority’s form for a breach of your rights. Explain what remains unresolved.",
+            "source_ids": [
+              "src_dpa_kinds",
+              "src_dpa_gr"
+            ],
+            "link_id": "src_dpa_kinds"
+          }
+        ]
+      }
     },
     {
       "id": "proc_dpa_complaint",
@@ -4982,8 +5582,6 @@
         "απδπχ",
         "dpa",
         "καταγγελια δεδομενων",
-        "διαρροη",
-        "data breach",
         "gdpr complaint",
         "apdpχ",
         "apdpx"
@@ -4996,7 +5594,19 @@
           "critical": true
         },
         {
+          "fact_key": "privacy_issue",
+          "op": "equals",
+          "value": "rights",
+          "critical": true
+        },
+        {
           "fact_key": "prior_company_contact",
+          "op": "equals",
+          "value": true,
+          "critical": true
+        },
+        {
+          "fact_key": "privacy_unresolved",
           "op": "equals",
           "value": true,
           "critical": true
@@ -5027,28 +5637,83 @@
       "deadline_rule": null,
       "channel": {
         "channel_type": "web_handoff",
-        "official_url": "https://www.dpa.gr/el/syndesi/polites/kataggelia/paraviasis_dikaiomatos",
+        "official_url": "https://www.dpa.gr/el/syndesi/prosvasi",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": true,
         "allows_anonymous": false,
         "auto_submit_supported": false,
-        "verified_at": "2026-12-27"
+        "verified_at": "2026-12-29"
       },
       "lawyer_recommended": false,
       "template_id": "tpl_dpa_complaint",
       "source_ids": [
         "src_dpa_gr",
         "src_gdpr_2016_679",
-        "src_dpa_kinds"
+        "src_dpa_kinds",
+        "src_dpa_portal"
       ],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
       "next_step_el": "Για καταγγελία παραβίασης δικαιώματος, δείξτε πότε και πώς ασκήσατε πρώτα το δικαίωμα στον φορέα. Εξηγήστε τι έμεινε αναπάντητο.",
       "next_step_en": "For a complaint about a data right, show when and how you first exercised it with the organisation. Explain what it left unanswered.",
-      "reading_source_id": "src_dpa_gr"
+      "reading_source_id": "src_dpa_gr",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Βρείτε πότε παρέλαβε ο φορέας το αίτημά σας. Αν δεν απάντησε, ελέγξτε αν πέρασε ο μήνας που ορίζει το άρθρο 12 παρ. 3 του ΓΚΠΔ ή η παράταση για την οποία σας ενημέρωσε εγκαίρως, εξηγώντας τους λόγους.",
+            "text_en": "Find out when the organisation received your request. If you have no reply, check whether the month allowed by Article 12(3) of the GDPR has passed. Allow for any extension the organisation explained to you in time.",
+            "source_ids": [
+              "src_gdpr_2016_679",
+              "src_dpa_gr"
+            ],
+            "link_id": "src_gdpr_2016_679"
+          },
+          {
+            "text_el": "Αν λάβατε απάντηση που δεν σας καλύπτει, συγκρίνετέ τη με το αίτημα. Σημειώστε τι έλειπε ή με ποιο σημείο διαφωνείτε και γιατί.",
+            "text_en": "If you received an unsatisfactory reply, compare it with your request. Note what was missing or which part you disagree with and why.",
+            "source_ids": [
+              "src_dpa_gr",
+              "src_gdpr_2016_679"
+            ],
+            "link_id": "src_dpa_gr"
+          },
+          {
+            "text_el": "Συνδεθείτε στην πύλη της Αρχής ως πολίτης με τους κωδικούς σας στο Taxisnet. Επιλέξτε «Υποβολή καταγγελίας».",
+            "text_en": "Sign in to the authority’s portal as an individual with your Taxisnet account. Choose “Υποβολή καταγγελίας” to file a complaint.",
+            "source_ids": [
+              "src_dpa_portal",
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_portal"
+          },
+          {
+            "text_el": "Στη φόρμα για παραβίαση δικαιώματος δηλώστε σε ποιον απευθυνθήκατε, πότε, με ποιον τρόπο και τι ζητήσατε. Περιγράψτε την απάντηση ή αναφέρετε ότι δεν λάβατε απάντηση.",
+            "text_en": "Use the form for a breach of your data rights. Say who received your request, when and how you made it and what you asked for. Describe the response or say you received none.",
+            "source_ids": [
+              "src_dpa_gr"
+            ]
+          },
+          {
+            "text_el": "Στα «Συνημμένα» προσθέστε τα αποδεικτικά, όπως το αίτημα και τυχόν απάντηση. Περιοριστείτε στα σχετικά έγγραφα και επισημάνετε τα κρίσιμα σημεία στα πολυσέλιδα αρχεία.",
+            "text_en": "Under “Συνημμένα”, attach evidence such as your request and any reply. Include only relevant documents and mark the passages that matter in longer files.",
+            "source_ids": [
+              "src_dpa_gr"
+            ]
+          },
+          {
+            "text_el": "Ελέγξτε τα υποχρεωτικά πεδία και τα συνημμένα. Υποβάλετε τη φόρμα και κρατήστε την επιβεβαίωση. Αν δεν μπορείτε να συνδεθείτε για λόγο που μπορείτε να τεκμηριώσετε, δείτε στην Αρχή τους εναλλακτικούς τρόπους υποβολής.",
+            "text_en": "Check the required fields and attachments. Submit the form and keep the confirmation. If you can document why you can’t sign in, check the authority’s alternative filing methods.",
+            "source_ids": [
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_kinds"
+          }
+        ]
+      }
     },
     {
       "id": "proc_bank_complaint_step1",
@@ -8969,6 +9634,1665 @@
       "next_step_el": "Για μεσολάβηση, ελέγξτε τον κατάλογο των παρόχων που συμμετέχουν. Κρατήστε το αποδεικτικό του πρώτου παραπόνου και εξηγήστε ποιο ποσό ή ποια ενέργεια αμφισβητείτε.",
       "next_step_en": "For mediation, check the list of participating providers. Keep proof of your first complaint and specify the amount or action you dispute.",
       "reading_source_id": "src_hobis"
+    },
+    {
+      "id": "proc_dpa_processing",
+      "authority_id": "dpa",
+      "category": "privacy",
+      "remedy_type": "supervisory_complaint",
+      "territorial_scope": "GR",
+      "title_el": "Καταγγελία για τη χρήση προσωπικών δεδομένων",
+      "title_en": "Complain about how your data was used",
+      "summary_el": "Κάποιος δημοσίευσε στοιχεία σας ή μια κάμερα καταγράφει τον χώρο σας; Δείτε αν ταιριάζει στην περίπτωσή σας η γενική καταγγελία στην Αρχή Προστασίας Δεδομένων.",
+      "summary_en": "Has someone published your details or set up a camera that records your property? Check whether to use the Greek data protection authority’s general complaint form.",
+      "keywords": [
+        "παρανομη επεξεργασια",
+        "διαρροη",
+        "καμερες",
+        "προσωπικα δεδομενα",
+        "data breach",
+        "data leak",
+        "cctv",
+        "surveillance cameras",
+        "published my data",
+        "dierrohi",
+        "diarroi",
+        "kameres",
+        "κάμερα"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "privacy",
+          "critical": true
+        },
+        {
+          "fact_key": "privacy_issue",
+          "op": "equals",
+          "value": "processing",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Αν υπάρχει ειδική φόρμα για το θέμα σας, χρησιμοποιήστε εκείνη."
+      ],
+      "exclusions_en": [
+        "Use the dedicated form if there is one for your issue."
+      ],
+      "warnings_el": [
+        "Η Αρχή δεν επιδικάζει χρηματική αποζημίωση για τη ζημιά που υποστήκατε (άρθρο 82 του ΓΚΠΔ)."
+      ],
+      "warnings_en": [
+        "The authority cannot award you damages under Article 82 of the GDPR."
+      ],
+      "evidence_checklist_el": [
+        "Ποιος χρησιμοποίησε ποια δεδομένα, πού και πότε",
+        "Σχετικό έγγραφο, σύνδεσμος ή στιγμιότυπο με ημερομηνία"
+      ],
+      "evidence_checklist_en": [
+        "Who used which data, where and when",
+        "Relevant document, link or dated screenshot"
+      ],
+      "deadline_rule": null,
+      "channel": {
+        "channel_type": "web_handoff",
+        "official_url": "https://www.dpa.gr/el/syndesi/prosvasi",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": true,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-29"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_dpa_general",
+        "src_dpa_kinds",
+        "src_gdpr_2016_679",
+        "src_dpa_portal"
+      ],
+      "version": "1.2.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Καταγράψτε τι διαπιστώσατε και συγκρίνετε τις διαθέσιμες φόρμες της Αρχής.",
+      "next_step_en": "Write down what you observed and compare the authority’s complaint forms.",
+      "reading_source_id": "src_dpa_general",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Η Αρχή έχει χωριστές φόρμες για την άσκηση δικαιωμάτων, τα διαφημιστικά τηλεφωνήματα και μηνύματα και τα ειδικά πληροφοριακά συστήματα. Αν σας καλύπτει κάποια από αυτές, επιστρέψτε στην επιλογή θέματος.",
+            "text_en": "There are separate forms for data rights, marketing calls, unwanted messages and specific information systems. If one fits, go back and choose that topic.",
+            "source_ids": [
+              "src_dpa_general",
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_general"
+          },
+          {
+            "text_el": "Για τη γενική καταγγελία η Αρχή συνιστά να ζητήσετε πρώτα εξηγήσεις από τον υπεύθυνο επεξεργασίας. Το άρθρο 77 του ΓΚΠΔ προβλέπει δικαίωμα καταγγελίας στην εποπτική αρχή.",
+            "text_en": "For a general complaint, the authority recommends asking the controller for an explanation first. Article 77 of the GDPR gives you the right to complain to a supervisory authority.",
+            "source_ids": [
+              "src_gdpr_2016_679",
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_gdpr_2016_679"
+          },
+          {
+            "text_el": "Συνδεθείτε στην πύλη της Αρχής ως πολίτης με τους κωδικούς σας στο Taxisnet. Επιλέξτε «Υποβολή καταγγελίας».",
+            "text_en": "Sign in to the authority’s portal as an individual with your Taxisnet account. Choose “Υποβολή καταγγελίας” to file a complaint.",
+            "source_ids": [
+              "src_dpa_portal",
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_portal"
+          },
+          {
+            "text_el": "Στη γενική φόρμα δηλώστε το όνομα ή την επωνυμία του καταγγελλόμενου και τη σχέση σας μαζί του. Αν εμπλέκονται κι άλλοι, εξηγήστε τον ρόλο τους.",
+            "text_en": "In the general form, name the person or organisation you are complaining about and explain your relationship. If others were involved, describe what each did.",
+            "source_ids": [
+              "src_dpa_general"
+            ]
+          },
+          {
+            "text_el": "Περιγράψτε το περιστατικό με ημερομηνίες και εξηγήστε τι θεωρείτε παράνομο. Στα «Συνημμένα» προσθέστε τα σχετικά αποδεικτικά και σημειώστε πού ακριβώς φαίνεται το πρόβλημα.",
+            "text_en": "Give dates and explain what you think was unlawful. Attach evidence under “Συνημμένα” and mark the passages that show the problem.",
+            "source_ids": [
+              "src_dpa_general"
+            ]
+          },
+          {
+            "text_el": "Ελέγξτε τα υποχρεωτικά πεδία και τα συνημμένα. Υποβάλετε τη φόρμα και κρατήστε την επιβεβαίωση. Αν δεν μπορείτε να συνδεθείτε για λόγο που μπορείτε να τεκμηριώσετε, δείτε στην Αρχή τους εναλλακτικούς τρόπους υποβολής.",
+            "text_en": "Check the required fields and attachments. Submit the form and keep the confirmation. If you can document why you can’t sign in, check the authority’s alternative filing methods.",
+            "source_ids": [
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_kinds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_dpa_calls",
+      "authority_id": "dpa",
+      "category": "privacy",
+      "remedy_type": "supervisory_complaint",
+      "territorial_scope": "GR",
+      "title_el": "Ανεπιθύμητα διαφημιστικά τηλεφωνήματα",
+      "title_en": "Unwanted marketing calls",
+      "summary_el": "Δείτε πώς να ζητήσετε να σταματήσουν οι κλήσεις και πότε μπορείτε να απευθυνθείτε στην Αρχή Προστασίας Δεδομένων.",
+      "summary_en": "Find out how to stop marketing calls and when to contact the data protection authority.",
+      "keywords": [
+        "διαφημιστικες κλησεις",
+        "διαφημιστικα τηλεφωνηματα",
+        "ανεπιθυμητες κλησεις",
+        "τηλεφωνικες πωλησεις",
+        "αρθρο 11",
+        "τηλεμαρκετινγκ",
+        "προωθητικες κλησεις",
+        "τηλεφωνικο κεντρο",
+        "marketing calls",
+        "sales calls",
+        "spam calls",
+        "telemarketing",
+        "robocalls",
+        "cold calls",
+        "diafimistika tilefonimata",
+        "anepithimites kliseis"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "privacy",
+          "critical": true
+        },
+        {
+          "fact_key": "privacy_issue",
+          "op": "equals",
+          "value": "calls",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Η φόρμα αφορά κλήσεις σε σύνδεση που είναι στο όνομά σας. Για διαφημιστικά SMS υπάρχει άλλη φόρμα."
+      ],
+      "exclusions_en": [
+        "Use this form for calls to a line registered in your name. There is a separate form for marketing texts."
+      ],
+      "warnings_el": [
+        "Η Αρχή δεν επιδικάζει χρηματική αποζημίωση για τη ζημιά που υποστήκατε (άρθρο 82 του ΓΚΠΔ)."
+      ],
+      "warnings_en": [
+        "The authority cannot award you damages under Article 82 of the GDPR."
+      ],
+      "evidence_checklist_el": [
+        "Ημερομηνία, ώρα, αριθμός που σας κάλεσε και αριθμός στον οποίο δεχτήκατε την κλήση",
+        "Διαφημιζόμενη εταιρεία και τυχόν προηγούμενη αντίρρηση ή εγγραφή στο μητρώο"
+      ],
+      "evidence_checklist_en": [
+        "Date, time, caller’s number and the number they called",
+        "Company advertised and any earlier objection or registration to block calls"
+      ],
+      "deadline_rule": null,
+      "channel": {
+        "channel_type": "web_handoff",
+        "official_url": "https://www.dpa.gr/el/syndesi/prosvasi",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": true,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-29"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_dpa_calls",
+        "src_dpa_calls_rules",
+        "src_eprivacy_art11",
+        "src_eprivacy_amendment",
+        "src_dpa_complaint_check",
+        "src_dpa_portal",
+        "src_dpa_kinds",
+        "src_dpa_portal_help"
+      ],
+      "version": "1.2.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Σημειώστε αν μιλήσατε με άνθρωπο ή ακούσατε μόνο ηχογραφημένο μήνυμα.",
+      "next_step_en": "Note whether you spoke to a person or only heard a recorded message.",
+      "reading_source_id": "src_dpa_calls",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Ελέγξτε σε ποιο όνομα είναι η σύνδεση. Την καταγγελία για την κλήση μπορεί να κάνει ο συνδρομητής. Αν σας λείπουν στοιχεία κλήσεων, ζητήστε τα από τον πάροχο.",
+            "text_en": "Check whose name is on the account. The subscriber can file the complaint. If you’re missing call details, ask the provider for a copy.",
+            "source_ids": [
+              "src_dpa_calls"
+            ],
+            "link_id": "src_dpa_calls"
+          },
+          {
+            "text_el": "Αν σας τηλεφώνησε εκπρόσωπος, μπορείτε να ζητήσετε από τη συγκεκριμένη εταιρεία να μη σας ξανακαλέσει. Κρατήστε την ημερομηνία και τον τρόπο που δηλώσατε την αντίρρησή σας.",
+            "text_en": "If you spoke to an agent, you can tell that advertiser to stop calling. Keep a note of when and how you objected.",
+            "source_ids": [
+              "src_dpa_calls_rules",
+              "src_eprivacy_art11",
+              "src_eprivacy_amendment"
+            ],
+            "link_id": "src_dpa_calls_rules"
+          },
+          {
+            "text_el": "Για γενική αντίρρηση, ζητήστε δωρεάν από τον πάροχο εγγραφή στο μητρώο του άρθρου 11 του ν. 3471/2006. Αν βασίζεστε στην εγγραφή, επιβεβαιώστε την ημερομηνία της. Η Αρχή ζητά να έχουν περάσει 30 ημέρες.",
+            "text_en": "To opt out of marketing calls generally, ask your provider to add you to the register under Article 11 of Law 3471/2006. It’s free. If you rely on registration, confirm the date. The authority requires 30 days to have passed.",
+            "source_ids": [
+              "src_eprivacy_amendment",
+              "src_dpa_calls_rules",
+              "src_eprivacy_art11",
+              "src_dpa_calls"
+            ],
+            "link_id": "src_eprivacy_amendment"
+          },
+          {
+            "text_el": "Αν ακούσατε μόνο ηχογραφημένο μήνυμα χωρίς δυνατότητα συνομιλίας, ελέγξτε αν είχατε δώσει προηγουμένως συγκατάθεση. Οι αυτοματοποιημένες διαφημιστικές κλήσεις την απαιτούν.",
+            "text_en": "If you only heard a recording and couldn’t speak to anyone, check whether you had given consent beforehand. Automated marketing calls require prior consent.",
+            "source_ids": [
+              "src_eprivacy_art11",
+              "src_eprivacy_amendment",
+              "src_dpa_calls"
+            ],
+            "link_id": "src_eprivacy_art11"
+          },
+          {
+            "text_el": "Αν δεν έχετε δηλώσει αντίρρηση ή δεν ξέρετε αν μπορείτε να προχωρήσετε, χρησιμοποιήστε πρώτα τον ψηφιακό βοηθό καταγγελιών της Αρχής. Ελέγξτε ποια στοιχεία ζητά για την κλήση που δεχτήκατε.",
+            "text_en": "If you haven’t objected or you’re unsure whether you can proceed, use the authority’s online complaint checker first. See what evidence it asks for about your call.",
+            "source_ids": [
+              "src_dpa_complaint_check",
+              "src_dpa_calls"
+            ],
+            "link_id": "src_dpa_complaint_check"
+          },
+          {
+            "text_el": "Συνδεθείτε στην πύλη της Αρχής ως πολίτης με τους κωδικούς σας στο Taxisnet. Επιλέξτε «Υποβολή καταγγελίας».",
+            "text_en": "Sign in to the authority’s portal as an individual with your Taxisnet account. Choose “Υποβολή καταγγελίας” to file a complaint.",
+            "source_ids": [
+              "src_dpa_portal",
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_portal"
+          },
+          {
+            "text_el": "Στη φόρμα για τηλεφωνικές κλήσεις προσθέστε με το «+» τον αριθμό σας και τον πάροχο. Συμπληρώστε την ημερομηνία εγγραφής ή πότε και πώς διατυπώσατε αντίρρηση.",
+            "text_en": "In the calls form, use “+” to add your number and provider. Enter the registration date or when and how you objected.",
+            "source_ids": [
+              "src_dpa_calls",
+              "src_dpa_calls_rules"
+            ]
+          },
+          {
+            "text_el": "Για κάθε κλήση δηλώστε ποιος διαφημιζόταν, τους δύο αριθμούς, ημερομηνία, ώρα και αν ήταν αυτοματοποιημένη. Αν ο αριθμός δεν φαινόταν, επισημάνετε την απόκρυψη στα σχόλια. Πατήστε «Καταχώρηση».",
+            "text_en": "For each call, identify the advertiser, both numbers, the date, time and whether it was automated. If the caller withheld their number, say so in the comments. Select “Καταχώρηση” to add the call.",
+            "source_ids": [
+              "src_dpa_calls"
+            ]
+          },
+          {
+            "text_el": "Αν η φόρμα εμφανίζει σφάλμα, περιγράψτε το στην τεχνική υποστήριξη της πύλης. Εκεί μην υποβάλετε την καταγγελία σας.",
+            "text_en": "If the form shows an error, describe it to the portal’s support team. Keep the complaint itself out of the support request.",
+            "source_ids": [
+              "src_dpa_portal_help"
+            ],
+            "link_id": "src_dpa_portal_help"
+          },
+          {
+            "text_el": "Ελέγξτε τα υποχρεωτικά πεδία και τα συνημμένα. Υποβάλετε τη φόρμα και κρατήστε την επιβεβαίωση. Αν δεν μπορείτε να συνδεθείτε για λόγο που μπορείτε να τεκμηριώσετε, δείτε στην Αρχή τους εναλλακτικούς τρόπους υποβολής.",
+            "text_en": "Check the required fields and attachments. Submit the form and keep the confirmation. If you can document why you can’t sign in, check the authority’s alternative filing methods.",
+            "source_ids": [
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_kinds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_dpa_messages",
+      "authority_id": "dpa",
+      "category": "privacy",
+      "remedy_type": "supervisory_complaint",
+      "territorial_scope": "GR",
+      "title_el": "Διαφημιστικά email και SMS που δεν ζητήσατε",
+      "title_en": "Unwanted marketing emails and texts",
+      "summary_el": "Κρατήστε το αρχικό μήνυμα. Η Αρχή Προστασίας Δεδομένων έχει ειδική φόρμα με τέσσερις ερωτήσεις για να δείτε αν μπορείτε να υποβάλετε καταγγελία.",
+      "summary_en": "Keep the original message. The data protection authority’s form starts with four questions to check whether you can file a complaint.",
+      "keywords": [
+        "ανεπιθυμητα μηνυματα",
+        "προωθητικα μηνυματα",
+        "διαφημιστικα sms",
+        "διαφημιστικα email",
+        "spam",
+        "unsubscribe",
+        "marketing texts",
+        "unsolicited email",
+        "spam emails",
+        "junk mail",
+        "sms spam",
+        "email spam",
+        "newsletter",
+        "anepithimita minimata",
+        "diafimistika sms"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "privacy",
+          "critical": true
+        },
+        {
+          "fact_key": "privacy_issue",
+          "op": "equals",
+          "value": "messages",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Για διαφημιστικά τηλεφωνήματα επιλέξτε τη φόρμα για κλήσεις."
+      ],
+      "exclusions_en": [
+        "For marketing calls, use the phone calls form."
+      ],
+      "warnings_el": [
+        "Η Αρχή δεν επιδικάζει χρηματική αποζημίωση για τη ζημιά που υποστήκατε (άρθρο 82 του ΓΚΠΔ)."
+      ],
+      "warnings_en": [
+        "The authority cannot award you damages under Article 82 of the GDPR."
+      ],
+      "evidence_checklist_el": [
+        "Αποστολέας, παραλήπτης, περιεχόμενο και ημερομηνία του μηνύματος",
+        "Προηγούμενη συναλλαγή και τυχόν αίτημα διακοπής των μηνυμάτων"
+      ],
+      "evidence_checklist_en": [
+        "Sender, recipient, message and date",
+        "Previous transaction and any request to stop the messages"
+      ],
+      "deadline_rule": null,
+      "channel": {
+        "channel_type": "web_handoff",
+        "official_url": "https://www.dpa.gr/el/syndesi/prosvasi",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": true,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-29"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_dpa_spam",
+        "src_eprivacy_art11",
+        "src_eprivacy_amendment",
+        "src_dpa_portal",
+        "src_dpa_kinds"
+      ],
+      "version": "1.2.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Ελέγξτε αν είχατε δώσει συγκατάθεση ή αν είχατε παλιότερη συναλλαγή με τον αποστολέα.",
+      "next_step_en": "Check whether you gave consent or previously did business with the sender.",
+      "reading_source_id": "src_dpa_spam",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Κατά κανόνα χρειάζεται προηγούμενη συγκατάθεση. Αν είχατε συναλλαγή με τον αποστολέα, ελέγξτε αν απέκτησε νόμιμα τα στοιχεία σας τότε και αν προωθεί δικά του παρόμοια προϊόντα ή υπηρεσίες.",
+            "text_en": "The sender generally needs your prior consent. If you did business with them, check whether they lawfully obtained your details in that transaction and are promoting similar goods or services of their own.",
+            "source_ids": [
+              "src_eprivacy_art11",
+              "src_eprivacy_amendment",
+              "src_dpa_spam"
+            ],
+            "link_id": "src_eprivacy_art11"
+          },
+          {
+            "text_el": "Για την εξαίρεση του άρθρου 11 παρ. 3 ελέγξτε ακόμη αν είχατε σαφή, εύκολη και δωρεάν δυνατότητα άρνησης όταν δώσατε τα στοιχεία σας και σε κάθε μήνυμα. Αν αρνηθήκατε, κρατήστε την απόδειξη.",
+            "text_en": "For the exception in Article 11(3), also check whether there was a clear, easy and free way to opt out when your details were collected and in every message. Keep proof if you opted out.",
+            "source_ids": [
+              "src_dpa_spam",
+              "src_eprivacy_art11",
+              "src_eprivacy_amendment"
+            ]
+          },
+          {
+            "text_el": "Συνδεθείτε στην πύλη της Αρχής ως πολίτης με τους κωδικούς σας στο Taxisnet. Επιλέξτε «Υποβολή καταγγελίας».",
+            "text_en": "Sign in to the authority’s portal as an individual with your Taxisnet account. Choose “Υποβολή καταγγελίας” to file a complaint.",
+            "source_ids": [
+              "src_dpa_portal",
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_portal"
+          },
+          {
+            "text_el": "Στη φόρμα για ανεπιθύμητα email ή SMS απαντήστε στις τέσσερις ερωτήσεις της «Αξιολόγησης καταγγελίας». Αν το αποτέλεσμα δεν επιτρέπει να συνεχίσετε, πατήστε «Κλείσιμο».",
+            "text_en": "In the email and SMS form, answer the four questions under “Αξιολόγηση καταγγελίας”. If the result says you can’t proceed, select “Κλείσιμο” to close the form.",
+            "source_ids": [
+              "src_dpa_spam"
+            ],
+            "link_id": "src_dpa_spam"
+          },
+          {
+            "text_el": "Αν μπορείτε να προχωρήσετε, δηλώστε ποιον αφορά η καταγγελία και τη σχέση σας μαζί του. Επιλέξτε email ή SMS και γράψτε στη φόρμα τη διεύθυνση ή τον αριθμό όπου λάβατε το μήνυμα.",
+            "text_en": "If you can proceed, name the person or organisation you’re complaining about and explain your relationship. Choose email or SMS and enter the address or number where the message arrived.",
+            "source_ids": [
+              "src_dpa_spam"
+            ]
+          },
+          {
+            "text_el": "Εξηγήστε τυχόν προηγούμενη συναλλαγή και πότε ζητήσατε να σταματήσουν τα μηνύματα. Επισυνάψτε το μήνυμα και ό,τι αποδεικνύει την αντίρρησή σας, αν υπάρχει.",
+            "text_en": "Describe any previous transaction and when you asked the sender to stop. Attach the message and any proof that you objected.",
+            "source_ids": [
+              "src_dpa_spam"
+            ]
+          },
+          {
+            "text_el": "Ελέγξτε τα υποχρεωτικά πεδία και τα συνημμένα. Υποβάλετε τη φόρμα και κρατήστε την επιβεβαίωση. Αν δεν μπορείτε να συνδεθείτε για λόγο που μπορείτε να τεκμηριώσετε, δείτε στην Αρχή τους εναλλακτικούς τρόπους υποβολής.",
+            "text_en": "Check the required fields and attachments. Submit the form and keep the confirmation. If you can document why you can’t sign in, check the authority’s alternative filing methods.",
+            "source_ids": [
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_kinds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_dpa_sis",
+      "authority_id": "dpa",
+      "category": "privacy",
+      "remedy_type": "supervisory_complaint",
+      "territorial_scope": "GR",
+      "title_el": "Έλεγχος καταχώρισης στο Σένγκεν",
+      "title_en": "Check a Schengen alert",
+      "summary_el": "Αν θέλετε να μάθετε ποια στοιχεία σας τηρούνται στο SIS ή να ζητήσετε διόρθωση ή διαγραφή, δείτε πώς απευθύνεστε στο ελληνικό τμήμα SIRENE.",
+      "summary_en": "Find out how to ask the Greek SIRENE bureau what the SIS holds about you or request a correction or erasure.",
+      "keywords": [
+        "σενγκεν",
+        "schengen",
+        "καταχωριση sis",
+        "sirene",
+        "πληροφοριων σενγκεν",
+        "sis alert",
+        "schengen alert",
+        "sengken"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "privacy",
+          "critical": true
+        },
+        {
+          "fact_key": "privacy_issue",
+          "op": "equals",
+          "value": "systems",
+          "critical": true
+        },
+        {
+          "fact_key": "privacy_system",
+          "op": "equals",
+          "value": "sis",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Η ειδική φόρμα της Αρχής προϋποθέτει ότι ασκήσατε πρώτα δικαίωμα στον φορέα που επεξεργάζεται τα δεδομένα."
+      ],
+      "exclusions_en": [
+        "To use the authority’s special complaint form, first exercise your right with the controller."
+      ],
+      "warnings_el": [
+        "Αν έχετε λάβει απόφαση για την είσοδο ή τη διαμονή σας, ελέγξτε χωριστά πώς και μέχρι πότε μπορείτε να την προσβάλετε."
+      ],
+      "warnings_en": [
+        "If you received an entry or residence decision, check separately how to challenge it and by when."
+      ],
+      "evidence_checklist_el": [
+        "Σύστημα, υπηρεσία και στοιχεία αναφοράς της καταχώρισης, αν τα γνωρίζετε",
+        "Αρχικό αίτημα, ημερομηνία, τρόπος υποβολής και τυχόν απάντηση"
+      ],
+      "evidence_checklist_en": [
+        "System, authority and record reference, if known",
+        "First request, date, how you filed it and any reply"
+      ],
+      "deadline_rule": null,
+      "channel": {
+        "channel_type": "web_handoff",
+        "official_url": "https://www.dpa.gr/el/syndesi/prosvasi",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": true,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-29"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_dpa_systems",
+        "src_sis_access",
+        "src_sis_1861",
+        "src_sis_1862",
+        "src_dpa_portal",
+        "src_dpa_kinds"
+      ],
+      "version": "1.2.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Ελέγξτε τα δικαιολογητικά που ζητά η Ελληνική Αστυνομία για την ταυτοποίησή σας.",
+      "next_step_en": "Check which proof of identity the Hellenic Police require.",
+      "reading_source_id": "src_dpa_systems",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Στην ενότητα για τα δικαιώματά σας στο SIS δείτε τι μπορείτε να ζητήσετε από το ελληνικό τμήμα SIRENE. Προσδιορίστε αν ζητάτε πρόσβαση, διόρθωση ανακριβών στοιχείων ή διαγραφή στοιχείων που θεωρείτε ότι τηρούνται παράνομα.",
+            "text_en": "Check the SIS rights section for requests to the Greek SIRENE bureau. Say whether you want access, correction of inaccurate data or erasure of data you believe are held unlawfully.",
+            "source_ids": [
+              "src_sis_access",
+              "src_sis_1861",
+              "src_sis_1862"
+            ],
+            "link_id": "src_sis_access"
+          },
+          {
+            "text_el": "Ακολουθήστε τις οδηγίες της Αστυνομίας για αποστολή με email, ταχυδρομικά ή μέσω ελληνικής προξενικής αρχής. Χρειάζονται επικυρωμένο αντίγραφο εγγράφου ταυτοποίησης, στοιχεία επικοινωνίας και, για εκπρόσωπο, εξουσιοδότηση ή πληρεξούσιο.",
+            "text_en": "Follow the police instructions for filing by email, post or through a Greek consulate. Include a certified copy of your ID and contact details. Representatives also need written authorisation or a power of attorney.",
+            "source_ids": [
+              "src_sis_access"
+            ]
+          },
+          {
+            "text_el": "Η προσφυγή στην Αρχή αφορά την άσκηση δικαιώματος για τα δεδομένα σας. Αν δεν πήρατε απάντηση, η φόρμα ζητά να έχει περάσει ένας μήνας από το αίτημα. Ελέγξτε και τυχόν παράταση. Αν πήρατε απάντηση, εξηγήστε γιατί δεν σας καλύπτει.",
+            "text_en": "The complaint concerns your data rights. If you have no reply, the form requires a month to have passed since your request. Check any extension too. If you got a reply, explain why it falls short.",
+            "source_ids": [
+              "src_dpa_systems"
+            ],
+            "link_id": "src_dpa_systems"
+          },
+          {
+            "text_el": "Συνδεθείτε στην πύλη της Αρχής ως πολίτης με τους κωδικούς σας στο Taxisnet. Επιλέξτε «Υποβολή καταγγελίας».",
+            "text_en": "Sign in to the authority’s portal as an individual with your Taxisnet account. Choose “Υποβολή καταγγελίας” to file a complaint.",
+            "source_ids": [
+              "src_dpa_portal",
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_portal"
+          },
+          {
+            "text_el": "Ανοίξτε τη φόρμα «Schengen/VIS/Eurodac». Επιλέξτε όσα συστήματα αφορά το αίτημα. Στις επιλογές υπάρχει και ο ΕΚΑΝΑ. Δηλώστε πότε και πώς ασκήσατε το δικαίωμά σας.",
+            "text_en": "Open the “Schengen/VIS/Eurodac” form. Select all systems your request concerns. EKANA is also on the list. Enter when and how you exercised your right.",
+            "source_ids": [
+              "src_dpa_systems"
+            ]
+          },
+          {
+            "text_el": "Περιγράψτε τι συνέβη. Επισυνάψτε το αρχικό αίτημα, τυχόν απάντηση και τα αναγκαία αποδεικτικά. Στα πολυσέλιδα έγγραφα σημειώστε τις σχετικές παραγράφους.",
+            "text_en": "Describe what happened. Attach the original request, any reply and the evidence you need. Mark the relevant passages in longer documents.",
+            "source_ids": [
+              "src_dpa_systems"
+            ]
+          },
+          {
+            "text_el": "Ελέγξτε τα υποχρεωτικά πεδία και τα συνημμένα. Υποβάλετε τη φόρμα και κρατήστε την επιβεβαίωση. Αν δεν μπορείτε να συνδεθείτε για λόγο που μπορείτε να τεκμηριώσετε, δείτε στην Αρχή τους εναλλακτικούς τρόπους υποβολής.",
+            "text_en": "Check the required fields and attachments. Submit the form and keep the confirmation. If you can document why you can’t sign in, check the authority’s alternative filing methods.",
+            "source_ids": [
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_kinds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_dpa_vis",
+      "authority_id": "dpa",
+      "category": "privacy",
+      "remedy_type": "supervisory_complaint",
+      "territorial_scope": "GR",
+      "title_el": "Τα στοιχεία της αίτησής σας για βίζα",
+      "title_en": "Your visa application data",
+      "summary_el": "Το Υπουργείο Εξωτερικών διαθέτει χωριστές αιτήσεις για πρόσβαση και για διόρθωση ή διαγραφή δεδομένων στο ελληνικό σύστημα θεωρήσεων N.VIS.",
+      "summary_en": "The Greek foreign ministry provides one form for access to N.VIS visa data and another for correction or erasure.",
+      "keywords": [
+        "δεδομενα vis",
+        "n.vis",
+        "στοιχεια βιζας",
+        "θεωρηση εισοδου",
+        "συστημα θεωρησεων",
+        "visa data",
+        "visa information system",
+        "schengen visa records"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "privacy",
+          "critical": true
+        },
+        {
+          "fact_key": "privacy_issue",
+          "op": "equals",
+          "value": "systems",
+          "critical": true
+        },
+        {
+          "fact_key": "privacy_system",
+          "op": "equals",
+          "value": "vis",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Η ειδική φόρμα της Αρχής προϋποθέτει ότι ασκήσατε πρώτα δικαίωμα στον φορέα που επεξεργάζεται τα δεδομένα."
+      ],
+      "exclusions_en": [
+        "To use the authority’s special complaint form, first exercise your right with the controller."
+      ],
+      "warnings_el": [
+        "Αν έχετε λάβει απόφαση για την είσοδο ή τη διαμονή σας, ελέγξτε χωριστά πώς και μέχρι πότε μπορείτε να την προσβάλετε."
+      ],
+      "warnings_en": [
+        "If you received an entry or residence decision, check separately how to challenge it and by when."
+      ],
+      "evidence_checklist_el": [
+        "Σύστημα, υπηρεσία και στοιχεία αναφοράς της καταχώρισης, αν τα γνωρίζετε",
+        "Αρχικό αίτημα, ημερομηνία, τρόπος υποβολής και τυχόν απάντηση"
+      ],
+      "evidence_checklist_en": [
+        "System, authority and record reference, if known",
+        "First request, date, how you filed it and any reply"
+      ],
+      "deadline_rule": null,
+      "channel": {
+        "channel_type": "web_handoff",
+        "official_url": "https://www.dpa.gr/el/syndesi/prosvasi",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": true,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-29"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_dpa_systems",
+        "src_vis_access",
+        "src_vis_767",
+        "src_vis_1134",
+        "src_vis_access_form",
+        "src_gdpr_2016_679",
+        "src_vis_correction_form",
+        "src_dpa_portal",
+        "src_dpa_kinds"
+      ],
+      "version": "1.2.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Επιλέξτε το έντυπο N.VIS που αντιστοιχεί στο αίτημά σας.",
+      "next_step_en": "Choose the N.VIS form for your request.",
+      "reading_source_id": "src_dpa_systems",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Ελέγξτε ότι το αίτημα αφορά στοιχεία που τηρούνται στην Ελλάδα στο N.VIS. Στη σελίδα του Υπουργείου θα βρείτε και τα δύο έντυπα στα ελληνικά και στα αγγλικά. Επιλέξτε το κατάλληλο από τα δύο επόμενα βήματα.",
+            "text_en": "Check that your request concerns records in Greece’s N.VIS. Both forms are available in Greek and English on the ministry website. Choose the one you need from the next two steps.",
+            "source_ids": [
+              "src_vis_access",
+              "src_vis_767",
+              "src_vis_1134"
+            ],
+            "link_id": "src_vis_access"
+          },
+          {
+            "text_el": "Για να μάθετε ποια δεδομένα σας τηρούνται, συμπληρώστε την αίτηση πρόσβασης. Ξεχωρίστε τα υποχρεωτικά στοιχεία από τις προαιρετικές πληροφορίες για την αναζήτηση.",
+            "text_en": "To find out which data are held about you, complete the access form. Check which fields are required and which details are optional aids to the search.",
+            "source_ids": [
+              "src_vis_access_form",
+              "src_vis_767",
+              "src_gdpr_2016_679"
+            ],
+            "link_id": "src_vis_access_form"
+          },
+          {
+            "text_el": "Για διόρθωση ή διαγραφή χρησιμοποιήστε το δεύτερο έντυπο. Προσδιορίστε ποια στοιχεία αφορά το αίτημα και εξηγήστε τους λόγους.",
+            "text_en": "For correction or erasure, use the second form. Identify the data you mean and explain why you want the change.",
+            "source_ids": [
+              "src_vis_correction_form",
+              "src_vis_767",
+              "src_gdpr_2016_679"
+            ],
+            "link_id": "src_vis_correction_form"
+          },
+          {
+            "text_el": "Γράψτε με ευανάγνωστα κεφαλαία. Ελέγξτε τα αντίγραφα εγγράφων που ζητά το έντυπο και στείλτε την αίτηση στη διεύθυνση που αναγράφει. Κρατήστε αποδεικτικό.",
+            "text_en": "Use clear block capitals. Check which copies of documents your form requires and send it to the address it gives. Keep proof of posting.",
+            "source_ids": [
+              "src_vis_access_form",
+              "src_vis_correction_form"
+            ]
+          },
+          {
+            "text_el": "Η προσφυγή στην Αρχή αφορά την άσκηση δικαιώματος για τα δεδομένα σας. Αν δεν πήρατε απάντηση, η φόρμα ζητά να έχει περάσει ένας μήνας από το αίτημα. Ελέγξτε και τυχόν παράταση. Αν πήρατε απάντηση, εξηγήστε γιατί δεν σας καλύπτει.",
+            "text_en": "The complaint concerns your data rights. If you have no reply, the form requires a month to have passed since your request. Check any extension too. If you got a reply, explain why it falls short.",
+            "source_ids": [
+              "src_dpa_systems"
+            ],
+            "link_id": "src_dpa_systems"
+          },
+          {
+            "text_el": "Συνδεθείτε στην πύλη της Αρχής ως πολίτης με τους κωδικούς σας στο Taxisnet. Επιλέξτε «Υποβολή καταγγελίας».",
+            "text_en": "Sign in to the authority’s portal as an individual with your Taxisnet account. Choose “Υποβολή καταγγελίας” to file a complaint.",
+            "source_ids": [
+              "src_dpa_portal",
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_portal"
+          },
+          {
+            "text_el": "Ανοίξτε τη φόρμα «Schengen/VIS/Eurodac». Επιλέξτε όσα συστήματα αφορά το αίτημα. Στις επιλογές υπάρχει και ο ΕΚΑΝΑ. Δηλώστε πότε και πώς ασκήσατε το δικαίωμά σας.",
+            "text_en": "Open the “Schengen/VIS/Eurodac” form. Select all systems your request concerns. EKANA is also on the list. Enter when and how you exercised your right.",
+            "source_ids": [
+              "src_dpa_systems"
+            ]
+          },
+          {
+            "text_el": "Περιγράψτε τι συνέβη. Επισυνάψτε το αρχικό αίτημα, τυχόν απάντηση και τα αναγκαία αποδεικτικά. Στα πολυσέλιδα έγγραφα σημειώστε τις σχετικές παραγράφους.",
+            "text_en": "Describe what happened. Attach the original request, any reply and the evidence you need. Mark the relevant passages in longer documents.",
+            "source_ids": [
+              "src_dpa_systems"
+            ]
+          },
+          {
+            "text_el": "Ελέγξτε τα υποχρεωτικά πεδία και τα συνημμένα. Υποβάλετε τη φόρμα και κρατήστε την επιβεβαίωση. Αν δεν μπορείτε να συνδεθείτε για λόγο που μπορείτε να τεκμηριώσετε, δείτε στην Αρχή τους εναλλακτικούς τρόπους υποβολής.",
+            "text_en": "Check the required fields and attachments. Submit the form and keep the confirmation. If you can document why you can’t sign in, check the authority’s alternative filing methods.",
+            "source_ids": [
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_kinds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_dpa_eurodac",
+      "authority_id": "dpa",
+      "category": "privacy",
+      "remedy_type": "supervisory_complaint",
+      "territorial_scope": "GR",
+      "title_el": "Πρόσβαση, διόρθωση ή διαγραφή στο Eurodac",
+      "title_en": "Access, correct or erase Eurodac records",
+      "summary_el": "Αναζητήστε την υπηρεσία που καταχώρισε ή επεξεργάστηκε τα δεδομένα σας. Η αρμόδια αρχή εξαρτάται από τη διαδικασία που ακολουθήθηκε.",
+      "summary_en": "Find out which authority entered or processed your data. The right contact depends on the procedure you went through.",
+      "keywords": [
+        "eurodac",
+        "δακτυλικα αποτυπωματα ασυλο",
+        "asylum fingerprints",
+        "asylum biometric data",
+        "ευρωντακ",
+        "eurodak"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "privacy",
+          "critical": true
+        },
+        {
+          "fact_key": "privacy_issue",
+          "op": "equals",
+          "value": "systems",
+          "critical": true
+        },
+        {
+          "fact_key": "privacy_system",
+          "op": "equals",
+          "value": "eurodac",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Η ειδική φόρμα της Αρχής προϋποθέτει ότι ασκήσατε πρώτα δικαίωμα στον φορέα που επεξεργάζεται τα δεδομένα."
+      ],
+      "exclusions_en": [
+        "To use the authority’s special complaint form, first exercise your right with the controller."
+      ],
+      "warnings_el": [
+        "Αν έχετε λάβει απόφαση για την είσοδο ή τη διαμονή σας, ελέγξτε χωριστά πώς και μέχρι πότε μπορείτε να την προσβάλετε."
+      ],
+      "warnings_en": [
+        "If you received an entry or residence decision, check separately how to challenge it and by when."
+      ],
+      "evidence_checklist_el": [
+        "Σύστημα, υπηρεσία και στοιχεία αναφοράς της καταχώρισης, αν τα γνωρίζετε",
+        "Αρχικό αίτημα, ημερομηνία, τρόπος υποβολής και τυχόν απάντηση"
+      ],
+      "evidence_checklist_en": [
+        "System, authority and record reference, if known",
+        "First request, date, how you filed it and any reply"
+      ],
+      "deadline_rule": null,
+      "channel": {
+        "channel_type": "web_handoff",
+        "official_url": "https://www.dpa.gr/el/syndesi/prosvasi",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": true,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-29"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_dpa_systems",
+        "src_eurodac_services",
+        "src_eurodac_1358",
+        "src_eurodac_requests",
+        "src_eurodac_contact",
+        "src_dpa_portal",
+        "src_dpa_kinds"
+      ],
+      "version": "1.2.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Στην ενημέρωση που λάβατε για το Eurodac βρείτε την υπηρεσία και τα στοιχεία επικοινωνίας της.",
+      "next_step_en": "Look for the authority’s name and contact details in the Eurodac notice you received.",
+      "reading_source_id": "src_dpa_systems",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Συγκρίνετε την ενημέρωση που λάβατε με το άρθρο 246 του ν. 5307/2026. Ανάλογα με τη διαδικασία μπορεί να είναι αρμόδια η Υπηρεσία Υποδοχής και Ταυτοποίησης, η Υπηρεσία Ασύλου, το Υπουργείο Εξωτερικών ή η Αστυνομία κατά τον έλεγχο διαλογής.",
+            "text_en": "Compare your notice with Article 246 of Law 5307/2026. Depending on the procedure, the authority may be the Reception and Identification Service, the Asylum Service, the foreign ministry or the police during screening.",
+            "source_ids": [
+              "src_eurodac_services",
+              "src_eurodac_1358",
+              "src_eurodac_requests"
+            ],
+            "link_id": "src_eurodac_services"
+          },
+          {
+            "text_el": "Αν την καταχώριση έκανε η Υπηρεσία Ασύλου, θα βρείτε τα στοιχεία επικοινωνίας της στη σελίδα της Αρχής για το Eurodac. Διευκρινίστε αν ζητάτε πρόσβαση, διόρθωση ή διαγραφή.",
+            "text_en": "If the Asylum Service made the entry, find its contact details on the authority’s Eurodac page. Say whether you want access, correction or erasure.",
+            "source_ids": [
+              "src_eurodac_contact",
+              "src_eurodac_1358"
+            ],
+            "link_id": "src_eurodac_contact"
+          },
+          {
+            "text_el": "Στείλτε το αίτημα γραπτώς ή ηλεκτρονικά στην αρχή που καταχώρισε ή επεξεργάστηκε τα δεδομένα. Κρατήστε αντίγραφο και αποδεικτικό παραλαβής. Το άρθρο 252 προβλέπει και πιθανό περιορισμό των δικαιωμάτων.",
+            "text_en": "Send the request in writing or electronically to the authority that entered or processed the data. Keep a copy and proof of receipt. Article 252 also allows restrictions on these rights in certain cases.",
+            "source_ids": [
+              "src_eurodac_requests",
+              "src_eurodac_1358"
+            ],
+            "link_id": "src_eurodac_requests"
+          },
+          {
+            "text_el": "Η προσφυγή στην Αρχή αφορά την άσκηση δικαιώματος για τα δεδομένα σας. Αν δεν πήρατε απάντηση, η φόρμα ζητά να έχει περάσει ένας μήνας από το αίτημα. Ελέγξτε και τυχόν παράταση. Αν πήρατε απάντηση, εξηγήστε γιατί δεν σας καλύπτει.",
+            "text_en": "The complaint concerns your data rights. If you have no reply, the form requires a month to have passed since your request. Check any extension too. If you got a reply, explain why it falls short.",
+            "source_ids": [
+              "src_dpa_systems"
+            ],
+            "link_id": "src_dpa_systems"
+          },
+          {
+            "text_el": "Συνδεθείτε στην πύλη της Αρχής ως πολίτης με τους κωδικούς σας στο Taxisnet. Επιλέξτε «Υποβολή καταγγελίας».",
+            "text_en": "Sign in to the authority’s portal as an individual with your Taxisnet account. Choose “Υποβολή καταγγελίας” to file a complaint.",
+            "source_ids": [
+              "src_dpa_portal",
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_portal"
+          },
+          {
+            "text_el": "Ανοίξτε τη φόρμα «Schengen/VIS/Eurodac». Επιλέξτε όσα συστήματα αφορά το αίτημα. Στις επιλογές υπάρχει και ο ΕΚΑΝΑ. Δηλώστε πότε και πώς ασκήσατε το δικαίωμά σας.",
+            "text_en": "Open the “Schengen/VIS/Eurodac” form. Select all systems your request concerns. EKANA is also on the list. Enter when and how you exercised your right.",
+            "source_ids": [
+              "src_dpa_systems"
+            ]
+          },
+          {
+            "text_el": "Περιγράψτε τι συνέβη. Επισυνάψτε το αρχικό αίτημα, τυχόν απάντηση και τα αναγκαία αποδεικτικά. Στα πολυσέλιδα έγγραφα σημειώστε τις σχετικές παραγράφους.",
+            "text_en": "Describe what happened. Attach the original request, any reply and the evidence you need. Mark the relevant passages in longer documents.",
+            "source_ids": [
+              "src_dpa_systems"
+            ]
+          },
+          {
+            "text_el": "Ελέγξτε τα υποχρεωτικά πεδία και τα συνημμένα. Υποβάλετε τη φόρμα και κρατήστε την επιβεβαίωση. Αν δεν μπορείτε να συνδεθείτε για λόγο που μπορείτε να τεκμηριώσετε, δείτε στην Αρχή τους εναλλακτικούς τρόπους υποβολής.",
+            "text_en": "Check the required fields and attachments. Submit the form and keep the confirmation. If you can document why you can’t sign in, check the authority’s alternative filing methods.",
+            "source_ids": [
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_kinds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_dpa_ekana",
+      "authority_id": "dpa",
+      "category": "privacy",
+      "remedy_type": "supervisory_complaint",
+      "territorial_scope": "GR",
+      "title_el": "Καταχώριση στον ΕΚΑΝΑ και αίτημα διαγραφής",
+      "title_en": "Request removal of an EKANA entry",
+      "summary_el": "Δείτε ποια υπηρεσία εξετάζει την αίτηση διαγραφής και πώς διαφέρει η διαδικασία αυτή από μια προσφυγή για τα προσωπικά σας δεδομένα.",
+      "summary_en": "Find out who handles a removal request and how that procedure differs from a complaint about your data rights.",
+      "keywords": [
+        "εκανα",
+        "ekana",
+        "καταλογος ανεπιθυμητων αλλοδαπων",
+        "διαγραφη απο τον εκανα",
+        "entry ban register",
+        "undesirable aliens",
+        "εθνικος καταλογος ανεπιθυμητων"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "privacy",
+          "critical": true
+        },
+        {
+          "fact_key": "privacy_issue",
+          "op": "equals",
+          "value": "systems",
+          "critical": true
+        },
+        {
+          "fact_key": "privacy_system",
+          "op": "equals",
+          "value": "ekana",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Η ειδική φόρμα της Αρχής προϋποθέτει ότι ασκήσατε πρώτα δικαίωμα στον φορέα που επεξεργάζεται τα δεδομένα."
+      ],
+      "exclusions_en": [
+        "To use the authority’s special complaint form, first exercise your right with the controller."
+      ],
+      "warnings_el": [
+        "Αν έχετε λάβει απόφαση για την είσοδο ή τη διαμονή σας, ελέγξτε χωριστά πώς και μέχρι πότε μπορείτε να την προσβάλετε."
+      ],
+      "warnings_en": [
+        "If you received an entry or residence decision, check separately how to challenge it and by when."
+      ],
+      "evidence_checklist_el": [
+        "Σύστημα, υπηρεσία και στοιχεία αναφοράς της καταχώρισης, αν τα γνωρίζετε",
+        "Αρχικό αίτημα, ημερομηνία, τρόπος υποβολής και τυχόν απάντηση"
+      ],
+      "evidence_checklist_en": [
+        "System, authority and record reference, if known",
+        "First request, date, how you filed it and any reply"
+      ],
+      "deadline_rule": null,
+      "channel": {
+        "channel_type": "web_handoff",
+        "official_url": "https://www.dpa.gr/el/syndesi/prosvasi",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": true,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-29"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_dpa_systems",
+        "src_ekana_mitos",
+        "src_ekana_2012",
+        "src_ekana_2017",
+        "src_gdpr_2016_679",
+        "src_ekana_removal",
+        "src_dpa_portal",
+        "src_dpa_kinds"
+      ],
+      "version": "1.2.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Βρείτε την απόφαση εγγραφής, αν την έχετε. Ελέγξτε στον Μίτο ποια διαδικασία διαγραφής σας αφορά.",
+      "next_step_en": "Find the decision to list you, if you have it. Check the Mitos registry for the removal procedure that applies.",
+      "reading_source_id": "src_dpa_systems",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Αν ζητάτε άρση διοικητικού μέτρου, ελέγξτε πρώτα στον Μίτο τις προϋποθέσεις για τη συγκεκριμένη απόφαση. Αν το ζήτημά σας αφορά μόνο την πρόσβαση στα δεδομένα σας, ζητήστε πρόσβαση από την υπηρεσία που τα τηρεί.",
+            "text_en": "If you want an administrative measure lifted, check the conditions for that decision in the Mitos registry first. If you only want access to your records, ask the authority that holds them.",
+            "source_ids": [
+              "src_ekana_mitos",
+              "src_ekana_2012",
+              "src_ekana_2017",
+              "src_gdpr_2016_679",
+              "src_dpa_systems"
+            ],
+            "link_id": "src_ekana_mitos"
+          },
+          {
+            "text_el": "Για διαγραφή από τον ΕΚΑΝΑ δείτε ποια υπηρεσία αλλοδαπών είναι αρμόδια στην Αττική ή στη Θεσσαλονίκη. Για την υπόλοιπη Ελλάδα ελέγξτε την τοπική Διεύθυνση Αστυνομίας.",
+            "text_en": "For removal from EKANA, check which police immigration office handles your case in Attica or Thessaloniki. Elsewhere in Greece, check with the local police directorate.",
+            "source_ids": [
+              "src_ekana_removal",
+              "src_ekana_mitos",
+              "src_ekana_2017"
+            ],
+            "link_id": "src_ekana_removal"
+          },
+          {
+            "text_el": "Πριν στείλετε αίτηση διαγραφής, ελέγξτε τις οδηγίες για προξενική υποβολή ή επισημείωση της Χάγης, όπου απαιτείται. Ετοιμάστε επικυρωμένο αντίγραφο διαβατηρίου ή τίτλου διαμονής και τα έγγραφα που στηρίζουν το αίτημα.",
+            "text_en": "Before applying for removal, check the instructions for filing through a consulate or obtaining an apostille where required. Prepare a certified copy of your passport or residence permit and supporting documents.",
+            "source_ids": [
+              "src_ekana_removal",
+              "src_ekana_mitos"
+            ]
+          },
+          {
+            "text_el": "Για προσφυγή στην Αρχή Προστασίας Δεδομένων χρειάζεται να έχετε ασκήσει πρώτα δικαίωμα για τα δεδομένα σας στον υπεύθυνο επεξεργασίας. Μια αίτηση άρσης του διοικητικού μέτρου από μόνη της μπορεί να μην αρκεί.",
+            "text_en": "To complain to the data protection authority, first exercise a data right with the controller. A request to lift the administrative measure alone may be insufficient.",
+            "source_ids": [
+              "src_dpa_systems",
+              "src_ekana_mitos",
+              "src_gdpr_2016_679"
+            ]
+          },
+          {
+            "text_el": "Η προσφυγή στην Αρχή αφορά την άσκηση δικαιώματος για τα δεδομένα σας. Αν δεν πήρατε απάντηση, η φόρμα ζητά να έχει περάσει ένας μήνας από το αίτημα. Ελέγξτε και τυχόν παράταση. Αν πήρατε απάντηση, εξηγήστε γιατί δεν σας καλύπτει.",
+            "text_en": "The complaint concerns your data rights. If you have no reply, the form requires a month to have passed since your request. Check any extension too. If you got a reply, explain why it falls short.",
+            "source_ids": [
+              "src_dpa_systems"
+            ],
+            "link_id": "src_dpa_systems"
+          },
+          {
+            "text_el": "Συνδεθείτε στην πύλη της Αρχής ως πολίτης με τους κωδικούς σας στο Taxisnet. Επιλέξτε «Υποβολή καταγγελίας».",
+            "text_en": "Sign in to the authority’s portal as an individual with your Taxisnet account. Choose “Υποβολή καταγγελίας” to file a complaint.",
+            "source_ids": [
+              "src_dpa_portal",
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_portal"
+          },
+          {
+            "text_el": "Ανοίξτε τη φόρμα «Schengen/VIS/Eurodac». Επιλέξτε όσα συστήματα αφορά το αίτημα. Στις επιλογές υπάρχει και ο ΕΚΑΝΑ. Δηλώστε πότε και πώς ασκήσατε το δικαίωμά σας.",
+            "text_en": "Open the “Schengen/VIS/Eurodac” form. Select all systems your request concerns. EKANA is also on the list. Enter when and how you exercised your right.",
+            "source_ids": [
+              "src_dpa_systems"
+            ]
+          },
+          {
+            "text_el": "Περιγράψτε τι συνέβη. Επισυνάψτε το αρχικό αίτημα, τυχόν απάντηση και τα αναγκαία αποδεικτικά. Στα πολυσέλιδα έγγραφα σημειώστε τις σχετικές παραγράφους.",
+            "text_en": "Describe what happened. Attach the original request, any reply and the evidence you need. Mark the relevant passages in longer documents.",
+            "source_ids": [
+              "src_dpa_systems"
+            ]
+          },
+          {
+            "text_el": "Ελέγξτε τα υποχρεωτικά πεδία και τα συνημμένα. Υποβάλετε τη φόρμα και κρατήστε την επιβεβαίωση. Αν δεν μπορείτε να συνδεθείτε για λόγο που μπορείτε να τεκμηριώσετε, δείτε στην Αρχή τους εναλλακτικούς τρόπους υποβολής.",
+            "text_en": "Check the required fields and attachments. Submit the form and keep the confirmation. If you can document why you can’t sign in, check the authority’s alternative filing methods.",
+            "source_ids": [
+              "src_dpa_kinds"
+            ],
+            "link_id": "src_dpa_kinds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_dsa_platform",
+      "authority_id": "eett",
+      "category": "digital_services",
+      "remedy_type": "supervisory_complaint",
+      "territorial_scope": "GR",
+      "title_el": "Καταγγελία στην ΕΕΤΤ για υποχρεώσεις ψηφιακής υπηρεσίας",
+      "title_en": "Complain to EETT about a digital service provider’s obligations",
+      "summary_el": "Αν λείπει η δυνατότητα αναφοράς ή η πλατφόρμα δεν εξηγεί γιατί επέβαλε περιορισμό, δείτε πώς να τεκμηριώσετε το πρόβλημα στην ΕΕΤΤ.",
+      "summary_en": "If there’s no way to report content or the platform gives no reason for a restriction, find out how to document the problem for EETT.",
+      "keywords": [
+        "πλατφορμα",
+        "παρανομο περιεχομενο",
+        "διαγραφη αναρτησης",
+        "αποκλεισμος λογαριασμου",
+        "μπλοκαρισμα λογαριασμου",
+        "κατεβασαν την αναρτηση",
+        "στοχευση διαφημισεων",
+        "διαδικτυακη πλατφορμα",
+        "πραξη για τις ψηφιακες υπηρεσιες",
+        "dsa",
+        "social media",
+        "online platform",
+        "account suspended",
+        "banned my account",
+        "post removed",
+        "content moderation",
+        "illegal content",
+        "platform complaint",
+        "report content",
+        "digital services act",
+        "platforma",
+        "katevasan tin anartisi"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "digital_services",
+          "critical": true
+        },
+        {
+          "fact_key": "digital_issue",
+          "op": "equals",
+          "value": "complaint",
+          "critical": true
+        },
+        {
+          "fact_key": "digital_in_greece",
+          "op": "equals",
+          "value": true,
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Η ΕΕΤΤ δεν αποφασίζει αν μια ανάρτηση είναι παράνομη, δεν τη διαγράφει και δεν αίρει τον αποκλεισμό λογαριασμού."
+      ],
+      "exclusions_en": [
+        "EETT cannot rule on a post’s legality, take it down or lift an account restriction."
+      ],
+      "warnings_el": [
+        "Η ΕΕΤΤ δεν εξετάζει ανώνυμες ή αόριστες καταγγελίες. Διαβάστε πώς μπορεί να διαβιβάσει τα στοιχεία σας."
+      ],
+      "warnings_en": [
+        "EETT does not consider anonymous or vague complaints. Read how it may share your details."
+      ],
+      "evidence_checklist_el": [
+        "Πλατφόρμα, σχετικοί σύνδεσμοι και ημερομηνίες",
+        "Ειδοποίηση για την απόφαση, αναφορές σας και τυχόν απαντήσεις"
+      ],
+      "evidence_checklist_en": [
+        "Platform, relevant links and dates",
+        "Decision notice, your reports and any replies"
+      ],
+      "deadline_rule": null,
+      "channel": {
+        "channel_type": "web_handoff",
+        "official_url": "https://www.eett.gr/psifiakes-ypiresies/diacheirisi-kataggelion-2/ypovoli-kataggelias-gia-endiameses-psifiakes-ypiresies/",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": false,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-29",
+        "summary_limit": 5000
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_eett_dsa_routes",
+        "src_dpa_kinds",
+        "src_dsa_coordinator",
+        "src_dsa_art53",
+        "src_eett_dsa"
+      ],
+      "version": "1.2.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Βρείτε τον σύνδεσμο και την ειδοποίηση της πλατφόρμας. Ελέγξτε ποια διαδικασία ανταποκρίνεται σε αυτό που θέλετε να πετύχετε.",
+      "next_step_en": "Find the link and the platform’s notice. Choose the procedure that fits what you want to achieve.",
+      "reading_source_id": "src_eett_dsa_routes",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Ελέγξτε ποια υποχρέωση θεωρείτε ότι παρέβη ο πάροχος. Για παράδειγμα, δεν υπάρχει τρόπος αναφοράς περιεχομένου ή δεν εξηγείται πώς στοχεύουν μια διαφήμιση; Για θέματα της Πράξης για τις Ψηφιακές Υπηρεσίες στην Ελλάδα απευθυνθείτε στην ΕΕΤΤ.",
+            "text_en": "Identify the duty you believe the provider failed to meet. Is there no way to report content, or no explanation of why an ad was shown to you? EETT receives Digital Services Act complaints in Greece.",
+            "source_ids": [
+              "src_eett_dsa_routes",
+              "src_dpa_kinds",
+              "src_dsa_coordinator",
+              "src_dsa_art53"
+            ],
+            "link_id": "src_eett_dsa_routes"
+          },
+          {
+            "text_el": "Για την ελληνική φόρμα μετρά αν βρισκόσασταν στην Ελλάδα όταν προέκυψε το πρόβλημα. Για νομικό πρόσωπο μετρά η εγκατάστασή του στην Ελλάδα. Η ΕΕΤΤ μπορεί να διαβιβάσει την καταγγελία στην αρμόδια αρχή.",
+            "text_en": "The Greek form is for people who were in Greece when the problem arose and legal entities established there at the time. EETT may refer the complaint to the competent authority.",
+            "source_ids": [
+              "src_dsa_art53",
+              "src_dsa_coordinator",
+              "src_eett_dsa"
+            ],
+            "link_id": "src_dsa_art53"
+          },
+          {
+            "text_el": "Διαβάστε τη δήλωση απορρήτου. Η φόρμα ζητά να δεχτείτε ότι η ΕΕΤΤ μπορεί να επικοινωνήσει μαζί σας και, αν χρειαστεί, να διαβιβάσει στοιχεία στον πάροχο ή σε άλλες αρχές. Προχωρήστε μόνο αν συμφωνείτε.",
+            "text_en": "Read the privacy notice. The form asks you to agree to EETT contacting you and, if needed, sharing details with the provider or other authorities. Proceed only if you agree.",
+            "source_ids": [
+              "src_eett_dsa"
+            ],
+            "link_id": "src_eett_dsa"
+          },
+          {
+            "text_el": "Επιλέξτε με ποια ιδιότητα υποβάλλετε την καταγγελία. Συμπληρώστε τα στοιχεία σας, την υπηρεσία, την κατηγορία προβλήματος και τους σχετικούς συνδέσμους.",
+            "text_en": "Choose the capacity in which you’re filing. Enter your details, identify the service, select the problem category and add the relevant links.",
+            "source_ids": [
+              "src_eett_dsa"
+            ]
+          },
+          {
+            "text_el": "Στη «Συνοπτική αναφορά» περιγράψτε τι έγινε σε έως 5.000 χαρακτήρες. Βάλτε τις ενέργειες και τις απαντήσεις του παρόχου με χρονολογική σειρά στο ιστορικό.",
+            "text_en": "Use up to 5,000 characters in “Συνοπτική αναφορά” to describe what happened. In the history field, list your actions and the provider’s replies in date order.",
+            "source_ids": [
+              "src_eett_dsa"
+            ]
+          },
+          {
+            "text_el": "Επισυνάψτε έως πέντε αρχεία, το καθένα έως 2 MB. Για επιπλέον υλικό η ΕΕΤΤ δέχεται δεύτερη φόρμα. Γράψτε στη σύνοψη ότι συμπληρώνει την πρώτη.",
+            "text_en": "Attach up to five files, each no larger than 2 MB. EETT accepts a second form for extra material. Say in its summary that it supplements the first.",
+            "source_ids": [
+              "src_eett_dsa"
+            ]
+          },
+          {
+            "text_el": "Για να λάβετε αντίγραφο με email, επιλέξτε «Αντίγραφο καταγγελίας» και ελέγξτε τη διεύθυνση. Ελέγξτε τα συνημμένα, υποβάλετε την καταγγελία και κρατήστε την επιβεβαίωση.",
+            "text_en": "To get a copy by email, select “Αντίγραφο καταγγελίας” and check your address. Review the attachments, submit the complaint and keep the confirmation.",
+            "source_ids": [
+              "src_eett_dsa"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_dsa_notice",
+      "authority_id": "eett",
+      "category": "digital_services",
+      "remedy_type": "information",
+      "territorial_scope": "GR_EU",
+      "title_el": "Αναφορά παράνομου περιεχομένου στον πάροχο",
+      "title_en": "Report illegal content to the provider",
+      "summary_el": "Βρείτε το εργαλείο αναφοράς της υπηρεσίας φιλοξενίας και εξηγήστε πού βρίσκεται το περιεχόμενο και γιατί το θεωρείτε παράνομο.",
+      "summary_en": "Use the hosting service’s reporting tool to identify the content and explain why you think it’s illegal.",
+      "keywords": [
+        "αναφορα περιεχομενου",
+        "παρανομη αναρτηση",
+        "report illegal content",
+        "αναφορα παρανομου περιεχομενου",
+        "illegal content",
+        "notice and action"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "digital_services",
+          "critical": true
+        },
+        {
+          "fact_key": "digital_issue",
+          "op": "equals",
+          "value": "report",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Η ΕΕΤΤ δεν αποφασίζει αν μια ανάρτηση είναι παράνομη, δεν τη διαγράφει και δεν αίρει τον αποκλεισμό λογαριασμού."
+      ],
+      "exclusions_en": [
+        "EETT cannot rule on a post’s legality, take it down or lift an account restriction."
+      ],
+      "warnings_el": [
+        "Μην κατεβάζετε ή αναδημοσιεύετε παράνομο υλικό για να κάνετε την αναφορά."
+      ],
+      "warnings_en": [
+        "Avoid downloading or sharing illegal material to make a report."
+      ],
+      "evidence_checklist_el": [
+        "Πλατφόρμα, σχετικοί σύνδεσμοι και ημερομηνίες",
+        "Γιατί θεωρείτε το συγκεκριμένο περιεχόμενο παράνομο"
+      ],
+      "evidence_checklist_en": [
+        "Platform, relevant links and dates",
+        "Why you believe this content is illegal"
+      ],
+      "deadline_rule": null,
+      "channel": {
+        "channel_type": "information_only",
+        "official_url": "https://www.eett.gr/psifiakes-ypiresies/diacheirisi-kataggelion-2/",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": false,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-29"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_eett_dsa_routes",
+        "src_dsa_art16",
+        "src_dsa_art20",
+        "src_dsa_art53",
+        "src_eett_dsa",
+        "src_dsa_other_country"
+      ],
+      "version": "1.2.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Εντοπίστε την επιλογή αναφοράς παράνομου περιεχομένου στην υπηρεσία που το φιλοξενεί.",
+      "next_step_en": "Find the option to report illegal content on the service that hosts it.",
+      "reading_source_id": "src_eett_dsa_routes",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Στη σελίδα της ανάρτησης ή στο κέντρο βοήθειας του παρόχου βρείτε την αναφορά παράνομου περιεχομένου. Σημειώστε τον ακριβή σύνδεσμο και πού εμφανίζεται το υλικό.",
+            "text_en": "Find the option to report illegal content on the post or in the provider’s help centre. Note the exact link and where the material appears.",
+            "source_ids": [
+              "src_eett_dsa_routes",
+              "src_dsa_art16"
+            ],
+            "link_id": "src_eett_dsa_routes"
+          },
+          {
+            "text_el": "Εξηγήστε συγκεκριμένα γιατί θεωρείτε το περιεχόμενο παράνομο. Το άρθρο 16 παρ. 2 προβλέπει όνομα και email με ειδική εξαίρεση για ορισμένα αδικήματα κατά παιδιών. Επιβεβαιώστε καλόπιστα την ακρίβεια και την πληρότητα των στοιχείων.",
+            "text_en": "Explain specifically why you think the content is illegal. Article 16(2) calls for a name and email, with an exception for certain offences against children. Confirm in good faith that the information is accurate and complete.",
+            "source_ids": [
+              "src_dsa_art16",
+              "src_eett_dsa_routes"
+            ],
+            "link_id": "src_dsa_art16"
+          },
+          {
+            "text_el": "Στείλτε την αναφορά στον πάροχο. Αν δώσατε ηλεκτρονική διεύθυνση, κρατήστε την επιβεβαίωση και την απάντηση. Για να αμφισβητήσετε την απόφαση, επιλέξτε στον οδηγό την επανεξέταση.",
+            "text_en": "Send the report to the provider. If you gave an electronic contact address, keep the acknowledgement and reply. To challenge the decision, choose the guide to platform reviews.",
+            "source_ids": [
+              "src_eett_dsa_routes",
+              "src_dsa_art16",
+              "src_dsa_art20"
+            ]
+          },
+          {
+            "text_el": "Αν λείπει ο μηχανισμός αναφοράς, καταγράψτε πού τον αναζητήσατε και πότε. Επιλέξτε την καταγγελία για παράλειψη της πλατφόρμας ώστε να βρείτε τον αρμόδιο συντονιστή.",
+            "text_en": "If there is no reporting tool, note where you looked and when. Choose the option to complain about the platform to find the appropriate coordinator.",
+            "source_ids": [
+              "src_dsa_art53",
+              "src_eett_dsa_routes",
+              "src_eett_dsa",
+              "src_dsa_other_country"
+            ],
+            "link_id": "src_dsa_art53"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_dsa_platform_review",
+      "authority_id": "eett",
+      "category": "digital_services",
+      "remedy_type": "information",
+      "territorial_scope": "GR_EU",
+      "title_el": "Επανεξέταση απόφασης της πλατφόρμας",
+      "title_en": "Challenge a platform decision",
+      "summary_el": "Η πλατφόρμα απέσυρε την ανάρτησή σας, περιόρισε τον λογαριασμό σας ή απέρριψε την αναφορά σας; Ελέγξτε τους τρόπους επανεξέτασης της απόφασης.",
+      "summary_en": "Did the platform remove your post, restrict your account or reject your report? Check the options for having the decision reviewed.",
+      "keywords": [
+        "ενσταση στην πλατφορμα",
+        "αποκλεισμος λογαριασμου",
+        "μπλοκαραν τον λογαριασμο",
+        "κατεβασαν την αναρτηση",
+        "account suspended",
+        "my post removed",
+        "appeal a ban",
+        "content moderation"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "digital_services",
+          "critical": true
+        },
+        {
+          "fact_key": "digital_issue",
+          "op": "equals",
+          "value": "appeal",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Η ΕΕΤΤ δεν αποφασίζει αν μια ανάρτηση είναι παράνομη, δεν τη διαγράφει και δεν αίρει τον αποκλεισμό λογαριασμού."
+      ],
+      "exclusions_en": [
+        "EETT cannot rule on a post’s legality, take it down or lift an account restriction."
+      ],
+      "warnings_el": [
+        "Η εξωδικαστική επίλυση μπορεί να έχει μικρό κόστος. Ελέγξτε τις χρεώσεις πριν υποβάλετε αίτηση."
+      ],
+      "warnings_en": [
+        "An out-of-court body may charge a small fee. Check before applying."
+      ],
+      "evidence_checklist_el": [
+        "Πλατφόρμα, σχετικοί σύνδεσμοι και ημερομηνίες",
+        "Ειδοποίηση για την απόφαση, αναφορές σας και τυχόν απαντήσεις"
+      ],
+      "evidence_checklist_en": [
+        "Platform, relevant links and dates",
+        "Decision notice, your reports and any replies"
+      ],
+      "deadline_rule": null,
+      "channel": {
+        "channel_type": "information_only",
+        "official_url": "https://www.eett.gr/psifiakes-ypiresies/diacheirisi-kataggelion-2/",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": false,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-29"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_eett_dsa_routes",
+        "src_dsa_art20",
+        "src_dsa_dispute_bodies",
+        "src_dsa_art21"
+      ],
+      "version": "1.2.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Σημειώστε πότε σας κοινοποίησαν την απόφαση και βρείτε τις οδηγίες για την ένσταση.",
+      "next_step_en": "Note when the decision was communicated to you and find the instructions for appealing.",
+      "reading_source_id": "src_eett_dsa_routes",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Βρείτε την απόφαση της πλατφόρμας. Σημειώστε τι αφορά, πότε ενημερωθήκατε, την αιτιολογία και τον σύνδεσμο για ένσταση. Κρατήστε το αρχικό κείμενο της αναφοράς, αν υπάρχει.",
+            "text_en": "Find the platform’s decision. Note what it covers, when you were notified, the reasons given and the appeal link. Keep your original report if you made one.",
+            "source_ids": [
+              "src_eett_dsa_routes",
+              "src_dsa_art20"
+            ],
+            "link_id": "src_eett_dsa_routes"
+          },
+          {
+            "text_el": "Ελέγξτε τα άρθρα 19 και 20 της Πράξης για τις Ψηφιακές Υπηρεσίες. Υπάρχουν εξαιρέσεις για μικρές και πολύ μικρές επιχειρήσεις. Όπου εφαρμόζεται το άρθρο 20, η δωρεάν ηλεκτρονική ένσταση είναι διαθέσιμη για τουλάχιστον έξι μήνες από την ενημέρωσή σας.",
+            "text_en": "Check Articles 19 and 20 of the Digital Services Act. There are exemptions for small and micro enterprises. Where Article 20 applies, you have at least six months from notification to challenge the decision online for free.",
+            "source_ids": [
+              "src_dsa_art20"
+            ],
+            "link_id": "src_dsa_art20"
+          },
+          {
+            "text_el": "Στην ένσταση εξηγήστε σε ποιο σημείο διαφωνείτε και γιατί. Δώστε τον σχετικό σύνδεσμο και τα στοιχεία που στηρίζουν τη θέση σας. Κρατήστε αντίγραφο και την απάντηση της πλατφόρμας.",
+            "text_en": "In your appeal, explain what you disagree with and why. Include the relevant link and supporting evidence. Save a copy and the platform’s reply.",
+            "source_ids": [
+              "src_eett_dsa_routes",
+              "src_dsa_art20"
+            ]
+          },
+          {
+            "text_el": "Για εξωδικαστική επίλυση επιλέξτε πιστοποιημένο φορέα που καλύπτει τη διαφορά και τη γλώσσα σας. Ελέγξτε το κόστος και ακολουθήστε τις οδηγίες του φορέα. Το αποτέλεσμα δεν δεσμεύει τα μέρη.",
+            "text_en": "For out-of-court settlement, choose a certified body that covers your dispute and language. Check the fees and follow its filing instructions. The outcome is not binding on either party.",
+            "source_ids": [
+              "src_dsa_dispute_bodies",
+              "src_dsa_art21"
+            ],
+            "link_id": "src_dsa_dispute_bodies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_dsa_coordinator",
+      "authority_id": "eett",
+      "category": "digital_services",
+      "remedy_type": "information",
+      "territorial_scope": "GR_EU",
+      "title_el": "Πρόβλημα με ψηφιακή υπηρεσία εκτός Ελλάδας",
+      "title_en": "Problem with a digital service outside Greece",
+      "summary_el": "Αν το πρόβλημα προέκυψε σε άλλο κράτος της ΕΕ, βρείτε στον κατάλογο της Ευρωπαϊκής Επιτροπής τον αρμόδιο Συντονιστή Ψηφιακών Υπηρεσιών.",
+      "summary_en": "If the problem arose in another EU country, use the Commission’s directory to find its Digital Services Coordinator.",
+      "keywords": [
+        "συντονιστης ψηφιακων υπηρεσιων",
+        "digital services coordinator",
+        "dsa abroad",
+        "εκτος ελλαδας πλατφορμα"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "digital_services",
+          "critical": true
+        },
+        {
+          "fact_key": "digital_issue",
+          "op": "equals",
+          "value": "complaint",
+          "critical": true
+        },
+        {
+          "fact_key": "digital_in_greece",
+          "op": "equals",
+          "value": false,
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Η ΕΕΤΤ δεν αποφασίζει αν μια ανάρτηση είναι παράνομη, δεν τη διαγράφει και δεν αίρει τον αποκλεισμό λογαριασμού."
+      ],
+      "exclusions_en": [
+        "EETT cannot rule on a post’s legality, take it down or lift an account restriction."
+      ],
+      "warnings_el": [
+        "Για περιστατικό εκτός ΕΕ ο κατάλογος αυτός δεν αρκεί για να προσδιορίσετε την αρμόδια αρχή."
+      ],
+      "warnings_en": [
+        "For an incident outside the EU, this directory alone cannot tell you who has jurisdiction."
+      ],
+      "evidence_checklist_el": [
+        "Πλατφόρμα, σχετικοί σύνδεσμοι και ημερομηνίες",
+        "Ειδοποίηση για την απόφαση, αναφορές σας και τυχόν απαντήσεις"
+      ],
+      "evidence_checklist_en": [
+        "Platform, relevant links and dates",
+        "Decision notice, your reports and any replies"
+      ],
+      "deadline_rule": null,
+      "channel": {
+        "channel_type": "information_only",
+        "official_url": "https://digital-strategy.ec.europa.eu/el/policies/dsa-dscs",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": false,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-29"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_dsa_other_country",
+        "src_dsa_art53",
+        "src_eett_dsa",
+        "src_eett_dsa_routes"
+      ],
+      "version": "1.2.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Σημειώστε πού βρισκόσασταν όταν προέκυψε το πρόβλημα. Για νομικό πρόσωπο ελέγξτε τον τόπο εγκατάστασής του.",
+      "next_step_en": "Note where you were when it happened. For a legal entity, check where it was established.",
+      "reading_source_id": "src_dsa_other_country",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Το άρθρο 53 της Πράξης για τις Ψηφιακές Υπηρεσίες παραπέμπει στον συντονιστή του κράτους μέλους όπου βρίσκεται ο χρήστης ή έχει εγκατάσταση. Ελέγξτε τη χώρα που αφορά η υπόθεσή σας.",
+            "text_en": "Article 53 of the Digital Services Act points to the coordinator in the EU country where the user is located or established. Check which country that is in your case.",
+            "source_ids": [
+              "src_dsa_art53",
+              "src_eett_dsa"
+            ],
+            "link_id": "src_dsa_art53"
+          },
+          {
+            "text_el": "Στον κατάλογο της Επιτροπής βρείτε τη χώρα και ανοίξτε τη σελίδα του συντονιστή. Ελέγξτε πώς δέχεται καταγγελίες και σε ποιες γλώσσες.",
+            "text_en": "Find that country in the Commission’s directory and open the coordinator’s website. Check how to file and which languages are accepted.",
+            "source_ids": [
+              "src_dsa_other_country",
+              "src_dsa_art53"
+            ],
+            "link_id": "src_dsa_other_country"
+          },
+          {
+            "text_el": "Περιγράψτε την παράλειψη της υπηρεσίας. Συγκεντρώστε τους σχετικούς συνδέσμους και την αλληλογραφία. Ακολουθήστε τις οδηγίες της τοπικής αρχής και κρατήστε την επιβεβαίωση υποβολής.",
+            "text_en": "Explain what the service failed to do. Gather the relevant links and correspondence. Follow the local authority’s instructions and keep proof of filing.",
+            "source_ids": [
+              "src_dsa_art53",
+              "src_dsa_other_country",
+              "src_eett_dsa_routes"
+            ]
+          }
+        ]
+      }
     }
   ],
   "edges": [

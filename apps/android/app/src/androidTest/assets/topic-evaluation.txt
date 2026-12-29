@@ -24,6 +24,7 @@ terms|Είναι καταχρηστικός αυτός ο όρος;|den katalava
 geo|Το κατάστημα στην ΕΕ δεν στέλνει στην Ελλάδα|to site vazei geografiko apokleismo|The EU shop blocks buyers from Greece
 debt|Με καλεί κάθε μέρα εισπρακτική για παλιό χρέος|me pairnoun gia ofeili allou|Debt collectors keep calling my parents
 bank_supervision|Καταγγελία για την εποπτεία πιστωτικού ιδρύματος|poios epopteuei tis trapezes|How do I contact the banking supervisor?
+digital_services|Η πλατφόρμα έσβησε την ανάρτησή μου. Μπορώ να κάνω ένσταση;|mou esvisan tin anartisi apo to koinoniko diktyo|How do I challenge the removal of my post on social media?
 -|Καλησπέρα σας|kalispera ti kaneis|Good morning
 -|Πώς θα είναι ο καιρός αύριο;|ti kairo tha kanei|Will it rain tomorrow?
 -|Δεν ξέρω τι έγινε|den ksero akoma|I have no idea what happened

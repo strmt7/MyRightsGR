@@ -3528,6 +3528,7 @@
     "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #0",
     "confirmed_facts": {
       "sector": "privacy",
+      "privacy_issue": "rights",
       "prior_company_contact": false
     },
     "expected_emergency": false,
@@ -3550,9 +3551,10 @@
     "id": "GC-0132",
     "family": "privacy_gdpr",
     "language": "en",
-    "input_text": "Company ignores GDPR erasure request #1",
+    "input_text": "I want my data erased under the GDPR #1",
     "confirmed_facts": {
       "sector": "privacy",
+      "privacy_issue": "rights",
       "prior_company_contact": false
     },
     "expected_emergency": false,
@@ -3578,6 +3580,7 @@
     "input_text": "Diagrafi prosopika dedomena gdpr #2",
     "confirmed_facts": {
       "sector": "privacy",
+      "privacy_issue": "rights",
       "prior_company_contact": false
     },
     "expected_emergency": false,
@@ -3603,6 +3606,7 @@
     "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #3",
     "confirmed_facts": {
       "sector": "privacy",
+      "privacy_issue": "rights",
       "prior_company_contact": false
     },
     "expected_emergency": false,
@@ -3625,9 +3629,10 @@
     "id": "GC-0135",
     "family": "privacy_gdpr",
     "language": "en",
-    "input_text": "Company ignores GDPR erasure request #4",
+    "input_text": "I want my data erased under the GDPR #4",
     "confirmed_facts": {
       "sector": "privacy",
+      "privacy_issue": "rights",
       "prior_company_contact": false
     },
     "expected_emergency": false,
@@ -3653,6 +3658,7 @@
     "input_text": "Diagrafi prosopika dedomena gdpr #5",
     "confirmed_facts": {
       "sector": "privacy",
+      "privacy_issue": "rights",
       "prior_company_contact": false
     },
     "expected_emergency": false,
@@ -3678,6 +3684,7 @@
     "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #6",
     "confirmed_facts": {
       "sector": "privacy",
+      "privacy_issue": "rights",
       "prior_company_contact": false
     },
     "expected_emergency": false,
@@ -3700,9 +3707,10 @@
     "id": "GC-0138",
     "family": "privacy_gdpr",
     "language": "en",
-    "input_text": "Company ignores GDPR erasure request #7",
+    "input_text": "I want my data erased under the GDPR #7",
     "confirmed_facts": {
       "sector": "privacy",
+      "privacy_issue": "rights",
       "prior_company_contact": false
     },
     "expected_emergency": false,
@@ -3728,6 +3736,7 @@
     "input_text": "Diagrafi prosopika dedomena gdpr #8",
     "confirmed_facts": {
       "sector": "privacy",
+      "privacy_issue": "rights",
       "prior_company_contact": false
     },
     "expected_emergency": false,
@@ -3753,6 +3762,7 @@
     "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #9",
     "confirmed_facts": {
       "sector": "privacy",
+      "privacy_issue": "rights",
       "prior_company_contact": false
     },
     "expected_emergency": false,
@@ -3775,17 +3785,19 @@
     "id": "GC-0141",
     "family": "privacy_gdpr",
     "language": "en",
-    "input_text": "Company ignores GDPR erasure request #10",
+    "input_text": "I want my data erased under the GDPR #10",
     "confirmed_facts": {
       "sector": "privacy",
-      "prior_company_contact": true
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_unresolved": false
     },
     "expected_emergency": false,
     "expected_categories": [
       "privacy"
     ],
     "expected_procedure_ids": [
-      "proc_dpa_complaint"
+      "proc_gdpr_dsr_controller"
     ],
     "expected_missing_facts": [],
     "expected_abstain": false,
@@ -3803,14 +3815,16 @@
     "input_text": "Diagrafi prosopika dedomena gdpr #11",
     "confirmed_facts": {
       "sector": "privacy",
-      "prior_company_contact": true
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_unresolved": false
     },
     "expected_emergency": false,
     "expected_categories": [
       "privacy"
     ],
     "expected_procedure_ids": [
-      "proc_dpa_complaint"
+      "proc_gdpr_dsr_controller"
     ],
     "expected_missing_facts": [],
     "expected_abstain": false,
@@ -3828,14 +3842,16 @@
     "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #12",
     "confirmed_facts": {
       "sector": "privacy",
-      "prior_company_contact": true
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_unresolved": false
     },
     "expected_emergency": false,
     "expected_categories": [
       "privacy"
     ],
     "expected_procedure_ids": [
-      "proc_dpa_complaint"
+      "proc_gdpr_dsr_controller"
     ],
     "expected_missing_facts": [],
     "expected_abstain": false,
@@ -3850,17 +3866,19 @@
     "id": "GC-0144",
     "family": "privacy_gdpr",
     "language": "en",
-    "input_text": "Company ignores GDPR erasure request #13",
+    "input_text": "I want my data erased under the GDPR #13",
     "confirmed_facts": {
       "sector": "privacy",
-      "prior_company_contact": true
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_unresolved": false
     },
     "expected_emergency": false,
     "expected_categories": [
       "privacy"
     ],
     "expected_procedure_ids": [
-      "proc_dpa_complaint"
+      "proc_gdpr_dsr_controller"
     ],
     "expected_missing_facts": [],
     "expected_abstain": false,
@@ -3878,14 +3896,16 @@
     "input_text": "Diagrafi prosopika dedomena gdpr #14",
     "confirmed_facts": {
       "sector": "privacy",
-      "prior_company_contact": true
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_unresolved": false
     },
     "expected_emergency": false,
     "expected_categories": [
       "privacy"
     ],
     "expected_procedure_ids": [
-      "proc_dpa_complaint"
+      "proc_gdpr_dsr_controller"
     ],
     "expected_missing_facts": [],
     "expected_abstain": false,
@@ -3903,7 +3923,9 @@
     "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #15",
     "confirmed_facts": {
       "sector": "privacy",
-      "prior_company_contact": true
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_unresolved": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3925,10 +3947,12 @@
     "id": "GC-0147",
     "family": "privacy_gdpr",
     "language": "en",
-    "input_text": "Company ignores GDPR erasure request #16",
+    "input_text": "I want my data erased under the GDPR #16",
     "confirmed_facts": {
       "sector": "privacy",
-      "prior_company_contact": true
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_unresolved": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3953,7 +3977,9 @@
     "input_text": "Diagrafi prosopika dedomena gdpr #17",
     "confirmed_facts": {
       "sector": "privacy",
-      "prior_company_contact": true
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_unresolved": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3978,7 +4004,9 @@
     "input_text": "Θέλω διαγραφή προσωπικών δεδομένων GDPR #18",
     "confirmed_facts": {
       "sector": "privacy",
-      "prior_company_contact": true
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_unresolved": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4000,10 +4028,12 @@
     "id": "GC-0150",
     "family": "privacy_gdpr",
     "language": "en",
-    "input_text": "Company ignores GDPR erasure request #19",
+    "input_text": "I want my data erased under the GDPR #19",
     "confirmed_facts": {
       "sector": "privacy",
-      "prior_company_contact": true
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_unresolved": true
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -8612,6 +8642,400 @@
       "banking",
       "unknown",
       "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0333",
+    "family": "privacy",
+    "language": "el",
+    "input_text": "Με καλούν για διαφημίσεις ενώ έχω γραφτεί στο μητρώο.",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "privacy_issue": "calls"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_calls"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0334",
+    "family": "privacy",
+    "language": "el",
+    "input_text": "Μου στέλνουν διαφημιστικά SMS παρά την αντίρρησή μου.",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "privacy_issue": "messages"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_messages"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0335",
+    "family": "privacy",
+    "language": "el",
+    "input_text": "Κάμερα καταγράφει την είσοδο του διαμερίσματός μου.",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "privacy_issue": "processing"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_processing"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0336",
+    "family": "privacy_system",
+    "language": "en",
+    "input_text": "Access to my Schengen Information System record",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "privacy_issue": "systems",
+      "privacy_system": "sis"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_sis"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_system",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0337",
+    "family": "privacy_system",
+    "language": "en",
+    "input_text": "Correct my national visa record",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "privacy_issue": "systems",
+      "privacy_system": "vis"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_vis"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_system",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0338",
+    "family": "privacy_system",
+    "language": "en",
+    "input_text": "Who holds the Eurodac record?",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "privacy_issue": "systems",
+      "privacy_system": "eurodac"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_eurodac"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_system",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0339",
+    "family": "privacy_system",
+    "language": "en",
+    "input_text": "Ask to have my EKANA entry removed",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "privacy_issue": "systems",
+      "privacy_system": "ekana"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "privacy"
+    ],
+    "expected_procedure_ids": [
+      "proc_dpa_ekana"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "privacy_system",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0340",
+    "family": "digital_services",
+    "language": "en",
+    "input_text": "Report illegal content",
+    "confirmed_facts": {
+      "sector": "digital_services",
+      "digital_issue": "report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "digital_services"
+    ],
+    "expected_procedure_ids": [
+      "proc_dsa_notice"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "digital_services",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0341",
+    "family": "digital_services",
+    "language": "en",
+    "input_text": "The platform suspended my account",
+    "confirmed_facts": {
+      "sector": "digital_services",
+      "digital_issue": "appeal"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "digital_services"
+    ],
+    "expected_procedure_ids": [
+      "proc_dsa_platform_review"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "digital_services",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0342",
+    "family": "digital_services",
+    "language": "en",
+    "input_text": "No way to flag content in Greece",
+    "confirmed_facts": {
+      "sector": "digital_services",
+      "digital_issue": "complaint",
+      "digital_in_greece": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "digital_services"
+    ],
+    "expected_procedure_ids": [
+      "proc_dsa_platform"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "digital_services",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0343",
+    "family": "digital_services",
+    "language": "en",
+    "input_text": "Where do I file from another EU country?",
+    "confirmed_facts": {
+      "sector": "digital_services",
+      "digital_issue": "complaint",
+      "digital_in_greece": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "digital_services"
+    ],
+    "expected_procedure_ids": [
+      "proc_dsa_coordinator"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "digital_services",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0344",
+    "family": "privacy_boundaries",
+    "language": "en",
+    "input_text": "I am unsure about privacy_issue",
+    "confirmed_facts": {
+      "sector": "privacy"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "privacy_issue"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "privacy_boundaries",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0345",
+    "family": "privacy_boundaries",
+    "language": "en",
+    "input_text": "I am unsure about privacy_issue",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "privacy_issue"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "privacy_boundaries",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0346",
+    "family": "privacy_boundaries",
+    "language": "en",
+    "input_text": "I am unsure about privacy_system",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "privacy_issue": "systems"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "privacy_system"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "privacy_boundaries",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0347",
+    "family": "privacy_boundaries",
+    "language": "en",
+    "input_text": "I am unsure about digital_issue",
+    "confirmed_facts": {
+      "sector": "digital_services"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "digital_issue"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "privacy_boundaries",
+      "en"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0348",
+    "family": "privacy_boundaries",
+    "language": "en",
+    "input_text": "I am unsure about digital_in_greece",
+    "confirmed_facts": {
+      "sector": "digital_services",
+      "digital_issue": "complaint"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "digital_in_greece"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "privacy_boundaries",
+      "en"
     ],
     "review_status": "synthetic_seed"
   }

@@ -102,7 +102,32 @@ internal val questions = listOf(
         Choice("defect", "Το προϊόν είναι ελαττωματικό", "The item is faulty"), Choice("non_conformity", "Το προϊόν διαφέρει από την περιγραφή του", "The item isn’t as described"),
         Choice("warranty", "Έχω πρόβλημα με την εγγύηση", "I’m having trouble with the warranty"), Choice("digital_content", "Το πρόβλημα αφορά ψηφιακό περιεχόμενο ή εφαρμογή", "I have a problem with digital content")
     )),
+    Question("privacy_issue", "Ποιο είναι το θέμα σας;",
+        "What is your concern about your data?", listOf(
+            Choice("rights", "Πρόσβαση, διόρθωση, διαγραφή ή άλλο δικαίωμα", "Access, correction, erasure or another data right"),
+            Choice("calls", "Διαφημιστικά τηλεφωνήματα", "Marketing calls"),
+            Choice("messages", "Ανεπιθύμητα διαφημιστικά email ή SMS", "Unwanted marketing emails or texts"),
+            Choice("systems", "Σένγκεν, VIS, Eurodac ή ΕΚΑΝΑ", "Schengen, VIS, Eurodac or EKANA"),
+            Choice("processing", "Διαρροή, κάμερες ή άλλη χρήση δεδομένων", "Data leaks, cameras or other uses of data")
+        )),
+    Question("privacy_system", "Ποιο σύστημα αφορά το αίτημά σας; Αν αφορά περισσότερα, ελέγξτε κάθε διαδικασία χωριστά.",
+        "Which system is your request about? If it concerns more than one, check each procedure separately.", listOf(
+            Choice("sis", "Σύστημα Πληροφοριών Σένγκεν (SIS)", "Schengen Information System (SIS)"),
+            Choice("vis", "Θεωρήσεις εισόδου (VIS)", "Visa Information System (VIS)"),
+            Choice("eurodac", "Eurodac · Βιομετρικά δεδομένα", "Eurodac · Biometric data"),
+            Choice("ekana", "Εθνικός Κατάλογος Ανεπιθύμητων Αλλοδαπών (ΕΚΑΝΑ)", "Greek list of undesirable foreign nationals (EKANA)")
+        )),
+    Question("digital_issue", "Τι θέλετε να κάνετε στην πλατφόρμα;",
+        "What do you need help with on the platform?", listOf(
+            Choice("report", "Να αναφέρω περιεχόμενο που θεωρώ παράνομο", "Report content I think is illegal"),
+            Choice("appeal", "Να ζητήσω επανεξέταση απόφασης της πλατφόρμας", "Ask the platform to review a decision"),
+            Choice("complaint", "Να καταγγείλω παράλειψη της πλατφόρμας, π.χ. ότι δεν μπορώ να κάνω αναφορά", "Complain about the platform, for example if I can’t report content")
+        )),
+    Question("digital_in_greece", "Όταν προέκυψε το πρόβλημα, βρισκόσασταν στην Ελλάδα; Για νομικό πρόσωπο, είχε εγκατάσταση στην Ελλάδα;",
+        "Were you in Greece when the problem arose? For a legal entity, was it established in Greece?"),
     Question("prior_company_contact", "Έχετε στείλει γραπτώς το παράπονό σας στην εταιρεία;", "Have you already sent the company a written complaint?"),
+    Question("privacy_unresolved", "Η απάντηση δεν σας κάλυψε ή πέρασε η προθεσμία χωρίς απάντηση; Υπολογίστε και τυχόν παράταση που σας εξήγησαν εγκαίρως.",
+        "Was the reply unsatisfactory, or has the time for a reply passed? Allow for any extension the organisation explained in time."),
     Question("energy_on_portal", "Υποβάλατε το παράπονο και στην πλατφόρμα MyRAE για την ενέργεια;",
         "Did you file the complaint on the MyRAE energy portal?"),
     Question("eett_unresolved", "Το πρόβλημα παραμένει άλυτο;", "Is the problem still unresolved?"),
@@ -167,8 +192,8 @@ internal fun Question.forTopic(topic: String): Question {
         "flight" -> "στην αεροπορική εταιρεία" to tr("the airline")
         "consumer" -> "στον πωλητή" to tr("the seller")
         "insurance" -> "στην ασφαλιστική εταιρεία" to tr("your insurer")
-        "privacy" -> return copy(el = "Έχετε στείλει γραπτό αίτημα στον οργανισμό που χρησιμοποιεί τα δεδομένα σας;",
-            en = tr("Have you sent a written request to the organisation using your data?"))
+        "privacy" -> return copy(el = "Έχετε ήδη υποβάλει το αίτημά σας στον οργανισμό που χρησιμοποιεί τα δεδομένα σας;",
+            en = tr("Have you already made this request to the organisation that uses your data?"))
         else -> return this
     }
     return copy(el = "Έχετε ήδη στείλει το παράπονό σας γραπτώς ${target.first};",

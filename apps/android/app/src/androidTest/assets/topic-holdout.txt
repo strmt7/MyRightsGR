@@ -24,6 +24,7 @@ terms|Μπορούν να αλλάξουν μονομερώς τους όρου�
 geo|Με κόβουν στο ταμείο λόγω χώρας διαμονής|den m afinei na agoraso logo xoras|A European seller refuses my postcode because of my country
 debt|Μου τηλεφωνούν στη δουλειά για οφειλή|i eispraktiki enoxlei tin oikogeneia mou|Can a collection agency contact my workplace?
 bank_supervision|Πού ελέγχεται η τήρηση των κανόνων τραπεζικής εποπτείας;|thelo na matho gia tin epopteia trapezon|Which regulator oversees credit institutions?
+digital_services|Βρήκα παράνομο υλικό σε ένα φόρουμ. Πώς το αναφέρω;|pou stelnw kataggelia an i platforma agnoise to aitima mou|A video site blocked my profile without telling me why.
 -|Πώς αλλάζω γλώσσα;|pos allazo glossa|How do I change languages?
 -|Πες μου ένα αστείο|pes mou ena asteio|Tell me a joke
 -|Ποιος κέρδισε χθες;|poios kerdise xthes|Who won yesterday?

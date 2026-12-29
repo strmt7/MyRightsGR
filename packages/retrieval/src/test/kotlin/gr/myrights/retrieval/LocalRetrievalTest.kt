@@ -80,6 +80,28 @@ class LocalRetrievalTest {
         }
     }
 
+    @Test fun nearbyPurposeMattersForCallsAndMessagesButTheMediumAloneDoesNot() {
+        val retriever = LocalBm25Retriever(loadRealCatalog())
+        for (text in listOf(
+            "Με καλούν για διαφημίσεις", "Ήταν διαφημιστικό το τηλεφώνημα",
+            "tilefonoun gia diafimiseis", "They keep calling with promotional offers"
+        )) {
+            assertTrue(text, "proc_dpa_calls" in retriever.search(text))
+        }
+        for (text in listOf("ανεπιθύμητα προωθητικά μηνύματα", "promotional text", "SMS me diafimiseis")) {
+            assertTrue(text, "proc_dpa_messages" in retriever.search(text))
+        }
+        for (text in listOf(
+            "Με πήραν τηλέφωνο", "Άκουσα μια διαφήμιση", "Ένα μήνυμα από τον γιατρό",
+            "Phone bill", "I received a call", "How do I add an email address?",
+            "Μου τηλεφώνησαν από τη δουλειά. Το βράδυ είδα στην τηλεόραση διαφημίσεις",
+            "The number that called was different every single time. Unrelated advertising"
+        )) {
+            val hits = retriever.search(text)
+            assertFalse(text, "proc_dpa_calls" in hits || "proc_dpa_messages" in hits)
+        }
+    }
+
     @Test fun contextSeparatesAmbiguousTermsWithoutCreatingRules() {
         val catalog = loadRealCatalog()
         val retriever = LocalBm25Retriever(catalog)
@@ -91,7 +113,8 @@ class LocalRetrievalTest {
         assertFalse(retriever.search("διακοπές ρεύματος").containsKey("proc_tour_info"))
         assertTrue(retriever.search("personal data").containsKey("proc_gdpr_dsr_controller"))
         assertTrue(retriever.search("data").isEmpty())
-        assertTrue(retriever.search("data breach").containsKey("proc_dpa_complaint"))
+        assertTrue(retriever.search("data breach").containsKey("proc_dpa_processing"))
+        assertTrue(retriever.search("GDPR complaint").containsKey("proc_dpa_complaint"))
         assertTrue(retriever.search("Έγινε αυτόματη ανανέωση χωρίς να το ζητήσω").containsKey("proc_terms_renew"))
         val pricing = retriever.search("Παραπλανητική προσφορά και υπερχρέωση σε σούπερ μάρκετ")
         assertTrue(pricing.containsKey("proc_mykataggelies_supervisory"))

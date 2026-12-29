@@ -1,11 +1,41 @@
 package gr.myrights.app.ui
 
+import gr.myrights.retrieval.GreekTextNormalizer
+import java.io.File
 import org.junit.Assert.*
 import org.junit.Test
 import kotlin.random.Random
 
 /** Synthetic classes deliberately unrelated to the app vocabulary or evaluation sets. */
 class TopicClassifierPropertiesTest {
+    @Test fun trainingAndIndependentSamplesCoverEveryTopicWithoutSharingPhrases() {
+        val expected = sectors.map { it.key }.toSet()
+        val seen = mutableSetOf<String>()
+        fun addSample(phrase: String) {
+            val text = GreekTextNormalizer.normalize(phrase)
+            assertTrue(phrase, text.isNotBlank() && seen.add(text))
+        }
+
+        val training = File("src/debug/assets/topic-training.txt").readLines().map { it.split('|') }
+        val languages = setOf("el", "el-Latn", "en")
+        assertEquals(languages, training.map { it[1] }.toSet())
+        for (language in languages) {
+            assertEquals(language, expected, training.filter { it[1] == language }.map { it.first() }.toSet())
+        }
+        training.forEach { row ->
+            assertTrue(row.size > 2)
+            row.drop(2).forEach(::addSample)
+        }
+        for (sample in listOf("evaluation", "holdout")) {
+            val rows = File("src/androidTest/assets/topic-$sample.txt").readLines().map { it.split('|') }
+            assertEquals(sample, expected + "-", rows.map { it.first() }.toSet())
+            rows.forEach { row ->
+                assertEquals(4, row.size)
+                row.drop(1).forEach(::addSample)
+            }
+        }
+    }
+
     private val random = Random(52347)
     private fun word(alphabet: String) = buildString {
         repeat(11) { append(alphabet.random(random)) }

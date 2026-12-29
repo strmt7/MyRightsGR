@@ -69,6 +69,7 @@ import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import gr.myrights.app.ui.DisplayOptions
 import gr.myrights.app.ui.Session
+import gr.myrights.app.ui.sectors
 import gr.myrights.app.ui.ProblemDraft
 import gr.myrights.app.ui.Stage
 import org.junit.Assert.*
@@ -121,6 +122,14 @@ class SettingsJourneyTest {
             compose.onAllNodes(hasTestTag("chat-transcript")).fetchSemanticsNodes().size == 1
         }
         compose.onNodeWithText("Μήνυμα").assertIsDisplayed()
+    }
+
+    private fun openUnpinnedTopic(label: String) {
+        val expand = hasTextExactly("Όλες οι κατηγορίες") and hasAnyAncestor(hasTestTag("home-list"))
+        compose.onNodeWithTag("home-list").performScrollToNode(expand)
+        compose.onNode(expand).performScrollTo().performClick()
+        compose.waitForIdle()
+        openTopic(label)
     }
 
     private fun openTopic(label: String) {
@@ -1162,6 +1171,58 @@ class SettingsJourneyTest {
         compose.waitForIdle()
     }
 
+    @Test fun dataRightsCanSwitchToTheTwoVisaFormsWithoutCarryingOverAnotherRequest() = fixture { scenario ->
+        openUnpinnedTopic("Προσωπικά δεδομένα")
+        val page = compose.onNodeWithTag("guide-page")
+        answerGuide("privacy_issue", "Επιλέξτε απάντηση")
+        val rights = "Πρόσβαση, διόρθωση, διαγραφή ή άλλο δικαίωμα"
+        tapSetting(rights)
+        answerGuide("prior_company_contact", "Ναι")
+        answerGuide("privacy_unresolved", "Ναι")
+        answerGuide("privacy_issue", rights)
+        tapSetting("Σένγκεν, VIS, Eurodac ή ΕΚΑΝΑ")
+        answerGuide("privacy_system", "Επιλέξτε απάντηση")
+        tapSetting("Θεωρήσεις εισόδου (VIS)")
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[Session::class.java].intake
+            assertEquals("vis", state.facts()["privacy_system"])
+            assertFalse("prior_company_contact" in state.facts())
+            assertFalse("privacy_unresolved" in state.facts())
+        }
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        compose.onNodeWithText("Συνέχεια").performScrollTo().performClick()
+        compose.waitForIdle()
+        for (link in listOf("src_vis_access_form", "src_vis_correction_form", "src_dpa_systems", "src_dpa_portal")) {
+            val tag = "source-$link"
+            page.performScrollToNode(hasTestTag(tag))
+            compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
+    @Test fun askingForAPlatformReviewDoesNotOpenTheRegulatorsComplaintForm() = fixture { scenario ->
+        openUnpinnedTopic("Διαδικτυακές πλατφόρμες")
+        val page = compose.onNodeWithTag("guide-page")
+        answerGuide("digital_issue", "Να καταγγείλω παράλειψη της πλατφόρμας, π.χ. ότι δεν μπορώ να κάνω αναφορά")
+        answerGuide("digital_in_greece", "Ναι")
+        answerGuide("digital_issue", "Να ζητήσω επανεξέταση απόφασης της πλατφόρμας")
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[Session::class.java].intake
+            assertFalse("digital_in_greece" in state.facts())
+            assertEquals("appeal", state.facts()["digital_issue"])
+        }
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        compose.onNodeWithText("Συνέχεια").performScrollTo().performClick()
+        compose.waitForIdle()
+        for (link in listOf("src_dsa_art20", "src_dsa_dispute_bodies")) {
+            val tag = "source-$link"
+            page.performScrollToNode(hasTestTag(tag))
+            compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        }
+        compose.onNodeWithTag("source-src_eett_dsa").assertDoesNotExist()
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
     @Test fun crossBorderComplaintShowsTheAuthorisationAndTheCorrectForm() = fixture { scenario ->
         openTopic("Αγορές και εγγυήσεις")
         val page = compose.onNodeWithTag("guide-page")
@@ -1693,6 +1754,25 @@ class SettingsJourneyTest {
         assertEquals(catalog.procedures.filterNot { it.channel.channelType == "phone_emergency" }
             .map { it.id }.toSet(), seen)
         assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
+    @Test fun eachHomeTopicHasItsOwnLabelInEveryLanguage() = fixture {
+        val pinned = DisplayOptions()
+        val all = pinned.topics(emptyList(), true)
+        assertEquals(sectors.size, all.size)
+        assertEquals(all.size, all.map { it.titleId }.distinct().size)
+        for (code in listOf("el", "en", "sq", "ro", "bg", "sr", "tr")) {
+            val configuration = Configuration(app.resources.configuration).apply { setLocale(Locale.forLanguageTag(code)) }
+            val resources = app.createConfigurationContext(configuration).resources
+            val labels = all.map { item ->
+                assertEquals("topic_" + item.key, resources.getResourceEntryName(item.titleId))
+                val label = resources.getString(item.titleId)
+                assertTrue(code + " " + item.key, label.isNotBlank())
+                if (code == "el" || code == "en") assertEquals(item.label(code == "el"), label)
+                label
+            }
+            assertEquals(code, all.size, labels.distinct().size)
+        }
     }
 
     @Test fun everyWalkthroughHasReadableStepsAndNamedLinksInAllLanguages() = fixture { scenario ->

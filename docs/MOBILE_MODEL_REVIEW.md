@@ -142,9 +142,26 @@ The [debug adapter](../apps/android/app/src/androidTest/java/gr/myrights/app/ui/
 
 ## Comparing mobile topic suggestions
 
-In the debug test build, the previous six-prompt trial has been expanded to two sets of 96 synthetic messages. Each has 26 topic prompts and six unrelated questions in each writing system. The model receives one message per conversation. No user text, case material or telemetry was used. Run the normal instrumentation suite for the lightweight classifier. Use an isolated debug installation with an empty vault and one verified file in the debug app's no-backup directory for the optional native trial. In the Android Studio runner select `ModelDeviceTest` with `syntheticModelTrial=true`. Repeat with `secondSet=true`. Only aggregate counts go to `SyntheticTopics`. Read the scores separately from the format tests.
+The debug-only topic comparison now covers all 27 categories, including online platforms. Each of the two sets contains 99 synthetic messages, with 27 in-scope prompts and six unrelated questions per writing system. The lightweight classifier fits 81 profiles from 243 authored phrases. A JVM test checks coverage and rejects normalized overlaps within or between these three sets. Both test sets are developer-authored and have been seen during development. These measurements do not evaluate the conversational assistant.
 
-The [classifier](../apps/android/app/src/debug/java/gr/myrights/app/ui/TopicClassifier.kt) fits 78 normalized prototypes to 234 authored phrases, with inverse topic frequency weights for [character n-grams](https://scikit-learn.org/stable/modules/feature_extraction.html). It uses no external ML package. Only training data determines the weights. The initial prototype comparison on the development set produced 61 correct, 13 abstentions and four wrong suggestions. Including three-letter words and requiring a wider lead over the second topic changed this to 53 correct, 25 abstentions and no wrong suggestions on the same set. The thresholds were frozen before the second set. Both sets were written for this project, without independent review.
+| Android 17 emulator, API 37.2 | Correct of 27 | Abstained | Wrong topic | False matches among 6 unrelated |
+| --- | ---: | ---: | ---: | ---: |
+| Development, Greek | 15 | 12 | 0 | 0 |
+| Development, Greeklish | 18 | 9 | 0 | 0 |
+| Development, English | 22 | 5 | 0 | 0 |
+| Second set, Greek | 11 | 16 | 0 | 0 |
+| Second set, Greeklish | 15 | 12 | 0 | 0 |
+| Second set, English | 12 | 13 | 2 | 0 |
+
+The second set still has two wrong English suggestions and 41 missed topics. A topic suggestion must never confirm a fact, select a remedy or prevent a person from browsing other topics.
+
+### How to repeat the comparison
+
+The model receives one message per conversation. No user text, case material or telemetry was used. Run the normal instrumentation suite for the lightweight classifier. Use an isolated debug installation with an empty vault and one verified file in the debug app's no-backup directory for the optional native trial. In the Android Studio runner select `ModelDeviceTest` with `syntheticModelTrial=true`. Repeat with `secondSet=true`. Only aggregate counts go to `SyntheticTopics`. Read the scores separately from the format tests.
+
+### Earlier comparison with 26 topics
+
+Each set below had 96 messages. The [classifier](../apps/android/app/src/debug/java/gr/myrights/app/ui/TopicClassifier.kt) fitted 78 normalized prototypes to 234 authored phrases, with inverse topic frequency weights for [character n-grams](https://scikit-learn.org/stable/modules/feature_extraction.html). It uses no external ML package. Only training data determines the weights. The initial prototype comparison on the development set produced 61 correct, 13 abstentions and four wrong suggestions. Including three-letter words and requiring a wider lead over the second topic changed this to 53 correct, 25 abstentions and no wrong suggestions on the same set. The thresholds were frozen before the second set. Both sets were written for this project, without independent review.
 
 | Second set, API 36 x86-64 | Correct of 26 | Abstained | Wrong topic | False matches among 6 unrelated |
 | --- | ---: | ---: | ---: | ---: |
