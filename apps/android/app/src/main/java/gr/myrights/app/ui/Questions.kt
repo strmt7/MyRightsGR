@@ -147,10 +147,10 @@ internal val questions = listOf(
         "Was the reply unsatisfactory, or has the time for a reply passed? Allow for any extension the organisation explained in time."),
     Question("energy_on_portal", "Υποβάλατε το παράπονο και στην πλατφόρμα MyRAE για την ενέργεια;",
         "Did you file the complaint on the MyRAE energy portal?"),
-    Question("eett_unresolved", "Το πρόβλημα παραμένει άλυτο;", "Is the problem still unresolved?"),
+    Question("eett_unresolved", "Εξακολουθεί να υπάρχει πρόβλημα;", "Is the problem still unresolved?"),
     Question("telecom_reference", "Έχετε τον μοναδικό αριθμό αναφοράς που έδωσε ο πάροχος στο παράπονό σας;", "Do you have the reference number your provider gave you for this complaint?"),
-    Question("postal_in_time", "Στείλατε το παράπονο μέσα σε έξι μήνες από τότε που η εταιρεία παρέλαβε το δέμα για αποστολή;", "Did you complain within six months of the company taking the parcel for delivery?"),
-    Question("postal_committee", "Ζητήσατε να εξετάσει το παράπονό σας η Επιτροπή Επίλυσης Διαφορών της εταιρείας;", "Have you asked the company’s dispute resolution committee to look into your complaint?"),
+    Question("postal_in_time", "Στείλατε το παράπονο μέσα σε έξι μήνες από την ημέρα που η εταιρεία παρέλαβε το δέμα για αποστολή;", "Did you complain within six months of the company taking the parcel for delivery?"),
+    Question("postal_committee", "Απευθυνθήκατε στην Επιτροπή Επίλυσης Διαφορών της εταιρείας;", "Have you asked the company’s dispute resolution committee to look into your complaint?"),
     Question("unresolved", "Εξακολουθεί να υπάρχει πρόβλημα μετά την επικοινωνία σας με τον πωλητή;", "Is the problem still unresolved after you wrote to the seller?"),
     Question("seller_location", "Πού έχει την έδρα του ο πωλητής;", "Where is the seller based?", listOf(
         Choice("gr", "Ελλάδα", "Greece"), Choice("other_eu", "Άλλη χώρα της ΕΕ", "Another EU country"),
@@ -205,7 +205,7 @@ internal fun Question.forTopic(topic: String): Question {
     if (key != "prior_company_contact") return this
     val target = when (topic) {
         "telecom" -> "στον πάροχο τηλεφωνίας ή διαδικτύου" to tr("your phone or internet provider")
-        "courier" -> "στην εταιρεία που ανέλαβε την αποστολή" to tr("the parcel company")
+        "courier" -> "στην εταιρεία" to tr("the parcel company")
         "banking" -> "στην τράπεζα ή στον πάροχο της υπηρεσίας" to tr("your bank or financial provider")
         "energy" -> "στον πάροχο ή στον διαχειριστή του δικτύου" to tr("your supplier or network operator")
         "flight" -> "στην αεροπορική εταιρεία" to tr("the airline")
@@ -216,7 +216,7 @@ internal fun Question.forTopic(topic: String): Question {
             en = tr("Have you already made this request to the organisation that uses your data?"))
         else -> return this
     }
-    return copy(el = "Έχετε ήδη στείλει το παράπονό σας γραπτώς ${target.first};",
+    return copy(el = "Έχετε διαμαρτυρηθεί γραπτώς ${target.first};",
         en = tr("Have you written to {0} about the problem?", target.second))
 }
 
@@ -284,19 +284,21 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
         .filter { field -> state.isRelevant(field.key) }
     val date = state.answers["event_date"].orEmpty()
     val badDate = date.isNotEmpty() && canonicalDate(date) == null
-    LazyColumn(Modifier.fillMaxSize().testTag("guide-page"), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    LazyColumn(Modifier.fillMaxSize().testTag("guide-page"), contentPadding = pageInsets, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             StepBack(stringResource(R.string.all_topics), back)
             if (LocalLanguage.current !in listOf("el", "en")) Text(stringResource(R.string.partial), style = fonts.bodySmall)
             Heading(sector.localized(), if (fields.isEmpty()) {
                 if (greek) "Μπορείτε να προχωρήσετε χωρίς άλλες απαντήσεις." else tr("You can continue without answering any more questions.")
-            } else if (greek) "Απαντήστε στις ερωτήσεις που μπορείτε. Αν δεν γνωρίζετε κάτι, αφήστε το κενό." else tr("Answer what you can. It’s fine to leave questions blank."))
+            } else if (greek) "Μπορείτε να παραλείψετε ό,τι δεν γνωρίζετε." else tr("Answer what you can. It’s fine to leave questions blank."))
         }
         items(fields, key = { it.key }) { field ->
             val title = if (greek) field.el else tr(field.en)
             val value = state.answers[field.key]
             when (field.key) {
-                "event_date", "region" -> DetailEntry(field, state.detail(field.key), greek)
+                "event_date", "region" -> Panel {
+                    DetailEntry(field, state.detail(field.key), greek)
+                }
                 else -> Panel(Modifier.testTag("question-" + field.key).then(
                     if (LocalOptions.current.reduceMotion) Modifier else Modifier.animateItem()
                 )) {
@@ -377,7 +379,7 @@ private fun RadioChoices(
             Row(Modifier.then(if (fullWidth) Modifier.fillMaxWidth() else Modifier)
                 .heightIn(min = 48.dp).clip(MaterialTheme.shapes.small).background(fill)
                 .selectable(selected, role = Role.RadioButton) { answer(choice.id) }
-                .padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                .padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 val color = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant
                 Icon(if (selected) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
                     null, Modifier.size(17.dp), tint = color)

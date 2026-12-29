@@ -8,7 +8,7 @@
     <string name="home_title">What happened?</string>
     <string name="home_hint">My parcel arrived damaged</string>
     <string name="privacy_prompt">Leave out names and phone numbers</string>
-    <string name="topics">Topics</string>
+    <string name="topics">Guides</string>
     <string name="all_topics">All topics</string>
     <string name="my_topics">My topics</string>
     <string name="directory_title">Directory</string>
@@ -22,7 +22,10 @@
     <string name="teal">Sea glass</string>
     <string name="blue">Aegean</string>
     <string name="plum">Plum</string>
-    <string name="large_text">Larger text</string>
+    <string name="text_size">Text size</string>
+    <string name="small_text">Small</string>
+    <string name="normal_text">Default</string>
+    <string name="large_text">Large</string>
     <string name="list_layout">Show topics as a list</string>
     <string name="less_motion">Reduce motion</string>
     <string name="choose_tiles">Choose and arrange topics</string>

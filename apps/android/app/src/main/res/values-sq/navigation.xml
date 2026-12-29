@@ -8,7 +8,7 @@
     <string name="home_title">Çfarë ndodhi?</string>
     <string name="home_hint">Pakoja më erdhi e dëmtuar</string>
     <string name="privacy_prompt">Pa emra ose numra telefoni</string>
-    <string name="topics">Temat</string>
+    <string name="topics">Udhëzues</string>
     <string name="all_topics">Të gjitha temat</string>
     <string name="my_topics">Temat e mia</string>
     <string name="directory_title">Institucione dhe shërbime</string>
@@ -22,7 +22,10 @@
     <string name="teal">E gjelbër deti</string>
     <string name="blue">Egje</string>
     <string name="plum">Vjollcë</string>
-    <string name="large_text">Shkronja më të mëdha</string>
+    <string name="text_size">Madhësia e tekstit</string>
+    <string name="small_text">I vogël</string>
+    <string name="normal_text">Normal</string>
+    <string name="large_text">I madh</string>
     <string name="list_layout">Temat në listë</string>
     <string name="less_motion">Më pak lëvizje</string>
     <string name="choose_tiles">Zgjidhni dhe renditni temat</string>

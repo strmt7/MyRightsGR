@@ -8,7 +8,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -117,10 +116,10 @@ internal fun Illustration(folder: Boolean = false) {
 }
 
 @Composable
-internal fun ProBanner(greek: Boolean, active: Boolean, click: (() -> Unit)? = null) {
+internal fun ProBanner(greek: Boolean, active: Boolean) {
     val modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large)
         .background(Brush.linearGradient(listOf(Pine, Color(0xFF08675F))))
-    Box(if (click == null) modifier else modifier.clickable(role = Role.Button, onClick = click)) {
+    Box(modifier) {
         Canvas(Modifier.matchParentSize()) {
             repeat(8) {
                 drawCircle(Glass.copy(alpha = .15f), (50 + it * 12).dp.toPx(), Offset(size.width, 0f), style = Stroke(1.dp.toPx()))
@@ -135,7 +134,7 @@ internal fun ProBanner(greek: Boolean, active: Boolean, click: (() -> Unit)? = n
                     style = fonts.bodyMedium, color = Glass
                 )
             }
-            if (!needsTextSpace) Token(if (click == null) Icons.Outlined.AutoAwesome else Icons.AutoMirrored.Rounded.ArrowForward, Pine, Glass)
+            if (!needsTextSpace) Token(Icons.Outlined.AutoAwesome, Pine, Glass)
         }
     }
 }

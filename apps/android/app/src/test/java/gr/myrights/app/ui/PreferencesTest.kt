@@ -16,7 +16,7 @@ class PreferencesTest {
     }
 
     @Test fun reorderAndRestorePreserveChoicesAndBoundaries() {
-        val o = DisplayOptions(large = true, reduceMotion = true, palette = 1, theme = 2,
+        val o = DisplayOptions(readingSize = ReadingSize.Large, reduceMotion = true, palette = 1, theme = 2,
             shortcuts = listOf("energy", "labour", "banking"))
         assertEquals(o, o.move("energy", -1))
         assertEquals(o, o.move("banking", 1))
@@ -119,7 +119,7 @@ class PreferencesTest {
             fun bit(n: Int) = mask and (1 shl n) != 0
             val v = DisplayOptions(
                 theme = mask % 3, palette = (mask / 3) % 3,
-                large = bit(0), list = bit(1), reduceMotion = bit(2), icons = bit(3),
+                readingSize = if (bit(0)) ReadingSize.Large else ReadingSize.Standard, list = bit(1), reduceMotion = bit(2), icons = bit(3),
                 examples = bit(4), showSearch = bit(5), showChat = bit(6), details = bit(7),
                 showLabels = bit(8), showProgress = bit(9), alphabetical = bit(10), newest = bit(11),
                 voice = bit(12), clearChat = bit(13), assistantEnabled = bit(14), checkOnOpen = bit(15),
@@ -129,6 +129,24 @@ class PreferencesTest {
             assertEquals(v, saved)
             assertEquals(sectors.toSet(), saved.topics(emptyList(), true).toSet())
         }
+    }
+
+    @Test fun smallerTextKeepsLegibleLabelsAndTheDeviceStillControlsScaling() {
+        val sizes = ReadingSize.entries.map { gr.myrights.app.ui.theme.typographyFor(it) }
+        val roles = sizes.map { t ->
+            listOf(t.headlineLarge, t.headlineMedium, t.headlineSmall, t.titleLarge, t.titleMedium, t.titleSmall,
+                t.bodyLarge, t.bodyMedium, t.bodySmall, t.labelLarge, t.labelMedium, t.labelSmall)
+        }
+        for (index in roles.first().indices) {
+            val styles = roles.map { it[index] }
+            assertTrue(styles.all { it.fontSize.isSp && it.lineHeight.isSp && it.fontSize.value >= 12f &&
+                it.lineHeight.value >= it.fontSize.value * 1.25f })
+            assertTrue(styles[0].fontSize.value <= styles[1].fontSize.value)
+            assertTrue(styles[1].fontSize.value < styles[2].fontSize.value)
+        }
+        val standard = gr.myrights.app.ui.theme.typographyFor(ReadingSize.Standard)
+        assertEquals(22f, standard.headlineLarge.fontSize.value)
+        assertEquals(14f, standard.bodyMedium.fontSize.value)
     }
 
     @Test fun everyPossibleMovePreservesEachPinnedTopicExactlyOnce() {

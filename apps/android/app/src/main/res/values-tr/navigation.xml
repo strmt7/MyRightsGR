@@ -8,7 +8,7 @@
     <string name="home_title">Ne oldu?</string>
     <string name="home_hint">Kargom hasarlı geldi</string>
     <string name="privacy_prompt">İsim veya telefon numarası yazmayın</string>
-    <string name="topics">Konular</string>
+    <string name="topics">Rehberler</string>
     <string name="all_topics">Tüm konular</string>
     <string name="my_topics">Konularım</string>
     <string name="directory_title">Kurumlar ve hizmetler</string>
@@ -22,7 +22,10 @@
     <string name="teal">Deniz yeşili</string>
     <string name="blue">Ege mavisi</string>
     <string name="plum">Mürdüm</string>
-    <string name="large_text">Daha büyük yazı</string>
+    <string name="text_size">Yazı boyutu</string>
+    <string name="small_text">Küçük</string>
+    <string name="normal_text">Normal</string>
+    <string name="large_text">Büyük</string>
     <string name="list_layout">Konuları listele</string>
     <string name="less_motion">Hareketi azalt</string>
     <string name="choose_tiles">Konuları seç ve sırala</string>

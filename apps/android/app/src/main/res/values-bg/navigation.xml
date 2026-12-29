@@ -8,7 +8,7 @@
     <string name="home_title">Какво се случи?</string>
     <string name="home_hint">Пратката ми пристигна повредена</string>
     <string name="privacy_prompt">Без имена и телефони</string>
-    <string name="topics">Теми</string>
+    <string name="topics">Ръководства</string>
     <string name="all_topics">Всички теми</string>
     <string name="my_topics">Моите теми</string>
     <string name="directory_title">Институции и услуги</string>
@@ -22,7 +22,10 @@
     <string name="teal">Морско зелено</string>
     <string name="blue">Егейско синьо</string>
     <string name="plum">Сливово</string>
-    <string name="large_text">По-голям текст</string>
+    <string name="text_size">Размер на текста</string>
+    <string name="small_text">Малък</string>
+    <string name="normal_text">Стандартен</string>
+    <string name="large_text">Голям</string>
     <string name="list_layout">Теми в списък</string>
     <string name="less_motion">По-малко анимации</string>
     <string name="choose_tiles">Избор и подреждане на теми</string>

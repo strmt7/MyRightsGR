@@ -4,7 +4,13 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -17,13 +23,34 @@ import androidx.compose.ui.unit.dp
 import gr.myrights.app.R
 import androidx.compose.ui.graphics.Color
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.JsonTransformingSerializer
+
+@Serializable
+internal enum class ReadingSize { Compact, Standard, Large }
+
+/** Migrate both the old preferences string and existing DataStore installations. */
+internal object DisplayMigration : JsonTransformingSerializer<DisplayOptions>(DisplayOptions.serializer()) {
+    override fun transformDeserialize(element: JsonElement): JsonElement {
+        if (element !is JsonObject || "large" !in element || "readingSize" in element) return element
+        val size = when (element["large"]) {
+            JsonPrimitive(true) -> ReadingSize.Large
+            JsonPrimitive(false) -> ReadingSize.Standard
+            else -> throw SerializationException("Expected a text size flag")
+        }
+        return JsonObject(element - "large" + ("readingSize" to JsonPrimitive(size.name)))
+    }
+}
 
 @Serializable
 internal data class DisplayOptions(
     val theme: Int = 0,
     val palette: Int = 0,
-    val large: Boolean = false,
+    val readingSize: ReadingSize = ReadingSize.Standard,
     val list: Boolean = false,
     val reduceMotion: Boolean = false,
     val icons: Boolean = true,
@@ -61,7 +88,7 @@ internal data class DisplayOptions(
 
     companion object {
         private val codec = Json { ignoreUnknownKeys = true }
-        fun read(raw: String?) = runCatching { codec.decodeFromString<DisplayOptions>(raw.orEmpty()).clean() }
+        fun read(raw: String?) = runCatching { codec.decodeFromString(DisplayMigration, raw.orEmpty()).clean() }
             .getOrDefault(DisplayOptions())
         fun encode(value: DisplayOptions) = codec.encodeToString(value.clean())
     }
@@ -120,10 +147,46 @@ internal fun PreferenceSwitch(label: String, on: Boolean, change: (Boolean) -> U
 
 @Composable
 private fun Options(title: Int, options: List<Int>, selected: Int, update: (Int) -> Unit) {
-    Text(stringResource(title), style = fonts.titleSmall)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        options.forEachIndexed { index, id ->
-            FilterChip(selected == index, { update(index) }, { Text(stringResource(id)) })
+    Text(stringResource(title), style = fonts.titleSmall, modifier = Modifier.semantics { heading() })
+    val labels = options.map { stringResource(it) }
+    val measurer = rememberTextMeasurer()
+    val style = fonts.labelLarge
+    val density = LocalDensity.current
+    val widest = remember(labels, style, density, measurer) {
+        labels.maxOf { measurer.measure(it, style, softWrap = false).size.width }
+    }
+    // Reserve room for the check mark in every position. A change of selection
+    // must not move the other choices to a second row.
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val gap = 4.dp
+        val inset = 6.dp
+        val mark = 16.dp
+        val singleRow = with(density) {
+            val item = widest + mark.roundToPx() + gap.roundToPx() + 2 * inset.roundToPx()
+            item * labels.size + gap.roundToPx() * (labels.size - 1) <= constraints.maxWidth
+        }
+        FlowRow(Modifier.fillMaxWidth().selectableGroup(),
+            maxItemsInEachRow = if (singleRow) labels.size else 1,
+            horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalArrangement = Arrangement.spacedBy(gap)) {
+            labels.forEachIndexed { index, label ->
+                val active = index == selected
+                val ink = if (active) colors.onPrimary else colors.onSurface
+                Row(Modifier.weight(1f).heightIn(min = 48.dp).clip(MaterialTheme.shapes.small)
+                    .background(if (active) colors.primary else colors.surfaceVariant)
+                    .selectable(active, role = Role.RadioButton) { update(index) }
+                    .padding(horizontal = inset, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = if (singleRow) Arrangement.Center else Arrangement.Start) {
+                    if (active || !singleRow) {
+                        if (active) Icon(Icons.Outlined.Check, null, Modifier.size(mark), tint = ink)
+                        else Spacer(Modifier.size(mark))
+                        Spacer(Modifier.width(gap))
+                    }
+                    Text(label, Modifier.weight(1f), color = ink, style = style,
+                        textAlign = if (singleRow) TextAlign.Center else TextAlign.Start)
+                }
+            }
         }
     }
 }
@@ -136,7 +199,9 @@ internal fun Personalization(greek: Boolean, page: SettingsSection, editTiles: (
     if (page == SettingsSection.Appearance) Panel {
         Options(R.string.theme, listOf(R.string.system_ui, R.string.light_ui, R.string.dark_ui), o.theme) { set { current -> current.copy(theme = it) } }
         Options(R.string.palette, listOf(R.string.teal, R.string.blue, R.string.plum), o.palette) { set { current -> current.copy(palette = it) } }
-        PreferenceSwitch(stringResource(R.string.large_text), o.large) { set { current -> current.copy(large = it) } }
+        Options(R.string.text_size, listOf(R.string.small_text, R.string.normal_text, R.string.large_text), o.readingSize.ordinal) {
+            set { current -> current.copy(readingSize = ReadingSize.entries[it]) }
+        }
         PreferenceSwitch(stringResource(R.string.less_motion), o.reduceMotion) { set { current -> current.copy(reduceMotion = it) } }
     }
     if (page == SettingsSection.Home) Panel {
@@ -144,15 +209,15 @@ internal fun Personalization(greek: Boolean, page: SettingsSection, editTiles: (
         PreferenceSwitch(stringResource(R.string.list_layout), o.list) { set { current -> current.copy(list = it) } }
         PreferenceSwitch(if (greek) "Εικονίδια κατηγοριών" else tr("Topic icons"), o.icons) { set { current -> current.copy(icons = it) } }
         PreferenceSwitch(if (greek) "Πεδίο αναζήτησης" else tr("Search box"), o.showSearch) { set { current -> current.copy(showSearch = it) } }
-        if (o.showSearch) PreferenceSwitch(if (greek) "Παράδειγμα στο πεδίο αναζήτησης" else tr("Example in search box"), o.examples) { set { current -> current.copy(examples = it) } }
+        if (o.showSearch) PreferenceSwitch(if (greek) "Παράδειγμα αναζήτησης" else tr("Example in search box"), o.examples) { set { current -> current.copy(examples = it) } }
         PreferenceSwitch(stringResource(R.string.ask), o.showChat) { set { current -> current.copy(showChat = it) } }
     }
     if (page == SettingsSection.Guides) Panel {
-        PreferenceSwitch(if (greek) "Αυτόματη εμφάνιση εγγράφων και πηγών" else tr("Expand documents and sources"), o.details) { set { current -> current.copy(details = it) } }
+        PreferenceSwitch(if (greek) "Έγγραφα και πηγές σε πλήρη προβολή" else tr("Expand documents and sources"), o.details) { set { current -> current.copy(details = it) } }
         PreferenceSwitch(if (greek) "Αλφαβητική ταξινόμηση φορέων" else tr("Sort directory by name"), o.alphabetical) { set { current -> current.copy(alphabetical = it) } }
-        PreferenceSwitch(if (greek) "Πρώτα οι πρόσφατα ενημερωμένες υποθέσεις" else tr("Most recently updated first"), o.newest) { set { current -> current.copy(newest = it) } }
-        PreferenceSwitch(if (greek) "Εμφάνιση τίτλων στη λίστα υποθέσεων" else tr("Show private case names in list"), o.showLabels) { set { current -> current.copy(showLabels = it) } }
-        PreferenceSwitch(if (greek) "Πρόοδος συγκέντρωσης εγγράφων" else tr("Show checklist progress"), o.showProgress) { set { current -> current.copy(showProgress = it) } }
+        PreferenceSwitch(if (greek) "Πιο πρόσφατες υποθέσεις πρώτα" else tr("Most recently updated first"), o.newest) { set { current -> current.copy(newest = it) } }
+        PreferenceSwitch(if (greek) "Τίτλοι υποθέσεων στη λίστα" else tr("Show private case names in list"), o.showLabels) { set { current -> current.copy(showLabels = it) } }
+        PreferenceSwitch(if (greek) "Πόσα έγγραφα έχω συγκεντρώσει" else tr("Show checklist progress"), o.showProgress) { set { current -> current.copy(showProgress = it) } }
     }
     TextButton({ reset = true }) { Text(stringResource(R.string.reset_ui)) }
     if (reset) DecisionDialog(onDismissRequest = { reset = false },

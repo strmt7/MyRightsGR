@@ -12,6 +12,7 @@ import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.core.Serializer
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import gr.myrights.app.ui.DisplayOptions
+import gr.myrights.app.ui.DisplayMigration
 import gr.myrights.app.ui.ReportDiagnostics
 import gr.myrights.app.ui.ReportOptions
 import java.io.File
@@ -38,7 +39,7 @@ internal data class UserSettings(
     val version: Int,
     val onboarding: Boolean = false,
     val protectScreen: Boolean = true,
-    val display: DisplayOptions = DisplayOptions(),
+    @Serializable(with = DisplayMigration::class) val display: DisplayOptions = DisplayOptions(),
     val reports: ReportOptions = ReportOptions(),
     val recovered: Boolean = false
 ) {

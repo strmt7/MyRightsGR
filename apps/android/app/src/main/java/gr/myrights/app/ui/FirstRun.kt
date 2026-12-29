@@ -1,5 +1,6 @@
 package gr.myrights.app.ui
 
+import androidx.core.net.toUri
 import gr.myrights.app.R
 import androidx.compose.ui.res.stringResource
 
@@ -109,7 +110,7 @@ internal fun EmergencyPage(greek: Boolean, close: () -> Unit, open: (android.con
         // Only the destination goes to the system dialer or SMS composer.
         val intent = if (sms) {
             require(number == "112")
-            android.content.Intent(android.content.Intent.ACTION_SENDTO, android.net.Uri.parse("smsto:112"))
+            android.content.Intent(android.content.Intent.ACTION_SENDTO, "smsto:112".toUri())
         } else android.content.Intent(android.content.Intent.ACTION_DIAL, android.net.Uri.fromParts("tel", number, null))
         unavailable = if (open(intent)) null else if (sms) "sms" else number
     }

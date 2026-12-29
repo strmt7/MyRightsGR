@@ -6,8 +6,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Density
+import gr.myrights.app.ui.ReadingSize
 import gr.myrights.app.ui.LocalOptions
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -53,24 +52,64 @@ private val Dark = darkColorScheme(
 private fun type(size: Int, line: Int, weight: FontWeight, tracking: Double = 0.0) =
     TextStyle(fontSize = size.sp, lineHeight = line.sp, fontWeight = weight, letterSpacing = tracking.sp)
 
-private val AppType = Typography(
-    headlineLarge = type(30, 38, FontWeight.Bold, -0.55),
-    headlineMedium = type(26, 34, FontWeight.Bold, -0.4),
-    headlineSmall = type(23, 30, FontWeight.Bold, -0.35),
-    titleLarge = type(20, 28, FontWeight.Bold, -0.3),
-    titleMedium = type(17, 24, FontWeight.SemiBold, -0.15),
-    titleSmall = type(15, 22, FontWeight.SemiBold, -0.08),
-    bodyLarge = type(16, 24, FontWeight.Normal),
-    bodyMedium = type(14, 21, FontWeight.Normal),
-    bodySmall = type(13, 20, FontWeight.Normal),
-    labelLarge = type(15, 20, FontWeight.SemiBold),
+// Keep controls lighter than page headings. Text stays in sp so Android
+// can apply its nonlinear scaling without shrinking labels to fit a row.
+private val StandardType = Typography(
+    headlineLarge = type(22, 28, FontWeight.Medium, -0.15),
+    headlineMedium = type(20, 26, FontWeight.Medium, -0.1),
+    headlineSmall = type(18, 24, FontWeight.Medium),
+    titleLarge = type(17, 24, FontWeight.SemiBold),
+    titleMedium = type(15, 21, FontWeight.Medium),
+    titleSmall = type(14, 20, FontWeight.Medium),
+    bodyLarge = type(15, 22, FontWeight.Normal),
+    bodyMedium = type(14, 20, FontWeight.Normal),
+    bodySmall = type(13, 18, FontWeight.Normal),
+    labelLarge = type(14, 20, FontWeight.Medium),
     labelMedium = type(13, 18, FontWeight.Medium),
     labelSmall = type(12, 16, FontWeight.Medium)
 )
+
+// Adjust the text roles, never the device density. Small labels keep a
+// 12 sp baseline in the compact setting. There is no upper font-scale cap.
+private val CompactType = StandardType.copy(
+    headlineLarge = type(20, 26, FontWeight.Medium),
+    headlineMedium = type(18, 24, FontWeight.Medium),
+    headlineSmall = type(17, 22, FontWeight.Medium),
+    titleLarge = type(16, 22, FontWeight.SemiBold),
+    titleMedium = type(14, 20, FontWeight.Medium),
+    titleSmall = type(13, 18, FontWeight.Medium),
+    bodyLarge = type(14, 20, FontWeight.Normal),
+    bodyMedium = type(13, 19, FontWeight.Normal),
+    bodySmall = type(12, 17, FontWeight.Normal),
+    labelLarge = type(13, 18, FontWeight.Medium),
+    labelMedium = type(12, 16, FontWeight.Medium)
+)
+
+private val LargeType = StandardType.copy(
+    headlineLarge = type(26, 34, FontWeight.Medium),
+    headlineMedium = type(24, 32, FontWeight.Medium),
+    headlineSmall = type(22, 28, FontWeight.Medium),
+    titleLarge = type(20, 28, FontWeight.SemiBold),
+    titleMedium = type(18, 26, FontWeight.Medium),
+    titleSmall = type(16, 24, FontWeight.Medium),
+    bodyLarge = type(18, 26, FontWeight.Normal),
+    bodyMedium = type(16, 24, FontWeight.Normal),
+    bodySmall = type(15, 22, FontWeight.Normal),
+    labelLarge = type(16, 22, FontWeight.Medium),
+    labelMedium = type(15, 20, FontWeight.Medium),
+    labelSmall = type(14, 20, FontWeight.Medium)
+)
+
+internal fun typographyFor(size: ReadingSize) = when (size) {
+    ReadingSize.Compact -> CompactType
+    ReadingSize.Standard -> StandardType
+    ReadingSize.Large -> LargeType
+}
+
 private val AppShapes = Shapes(
-    extraSmall = RoundedCornerShape(12.dp), small = RoundedCornerShape(16.dp),
-    medium = RoundedCornerShape(20.dp), large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(30.dp)
+    extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp), large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(26.dp)
 )
 
 @Composable
@@ -107,10 +146,7 @@ fun MyRightsTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composab
             inversePrimary = onPrimary, inverseSurface = onSurface, inverseOnSurface = surface
         )
     }
-    val density = LocalDensity.current
-    MaterialTheme(colorScheme = palette, typography = AppType, shapes = AppShapes) {
-        CompositionLocalProvider(LocalContentColor provides palette.onBackground,
-            LocalDensity provides if (options.large) Density(density.density, density.fontScale * 1.15f) else density,
-            content = content)
+    MaterialTheme(colorScheme = palette, typography = typographyFor(options.readingSize), shapes = AppShapes) {
+        CompositionLocalProvider(LocalContentColor provides palette.onBackground, content = content)
     }
 }

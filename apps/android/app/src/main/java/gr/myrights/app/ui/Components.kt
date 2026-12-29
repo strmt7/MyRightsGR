@@ -26,7 +26,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import gr.myrights.app.ui.theme.Glass
 import gr.myrights.app.ui.theme.Pine
 import androidx.compose.foundation.selection.selectable
@@ -41,11 +40,11 @@ internal val colors @Composable get() = MaterialTheme.colorScheme
 internal val fonts @Composable get() = MaterialTheme.typography
 internal val pageGutter
     @Composable get() = with(LocalDensity.current) {
-        if (androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.width.toDp() < 360.dp) 16.dp else 20.dp
+        if (androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.width.toDp() < 480.dp) 16.dp else 20.dp
     }
 
 internal val pageInsets
-    @Composable get() = PaddingValues(start = pageGutter, end = pageGutter, top = 12.dp, bottom = 24.dp)
+    @Composable get() = PaddingValues(start = pageGutter, end = pageGutter, top = 8.dp, bottom = 20.dp)
 
 // Animate the incoming surface only. Rapid navigation cannot leave outgoing
 // actions clickable or keep two copies of a dialog alive.
@@ -88,34 +87,34 @@ internal val needsTextSpace: Boolean
 
 @Composable
 internal fun Heading(title: String, subtitle: String? = null) {
-    val type = if (needsTextSpace || title.length > 22) fonts.headlineMedium else fonts.headlineLarge
+    val type = if (needsTextSpace) fonts.headlineMedium else fonts.headlineLarge
     Text(title, style = type.copy(lineBreak = androidx.compose.ui.text.style.LineBreak.Heading),
         modifier = Modifier.fillMaxWidth().semantics { heading() })
     if (subtitle != null) {
         Spacer(Modifier.height(6.dp))
-        Text(subtitle, style = fonts.bodyLarge, color = colors.onSurfaceVariant)
+        Text(subtitle, style = fonts.bodyMedium, color = colors.onSurfaceVariant)
     }
 }
 
 @Composable
 internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = colors.surface) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
     }
 }
 
-internal val tokenSize = 40.dp
+internal val tokenSize = 34.dp
 
 @Composable
 internal fun Token(icon: ImageVector, tint: Color = colors.primary, fill: Color = colors.secondaryContainer) {
     Box(Modifier.size(tokenSize).background(fill, MaterialTheme.shapes.small), contentAlignment = Alignment.Center) {
-        Icon(icon, null, Modifier.size(23.dp), tint = tint)
+        Icon(icon, null, Modifier.size(20.dp), tint = tint)
     }
 }
 
 @Composable
 internal fun Primary(label: String, enabled: Boolean = true, onClick: () -> Unit) {
-    Button(onClick, Modifier.fillMaxWidth().heightIn(min = 56.dp), enabled = enabled, shape = MaterialTheme.shapes.medium) {
+    Button(onClick, Modifier.fillMaxWidth().heightIn(min = 50.dp), enabled = enabled, shape = MaterialTheme.shapes.medium) {
         Text(label, Modifier.weight(1f), textAlign = TextAlign.Start)
         if (!needsTextSpace) {
             Spacer(Modifier.width(10.dp))
@@ -182,13 +181,15 @@ internal fun PageDialog(
 
 @Composable
 internal fun BrandBar(greek: Boolean, language: (String) -> Unit, emergency: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = pageGutter).heightIn(min = 64.dp), verticalAlignment = Alignment.CenterVertically) {
-        Mark(Modifier.size(40.dp))
+    Row(Modifier.fillMaxWidth().padding(horizontal = pageGutter).heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
+        Mark(Modifier.size(34.dp))
         Spacer(Modifier.width(8.dp))
         val name = if (greek) "Δικαιώματα" else "MyRightsGR"
         BoxWithConstraints(Modifier.weight(1f)) {
-            if (maxWidth >= 122.dp * LocalDensity.current.fontScale) {
-                Text(name, style = fonts.titleLarge, fontSize = 19.sp)
+            val style = fonts.titleLarge
+            val pixels = androidx.compose.ui.text.rememberTextMeasurer().measure(name, style, softWrap = false).size.width
+            if (pixels + with(LocalDensity.current) { 8.dp.roundToPx() } <= constraints.maxWidth) {
+                Text(name, style = style)
             }
         }
         LanguageMenu(language)
@@ -230,11 +231,11 @@ private fun DockItem(index: Int, active: Boolean, compact: Boolean, select: (Int
         modifier.graphicsLayer().heightIn(min = 48.dp).clip(MaterialTheme.shapes.medium).selectable(active, role = Role.Tab, onClick = { select(index) })
             .padding(vertical = 5.dp), horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Box(Modifier.size(52.dp, 32.dp).drawBehind {
+        Box(Modifier.size(50.dp, 28.dp).drawBehind {
             val amount = progress.value.coerceIn(0f, 1f)
             if (amount > 0f) drawRoundRect(fill, alpha = amount, cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2))
         }, contentAlignment = Alignment.Center) {
-            Icon(dest, if (compact) label else null, Modifier.size(24.dp).graphicsLayer {
+            Icon(dest, if (compact) label else null, Modifier.size(22.dp).graphicsLayer {
                 // Both resting states render at native resolution.
                 val t = progress.value.coerceIn(0f, 1f)
                 scaleX = 1f + .32f * t * (1f - t)
@@ -278,7 +279,7 @@ internal fun Frame(
                     if (onboarding) Welcome(greek, draft, accept) else holder.SaveableStateProvider(tab) { page(tab) }
                 }
                 if (!onboarding && !rail && !WindowInsets.isImeVisible) {
-                    Surface(Modifier.graphicsLayer().padding(start = pageGutter, end = pageGutter, bottom = 12.dp, top = 4.dp).fillMaxWidth(),
+                    Surface(Modifier.graphicsLayer().padding(start = pageGutter, end = pageGutter, bottom = 6.dp, top = 4.dp).fillMaxWidth(),
                         border = BorderStroke(1.dp, colors.outlineVariant), shape = MaterialTheme.shapes.extraLarge) {
                         BottomDock(tab, move)
                     }

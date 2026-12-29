@@ -8,7 +8,7 @@
     <string name="home_title">Ce s-a întâmplat?</string>
     <string name="home_hint">Coletul a ajuns deteriorat</string>
     <string name="privacy_prompt">Fără nume sau numere de telefon</string>
-    <string name="topics">Subiecte</string>
+    <string name="topics">Ghiduri</string>
     <string name="all_topics">Toate subiectele</string>
     <string name="my_topics">Subiectele mele</string>
     <string name="directory_title">Instituții și servicii</string>
@@ -22,7 +22,10 @@
     <string name="teal">Verde marin</string>
     <string name="blue">Egee</string>
     <string name="plum">Prună</string>
-    <string name="large_text">Text mai mare</string>
+    <string name="text_size">Mărimea textului</string>
+    <string name="small_text">Mic</string>
+    <string name="normal_text">Normal</string>
+    <string name="large_text">Mare</string>
     <string name="list_layout">Afișează subiectele în listă</string>
     <string name="less_motion">Redu animațiile</string>
     <string name="choose_tiles">Alege și ordonează subiectele</string>

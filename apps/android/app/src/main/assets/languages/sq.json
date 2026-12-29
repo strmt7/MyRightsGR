@@ -230,7 +230,7 @@
   "You can report anonymously": "Mund të raportosh anonimisht",
   "Visit website": "Hap faqen",
   "Block screenshots": "Blloko fotot e ekranit",
-  "This setting is saved. If you allow screenshots, they can include personal details.": "Zgjedhja juaj ruhet. Nëse lejoni foto të ekranit, në to mund të shfaqen të dhëna personale.",
+  "Screenshots may show personal details.": "Në pamjet e ekranit mund të duken të dhëna personale.",
   "Backups": "Kopje rezervë",
   "Choose a password to encrypt your backup. You’ll need it to restore your cases.": "Zgjidh një fjalëkalim për të kriptuar backup. Do të të duhet për të rindërtuar rastet e tua.",
   "How the app works": "Si funksionon aplikimi",

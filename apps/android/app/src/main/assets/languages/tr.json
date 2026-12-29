@@ -230,7 +230,7 @@
   "You can report anonymously": "İsimsiz olarak rapor edebilirsiniz",
   "Visit website": "Siteyi aç",
   "Block screenshots": "Ekran görüntülerini engelle",
-  "This setting is saved. If you allow screenshots, they can include personal details.": "Seçiminiz kaydedilir. Ekran görüntülerine izin verirseniz kişisel bilgileriniz de görüntüde yer alabilir.",
+  "Screenshots may show personal details.": "Ekran görüntülerinde kişisel bilgiler görünebilir.",
   "Backups": "Yedekler",
   "Choose a password to encrypt your backup. You’ll need it to restore your cases.": "Yedeklemeyi şifrelemek için bir parola seçin. Dosyalarınızı yeniden oluşturmak için ona ihtiyacınız olacak.",
   "How the app works": "Uygulama nasıl çalışır",

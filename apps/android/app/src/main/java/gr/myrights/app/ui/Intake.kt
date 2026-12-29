@@ -63,29 +63,29 @@ internal val sectors = listOf(
     Sector("consumer", "Αγορές και εγγυήσεις", "Shopping", Icons.Outlined.ShoppingBag, R.string.topic_consumer),
     Sector("courier", "Αποστολές δεμάτων", "Parcels", Icons.Outlined.LocalShipping, R.string.topic_courier),
     Sector("telecom", "Τηλεφωνία και διαδίκτυο", "Phone and internet", Icons.Outlined.CellTower, R.string.topic_telecom),
-    Sector("energy", "Ηλεκτρικό ρεύμα και φυσικό αέριο", "Gas and electricity", Icons.Outlined.Bolt, R.string.topic_energy),
+    Sector("energy", "Ρεύμα και φυσικό αέριο", "Gas and electricity", Icons.Outlined.Bolt, R.string.topic_energy),
     Sector("banking", "Τράπεζες και δάνεια", "Banking", Icons.Outlined.AccountBalance, R.string.topic_banking),
-    Sector("labour", "Εργασιακές σχέσεις", "Work", Icons.Outlined.WorkOutline, R.string.topic_labour),
+    Sector("labour", "Εργασία", "Work", Icons.Outlined.WorkOutline, R.string.topic_labour),
     Sector("water", "Ύδρευση", "Water", Icons.Outlined.WaterDrop, R.string.topic_water),
     Sector("privacy", "Προσωπικά δεδομένα", "Personal data", Icons.Outlined.Lock, R.string.topic_privacy),
     Sector("digital_services", "Διαδικτυακές πλατφόρμες", "Online platforms", Icons.Outlined.Language, R.string.topic_digital_services),
     Sector("insurance", "Ιδιωτική ασφάλιση", "Private insurance", Icons.Outlined.HealthAndSafety, R.string.topic_insurance),
-    Sector("flight", "Αεροπορικά ταξίδια", "Flights", Icons.Outlined.Flight, R.string.topic_flight),
+    Sector("flight", "Πτήσεις", "Flights", Icons.Outlined.Flight, R.string.topic_flight),
     Sector("public_admin", "Δημόσιες υπηρεσίες", "Public services", Icons.Outlined.Apartment, R.string.topic_public_admin),
     Sector("tax", "Φορολογικές διαφορές", "Tax", Icons.AutoMirrored.Outlined.ReceiptLong, R.string.topic_tax),
     Sector("social_security", "e-ΕΦΚΑ", "e-EFKA", Icons.Outlined.Badge, R.string.topic_social_security),
     Sector("food_health", "Ασφάλεια τροφίμων", "Food safety", Icons.Outlined.Restaurant, R.string.topic_food_health),
     Sector("property_environment", "Δόμηση και περιβάλλον", "Building permits", Icons.Outlined.HomeWork, R.string.topic_property_environment),
     Sector("fraud_criminal", "Ηλεκτρονικό έγκλημα", "Online fraud", Icons.Outlined.GppBad, R.string.topic_fraud_criminal),
-    Sector("ferry", "Ακτοπλοΐα", "Ferries", Icons.Outlined.DirectionsBoat, R.string.topic_ferry),
-    Sector("rail", "Σιδηροδρομικά ταξίδια", "Trains", Icons.Outlined.Train, R.string.topic_rail),
+    Sector("ferry", "Πλοία", "Ferries", Icons.Outlined.DirectionsBoat, R.string.topic_ferry),
+    Sector("rail", "Τρένα", "Trains", Icons.Outlined.Train, R.string.topic_rail),
     Sector("bus", "Λεωφορεία", "Bus and coach", Icons.Outlined.DirectionsBus, R.string.topic_bus),
     Sector("tour", "Οργανωμένα ταξίδια", "Package holidays", Icons.Outlined.Luggage, R.string.topic_tour),
     Sector("lease", "Μίσθωση ακινήτου", "Renting", Icons.Outlined.Key, R.string.topic_lease),
     Sector("health", "Δικαιώματα ασθενών", "Hospitals", Icons.Outlined.LocalHospital, R.string.topic_health),
     Sector("terms", "Όροι συμβάσεων", "Contract terms", Icons.AutoMirrored.Outlined.Article, R.string.topic_terms),
     Sector("geo", "Αγορές εντός ΕΕ", "EU shopping", Icons.Outlined.Public, R.string.topic_geo),
-    Sector("debt", "Ενημέρωση οφειλετών", "Debt collection calls", Icons.AutoMirrored.Outlined.PhoneCallback, R.string.topic_debt),
+    Sector("debt", "Κλήσεις για οφειλές", "Debt collection calls", Icons.AutoMirrored.Outlined.PhoneCallback, R.string.topic_debt),
     Sector("bank_supervision", "Τραπεζική εποπτεία", "Bank oversight", Icons.Outlined.AssuredWorkload, R.string.topic_bank_supervision)
 )
 
@@ -393,7 +393,7 @@ private fun Start(
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val width = maxWidth / LocalDensity.current.fontScale
-        val compact = maxHeight < 610.dp
+        val compact = maxWidth < 600.dp || maxHeight < 610.dp
         val measure = rememberTextMeasurer()
         val type = fonts.titleMedium
         val density = LocalDensity.current
@@ -405,7 +405,7 @@ private fun Start(
                 measure.measure(word, type, softWrap = false).size.width
             }
         }
-        val tileWidth = with(density) { wordWidth.toDp() } + 32.dp
+        val tileWidth = with(density) { wordWidth.toDp() } + 24.dp
         val available = maxWidth - gutter * 2
         val count = when {
             options.list || !options.icons -> 1
@@ -413,7 +413,7 @@ private fun Start(
             width >= 327.dp && available >= tileWidth * 2 + 12.dp -> 2
             else -> 1
         }
-        LazyColumn(Modifier.fillMaxSize().testTag("home-list"), contentPadding = if (compact) PaddingValues(horizontal = gutter, vertical = 10.dp) else pageInsets, verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp)) {
+        LazyColumn(Modifier.fillMaxSize().testTag("home-list"), contentPadding = if (compact) PaddingValues(horizontal = gutter, vertical = 6.dp) else pageInsets, verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp)) {
             item {
                 if (compact && options.showChat) Row(Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -494,7 +494,7 @@ private fun Composer(state: Intake, greek: Boolean, compact: Boolean, submit: ()
         animationSpec = if (LocalOptions.current.reduceMotion) snap() else tween(130), label = "Description focus")
     Surface(Modifier.fillMaxWidth(), color = colors.surface,
         shape = MaterialTheme.shapes.large, border = BorderStroke(if (focused) 1.5.dp else 1.dp, stroke)) {
-        Column(Modifier.padding(if (compact) 12.dp else 16.dp)) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = if (compact) 8.dp else 12.dp)) {
             BasicTextField(
                 // Focus may move here during startup or keyboard navigation. Only a
                 // deliberate tap should replace the navigation bar with the IME.
@@ -509,7 +509,7 @@ private fun Composer(state: Intake, greek: Boolean, compact: Boolean, submit: ()
                     }
                 }
             )
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(4.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Lock, null, Modifier.size(17.dp), colors.primary)
                 Spacer(Modifier.width(6.dp))
@@ -541,12 +541,12 @@ private fun TopicTile(sector: Sector, single: Boolean, suggested: Boolean, modif
     Surface(onClick = click, modifier = modifier, shape = MaterialTheme.shapes.large,
         border = if (suggested) BorderStroke(1.5.dp, colors.primary) else null) {
         val options = LocalOptions.current
-        if (single) Row(Modifier.heightIn(min = 60.dp).padding(horizontal = 16.dp, vertical = 12.dp),
+        if (single) Row(Modifier.heightIn(min = 54.dp).padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             if (options.icons && !needsTextSpace) Token(sector.icon, palette.first, palette.second)
             Text(sector.localized(), Modifier.weight(1f), style = fonts.titleMedium)
             Icon(Icons.Outlined.ChevronRight, null, tint = colors.outline)
-        } else Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        } else Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Token(sector.icon, palette.first, palette.second)
                 Icon(Icons.Outlined.ChevronRight, null, Modifier.align(Alignment.CenterVertically).size(20.dp), tint = colors.outline)

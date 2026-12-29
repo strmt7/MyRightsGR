@@ -3,6 +3,7 @@ package gr.myrights.app
 import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.DataStore
 import gr.myrights.app.ui.DisplayOptions
+import gr.myrights.app.ui.ReadingSize
 import gr.myrights.app.ui.ReportDiagnostics
 import gr.myrights.app.ui.ReportOptions
 import java.io.ByteArrayOutputStream
@@ -32,6 +33,29 @@ class SettingsStoreTest {
             if (fail) throw IOException()
             value = next
             return value
+        }
+    }
+
+    @Test fun oldTextChoicesMigrateWithoutChangingScreenProtectionOrCasePreferences() = runBlocking {
+        for (old in listOf(false, true)) {
+            val display = """{"large":$old,"shortcuts":["courier"],"showLabels":false}"""
+            val file = """{"version":1,"protectScreen":false,"display":$display}"""
+            val expected = DisplayOptions(
+                readingSize = if (old) ReadingSize.Large else ReadingSize.Standard,
+                shortcuts = listOf("courier"), showLabels = false
+            )
+            assertEquals(expected, DisplayOptions.read(display))
+            val current = SettingsSerializer.readFrom(file.byteInputStream())
+            assertEquals(expected, current.display)
+            assertFalse(current.protectScreen)
+            for (size in ReadingSize.entries) {
+                val next = current.copy(display = current.display.copy(readingSize = size))
+                val bytes = ByteArrayOutputStream()
+                SettingsSerializer.writeTo(next, bytes)
+                assertEquals(next, SettingsSerializer.readFrom(bytes.toByteArray().inputStream()))
+                assertEquals(next.display, DisplayOptions.read(DisplayOptions.encode(next.display)))
+                assertEquals(ReadingSize.Standard, next.display.resetAppearance().readingSize)
+            }
         }
     }
 

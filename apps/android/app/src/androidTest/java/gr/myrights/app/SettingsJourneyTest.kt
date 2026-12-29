@@ -43,6 +43,10 @@ import androidx.compose.ui.unit.dp
 import gr.myrights.app.ui.BottomDock
 import androidx.compose.ui.test.hasContentDescription
 import gr.myrights.app.ui.LanguagePreference
+import gr.myrights.app.ui.LocalOptions
+import gr.myrights.app.ui.Personalization
+import gr.myrights.app.ui.ReadingSize
+import gr.myrights.app.ui.SettingsSection
 import gr.myrights.app.ui.GuideSteps
 import gr.myrights.app.ui.Translations
 import gr.myrights.app.ui.LocalLanguage
@@ -94,7 +98,7 @@ class SettingsJourneyTest {
             app.setFixture { it.copy(onboarding = true, display = DisplayOptions()) }
             greekScenario { scenario ->
                 compose.waitForIdle()
-                assertTrue(device.wait(Until.hasObject(By.text("Τι χρειάζεστε;")), 15000))
+                assertTrue(device.wait(Until.hasObject(By.text("Τι συνέβη;")), 15000))
                 block(scenario)
             }
         } finally {
@@ -411,25 +415,31 @@ class SettingsJourneyTest {
         press("Σκούρο", expected.copy(theme = 2))
         press("Μπλε", expected.copy(palette = 1))
         press("Μωβ", expected.copy(palette = 2))
-        press("Μεγαλύτερο κείμενο", expected.copy(large = true))
-        press("Περιορισμός κίνησης", expected.copy(reduceMotion = true))
+        fun selectSize(label: String, size: ReadingSize) {
+            press(label, expected.copy(readingSize = size))
+            compose.onNodeWithText(label).assertIsSelected()
+        }
+        selectSize("Μικρό", ReadingSize.Compact)
+        selectSize("Κανονικό", ReadingSize.Standard)
+        selectSize("Μεγάλο", ReadingSize.Large)
+        press("Μείωση κίνησης", expected.copy(reduceMotion = true))
         device.pressBack()
         compose.waitForIdle()
         tapSetting("Αρχική οθόνη")
-        press("Προβολή κατηγοριών σε λίστα", expected.copy(list = true))
+        press("Κατηγορίες σε λίστα", expected.copy(list = true))
         press("Εικονίδια κατηγοριών", expected.copy(icons = false))
-        press("Παράδειγμα στο πεδίο αναζήτησης", expected.copy(examples = false))
+        press("Παράδειγμα αναζήτησης", expected.copy(examples = false))
         press("Πεδίο αναζήτησης", expected.copy(showSearch = false))
-        assertTrue(device.wait(Until.gone(By.text("Παράδειγμα στο πεδίο αναζήτησης")), 5000))
+        assertTrue(device.wait(Until.gone(By.text("Παράδειγμα αναζήτησης")), 5000))
         press("Βοηθός", expected.copy(showChat = false))
         device.pressBack()
         compose.waitForIdle()
         tapSetting("Οδηγοί και υποθέσεις")
-        press("Αυτόματη εμφάνιση εγγράφων και πηγών", expected.copy(details = true))
+        press("Έγγραφα και πηγές σε πλήρη προβολή", expected.copy(details = true))
         press("Αλφαβητική ταξινόμηση φορέων", expected.copy(alphabetical = true))
-        press("Πρώτα οι πρόσφατα ενημερωμένες υποθέσεις", expected.copy(newest = false))
-        press("Εμφάνιση τίτλων στη λίστα υποθέσεων", expected.copy(showLabels = false))
-        press("Πρόοδος συγκέντρωσης εγγράφων", expected.copy(showProgress = false))
+        press("Πιο πρόσφατες υποθέσεις πρώτα", expected.copy(newest = false))
+        press("Τίτλοι υποθέσεων στη λίστα", expected.copy(showLabels = false))
+        press("Πόσα έγγραφα έχω συγκεντρώσει", expected.copy(showProgress = false))
         tapSetting("Επαναφορά εμφάνισης")
         tap("Άκυρο")
         verify(expected)
@@ -440,7 +450,7 @@ class SettingsJourneyTest {
         compose.waitForIdle()
         device.pressBack()
         compose.waitForIdle()
-        assertTrue(device.wait(Until.hasObject(By.text("Τι χρειάζεστε;")), 8000))
+        assertTrue(device.wait(Until.hasObject(By.text("Τι συνέβη;")), 8000))
         assertFalse(device.hasObject(By.text("Βοηθός")))
         assertFalse(device.hasObject(By.text("Χωρίς προσωπικά στοιχεία")))
         enterSettings()
@@ -952,7 +962,7 @@ class SettingsJourneyTest {
         // Leave the conversation through its own navigation control.
         compose.onNodeWithText("δοκιμή").assertIsDisplayed()
         compose.onNodeWithContentDescription("Πίσω").assertIsDisplayed().performClick()
-        compose.onNodeWithText("Τι χρειάζεστε;").assertIsDisplayed()
+        compose.onNodeWithText("Τι συνέβη;").assertIsDisplayed()
         compose.waitForIdle()
         scenario.onActivity {
             val chat = ViewModelProvider(it)[Session::class.java].intake.chat
@@ -966,7 +976,7 @@ class SettingsJourneyTest {
         assertTrue(device.wait(Until.hasObject(By.text("Εμφάνιση")), 8000))
         tapSetting("Αρχική οθόνη")
         tapSetting("Οργάνωση κατηγοριών")
-        val move = By.desc("Μετακίνηση πάνω · Αποστολές δεμάτων")
+        val move = By.desc("Μετακίνηση προς τα πάνω · Αποστολές δεμάτων")
         assertTrue(device.wait(Until.hasObject(By.text("Επαναφορά προεπιλεγμένων κατηγοριών")), 6000))
         requireNotNull(device.wait(Until.findObject(move), 8000)) { "Parcel move control" }.click()
         compose.waitForIdle()
@@ -1261,7 +1271,7 @@ class SettingsJourneyTest {
     }
 
     @Test fun energyFollowUpNeedsAPortalComplaintAndShowsTheMediationLink() = fixture { scenario ->
-        openTopic("Ηλεκτρικό ρεύμα και φυσικό αέριο")
+        openTopic("Ρεύμα και φυσικό αέριο")
         val page = compose.onNodeWithTag("guide-page")
         answerGuide("prior_company_contact", "Ναι")
         answerGuide("energy_on_portal", "Ναι")
@@ -1399,7 +1409,7 @@ class SettingsJourneyTest {
         yes.assertIsSelected()
         device.pressBack()
         compose.waitForIdle()
-        assertTrue(device.wait(Until.hasObject(By.text("Τι χρειάζεστε;")), 8000))
+        assertTrue(device.wait(Until.hasObject(By.text("Τι συνέβη;")), 8000))
     }
 
     @Test fun navigationLabelsFitOrRemainAccessibleAsIcons() = fixture { scenario ->
@@ -1439,6 +1449,49 @@ class SettingsJourneyTest {
                     assertFalse("$code $label row=$i size=${result.size} constraints=${result.layoutInput.constraints} " +
                         "overflowX=${result.didOverflowWidth} overflowY=${result.didOverflowHeight} " +
                         "right=${result.getLineRight(0)} bottom=${result.getLineBottom(0)}", result.hasVisualOverflow)
+                }
+            }
+        }
+    }
+
+    @Test fun appearanceChoicesFitAtAllReadingSizesAndAndroidScales() = fixture { scenario ->
+        val controls = listOf(R.string.system_ui, R.string.light_ui, R.string.dark_ui,
+            R.string.teal, R.string.blue, R.string.plum, R.string.small_text, R.string.normal_text, R.string.large_text)
+        for (code in listOf("el", "en", "sq", "ro", "bg", "sr", "tr")) {
+            val config = Configuration(app.resources.configuration).apply { setLocale(Locale.forLanguageTag(code)) }
+            val texts = app.createConfigurationContext(config).resources
+            for (size in ReadingSize.entries) {
+                for ((width, scale) in listOf(328 to 1f, 288 to 1.3f, 244 to 2f)) {
+                    scenario.onActivity { activity ->
+                        activity.setContent {
+                            CompositionLocalProvider(
+                                LocalLanguage provides code, LocalResources provides texts,
+                                LocalDensity provides Density(LocalDensity.current.density, scale),
+                                LocalOptions provides DisplayOptions(readingSize = size)
+                            ) {
+                                MyRightsTheme {
+                                    Column(Modifier.width(width.dp).verticalScroll(rememberScrollState())) {
+                                        Personalization(code == "el", SettingsSection.Appearance) {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    compose.waitForIdle()
+                    for ((index, id) in controls.withIndex()) {
+                        val label = texts.getString(id)
+                        val layouts = mutableListOf<TextLayoutResult>()
+                        compose.onNodeWithText(label, useUnmergedTree = true)
+                            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
+                        val layout = layouts.single()
+                        val which = "$code $width $scale $size $label"
+                        assertFalse("$which size=${layout.size} limits=${layout.layoutInput.constraints} " +
+                            "lines=${layout.lineCount} right=${layout.getLineRight(0)} bottom=${layout.getLineBottom(0)} " +
+                            "width=${layout.didOverflowWidth} height=${layout.didOverflowHeight}", layout.hasVisualOverflow)
+                        assertEquals(which, label.length, layout.getLineEnd(layout.lineCount - 1))
+                        val control = compose.onNodeWithText(label).assertHasClickAction()
+                        if (index == 6 + size.ordinal) control.assertIsSelected()
+                    }
                 }
             }
         }
@@ -1493,6 +1546,7 @@ class SettingsJourneyTest {
         compose.onNodeWithText("Αν θέλετε να υπαναχωρήσετε", substring = true).performScrollTo().assertIsDisplayed()
         tapSetting(rights)
         compose.onNodeWithText("14 ημέρες", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Επαναφορά αγοράς από το Google Play").performScrollTo().assertIsDisplayed()
     }
 
     @Test fun searchingForOneDivisionKeepsBothRevenueLinksInsideOneCard() = fixture {
@@ -2009,6 +2063,6 @@ class SettingsJourneyTest {
         scenario.onActivity { assertEquals(3, ViewModelProvider(it)[Session::class.java].tab) }
         device.pressBack()
         compose.waitForIdle()
-        assertTrue(device.wait(Until.hasObject(By.text("Τι χρειάζεστε;")), 8000))
+        assertTrue(device.wait(Until.hasObject(By.text("Τι συνέβη;")), 8000))
     }
 }

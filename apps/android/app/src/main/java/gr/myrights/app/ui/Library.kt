@@ -119,7 +119,7 @@ internal fun CasesTab(
                 Illustration(folder = true)
                 Text(if (isGreek) "Δεν έχετε αποθηκευμένες υποθέσεις" else tr("You have no saved cases yet"),
                     Modifier.fillMaxWidth(), style = fonts.titleLarge, textAlign = TextAlign.Center)
-                Text(if (isGreek) "Επιλέξτε κατηγορία και ακολουθήστε τα βήματα. Όταν βρείτε τον οδηγό που σας αφορά, πατήστε «Αποθήκευση υπόθεσης»."
+                Text(if (isGreek) "Για να κρατήσετε έναν οδηγό μαζί με τις απαντήσεις σας, πατήστε «Αποθήκευση υπόθεσης» στο τέλος του οδηγού."
                     else tr("Choose a topic and follow the steps. When you find the right guide, tap “Save case”."),
                     Modifier.fillMaxWidth(), style = fonts.bodyMedium, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
                 Primary(if (isGreek) "Επιλογή κατηγορίας" else tr("Choose a topic"), onClick = onStart)
@@ -291,7 +291,7 @@ internal enum class SettingsSection(val title: Int, val icon: ImageVector) {
 @Composable
 internal fun LanguagePreference(onChange: (String) -> Unit) {
     val gap = 12.dp
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(gap)) {
         // The selector gets its natural width first. Keep its accessible name
         // even when only the globe fits beside it.
@@ -313,6 +313,13 @@ internal fun LanguagePreference(onChange: (String) -> Unit) {
 }
 
 @Composable
+private fun SettingsGroup(content: @Composable ColumnScope.() -> Unit) {
+    Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = colors.surface) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), content = content)
+    }
+}
+
+@Composable
 internal fun SettingsTab(
     app: MyRightsApplication, catalog: CatalogPackage, isGreek: Boolean, isPro: Boolean,
     flagSecure: Boolean, onFlagSecureChanged: (Boolean) -> Unit, onLanguageChanged: (String) -> Unit, onOpenPro: () -> Unit,
@@ -330,42 +337,52 @@ internal fun SettingsTab(
     // Keep the exact snapshot for which the user opened the confirmation.
     var confirmErase by remember { mutableStateOf<(() -> Unit)?>(null) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(pageInsets),
-        verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Heading(stringResource(R.string.settings))
-        ProBanner(isGreek, isPro, onOpenPro)
-        Panel {
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+            itemVerticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.settings), style = fonts.headlineLarge,
+                modifier = Modifier.padding(end = 8.dp).semantics { heading() })
+            Button(onOpenPro, modifier = Modifier.heightIn(min = 48.dp),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
+                if (isPro) {
+                    Icon(Icons.Outlined.Check, if (isGreek) "Ενεργό" else tr("Unlocked"), Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                }
+                Text(if (isGreek) "Δικαιώματα Pro" else "MyRightsGR Pro")
+            }
+        }
+        SettingsGroup {
             LanguagePreference(onLanguageChanged)
             HorizontalDivider()
-            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                .toggleable(value = flagSecure, role = Role.Switch, onValueChange = onFlagSecureChanged), verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
+                .toggleable(value = flagSecure, role = Role.Switch, onValueChange = onFlagSecureChanged),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (!needsTextSpace) Token(Icons.Outlined.VisibilityOff)
-                Text(if (isGreek) "Αποκλεισμός στιγμιότυπων οθόνης" else tr("Block screenshots"), Modifier.weight(1f), style = fonts.titleMedium)
+                Text(if (isGreek) "Αποκλεισμός στιγμιοτύπων" else tr("Block screenshots"), Modifier.weight(1f), style = fonts.titleMedium)
                 Switch(flagSecure, onCheckedChange = null)
             }
             if (app.settings.protectionNotSaved) {
-                Text(if (isGreek) "Τα στιγμιότυπα οθόνης έχουν αποκλειστεί προς το παρόν. Δεν μπορέσαμε να αποθηκεύσουμε την επιλογή σας για την επόμενη φορά."
+                Text(if (isGreek) "Η αλλαγή δεν αποθηκεύτηκε. Τα στιγμιότυπα παραμένουν αποκλεισμένα για τώρα."
                     else tr("Screenshots are blocked for now. We couldn’t save this change for next time."),
                     color = colors.error)
                 TextButton({ onFlagSecureChanged(true) }) { Text(if (isGreek) "Δοκιμάστε ξανά" else tr("Retry")) }
-            } else Text(
-                if (isGreek) "Η ρύθμιση ισχύει κάθε φορά που ανοίγετε την εφαρμογή. Τα στιγμιότυπα ενδέχεται να περιέχουν προσωπικά δεδομένα."
-                else tr("This setting is saved. If you allow screenshots, they can include personal details."),
-                modifier = Modifier.padding(start = if (needsTextSpace) 0.dp else tokenSize + 12.dp),
+            } else if (!flagSecure) Text(
+                if (isGreek) "Στα στιγμιότυπα μπορεί να φαίνονται προσωπικά στοιχεία."
+                else tr("Screenshots may show personal details."),
+                modifier = Modifier.padding(start = if (needsTextSpace) 0.dp else tokenSize + 12.dp, bottom = 4.dp),
                 style = fonts.bodySmall, color = colors.onSurfaceVariant,
             )
         }
-        Panel {
+        SettingsGroup {
             sections.forEachIndexed { index, item ->
                 if (index > 0) HorizontalDivider(color = colors.outlineVariant)
-                Row(Modifier.fillMaxWidth().heightIn(min = 56.dp)
+                Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
                     .clickable(role = Role.Button) { section = item }.padding(vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     if (!needsTextSpace) Token(item.icon)
                     Text(stringResource(item.title), Modifier.weight(1f), style = fonts.titleMedium)
-                    Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, tint = colors.primary,
-                        modifier = Modifier.size(20.dp))
+                    Icon(Icons.Outlined.ChevronRight, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
                 }
             }
         }

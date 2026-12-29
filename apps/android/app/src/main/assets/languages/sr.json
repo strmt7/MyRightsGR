@@ -230,7 +230,7 @@
   "You can report anonymously": "Можете да пријавите анонимно",
   "Visit website": "Отвори сајт",
   "Block screenshots": "Забрани снимке екрана",
-  "This setting is saved. If you allow screenshots, they can include personal details.": "Избор се чува. Ако дозволите снимање екрана, на снимцима се могу видети лични подаци.",
+  "Screenshots may show personal details.": "На снимцима екрана могу се видети лични подаци.",
   "Backups": "Резервне копије",
   "Choose a password to encrypt your backup. You’ll need it to restore your cases.": "Изаберите лозинку за шифровање вашег резервног копија. Требаће вам да повратите своје случајеве.",
   "How the app works": "Како апликација ради",
