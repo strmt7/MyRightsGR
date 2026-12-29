@@ -67,6 +67,10 @@ The first eight [walkthroughs](GUIDE_REVIEW.md#following-a-guide) include both t
 
 Three more walkthroughs distinguish first contact, energy complaint follow-up, mediation and the alternatives for a water bill. The supplier and portal answers have nine combinations including omissions. A change to an earlier answer clears a hidden portal answer. A different domain used by the same authority requires the exact service address and a supporting link in the procedure. Keep these records in the independent legal review.
 
+The emergency screen now offers a blank text message to 112 and a fallback for devices without a compatible app. Seven shopping guides distinguish requests to traders, withdrawal, remedies for goods and digital services, domestic mediation, market supervision and cross-border complaints. The running total is **19 of 61 guides with 92 sourced steps**. Review the remaining 42 in the same way, including exits that depend on answers the app cannot establish. Require a walkthrough on every new packaged guide once all 61 have one.
+
+In 19 letters, twelve distinct fields replace the shared reference prompt. Android and JVM tests cover all 350 letter and language combinations. Keep testing the actual editor after an upgrade and language change. A successful render cannot authorise a letter or delivery.
+
 The private publication register now covers 3093 consecutive law numbers, 2279/1995 through 5371/2026, across 3074 distinct PDFs. The private Android test index last packaged starts in 1996. A continuous range of numbered laws does not establish coverage of circulars, decrees, amendments or all official publications. Continue independent source discovery, readback and reconciliation before OCR. Keep the public package independent of the private files.
 
 ### 2. Qualify the assistant and the legal collection

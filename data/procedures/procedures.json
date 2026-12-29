@@ -126,14 +126,54 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_merchant_step1",
-    "source_ids": ["src_law_2251_1994", "src_synigoros_katanaloti", "src_ecc_scope"],
-    "version": "1.1.0",
+    "source_ids": ["src_law_2251_1994", "src_synigoros_katanaloti", "src_ecc_scope", "src_first_contact_eu", "src_ombudsman_competence", "src_ecc_el"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Αν δεν βρεθεί λύση, ελέγξτε σε ποια χώρα έχει έδρα η επιχείρηση. Για την Ελλάδα δείτε τον Συνήγορο του Καταναλωτή. Για διασυνοριακή αγορά δείτε αν μπορεί να βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή.",
     "next_step_en": "If you reach an impasse, check where the business is based. For Greece, see the Consumer Ombudsman. For a cross-border purchase, check whether the European Consumer Centre can help.",
-    "reading_source_id": "src_synigoros_katanaloti"
+    "reading_source_id": "src_first_contact_eu",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Βρείτε στην απόδειξη ή στην επιβεβαίωση της παραγγελίας ποια επιχείρηση σας πούλησε το προϊόν. Αν αγοράσατε μέσω πλατφόρμας, ελέγξτε ποιος αναγράφεται ως πωλητής.",
+          "text_en": "Find the seller’s name on your receipt or order confirmation. If you bought through a marketplace, check who is listed as the seller.",
+          "source_ids": [
+            "src_first_contact_eu",
+            "src_law_2251_1994"
+          ]
+        },
+        {
+          "text_el": "Γράψτε στον πωλητή πότε κάνατε την αγορά, τι συνέβη και ποια λύση ζητάτε. Επισυνάψτε αντίγραφο της απόδειξης και, αν βοηθά, μια φωτογραφία. Κρατήστε το μήνυμα, την ημερομηνία αποστολής και την απάντηση.",
+          "text_en": "Write to the seller with the date of purchase, what happened and how you’d like it resolved. Attach a copy of the receipt and a photo if useful. Keep the message, the date you sent it and any reply.",
+          "source_ids": [
+            "src_first_contact_eu",
+            "src_synigoros_katanaloti"
+          ],
+          "link_id": "src_first_contact_eu"
+        },
+        {
+          "text_el": "Αν η διαφορά παραμένει και η επιχείρηση έχει έδρα στην Ελλάδα, δείτε αν μπορείτε να ζητήσετε τη μεσολάβηση του Συνηγόρου του Καταναλωτή.",
+          "text_en": "If you still disagree and the business is based in Greece, check whether the Consumer Ombudsman can mediate.",
+          "source_ids": [
+            "src_synigoros_katanaloti",
+            "src_ombudsman_competence"
+          ],
+          "link_id": "src_synigoros_katanaloti"
+        },
+        {
+          "text_el": "Αν μένετε στην Ελλάδα και ο πωλητής έχει έδρα σε άλλη χώρα της ΕΕ, στη Νορβηγία, στην Ισλανδία ή στο Ηνωμένο Βασίλειο, ελέγξτε αν μπορεί να σας βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας.",
+          "text_en": "If you live in Greece and the seller is based in another EU country, Norway, Iceland or the UK, check whether the European Consumer Centre in Greece can help.",
+          "source_ids": [
+            "src_ecc_scope",
+            "src_ecc_el"
+          ],
+          "link_id": "src_ecc_scope"
+        }
+      ]
+    }
   },
   {
     "id": "proc_consumer_withdrawal_14d",
@@ -192,14 +232,90 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_withdrawal_14d",
-    "source_ids": ["src_law_2251_1994", "src_eu_2011_83", "src_law_5317_2026", "src_law_4933_2022"],
-    "version": "1.1.0",
+    "source_ids": ["src_law_2251_1994", "src_eu_2011_83", "src_law_5317_2026", "src_law_4933_2022", "src_withdrawal_exceptions", "src_goods_return", "src_synigoros_katanaloti", "src_ombudsman_competence", "src_ecc_scope", "src_ecc_el"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Δηλώστε ξεκάθαρα στον πωλητή ότι υπαναχωρείτε. Αν επιστρέψετε δέμα, κρατήστε και την απόδειξη αποστολής με τον αριθμό παρακολούθησης.",
     "next_step_en": "Tell the seller clearly that you’re withdrawing. If you send a parcel back, keep the shipping receipt and tracking number too.",
-    "reading_source_id": "src_law_4933_2022"
+    "reading_source_id": "src_law_4933_2022",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Για αγορά από απόσταση ή εκτός καταστήματος, σημειώστε πότε παραλάβατε το προϊόν ή πότε συμφωνήσατε την παροχή της υπηρεσίας. Αν προϊόντα της ίδιας παραγγελίας έφτασαν χωριστά, μετρά η παραλαβή του τελευταίου.",
+          "text_en": "For a distance or off-premises purchase, note when you received the goods or entered into the service contract. If items in one order arrived separately, use the date the last item arrived.",
+          "source_ids": [
+            "src_law_4933_2022",
+            "src_eu_2011_83"
+          ],
+          "link_id": "src_law_4933_2022"
+        },
+        {
+          "text_el": "Ελέγξτε πρώτα τις εξαιρέσεις. Αν έχετε δικαίωμα υπαναχώρησης, συνήθως έχετε 14 ημερολογιακές ημέρες για να το δηλώσετε. Για απροειδοποίητη επίσκεψη πωλητή στο σπίτι ή εκδρομή που οργανώνει για πωλήσεις, η προθεσμία είναι 30 ημέρες.",
+          "text_en": "Check the exceptions first. If you have the right to withdraw, you usually have 14 calendar days to tell the seller. You have 30 days for an unsolicited home visit or a sales excursion organised by the seller.",
+          "source_ids": [
+            "src_withdrawal_exceptions",
+            "src_law_4933_2022"
+          ],
+          "link_id": "src_withdrawal_exceptions"
+        },
+        {
+          "text_el": "Πείτε καθαρά στον πωλητή ότι υπαναχωρείτε και για ποια παραγγελία. Αν αγοράσατε από ιστότοπο ή εφαρμογή, αναζητήστε την επιλογή υπαναχώρησης, συμπληρώστε τα στοιχεία και επιβεβαιώστε. Φυλάξτε τη βεβαίωση με ημερομηνία και ώρα.",
+          "text_en": "Tell the seller clearly that you’re withdrawing and identify the order. If you bought on a website or app, look for the withdrawal option, enter the details and confirm. Save the acknowledgement with the date and time.",
+          "source_ids": [
+            "src_law_5317_2026",
+            "src_eu_2011_83"
+          ],
+          "link_id": "src_law_5317_2026"
+        },
+        {
+          "text_el": "Αν ο πωλητής δεν προσφέρθηκε να παραλάβει το προϊόν, στείλτε το πίσω χωρίς καθυστέρηση, μέσα σε 14 ημερολογιακές ημέρες από τη δήλωση υπαναχώρησης. Κρατήστε το αποδεικτικό αποστολής και ελέγξτε ποιος επιβαρύνεται με τα έξοδα.",
+          "text_en": "Unless the seller offered to collect the goods, send them back promptly, within 14 calendar days of telling the seller you’re withdrawing. Keep proof of posting and check who pays for the return.",
+          "source_ids": [
+            "src_goods_return",
+            "src_eu_2011_83"
+          ],
+          "link_id": "src_goods_return"
+        },
+        {
+          "text_el": "Ο πωλητής οφείλει να επιστρέψει τα χρήματα χωρίς αδικαιολόγητη καθυστέρηση, κατά κανόνα μέσα σε 14 ημέρες από τότε που τον ενημερώσατε. Ελέγξτε αν στο ποσό περιλαμβάνονται και τα έξοδα της βασικής αποστολής.",
+          "text_en": "The seller must refund you without undue delay, normally within 14 days of your notice. Check whether the refund includes the standard delivery charge.",
+          "source_ids": [
+            "src_eu_2011_83",
+            "src_law_4933_2022"
+          ]
+        },
+        {
+          "text_el": "Ελέγξτε την επιστροφή χρημάτων. Αν ο πωλητής δεν έχει αναλάβει την παραλαβή, μπορεί να περιμένει ώσπου να παραλάβει το προϊόν ή να του δώσετε απόδειξη αποστολής, όποιο συμβεί πρώτο. Αν λείπουν χρήματα, ζητήστε γραπτή εξήγηση.",
+          "text_en": "Check the refund. Unless the seller offered to collect the goods, they can wait until they receive them or you provide proof of posting, whichever comes first. Ask for a written explanation of any shortfall.",
+          "source_ids": [
+            "src_eu_2011_83",
+            "src_law_4933_2022"
+          ],
+          "link_id": "src_eu_2011_83"
+        },
+        {
+          "text_el": "Αν η διαφορά παραμένει και η επιχείρηση έχει έδρα στην Ελλάδα, δείτε αν μπορείτε να ζητήσετε τη μεσολάβηση του Συνηγόρου του Καταναλωτή.",
+          "text_en": "If you still disagree and the business is based in Greece, check whether the Consumer Ombudsman can mediate.",
+          "source_ids": [
+            "src_synigoros_katanaloti",
+            "src_ombudsman_competence"
+          ],
+          "link_id": "src_synigoros_katanaloti"
+        },
+        {
+          "text_el": "Αν μένετε στην Ελλάδα και ο πωλητής έχει έδρα σε άλλη χώρα της ΕΕ, στη Νορβηγία, στην Ισλανδία ή στο Ηνωμένο Βασίλειο, ελέγξτε αν μπορεί να σας βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας.",
+          "text_en": "If you live in Greece and the seller is based in another EU country, Norway, Iceland or the UK, check whether the European Consumer Centre in Greece can help.",
+          "source_ids": [
+            "src_ecc_scope",
+            "src_ecc_el"
+          ],
+          "link_id": "src_ecc_scope"
+        }
+      ]
+    }
   },
   {
     "id": "proc_consumer_warranty_2y",
@@ -251,14 +367,63 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_defect_warranty",
-    "source_ids": ["src_law_4967_2022", "src_law_2251_1994", "src_repair_5317_2026", "src_synigoros_katanaloti", "src_ecc_scope"],
-    "version": "1.1.0",
+    "source_ids": ["src_law_4967_2022", "src_law_2251_1994", "src_repair_5317_2026", "src_synigoros_katanaloti", "src_ecc_scope", "src_goods_remedy", "src_ombudsman_competence", "src_ecc_el"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Αν δεν βρεθεί λύση, ελέγξτε σε ποια χώρα έχει έδρα η επιχείρηση. Για την Ελλάδα δείτε τον Συνήγορο του Καταναλωτή. Για διασυνοριακή αγορά δείτε αν μπορεί να βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή.",
     "next_step_en": "If you reach an impasse, check where the business is based. For Greece, see the Consumer Ombudsman. For a cross-border purchase, check whether the European Consumer Centre can help.",
-    "reading_source_id": "src_repair_5317_2026"
+    "reading_source_id": "src_repair_5317_2026",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Φωτογραφίστε το πρόβλημα. Σημειώστε πότε παραλάβατε το προϊόν, πότε εμφανίστηκε το ελάττωμα και τι υποσχόταν η περιγραφή του. Στείλτε τα στοιχεία στον πωλητή μόλις διαπιστώσετε το πρόβλημα.",
+          "text_en": "Photograph the problem. Note when the goods arrived, when the fault first appeared and what the product description promised. Tell the seller as soon as you discover the fault.",
+          "source_ids": [
+            "src_law_4967_2022",
+            "src_goods_remedy"
+          ]
+        },
+        {
+          "text_el": "Ζητήστε γραπτώς από τον πωλητή επισκευή ή αντικατάσταση χωρίς χρέωση. Αν σας πει ότι η λύση που προτιμάτε είναι αδύνατη ή κοστίζει δυσανάλογα, ζητήστε να εξηγήσει γιατί και τι άλλο προτείνει.",
+          "text_en": "Ask the seller in writing to repair or replace the goods at no cost to you. If the seller says your choice is impossible or disproportionately expensive, ask why and what they offer instead.",
+          "source_ids": [
+            "src_repair_5317_2026",
+            "src_goods_remedy"
+          ],
+          "link_id": "src_repair_5317_2026"
+        },
+        {
+          "text_el": "Αν ο πωλητής αρνείται να διορθώσει το πρόβλημα ή το ελάττωμα επανεμφανιστεί, δείτε το άρθρο 545 του Αστικού Κώδικα για μείωση τιμής ή, αν το πρόβλημα είναι ουσιώδες, υπαναχώρηση. Ελέγξτε και την ειδική περίπτωση ελαττώματος που εμφανίστηκε μέσα σε 30 ημέρες από την παράδοση και αναφέρατε χωρίς καθυστέρηση.",
+          "text_en": "If the seller refuses to put things right or the fault returns, check Civil Code Article 545 on a price reduction or, for a substantial fault, withdrawal. Also check the special provision for faults that appeared within 30 days of delivery and that you reported promptly.",
+          "source_ids": [
+            "src_goods_remedy",
+            "src_law_4967_2022"
+          ],
+          "link_id": "src_goods_remedy"
+        },
+        {
+          "text_el": "Αν η διαφορά παραμένει και η επιχείρηση έχει έδρα στην Ελλάδα, δείτε αν μπορείτε να ζητήσετε τη μεσολάβηση του Συνηγόρου του Καταναλωτή.",
+          "text_en": "If you still disagree and the business is based in Greece, check whether the Consumer Ombudsman can mediate.",
+          "source_ids": [
+            "src_synigoros_katanaloti",
+            "src_ombudsman_competence"
+          ],
+          "link_id": "src_synigoros_katanaloti"
+        },
+        {
+          "text_el": "Αν μένετε στην Ελλάδα και ο πωλητής έχει έδρα σε άλλη χώρα της ΕΕ, στη Νορβηγία, στην Ισλανδία ή στο Ηνωμένο Βασίλειο, ελέγξτε αν μπορεί να σας βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας.",
+          "text_en": "If you live in Greece and the seller is based in another EU country, Norway, Iceland or the UK, check whether the European Consumer Centre in Greece can help.",
+          "source_ids": [
+            "src_ecc_scope",
+            "src_ecc_el"
+          ],
+          "link_id": "src_ecc_scope"
+        }
+      ]
+    }
   },
   {
     "id": "proc_consumer_digital_content",
@@ -296,14 +461,68 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_digital_content",
-    "source_ids": ["src_law_4967_2022", "src_synigoros_katanaloti", "src_ecc_scope"],
-    "version": "1.1.0",
+    "source_ids": ["src_law_4967_2022", "src_synigoros_katanaloti", "src_ecc_scope", "src_digital_supply", "src_digital_remedy", "src_ombudsman_competence", "src_ecc_el"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Αν δεν βρεθεί λύση, ελέγξτε σε ποια χώρα έχει έδρα η επιχείρηση. Για την Ελλάδα δείτε τον Συνήγορο του Καταναλωτή. Για διασυνοριακή αγορά δείτε αν μπορεί να βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή.",
     "next_step_en": "If you reach an impasse, check where the business is based. For Greece, see the Consumer Ombudsman. For a cross-border purchase, check whether the European Consumer Centre can help.",
-    "reading_source_id": "src_law_4967_2022"
+    "reading_source_id": "src_law_4967_2022",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Κρατήστε τους όρους που ίσχυαν όταν κάνατε την αγορά ή τη συνδρομή. Σημειώστε ποια λειτουργία λείπει, πότε παρουσιάστηκε το πρόβλημα και αν προηγήθηκε ενημέρωση. Μην κοινοποιήσετε κωδικούς πρόσβασης.",
+          "text_en": "Save the terms you agreed to when you bought or subscribed. Note the missing feature, when the problem began and whether there was an update just before it. Keep your passwords private.",
+          "source_ids": [
+            "src_law_4967_2022"
+          ],
+          "link_id": "src_law_4967_2022"
+        },
+        {
+          "text_el": "Αν δεν αποκτήσατε ποτέ πρόσβαση, ζητήστε να ενεργοποιηθεί. Αν ο προμηθευτής καθυστερεί αδικαιολόγητα ή περάσει η επιπλέον προθεσμία που συμφωνήσατε ρητά, δείτε στο άρθρο 8 πότε μπορείτε να λύσετε τη σύμβαση.",
+          "text_en": "If you never got access, ask the provider to activate it. If there’s an unjustified delay or the extra time you expressly agreed on has passed, check Article 8 to see when you can end the contract.",
+          "source_ids": [
+            "src_digital_supply"
+          ],
+          "link_id": "src_digital_supply"
+        },
+        {
+          "text_el": "Αν έχετε πρόσβαση αλλά η υπηρεσία δεν λειτουργεί όπως συμφωνήσατε, ζητήστε να διορθωθεί δωρεάν σε εύλογο χρόνο. Κρατήστε την απάντηση και δοκιμάστε ξανά τη συγκεκριμένη λειτουργία.",
+          "text_en": "If you have access but the service doesn’t work as agreed, ask for a free fix within a reasonable time. Keep the reply and try that feature again.",
+          "source_ids": [
+            "src_digital_remedy"
+          ],
+          "link_id": "src_digital_remedy"
+        },
+        {
+          "text_el": "Αν η διόρθωση δεν είναι εφικτή ή το πρόβλημα επανέρχεται, ελέγξτε στο άρθρο 20 αν μπορείτε να ζητήσετε μείωση του τιμήματος ή λύση της σύμβασης. Για υπηρεσία με χρέωση, η λύση προϋποθέτει ουσιώδες πρόβλημα.",
+          "text_en": "If a fix isn’t possible or the problem returns, check Article 20 for the conditions for a price reduction or ending the contract. For a paid service, the fault must be substantial to end the contract on this ground.",
+          "source_ids": [
+            "src_digital_remedy"
+          ]
+        },
+        {
+          "text_el": "Αν η διαφορά παραμένει και η επιχείρηση έχει έδρα στην Ελλάδα, δείτε αν μπορείτε να ζητήσετε τη μεσολάβηση του Συνηγόρου του Καταναλωτή.",
+          "text_en": "If you still disagree and the business is based in Greece, check whether the Consumer Ombudsman can mediate.",
+          "source_ids": [
+            "src_synigoros_katanaloti",
+            "src_ombudsman_competence"
+          ],
+          "link_id": "src_synigoros_katanaloti"
+        },
+        {
+          "text_el": "Αν μένετε στην Ελλάδα και ο πωλητής έχει έδρα σε άλλη χώρα της ΕΕ, στη Νορβηγία, στην Ισλανδία ή στο Ηνωμένο Βασίλειο, ελέγξτε αν μπορεί να σας βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας.",
+          "text_en": "If you live in Greece and the seller is based in another EU country, Norway, Iceland or the UK, check whether the European Consumer Centre in Greece can help.",
+          "source_ids": [
+            "src_ecc_scope",
+            "src_ecc_el"
+          ],
+          "link_id": "src_ecc_scope"
+        }
+      ]
+    }
   },
   {
     "id": "proc_synigoros_katanaloti_adr",
@@ -341,7 +560,8 @@
       "note_el": "Υποβάλετε την αναφορά μέσα σε 1 έτος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε να κάνει η επιχείρηση σε βάρος σας.",
       "note_en": "File within 1 year of learning the full facts about what the business did or failed to do that harmed you.",
       "source_ids": [
-        "src_synigoros_katanaloti"
+        "src_synigoros_katanaloti",
+        "src_ombudsman_limit"
       ]
     },
     "channel": {
@@ -352,18 +572,66 @@
       "requires_taxisnet": true,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-27"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_ombudsman_adr",
-    "source_ids": ["src_synigoros_katanaloti", "src_law_2251_1994", "src_gr_consumer"],
-    "version": "1.1.0",
+    "source_ids": ["src_synigoros_katanaloti", "src_law_2251_1994", "src_gr_consumer", "src_ombudsman_competence", "src_ombudsman_limit", "src_no_email_ombudsman"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Στείλτε με τη σειρά την παραγγελία, το παράπονο και την απάντηση που λάβατε. Εξηγήστε ποιο μέρος της διαφοράς μένει ανοιχτό.",
     "next_step_en": "Put the order, your complaint and any reply in date order. Explain what you still need the business to resolve.",
-    "reading_source_id": "src_synigoros_katanaloti"
+    "reading_source_id": "src_synigoros_katanaloti",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Ζητήστε πρώτα λύση από την επιχείρηση. Αν δεν απαντήσει σε εύλογο χρόνο ή η διαφορά παραμένει, ελέγξτε ότι έχετε νόμιμο παραστατικό και ότι δεν έχει ξεκινήσει δικαστική διαδικασία. Ο Συνήγορος μεσολαβεί για συμφωνία μεταξύ σας.",
+          "text_en": "First ask the business to resolve the issue. If there’s no reply in a reasonable time or you still disagree, check that you have a valid receipt and no court proceedings have begun. The Ombudsman helps the two sides reach an agreement.",
+          "source_ids": [
+            "src_ombudsman_competence",
+            "src_synigoros_katanaloti"
+          ],
+          "link_id": "src_ombudsman_competence"
+        },
+        {
+          "text_el": "Σημειώστε πότε μάθατε πλήρως τι έκανε ή παρέλειψε να κάνει η επιχείρηση και πώς σας έβλαψε. Έχετε ένα έτος από τότε για την αναφορά. Μην περιμένετε την απάντηση της επιχείρησης αν κινδυνεύετε να χάσετε την προθεσμία.",
+          "text_en": "Note when you learned the full facts about what the business did or failed to do and how it harmed you. You have one year from then to file. Don’t wait for a reply if that could make you miss the deadline.",
+          "source_ids": [
+            "src_ombudsman_limit",
+            "src_synigoros_katanaloti"
+          ],
+          "link_id": "src_ombudsman_limit"
+        },
+        {
+          "text_el": "Περιγράψτε με ημερομηνίες τι συνέβη, τη ζημιά και τη λύση που ζητάτε. Επισυνάψτε το παραστατικό και την αλληλογραφία. Η επιχείρηση θα λάβει αυτούσιο το κείμενο της αναφοράς σας. Αφαιρέστε όσα προσωπικά στοιχεία δεν χρειάζονται.",
+          "text_en": "Give a dated account of what happened, the harm you suffered and what you want the business to do. Attach your receipt and correspondence. The business will get the full text of your complaint. Remove unnecessary personal details.",
+          "source_ids": [
+            "src_synigoros_katanaloti"
+          ]
+        },
+        {
+          "text_el": "Νέα αναφορά με email δεν γίνεται δεκτή. Αν δεν μπορείτε να χρησιμοποιήσετε την ηλεκτρονική φόρμα, δείτε στην επίσημη σελίδα πώς θα καταθέσετε την αναφορά ταχυδρομικά ή αυτοπροσώπως.",
+          "text_en": "New complaints aren’t accepted by email. If you can’t use the online form, check the official page for postal and in-person filing instructions.",
+          "source_ids": [
+            "src_no_email_ombudsman",
+            "src_synigoros_katanaloti"
+          ],
+          "link_id": "src_no_email_ombudsman"
+        },
+        {
+          "text_el": "Για ηλεκτρονική υποβολή, ανοίξτε τη φόρμα και συνδεθείτε με Taxisnet. Ελέγξτε την αναφορά και τα συνημμένα πριν την υποβάλετε. Όποιον τρόπο κι αν επιλέξετε, κρατήστε αντίγραφο και αποδεικτικό παραλαβής.",
+          "text_en": "To file online, open the form and sign in with Taxisnet. Review the complaint and attachments before submitting. However you file, keep a copy and proof of receipt.",
+          "source_ids": [
+            "src_synigoros_katanaloti",
+            "src_ombudsman_limit"
+          ],
+          "link_id": "src_synigoros_katanaloti"
+        }
+      ]
+    }
   },
   {
     "id": "proc_mykataggelies_supervisory",
@@ -391,24 +659,64 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://kataggelies.mindev.gov.gr/",
+      "official_url": "https://kataggelies.mindev.gov.gr/%CE%BA%CE%B1%CF%84%CE%B1%CE%B3%CE%B3%CE%B5%CE%BB%CE%AF%CE%B1/",
       "official_email": null,
       "phone": "1520",
       "requires_taxisnet": false,
       "allows_anonymous": true,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-26"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": null,
-    "source_ids": ["src_aaeapk_mykataggelies", "src_eu_practices"],
-    "version": "1.1.0",
+    "source_ids": ["src_aaeapk_mykataggelies", "src_eu_practices", "src_market_monitoring", "src_market_report_options", "src_consumer_wizard"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Για διαφορά στην τιμή, κρατήστε μαζί τη διαφήμιση ή τη φωτογραφία στο ράφι και την απόδειξη με τη χρέωση.",
     "next_step_en": "For a price discrepancy, keep the advert or a photo of the shelf price alongside the receipt showing what you paid.",
-    "reading_source_id": "src_aaeapk_mykataggelies"
+    "reading_source_id": "src_consumer_wizard",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Αν θέλετε να ελεγχθεί μια πρακτική, όπως μια παραπλανητική έκπτωση, κάντε καταγγελία για έλεγχο της αγοράς. Αν ζητάτε και χρήματα πίσω, απευθυνθείτε χωριστά στον πωλητή.",
+          "text_en": "Report a practice such as a misleading discount if you want it investigated. If you also want a refund, ask the seller separately.",
+          "source_ids": [
+            "src_market_monitoring",
+            "src_eu_practices"
+          ],
+          "link_id": "src_market_monitoring"
+        },
+        {
+          "text_el": "Σημειώστε την επωνυμία και τη διεύθυνση του καταστήματος ή τον σύνδεσμο της προσφοράς. Κρατήστε φωτογραφία ή στιγμιότυπο με την τιμή και τους όρους, την ημερομηνία και, αν αγοράσατε το προϊόν, την απόδειξη.",
+          "text_en": "Note the shop’s name and address or the link to the offer. Keep a photo or screenshot of the price and conditions, the date and, if you bought the item, your receipt.",
+          "source_ids": [
+            "src_aaeapk_mykataggelies",
+            "src_eu_practices"
+          ]
+        },
+        {
+          "text_el": "Δείτε ποιες επιλογές δίνει η φόρμα για το θέμα σας. Η επώνυμη καταγγελία μπορεί να γίνει με ή χωρίς Taxisnet, ανάλογα με την επιλογή που διατίθεται. Αν επιλέξετε ανώνυμη καταγγελία, ελέγξτε μήπως φαίνονται τα στοιχεία σας στα συνημμένα.",
+          "text_en": "Check which options the form offers for your issue. You may be able to give your name with or without signing in via Taxisnet. If you report anonymously, check your attachments for anything that could identify you.",
+          "source_ids": [
+            "src_market_report_options",
+            "src_aaeapk_mykataggelies"
+          ],
+          "link_id": "src_market_report_options"
+        },
+        {
+          "text_el": "Στον Οδηγό Καταγγελίας επιλέξτε πρώτα χώρα και μετά το θέμα που ταιριάζει στην περίπτωσή σας. Περιγράψτε τι είδατε και πότε, ελέγξτε τα αρχεία και υποβάλετε τη φόρμα. Κρατήστε την επιβεβαίωση ή τον αριθμό που θα εμφανιστεί.",
+          "text_en": "In the complaints guide, choose the country first, then the topic that fits your case. Describe what you saw and when, check your files and submit the form. Keep any confirmation or reference displayed.",
+          "source_ids": [
+            "src_consumer_wizard",
+            "src_aaeapk_mykataggelies"
+          ],
+          "link_id": "src_consumer_wizard"
+        }
+      ]
+    }
   },
   {
     "id": "proc_ecc_greece_cross_border",
@@ -436,29 +744,79 @@
     "exclusions_en": ["The centre doesn’t handle private sales, financial products or cases pending in court. It cannot represent you in court or pursue compensation for moral harm."],
     "warnings_el": ["Φυλάξτε την απόδειξη αγοράς και τα μηνύματα που δείχνουν ότι προσπαθήσατε γραπτώς να λύσετε το πρόβλημα με τον πωλητή χωρίς αποτέλεσμα."],
     "warnings_en": ["Keep proof of purchase and copies of your written attempts to resolve the problem with the seller."],
-    "evidence_checklist_el": ["Επιβεβαίωση παραγγελίας και απόδειξη αγοράς", "Στοιχεία του πωλητή και χώρα όπου έχει την έδρα του", "Αντίγραφα της αλληλογραφίας σας"],
-    "evidence_checklist_en": ["Order confirmation and receipt", "Seller’s details and country where the business is based", "Copies of your correspondence"],
+    "evidence_checklist_el": ["Επιβεβαίωση παραγγελίας και απόδειξη αγοράς", "Στοιχεία του πωλητή και χώρα όπου έχει την έδρα του", "Αντίγραφα της αλληλογραφίας σας", "Υπογεγραμμένη εξουσιοδότηση προς το ΕΚΚ Ελλάδας"],
+    "evidence_checklist_en": ["Order confirmation and receipt", "Seller’s details and country where the business is based", "Copies of your correspondence", "Signed authorisation for ECC Greece"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://www.eccgreece.gr/about-us/complaint-submission",
+      "official_url": "https://webforms.eccnet.eu/el/greece/complaint",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-27"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_ecc_request",
-    "source_ids": ["src_ecc_greece", "src_ecc_scope", "src_eu_adr"],
-    "version": "1.1.0",
+    "source_ids": ["src_ecc_greece", "src_ecc_scope", "src_eu_adr", "src_ecc_filing", "src_ecc_el", "src_ecc_authorisation"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Στείλτε με τη σειρά την παραγγελία, το παράπονο και την απάντηση που λάβατε. Εξηγήστε ποιο μέρος της διαφοράς μένει ανοιχτό.",
     "next_step_en": "Put the order, your complaint and any reply in date order. Explain what you still need the business to resolve.",
-    "reading_source_id": "src_ecc_greece"
+    "reading_source_id": "src_ecc_el",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Ελέγξτε την έδρα του πωλητή στην επιβεβαίωση αγοράς. Αν μένετε στην Ελλάδα, το Κέντρο εξετάζει ιδιωτικές αγορές από επιχείρηση σε άλλη χώρα της ΕΕ, στη Νορβηγία, στην Ισλανδία ή στο Ηνωμένο Βασίλειο. Για πωλητή στην Ελλάδα δείτε τον Συνήγορο του Καταναλωτή.",
+          "text_en": "Check where the seller is based on your order confirmation. If you live in Greece, the centre handles personal purchases from businesses in another EU country, Norway, Iceland or the UK. For a seller in Greece, see the Consumer Ombudsman.",
+          "source_ids": [
+            "src_ecc_scope",
+            "src_ecc_filing"
+          ],
+          "link_id": "src_ecc_scope"
+        },
+        {
+          "text_el": "Συγκεντρώστε το αποδεικτικό αγοράς και τα μηνύματα που δείχνουν ότι ζητήσατε γραπτώς λύση από τον πωλητή. Αν έχετε μιλήσει μόνο τηλεφωνικά, στείλτε πρώτα το αίτημα γραπτώς και φυλάξτε την απάντηση, αν λάβετε.",
+          "text_en": "Gather proof of purchase and messages showing that you tried to resolve the issue with the seller in writing. If you’ve only spoken by phone, write to the seller first and keep any reply.",
+          "source_ids": [
+            "src_ecc_el",
+            "src_ecc_greece"
+          ],
+          "link_id": "src_ecc_el"
+        },
+        {
+          "text_el": "Κατεβάστε την εξουσιοδότηση του ΕΚΚ Ελλάδας. Διαβάστε τι αναθέτετε στο Κέντρο, συμπληρώστε τα στοιχεία σας και υπογράψτε. Επισυνάψτε το υπογεγραμμένο έντυπο στην αναφορά.",
+          "text_en": "Download the ECC Greece authorisation form. Read what you are authorising the centre to do, fill in your details and sign. Attach the signed form to your complaint.",
+          "source_ids": [
+            "src_ecc_authorisation",
+            "src_ecc_el"
+          ],
+          "link_id": "src_ecc_authorisation"
+        },
+        {
+          "text_el": "Γράψτε το ονοματεπώνυμό σας με λατινικούς χαρακτήρες, τη διεύθυνση, το email και το τηλέφωνό σας. Δώστε την επωνυμία, τη διεύθυνση και το email του πωλητή. Περιγράψτε σύντομα τι συνέβη και τι ζητάτε. Το Κέντρο προτείνει τα αγγλικά για ταχύτερη συνεννόηση.",
+          "text_en": "Give your full name in Latin letters, postal address, email and phone number. Include the seller’s business name, postal address and email. Say briefly what happened and what you want. The centre recommends English to speed up communication.",
+          "source_ids": [
+            "src_ecc_greece",
+            "src_ecc_el"
+          ],
+          "link_id": "src_ecc_greece"
+        },
+        {
+          "text_el": "Ανοίξτε τη φόρμα του ΕΚΚ Ελλάδας και απαντήστε στις αρχικές ερωτήσεις. Αν μπορείτε να συνεχίσετε, ελέγξτε τα στοιχεία και τα συνημμένα, υποβάλετε την αναφορά και αποθηκεύστε την επιβεβαίωση.",
+          "text_en": "Open the ECC Greece form and answer the initial questions. If you can continue, check your details and attachments, submit the complaint and save the confirmation.",
+          "source_ids": [
+            "src_ecc_filing",
+            "src_ecc_el"
+          ],
+          "link_id": "src_ecc_filing"
+        }
+      ]
+    }
   },
   {
     "id": "proc_telecom_provider_step1",

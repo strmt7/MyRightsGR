@@ -35,6 +35,7 @@
     "sector": "consumer",
     "official_domain": "eccgreece.gr",
     "official_url": "https://www.eccgreece.gr/",
+    "service_urls": ["https://webforms.eccnet.eu/el/greece/complaint"],
     "official_email": null,
     "hotline": null,
     "requires_taxisnet": false,

@@ -107,6 +107,27 @@ class GuideCoverageTest {
         assertNull(ReviewPolicy.formSummaryLimit(catalog, catalog.procedures.first { it.channel.channelType == "email_handoff" }, now))
     }
 
+    @Test fun crossBorderMediationRequiresTheRightEvidenceAndAnExactForm() {
+        val route = catalog.procedures.single { it.id == "proc_ecc_greece_cross_border" }
+        val state = answerVisibleQuestions(route, sectors.single { it.key == "consumer" })
+        val facts = state.facts()
+        assertTrue(engine.route(facts).eligible.any { it.procedure == route })
+        for (field in route.predicates.filter { it.critical }.map { it.factKey }) {
+            assertFalse(field, engine.route(facts - field).eligible.any { it.procedure == route })
+        }
+        val authority = catalog.authorities.single { it.id == route.authorityId }
+        val form = requireNotNull(route.channel.officialUrl)
+        assertTrue(catalog.hasValidWebDestination(route))
+        assertTrue(authority.acceptsWebUrl(form))
+        assertFalse(authority.acceptsWebUrl("$form/other"))
+        assertFalse(catalog.hasValidWebDestination(route.copy(walkthrough = null)))
+        val walk = requireNotNull(route.walkthrough)
+        assertFalse(catalog.hasValidWebDestination(route.copy(
+            walkthrough = walk.copy(items = walk.items.dropLast(1))
+        )))
+        assertTrue(route.evidenceChecklistEn.any { "authorisation" in it })
+    }
+
     @Test fun followUpNeedsAllRelevantAnswersAndForgetsThoseHiddenByACorrection() {
         for ((topic, fields) in mapOf(
             "energy" to listOf("prior_company_contact", "energy_on_portal"),

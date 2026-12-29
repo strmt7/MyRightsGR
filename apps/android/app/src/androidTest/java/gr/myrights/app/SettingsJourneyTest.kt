@@ -208,9 +208,25 @@ class SettingsJourneyTest {
             compose.waitForIdle()
             val question = "Να αρχειοθετηθεί η υπόθεση;"
             fun requestArchive() {
-                tapSetting("Αρχειοθέτηση υπόθεσης")
-                // The platform attaches a second window while the keyboard is closing.
-                // Wait for that window, without tapping Archive a second time.
+                val action = compose.onNodeWithText("Αρχειοθέτηση υπόθεσης")
+                // The keyboard may still be resizing this window after Compose is idle.
+                // Finish scrolling, then require the full touch target at the same
+                // position across successive frames. Never repeat a destructive tap.
+                var previous = androidx.compose.ui.geometry.Rect.Zero
+                var stable = 0
+                action.performScrollTo()
+                compose.waitUntil(8000) {
+                    val node = action.fetchSemanticsNode()
+                    val bounds = node.boundsInWindow
+                    val visible = bounds.height >= node.size.height - 1 &&
+                        bounds.width >= node.size.width - 1 && !bounds.isEmpty
+                    stable = if (visible && bounds == previous) stable + 1 else 0
+                    previous = bounds
+                    if (!visible) action.performScrollTo()
+                    stable >= 3
+                }
+                action.assertIsDisplayed().performTouchInput { click() }
+                // The confirmation lives in another window.
                 compose.waitUntil(8000) { compose.onNodeWithText(question).isDisplayed() }
                 compose.onNodeWithText(question).assertIsDisplayed()
                 compose.onNodeWithText("Το προσχέδιο θα αποθηκευτεί", substring = true).assertExists()
@@ -1097,6 +1113,38 @@ class SettingsJourneyTest {
         compose.onNodeWithTag("guide-page").performScrollToNode(panel)
         compose.onNode(hasTextExactly(reply) and hasAnyAncestor(panel)).performScrollTo().performClick()
         compose.waitForIdle()
+    }
+
+    @Test fun crossBorderComplaintShowsTheAuthorisationAndTheCorrectForm() = fixture { scenario ->
+        openTopic("Αγορές και εγγυήσεις")
+        val page = compose.onNodeWithTag("guide-page")
+        answerGuide("counterparty_type", "Με επιχείρηση")
+        answerGuide("personal_purchase", "Ναι")
+        answerGuide("prior_company_contact", "Ναι")
+        answerGuide("unresolved", "Ναι")
+        answerGuide("seller_location", "Επιλέξτε απάντηση")
+        tapSetting("Ελλάδα")
+        answerGuide("lawful_receipt", "Ναι")
+        answerGuide("court_filed", "Όχι")
+        answerGuide("seller_location", "Ελλάδα")
+        tapSetting("Άλλη χώρα της ΕΕ")
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[Session::class.java].intake
+            assertFalse("lawful_receipt" in state.facts())
+            assertFalse("court_filed" in state.facts())
+        }
+        answerGuide("resident_gr", "Ναι")
+        answerGuide("purchase_proof", "Ναι")
+        answerGuide("pending_in_court", "Όχι")
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        compose.onNodeWithText("Συνέχεια").performScrollTo().performClick()
+        compose.waitForIdle()
+        for (link in listOf("src_ecc_authorisation", "src_ecc_filing")) {
+            val tag = "source-$link"
+            page.performScrollToNode(hasTestTag(tag))
+            compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
     }
 
     @Test fun energyFollowUpNeedsAPortalComplaintAndShowsTheMediationLink() = fixture { scenario ->
