@@ -13,17 +13,28 @@ internal val lawPrefix = Regex(
 private fun citationKeys(text: String): Set<String> =
     citationPattern.findAll(text).map { it.groupValues[1] + "/" + it.groupValues[2] }.toSet()
 
-// Sector 3 denotes an act, sector 0 an edition for reference. A partial
-// number, another consolidation date or a corrigendum cannot stand in for either.
-private const val euCode = """(?:3[0-9]{4}[RLH][0-9]{4}|0[0-9]{4}[RLH][0-9]{4}-[0-9]{8})"""
+// Do not treat a judgment or a Commission notice as an enactment with the same digits.
+private val euReference = Regex(
+    """(?<![\p{L}\d])C\s*(?:[-‐‑–]\s*([1-9]\d{0,3})\s*/\s*(\d{2})|/\s*(\d{4})\s*/\s*([1-9]\d{0,4}))(?![\p{L}\d/])""",
+    RegexOption.IGNORE_CASE
+)
+
+private fun documentKeys(text: String): Set<String> = euReference.findAll(text).map { match ->
+    val (case, year, noticeYear, notice) = match.destructured
+    if (case.isNotEmpty()) "C-$case/$year" else "C/$noticeYear/$notice"
+}.toSet()
+
+// Exact codes only. The original, each consolidation, guidance and judgments
+// are different documents even when they concern the same journey.
+private const val euCode = """(?:3[0-9]{4}[RLH][0-9]{4}|0[0-9]{4}[RLH][0-9]{4}-[0-9]{8}|5[0-9]{4}XC[0-9]{5}|6[0-9]{4}CJ[0-9]{4})"""
 private val euIdentifier = Regex(
     """(?<![\p{L}\d])(?:CELEX\s*:?\s*)?($euCode)(?![\p{L}\d(]|-\d)""",
     RegexOption.IGNORE_CASE
 )
 
 internal class LibraryQuery(raw: String) {
-    private val stripped = lawPrefix.replace(raw, " ")
-    val citations = citationKeys(stripped)
+    private val stripped = lawPrefix.replace(euReference.replace(raw, " "), " ")
+    val citations = citationKeys(stripped) + documentKeys(raw)
     val celex = euIdentifier.findAll(stripped).map { it.groupValues[1].uppercase() }.toSet()
     val terms = GreekTextNormalizer.normalize(citationPattern.replace(euIdentifier.replace(stripped, " "), " "))
         .split(' ').filter(String::isNotBlank)
@@ -33,7 +44,9 @@ internal class LibraryEntry(parts: List<String>, references: List<String>) {
     private val celex = references.filterTo(hashSetOf()) { euIdentifier.matches(it) }
     // Normalization would split the version suffix and allow an incomplete query.
     private val words = GreekTextNormalizer.normalize((parts + references.filterNot { it in celex }).joinToString(" "))
-    private val citations = references.flatMapTo(hashSetOf(), ::citationKeys)
+    private val citations = references.flatMapTo(hashSetOf()) {
+        citationKeys(euReference.replace(it, " ")) + documentKeys(it)
+    }
     private val numbers = Regex("""(?<!\d)\d+(?!\d)""").findAll(words).map { it.value }.toHashSet()
 
     fun matches(query: LibraryQuery): Boolean =
@@ -66,8 +79,11 @@ internal class LibraryIndex(catalog: CatalogPackage) {
             authority?.nameEl, authority?.nameEn, authority?.nameEn?.let { tr(it) }, p.id
         )
         val steps = p.walkthrough?.items.orEmpty()
-        val el = p.evidenceChecklistEl + p.warningsEl + p.exclusionsEl + steps.map { it.textEl }
-        val en = p.evidenceChecklistEn + p.warningsEn + p.exclusionsEn + steps.map { it.textEn }
+        val notes = p.explanations + p.advice
+        val el = p.evidenceChecklistEl + p.warningsEl + p.exclusionsEl + steps.map { it.textEl } +
+            notes.flatMap { listOf(it.headlineEl, it.reasonEl, it.nextEl) }
+        val en = p.evidenceChecklistEn + p.warningsEn + p.exclusionsEn + steps.map { it.textEn } +
+            notes.flatMap { listOf(it.headlineEn, it.reasonEn, it.nextEn) }
         val refs = p.sourceIds.flatMap { references[it].orEmpty() }
         LibraryEntry(p.keywords + titles + el + en + en.map { tr(it) }, refs)
     }
@@ -81,13 +97,17 @@ internal data class CitationResult(
 
 internal class CitationIndex(sources: List<SourceRecord>) {
     private val byNumber = sources.flatMap { source ->
-        citationKeys(source.titleEl).map { it to source }
+        citationKeys(euReference.replace(source.titleEl, " ")).map { it to source }
+    }.groupBy({ it.first }, { it.second })
+
+    private val byReference = sources.flatMap { source ->
+        documentKeys(source.titleEl).map { it to source }
     }.groupBy({ it.first }, { it.second })
 
     private val byCelex = sources.filter { it.celex != null }.groupBy { it.celex }
 
     fun lookup(message: String): CitationResult? {
-        val text = calendarDate.replace(message, " ")
+        val text = calendarDate.replace(euReference.replace(message, " "), " ")
         val explicit = legalCue.containsMatchIn(text)
         // Do not treat an EU regulation, decree, date or another document with
         // the same number as a Greek statute. Require the law cue immediately
@@ -95,6 +115,10 @@ internal class CitationIndex(sources: List<SourceRecord>) {
         val starts = lawPrefix.findAll(text).associate { it.range.last + 1 to it.range.first }
         val laws = linkedSetOf<String>()
         val matched = linkedMapOf<String, MutableSet<String>>()
+        for (key in documentKeys(message)) {
+            val ids = matched.getOrPut(key) { linkedSetOf() }
+            byReference[key].orEmpty().mapTo(ids) { it.id }
+        }
         for (match in euIdentifier.findAll(text)) {
             val code = match.groupValues[1].uppercase()
             val ids = matched.getOrPut(code) { linkedSetOf() }

@@ -27,7 +27,7 @@ import gr.myrights.rules.ExplainedCondition
 import gr.myrights.rules.RoutingResult
 
 internal fun RoutingResult.openQuestions(state: Intake): List<Question> =
-    questions.filter { it.key in missingCriticalFacts && state.isRelevant(it.key) }
+    questions.filter { (it.key in missingCriticalFacts || it.key in optionalQuestions) && state.isRelevant(it.key) }
         .map { it.forTopic(state.sector?.key.orEmpty()) }
 
 @Composable
@@ -64,8 +64,10 @@ internal fun ProcedureReasons(
 ) {
     val p = reasons.first().procedure
     Panel(Modifier.testTag("reasons-" + p.id)) {
-        Text(if (greek) p.titleEl else tr(p.titleEn), Modifier.fillMaxWidth(),
-            style = fonts.labelMedium, color = colors.primary)
+        if (reasons.any { it.note in p.explanations }) {
+            Text(if (greek) p.titleEl else tr(p.titleEn), Modifier.fillMaxWidth(),
+                style = fonts.labelMedium, color = colors.primary)
+        }
         val current = reasons.all { it.currentIn(catalog) }
         for ((i, reason) in reasons.withIndex()) {
             val item = reason.note
@@ -150,6 +152,26 @@ internal fun MissingAnswers(
 
 @Composable
 internal fun QuestionHelp(field: Question, catalog: CatalogPackage, greek: Boolean) {
+    if (field.key == "flight_route") {
+        Text(if (greek) "Για δύο ξεχωριστές κρατήσεις, δείτε κάθε πτήση χωριστά. Στην επιστροφή μετρά το αεροδρόμιο απ’ όπου επιστρέφετε. Δείτε στο εισιτήριο ποια εταιρεία εκτελεί την πτήση."
+            else tr("Check separate bookings one at a time. For a return flight, use the airport you’re flying back from. Look for “operated by” on your ticket."), style = fonts.bodySmall)
+        ReferenceLink("src_air_rights", catalog, greek, tagPrefix = "question")
+    }
+    if (field.key == "arrival_delay") {
+        Text(if (greek) "Συγκρίνετε την ώρα άφιξης που έγραφε το εισιτήριο με την ώρα που άνοιξε η πρώτη πόρτα για αποβίβαση στον τελικό προορισμό."
+            else tr("Compare the scheduled arrival on your ticket with the time the first door opened to let passengers off at your final destination."), style = fonts.bodySmall)
+        ReferenceLink("src_air_arrival", catalog, greek, tagPrefix = "question")
+    }
+    if (field.key == "replacement_week" || field.key == "replacement_late") {
+        Text(if (greek) "Συγκρίνετε και τις δύο ώρες με το αρχικό εισιτήριο. Αν δεν σας πρότειναν άλλη πτήση, επιλέξτε «Όχι»."
+            else tr("Compare both times with your original ticket. Choose “No” if you weren’t offered another flight."), style = fonts.bodySmall)
+        ReferenceLink("src_eu_flight", catalog, greek, tagPrefix = "question")
+    }
+    if (field.key == "flight_reply") {
+        Text(if (greek) "Οι 6 εβδομάδες αναφέρονται στο έντυπο καταγγελίας. Αν έχετε ήδη απάντηση με την οποία διαφωνείτε, δεν χρειάζεται να περιμένετε."
+            else tr("The complaint form mentions 6 weeks. If you already have a reply you disagree with, you don’t need to wait."), style = fonts.bodySmall)
+        ReferenceLink("src_air_form", catalog, greek, tagPrefix = "question")
+    }
     if (field.key == "privacy_reply") {
         Text(if (greek) "Δείτε πότε παρέλαβαν το αίτημα και αν σας ενημέρωσαν εγκαίρως για παράταση."
             else tr("Check when the organisation received your request and whether it told you in time about an extension."),

@@ -263,7 +263,9 @@ def build_cases() -> list[dict]:
             "flight_eu261",
             "en" if i % 2 == 0 else "el",
             f"Flight from Athens delayed 5 hours EU261 #{i}" if i % 2 == 0 else f"Ακύρωση πτήσης από Θεσσαλονίκη EU261 #{i}",
-            {"sector": "flight", "event_date": "2026-12-10", "prior_company_contact": prior},
+            {"sector": "flight", "event_date": "2026-12-10", "prior_company_contact": prior,
+             "flight_route": "gr", "flight_issue": "delay" if i % 2 == 0 else "cancel",
+             **({"flight_reply": "dispute" if i < 6 else "unanswered"} if prior else {})},
             ["proc_hcaa_eu261_escalation"] if prior else ["proc_airline_eu261_step1"],
             cats=["travel_transport"],
         )
@@ -676,6 +678,50 @@ def build_cases() -> list[dict]:
                   "synigoros_politi", ["public_scope"])
     check_reasons("Already raised in court", dict(public, public_scope="eu_right", court_filed=True),
                   "solvit_eu_public", ["court_filed"])
+
+    # Checks about the underlying entitlement do not decide the contact route.
+    flight = dict(sector="flight", flight_route="gr", flight_issue="delay", event_date="2026-10-12")
+    air = "airline_eu261_step1"
+    authority = "hcaa_eu261_escalation"
+    for where in ("foreign", "outside", "special"):
+        check_reasons("Check this route", dict(sector="flight", flight_route=where), air, ["flight_route"])
+    for problem in ("own", "earlier"):
+        check_reasons("I changed my plans or the time changed", dict(flight, flight_issue=problem), air, ["flight_issue"])
+    prior_air = dict(flight, prior_company_contact=True)
+    for where in ("eu", "to_eu", "connection"):
+        check_reasons("I have contacted the airline", dict(prior_air, flight_route=where), authority, ["flight_route"])
+    for reply in ("waiting", "settled"):
+        check_reasons("Do I still need the Greek authority?", dict(prior_air, flight_reply=reply), authority, ["flight_reply"])
+    for issue, question, answers in [
+        ("delay", "arrival_delay", ["under", "long", "waiting", "skipped"]),
+        ("cancel", "cancel_notice", ["early", "week", "late"]),
+        ("refused", "boarding_reason", ["refusal", "advance", "volunteer", "documents", "missed"]),
+        ("downgrade", "lower_class", [True, False]),
+    ]:
+        for answer in answers:
+            data = dict(flight, flight_issue=issue, prior_company_contact=False)
+            data[question] = answer
+            add("flight_rights", "en", "What can I ask the airline for?", data, ["proc_" + air],
+                cats=["travel_transport"], tags=["flight_rights", "exact"])
+            cases[-1]["expected_advice"] = [f"proc_{air}/{question}/{str(answer).lower()}"]
+    for window in ("late", "week"):
+        for accepted in (False, True):
+            replacement = "replacement_" + window
+            data = dict(prior_air, flight_issue="cancel", cancel_notice=window, flight_reply="dispute")
+            data[replacement] = accepted
+            add("flight_rights", "el", "Άλλαξαν και την ώρα αναχώρησης και την ώρα άφιξης",
+                data, ["proc_" + authority], cats=["travel_transport"], tags=["flight_rights"])
+            cases[-1]["expected_advice"] = [
+                f"proc_{air}/cancel_notice/{window}", f"proc_{air}/{replacement}/{str(accepted).lower()}"
+            ]
+    for stale in (
+        dict(flight, cancel_notice="late", replacement_late=True),
+        dict(flight, flight_issue="cancel", replacement_week=True),
+        dict(flight, flight_issue="downgrade", boarding_reason="documents"),
+    ):
+        add("flight_rights", "en", "I corrected my earlier answer",
+            dict(stale, prior_company_contact=False), ["proc_" + air], tags=["exact"])
+        cases[-1]["expected_advice"] = []
     return cases
 
 

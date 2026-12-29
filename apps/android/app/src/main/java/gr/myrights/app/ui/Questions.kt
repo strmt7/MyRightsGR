@@ -33,6 +33,45 @@ internal data class Choice(val id: String, val el: String, val en: String)
 internal data class Question(val key: String, val el: String, val en: String, val options: List<Choice> = emptyList())
 
 internal val questions = listOf(
+    Question("flight_route", "Ποια ήταν η διαδρομή σας;", "Which route did you take?", listOf(
+        Choice("gr", "Αναχώρηση από την Ελλάδα", "From Greece"),
+        Choice("eu", "Αναχώρηση από άλλη χώρα της ΕΕ", "From another EU country"),
+        Choice("to_gr", "Από χώρα εκτός ΕΕ προς την Ελλάδα με εταιρεία της ΕΕ", "From outside the EU to Greece on an EU airline"),
+        Choice("to_eu", "Από χώρα εκτός ΕΕ προς άλλη χώρα της ΕΕ με εταιρεία της ΕΕ", "From outside the EU to another EU country on an EU airline"),
+        Choice("foreign", "Από χώρα εκτός ΕΕ προς την ΕΕ με εταιρεία εκτός ΕΕ", "From outside the EU to the EU on a non-EU airline"),
+        Choice("outside", "Και τα δύο αεροδρόμια εκτός ΕΕ", "Both airports outside the EU"),
+        Choice("connection", "Ανταπόκριση με ενιαία κράτηση και αναχώρηση από την ΕΕ", "Connecting flights on one booking, starting in the EU"),
+        Choice("special", "Ισλανδία, Νορβηγία, Ελβετία ή έδαφος με ειδικό καθεστώς", "Iceland, Norway, Switzerland or a territory with special rules")
+    )),
+    Question("flight_issue", "Τι συνέβη με την πτήση;", "What happened to your flight?", listOf(
+        Choice("delay", "Η πτήση καθυστέρησε", "My flight was delayed"),
+        Choice("cancel", "Η εταιρεία ακύρωσε την πτήση ή τη μετέφερε πάνω από 1 ώρα νωρίτερα", "The airline cancelled the flight or brought it forward by more than 1 hour"),
+        Choice("refused", "Δεν επιβιβάστηκα στην πτήση μου", "I didn’t board my flight"),
+        Choice("downgrade", "Άλλαξαν τη θέση μου ή την κατηγορία του εισιτηρίου μου", "I was moved to a lower class or a different seat"),
+        Choice("earlier", "Η αναχώρηση μεταφέρθηκε έως και 1 ώρα νωρίτερα", "The flight was brought forward by up to 1 hour"),
+        Choice("own", "Ακύρωσα εγώ το εισιτήριο", "I cancelled my ticket myself")
+    )),
+    Question("arrival_delay", "Πότε φτάσατε σε σχέση με την προγραμματισμένη ώρα άφιξης;", "How late did you arrive compared with the scheduled arrival time?", listOf(
+        Choice("under", "Με καθυστέρηση μικρότερη από 3 ώρες", "Less than 3 hours late"),
+        Choice("long", "Με καθυστέρηση 3 ωρών ή περισσότερο", "3 hours late or more"),
+        Choice("waiting", "Περιμένω ακόμη να αναχωρήσω", "I’m still waiting to leave"),
+        Choice("skipped", "Δεν ταξίδεψα με την πτήση που καθυστέρησε", "I didn’t take the delayed flight")
+    )),
+    Question("cancel_notice", "Πόσο πριν από την αρχική ώρα αναχώρησης σας ειδοποίησαν;", "How much notice did you get before the original departure time?", listOf(
+        Choice("early", "Τουλάχιστον 14 ημέρες πριν", "At least 14 days before departure"),
+        Choice("week", "Από 7 έως λιγότερες από 14 ημέρες πριν", "At least 7 but less than 14 days before departure"),
+        Choice("late", "Λιγότερες από 7 ημέρες πριν ή χωρίς προειδοποίηση", "Less than 7 days before departure or without notice")
+    )),
+    Question("replacement_week", "Σας πρότειναν πτήση που θα έφευγε το πολύ 2 ώρες νωρίτερα και θα έφτανε με καθυστέρηση μικρότερη από 4 ώρες;", "Were you offered a flight leaving no more than 2 hours earlier and arriving less than 4 hours late?"),
+    Question("replacement_late", "Σας πρότειναν πτήση που θα έφευγε το πολύ 1 ώρα νωρίτερα και θα έφτανε με καθυστέρηση μικρότερη από 2 ώρες;", "Were you offered a flight leaving no more than 1 hour earlier and arriving less than 2 hours late?"),
+    Question("boarding_reason", "Γιατί δεν επιβιβαστήκατε;", "Why didn’t you board?", listOf(
+        Choice("refusal", "Ήμουν στην ώρα μου, αλλά η εταιρεία δεν με δέχτηκε", "I was on time but the airline turned me away"),
+        Choice("advance", "Η εταιρεία μού είχε ήδη πει ότι δεν θα με δεχτεί", "The airline had already told me I wouldn’t be allowed to board"),
+        Choice("volunteer", "Παραχώρησα τη θέση μου με αντάλλαγμα που συμφωνήσαμε", "I agreed to give up my seat in return for benefits"),
+        Choice("documents", "Η εταιρεία επικαλέστηκε θέμα υγείας, ασφάλειας ή εγγράφων", "The airline cited health, safety, security or travel documents"),
+        Choice("missed", "Άργησα στον έλεγχο εισιτηρίων ή στην πύλη", "I was late for check-in or boarding")
+    )),
+    Question("lower_class", "Ταξιδέψατε σε κατώτερη κατηγορία από αυτήν που πληρώσατε;", "Did you travel in a lower cabin class than the one you paid for?"),
     Question("ferry_issue", "Τι συνέβη με το πλοίο;", "What happened on your ferry trip?", listOf(
         Choice("cancel", "Το δρομολόγιο ακυρώθηκε", "The sailing was cancelled"),
         Choice("departure", "Το πλοίο έφυγε με καθυστέρηση", "The ferry left late"),
@@ -134,6 +173,12 @@ internal val questions = listOf(
     Question("statement_provided", "Σας ειδοποίησαν ότι όλα τα στοιχεία είναι διαθέσιμα στον λογαριασμό σας ή σας έδωσαν τα ίδια στοιχεία εκτός συστήματος πριν από λιγότερο από έξι μήνες;", "Were you told the complete records are in your account, or did you receive the same records outside the system less than six months ago?"),
     Question("insurance_role", "Είστε ασφαλισμένος, έχετε συνάψει την ασφάλιση ή είστε δικαιούχος του ασφαλίσματος;", "Are you the insured person, the policyholder or a beneficiary of the policy?"),
     Question("prior_company_contact", "Έχετε στείλει γραπτώς το παράπονό σας στην εταιρεία;", "Have you already sent the company a written complaint?"),
+    Question("flight_reply", "Τι έγινε αφού γράψατε στην αεροπορική εταιρεία;", "What happened after you wrote to the airline?", listOf(
+        Choice("dispute", "Πήρα απάντηση, αλλά το πρόβλημα παραμένει", "The airline replied but didn’t resolve the problem"),
+        Choice("unanswered", "Πέρασαν τουλάχιστον 6 εβδομάδες από την παραλαβή και δεν έχω απάντηση", "It’s been at least 6 weeks since the airline received my complaint and I haven’t heard back"),
+        Choice("waiting", "Περιμένω απάντηση εδώ και λιγότερες από 6 εβδομάδες", "I’ve been waiting for a reply for less than 6 weeks"),
+        Choice("settled", "Το θέμα λύθηκε", "The airline resolved the problem")
+    )),
     Question("finance_unresolved", "Παραμένει το πρόβλημα μετά το παράπονό σας;", "Is the issue still unresolved after your complaint?"),
     Question("insurance_goal", "Πώς θέλετε να προχωρήσετε με την ασφαλιστική;", "How would you like to take the matter further with your insurer?", listOf(
         Choice("mediation", "Να ζητήσω μεσολάβηση για να βρεθεί λύση", "Seek mediation to settle the dispute"),
@@ -200,7 +245,12 @@ internal fun topicGuides(key: String, catalog: CatalogPackage, engine: RightsGra
 }
 
 internal fun relevantQuestions(key: String, catalog: CatalogPackage, engine: RightsGraphEngine): List<Question> {
-    val fields = topicGuides(key, catalog, engine).flatMap { it.predicates }.map { it.factKey }.toSet()
+    val fields = buildSet {
+        for (p in topicGuides(key, catalog, engine)) {
+            p.predicates.mapTo(this) { it.factKey }
+            p.advice.mapTo(this) { it.factKey }
+        }
+    }
     return questions.filter { it.key in fields }.map { it.forTopic(key) }
 }
 
@@ -423,13 +473,14 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                 if (warning == null) DraftGuideLabel(greek) else Notice(if (greek) warning else tr(warning))
             }
             val missing = result.openQuestions(state)
-            val groups = result.explanations.groupBy { it.procedure.id }
+            val groups = result.notes.groupBy { it.procedure.id }
             items(groups.values.toList(), key = { "why-" + it.first().procedure.id }) { reasons ->
                 ProcedureReasons(reasons, state, catalog, greek)
             }
             val earlier = result.earlierContactIds
             val actionable = result.eligible.any { it.procedure.id !in earlier }
-            if (!actionable && missing.isNotEmpty()) item { MissingAnswers(missing, state, catalog, greek) }
+            val askFirst = !actionable || result.optionalQuestions.isNotEmpty()
+            if (askFirst && missing.isNotEmpty()) item { MissingAnswers(missing, state, catalog, greek) }
             val followUps = result.eligible.filter { it.procedure.id in earlier }.flatMap { it.escalatesTo }.toSet()
             items(state.ordered(result), key = { it.procedure.id }) { match ->
                 val p = match.procedure
@@ -481,7 +532,7 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                     Primary(if (greek) "Αποθήκευση υπόθεσης" else tr("Save case")) { create(match, state.query, facts) }
                 }
             }
-            if (actionable && missing.isNotEmpty()) item { MissingAnswers(missing, state, catalog, greek) }
+            if (!askFirst && missing.isNotEmpty()) item { MissingAnswers(missing, state, catalog, greek) }
             if (!actionable && groups.isEmpty() && missing.isEmpty()) item {
                 OutlinedButton(directory, Modifier.fillMaxWidth()) { Text(stringResource(R.string.directory_title)) }
             }

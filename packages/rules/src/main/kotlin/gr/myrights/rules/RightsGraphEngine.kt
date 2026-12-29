@@ -20,10 +20,10 @@ data class RouteMatch(
     val warnings: List<String>
 )
 
-/** A confirmed condition affecting only the named procedure. */
+/** A confirmed answer affecting only the named procedure or one of its checks. */
 data class ExplainedCondition(val procedure: ProcedureRecord, val note: RouteExplanation) {
     fun currentIn(catalog: CatalogPackage, now: Instant = Instant.now()): Boolean =
-        note in procedure.explanations && procedure.validExplanations() &&
+        (note in procedure.explanations || note in procedure.advice) && procedure.validExplanations() &&
             ReviewPolicy.currentGuidance(catalog, procedure, now)
 }
 
@@ -37,8 +37,12 @@ data class RoutingResult(
     val catalogVersion: String,
     val freshnessWarning: String? = null,
     val earlierContactIds: Set<String> = emptySet(),
-    val explanations: List<ExplainedCondition> = emptyList()
-)
+    val explanations: List<ExplainedCondition> = emptyList(),
+    val advice: List<ExplainedCondition> = emptyList(),
+    val optionalQuestions: List<String> = emptyList()
+) {
+    val notes get() = advice + explanations
+}
 
 data class DeadlineCalculation(
     val dueDate: LocalDate?,
@@ -178,6 +182,26 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
         }
     }
 
+    // Advice is informative even if a different contact step is active.
+    // It can never create a route, block one, start a deadline or choose a recipient.
+    private fun checks(
+        proc: ProcedureRecord, facts: Map<String, String>,
+        advice: MutableList<ExplainedCondition>, questions: MutableSet<String>
+    ) {
+        if (proc.advice.isEmpty()) return
+        val sector = proc.predicates.singleOrNull { it.factKey == "sector" } ?: return
+        if (evaluatePredicate(sector, facts) != TriState.TRUE || !proc.validExplanations()) return
+        for (item in proc.advice) {
+            if (item.given.any { (key, value) -> facts[key] != value } ||
+                item.requires.any { key ->
+                    evaluatePredicate(proc.predicates.single { it.factKey == key }, facts) != TriState.TRUE
+                }) continue
+            val choice = facts[item.factKey]
+            if (choice.isNullOrBlank()) questions.add(item.factKey)
+            else if (choice == item.answer) advice.add(ExplainedCondition(proc, item))
+        }
+    }
+
     /**
      * 7-step deterministic routing algorithm (PDF B/25):
      * 1. Emergency check
@@ -237,6 +261,8 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
         val excluded = mutableMapOf<String, String>()
         val pending = linkedMapOf<String, List<String>>()
         val explanations = mutableListOf<ExplainedCondition>()
+        val advice = mutableListOf<ExplainedCondition>()
+        val optionalQuestions = linkedSetOf<String>()
 
         for (proc in catalog.procedures) {
             if (proc.id == "proc_emergency_112") continue
@@ -246,6 +272,7 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
             }
             val auth = catalog.authorityById(proc.authorityId) ?: continue
 
+            checks(proc, confirmedFacts, advice, optionalQuestions)
             var anyFalse = false
             val procUnknownCritical = mutableListOf<String>()
 
@@ -333,7 +360,9 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
             catalogVersion = catalog.catalogVersion,
             freshnessWarning = freshnessWarning,
             earlierContactIds = earlier,
-            explanations = explanations
+            explanations = explanations,
+            advice = advice,
+            optionalQuestions = optionalQuestions.toList()
         )
     }
 

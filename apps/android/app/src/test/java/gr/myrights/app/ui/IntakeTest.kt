@@ -245,6 +245,11 @@ class IntakeTest {
                 assertEquals(id, "true", facts["prior_company_contact"])
                 if (expected.isNotEmpty()) assertTrue(id, actual.eligible.first().procedure.id in expected)
             }
+            row["expected_advice"]?.let { notes ->
+                assertEquals(id, notes.jsonArray.map { it.jsonPrimitive.content }.sorted(), actual.advice.map {
+                    it.procedure.id + "/" + it.note.factKey + "/" + it.note.answer
+                }.sorted())
+            }
             row["expected_explanations"]?.let { reasons ->
                 val expectedReasons = reasons.jsonArray.map { it.jsonPrimitive.content }.sorted()
                 assertEquals(id, expectedReasons, actual.explanations.map {
@@ -258,8 +263,13 @@ class IntakeTest {
                 val sector = facts.getValue("sector")
                 val fields = relevantQuestions(sector, catalog, engine)
                 for ((key, value) in facts - "sector") {
-                    val options = fields.first { it.key == key }.options.map { it.id }.ifEmpty { listOf("true", "false") }
-                    assertTrue(id, value in options)
+                    val field = fields.first { it.key == key }
+                    when (field.key) {
+                        "event_date" -> assertEquals(id, value, canonicalDate(value))
+                        "region" -> assertTrue(id, value.isNotBlank())
+                        else -> assertTrue("$id: $key=$value", value in
+                            field.options.map { it.id }.ifEmpty { listOf("true", "false") })
+                    }
                 }
             }
             for (route in actual.eligible) {

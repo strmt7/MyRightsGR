@@ -4543,7 +4543,9 @@
     "confirmed_facts": {
       "sector": "flight",
       "event_date": "2026-12-10",
-      "prior_company_contact": false
+      "prior_company_contact": false,
+      "flight_route": "gr",
+      "flight_issue": "delay"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4569,7 +4571,9 @@
     "confirmed_facts": {
       "sector": "flight",
       "event_date": "2026-12-10",
-      "prior_company_contact": false
+      "prior_company_contact": false,
+      "flight_route": "gr",
+      "flight_issue": "cancel"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4595,7 +4599,9 @@
     "confirmed_facts": {
       "sector": "flight",
       "event_date": "2026-12-10",
-      "prior_company_contact": false
+      "prior_company_contact": false,
+      "flight_route": "gr",
+      "flight_issue": "delay"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4621,7 +4627,9 @@
     "confirmed_facts": {
       "sector": "flight",
       "event_date": "2026-12-10",
-      "prior_company_contact": false
+      "prior_company_contact": false,
+      "flight_route": "gr",
+      "flight_issue": "cancel"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4647,7 +4655,10 @@
     "confirmed_facts": {
       "sector": "flight",
       "event_date": "2026-12-10",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "flight_route": "gr",
+      "flight_issue": "delay",
+      "flight_reply": "dispute"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4673,7 +4684,10 @@
     "confirmed_facts": {
       "sector": "flight",
       "event_date": "2026-12-10",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "flight_route": "gr",
+      "flight_issue": "cancel",
+      "flight_reply": "dispute"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4699,7 +4713,10 @@
     "confirmed_facts": {
       "sector": "flight",
       "event_date": "2026-12-10",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "flight_route": "gr",
+      "flight_issue": "delay",
+      "flight_reply": "unanswered"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4725,7 +4742,10 @@
     "confirmed_facts": {
       "sector": "flight",
       "event_date": "2026-12-10",
-      "prior_company_contact": true
+      "prior_company_contact": true,
+      "flight_route": "gr",
+      "flight_issue": "cancel",
+      "flight_reply": "unanswered"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -10824,5 +10844,932 @@
     "expected_explanations": [
       "proc_solvit_eu_public/court_filed/true"
     ]
+  },
+  {
+    "id": "GC-0409",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check this route",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "foreign"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_airline_eu261_step1/flight_route/foreign"
+    ]
+  },
+  {
+    "id": "GC-0410",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check this route",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "outside"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_airline_eu261_step1/flight_route/outside"
+    ]
+  },
+  {
+    "id": "GC-0411",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check this route",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "special"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_airline_eu261_step1/flight_route/special"
+    ]
+  },
+  {
+    "id": "GC-0412",
+    "family": "explained",
+    "language": "en",
+    "input_text": "I changed my plans or the time changed",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "own",
+      "event_date": "2026-10-12"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_airline_eu261_step1/flight_issue/own"
+    ]
+  },
+  {
+    "id": "GC-0413",
+    "family": "explained",
+    "language": "en",
+    "input_text": "I changed my plans or the time changed",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "earlier",
+      "event_date": "2026-10-12"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_airline_eu261_step1/flight_issue/earlier"
+    ]
+  },
+  {
+    "id": "GC-0414",
+    "family": "explained",
+    "language": "en",
+    "input_text": "I have contacted the airline",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "eu",
+      "flight_issue": "delay",
+      "event_date": "2026-10-12",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_hcaa_eu261_escalation/flight_route/eu"
+    ]
+  },
+  {
+    "id": "GC-0415",
+    "family": "explained",
+    "language": "en",
+    "input_text": "I have contacted the airline",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "to_eu",
+      "flight_issue": "delay",
+      "event_date": "2026-10-12",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_hcaa_eu261_escalation/flight_route/to_eu"
+    ]
+  },
+  {
+    "id": "GC-0416",
+    "family": "explained",
+    "language": "en",
+    "input_text": "I have contacted the airline",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "connection",
+      "flight_issue": "delay",
+      "event_date": "2026-10-12",
+      "prior_company_contact": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_hcaa_eu261_escalation/flight_route/connection"
+    ]
+  },
+  {
+    "id": "GC-0417",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Do I still need the Greek authority?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "delay",
+      "event_date": "2026-10-12",
+      "prior_company_contact": true,
+      "flight_reply": "waiting"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_hcaa_eu261_escalation/flight_reply/waiting"
+    ]
+  },
+  {
+    "id": "GC-0418",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Do I still need the Greek authority?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "delay",
+      "event_date": "2026-10-12",
+      "prior_company_contact": true,
+      "flight_reply": "settled"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_hcaa_eu261_escalation/flight_reply/settled"
+    ]
+  },
+  {
+    "id": "GC-0419",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "delay",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "arrival_delay": "under"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/arrival_delay/under"
+    ]
+  },
+  {
+    "id": "GC-0420",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "delay",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "arrival_delay": "long"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/arrival_delay/long"
+    ]
+  },
+  {
+    "id": "GC-0421",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "delay",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "arrival_delay": "waiting"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/arrival_delay/waiting"
+    ]
+  },
+  {
+    "id": "GC-0422",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "delay",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "arrival_delay": "skipped"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/arrival_delay/skipped"
+    ]
+  },
+  {
+    "id": "GC-0423",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "cancel",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "cancel_notice": "early"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/cancel_notice/early"
+    ]
+  },
+  {
+    "id": "GC-0424",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "cancel",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "cancel_notice": "week"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/cancel_notice/week"
+    ]
+  },
+  {
+    "id": "GC-0425",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "cancel",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "cancel_notice": "late"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/cancel_notice/late"
+    ]
+  },
+  {
+    "id": "GC-0426",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "refused",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "boarding_reason": "refusal"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/boarding_reason/refusal"
+    ]
+  },
+  {
+    "id": "GC-0427",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "refused",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "boarding_reason": "advance"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/boarding_reason/advance"
+    ]
+  },
+  {
+    "id": "GC-0428",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "refused",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "boarding_reason": "volunteer"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/boarding_reason/volunteer"
+    ]
+  },
+  {
+    "id": "GC-0429",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "refused",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "boarding_reason": "documents"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/boarding_reason/documents"
+    ]
+  },
+  {
+    "id": "GC-0430",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "refused",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "boarding_reason": "missed"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/boarding_reason/missed"
+    ]
+  },
+  {
+    "id": "GC-0431",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "downgrade",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "lower_class": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/lower_class/true"
+    ]
+  },
+  {
+    "id": "GC-0432",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "What can I ask the airline for?",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "downgrade",
+      "event_date": "2026-10-12",
+      "prior_company_contact": false,
+      "lower_class": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/lower_class/false"
+    ]
+  },
+  {
+    "id": "GC-0433",
+    "family": "flight_rights",
+    "language": "el",
+    "input_text": "Άλλαξαν και την ώρα αναχώρησης και την ώρα άφιξης",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "cancel",
+      "event_date": "2026-10-12",
+      "prior_company_contact": true,
+      "cancel_notice": "late",
+      "flight_reply": "dispute",
+      "replacement_late": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_hcaa_eu261_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/cancel_notice/late",
+      "proc_airline_eu261_step1/replacement_late/false"
+    ]
+  },
+  {
+    "id": "GC-0434",
+    "family": "flight_rights",
+    "language": "el",
+    "input_text": "Άλλαξαν και την ώρα αναχώρησης και την ώρα άφιξης",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "cancel",
+      "event_date": "2026-10-12",
+      "prior_company_contact": true,
+      "cancel_notice": "late",
+      "flight_reply": "dispute",
+      "replacement_late": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_hcaa_eu261_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/cancel_notice/late",
+      "proc_airline_eu261_step1/replacement_late/true"
+    ]
+  },
+  {
+    "id": "GC-0435",
+    "family": "flight_rights",
+    "language": "el",
+    "input_text": "Άλλαξαν και την ώρα αναχώρησης και την ώρα άφιξης",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "cancel",
+      "event_date": "2026-10-12",
+      "prior_company_contact": true,
+      "cancel_notice": "week",
+      "flight_reply": "dispute",
+      "replacement_week": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_hcaa_eu261_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/cancel_notice/week",
+      "proc_airline_eu261_step1/replacement_week/false"
+    ]
+  },
+  {
+    "id": "GC-0436",
+    "family": "flight_rights",
+    "language": "el",
+    "input_text": "Άλλαξαν και την ώρα αναχώρησης και την ώρα άφιξης",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "cancel",
+      "event_date": "2026-10-12",
+      "prior_company_contact": true,
+      "cancel_notice": "week",
+      "flight_reply": "dispute",
+      "replacement_week": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "travel_transport"
+    ],
+    "expected_procedure_ids": [
+      "proc_hcaa_eu261_escalation"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "flight_rights"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_airline_eu261_step1/cancel_notice/week",
+      "proc_airline_eu261_step1/replacement_week/true"
+    ]
+  },
+  {
+    "id": "GC-0437",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "I corrected my earlier answer",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "delay",
+      "event_date": "2026-10-12",
+      "cancel_notice": "late",
+      "replacement_late": true,
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0438",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "I corrected my earlier answer",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "cancel",
+      "event_date": "2026-10-12",
+      "replacement_week": true,
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0439",
+    "family": "flight_rights",
+    "language": "en",
+    "input_text": "I corrected my earlier answer",
+    "confirmed_facts": {
+      "sector": "flight",
+      "flight_route": "gr",
+      "flight_issue": "downgrade",
+      "event_date": "2026-10-12",
+      "boarding_reason": "documents",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [
+      "proc_airline_eu261_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": []
   }
 ]

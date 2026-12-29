@@ -138,9 +138,10 @@ def primary_url(auth: dict[str, Any], url: str) -> bool:
 
 
 def valid_explanations(proc: dict[str, Any]) -> bool:
-    """Only explicit, contradictory choices can explain a missing route."""
+    """Never infer ineligibility from an optional question or a missing fact."""
     notes = proc.get("explanations", [])
-    if not notes:
+    advice = proc.get("advice", [])
+    if not notes and not advice:
         return True
     predicates = proc.get("predicates", [])
     if not isinstance(predicates, list) or not all(isinstance(p, dict) for p in predicates):
@@ -152,31 +153,63 @@ def valid_explanations(proc: dict[str, Any]) -> bool:
         by_key[predicate["fact_key"]].append(predicate)
     if len(by_key["sector"]) != 1:
         return False
-    seen = set()
-    for note in notes:
-        key, answer = note["fact_key"], note["answer"]
-        pair = (key, answer)
-        if pair in seen or key in note["requires"] or not set(note["source_ids"]) <= set(proc.get("source_ids", [])):
-            return False
-        seen.add(pair)
-        for name in [key, *note["requires"]]:
-            if name == "sector" or len(by_key[name]) != 1 or by_key[name][0].get("critical", True) is not True:
-                return False
-        condition = by_key[key][0]
-        op, value = condition.get("op"), condition.get("value")
+    def choices(name: str) -> set[str]:
+        conditions = by_key.get(name, [])
+        if len(conditions) != 1 or conditions[0].get("critical", True) is not True:
+            return set()
+        cond = conditions[0]
+        op, value = cond.get("op"), cond.get("value")
         if op == "equals":
             options = [value]
         elif op == "in" and isinstance(value, list):
             options = value
         else:
-            return False
-        if not options:
-            return False
+            return set()
+        result = set()
         for option in options:
             if isinstance(option, bool):
                 option = str(option).lower()
-            if not isinstance(option, str) or not re.fullmatch("[a-z][a-z0-9_]{0,63}", option) or option == answer:
+            if not isinstance(option, str) or not re.fullmatch("[a-z][a-z0-9_]{0,63}", option):
+                return set()
+            result.add(option)
+        return result
+
+    seen = set()
+    prompts = {}
+    parents = {}
+    for index, note in enumerate(notes + advice):
+        key, answer = note["fact_key"], note["answer"]
+        pair = (key, answer)
+        if key == "sector" or pair in seen or key in note["requires"] or not set(note["source_ids"]) <= set(proc.get("source_ids", [])):
+            return False
+        seen.add(pair)
+        for name in note["requires"]:
+            if name == "sector" or len(by_key[name]) != 1 or by_key[name][0].get("critical", True) is not True:
                 return False
+        if index < len(notes):
+            valid = choices(key)
+            if "given" in note or not valid or answer in valid:
+                return False
+        else:
+            given = note.get("given", {})
+            if not given or key in by_key or key in {"is_emergency", "event_date", "region"}:
+                return False
+            prompt = (given, note["requires"])
+            if key in prompts and prompts[key] != prompt:
+                return False
+            for name, value in given.items():
+                if name in {key, "sector", *note["requires"]}:
+                    return False
+                if name in by_key:
+                    if value not in choices(name):
+                        return False
+                else:
+                    parent = parents.get((name, value))
+                    if (not parent or not parent["given"].items() <= given.items()
+                            or not set(parent["requires"]) <= set(note["requires"])):
+                        return False
+            parents[pair] = note
+            prompts[key] = prompt
         for lang in ("el", "en"):
             lines = (note["headline_" + lang], note["reason_" + lang], note["next_" + lang])
             if len(lines[0].encode("utf-16-le")) > 320 or len(set(lines)) != len(lines) or any(
@@ -250,6 +283,7 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
             )
 
     templates = {t["id"]: t for t in catalog["templates"]}
+    routing_keys = {p["fact_key"] for proc in catalog["procedures"] for p in proc.get("predicates", [])}
     for proc in catalog["procedures"]:
         pid = proc["id"]
         if proc["authority_id"] not in registry:
@@ -262,6 +296,8 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
         cited = set(proc.get("source_ids", []))
         if proc.get("reading_source_id") not in cited:
             errors.append(f"Procedure {pid} needs a cited reading link")
+        if any(note["fact_key"] in routing_keys for note in proc.get("advice", [])):
+            errors.append(f"Procedure {pid} uses a routing fact for optional advice")
         if not valid_explanations(proc):
             errors.append(f"Procedure {pid} needs a distinct, cited explanation for each failed condition")
         walk = proc.get("walkthrough")

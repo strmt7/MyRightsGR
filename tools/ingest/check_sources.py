@@ -8,6 +8,7 @@ import json
 import re
 import sqlite3
 import sys
+import zlib
 from contextlib import closing
 from datetime import date
 from pathlib import Path
@@ -26,7 +27,7 @@ EU_DOCUMENT = re.compile(
 def eu_document(record: dict) -> re.Match | None:
     code = record.get("celex")
     if not isinstance(code, str) or not re.fullmatch(
-        r"3[0-9]{4}[RLH][0-9]{4}|0[0-9]{4}[RLH][0-9]{4}-[0-9]{8}", code
+        r"3[0-9]{4}[RLH][0-9]{4}|0[0-9]{4}[RLH][0-9]{4}-[0-9]{8}|5[0-9]{4}XC[0-9]{5}|6[0-9]{4}CJ[0-9]{4}", code
     ):
         return None
     if code.startswith("0"):
@@ -35,12 +36,44 @@ def eu_document(record: dict) -> re.Match | None:
                 return None
         except ValueError:
             return None
-    return EU_DOCUMENT.fullmatch(record["url"])
+    match = EU_DOCUMENT.fullmatch(record["url"])
+    if code.startswith("6"):
+        # CELEX records the filing year. Bind the actual date of the decision separately.
+        try:
+            day = date.fromisoformat(record["decision_date"])
+            if (day.isoformat() != record["decision_date"] or day.year < int(code[1:5])
+                    or day > date.fromisoformat(record["retrieved_at"])):
+                return None
+        except (KeyError, TypeError, ValueError):
+            return None
+        if record.get("media_type", "application/pdf") not in {"text/html", "application/pdf"}:
+            return None
+        if record.get("media_type") == "text/html" and match and match[2]:
+            return None
+    elif "decision_date" in record or "media_type" in record:
+        return None
+    return match
 
 
 def matching_titles(record: dict) -> bool:
     """Compare both displayed references to an already validated CELEX code."""
     code = record["celex"]
+    if code.startswith(("5", "6")):
+        if code.startswith("6"):
+            number = f"C-{int(code[7:])}/{code[3:5]}"
+            labels = ("ΔΕΕ", "CJEU")
+        else:
+            number = f"C/{code[1:5]}/{int(code[7:])}"
+            labels = ("Ανακοίνωση", "Notice")
+        for locale, name in zip(("el", "en"), labels, strict=True):
+            title = record.get(f"title_{locale}") or ""
+            if not title.startswith(f"{name} {number} · "):
+                return False
+            if record.get("media_type") == "text/html":
+                marker = "προσωρινό" if locale == "el" else "provisional"
+                if marker not in title.casefold():
+                    return False
+        return True
     year, kind, number = code[1:5], code[5], str(int(code[6:10]))
     numbers = {f"{year}/{number}", f"{number}/{year}"}
     if int(year) < 2000:
@@ -60,10 +93,28 @@ def matching_titles(record: dict) -> bool:
     return True
 
 
+def verified_html(db: sqlite3.Connection, digest: str) -> bool:
+    # Preserve the publisher's provisional text as inert bytes. Never render it here.
+    limit = 8_000_000
+    row = db.execute("""SELECT bytes,deflated FROM eu_court_html
+        WHERE sha=? AND bytes BETWEEN 1 AND ? AND length(deflated) BETWEEN 1 AND ?""",
+        (digest, limit, limit)).fetchone()
+    if not row or type(row[0]) is not int or not isinstance(row[1], bytes):
+        return False
+    try:
+        reader = zlib.decompressobj()
+        data = reader.decompress(row[1], row[0] + 1)
+    except zlib.error:
+        return False
+    return (len(data) == row[0] and reader.eof and not reader.unused_data and not reader.unconsumed_tail
+            and hashlib.sha256(data).hexdigest() == digest)
+
+
 def check_archive(root: Path, sources: list[dict]) -> list[str]:
     """Bind the pinned bytes and page to a dated entry from the official publisher."""
     problems = []
     verified = {}
+    html = set()
     anchors = 0
     uri = (root / "LawsGR.sqlite3").resolve().as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True, timeout=10)) as db:
@@ -81,6 +132,21 @@ def check_archive(root: Path, sources: list[dict]) -> list[str]:
             if not (office if eu else ref) or not re.fullmatch(r"sha256:[a-f0-9]{64}", pin):
                 problems.append(f"{record['id']}: missing or malformed official publication pin")
                 continue
+            if office and record["celex"].startswith("6"):
+                is_html = record.get("media_type") == "text/html"
+                if db.execute("""SELECT 1 FROM eu_court_files WHERE celex=? AND language='ELL'
+                        AND url=? AND sha=? AND media=? AND decision_day=? AND review=?""",
+                        (record["celex"], url.partition("#")[0], digest, "html" if is_html else "pdf",
+                         record["decision_date"], "provisional" if is_html else "unreviewed")).fetchone() is None:
+                    problems.append(f"{record['id']}: missing, conflicting or mismatched court record")
+                    continue
+                if is_html:
+                    if verified_html(db, digest):
+                        html.add(digest)
+                        anchors += 1
+                    else:
+                        problems.append(f"{record['id']}: missing or altered provisional court text")
+                    continue
             if digest not in verified:
                 try:
                     with (root / "pdf" / (digest + ".pdf")).open("rb") as stream:
@@ -97,7 +163,20 @@ def check_archive(root: Path, sources: list[dict]) -> list[str]:
                 # A CELEX match alone does not identify a PDF, page or language.
                 code = record["celex"]
                 edition = date.fromisoformat(code[11:]).isoformat() if code.startswith("0") else None
+                if code.startswith("6"):
+                    row = db.execute("""
+                        SELECT 1 FROM timeline t JOIN pages p USING(sha) JOIN documents d USING(sha)
+                        WHERE t.url=? AND t.sha=? AND t.source_date=? AND t.status='in-range'
+                        AND p.page=? AND p.page<=d.pages LIMIT 1
+                    """, (url.partition("#")[0], digest, record["decision_date"], int(office[2] or 1))).fetchone()
+                    if row is None:
+                        problems.append(f"{record['id']}: missing judgment page or date")
+                    else:
+                        anchors += 1
+                    continue
                 basis = "eu-consolidation" if edition else "official-journal"
+                if code.startswith("5"):
+                    basis = "eu-sector-5"
                 row = db.execute("""
                     SELECT e.publication FROM eu_files e JOIN timeline t ON t.url=e.url
                     JOIN pages p ON p.sha=t.sha JOIN documents d ON d.sha=t.sha
@@ -143,9 +222,10 @@ def check_archive(root: Path, sources: list[dict]) -> list[str]:
                 problems.append(f"{record['id']}: no matching in-range official publication and page")
             else:
                 anchors += 1
-    if not verified:
+    if not verified and not html:
         problems.append("No official publications to verify")
-    print(f"Matched {anchors} publication references. Verified {sum(verified.values())} distinct archive PDFs.")
+    print(f"Matched {anchors} publication references. Verified {sum(verified.values())} distinct archive PDFs "
+          f"and {len(html)} provisional text{'' if len(html) == 1 else 's'}.")
     return problems
 
 
@@ -153,7 +233,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     evidence = parser.add_mutually_exclusive_group()
     evidence.add_argument("--archive", type=Path, help="Local LawsGR directory, opened read-only")
-    evidence.add_argument("--evidence-dir", type=Path, help="Local PDFs named fek-NUMBER.pdf, fek-2-YEAR-ISSUE.pdf or CELEX-DOC_N.pdf")
+    evidence.add_argument("--evidence-dir", type=Path, help="Local PDFs named fek-NUMBER.pdf, fek-2-YEAR-ISSUE.pdf or CELEX-DOC_N.pdf (.html for provisional texts)")
     args = parser.parse_args()
     sources = json.loads((ROOT / "data" / "sources" / "sources.json").read_text(encoding="utf-8"))
     today = date.today()
@@ -171,25 +251,27 @@ def main() -> int:
             elif eu and not matching_titles(s):
                 errors.append(f"{s['id']}: CELEX does not match the act in both titles")
             elif args.evidence_dir:
+                is_html = eu and s.get("media_type") == "text/html"
                 if eu:
-                    name = f"{s['celex']}-DOC_{match[1]}.pdf"
+                    suffix = "html" if is_html else "pdf"
+                    name = f"{s['celex']}-DOC_{match[1]}.{suffix}"
                 elif match[1] == "FEK/2":
                     name = f"fek-2-{match[2]}-{match[3]}.pdf"
                 else:
                     name = f"fek-{match[3]}.pdf"
-                pdf = args.evidence_dir / name
-                if pdf not in checked:
+                path = args.evidence_dir / name
+                if path not in checked:
                     try:
-                        with pdf.open("rb") as stream:
-                            if stream.read(5) != b"%PDF-":
+                        with path.open("rb") as stream:
+                            if not is_html and stream.read(5) != b"%PDF-":
                                 raise ValueError
                             stream.seek(0)
-                            checked[pdf] = "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest()
+                            checked[path] = "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest()
                     except (ValueError, OSError):
-                        errors.append(f"{s['id']}: missing or unreadable local PDF")
+                        errors.append(f"{s['id']}: missing or unreadable local document")
                         continue
-                if checked[pdf] != digest:
-                    errors.append(f"{s['id']}: official PDF changed")
+                if checked[path] != digest:
+                    errors.append(f"{s['id']}: official document changed")
         if not s["url"].startswith("https://"):
             errors.append(f"{s['id']}: non-HTTPS URL {s['url']}")
         if not s.get("legal_reference"):

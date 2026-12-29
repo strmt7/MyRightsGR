@@ -129,6 +129,51 @@ class ReviewInputTest(unittest.TestCase):
         note["answer"] = "fast"
         self.assertTrue(builder.validate_catalog(self.cat))
 
+    def test_follow_up_questions_are_reachable_and_cannot_decide_the_route(self):
+        p = self.cat["procedures"][0]
+        p["predicates"] = [dict(fact_key=key, op="equals", value=value, critical=True)
+                           for key, value in (("sector", "parcel"), ("prior", True), ("service", "express"))]
+        first = dict(fact_key="receipt", answer="yes", requires=["prior"], given={"service": "express"},
+                     source_ids=["s"], headline_el="Απόδειξη", headline_en="Receipt",
+                     reason_el="Έχετε απόδειξη.", reason_en="You have the receipt.",
+                     next_el="Ελέγξτε την ημερομηνία.", next_en="Check the date.")
+        second = dict(first, fact_key="legible", answer="false", given={"service": "express", "receipt": "yes"})
+        p["advice"] = [first, second]
+        self.assertEqual([], builder.validate_catalog(self.cat))
+        with self.assertRaises(ValueError):
+            review_digest(self.cat, self.packs)
+        for code, pack in self.packs.items():
+            for field in ("headline_en", "reason_en", "next_en"):
+                pack[first[field]] = code + " " + field
+        digest = review_digest(self.cat, self.packs)
+        for code in LANGUAGES:
+            modified = deepcopy(self.packs)
+            modified[code][first["reason_en"]] += "!"
+            self.assertNotEqual(digest, review_digest(self.cat, modified))
+        for change in (
+            dict(given={}), dict(given={"receipt": "yes"}), dict(requires=[]),
+            dict(given={"service": "express", "receipt": "missing"}),
+            dict(given={"service": "other"}), dict(given={"legible": "false"}),
+            dict(given={"sector": "parcel"}), dict(given={"prior": "true"}),
+            dict(fact_key="prior"), dict(fact_key="region"), dict(fact_key="event_date"),
+            dict(fact_key="receipt", given={"service": "express"}, requires=[]),
+            dict(source_ids=["other"]),
+        ):
+            candidate = deepcopy(self.cat)
+            candidate["procedures"][0]["advice"][1].update(change)
+            self.assertTrue(builder.validate_catalog(candidate), change)
+        p["advice"].reverse()
+        self.assertTrue(builder.validate_catalog(self.cat))
+        p["advice"] = [first, deepcopy(first)]
+        self.assertTrue(builder.validate_catalog(self.cat))
+        p["advice"] = [first, second]
+        other = dict(p, id="other", advice=[], predicates=[
+            dict(fact_key="sector", op="equals", value="parcel", critical=True),
+            dict(fact_key="legible", op="equals", value=True, critical=True)
+        ])
+        self.cat["procedures"].append(other)
+        self.assertTrue(any("routing fact" in error for error in builder.validate_catalog(self.cat)))
+
     def test_summary_limit_is_exclusive_to_the_linked_form(self):
         p = self.cat["procedures"][0]
         self.cat["sources"][0]["url"] = p["channel"]["official_url"]

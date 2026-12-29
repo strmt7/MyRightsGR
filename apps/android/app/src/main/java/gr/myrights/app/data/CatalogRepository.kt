@@ -75,7 +75,9 @@ internal object CatalogVerifier {
         require(catalog.createdAt == manifest.createdAt && catalog.expiresAt == manifest.expiresAt)
         require(!Instant.parse(catalog.createdAt).isAfter(now) && CatalogFreshnessGuard.isFresh(catalog, now))
         require(catalog.procedures.isNotEmpty() && catalog.procedures.map { it.id }.distinct().size == catalog.procedures.size)
+        val routingKeys = catalog.procedures.flatMap { it.predicates }.mapTo(hashSetOf()) { it.factKey }
         require(catalog.procedures.all { p ->
+            p.advice.none { it.factKey in routingKeys } &&
             catalog.authorityById(p.authorityId) != null && p.sourceIds.isNotEmpty() &&
                 p.sourceIds.all { catalog.sourceById(it) != null } &&
                 p.readingSourceId in p.sourceIds && catalog.hasValidFormLimit(p) && catalog.hasValidWebDestination(p) &&

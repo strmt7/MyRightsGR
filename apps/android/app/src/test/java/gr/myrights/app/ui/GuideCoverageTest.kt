@@ -197,9 +197,10 @@ class GuideCoverageTest {
                 val result = engine.route(facts)
                 val suggested = result.eligible.map { it.procedure.id } - result.earlierContactIds
                 reached += suggested
-                val reasons = result.explanations
+                val reasons = result.notes
                 val missing = result.openQuestions(state)
-                if (suggested.isEmpty() && reasons.isEmpty() && missing.isEmpty()) fail("Dead end: $facts")
+                if (suggested.isEmpty() && result.explanations.isEmpty() &&
+                    missing.none { it.key in result.missingCriticalFacts }) fail("Dead end: $facts")
                 if (result.abstained != suggested.isEmpty()) fail("Earlier step repeated: $facts")
                 if (missing.any { q -> q.key in facts || fields.none { it.key == q.key } }) {
                     fail("Question cannot be answered: $facts")
@@ -208,7 +209,8 @@ class GuideCoverageTest {
                     val p = condition.procedure
                     val note = condition.note
                     val id = "${p.id}/${note.factKey}/${note.answer}"
-                    if (p.id in suggested || facts[note.factKey] != note.answer ||
+                    if ((condition in result.explanations && p.id in suggested) ||
+                        note.given.any { facts[it.key] != it.value } || facts[note.factKey] != note.answer ||
                         note.requires.any { key -> key !in facts } || !state.isRelevant(note.factKey)) {
                         fail("Wrong explanation $id for $facts")
                     }
@@ -216,9 +218,15 @@ class GuideCoverageTest {
                         assertTrue(id, condition.currentIn(catalog, fixedNow))
                         assertFalse(id, condition.currentIn(catalog, Instant.parse(catalog.expiresAt)))
                         val without = engine.route(facts - note.factKey)
-                        assertTrue(id, without.explanations.none { it == condition })
-                        for (key in note.requires + "sector") {
-                            assertTrue(id, engine.route(facts - key).explanations.none { it == condition })
+                        assertTrue(id, condition !in without.notes)
+                        if (condition in result.advice) {
+                            assertTrue(id, note.factKey in without.optionalQuestions)
+                            assertEquals(id, result.eligible, without.eligible)
+                            assertEquals(id, result.earlierContactIds, without.earlierContactIds)
+                            assertEquals(id, result.missingCriticalFacts, without.missingCriticalFacts)
+                        }
+                        for (key in note.requires + note.given.keys + "sector") {
+                            assertTrue(id, condition !in engine.route(facts - key).notes)
                         }
                     }
                 }
@@ -226,12 +234,57 @@ class GuideCoverageTest {
             visit(0)
         }
         val expected = catalog.procedures.flatMap { p ->
-            p.explanations.map { "${p.id}/${it.factKey}/${it.answer}" }
+            (p.explanations + p.advice).map { "${p.id}/${it.factKey}/${it.answer}" }
         }
         assertTrue(expected.isNotEmpty())
         assertEquals(expected.sorted(), seen.sorted())
         assertEquals(catalog.procedures.map { it.id }.toSet() - "proc_emergency_112", reached)
         println("Checked $leaves terminal answer combinations and ${seen.size} distinct explanations")
+    }
+
+    @Test fun flightQuestionsDiscardOldAnswersAndNeverTreatSilenceAsRefusal() {
+        val state = Intake().apply {
+            choose(sectors.single { it.key == "flight" })
+            answer("flight_route", "gr")
+            answer("flight_issue", "cancel")
+            answer("cancel_notice", "week")
+            answer("replacement_week", "true")
+            answer("prior_company_contact", "true")
+            answer("flight_reply", "waiting")
+        }
+        fun route() = engine.route(state.facts())
+        assertEquals(listOf("cancel_notice", "replacement_week"), route().advice.map { it.note.factKey })
+        assertEquals("waiting", route().explanations.single().note.answer)
+        assertTrue(route().abstained)
+        state.answer("cancel_notice", "late")
+        assertFalse("replacement_week" in state.facts())
+        assertEquals(listOf("replacement_late"), route().optionalQuestions)
+        state.answer("replacement_late", "false")
+        val facts = state.facts()
+        val p = route().advice.first().procedure
+        val child = p.advice.single { it.factKey == "replacement_late" && it.answer == "false" }
+        for (invalid in listOf(
+            child.copy(given = emptyMap()),
+            child.copy(given = mapOf("cancel_notice" to "late")),
+            child.copy(given = mapOf("flight_issue" to "other")),
+            child.copy(factKey = "event_date"), child.copy(factKey = "prior_company_contact", requires = listOf("sector")),
+            child.copy(sourceIds = listOf("not_in_guide"))
+        )) assertFalse(p.copy(advice = p.advice - child + invalid).validExplanations())
+        assertFalse(p.copy(advice = p.advice.reversed()).validExplanations())
+        assertTrue(engine.route(facts + ("is_emergency" to "true")).notes.isEmpty())
+        assertTrue(engine.route(facts + ("flight_issue" to "delay")).advice.isEmpty())
+        state.answer("flight_issue", "delay")
+        assertFalse("cancel_notice" in state.answers || "replacement_late" in state.answers)
+        assertEquals(listOf("arrival_delay"), route().optionalQuestions)
+        state.answer("flight_reply", "dispute")
+        assertEquals("proc_hcaa_eu261_escalation", route().eligible.single().procedure.id)
+        state.answer("flight_route", "eu")
+        assertFalse("flight_reply" in state.facts())
+        assertEquals("eu", route().explanations.single().note.answer)
+        state.answer("flight_route", "outside")
+        assertEquals(setOf("sector", "flight_route"), state.facts().keys)
+        assertTrue(route().advice.isEmpty())
+        assertEquals("outside", route().explanations.single().note.answer)
     }
 
     @Test fun aReasonNeedsTheStatedAnswerAndExactlyTheSameCurrentEvidence() {

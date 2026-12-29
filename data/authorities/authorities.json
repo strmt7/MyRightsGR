@@ -190,12 +190,12 @@
     "jurisdiction": "GR",
     "sector": "travel_transport",
     "official_domain": "hcaa.gov.gr",
-    "official_url": "https://hcaa.gov.gr/",
+    "official_url": "https://hcaa.gov.gr/el/ypoboli-kataggelias-stin-apa",
     "official_email": "apr@hcaa.gov.gr",
     "hotline": null,
     "requires_taxisnet": false,
     "allows_anonymous": false,
-    "verified_at": "2026-12-24"
+    "verified_at": "2026-12-29"
   },
   {
     "id": "ydom_municipality",

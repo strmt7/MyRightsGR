@@ -75,19 +75,28 @@ def route_deterministic(
             "abstain": False,
             "earlier": [],
             "explanations": [],
+            "advice": [],
         }
 
     eligible: list[str] = []
     pending: dict[str, list[str]] = {}
     explanations: list[str] = []
+    advice: list[str] = []
+    choices = {k: str(v).lower() if isinstance(v, bool) else v for k, v in facts.items()}
     explained: set[str] = set()
 
     for proc in procedures:
         if proc["id"] == "proc_emergency_112":
             continue
         results = [(p, eval_predicate(p, facts)) for p in proc["predicates"]]
+        outcomes = {p["fact_key"]: res for p, res in results}
+        if outcomes.get("sector") == "TRUE":
+            for entry in proc.get("advice", []):
+                key = entry["fact_key"]
+                if (choices.get(key) == entry["answer"] and all(outcomes[k] == "TRUE" for k in entry["requires"])
+                        and all(choices.get(k) == v for k, v in entry["given"].items())):
+                    advice.append(f'{proc["id"]}/{key}/{entry["answer"]}')
         if any(res == "FALSE" for _, res in results):
-            outcomes = {p["fact_key"]: res for p, res in results}
             if outcomes.get("sector") == "TRUE":
                 for note in proc.get("explanations", []):
                     key = note["fact_key"]
@@ -120,6 +129,7 @@ def route_deterministic(
         "missing": sorted(missing_critical),
         "earlier": sorted(completed.intersection(eligible)),
         "explanations": sorted(explanations),
+        "advice": sorted(advice),
         "abstain": not set(eligible) - completed,
     }
 
@@ -137,6 +147,7 @@ def main() -> int:
     ) if e.get("initial_contact") and e["relation"] == "escalates_to"]
     earlier_count = 0
     checked_reasons = 0
+    checked_advice = 0
     fact_sets = set()
     total = len(cases)
     emerg_total = 0
@@ -154,6 +165,10 @@ def main() -> int:
         actual = set(out["eligible"])
         fact_sets.add(json.dumps(c["confirmed_facts"], sort_keys=True))
         earlier = set(out["earlier"])
+        if "expected_advice" in c:
+            checked_advice += 1
+            if sorted(c["expected_advice"]) != out["advice"]:
+                failures.append({"id": c["id"], "reason": "incorrect_advice", "got": out["advice"]})
         if "expected_explanations" in c:
             checked_reasons += 1
             if sorted(c["expected_explanations"]) != out["explanations"]:
@@ -220,6 +235,7 @@ def main() -> int:
         "distinct_confirmed_fact_sets": len(fact_sets),
         "cases_with_earlier_contact": earlier_count,
         "cases_checking_explanations": checked_reasons,
+        "cases_checking_advice": checked_advice,
         "unknown_or_empty_source_references": sorted(invalid_refs),
         "failures_count": len(failures),
         "sample_failures": failures[:10],

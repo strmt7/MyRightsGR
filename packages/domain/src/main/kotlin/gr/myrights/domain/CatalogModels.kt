@@ -20,7 +20,9 @@ data class SourceRecord(
     @SerialName("review_status") val reviewStatus: String,
     @SerialName("content_hash") val contentHash: String,
     @SerialName("legal_reference_en") val legalReferenceEn: String? = null,
-    val celex: String? = null
+    val celex: String? = null,
+    @SerialName("decision_date") val decisionDate: String? = null,
+    @SerialName("media_type") val mediaType: String? = null
 )
 
 @Serializable
@@ -152,7 +154,8 @@ data class ProcedureRecord(
     @SerialName("next_step_el") val nextStepEl: String? = null,
     @SerialName("next_step_en") val nextStepEn: String? = null,
     val walkthrough: Walkthrough? = null,
-    val explanations: List<RouteExplanation> = emptyList()
+    val explanations: List<RouteExplanation> = emptyList(),
+    val advice: List<RouteExplanation> = emptyList()
 )
 
 @Serializable

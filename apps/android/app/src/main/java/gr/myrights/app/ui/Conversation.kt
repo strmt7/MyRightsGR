@@ -740,7 +740,7 @@ internal fun ConversationPage(
                                     }
                                 }
                             }
-                            for (group in route.explanations.groupBy { it.procedure.id }.values) {
+                            for (group in route.notes.groupBy { it.procedure.id }.values) {
                                 ProcedureReasons(group, state, catalog, greek, chat)
                             }
                             MissingAnswers(route.openQuestions(state).filterNot { it == missingDetail }, state, catalog, greek, chat)
@@ -755,11 +755,11 @@ internal fun ConversationPage(
                         }
                         ready -> {
                             if (route != null) {
-                                if (route.explanations.isNotEmpty()) {
-                                    if (route.explanations.any { !gr.myrights.rules.ReviewPolicy.procedure(catalog, it.procedure) }) {
+                                if (route.notes.isNotEmpty()) {
+                                    if (route.notes.any { !gr.myrights.rules.ReviewPolicy.procedure(catalog, it.procedure) }) {
                                         DraftGuideLabel(greek)
                                     }
-                                    for (group in route.explanations.groupBy { it.procedure.id }.values) {
+                                    for (group in route.notes.groupBy { it.procedure.id }.values) {
                                         ProcedureReasons(group, state, catalog, greek, chat)
                                     }
                                 }

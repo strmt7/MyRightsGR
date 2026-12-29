@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "catalog_version": "2026.12.29.11",
+  "catalog_version": "2026.12.29.12",
   "created_at": "2026-12-29T00:00:00Z",
   "expires_at": "2027-03-29T00:00:00Z",
   "status": "draft",
@@ -283,7 +283,7 @@
       "title_en": "Hellenic Civil Aviation Authority · Passenger complaints",
       "url": "https://hcaa.gov.gr/el/diadikasia-ypobolis-kataggelias",
       "legal_reference": "Κανονισμός (ΕΚ) 261/2004 · Αρχή Πολιτικής Αεροπορίας (ΑΠΑ)",
-      "retrieved_at": "2026-12-26",
+      "retrieved_at": "2026-12-29",
       "effective_from": "2005-02-17",
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -1261,8 +1261,8 @@
     },
     {
       "id": "src_eu_flight",
-      "title_el": "Κανονισμός 261/2004 · Άρθρα 4–9, 16",
-      "title_en": "Regulation 261/2004 · Articles 4–9, 16",
+      "title_el": "Κανονισμός 261/2004 · Άρθρα 2–10, 16",
+      "title_en": "Regulation 261/2004 · Articles 2–10, 16",
       "url": "https://publications.europa.eu/resource/cellar/439cd3a7-fd3c-4da7-8bf4-b0f60600c1d6.0003.02/DOC_1",
       "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
       "retrieved_at": "2026-12-29",
@@ -2971,6 +2971,253 @@
       "review_status": "draft_needs_legal_review",
       "content_hash": "ref_only_solvit_form",
       "legal_reference_en": "European Commission form for enquiries and complaints about your EU rights."
+    },
+    {
+      "id": "src_air_submit",
+      "title_el": "ΑΠΑ · Πού στέλνετε την καταγγελία",
+      "title_en": "HCAA · Where to send your complaint",
+      "url": "https://hcaa.gov.gr/el/ypoboli-kataggelias-stin-apa",
+      "legal_reference": "Δείτε τη διεύθυνση ηλεκτρονικού ταχυδρομείου της Αρχής και ποια έγγραφα ζητά με τη σειρά που τα παραθέτει.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_air_submit",
+      "legal_reference_en": "Check the authority’s email address and the order in which it asks for the documents."
+    },
+    {
+      "id": "src_air_form",
+      "title_el": "Έντυπο καταγγελίας επιβάτη · PDF",
+      "title_en": "Air passenger complaint form · PDF",
+      "url": "https://hcaa.gov.gr/sites/default/files/documents/entypo-kataggelias-ee.pdf",
+      "legal_reference": "Η ΑΠΑ δέχεται αντίγραφο του εντύπου που στείλατε στην εταιρεία. Το έντυπο διατίθεται εδώ στα ελληνικά.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_air_form",
+      "legal_reference_en": "HCAA accepts a copy of the form you sent to the airline. This copy is in Greek."
+    },
+    {
+      "id": "src_air_bodies",
+      "title_el": "Πτήσεις · Αρμόδια αρχή ανά χώρα",
+      "title_en": "Flights · Complaint contacts by country",
+      "url": "https://transport.ec.europa.eu/document/download/d7b5dd33-4083-4faa-8132-b6dc8b3a1c07_en?filename=2004_261_national_enforcement_bodies.pdf",
+      "legal_reference": "Η Ευρωπαϊκή Επιτροπή δημοσιεύει τα στοιχεία επικοινωνίας των εθνικών αρχών για τον Κανονισμό 261/2004.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_air_bodies",
+      "legal_reference_en": "The European Commission lists national contacts for Regulation 261/2004."
+    },
+    {
+      "id": "src_air_rights",
+      "title_el": "ΑΠΑ · Δικαιώματα επιβατών",
+      "title_en": "HCAA · Air passenger rights",
+      "url": "https://hcaa.gov.gr/el/dikaiomata-epibaton-basei-261",
+      "legal_reference": "Επιλέξτε το περιστατικό που σας αφορά για να δείτε τι οφείλει να σας προσφέρει η εταιρεία.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_air_rights",
+      "legal_reference_en": "Choose what happened to see what the airline must offer you."
+    },
+    {
+      "id": "src_air_guidance",
+      "title_el": "Ανακοίνωση C/2024/5687 · Δικαιώματα επιβατών",
+      "title_en": "Notice C/2024/5687 · Air passenger rights",
+      "url": "https://publications.europa.eu/resource/cellar/fce91149-7ad5-11ef-bbbe-01aa75ed71a1.0005.01/DOC_1",
+      "legal_reference": "Η Ευρωπαϊκή Επιτροπή εξηγεί τον Κανονισμό 261/2004 με παραδείγματα από τη νομολογία. Οι κατευθυντήριες γραμμές δεν είναι δεσμευτικές.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:0bdb007aea94855a6ee2782bac94bac3de50fa0031b46b8c00496986d7c963b7",
+      "legal_reference_en": "The European Commission explains Regulation 261/2004 using court decisions. Its guidance is not binding.",
+      "celex": "52024XC05687"
+    },
+    {
+      "id": "src_air_arrival",
+      "title_el": "ΔΕΕ C-452/13 · Πότε θεωρείται ότι φτάσατε",
+      "title_en": "CJEU C-452/13 · What counts as arrival",
+      "url": "https://publications.europa.eu/resource/cellar/7c16cf23-3413-11e4-8c3c-01aa75ed71a1.0005.04/DOC_1#page=6",
+      "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:3234a42fb2401e7ad3d429a799a4d2320dad4bf935477bfad19533f876d647cf",
+      "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+      "celex": "62013CJ0452",
+      "decision_date": "2014-09-04"
+    },
+    {
+      "id": "src_air_delay",
+      "title_el": "ΔΕΕ C-402/07 · Αποζημίωση για καθυστέρηση",
+      "title_en": "CJEU C-402/07 · Compensation for delay",
+      "url": "https://publications.europa.eu/resource/cellar/15b45be3-f094-4ac3-a6c1-1430a699cf50.0007.05/DOC_1#page=28",
+      "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:5226eb4d87e4ae576fe46b9c9029cf9031f67a31bc58b9e62d9fe7abf8e12839",
+      "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+      "celex": "62007CJ0402",
+      "decision_date": "2009-11-19"
+    },
+    {
+      "id": "src_air_traffic",
+      "title_el": "ΔΕΕ C-108/26 · Εναέρια κυκλοφορία · Προσωρινό κείμενο",
+      "title_en": "CJEU C-108/26 · Air traffic control · Provisional text",
+      "url": "https://publications.europa.eu/resource/cellar/dea832b0-c3c3-11f1-bfcb-01aa75ed71a1.0010.01/DOC_1",
+      "legal_reference": "Προσωρινό κείμενο στο EUR-Lex. Ελέγξτε την τελική διατύπωση πριν το επικαλεστείτε.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:31b15dcb44a2517dc7d42eb82b5773b25f1f2098d007a01d98d064481a0ea981",
+      "legal_reference_en": "Provisional text on EUR-Lex. Check the final wording before citing it.",
+      "celex": "62026CJ0108",
+      "decision_date": "2026-10-08",
+      "media_type": "text/html"
+    },
+    {
+      "id": "src_air_limitation",
+      "title_el": "ΔΕΕ C-139/11 · Παραγραφή αξιώσεων",
+      "title_en": "CJEU C-139/11 · Time limits for bringing a claim",
+      "url": "https://publications.europa.eu/resource/cellar/c9316e60-1f35-475f-b972-1e5522cb5821.0007.05/DOC_1#page=6",
+      "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:78e771a4d886817182fdc23def3278c41c54ab583bd99ffe9802eaab0ac03392",
+      "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+      "celex": "62011CJ0139",
+      "decision_date": "2012-11-22"
+    },
+    {
+      "id": "src_air_denied",
+      "title_el": "ΔΕΕ C-238/22 · Άρνηση επιβίβασης εκ των προτέρων",
+      "title_en": "CJEU C-238/22 · Refusal to carry a passenger in advance",
+      "url": "https://publications.europa.eu/resource/cellar/a40d335f-73d9-11ee-9220-01aa75ed71a1.0009.04/DOC_1#page=13",
+      "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:3ffe8f77498fce1fa4a213ca5ab1661e3a53c0185cc5fbf76164f125fa4d9d49",
+      "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+      "celex": "62022CJ0238",
+      "decision_date": "2023-10-26"
+    },
+    {
+      "id": "src_air_downgrade",
+      "title_el": "ΔΕΕ C-255/15 · Επιστροφή χρημάτων για υποβάθμιση",
+      "title_en": "CJEU C-255/15 · Refund for a downgrade",
+      "url": "https://publications.europa.eu/resource/cellar/866b5fb0-387d-11e6-a825-01aa75ed71a1.0005.06/DOC_1#page=8",
+      "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:dd18d4b525b7b18cda35ea87a5844a6a61a8660395fed6489b578281be9ff585",
+      "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+      "celex": "62015CJ0255",
+      "decision_date": "2016-06-22"
+    },
+    {
+      "id": "src_air_advanced",
+      "title_el": "ΔΕΕ C-146/20 · Αναχώρηση νωρίτερα από το πρόγραμμα",
+      "title_en": "CJEU C-146/20 · Flights brought forward",
+      "url": "https://publications.europa.eu/resource/cellar/8c5ea257-625f-11ec-a033-01aa75ed71a1.0005.04/DOC_1#page=24",
+      "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:ba25669328d51c3aaf6f5ddba0210c84c9a262e9751bb1061388f24c1d17785b",
+      "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+      "celex": "62020CJ0146",
+      "decision_date": "2021-12-21"
+    },
+    {
+      "id": "src_air_connection",
+      "title_el": "ΔΕΕ C-561/20 · Ανταπόκριση εκτός ΕΕ",
+      "title_en": "CJEU C-561/20 · Connecting flights outside the EU",
+      "url": "https://publications.europa.eu/resource/cellar/91ef1023-b65d-11ec-b6f4-01aa75ed71a1.0006.04/DOC_1#page=13",
+      "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:2afdb20729f2bc554a8e8a4bdc4c4d6a51123ddd2e352d5d7139561badc894cd",
+      "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+      "celex": "62020CJ0561",
+      "decision_date": "2022-04-07"
+    },
+    {
+      "id": "src_air_checkin",
+      "title_el": "ΔΕΕ C-474/22 · Καθυστέρηση και έλεγχος εισιτηρίων",
+      "title_en": "CJEU C-474/22 · Delay and check-in",
+      "url": "https://publications.europa.eu/resource/cellar/c038f303-bb66-11ee-b164-01aa75ed71a1.0009.04/DOC_1#page=9",
+      "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:90fbfcf92b2bee8e6c7b06ff96c00418ded62f0150de30d1d5fbafa9788894cd",
+      "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+      "celex": "62022CJ0474",
+      "decision_date": "2024-01-25"
+    },
+    {
+      "id": "src_air_own_rebooking",
+      "title_el": "ΔΕΕ C-54/23 · Νέα κράτηση με δική σας πρωτοβουλία",
+      "title_en": "CJEU C-54/23 · Booking an alternative flight yourself",
+      "url": "https://publications.europa.eu/resource/cellar/e52cc9d7-bb66-11ee-b164-01aa75ed71a1.0004.04/DOC_1#page=8",
+      "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+      "retrieved_at": "2026-12-29",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:70b35dcfa89d8794030da850240033fb89232923667187f7f5f79fd449647f8b",
+      "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+      "celex": "62023CJ0054",
+      "decision_date": "2024-01-25"
     }
   ],
   "authorities": [
@@ -3169,12 +3416,12 @@
       "jurisdiction": "GR",
       "sector": "travel_transport",
       "official_domain": "hcaa.gov.gr",
-      "official_url": "https://hcaa.gov.gr/",
+      "official_url": "https://hcaa.gov.gr/el/ypoboli-kataggelias-stin-apa",
       "official_email": "apr@hcaa.gov.gr",
       "hotline": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-29"
     },
     {
       "id": "ydom_municipality",
@@ -7488,10 +7735,10 @@
       "category": "travel_transport",
       "remedy_type": "individual_redress",
       "territorial_scope": "EU_CROSS_BORDER",
-      "title_el": "Γραπτό αίτημα στην αεροπορική εταιρεία",
-      "title_en": "Send a claim to the airline",
-      "summary_el": "Για ακύρωση, μεγάλη καθυστέρηση, άρνηση επιβίβασης ή υποβάθμιση θέσης, γράψτε πρώτα στην αεροπορική εταιρεία που εκτελεί την πτήση. Αναφέρετε τον Κανονισμό (ΕΚ) 261/2004.",
-      "summary_en": "Write first to the airline operating your flight if it was cancelled or severely delayed, or if you were denied boarding or downgraded. Refer to Regulation (EC) No 261/2004.",
+      "title_el": "Αίτημα στην αεροπορική εταιρεία",
+      "title_en": "Write to the airline",
+      "summary_el": "Στείλτε το αίτημα στην εταιρεία που εκτέλεσε ή επρόκειτο να εκτελέσει την πτήση. Μπορεί να είναι διαφορετική από εκείνη που σας πούλησε το εισιτήριο.",
+      "summary_en": "Write to the airline that operated the flight or was due to operate it. This may be different from the one that sold you the ticket.",
       "keywords": [
         "πτηση",
         "ακυρωση πτησης",
@@ -7515,6 +7762,29 @@
           "critical": true
         },
         {
+          "fact_key": "flight_route",
+          "op": "in",
+          "value": [
+            "gr",
+            "eu",
+            "to_gr",
+            "to_eu",
+            "connection"
+          ],
+          "critical": true
+        },
+        {
+          "fact_key": "flight_issue",
+          "op": "in",
+          "value": [
+            "delay",
+            "cancel",
+            "refused",
+            "downgrade"
+          ],
+          "critical": true
+        },
+        {
           "fact_key": "event_date",
           "op": "exists",
           "value": true,
@@ -7528,47 +7798,572 @@
         "Extraordinary circumstances such as severe weather can affect your right to compensation. They don’t by themselves remove the airline’s duties to provide care, a refund or alternative travel where applicable."
       ],
       "warnings_el": [
-        "Αν δικαιούστε επιστροφή χρημάτων και την προτιμάτε, διαβάστε τους όρους πριν δεχτείτε κουπόνι (voucher)."
+        "Αν σας προτείνουν κουπόνι, ελέγξτε πρώτα αν δικαιούστε επιστροφή χρημάτων και τι θα σημάνει η αποδοχή του."
       ],
       "warnings_en": [
-        "If you’re entitled to a refund and would prefer your money back, read the conditions before accepting a voucher."
+        "Before accepting a voucher, check whether you can get a refund and what accepting the voucher would mean."
       ],
       "evidence_checklist_el": [
         "Επιβεβαίωση κράτησης με τον κωδικό της (PNR)",
-        "Κάρτα επιβίβασης",
+        "Κάρτα επιβίβασης, αν εκδόθηκε",
         "Ειδοποίηση για την καθυστέρηση ή την ακύρωση",
         "Αποδείξεις για γεύματα, διαμονή ή άλλα σχετικά έξοδα"
       ],
       "evidence_checklist_en": [
         "Booking confirmation with the reference number (PNR)",
-        "Boarding pass",
+        "Boarding pass, if issued",
         "Delay or cancellation notice",
         "Receipts for meals, accommodation or other related expenses"
       ],
       "deadline_rule": null,
       "channel": {
         "channel_type": "email_handoff",
-        "official_url": "https://hcaa.gov.gr/",
+        "official_url": "https://hcaa.gov.gr/sites/default/files/documents/entypo-kataggelias-ee.pdf",
         "official_email": null,
         "phone": null,
         "requires_taxisnet": false,
         "allows_anonymous": false,
         "auto_submit_supported": false,
-        "verified_at": "2026-12-24"
+        "verified_at": "2026-12-29"
       },
       "lawyer_recommended": false,
       "template_id": "tpl_flight_eu261",
       "source_ids": [
         "src_eu261_hcaa",
-        "src_eu_flight"
+        "src_eu_flight",
+        "src_air_form",
+        "src_air_rights",
+        "src_air_guidance",
+        "src_air_arrival",
+        "src_air_traffic",
+        "src_air_delay",
+        "src_air_bodies",
+        "src_air_advanced",
+        "src_air_checkin",
+        "src_air_own_rebooking",
+        "src_air_denied",
+        "src_air_downgrade"
       ],
-      "version": "1.1.0",
+      "version": "1.4.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "next_step_el": "Για την Αρχή Πολιτικής Αεροπορίας ετοιμάστε τον αριθμό κράτησης, την αλληλογραφία με την εταιρεία και τις αποδείξεις των εξόδων που ζητάτε να καλυφθούν.",
-      "next_step_en": "For HCAA, gather your booking reference, correspondence with the airline and receipts for any expenses you want reimbursed.",
-      "reading_source_id": "src_eu261_hcaa"
+      "next_step_el": "Κρατήστε το αντίγραφο που στείλατε και την επιβεβαίωση παραλαβής. Αν λάβετε απάντηση, συγκρίνετε τι ζητήσατε με τι δέχτηκε να καλύψει η εταιρεία.",
+      "next_step_en": "Save your message and the delivery confirmation. When you get a reply, check which parts of your request the airline has agreed to cover.",
+      "reading_source_id": "src_air_form",
+      "advice": [
+        {
+          "fact_key": "arrival_delay",
+          "answer": "under",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Άφιξη με καθυστέρηση κάτω από 3 ώρες",
+          "headline_en": "You arrived less than 3 hours late",
+          "reason_el": "Για την κατ’ αποκοπή αποζημίωση μετρά η καθυστέρηση στην άφιξη. Αφού ήταν κάτω από 3 ώρες, δεν δικαιούστε αυτή την αποζημίωση, ακόμη κι αν περιμένατε περισσότερο στην αναχώρηση.",
+          "reason_en": "The arrival delay was below the 3-hour threshold for fixed compensation. A longer wait before take-off doesn’t change that calculation.",
+          "next_el": "Για φαγητό, διαμονή και άλλα αναγκαία έξοδα μετρά και η αναμονή στην αναχώρηση. Ελέγξτε τα άρθρα 6 και 9 και κρατήστε τις αποδείξεις.",
+          "next_en": "The wait at departure matters for meals, accommodation and other necessary expenses. Check Articles 6 and 9 and keep your receipts.",
+          "source_ids": [
+            "src_air_delay",
+            "src_air_arrival",
+            "src_eu_flight"
+          ],
+          "given": {
+            "flight_issue": "delay"
+          }
+        },
+        {
+          "fact_key": "arrival_delay",
+          "answer": "long",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Η καθυστέρηση έφτασε τις 3 ώρες",
+          "headline_en": "Your arrival delay reached 3 hours",
+          "reason_el": "Η καθυστέρηση είναι αρκετά μεγάλη για να ζητήσετε αποζημίωση. Η εταιρεία μπορεί να απαλλαγεί αν αποδείξει ότι έκτακτες περιστάσεις προκάλεσαν την καθυστέρηση και ότι δεν μπορούσε να την αποφύγει ούτε με όλα τα εύλογα μέτρα.",
+          "reason_en": "The delay is long enough to ask for compensation. The airline may be exempt if it proves extraordinary circumstances caused the delay and that all reasonable measures could not have prevented it.",
+          "next_el": "Ζητήστε γραπτώς την πραγματική ώρα άφιξης, την αιτία της καθυστέρησης και τον υπολογισμό του ποσού βάσει του άρθρου 7.",
+          "next_en": "Ask for the actual arrival time, the cause of the delay and the calculation under Article 7 in writing.",
+          "source_ids": [
+            "src_air_delay",
+            "src_air_arrival",
+            "src_eu_flight",
+            "src_air_traffic"
+          ],
+          "given": {
+            "flight_issue": "delay"
+          }
+        },
+        {
+          "fact_key": "arrival_delay",
+          "answer": "waiting",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Τι μπορείτε να ζητήσετε όσο περιμένετε",
+          "headline_en": "What to ask for while you wait",
+          "reason_el": "Για γεύματα και αναψυκτικά μετρά η αναμενόμενη καθυστέρηση αναχώρησης. Το όριο είναι 2 ώρες έως 1500 χλμ., 3 ώρες για μεγαλύτερες πτήσεις εντός ΕΕ και για τις άλλες έως 3500 χλμ., 4 ώρες για τις υπόλοιπες.",
+          "reason_en": "Meals and refreshments depend on the expected departure delay. The threshold is 2 hours up to 1500 km, 3 hours for longer flights within the EU and other flights up to 3500 km, and 4 hours for the rest.",
+          "next_el": "Ζητήστε φροντίδα στο αεροδρόμιο και, αν χρειαστεί διανυκτέρευση, ξενοδοχείο και μεταφορά. Από τις 5 ώρες καθυστέρησης, αν δεν θέλετε να συνεχίσετε, ζητήστε επιστροφή χρημάτων με βάση το άρθρο 8.",
+          "next_en": "Ask for assistance at the airport, including a hotel and transport if an overnight stay is needed. After a delay of 5 hours, if you decide not to travel, ask for a refund under Article 8.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ],
+          "given": {
+            "flight_issue": "delay"
+          }
+        },
+        {
+          "fact_key": "arrival_delay",
+          "answer": "skipped",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Δεν ταξιδέψατε με την καθυστερημένη πτήση",
+          "headline_en": "You didn’t take the delayed flight",
+          "reason_el": "Η ανακοίνωση καθυστέρησης δεν αρκεί από μόνη της. Αν κλείσατε μόνοι σας άλλη πτήση και φτάσατε με καθυστέρηση κάτω από 3 ώρες, δεν δικαιούστε την κατ’ αποκοπή αποζημίωση για την καθυστέρηση της αρχικής πτήσης.",
+          "reason_en": "An announced delay alone isn’t enough. If you booked another flight yourself and arrived less than 3 hours late, you can’t claim fixed compensation for the original delay.",
+          "next_el": "Σημειώστε αν και πότε παρουσιαστήκατε για έλεγχο και τι ώρα φτάσατε. Αν η καθυστέρηση αναχώρησης έφτασε τις 5 ώρες, ελέγξτε χωριστά την επιστροφή του ναύλου.",
+          "next_en": "Record whether and when you checked in and when you arrived. If departure was delayed by at least 5 hours, check the refund option separately.",
+          "source_ids": [
+            "src_air_checkin",
+            "src_air_own_rebooking",
+            "src_eu_flight"
+          ],
+          "given": {
+            "flight_issue": "delay"
+          }
+        },
+        {
+          "fact_key": "cancel_notice",
+          "answer": "early",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Ενημέρωση τουλάχιστον 14 ημέρες πριν",
+          "headline_en": "At least 14 days’ notice",
+          "reason_el": "Αν η εταιρεία αποδείξει ότι σας ενημέρωσε εγκαίρως, δεν οφείλει την αποζημίωση του άρθρου 7 για την ακύρωση.",
+          "reason_en": "If the airline proves you were notified in time, it doesn’t owe cancellation compensation under Article 7.",
+          "next_el": "Ελέγξτε πότε λάβατε εσείς την ειδοποίηση. Διατηρείτε την επιλογή ανάμεσα σε επιστροφή χρημάτων και μεταφορά με άλλη πτήση.",
+          "next_en": "Check when the notice reached you. You can still choose between a refund and alternative travel.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_advanced"
+          ],
+          "given": {
+            "flight_issue": "cancel"
+          }
+        },
+        {
+          "fact_key": "cancel_notice",
+          "answer": "week",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Ειδοποίηση από 7 έως λιγότερες από 14 ημέρες πριν",
+          "headline_en": "Notice between 7 and 14 days before departure",
+          "reason_el": "Με ειδοποίηση τουλάχιστον 7 αλλά λιγότερων από 14 ημερών, έχει σημασία και το ωράριο της πτήσης που σας πρότειναν.",
+          "reason_en": "With at least 7 but less than 14 days’ notice, compensation also depends on the times of the flight you were offered.",
+          "next_el": "Συγκρίνετε το αρχικό εισιτήριο με την πρόταση της εταιρείας. Κρατήστε και τα δύο, ακόμη κι αν δεν δεχτήκατε την αλλαγή.",
+          "next_en": "Compare your original ticket with the airline’s offer. Keep both even if you turned it down.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ],
+          "given": {
+            "flight_issue": "cancel"
+          }
+        },
+        {
+          "fact_key": "cancel_notice",
+          "answer": "late",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Ειδοποίηση λιγότερο από μία εβδομάδα πριν",
+          "headline_en": "Less than a week’s notice",
+          "reason_el": "Αν σας ενημέρωσαν λιγότερες από 7 ημέρες πριν ή στο αεροδρόμιο, τα χρονικά όρια για την εναλλακτική πτήση είναι αυστηρότερα.",
+          "reason_en": "If you had less than 7 days’ notice or found out at the airport, tighter time limits apply to the replacement flight.",
+          "next_el": "Ζητήστε γραπτή επιβεβαίωση για την ώρα της ειδοποίησης και την πτήση που σας πρότειναν, αν υπήρξε πρόταση.",
+          "next_en": "Ask the airline to confirm in writing when it told you and which flight it offered, if any.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ],
+          "given": {
+            "flight_issue": "cancel"
+          }
+        },
+        {
+          "fact_key": "replacement_week",
+          "answer": "true",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Η πρόταση καλύπτει και τα δύο όρια",
+          "headline_en": "The offer met both time limits",
+          "reason_el": "Η αναχώρηση ήταν το πολύ 2 ώρες νωρίτερα και η άφιξη με καθυστέρηση κάτω από 4 ώρες. Αν η εταιρεία αποδείξει την ειδοποίηση και την προσφορά, δεν οφείλει αποζημίωση για την ακύρωση.",
+          "reason_en": "Departure was no more than 2 hours earlier and arrival less than 4 hours late. If the airline proves the notice and offer, it doesn’t owe cancellation compensation.",
+          "next_el": "Η επιλογή επιστροφής χρημάτων ή άλλης πτήσης παραμένει. Αν τελικά φτάσατε αργότερα, κρατήστε την πραγματική ώρα άφιξης.",
+          "next_en": "You can still choose a refund or another flight. If you actually arrived later, keep a record of the time.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ],
+          "given": {
+            "flight_issue": "cancel",
+            "cancel_notice": "week"
+          }
+        },
+        {
+          "fact_key": "replacement_week",
+          "answer": "false",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Η εξαίρεση για την άλλη πτήση δεν καλύπτει την περίπτωσή σας",
+          "headline_en": "The alternative flight exception doesn’t apply",
+          "reason_el": "Η εταιρεία θα έπρεπε να προσφέρει αναχώρηση το πολύ 2 ώρες νωρίτερα και άφιξη με καθυστέρηση κάτω από 4 ώρες. Σύμφωνα με την απάντησή σας, δεν υπήρξε τέτοια πρόταση.",
+          "reason_en": "The airline needed to offer departure no more than 2 hours earlier and arrival less than 4 hours late. You said you didn’t get such an offer.",
+          "next_el": "Ζητήστε αποζημίωση. Αν η εταιρεία επικαλείται έκτακτες περιστάσεις, ζητήστε στοιχεία για το τι συνέβη και πώς προσπάθησε να αποφύγει την ακύρωση.",
+          "next_en": "Ask for compensation. If the airline cites extraordinary circumstances, ask for evidence of what happened and what it did to prevent the cancellation.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ],
+          "given": {
+            "flight_issue": "cancel",
+            "cancel_notice": "week"
+          }
+        },
+        {
+          "fact_key": "replacement_late",
+          "answer": "true",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Η πρόταση καλύπτει και τα δύο όρια",
+          "headline_en": "The offer met both time limits",
+          "reason_el": "Η αναχώρηση ήταν το πολύ 1 ώρα νωρίτερα και η άφιξη με καθυστέρηση κάτω από 2 ώρες. Αν η εταιρεία αποδείξει την ειδοποίηση και την προσφορά, δεν οφείλει αποζημίωση για την ακύρωση.",
+          "reason_en": "Departure was no more than 1 hour earlier and arrival less than 2 hours late. If the airline proves the notice and offer, it doesn’t owe cancellation compensation.",
+          "next_el": "Η επιλογή επιστροφής χρημάτων ή άλλης πτήσης παραμένει. Αν τελικά φτάσατε αργότερα, κρατήστε την πραγματική ώρα άφιξης.",
+          "next_en": "You can still choose a refund or another flight. If you actually arrived later, keep a record of the time.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ],
+          "given": {
+            "flight_issue": "cancel",
+            "cancel_notice": "late"
+          }
+        },
+        {
+          "fact_key": "replacement_late",
+          "answer": "false",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Η εξαίρεση για την άλλη πτήση δεν καλύπτει την περίπτωσή σας",
+          "headline_en": "The alternative flight exception doesn’t apply",
+          "reason_el": "Η εταιρεία θα έπρεπε να προσφέρει αναχώρηση το πολύ 1 ώρα νωρίτερα και άφιξη με καθυστέρηση κάτω από 2 ώρες. Σύμφωνα με την απάντησή σας, δεν υπήρξε τέτοια πρόταση.",
+          "reason_en": "The airline needed to offer departure no more than 1 hour earlier and arrival less than 2 hours late. You said you didn’t get such an offer.",
+          "next_el": "Ζητήστε αποζημίωση. Αν η εταιρεία επικαλείται έκτακτες περιστάσεις, ζητήστε στοιχεία για το τι συνέβη και πώς προσπάθησε να αποφύγει την ακύρωση.",
+          "next_en": "Ask for compensation. If the airline cites extraordinary circumstances, ask for evidence of what happened and what it did to prevent the cancellation.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ],
+          "given": {
+            "flight_issue": "cancel",
+            "cancel_notice": "late"
+          }
+        },
+        {
+          "fact_key": "boarding_reason",
+          "answer": "refusal",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Δεν σας επέτρεψαν να επιβιβαστείτε",
+          "headline_en": "The airline turned you away",
+          "reason_el": "Με επιβεβαιωμένη κράτηση και έγκαιρη παρουσία, η άρνηση επιβίβασης παρά τη θέλησή σας μπορεί να σας δίνει δικαίωμα αποζημίωσης. Σημασία έχει ο λόγος της άρνησης.",
+          "reason_en": "If you had a confirmed booking and arrived on time, being denied boarding against your will may entitle you to compensation. The reason for the refusal matters.",
+          "next_el": "Ζητήστε γραπτή αιτιολογία. Αν δεν υπάρχει βάσιμος λόγος για την άρνηση, ζητήστε άμεσα αποζημίωση, επιλογή άλλης πτήσης ή επιστροφής χρημάτων και φροντίδα όσο περιμένετε.",
+          "next_en": "Ask for the reason in writing. If the airline had no valid reason, ask for immediate compensation, the choice of another flight or a refund, and care while you wait.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ],
+          "given": {
+            "flight_issue": "refused"
+          }
+        },
+        {
+          "fact_key": "boarding_reason",
+          "answer": "advance",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Η άρνηση είχε ανακοινωθεί πριν από την πτήση",
+          "headline_en": "You were refused boarding in advance",
+          "reason_el": "Αν θέλατε να ταξιδέψετε αλλά η εταιρεία είχε ήδη αποκλείσει την επιβίβασή σας, δεν χρειαζόταν να πάτε στο αεροδρόμιο μόνο για να σας το επαναλάβει.",
+          "reason_en": "If you wanted to travel but the airline had already made it clear you couldn’t board, you didn’t need to go to the airport just to hear it again.",
+          "next_el": "Κρατήστε το μήνυμα, την κράτηση και τον λόγο της άρνησης. Η εξαίρεση των 14 ημερών αφορά ακύρωση πτήσης και δεν αρκεί για να αποκλείσει αποζημίωση εδώ.",
+          "next_en": "Keep the message, booking and reason for refusal. The 14-day notice rule concerns cancellations and doesn’t by itself rule out compensation here.",
+          "source_ids": [
+            "src_air_denied",
+            "src_eu_flight"
+          ],
+          "given": {
+            "flight_issue": "refused"
+          }
+        },
+        {
+          "fact_key": "boarding_reason",
+          "answer": "volunteer",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Παραχωρήσατε τη θέση σας με συμφωνία",
+          "headline_en": "You agreed to give up your seat",
+          "reason_el": "Ισχύουν τα ανταλλάγματα που συμφωνήσατε με την εταιρεία. Η αποζημίωση του άρθρου 4 για άρνηση επιβίβασης παρά τη θέλησή σας δεν εφαρμόζεται σε αυτή τη συμφωνία.",
+          "reason_en": "You’re entitled to the benefits you agreed with the airline. Article 4 compensation for involuntary denied boarding doesn’t apply to that agreement.",
+          "next_el": "Ζητήστε τους όρους γραπτώς. Πέρα από το αντάλλαγμα, το άρθρο 8 σάς δίνει επιλογή ανάμεσα σε επιστροφή χρημάτων και μεταφορά με άλλη πτήση.",
+          "next_en": "Get the terms in writing. In addition to the agreed benefits, Article 8 gives you the choice of a refund or alternative travel.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ],
+          "given": {
+            "flight_issue": "refused"
+          }
+        },
+        {
+          "fact_key": "boarding_reason",
+          "answer": "documents",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Ήταν βάσιμη η αιτιολογία της εταιρείας;",
+          "headline_en": "Was the airline’s reason valid?",
+          "reason_el": "Αν υπήρχε βάσιμος λόγος υγείας ή ασφάλειας ή έλειπαν αναγκαία ταξιδιωτικά έγγραφα, μπορεί να μην οφείλεται αποζημίωση. Η άποψη της εταιρείας για τα έγγραφα μπορεί όμως να ήταν λανθασμένη.",
+          "reason_en": "A valid health or safety concern, or missing travel documents, can rule out compensation. The airline may, however, have been mistaken about your documents.",
+          "next_el": "Ζητήστε γραπτώς τον συγκεκριμένο λόγο και ποιος κανόνας εφαρμόστηκε. Για θέμα εγγράφων, ελέγξτε τις απαιτήσεις της χώρας προορισμού τη μέρα της πτήσης.",
+          "next_en": "Ask for the exact reason and the rule applied in writing. For documents, check the destination country’s requirements on the flight date.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ],
+          "given": {
+            "flight_issue": "refused"
+          }
+        },
+        {
+          "fact_key": "boarding_reason",
+          "answer": "missed",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Χάσατε την ώρα επιβίβασης",
+          "headline_en": "You missed the boarding deadline",
+          "reason_el": "Αν φτάσατε μετά την ώρα που σας είχε γνωστοποιήσει η εταιρεία, το ότι δεν πετάξατε δεν αρκεί για αποζημίωση λόγω άρνησης επιβίβασης.",
+          "reason_en": "If you arrived after the time the airline gave you, missing the flight alone doesn’t qualify as denied boarding.",
+          "next_el": "Αν χάσατε ανταπόκριση επειδή καθυστέρησε η πρώτη πτήση της ίδιας κράτησης, ελέγξτε την καθυστέρηση στην τελική άφιξη.",
+          "next_en": "If a delay on the first flight of a single booking cost you a connection, check how late you reached your final destination.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ],
+          "given": {
+            "flight_issue": "refused"
+          }
+        },
+        {
+          "fact_key": "lower_class",
+          "answer": "true",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Επιστροφή για ταξίδι σε κατώτερη κατηγορία",
+          "headline_en": "A refund for travelling in a lower class",
+          "reason_el": "Το άρθρο 10 προβλέπει επιστροφή 30%, 50% ή 75% της τιμής της συγκεκριμένης πτήσης μέσα σε 7 ημέρες. Το ποσοστό εξαρτάται από τη διαδρομή και την απόσταση.",
+          "reason_en": "Article 10 provides for a refund of 30%, 50% or 75% of the price of the affected flight within 7 days. The rate depends on the route and distance.",
+          "next_el": "Ζητήστε αναλυτικό υπολογισμό για το σκέλος στο οποίο άλλαξε η κατηγορία. Οι φόροι και τα τέλη που δεν εξαρτώνται από την κατηγορία θέσης δεν συνυπολογίζονται.",
+          "next_en": "Ask for a breakdown for the leg where you were downgraded. Taxes and charges that are independent of cabin class are excluded.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_downgrade"
+          ],
+          "given": {
+            "flight_issue": "downgrade"
+          }
+        },
+        {
+          "fact_key": "lower_class",
+          "answer": "false",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Αλλαγή θέσης στην ίδια κατηγορία",
+          "headline_en": "A different seat in the same class",
+          "reason_el": "Το άρθρο 10 αφορά ταξίδι σε κατώτερη κατηγορία από εκείνη του εισιτηρίου. Η αλλαγή αριθμού θέσης από μόνη της δεν αρκεί.",
+          "reason_en": "Article 10 covers travel in a lower class than the one on your ticket. A change of seat number alone doesn’t qualify.",
+          "next_el": "Αν πληρώσατε επιπλέον για συγκεκριμένη θέση, στείλτε την απόδειξη και ζητήστε να σας επιστραφεί η ξεχωριστή χρέωση.",
+          "next_en": "If you paid extra for a particular seat, send the receipt and ask for that separate charge back.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_downgrade"
+          ],
+          "given": {
+            "flight_issue": "downgrade"
+          }
+        }
+      ],
+      "explanations": [
+        {
+          "fact_key": "flight_route",
+          "answer": "foreign",
+          "requires": [],
+          "headline_el": "Άφιξη στην ΕΕ με εταιρεία εκτός ΕΕ",
+          "headline_en": "Arrival in the EU on a non-EU airline",
+          "reason_el": "Για απευθείας πτήση από τρίτη χώρα προς την ΕΕ, η άφιξη στην ΕΕ δεν αρκεί. Το άρθρο 3 απαιτεί και άδεια της εταιρείας σε κράτος της ΕΕ.",
+          "reason_en": "For a direct flight from a third country, landing in the EU isn’t enough. Article 3 also requires the operating airline to hold an EU licence.",
+          "next_el": "Ελέγξτε την άδεια του αερομεταφορέα και τους κανόνες της χώρας αναχώρησης. Για Ισλανδία, Νορβηγία ή Ελβετία δείτε την ξεχωριστή επιλογή στις διαδρομές.",
+          "next_en": "Check the airline’s licence and the rules in the departure country. For Iceland, Norway or Switzerland, choose the separate route option.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ]
+        },
+        {
+          "fact_key": "flight_route",
+          "answer": "outside",
+          "requires": [],
+          "headline_el": "Αναχώρηση και άφιξη εκτός ΕΕ",
+          "headline_en": "Both ends of the journey are outside the EU",
+          "reason_el": "Αν σε ενιαία κράτηση το ταξίδι αρχίζει και τελειώνει εκτός ΕΕ, μια απλή ανταπόκριση στην ΕΕ δεν αρκεί για να εφαρμοστεί ο Κανονισμός 261/2004.",
+          "reason_en": "If a journey on one booking starts and ends outside the EU, a connection in the EU alone doesn’t bring it under Regulation 261/2004.",
+          "next_el": "Αν αγοράσατε χωριστά εισιτήρια, εξετάστε κάθε πτήση με βάση το δικό της αεροδρόμιο αναχώρησης. Διαφορετικά, ζητήστε από την εταιρεία τους όρους του εισιτηρίου και τον αρμόδιο φορέα στη χώρα αναχώρησης.",
+          "next_en": "For separate bookings, check each flight from its own departure airport. Otherwise ask the airline for your fare conditions and the complaint contact in the departure country.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ]
+        },
+        {
+          "fact_key": "flight_route",
+          "answer": "special",
+          "requires": [],
+          "headline_el": "Ισχύουν ειδικοί κανόνες για τη διαδρομή σας",
+          "headline_en": "Your route needs a separate check",
+          "reason_el": "Η Ισλανδία και η Νορβηγία συμμετέχουν στον Ευρωπαϊκό Οικονομικό Χώρο. Για την Ελβετία υπάρχει χωριστή συμφωνία. Σε υπερπόντια εδάφη έχει σημασία το συγκεκριμένο αεροδρόμιο.",
+          "reason_en": "Iceland and Norway belong to the European Economic Area. Switzerland has a separate agreement. In overseas territories the exact airport matters.",
+          "next_el": "Στην ενότητα 2.1 των οδηγιών της Επιτροπής ελέγξτε την περιοχή. Στείλτε στην αρμόδια αρχή τους κωδικούς των αεροδρομίων και το όνομα της εταιρείας που εκτέλεσε την πτήση.",
+          "next_en": "Check the territory in section 2.1 of the Commission’s guidance. Give the relevant authority the airport codes and the name of the operating airline.",
+          "source_ids": [
+            "src_air_guidance",
+            "src_air_bodies"
+          ]
+        },
+        {
+          "fact_key": "flight_issue",
+          "answer": "own",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Ακύρωση από τον επιβάτη",
+          "headline_en": "You cancelled the ticket",
+          "reason_el": "Η αποζημίωση για ματαίωση αφορά πτήση που δεν εκτελέστηκε όπως είχε προγραμματιστεί. Αν η πτήση έγινε και ακυρώσατε εσείς το εισιτήριο, η ακύρωσή σας δεν δημιουργεί αυτό το δικαίωμα.",
+          "reason_en": "Cancellation compensation concerns a flight the airline didn’t operate as planned. If it flew and you cancelled your ticket, your cancellation alone doesn’t qualify.",
+          "next_el": "Ζητήστε γραπτώς τους όρους του ναύλου και ανάλυση του ποσού που επιστρέφεται. Αν είχατε ασφάλιση ακύρωσης, ελέγξτε και το συμβόλαιο.",
+          "next_en": "Ask for the fare rules and a breakdown of the refund in writing. If you bought cancellation cover, check your policy too.",
+          "source_ids": [
+            "src_eu_flight",
+            "src_air_guidance"
+          ]
+        },
+        {
+          "fact_key": "flight_issue",
+          "answer": "earlier",
+          "requires": [
+            "flight_route"
+          ],
+          "headline_el": "Αναχώρηση έως και 1 ώρα νωρίτερα",
+          "headline_en": "Departure brought forward by up to 1 hour",
+          "reason_el": "Το Δικαστήριο της ΕΕ εξομοιώνει την αλλαγή με ακύρωση όταν η αναχώρηση μεταφέρεται πάνω από 1 ώρα νωρίτερα. Η αλλαγή που δηλώσατε δεν ξεπερνά αυτό το όριο.",
+          "reason_en": "The EU court treats a flight brought forward by more than 1 hour as cancelled. The change you reported is within that limit.",
+          "next_el": "Κρατήστε το αρχικό εισιτήριο και την ειδοποίηση. Αν η αλλαγή σάς εμπόδισε να ταξιδέψετε, ζητήστε από την εταιρεία να εξηγήσει τι προβλέπουν οι όροι μεταφοράς.",
+          "next_en": "Keep the original ticket and the notice. If the change prevented you from travelling, ask the airline what its conditions of carriage provide.",
+          "source_ids": [
+            "src_air_advanced",
+            "src_eu_flight"
+          ]
+        }
+      ],
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Δείτε ποια εταιρεία αναγράφεται στο εισιτήριο ως εκτελούσα την πτήση. Βρείτε τη φόρμα παραπόνων στον δικό της ιστότοπο. Για ανταπόκριση με ενιαία κράτηση, κρατήστε τα στοιχεία όλων των πτήσεων.",
+            "text_en": "Look for “operated by” on your ticket. Find that airline’s complaints form on its website. For connections on a single booking, keep the details of every flight.",
+            "source_ids": [
+              "src_air_rights",
+              "src_eu_flight",
+              "src_air_guidance"
+            ],
+            "link_id": "src_air_rights"
+          },
+          {
+            "text_el": "Ελέγξτε την επιβεβαίωση κράτησης και την ώρα που παρουσιαστήκατε για έλεγχο εισιτηρίων. Για άφιξη από χώρα εκτός ΕΕ, σημειώστε τι λάβατε εκεί. Αν λάβατε βοήθεια και επιπλέον αποζημίωση ή άλλο αντάλλαγμα, εξετάστε την εξαίρεση του άρθρου 3.",
+            "text_en": "Check your booking confirmation and when you checked in. If you flew in from outside the EU, record any compensation or other benefits and any assistance you received there. Article 3 may exclude a claim if you received both.",
+            "source_ids": [
+              "src_eu_flight",
+              "src_air_guidance"
+            ],
+            "link_id": "src_eu_flight"
+          },
+          {
+            "text_el": "Γράψτε τον αριθμό της πτήσης, την ημερομηνία και τη διαδρομή. Περιγράψτε τι έγινε και τι σας πρότειναν. Μπορείτε να χρησιμοποιήσετε το έντυπο της ΕΕ και να το στείλετε πρώτα στην εταιρεία.",
+            "text_en": "Give the flight number, date and route. Describe what happened and what you were offered. You can use the EU form and send it to the airline first.",
+            "source_ids": [
+              "src_air_form",
+              "src_eu261_hcaa"
+            ],
+            "link_id": "src_air_form"
+          },
+          {
+            "text_el": "Πείτε τι ζητάτε. Αν η πτήση ακυρώθηκε, επιλέγετε ανάμεσα σε επιστροφή χρημάτων και μεταφορά στον προορισμό σας το συντομότερο ή σε άλλη βολική ημερομηνία, εφόσον υπάρχουν θέσεις. Ζητήστε χωριστά αποζημίωση και κάλυψη εύλογων εξόδων, αν συντρέχουν οι προϋποθέσεις.",
+            "text_en": "Say what you want the airline to do. After a cancellation you can choose a refund or travel to your destination at the earliest opportunity or at a later date that suits you, subject to availability. Ask separately for compensation and reasonable expenses where applicable.",
+            "source_ids": [
+              "src_air_guidance",
+              "src_eu_flight"
+            ],
+            "link_id": "src_air_guidance"
+          },
+          {
+            "text_el": "Αν η εταιρεία επικαλείται έκτακτες περιστάσεις, ζητήστε να εξηγήσει τι συνέβη, πώς επηρέασε την πτήση σας και ποια μέτρα πήρε. Η αναφορά σε εντολή ελέγχου εναέριας κυκλοφορίας από μόνη της δεν αρκεί.",
+            "text_en": "If the airline cites extraordinary circumstances, ask what happened, how it affected your flight and what steps it took. Simply referring to an air traffic control instruction isn’t enough.",
+            "source_ids": [
+              "src_air_traffic",
+              "src_air_delay",
+              "src_eu_flight"
+            ],
+            "link_id": "src_air_traffic"
+          },
+          {
+            "text_el": "Επισυνάψτε το εισιτήριο, τις ειδοποιήσεις και τις αποδείξεις. Κρατήστε το αποδεικτικό παραλαβής με την ημερομηνία. Αν το θέμα δεν λυθεί, θα το χρειαστείτε για την καταγγελία στην αρμόδια αρχή.",
+            "text_en": "Attach your ticket, notices and receipts. Keep proof of when the airline received the complaint. If the problem isn’t resolved, you’ll need it when contacting the relevant authority.",
+            "source_ids": [
+              "src_eu261_hcaa",
+              "src_air_form",
+              "src_air_bodies"
+            ],
+            "link_id": "src_eu261_hcaa"
+          }
+        ]
+      }
     },
     {
       "id": "proc_hcaa_eu261_escalation",
@@ -7578,8 +8373,8 @@
       "territorial_scope": "GR_EU",
       "title_el": "Καταγγελία στην Αρχή Πολιτικής Αεροπορίας (ΑΠΑ)",
       "title_en": "Complain to the Hellenic Civil Aviation Authority (HCAA)",
-      "summary_el": "Αν δεν βρήκατε λύση με την αεροπορική εταιρεία, δείτε αν μπορείτε να κάνετε καταγγελία στην ΑΠΑ. Η Αρχή καλύπτει πτήσεις από την Ελλάδα και πτήσεις προς την Ελλάδα από χώρα εκτός ΕΕ με εταιρεία της ΕΕ.",
-      "summary_en": "If the airline hasn’t resolved your claim, check whether you can take it to HCAA. It covers departures from Greece and flights into Greece from outside the EU operated by an EU airline.",
+      "summary_el": "Στείλτε στην Αρχή Πολιτικής Αεροπορίας την καταγγελία και τα αποδεικτικά της επικοινωνίας σας με την εταιρεία. Εξηγήστε τι έμεινε άλυτο.",
+      "summary_en": "Send HCAA your complaint and proof that you contacted the airline. Explain what is still unresolved.",
       "keywords": [
         "υπα",
         "απα",
@@ -7597,9 +8392,38 @@
           "critical": true
         },
         {
+          "fact_key": "flight_route",
+          "op": "in",
+          "value": [
+            "gr",
+            "to_gr"
+          ],
+          "critical": true
+        },
+        {
+          "fact_key": "flight_issue",
+          "op": "in",
+          "value": [
+            "delay",
+            "cancel",
+            "refused",
+            "downgrade"
+          ],
+          "critical": true
+        },
+        {
           "fact_key": "prior_company_contact",
           "op": "equals",
           "value": true,
+          "critical": true
+        },
+        {
+          "fact_key": "flight_reply",
+          "op": "in",
+          "value": [
+            "dispute",
+            "unanswered"
+          ],
           "critical": true
         }
       ],
@@ -7617,40 +8441,186 @@
       ],
       "evidence_checklist_el": [
         "Έντυπο καταγγελίας για τον Κανονισμό (ΕΚ) 261/2004",
-        "Εισιτήριο και κάρτα επιβίβασης",
+        "Αντίγραφο εισιτηρίου και κάρτα επιβίβασης, αν εκδόθηκε",
         "Αποδείξεις εξόδων",
         "Αλληλογραφία με την αεροπορική εταιρεία"
       ],
       "evidence_checklist_en": [
         "EU flight complaint form for Regulation (EC) No 261/2004",
-        "Ticket and boarding pass",
+        "Copy of the ticket and boarding pass, if issued",
         "Expense receipts",
         "Correspondence with the airline"
       ],
       "deadline_rule": null,
       "channel": {
         "channel_type": "email_handoff",
-        "official_url": "https://hcaa.gov.gr/",
+        "official_url": "https://hcaa.gov.gr/el/ypoboli-kataggelias-stin-apa",
         "official_email": "apr@hcaa.gov.gr",
         "phone": null,
         "requires_taxisnet": false,
         "allows_anonymous": false,
         "auto_submit_supported": false,
-        "verified_at": "2026-12-24"
+        "verified_at": "2026-12-29"
       },
       "lawyer_recommended": false,
       "template_id": "tpl_hcaa_eu261_escalation",
       "source_ids": [
         "src_eu261_hcaa",
-        "src_eu_flight"
+        "src_eu_flight",
+        "src_air_submit",
+        "src_air_form",
+        "src_air_bodies",
+        "src_air_guidance",
+        "src_air_limitation",
+        "src_air_connection"
       ],
-      "version": "1.1.0",
+      "version": "1.4.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "next_step_el": "Για την Αρχή Πολιτικής Αεροπορίας ετοιμάστε τον αριθμό κράτησης, την αλληλογραφία με την εταιρεία και τις αποδείξεις των εξόδων που ζητάτε να καλυφθούν.",
-      "next_step_en": "For HCAA, gather your booking reference, correspondence with the airline and receipts for any expenses you want reimbursed.",
-      "reading_source_id": "src_eu261_hcaa"
+      "next_step_el": "Η Αρχή σάς κοινοποιεί την αλληλογραφία με την εταιρεία. Αν διεκδικείτε χρήματα, ελέγξτε χωριστά πότε παραγράφεται η αξίωσή σας.",
+      "next_step_en": "HCAA copies you into its correspondence with the airline. If you’re claiming money, check the time limit for taking legal action separately.",
+      "reading_source_id": "src_air_submit",
+      "explanations": [
+        {
+          "fact_key": "flight_route",
+          "answer": "eu",
+          "requires": [
+            "flight_issue",
+            "prior_company_contact"
+          ],
+          "headline_el": "Η πτήση ξεκίνησε από άλλη χώρα της ΕΕ",
+          "headline_en": "Your flight left from another EU country",
+          "reason_el": "Για την καταγγελία μετρά η χώρα αναχώρησης, ακόμη κι αν προσγειωθήκατε στην Ελλάδα.",
+          "reason_en": "The departure country handles this complaint, even if you landed in Greece.",
+          "next_el": "Αν η εταιρεία δεν έλυσε το πρόβλημα, βρείτε στον κατάλογο τη χώρα από την οποία πετάξατε. Στείλτε στην εκεί αρχή το εισιτήριο και την αλληλογραφία σας.",
+          "next_en": "If the airline hasn’t resolved the problem, find your departure country in the list. Send its authority your ticket and correspondence.",
+          "source_ids": [
+            "src_eu261_hcaa",
+            "src_air_bodies"
+          ]
+        },
+        {
+          "fact_key": "flight_route",
+          "answer": "to_eu",
+          "requires": [
+            "flight_issue",
+            "prior_company_contact"
+          ],
+          "headline_el": "Αρμόδια είναι η χώρα άφιξης",
+          "headline_en": "Contact the authority in the arrival country",
+          "reason_el": "Πετάξατε από χώρα εκτός ΕΕ με εταιρεία της ΕΕ και φτάσατε σε άλλο κράτος μέλος. Η ελληνική Αρχή δεν είναι η αρμόδια για τη συγκεκριμένη διαδρομή.",
+          "reason_en": "You flew from outside the EU on an EU airline to an EU country other than Greece. The Greek authority doesn’t handle this route.",
+          "next_el": "Αν το θέμα παραμένει ανοιχτό, βρείτε τη χώρα άφιξης στον κατάλογο. Αναφέρετε τυχόν βοήθεια και αποζημίωση που λάβατε στη χώρα αναχώρησης.",
+          "next_en": "If the matter is still open, find the arrival country in the list. Mention any assistance and compensation you received in the departure country.",
+          "source_ids": [
+            "src_air_bodies",
+            "src_air_guidance"
+          ]
+        },
+        {
+          "fact_key": "flight_route",
+          "answer": "connection",
+          "requires": [
+            "flight_issue",
+            "prior_company_contact"
+          ],
+          "headline_el": "Ποιο σκέλος του ταξιδιού επηρεάστηκε;",
+          "headline_en": "Which part of your journey was disrupted?",
+          "reason_el": "Με ενιαία κράτηση από την ΕΕ, για την καθυστέρηση μετρά η άφιξη στον τελικό προορισμό. Για να βρείτε ποια αρχή εξετάζει την καταγγελία, χρειάζονται και τα στοιχεία της πτήσης όπου προέκυψε το πρόβλημα.",
+          "reason_en": "On a single booking from the EU, delay is measured at your final destination. To identify the complaint authority you also need the details of the affected flight.",
+          "next_el": "Ζητήστε από την αρχή της χώρας αναχώρησης να επιβεβαιώσει αν είναι αρμόδια. Στείλτε την ενιαία κράτηση, τους αριθμούς πτήσεων και τις πραγματικές ώρες άφιξης.",
+          "next_en": "Ask the departure country’s authority to confirm it can take the complaint. Include the single booking, flight numbers and actual arrival times.",
+          "source_ids": [
+            "src_air_connection",
+            "src_air_guidance",
+            "src_air_bodies"
+          ]
+        },
+        {
+          "fact_key": "flight_reply",
+          "answer": "waiting",
+          "requires": [
+            "flight_route",
+            "flight_issue",
+            "prior_company_contact"
+          ],
+          "headline_el": "Η εταιρεία δεν έχει απαντήσει ακόμη",
+          "headline_en": "You’re waiting for the airline’s reply",
+          "reason_el": "Το έντυπο αναφέρει αναμονή 6 εβδομάδων από την παραλαβή του παραπόνου. Η Επιτροπή συνιστά απάντηση εντός 2 μηνών. Κανένα από αυτά τα διαστήματα δεν είναι προθεσμία παραγραφής.",
+          "reason_en": "The form suggests waiting 6 weeks from receipt. The Commission recommends a reply within 2 months. Neither period sets the time limit for bringing a claim.",
+          "next_el": "Φυλάξτε την επιβεβαίωση παραλαβής. Αν λάβετε νωρίτερα απάντηση που δεν λύνει το πρόβλημα, μπορείτε να απευθυνθείτε αμέσως στην ΑΠΑ.",
+          "next_en": "Keep the receipt confirmation. If you get an unsatisfactory reply sooner, you can contact HCAA straight away.",
+          "source_ids": [
+            "src_air_form",
+            "src_eu261_hcaa",
+            "src_air_guidance"
+          ]
+        },
+        {
+          "fact_key": "flight_reply",
+          "answer": "settled",
+          "requires": [
+            "flight_route",
+            "flight_issue",
+            "prior_company_contact"
+          ],
+          "headline_el": "Η εταιρεία έλυσε το πρόβλημα",
+          "headline_en": "The airline has resolved the problem",
+          "reason_el": "Η ΑΠΑ ζητά να φαίνεται τι έμεινε άλυτο μετά την επικοινωνία με την εταιρεία. Δηλώσατε ότι το θέμα έκλεισε.",
+          "reason_en": "HCAA asks what the airline left unresolved. You said the matter is settled.",
+          "next_el": "Κρατήστε τη γραπτή συμφωνία. Αν η εταιρεία δεν τηρήσει όσα υποσχέθηκε, επισυνάψτε τη στην καταγγελία και εξηγήστε τι δεν έγινε.",
+          "next_en": "Keep the written agreement. If the airline doesn’t follow through, include it with proof of what is still outstanding.",
+          "source_ids": [
+            "src_eu261_hcaa",
+            "src_air_submit"
+          ]
+        }
+      ],
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Η ΑΠΑ εξετάζει πτήσεις που αναχωρούν από την Ελλάδα και πτήσεις από χώρες εκτός ΕΕ προς την Ελλάδα με εταιρεία της ΕΕ. Ελέγξτε ποια εταιρεία εκτελεί την πτήση και σε ποιο αεροδρόμιο έγινε το περιστατικό.",
+            "text_en": "HCAA handles departures from Greece and flights into Greece from outside the EU on an EU airline. Check which airline operated the flight and at which airport the incident happened.",
+            "source_ids": [
+              "src_eu261_hcaa",
+              "src_eu_flight",
+              "src_air_bodies"
+            ],
+            "link_id": "src_eu261_hcaa"
+          },
+          {
+            "text_el": "Συμπληρώστε το έντυπο καταγγελίας. Αν το είχατε ήδη στείλει στην εταιρεία, αρκεί αντίγραφο. Επισυνάψτε το εισιτήριο, την κάρτα επιβίβασης αν την έχετε και τις αποδείξεις.",
+            "text_en": "Fill in the complaint form. A copy of the one you sent the airline will do. Attach your ticket, your boarding pass if you have one and your receipts.",
+            "source_ids": [
+              "src_air_form",
+              "src_air_submit",
+              "src_eu261_hcaa"
+            ],
+            "link_id": "src_air_form"
+          },
+          {
+            "text_el": "Προσθέστε την αλληλογραφία που δείχνει πότε επικοινωνήσατε πρώτη φορά και τι σας απάντησαν. Στείλτε τα έγγραφα στη διεύθυνση που δημοσιεύει το Τμήμα Δικαιωμάτων Επιβατών.",
+            "text_en": "Include the correspondence showing when you first contacted the airline and any reply. Send the documents to the email address published by the Passenger Rights Section.",
+            "source_ids": [
+              "src_air_submit",
+              "src_eu261_hcaa"
+            ],
+            "link_id": "src_air_submit"
+          },
+          {
+            "text_el": "Η Αρχή ελέγχει αν η εταιρεία τήρησε τον κανονισμό. Η καταγγελία δεν εξασφαλίζει πληρωμή. Αν χρειαστεί να προσφύγετε σε δικαστήριο, η παραγραφή εξαρτάται από το εθνικό δίκαιο. Ελέγξτε την εγκαίρως με δικηγόρο.",
+            "text_en": "The authority checks whether the airline complied with the regulation. A complaint doesn’t guarantee payment. National law determines the time limit for going to court. Ask a lawyer about it promptly.",
+            "source_ids": [
+              "src_air_limitation",
+              "src_air_guidance",
+              "src_eu_flight"
+            ],
+            "link_id": "src_air_limitation"
+          }
+        ]
+      }
     },
     {
       "id": "proc_hli_named_dispute",

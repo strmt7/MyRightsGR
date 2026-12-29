@@ -1414,6 +1414,46 @@ class SettingsJourneyTest {
         }
     }
 
+    @Test fun flightCorrectionSwitchesCompensationCheckWithoutSendingAnything() = fixture { scenario ->
+        openUnpinnedTopic("Πτήσεις")
+        val page = compose.onNodeWithTag("guide-page")
+        answerGuide("flight_route", "Επιλέξτε απάντηση")
+        tapSetting("Αναχώρηση από την Ελλάδα")
+        answerGuide("flight_issue", "Επιλέξτε απάντηση")
+        tapSetting("Η εταιρεία ακύρωσε την πτήση ή τη μετέφερε πάνω από 1 ώρα νωρίτερα")
+        answerGuide("cancel_notice", "Από 7 έως λιγότερες από 14 ημέρες πριν")
+        answerGuide("replacement_week", "Ναι")
+        answerGuide("prior_company_contact", "Ναι")
+        answerGuide("flight_reply", "Επιλέξτε απάντηση")
+        tapSetting("Πήρα απάντηση, αλλά το πρόβλημα παραμένει")
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        tapSetting("Συνέχεια")
+        val reason = "reason-proc_airline_eu261_step1-"
+        page.performScrollToNode(hasTestTag(reason + "replacement_week"))
+        compose.onNodeWithTag(reason + "replacement_week").performScrollTo().assertIsDisplayed()
+            .assertTextContains("2 ώρες νωρίτερα", substring = true)
+        page.performScrollToNode(hasTestTag("correct-cancel_notice"))
+        compose.onNodeWithTag("correct-cancel_notice").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNode(hasTextExactly("Λιγότερες από 7 ημέρες πριν ή χωρίς προειδοποίηση") and
+            hasAnyAncestor(hasTestTag("edit-cancel_notice"))).performScrollTo().performClick()
+        compose.waitForIdle()
+        val late = hasTestTag("missing-replacement_late")
+        page.performScrollToNode(late)
+        compose.onNode(hasTextExactly("Όχι") and hasAnyAncestor(late)).performScrollTo().performClick()
+        compose.waitForIdle()
+        page.performScrollToNode(hasTestTag(reason + "replacement_late"))
+        compose.onNodeWithTag(reason + "replacement_late").performScrollTo().assertIsDisplayed()
+            .assertTextContains("1 ώρα νωρίτερα", substring = true)
+        compose.onNodeWithTag(reason + "replacement_week").assertDoesNotExist()
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[Session::class.java].intake
+            assertFalse("replacement_week" in state.facts())
+            assertEquals("late", state.facts()["cancel_notice"])
+            assertEquals("false", state.facts()["replacement_late"])
+        }
+    }
+
     @Test fun anUnknownContactCanBeCompletedDirectlyInResults() = fixture { scenario ->
         openTopic("Ρεύμα και φυσικό αέριο")
         val page = compose.onNodeWithTag("guide-page")
@@ -2031,7 +2071,7 @@ class SettingsJourneyTest {
         val catalog = app.catalogRepository.loadActiveCatalog()
         val engine = gr.myrights.rules.RightsGraphEngine(catalog)
         val conditions = catalog.procedures.flatMap { p ->
-            p.explanations.map { note ->
+            (p.explanations + p.advice).map { note ->
                 val state = gr.myrights.app.ui.Intake()
                 fun value(key: String): String {
                     val raw = p.predicates.single { it.factKey == key }.value
@@ -2039,11 +2079,14 @@ class SettingsJourneyTest {
                     return (choice as JsonPrimitive).content
                 }
                 state.choose(sectors.single { it.key == value("sector") })
-                for (key in note.requires) state.answer(key, value(key))
-                assertTrue(note.factKey, state.isRelevant(note.factKey))
-                state.answer(note.factKey, note.answer)
+                val inputs = note.requires.associateWith(::value) + note.given + (note.factKey to note.answer)
+                for (q in gr.myrights.app.ui.questions) {
+                    val choice = inputs[q.key] ?: continue
+                    assertTrue("${p.id} ${note.factKey} ${q.key}", state.isRelevant(q.key))
+                    state.answer(q.key, choice)
+                }
                 val result = engine.route(state.facts())
-                state to result.explanations.single { it.procedure == p && it.note == note }
+                state to result.notes.single { it.procedure == p && it.note == note }
             }
         }
         assertTrue(conditions.isNotEmpty())
@@ -2082,7 +2125,9 @@ class SettingsJourneyTest {
                         }
                     }
                     compose.waitForIdle()
-                    fits(condition.procedure.titleEl, condition.procedure.titleEn)
+                    if (item in condition.procedure.explanations) {
+                        fits(condition.procedure.titleEl, condition.procedure.titleEn)
+                    }
                     fits(item.headlineEl, item.headlineEn)
                     fits(item.reasonEl, item.reasonEn)
                     fits(item.nextEl, item.nextEn)

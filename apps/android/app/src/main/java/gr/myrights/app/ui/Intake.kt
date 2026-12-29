@@ -246,6 +246,25 @@ internal class Intake {
                     else -> true
                 }
             }
+            "flight" -> {
+                val route = choices["flight_route"] in setOf("gr", "eu", "to_gr", "to_eu", "connection")
+                val issue = choices["flight_issue"].takeIf { route }
+                val claim = issue in setOf("delay", "cancel", "refused", "downgrade")
+                return when (key) {
+                    "flight_issue" -> route
+                    "arrival_delay" -> issue == "delay"
+                    "cancel_notice" -> issue == "cancel"
+                    "replacement_week" -> issue == "cancel" && choices["cancel_notice"] == "week"
+                    "replacement_late" -> issue == "cancel" && choices["cancel_notice"] == "late"
+                    "boarding_reason" -> issue == "refused"
+                    "lower_class" -> issue == "downgrade"
+                    "prior_company_contact" -> claim
+                    "event_date" -> claim && choices["prior_company_contact"] != "true"
+                    "flight_reply" -> claim && choices["prior_company_contact"] == "true" &&
+                        choices["flight_route"] in setOf("gr", "to_gr")
+                    else -> true
+                }
+            }
             "public_admin" -> Unit
             else -> return true
         }

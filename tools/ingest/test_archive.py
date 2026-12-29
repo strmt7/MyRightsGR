@@ -3,6 +3,7 @@ import hashlib
 import sqlite3
 import tempfile
 import unittest
+import zlib
 from contextlib import closing
 from pathlib import Path
 
@@ -97,6 +98,55 @@ class ArchiveTest(unittest.TestCase):
             db.execute("UPDATE eu_files SET publication='2020-05-02'")
             db.commit()
         self.assertTrue(check_archive(self.root, [fixture]))
+
+    def test_court_material_keeps_its_language_date_medium_and_review_status(self):
+        base = "https://publications.europa.eu/resource/cellar/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee.0007.02/DOC_1"
+        court = dict(self.record, celex="62012CJ0123", url=base + "#page=2",
+                     decision_date="2014-06-02", retrieved_at="2026-12-27",
+                     title_el="ΔΕΕ C-123/12 · Απόφαση", title_en="CJEU C-123/12 · Judgment")
+        draft = b"<html>fixture</html>"
+        sealed = hashlib.sha256(draft).hexdigest()
+        text = dict(court, url=base[:-1] + "2", media_type="text/html", content_hash="sha256:" + sealed,
+                    title_el="ΔΕΕ C-123/12 · Προσωρινό κείμενο", title_en="CJEU C-123/12 · Provisional text")
+        self.assertTrue(matching_titles(court))
+        self.assertTrue(matching_titles(text))
+        self.assertFalse(matching_titles(dict(text, title_el=court["title_el"])))
+        self.assertFalse(matching_titles(dict(court, celex="62013CJ0123")))
+        with closing(sqlite3.connect(self.db)) as db:
+            db.executescript("""
+                CREATE TABLE eu_court_files(celex,language,decision_day,url,media,sha,review);
+                CREATE TABLE eu_court_html(sha,bytes,deflated);
+                ALTER TABLE timeline ADD COLUMN source_date;
+            """)
+            for url, mode, digest, mark in ((base, "pdf", self.file.stem, "unreviewed"),
+                                              (text["url"], "html", sealed, "provisional")):
+                db.execute("INSERT INTO eu_court_files VALUES(?,'ELL',?,?,?,?,?)",
+                           (court["celex"], court["decision_date"], url, mode, digest, mark))
+            db.execute("INSERT INTO eu_court_html VALUES(?,?,?)", (sealed, len(draft), zlib.compress(draft)))
+            db.execute("UPDATE timeline SET url=?,source_date=?", (base, court["decision_date"]))
+            db.commit()
+            self.assertEqual([], check_archive(self.root, [court, text]))
+            for v in (dict(court, decision_date="2014-06-03"), dict(court, retrieved_at="2011-01-01"),
+                      dict(text, url=text["url"] + "#page=2"), dict(text, media_type="application/pdf"),
+                      dict(court, url=base + "#page=1"), dict(court, decision_date=None)):
+                self.assertTrue(check_archive(self.root, [v]))
+            for change in (zlib.compress(draft)[:-1], zlib.compress(draft) + b"x",
+                           zlib.compress(draft * 100), zlib.compress(b"z" * len(draft)), b""):
+                db.execute("UPDATE eu_court_html SET deflated=?", (change,))
+                db.commit()
+                self.assertTrue(check_archive(self.root, [text]))
+            for column, value in (("language", "DEU"), ("review", "translation-conflict")):
+                db.execute("UPDATE eu_court_files SET language='ELL',review='unreviewed' WHERE media='pdf'")
+                db.execute(f"UPDATE eu_court_files SET {column}=? WHERE media='pdf'", (value,))
+                db.commit()
+                self.assertTrue(check_archive(self.root, [court]))
+
+    def test_commission_notice_is_not_an_act(self):
+        record = {"celex": "52024XC05687", "title_el": "Ανακοίνωση C/2024/5687 · Πτήσεις",
+                  "title_en": "Notice C/2024/5687 · Flights"}
+        self.assertTrue(matching_titles(record))
+        self.assertFalse(matching_titles(dict(record, title_en="Regulation 2024/5687")))
+        self.assertFalse(matching_titles(dict(record, celex="52024XC05688")))
 
     def test_consolidation_date_and_status_cannot_be_borrowed_from_a_journal(self):
         base = "https://publications.europa.eu/resource/cellar/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee.0001.01/DOC_2"

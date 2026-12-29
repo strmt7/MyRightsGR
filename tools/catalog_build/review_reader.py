@@ -103,8 +103,11 @@ def render(revision):
                         out.append(f'<p>{prefix} {escape(entry["text_el"])}</p>' + links(entry["source_ids"]))
                         if "link_id" in entry:
                             out.append("<small>Σύνδεσμος στο βήμα · " + link(entry["link_id"]) + "</small>")
-                for note in item.get("explanations", []):
-                    condition = escape(note["fact_key"] + " = " + note["answer"])
+                for note in item.get("explanations", []) + item.get("advice", []):
+                    description = "Διευκρίνιση" if "given" in note else "Λόγος αποκλεισμού"
+                    values = [f"{k} = {v}" for k, v in note.get("given", {}).items()]
+                    values.append(note["fact_key"] + " = " + note["answer"])
+                    condition = escape(description + " · " + ", ".join(values))
                     if note["requires"]:
                         condition += " · " + escape(", ".join(note["requires"]))
                     out.append(f'<aside><strong>{escape(note["headline_el"])}</strong><small>{condition}</small>'

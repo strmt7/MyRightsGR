@@ -7,6 +7,8 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class LibraryIndexTest {
+    // The C prefix is part of the citation. Test the reference people actually see.
+    private val fullReference = Regex("""(?:C[-/])?\d+/\d+""")
     private val catalog = CatalogVerifier.json.decodeFromString<CatalogPackage>(
         File("src/main/assets/catalog.json").readText()
     )
@@ -75,9 +77,32 @@ class LibraryIndexTest {
             assertNull(text, index.lookup(text))
         }
         for (source in catalog.sources) {
-            for (match in Regex("""\d+/\d+""").findAll(source.titleEl)) {
+            for (match in fullReference.findAll(source.titleEl)) {
                 assertTrue(source.id, source.id in checkNotNull(index.lookup(match.value)).ids)
             }
+        }
+    }
+
+    @Test fun courtCaseAndNoticeNumbersKeepTheirPrefixes() {
+        val chat = CitationIndex(catalog.sources)
+        for ((request, id) in listOf(
+            "C-452/13" to "src_air_arrival", "C‑452/13" to "src_air_arrival",
+            "C–108 / 26" to "src_air_traffic", "C/2024/5687" to "src_air_guidance",
+            "c-402/07" to "src_air_delay"
+        )) {
+            assertEquals(request, setOf(id), sources(request))
+            val found = requireNotNull(chat.lookup("Βρες την υπόθεση $request"))
+            assertEquals(request, listOf(id), found.ids)
+            assertTrue(request, found.laws.isEmpty() && found.missing.isEmpty())
+        }
+        assertNull(chat.lookup("452/13"))
+        assertTrue(sources("452/13").isEmpty())
+        assertFalse("src_air_guidance" in sources("2024/5687"))
+        val two = requireNotNull(chat.lookup("C-402/07 και C-9999/11"))
+        assertEquals(listOf("src_air_delay"), two.ids)
+        assertEquals(listOf("C-9999/11"), two.missing)
+        for (invalid in listOf("C-452/130", "C-452/13/2", "C/2024/56871", "62013CJ04520", "52024XC056870")) {
+            assertTrue(invalid, chat.lookup(invalid)?.ids.isNullOrEmpty())
         }
     }
 
@@ -115,7 +140,7 @@ class LibraryIndexTest {
         for ((guide, entry) in library.guides) {
             for (id in guide.sourceIds) {
                 val source = checkNotNull(catalog.sourceById(id))
-                for (citation in Regex("""\d+/\d+""").findAll(source.legalReference + " " + source.titleEl)) {
+                for (citation in fullReference.findAll(source.legalReference + " " + source.titleEl)) {
                     assertTrue(guide.id + " " + citation.value, entry.matches(LibraryQuery(citation.value)))
                 }
             }
