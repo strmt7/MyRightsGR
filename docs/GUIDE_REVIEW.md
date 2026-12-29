@@ -10,6 +10,10 @@ For each guide, compare its title, initial action, exceptions, evidence, next st
 
 ### Following a guide
 
+In chat, test a sequence with “Και μετά;”, “previous step”, “vima 3” and “όλα τα βήματα”. After asking for sources, check that the next step follows the one last shown. Edit a relative instruction and verify that it runs once from the previous position. Ask for a step outside the range, try a different procedure and check that alternatives remain separate. Open the references on an older reply and compare them with that step’s source IDs. Navigation must never complete a task or add an answer to a case.
+
+Type a short answer while a question is visible, inspect the proposed choice and change it before confirming. Try “ne”, a sentence that includes a negation, a date that cannot exist and a message about immediate danger. A location cannot be inferred. Free text and generated replies must never be treated as confirmation.
+
 Eight expanded guides contain 34 instructions. The tax and e-EFKA guides show the order of the steps. The neighbourhood and online crime guides show alternatives. Open the guide from the topic list, a matching result, a saved case for this catalogue or the assistant’s next-step control. Check that the service button sits under its instruction and that the full references are still available. A button opens only a fixed reading address. No answer or attachment goes with it.
 
 * For [tax appeals](https://www.aade.gr/endikofaneis-prosfyges), compare [A.1165/2022](https://www.aade.gr/egkyklioi-kai-apofaseis/1165-22-11-2022) with the current Code and check the document certification requirements and filing receipt.

@@ -1408,5 +1408,16 @@
   "Copy selection": "Копиране на избраното",
   "Text copied.": "Текстът е копиран.",
   "On EETT’s form, identify the line and choose a category. The summary can be up to 1500 characters long. Include the date you wrote to the provider, the reference number and exactly what is still wrong.": "Във формуляра на EETT посочете за коя линия се отнася жалбата и изберете категория. Ограничението за резюмето е 1500 знака. Въведете датата, на която сте писали на оператора, входящия номер и какво точно остава нерешено.",
-  "Describe what happened in up to 1000 characters. In the section on previous contact, give the date you complained, what you asked the committee to do and, if you received a reply, which part you disagree with.": "Опишете случилото се с до 1000 знака. В полето за предишната кореспонденция посочете кога сте подали жалбата, какво сте поискали от комисията и ако имате отговор, с коя част не сте съгласни."
+  "Describe what happened in up to 1000 characters. In the section on previous contact, give the date you complained, what you asked the committee to do and, if you received a reply, which part you disagree with.": "Опишете случилото се с до 1000 знака. В полето за предишната кореспонденция посочете кога сте подали жалбата, какво сте поискали от комисията и ако имате отговор, с коя част не сте съгласни.",
+  "Step {0} of {1}": "Стъпка {0} от {1}",
+  "You’re already at the first step.": "Вече сте на първата стъпка.",
+  "This is the last step in the guide.": "Това е последната стъпка в ръководството.",
+  "Choose a step from 1 to {0}.": "Изберете стъпка от 1 до {0}.",
+  "One step at a time": "Стъпка по стъпка",
+  "Previous step": "Предишна стъпка",
+  "Next step": "Следваща стъпка",
+  "All steps": "Всички стъпки",
+  "Confirm answer": "Потвърждаване на отговора",
+  "Choose a different answer": "Избор на друг отговор",
+  "Which of these answers did you mean?": "Кой от тези отговори имахте предвид?"
 }

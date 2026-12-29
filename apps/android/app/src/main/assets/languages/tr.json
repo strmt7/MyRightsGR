@@ -1408,5 +1408,16 @@
   "Copy selection": "Seçimi kopyala",
   "Text copied.": "Metin kopyalandı.",
   "On EETT’s form, identify the line and choose a category. The summary can be up to 1500 characters long. Include the date you wrote to the provider, the reference number and exactly what is still wrong.": "EETT formunda şikâyete konu olan hattı belirtin ve bir kategori seçin. Özet en fazla 1500 karakter olabilir. Sağlayıcınıza yazdığınız tarihi, başvuru numaranızı ve tam olarak neyin çözümsüz kaldığını yazın.",
-  "Describe what happened in up to 1000 characters. In the section on previous contact, give the date you complained, what you asked the committee to do and, if you received a reply, which part you disagree with.": "Olayı en fazla 1000 karakterle özetleyin. Önceki yazışmalar bölümünde ne zaman şikâyette bulunduğunuzu, komisyondan ne istediğinizi ve yanıt aldıysanız hangi noktalara itiraz ettiğinizi yazın."
+  "Describe what happened in up to 1000 characters. In the section on previous contact, give the date you complained, what you asked the committee to do and, if you received a reply, which part you disagree with.": "Olayı en fazla 1000 karakterle özetleyin. Önceki yazışmalar bölümünde ne zaman şikâyette bulunduğunuzu, komisyondan ne istediğinizi ve yanıt aldıysanız hangi noktalara itiraz ettiğinizi yazın.",
+  "Step {0} of {1}": "{1} adımın {0}. adımı",
+  "You’re already at the first step.": "Zaten ilk adımdasınız.",
+  "This is the last step in the guide.": "Bu, rehberdeki son adım.",
+  "Choose a step from 1 to {0}.": "1 ile {0} arasında bir adım seçin.",
+  "One step at a time": "Adım adım",
+  "Previous step": "Önceki adım",
+  "Next step": "Sonraki adım",
+  "All steps": "Tüm adımlar",
+  "Confirm answer": "Yanıtı onayla",
+  "Choose a different answer": "Başka bir yanıt seç",
+  "Which of these answers did you mean?": "Bu yanıtlardan hangisini kastettiniz?"
 }

@@ -1408,5 +1408,16 @@
   "Copy selection": "Копирај изабрано",
   "Text copied.": "Текст је копиран.",
   "On EETT’s form, identify the line and choose a category. The summary can be up to 1500 characters long. Include the date you wrote to the provider, the reference number and exactly what is still wrong.": "У обрасцу EETT-а наведите на коју се линију пријава односи и одаберите категорију. Сажетак може имати највише 1500 знакова. Упишите када сте писали оператеру, број приговора и шта је тачно остало нерешено.",
-  "Describe what happened in up to 1000 characters. In the section on previous contact, give the date you complained, what you asked the committee to do and, if you received a reply, which part you disagree with.": "Опишите догађај у највише 1000 знакова. У одељку о ранијим обраћањима наведите датум приговора, шта сте тражили од комисије и, ако сте добили одговор, са чим се не слажете."
+  "Describe what happened in up to 1000 characters. In the section on previous contact, give the date you complained, what you asked the committee to do and, if you received a reply, which part you disagree with.": "Опишите догађај у највише 1000 знакова. У одељку о ранијим обраћањима наведите датум приговора, шта сте тражили од комисије и, ако сте добили одговор, са чим се не слажете.",
+  "Step {0} of {1}": "Корак {0} од {1}",
+  "You’re already at the first step.": "Већ сте на првом кораку.",
+  "This is the last step in the guide.": "Ово је последњи корак у водичу.",
+  "Choose a step from 1 to {0}.": "Изаберите корак од 1 до {0}.",
+  "One step at a time": "Корак по корак",
+  "Previous step": "Претходни корак",
+  "Next step": "Следећи корак",
+  "All steps": "Сви кораци",
+  "Confirm answer": "Потврдите одговор",
+  "Choose a different answer": "Изаберите други одговор",
+  "Which of these answers did you mean?": "На који од ових одговора сте мислили?"
 }

@@ -184,13 +184,15 @@ internal data class Turn(
     val isDraft: Boolean = false,
     val standalone: Boolean = false,
     val orderCount: OrderCount? = null,
-    val draftOrder: OrderDraft? = null
+    val draftOrder: OrderDraft? = null,
+    val stepIndex: Int? = null
 )
 
 // Keep the pre-send navigation state only until another action changes the conversation.
 // Corrections replace a typed exchange. They never undo a confirmed guide answer.
 private data class Submitted(
-    val prompt: Turn, val proposals: List<Sector>, val topic: String, val intent: Request, val urgent: Boolean
+    val prompt: Turn, val proposals: List<Sector>, val topic: String, val intent: Request, val urgent: Boolean,
+    val position: StepPosition?, val suggested: SuggestedAnswer?
 )
 
 internal class ConversationState {
@@ -205,10 +207,28 @@ internal class ConversationState {
         }
     private var submitted by mutableStateOf<Submitted?>(null)
     val editable: Turn? get() = submitted?.prompt?.takeIf { !urgent && draft.isEmpty() }
-    fun submit(message: String, guideContext: Boolean = false) {
+    var suggested by mutableStateOf<SuggestedAnswer?>(null)
+        private set
+    fun submit(message: String, guideContext: Boolean = false, answer: SuggestedAnswer? = null) {
+        val prior = suggested
         draft = ""
         add(message, true, guideContext = guideContext)
-        submitted = Submitted(turns.last(), proposals, topicText, request, urgent)
+        submitted = Submitted(turns.last(), proposals, topicText, request, urgent, position, prior)
+        suggested = answer
+    }
+
+    fun showChoices() {
+        suggested = suggested?.copy(value = null)
+    }
+
+    fun confirmAnswer(prompt: String, label: String) {
+        // Replace the unconfirmed echo with the actual choice. Do not retain
+        // a rejected answer in a transcript as if it were a second fact.
+        if (suggested != null && turns.lastOrNull()?.mine == true)
+            turns.removeAt(turns.lastIndex)
+        position = null
+        add(prompt)
+        add(label, mine = true)
     }
 
     fun rewind(prompt: Turn): Boolean {
@@ -222,6 +242,8 @@ internal class ConversationState {
         topicText = saved.topic
         request = saved.intent
         urgent = saved.urgent
+        position = saved.position
+        suggested = saved.suggested
         return true
     }
 
@@ -234,6 +256,11 @@ internal class ConversationState {
     var intake by mutableStateOf(Intake())
     var topicText by mutableStateOf("")
     var request by mutableStateOf(Request.Topic)
+    var position by mutableStateOf<StepPosition?>(null)
+    fun navigate(sequence: GuideSequence, start: StepPosition?, move: StepMove) {
+        position = sequence.move(start, move)
+        request = Request.Next
+    }
     var urgent by mutableStateOf(false)
     var version by mutableStateOf<String?>(null)
     var visible by mutableStateOf(false)
@@ -243,21 +270,27 @@ internal class ConversationState {
     fun add(
         text: String, mine: Boolean = false, id: String? = null, generatedBy: ModelPack? = null,
         guideContext: Boolean = false, lookup: CitationResult? = null, isDraft: Boolean = false,
-        standalone: Boolean = false, orderCount: OrderCount? = null, draftOrder: OrderDraft? = null
+        standalone: Boolean = false, orderCount: OrderCount? = null, draftOrder: OrderDraft? = null,
+        stepIndex: Int? = null
     ) {
-        if (mine) submitted = null
+        if (mine) {
+            submitted = null
+            suggested = null
+        }
         if (turns.size >= 48) turns.removeAt(0)
         turns.add(Turn(text, mine, id, generatedBy, guideContext, lookup, isDraft && generatedBy != null && !mine,
-            standalone || orderCount != null, orderCount, draftOrder.takeIf { isDraft && generatedBy != null && !mine }))
+            standalone || orderCount != null, orderCount, draftOrder.takeIf { isDraft && generatedBy != null && !mine }, stepIndex))
     }
     fun clear() {
         invalidate()
         submitted = null
+        suggested = null
         turns.clear()
         draft = ""
         topicText = ""
         proposals = emptyList()
         intake = Intake()
+        position = null
         request = Request.Topic
         urgent = false
     }
@@ -275,6 +308,7 @@ internal fun ConversationPage(
     var job by remember { mutableStateOf<Job?>(null) }
     val processing = job != null
     var editing by remember { mutableStateOf<Turn?>(null) }
+    var resend by remember { mutableStateOf<String?>(null) }
     var deleting by remember { mutableStateOf(false) }
     var foreground by remember { mutableStateOf(true) }
     fun stop() {
@@ -349,11 +383,37 @@ internal fun ConversationPage(
         it.key in setOf("region", "event_date") && state.isRelevant(it.key) &&
             it.key in route?.missingCriticalFacts.orEmpty()
     }?.forTopic(sector.key) else null
+    val activeField = question ?: missingDetail
+    val proposed = chat.suggested?.takeIf { activeField != null && it.matches(activeField, facts) }
     val choice = matches.firstOrNull()?.procedure
     val ready = !chat.urgent && sector != null && chat.proposals.isEmpty()
 
     var guideExpanded by remember(chat.turns.lastOrNull()) { mutableStateOf(false) }
     val citations = remember(catalog) { CitationIndex(catalog.sources) }
+    val sequence = remember(ready, choice, catalog, facts) {
+        if (ready && choice != null) guideSequence(choice, catalog, facts) else null
+    }
+    val bookmark = sequence?.current(chat.position)
+    val page = if (chat.request == Request.Next && sequence != null)
+        bookmark ?: sequence.move(null, StepMove.Next) else null
+    val currentReply = if (!ready || choice == null) null else when {
+        page != null && sequence != null -> sequence.reply(page, greek)
+        else -> guideReply(choice, catalog, greek, chat.request)
+    }
+    val saveReply = fun() {
+        if (choice == null || currentReply.isNullOrBlank()) return
+        val index = page?.takeUnless { it.all }?.index
+        if (chat.turns.lastOrNull() != Turn(currentReply, procedureId = choice.id, stepIndex = index)) {
+            chat.add(currentReply, id = choice.id, stepIndex = index)
+        }
+    }
+    val selectStep = fun(move: StepMove, label: String) {
+        if (sequence == null || job != null || !foreground) return
+        focus.clearFocus()
+        saveReply()
+        chat.add(label, mine = true)
+        chat.navigate(sequence, page ?: bookmark, move)
+    }
     // A reference to a local function can compare equal after recomposition and
     // leave the editor holding an old mode, selection or guide. Capture those
     // inputs directly so button, IME and edit use the same current submission.
@@ -366,21 +426,42 @@ internal fun ConversationPage(
         val intent = requestFor(message)
         val lookup = if (intent == Request.Urgent) null else citations.lookup(message)
         val action = intent != Request.Urgent && asksToAct(message)
+        val move = if (ready && choice != null && !action && lookup == null &&
+            (intent == Request.Next || intent == Request.Topic)) stepCommand(message) else null
+        val guideVisible = chat.turns.lastOrNull()?.let {
+            it.lookup != null || (!guideExpanded && (it.standalone ||
+                (it.generatedBy != null && (question != null || choice != null && chat.request == Request.Topic))))
+        } != true
+        if (ready && guideVisible && intent != Request.Urgent && lookup == null && !action) {
+            val answer = activeField?.suggestAnswer(message, facts)
+            if (answer != null) {
+                chat.submit(message, answer = answer)
+                return
+            }
+        }
+        if (move != null) {
+            if (guideVisible) saveReply()
+            chat.submit(message)
+            if (sequence != null) chat.navigate(sequence, page ?: bookmark, move)
+            else chat.request = Request.Next
+            return
+        }
         val viaGuide = !action && withModel && intent != Request.Urgent && lookup == null && needsGuide(message, intent)
         val replyLocale = if (intent == Request.Urgent) language else replyLanguage(chat.turns + Turn(message, mine = true), language)
         val count = if (!action && lookup == null && intent == Request.Topic && !needsGuide(message, intent))
             OrderCounts.respond(chat.turns, message, replyLocale) else null
-        if (!action && count == null && !withModel && ready && choice != null && intent != Request.Urgent &&
-            chat.turns.lastOrNull()?.let { it.lookup != null || it.standalone } != true) {
-            guideReply(choice, catalog, greek, chat.request).takeIf { it.isNotBlank() }?.let {
-                if (chat.turns.lastOrNull() != Turn(it, procedureId = choice.id)) chat.add(it, id = choice.id)
-            }
+        if (!action && count == null && guideVisible && intent != Request.Urgent && (!withModel || page != null)) {
+            saveReply()
         }
         val orderReport = !withModel && !action && lookup == null && intent == Request.Topic &&
             count == null && OrderCounts.isReport(message, replyLocale)
         chat.submit(message, guideContext = viaGuide || orderReport)
         chat.urgent = intent == Request.Urgent
-        if (chat.urgent) return
+        if (chat.urgent) {
+            chat.position = null
+            return
+        }
+        if (page != null) chat.position = page.copy(boundary = null)
         if (action) {
             chat.add(actionLimit(replyLocale), lookup = lookup, standalone = true)
             return
@@ -394,6 +475,7 @@ internal fun ConversationPage(
             return
         }
         val found = suggestions(message, retriever, catalog, engine, labels, language)
+        if (found.isNotEmpty() && found.first() != sector) chat.position = null
         if (runtime != null && selected != null && useModel) {
             val sameTopic = sector != null && (found.isEmpty() || found.first() == sector)
             if (found.isNotEmpty()) {
@@ -470,8 +552,19 @@ internal fun ConversationPage(
         editing?.let { original ->
             EditPrompt(original.text, greek, { editing = null }) { updated ->
                 editing = null
-                if (foreground && job == null && chat.rewind(original)) ask(updated)
+                if (foreground && job == null && chat.rewind(original)) {
+                    // The current ask callback still belongs to the old page.
+                    // Restore first, then submit with the recomposed route and
+                    // position. An interrupted edit stays in the composer.
+                    chat.draft = updated
+                    resend = updated
+                }
             }
+        }
+        LaunchedEffect(resend) {
+            val replacement = resend ?: return@LaunchedEffect
+            resend = null
+            if (foreground && job == null && chat.draft == replacement) ask(replacement)
         }
         LaunchedEffect(chat.turns.size, chat.turns.lastOrNull(), chat.proposals, processing, question, choice?.id, chat.request) {
             if (chat.turns.isNotEmpty()) {
@@ -510,6 +603,7 @@ internal fun ConversationPage(
                                     SuggestionChip({
                                         val name = labels.getValue(topic)
                                         chat.add(name, true)
+                                        if (state.sector != topic) chat.position = null
                                         if (state.sector != topic) chat.intake = Intake().apply {
                                             choose(topic, relevantQuestions(topic.key, catalog, engine).isEmpty())
                                         }
@@ -529,16 +623,35 @@ internal fun ConversationPage(
                             val yes = stringResource(R.string.yes_answer)
                             val no = stringResource(R.string.no_answer)
                             val unknown = stringResource(R.string.unknown_answer)
-                            AnswerChoices(question, null, greek) { id ->
+                            fun label(id: String): String {
                                 val answer = question.options.firstOrNull { it.id == id }
-                                chat.add(prompt)
-                                chat.add(when {
+                                return when {
                                     answer != null -> if (greek) answer.el else tr(answer.en)
                                     id == "true" -> yes
                                     id == "false" -> no
                                     else -> unknown
-                                }, true)
+                                }
+                            }
+                            fun confirm(id: String) {
+                                chat.confirmAnswer(prompt, label(id))
                                 state.answer(question.key, id)
+                            }
+                            if (proposed?.value != null) {
+                                Text(label(proposed.value), Modifier.testTag("chat-suggested-answer")
+                                    .semantics { liveRegion = LiveRegionMode.Polite }, style = fonts.titleSmall, color = colors.primary)
+                                Primary(if (greek) "Επιβεβαίωση απάντησης" else tr("Confirm answer")) { confirm(proposed.value) }
+                                TextButton({ chat.showChoices() }) {
+                                    Text(if (greek) "Άλλη απάντηση" else tr("Choose a different answer"))
+                                }
+                            } else {
+                                if (proposed != null) Text(if (greek) "Ποια από τις παρακάτω απαντήσεις εννοείτε;"
+                                    else tr("Which of these answers did you mean?"))
+                                AnswerChoices(question, null, greek) { confirm(it) }
+                            }
+                        }
+                        ready && missingDetail != null && proposed?.value != null -> {
+                            ConfirmDetail(state, missingDetail, greek, proposed.value) { text ->
+                                chat.confirmAnswer(if (greek) missingDetail.el else tr(missingDetail.en), text)
                             }
                         }
                         useModel && ready && choice != null && chat.request == Request.Topic && !guideExpanded && chat.turns.lastOrNull()?.generatedBy != null -> {
@@ -549,9 +662,10 @@ internal fun ConversationPage(
                         ready && choice != null -> {
                             Text(if (greek) choice.titleEl else tr(choice.titleEn), Modifier.testTag("chat-current-" + choice.id),
                                 style = fonts.titleMedium)
-                            val reply = guideReply(choice, catalog, greek, chat.request)
+                            val reply = currentReply.orEmpty()
                             val walk = if (chat.request == Request.Next) currentWalkthrough(choice, catalog) else null
-                            if (walk != null) GuideSteps(walk, catalog, greek)
+                            if (page != null && sequence != null) GuidedStep(sequence, page, catalog, greek, selectStep)
+                            else if (walk != null) GuideSteps(walk, catalog, greek)
                             else if (reply.isNotBlank()) Text(reply)
                             if (!gr.myrights.rules.ReviewPolicy.procedure(catalog, choice)) {
                                 Text(stringResource(R.string.unreviewed), style = fonts.bodySmall, color = colors.tertiary)
@@ -567,11 +681,15 @@ internal fun ConversationPage(
                                     Request.Evidence to (if (greek) "Δικαιολογητικά" else tr("What do I need?")),
                                     Request.Source to (if (greek) "Πηγές" else tr("Sources")),
                                     Request.Deadline to (if (greek) "Προθεσμία" else tr("Deadline"))).forEach { (intent, label) ->
-                                    SuggestionChip({
-                                        if (reply.isNotBlank()) chat.add(reply, id = choice.id)
-                                        chat.add(label, true)
-                                        chat.request = intent
-                                    }, { Text(label) })
+                                    if (chat.request != intent) SuggestionChip({
+                                        if (intent == Request.Next && sequence != null) selectStep(StepMove.Next, label)
+                                        else {
+                                            saveReply()
+                                            chat.add(label, true)
+                                            if (page != null) chat.position = page.copy(boundary = null)
+                                            chat.request = intent
+                                        }
+                                    }, { Text(label) }, modifier = Modifier.testTag("chat-ask-" + intent.name))
                                 }
                             }
                             if (matches.size > 1 && route != null) {
@@ -582,7 +700,8 @@ internal fun ConversationPage(
                                     val label = if (greek) alternative.titleEl else tr(alternative.titleEn)
                                     OutlinedButton(onClick = {
                                         if (state.prefer(alternative.id, route)) {
-                                            if (reply.isNotBlank()) chat.add(reply, id = choice.id)
+                                            saveReply()
+                                            chat.position = null
                                             chat.add(label, mine = true, guideContext = true)
                                         }
                                     }, modifier = Modifier.fillMaxWidth().testTag("chat-route-" + alternative.id)) {
@@ -595,7 +714,9 @@ internal fun ConversationPage(
                                     else tr("One more detail could help us check for other options."), style = fonts.bodyMedium)
                                 key(missingDetail.key) { ConfirmDetail(state, missingDetail, greek) }
                             }
-                            References(choice, catalog, greek, walk)
+                            if (page != null && sequence != null && !page.all) {
+                                References(choice, catalog, greek, visibleLinks = sequence.walk.items[page.index].sourceIds)
+                            } else References(choice, catalog, greek, walk)
                         }
                         ready -> {
                             // Free text stays out of confirmed facts. Offer the same explicit

@@ -12,6 +12,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.ImeAction
@@ -83,7 +84,23 @@ internal fun MessageBubble(
                         }
                     }
                 }
-                turn.procedureId?.let { id -> catalog.procedureById(id)?.let { References(it, catalog, greek) } }
+                turn.procedureId?.let { id -> catalog.procedureById(id)?.let { guide ->
+                    val step = turn.stepIndex?.let { currentWalkthrough(guide, catalog)?.items?.getOrNull(it) }
+                    // Preserve each citation, without repeating a whole source
+                    // directory between consecutive messages.
+                    var expanded by remember(turn) { mutableStateOf(false) }
+                    val label = if (expanded) {
+                        if (greek) "Απόκρυψη πηγών" else tr("Hide sources")
+                    } else if (greek) "Δείτε τις πηγές" else tr("View sources")
+                    TextButton({ expanded = !expanded }, Modifier.testTag("chat-sources-" + (turn.stepIndex ?: -1))) {
+                        Text(label)
+                        Icon(if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
+                    }
+                    if (expanded) {
+                        if (step != null) StepLinks(step.sourceIds, catalog, greek)
+                        else References(guide, catalog, greek)
+                    }
+                } }
             }
         }
     }

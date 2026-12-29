@@ -30,6 +30,8 @@ The 15 automatic findings break down into one prerelease version, one missing up
 
 ### Engineering progress since the initial audit
 
+On 29 December, the assistant gained a step-by-step view of sourced instructions. It supports follow-up questions about the next or previous step, a numbered step and a return to the whole guide. A change of procedure or confirmed facts invalidates the bookmark. A typed answer to a visible guide question needs confirmation. An impossible date stays editable. Qualify these flows both with and without the language model. This work does not enable generation in the production bundle.
+
 The review workflow now binds decisions to the reviewed catalog and localized legal wording. Settings migration and a full data reset were exercised at both ends of the supported Android range. The release checker inspects the native libraries and Android bundle configuration for 16 KiB compatibility. An earlier preview opened on Android 17 with 16 KiB pages. The new library journey also passed on a narrow phone with 200% text, in landscape and at tablet width on the emulator. These checks cover separate artifacts. Repeat the necessary journeys on a signed candidate and physical phones.
 
 The [assistant trials](MOBILE_MODEL_REVIEW.md) exposed false statements about contacting a recipient. Test the direct explanation for send requests, visible unsent status, first-person contact and corrections, including declined or missed actions, in the next independent language review. The generative Play build and its in-app report channel are still open decisions.

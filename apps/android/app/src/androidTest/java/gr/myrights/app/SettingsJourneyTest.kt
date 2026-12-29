@@ -10,6 +10,8 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.onAllNodesWithText
@@ -1244,6 +1246,140 @@ class SettingsJourneyTest {
             val guide = requireNotNull(ViewModelProvider(it)[Session::class.java].intake.chatGuide)
             assertEquals(warranty, guide.ordered(engine.route(guide.facts())).first().procedure.id)
             assertTrue(guide.query.isEmpty())
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
+    @Test fun chatNavigatesOneCitedStepWithoutChangingTheReportedFacts() = fixture { scenario ->
+        openAssistant(scenario)
+        gr.myrights.app.ui.LocalModels.installed(app)?.let { pack ->
+            compose.onNodeWithText("AI · " + pack.label.substringBefore(" ·")).performClick()
+            compose.waitForIdle()
+        }
+        fun send(message: String) {
+            compose.onNodeWithText("Μήνυμα").performTextInput(message)
+            compose.onNodeWithContentDescription("Αποστολή").performClick()
+            compose.waitForIdle()
+        }
+        fun tap(tag: String) {
+            compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().performClick()
+            compose.waitForIdle()
+        }
+        fun step(number: Int) {
+            compose.onNodeWithTag("chat-step-$number").performScrollTo().assertIsDisplayed()
+            scenario.onActivity {
+                val chat = ViewModelProvider(it)[Session::class.java].intake.chat
+                assertEquals(number - 1, chat.position?.index)
+                assertFalse(chat.turns.last().guideContext)
+            }
+        }
+        send("Δεν μου παρέδωσαν το δέμα")
+        tap("chat-topic-courier")
+        tapSetting("Όχι")
+        compose.onNodeWithTag("detail-event_date").performScrollTo().performTextReplacement("21/3/2026")
+        tapSetting("Συνέχεια")
+        var facts = emptyMap<String, String>()
+        scenario.onActivity { facts = ViewModelProvider(it)[Session::class.java].intake.chat.intake.facts() }
+        tap("chat-ask-Next")
+        step(1)
+        send("Και μετά;")
+        step(2)
+        val transcript = compose.onNodeWithTag("chat-transcript")
+        transcript.performScrollToNode(hasTestTag("chat-sources-0"))
+        tap("chat-sources-0")
+        compose.onNodeWithTag("chat-sources-0").assertTextEquals("Απόκρυψη πηγών")
+        tap("chat-sources-0")
+        transcript.performScrollToNode(hasContentDescription("Διόρθωση μηνύματος"))
+        fun edit(previous: String, replacement: String) {
+            compose.onNodeWithContentDescription("Διόρθωση μηνύματος").performScrollTo().performClick()
+            compose.onNode(androidx.compose.ui.test.hasSetTextAction() and
+                androidx.compose.ui.test.hasText(previous)).performTextReplacement(replacement)
+            compose.onNodeWithText("Αποστολή ξανά").assertIsDisplayed().performClick()
+            compose.waitForIdle()
+        }
+        edit("Και μετά;", "Επόμενο βήμα")
+        step(2)
+        edit("Επόμενο βήμα", "Βήμα 3")
+        step(3)
+        tap("chat-step-back")
+        step(2)
+        tap("chat-ask-Source")
+        send("kai meta?")
+        step(3)
+        send("Step 99")
+        step(3)
+        compose.onNodeWithText("Επιλέξτε βήμα από το 1 έως το 4.").performScrollTo().assertIsDisplayed()
+        tap("chat-step-next")
+        step(4)
+        compose.onNodeWithTag("chat-step-next").assertDoesNotExist()
+        send("And then?")
+        step(4)
+        compose.onNodeWithText("Αυτό είναι το τελευταίο βήμα του οδηγού.").performScrollTo().assertIsDisplayed()
+        tap("chat-step-all")
+        tap("chat-steps-single")
+        step(4)
+        send("πρώτο βήμα")
+        step(1)
+        send("κινδυνεύω τώρα")
+        scenario.onActivity {
+            val chat = ViewModelProvider(it)[Session::class.java].intake.chat
+            assertEquals(facts, chat.intake.facts())
+            assertTrue(chat.urgent)
+            assertNull(chat.position)
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
+    @Test fun chatConfirmsTypedAnswersAndDatesBeforeTheyAffectTheCase() = fixture { scenario ->
+        openAssistant(scenario)
+        gr.myrights.app.ui.LocalModels.installed(app)?.let { pack ->
+            compose.onNodeWithText("AI · " + pack.label.substringBefore(" ·")).performClick()
+            compose.waitForIdle()
+        }
+        fun send(message: String) {
+            compose.onNodeWithText("Μήνυμα").performTextInput(message)
+            compose.onNodeWithContentDescription("Αποστολή").performClick()
+            compose.waitForIdle()
+        }
+        fun checkFacts(expected: Map<String, String>) {
+            scenario.onActivity {
+                val chat = ViewModelProvider(it)[Session::class.java].intake.chat
+                assertEquals(expected, chat.intake.facts())
+                assertTrue(chat.proposals.isEmpty())
+            }
+        }
+        send("Δεν μου παρέδωσαν το δέμα")
+        compose.onNodeWithTag("chat-topic-courier").performScrollTo().performClick()
+        val initial = mapOf("sector" to "courier")
+        send("ne")
+        checkFacts(initial)
+        compose.onNodeWithTag("chat-suggested-answer").assertDoesNotExist()
+        send("nai")
+        checkFacts(initial)
+        compose.onNodeWithTag("chat-suggested-answer").performScrollTo().assertTextEquals("Ναι")
+        tapSetting("Άλλη απάντηση")
+        checkFacts(initial)
+        send("oxi")
+        compose.onNodeWithTag("chat-suggested-answer").performScrollTo().assertTextEquals("Όχι")
+        tapSetting("Επιβεβαίωση απάντησης")
+        val reported = initial + ("prior_company_contact" to "false")
+        checkFacts(reported)
+        send("31/2/2026")
+        checkFacts(reported)
+        compose.onNodeWithTag("detail-event_date").performScrollTo().assertTextContains("31/2/2026")
+        compose.onNodeWithText("Συνέχεια").performScrollTo().assertIsNotEnabled()
+        send("21/3/2026")
+        compose.onNodeWithTag("detail-event_date").performScrollTo().assertTextContains("21/3/2026")
+        checkFacts(reported)
+        compose.onNodeWithTag("detail-event_date").performTextReplacement("20/3/2026")
+        tapSetting("Συνέχεια")
+        checkFacts(reported + ("event_date" to "2026-03-20"))
+        compose.onNodeWithTag("chat-current-proc_courier_company_step1").performScrollTo().assertIsDisplayed()
+        scenario.onActivity {
+            val chat = ViewModelProvider(it)[Session::class.java].intake.chat
+            assertNull(chat.suggested)
+            assertNull(chat.editable)
+            assertEquals("20/3/2026", chat.turns.last().text)
         }
         assertTrue(app.vaultStore.loadCases().isEmpty())
     }

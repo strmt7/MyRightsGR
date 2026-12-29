@@ -1408,5 +1408,16 @@
   "Copy selection": "Kopjo pjesën e përzgjedhur",
   "Text copied.": "Teksti u kopjua.",
   "On EETT’s form, identify the line and choose a category. The summary can be up to 1500 characters long. Include the date you wrote to the provider, the reference number and exactly what is still wrong.": "Në formularin e EETT-së tregoni për cilën linjë bëhet fjalë dhe zgjidhni kategorinë. Përmbledhja mund të ketë deri në 1500 shenja. Shënoni kur i shkruat operatorit, numrin e referencës dhe çfarë ka mbetur pa zgjidhur.",
-  "Describe what happened in up to 1000 characters. In the section on previous contact, give the date you complained, what you asked the committee to do and, if you received a reply, which part you disagree with.": "Përshkruani çfarë ndodhi me jo më shumë se 1000 shenja. Te rubrika e komunikimeve të mëparshme, shënoni datën e ankesës, çfarë i kërkuat komisionit dhe, nëse morët përgjigje, me cilën pjesë nuk jeni dakord."
+  "Describe what happened in up to 1000 characters. In the section on previous contact, give the date you complained, what you asked the committee to do and, if you received a reply, which part you disagree with.": "Përshkruani çfarë ndodhi me jo më shumë se 1000 shenja. Te rubrika e komunikimeve të mëparshme, shënoni datën e ankesës, çfarë i kërkuat komisionit dhe, nëse morët përgjigje, me cilën pjesë nuk jeni dakord.",
+  "Step {0} of {1}": "Hapi {0} nga {1}",
+  "You’re already at the first step.": "Jeni në hapin e parë.",
+  "This is the last step in the guide.": "Ky është hapi i fundit i udhëzuesit.",
+  "Choose a step from 1 to {0}.": "Zgjidhni një hap nga 1 deri në {0}.",
+  "One step at a time": "Hap pas hapi",
+  "Previous step": "Hapi i mëparshëm",
+  "Next step": "Hapi tjetër",
+  "All steps": "Të gjithë hapat",
+  "Confirm answer": "Konfirmo përgjigjen",
+  "Choose a different answer": "Zgjidh një përgjigje tjetër",
+  "Which of these answers did you mean?": "Cilën nga këto përgjigje kishit parasysh?"
 }

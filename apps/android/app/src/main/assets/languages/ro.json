@@ -1408,5 +1408,16 @@
   "Copy selection": "Copiază selecția",
   "Text copied.": "Text copiat.",
   "On EETT’s form, identify the line and choose a category. The summary can be up to 1500 characters long. Include the date you wrote to the provider, the reference number and exactly what is still wrong.": "În formularul EETT, indicați linia vizată și alegeți categoria. Rezumatul poate avea cel mult 1500 de caractere. Treceți data la care ați scris furnizorului, numărul de înregistrare și ce anume a rămas nerezolvat.",
-  "Describe what happened in up to 1000 characters. In the section on previous contact, give the date you complained, what you asked the committee to do and, if you received a reply, which part you disagree with.": "Descrieți ce s-a întâmplat în cel mult 1000 de caractere. La contactele anterioare, treceți data reclamației, ce ați cerut comisiei și, dacă ați primit răspuns, cu ce anume nu sunteți de acord."
+  "Describe what happened in up to 1000 characters. In the section on previous contact, give the date you complained, what you asked the committee to do and, if you received a reply, which part you disagree with.": "Descrieți ce s-a întâmplat în cel mult 1000 de caractere. La contactele anterioare, treceți data reclamației, ce ați cerut comisiei și, dacă ați primit răspuns, cu ce anume nu sunteți de acord.",
+  "Step {0} of {1}": "Pasul {0} din {1}",
+  "You’re already at the first step.": "Sunteți deja la primul pas.",
+  "This is the last step in the guide.": "Acesta este ultimul pas din ghid.",
+  "Choose a step from 1 to {0}.": "Alegeți un pas de la 1 la {0}.",
+  "One step at a time": "Pas cu pas",
+  "Previous step": "Pasul anterior",
+  "Next step": "Pasul următor",
+  "All steps": "Toți pașii",
+  "Confirm answer": "Confirmați răspunsul",
+  "Choose a different answer": "Alegeți alt răspuns",
+  "Which of these answers did you mean?": "La care dintre aceste răspunsuri v-ați referit?"
 }

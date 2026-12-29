@@ -34,8 +34,10 @@ internal fun readingAdvice(p: ProcedureRecord, catalog: CatalogPackage, greek: B
     return if (greek) rule.noteEl else tr(rule.noteEn)
 }
 
-internal fun currentWalkthrough(p: ProcedureRecord, catalog: CatalogPackage): Walkthrough? =
-    p.walkthrough?.takeIf { it.isBoundTo(p.sourceIds, p.readingSourceId) && ReviewPolicy.currentGuidance(catalog, p) }
+internal fun currentWalkthrough(
+    p: ProcedureRecord, catalog: CatalogPackage, now: java.time.Instant = java.time.Instant.now()
+): Walkthrough? =
+    p.walkthrough?.takeIf { it.isBoundTo(p.sourceIds, p.readingSourceId) && ReviewPolicy.currentGuidance(catalog, p, now) }
 
 internal fun Walkthrough.title(greek: Boolean): String = when {
     alternatives -> if (greek) "Ποια περίπτωση σας αφορά;" else tr("Which situation applies to you?")
@@ -97,7 +99,10 @@ internal fun GuideAdvice(p: ProcedureRecord, catalog: CatalogPackage, greek: Boo
 }
 
 @Composable
-internal fun References(procedure: ProcedureRecord, catalog: CatalogPackage, greek: Boolean, shown: Walkthrough? = null) {
+internal fun References(
+    procedure: ProcedureRecord, catalog: CatalogPackage, greek: Boolean, shown: Walkthrough? = null,
+    visibleLinks: List<String> = shown?.items.orEmpty().mapNotNull { it.linkId }
+) {
     Text(if (greek) "Πηγές" else tr("Sources"), style = fonts.titleSmall)
     var showIds by remember(procedure.id) { mutableStateOf(false) }
     for (id in procedure.sourceIds) catalog.sourceById(id)?.let { source ->
@@ -107,7 +112,7 @@ internal fun References(procedure: ProcedureRecord, catalog: CatalogPackage, gre
         Text(description, style = fonts.bodySmall, color = colors.onSurfaceVariant)
         Text((if (greek) "Τελευταία πρόσβαση στις " else tr("Accessed on ")) + displayDate(source.retrievedAt, greek),
             style = fonts.labelSmall, color = colors.onSurfaceVariant)
-        if (shown?.items.orEmpty().none { it.linkId == id }) ReferenceLink(id, catalog, greek)
+        if (id !in visibleLinks) ReferenceLink(id, catalog, greek)
     }
     TextButton(onClick = { showIds = !showIds }) {
         Text(if (showIds) (if (greek) "Απόκρυψη κωδικών" else tr("Hide reference IDs"))

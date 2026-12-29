@@ -213,15 +213,20 @@ private fun DetailEntry(field: Question, editor: TextFieldState, greek: Boolean)
 }
 
 @Composable
-internal fun ConfirmDetail(state: Intake, field: Question, greek: Boolean) {
+internal fun ConfirmDetail(
+    state: Intake, field: Question, greek: Boolean, suggestion: String? = null, confirmed: (String) -> Unit = {}
+) {
     // Keep the result stable until the user finishes typing and confirms.
-    val editor = remember(state, state.sector, field.key, state.answers[field.key]) {
-        TextFieldState(state.answers[field.key].orEmpty())
+    val editor = remember(state, state.sector, field.key, state.answers[field.key], suggestion) {
+        TextFieldState(suggestion ?: state.answers[field.key].orEmpty())
     }
     DetailEntry(field, editor, greek)
     val entry = editor.text.toString()
     val valid = if (field.key == "event_date") canonicalDate(entry) != null else entry.isNotBlank()
-    Primary(stringResource(R.string.next_step), valid) { state.answer(field.key, entry.trim()) }
+    Primary(stringResource(R.string.next_step), valid) {
+        confirmed(entry.trim())
+        state.answer(field.key, entry.trim())
+    }
 }
 
 @Composable
