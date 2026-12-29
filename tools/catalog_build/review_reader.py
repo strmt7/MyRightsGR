@@ -103,6 +103,13 @@ def render(revision):
                         out.append(f'<p>{prefix} {escape(entry["text_el"])}</p>' + links(entry["source_ids"]))
                         if "link_id" in entry:
                             out.append("<small>Σύνδεσμος στο βήμα · " + link(entry["link_id"]) + "</small>")
+                for note in item.get("explanations", []):
+                    condition = escape(note["fact_key"] + " = " + note["answer"])
+                    if note["requires"]:
+                        condition += " · " + escape(", ".join(note["requires"]))
+                    out.append(f'<aside><strong>{escape(note["headline_el"])}</strong><small>{condition}</small>'
+                               f'<p>{escape(note["reason_el"])}</p><p>{escape(note["next_el"])}</p>'
+                               f'{links(note["source_ids"])}</aside>')
                 deadline = item.get("deadline_rule")
                 if deadline:
                     status = "Δηλωμένη ως ελεγμένη" if deadline["is_verified"] else "Χωρίς επιβεβαίωση"

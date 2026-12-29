@@ -126,14 +126,63 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_merchant_step1",
-    "source_ids": ["src_law_2251_1994", "src_synigoros_katanaloti", "src_ecc_scope", "src_first_contact_eu", "src_ombudsman_competence", "src_ecc_el"],
-    "version": "1.2.0",
+    "source_ids": ["src_law_2251_1994", "src_synigoros_katanaloti", "src_ecc_scope", "src_first_contact_eu", "src_ombudsman_competence", "src_ecc_el", "src_eu_shop_returns", "src_synigoros_politi"],
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Αν δεν βρεθεί λύση, ελέγξτε σε ποια χώρα έχει έδρα η επιχείρηση. Για την Ελλάδα δείτε τον Συνήγορο του Καταναλωτή. Για διασυνοριακή αγορά δείτε αν μπορεί να βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή.",
     "next_step_en": "If you reach an impasse, check where the business is based. For Greece, see the Consumer Ombudsman. For a cross-border purchase, check whether the European Consumer Centre can help.",
     "reading_source_id": "src_first_contact_eu",
+    "explanations": [
+      {
+        "fact_key": "counterparty_type",
+        "answer": "individual",
+        "requires": [],
+        "reason_el": "Οι κανόνες του οδηγού ισχύουν όταν ο πωλητής ενεργεί ως επαγγελματίας.",
+        "reason_en": "This guide covers purchases from a seller acting in a business capacity.",
+        "next_el": "Κρατήστε την αγγελία και τα μηνύματα που δείχνουν τι συμφωνήσατε. Αν η αγορά έγινε μέσω πλατφόρμας, δείτε πώς χαρακτηρίζει τον πωλητή και τι προστασία προσφέρει στον αγοραστή.",
+        "next_en": "Save the listing and the messages showing what you agreed. If you used a marketplace, check how it lists the seller and what buyer protection it offers.",
+        "source_ids": [
+          "src_eu_shop_returns",
+          "src_ecc_el"
+        ],
+        "headline_el": "Αγορά από ιδιώτη",
+        "headline_en": "You bought from a private seller"
+      },
+      {
+        "fact_key": "counterparty_type",
+        "answer": "public_authority",
+        "requires": [],
+        "reason_el": "Ο οδηγός αγορών αφορά διαφορές με επιχειρήσεις.",
+        "reason_en": "The shopping guide covers disputes with businesses.",
+        "next_el": "Αν αμφισβητείτε απόφαση ή παράλειψη υπηρεσίας, ανοίξτε την κατηγορία «Δημόσιες υπηρεσίες». Για αγορά, ελέγξτε ποιος αναγράφεται ως πωλητής στην απόδειξη.",
+        "next_en": "For a decision or failure to act by an authority, open the public services topic. For a purchase, check who the receipt names as the seller.",
+        "source_ids": [
+          "src_synigoros_katanaloti",
+          "src_synigoros_politi"
+        ],
+        "headline_el": "Η διαφορά αφορά δημόσια υπηρεσία",
+        "headline_en": "Your dispute is with a public authority"
+      },
+      {
+        "fact_key": "personal_purchase",
+        "answer": "false",
+        "requires": [
+          "counterparty_type"
+        ],
+        "reason_el": "Οι διαδικασίες προστασίας καταναλωτή που θα βρείτε εδώ αφορούν αγορές για προσωπικές ανάγκες.",
+        "reason_en": "These consumer protections apply to purchases you make for personal use.",
+        "next_el": "Ελέγξτε τι προβλέπει η σύμβασή σας για επιστροφές ή ελαττώματα. Γράψτε στον προμηθευτή τι ζητάτε και αναφέρετε τον αριθμό του τιμολογίου.",
+        "next_en": "Check the contract terms on returns or defects. Write to the supplier with the invoice number and the remedy you want.",
+        "source_ids": [
+          "src_synigoros_katanaloti",
+          "src_ecc_el"
+        ],
+        "headline_el": "Η αγορά έγινε για επαγγελματική χρήση",
+        "headline_en": "You made a business purchase"
+      }
+    ],
     "walkthrough": {
       "alternatives": false,
       "items": [
@@ -232,14 +281,34 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_withdrawal_14d",
-    "source_ids": ["src_law_2251_1994", "src_eu_2011_83", "src_law_5317_2026", "src_law_4933_2022", "src_withdrawal_exceptions", "src_goods_return", "src_synigoros_katanaloti", "src_ombudsman_competence", "src_ecc_scope", "src_ecc_el", "src_rights_2011", "src_rights_changes", "src_rights_online"],
-    "version": "1.2.1",
+    "source_ids": ["src_law_2251_1994", "src_eu_2011_83", "src_law_5317_2026", "src_law_4933_2022", "src_withdrawal_exceptions", "src_goods_return", "src_synigoros_katanaloti", "src_ombudsman_competence", "src_ecc_scope", "src_ecc_el", "src_rights_2011", "src_rights_changes", "src_rights_online", "src_eu_shop_returns"],
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Δηλώστε ξεκάθαρα στον πωλητή ότι υπαναχωρείτε. Αν επιστρέψετε δέμα, κρατήστε και την απόδειξη αποστολής με τον αριθμό παρακολούθησης.",
     "next_step_en": "Tell the seller clearly that you’re withdrawing. If you send a parcel back, keep the shipping receipt and tracking number too.",
     "reading_source_id": "src_law_4933_2022",
+    "explanations": [
+      {
+        "fact_key": "contract_channel",
+        "answer": "store",
+        "requires": [
+          "counterparty_type",
+          "personal_purchase"
+        ],
+        "reason_el": "Για αγορά που κάνατε μέσα στο κατάστημα, το ευρωπαϊκό δικαίωμα υπαναχώρησης των 14 ημερών δεν ισχύει απλώς επειδή αλλάξατε γνώμη.",
+        "reason_en": "You bought in a shop. The EU’s 14-day right to change your mind doesn’t apply to an in-store purchase.",
+        "next_el": "Δείτε τι αλλαγές ή επιστροφές δέχεται το κατάστημα. Αν το προϊόν έχει ελάττωμα ή διαφέρει από την περιγραφή, δηλώστε το στην ερώτηση για το πρόβλημα. Ισχύουν άλλοι κανόνες.",
+        "next_en": "Check the shop’s returns and exchange policy. If the item is faulty or not as described, choose that problem in the guide. Different rules apply.",
+        "source_ids": [
+          "src_eu_shop_returns",
+          "src_law_4933_2022"
+        ],
+        "headline_el": "Τι ισχύει για αγορές μέσα στο κατάστημα",
+        "headline_en": "Changing your mind after buying in a shop"
+      }
+    ],
     "walkthrough": {
       "alternatives": false,
       "items": [
@@ -545,14 +614,60 @@
     "summary_en": "If you couldn’t resolve the issue with a business in Greece, check whether the Consumer Ombudsman can help. Keep your correspondence with the business.",
     "keywords": ["συνηγορος καταναλωτη", "εξωδικαστικη", "διαμεσολαβηση", "αποζημιωση", "καταναλωτικη διαφορα", "consumer ombudsman", "mediation", "adr", "synigoros katanaloti", "synigoroskatanaloti"],
     "predicates": [
-      { "fact_key": "sector", "op": "equals", "value": "consumer", "critical": true },
-      { "fact_key": "counterparty_type", "op": "equals", "value": "private_business", "critical": true },
-      { "fact_key": "personal_purchase", "op": "equals", "value": true, "critical": true },
-      { "fact_key": "prior_company_contact", "op": "equals", "value": true, "critical": true },
-      { "fact_key": "unresolved", "op": "equals", "value": true, "critical": true },
-      { "fact_key": "seller_location", "op": "equals", "value": "gr", "critical": true },
-      { "fact_key": "lawful_receipt", "op": "equals", "value": true, "critical": true },
-      { "fact_key": "court_filed", "op": "equals", "value": false, "critical": true }
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "consumer",
+        "critical": true
+      },
+      {
+        "fact_key": "counterparty_type",
+        "op": "equals",
+        "value": "private_business",
+        "critical": true
+      },
+      {
+        "fact_key": "personal_purchase",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "prior_company_contact",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "unresolved",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "seller_location",
+        "op": "equals",
+        "value": "gr",
+        "critical": true
+      },
+      {
+        "fact_key": "lawful_receipt",
+        "op": "equals",
+        "value": true,
+        "critical": true
+      },
+      {
+        "fact_key": "court_filed",
+        "op": "equals",
+        "value": false,
+        "critical": true
+      },
+      {
+        "fact_key": "consumer_year_passed",
+        "op": "equals",
+        "value": false,
+        "critical": true
+      }
     ],
     "exclusions_el": ["Η διαδικασία αφορά αγορές για προσωπική χρήση από επιχείρηση στην Ελλάδα, με νόμιμο παραστατικό. Ελέγξτε αν έχει ήδη αρχίσει δικαστική διαδικασία για την ίδια διαφορά."],
     "exclusions_en": ["Mediation covers purchases for personal use from businesses in Greece where a valid receipt or other proof of sale was issued. Check whether court proceedings have already begun."],
@@ -585,14 +700,97 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_ombudsman_adr",
-    "source_ids": ["src_synigoros_katanaloti", "src_law_2251_1994", "src_gr_consumer", "src_ombudsman_competence", "src_ombudsman_limit", "src_no_email_ombudsman"],
-    "version": "1.2.0",
+    "source_ids": ["src_synigoros_katanaloti", "src_law_2251_1994", "src_gr_consumer", "src_ombudsman_competence", "src_ombudsman_limit", "src_no_email_ombudsman", "src_first_contact_eu"],
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Στείλτε με τη σειρά την παραγγελία, το παράπονο και την απάντηση που λάβατε. Εξηγήστε ποιο μέρος της διαφοράς μένει ανοιχτό.",
     "next_step_en": "Put the order, your complaint and any reply in date order. Explain what you still need the business to resolve.",
     "reading_source_id": "src_synigoros_katanaloti",
+    "explanations": [
+      {
+        "fact_key": "unresolved",
+        "answer": "false",
+        "requires": [
+          "counterparty_type",
+          "personal_purchase",
+          "prior_company_contact"
+        ],
+        "reason_el": "Δεν χρειάζεται να ζητήσετε διαμεσολάβηση για το ίδιο θέμα.",
+        "reason_en": "There’s no need to ask for mediation over the same issue.",
+        "next_el": "Κρατήστε τη γραπτή συμφωνία. Αν περιμένετε ακόμη επιστροφή χρημάτων ή αντικατάσταση, ελέγξτε την ημερομηνία που σας έδωσε ο πωλητής.",
+        "next_en": "Keep the agreement in writing. If you’re still waiting for a refund or replacement, check the date the seller promised.",
+        "source_ids": [
+          "src_synigoros_katanaloti",
+          "src_first_contact_eu"
+        ],
+        "headline_el": "Το πρόβλημα με τον πωλητή λύθηκε",
+        "headline_en": "The seller resolved the issue"
+      },
+      {
+        "fact_key": "lawful_receipt",
+        "answer": "false",
+        "requires": [
+          "counterparty_type",
+          "personal_purchase",
+          "prior_company_contact",
+          "unresolved",
+          "seller_location"
+        ],
+        "reason_el": "Ο Συνήγορος του Καταναλωτή δεν εξετάζει την υπόθεση αν ο πωλητής δεν εξέδωσε νόμιμο παραστατικό. Αν απλώς το χάσατε, μπορείτε να ζητήσετε αντίγραφο.",
+        "reason_en": "The Ombudsman can’t review a sale if the seller never issued a valid receipt or equivalent document. A lost receipt can be replaced.",
+        "next_el": "Αναζητήστε την απόδειξη στο email σας ή ζητήστε αντίγραφο από τον πωλητή. Αν τη βρείτε, αλλάξτε την απάντησή σας.",
+        "next_en": "Search your email for the receipt or ask the seller for a copy. If you find it, update your answer.",
+        "source_ids": [
+          "src_synigoros_katanaloti"
+        ],
+        "headline_el": "Δεν έχετε το παραστατικό της αγοράς",
+        "headline_en": "You don’t have the receipt"
+      },
+      {
+        "fact_key": "court_filed",
+        "answer": "true",
+        "requires": [
+          "counterparty_type",
+          "personal_purchase",
+          "prior_company_contact",
+          "unresolved",
+          "seller_location"
+        ],
+        "reason_el": "Ο Συνήγορος του Καταναλωτή δεν μπορεί να μεσολαβήσει σε αυτή την υπόθεση.",
+        "reason_en": "The Consumer Ombudsman can’t mediate in the same case.",
+        "next_el": "Ελέγξτε ποιο ακριβώς αίτημα αφορά η δικαστική διαδικασία. Αν έχετε αμφιβολία για τις προθεσμίες, δείξτε τα έγγραφα της υπόθεσης σε δικηγόρο.",
+        "next_en": "Check which claim the court case covers. If you’re unsure about a deadline, take the case papers to a lawyer.",
+        "source_ids": [
+          "src_synigoros_katanaloti",
+          "src_ombudsman_limit"
+        ],
+        "headline_el": "Έχετε ήδη προσφύγει στη δικαιοσύνη",
+        "headline_en": "The dispute has already gone to court"
+      },
+      {
+        "fact_key": "consumer_year_passed",
+        "answer": "true",
+        "requires": [
+          "counterparty_type",
+          "personal_purchase",
+          "prior_company_contact",
+          "unresolved",
+          "seller_location"
+        ],
+        "reason_el": "Το έτος για την αναφορά στον Συνήγορο μετρά από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε να κάνει ο πωλητής σε βάρος σας.",
+        "reason_en": "The year for contacting the Ombudsman starts when you became fully aware of what the seller did or failed to do that harmed you.",
+        "next_el": "Βρείτε το μήνυμα ή το έγγραφο που δείχνει πότε το μάθατε. Η ημερομηνία αγοράς μπορεί να διαφέρει. Άλλες αξιώσεις ενδέχεται να έχουν διαφορετικές προθεσμίες.",
+        "next_en": "Find the message or document that shows when you learned what happened. It may have been after the purchase. Other claims may have different deadlines.",
+        "source_ids": [
+          "src_ombudsman_limit",
+          "src_synigoros_katanaloti"
+        ],
+        "headline_el": "Πέρασε η προθεσμία του ενός έτους",
+        "headline_en": "The one-year limit for filing has passed"
+      }
+    ],
     "walkthrough": {
       "alternatives": false,
       "items": [
@@ -768,14 +966,97 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_ecc_request",
-    "source_ids": ["src_ecc_greece", "src_ecc_scope", "src_eu_adr", "src_ecc_filing", "src_ecc_el", "src_ecc_authorisation"],
-    "version": "1.2.0",
+    "source_ids": ["src_ecc_greece", "src_ecc_scope", "src_eu_adr", "src_ecc_filing", "src_ecc_el", "src_ecc_authorisation", "src_ecc_directory"],
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Στείλτε με τη σειρά την παραγγελία, το παράπονο και την απάντηση που λάβατε. Εξηγήστε ποιο μέρος της διαφοράς μένει ανοιχτό.",
     "next_step_en": "Put the order, your complaint and any reply in date order. Explain what you still need the business to resolve.",
     "reading_source_id": "src_ecc_el",
+    "explanations": [
+      {
+        "fact_key": "seller_location",
+        "answer": "other",
+        "requires": [
+          "counterparty_type",
+          "personal_purchase",
+          "prior_company_contact",
+          "unresolved"
+        ],
+        "reason_el": "Η έδρα του πωλητή βρίσκεται εκτός ΕΕ, Νορβηγίας, Ισλανδίας και Ηνωμένου Βασιλείου. Το Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας δεν αναλαμβάνει τέτοιες διαφορές.",
+        "reason_en": "The seller is based outside the EU, Norway, Iceland and the UK. The European Consumer Centre in Greece doesn’t handle disputes with sellers based elsewhere.",
+        "next_el": "Δείτε ποια επιχείρηση αναγράφεται στην επιβεβαίωση της παραγγελίας. Αν αγοράσατε μέσω πλατφόρμας, ελέγξτε μέχρι πότε δέχεται αιτήματα προστασίας αγοραστή.",
+        "next_en": "Check which business is named on your order confirmation. If you used a marketplace, check its deadline for buyer protection claims.",
+        "source_ids": [
+          "src_ecc_scope",
+          "src_ecc_el"
+        ],
+        "headline_el": "Το κέντρο δεν καλύπτει τη χώρα του πωλητή",
+        "headline_en": "The seller is outside the network’s area"
+      },
+      {
+        "fact_key": "resident_gr",
+        "answer": "false",
+        "requires": [
+          "counterparty_type",
+          "personal_purchase",
+          "prior_company_contact",
+          "unresolved",
+          "seller_location"
+        ],
+        "reason_el": "Το ελληνικό κέντρο αναλαμβάνει υποθέσεις κατοίκων Ελλάδας. Σημασία έχει πού μένετε, ανεξάρτητα από την υπηκοότητά σας.",
+        "reason_en": "The Greek centre helps people who live in Greece. It’s where you live that matters, regardless of nationality.",
+        "next_el": "Αναζητήστε στον κατάλογο τη χώρα όπου μένετε. Αν υπάρχει κέντρο εκεί, δώστε του τα στοιχεία του πωλητή και την απάντηση που λάβατε.",
+        "next_en": "Look up the country where you live in the directory. If there’s a centre there, give it the seller’s details and any reply you received.",
+        "source_ids": [
+          "src_ecc_directory",
+          "src_ecc_scope"
+        ],
+        "headline_el": "Αναζητήστε κέντρο στη χώρα όπου ζείτε",
+        "headline_en": "Check for a centre where you live"
+      },
+      {
+        "fact_key": "purchase_proof",
+        "answer": "false",
+        "requires": [
+          "counterparty_type",
+          "personal_purchase",
+          "prior_company_contact",
+          "unresolved",
+          "seller_location"
+        ],
+        "reason_el": "Χωρίς αποδεικτικό αγοράς, το κέντρο δεν μπορεί να ελέγξει τη συναλλαγή με τον συγκεκριμένο πωλητή.",
+        "reason_en": "The centre needs proof of purchase to check the transaction with this seller.",
+        "next_el": "Αναζητήστε την επιβεβαίωση παραγγελίας, το δελτίο αποστολής ή το αποδεικτικό πληρωμής. Αν βρείτε κάποιο από αυτά, διορθώστε την απάντησή σας.",
+        "next_en": "Look for the order confirmation, dispatch note or payment receipt. If you find one, update your answer.",
+        "source_ids": [
+          "src_ecc_el"
+        ],
+        "headline_el": "Χρειάζεται αποδεικτικό αγοράς",
+        "headline_en": "You’ll need proof of purchase"
+      },
+      {
+        "fact_key": "pending_in_court",
+        "answer": "true",
+        "requires": [
+          "counterparty_type",
+          "personal_purchase",
+          "prior_company_contact",
+          "unresolved",
+          "seller_location"
+        ],
+        "reason_el": "Το Ευρωπαϊκό Κέντρο Καταναλωτή δεν μεσολαβεί όσο διαρκεί η δίκη.",
+        "reason_en": "The European Consumer Centre can’t mediate while the proceedings are ongoing.",
+        "next_el": "Ελέγξτε στα έγγραφα του δικαστηρίου ποια αιτήματα εκκρεμούν και πότε πρέπει να ενεργήσετε. Αν πρόκειται για άλλη διαφορά, αλλάξτε την απάντηση.",
+        "next_en": "Check the court papers to see which claims are pending and when you need to act. If the court case concerns a different dispute, update your answer.",
+        "source_ids": [
+          "src_ecc_el"
+        ],
+        "headline_el": "Η υπόθεση εκκρεμεί σε δικαστήριο",
+        "headline_en": "Your case is still in court"
+      }
+    ],
     "walkthrough": {
       "alternatives": false,
       "items": [
@@ -956,13 +1237,49 @@
     "lawyer_recommended": false,
     "template_id": "tpl_eett_telecom_escalation",
     "source_ids": ["src_eett_telecom", "src_telecom_form", "src_gr_telecom", "src_synigoros_katanaloti"],
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Αν το πρόβλημα παραμένει, σημειώστε στη φόρμα της ΕΕΤΤ ποια χρέωση ή βλάβη δεν λύθηκε και τι σας απάντησε ο πάροχος.",
     "next_step_en": "If the issue persists, specify the unresolved charge or fault on the EETT form and include any reply from the provider.",
     "reading_source_id": "src_telecom_form",
+    "explanations": [
+      {
+        "fact_key": "eett_unresolved",
+        "answer": "false",
+        "requires": [
+          "prior_company_contact"
+        ],
+        "reason_el": "Η καταγγελία στην ΕΕΤΤ είναι το επόμενο βήμα όταν το πρόβλημα παραμένει.",
+        "reason_en": "A complaint to EETT is the next step if the issue persists.",
+        "next_el": "Κρατήστε την απάντηση και τον αριθμό αναφοράς. Αν συμφωνήσατε να διορθωθεί κάποια χρέωση, ελέγξτε τον επόμενο λογαριασμό.",
+        "next_en": "Keep the reply and the reference number. If the provider agreed to correct a charge, check your next bill.",
+        "source_ids": [
+          "src_eett_telecom"
+        ],
+        "headline_el": "Το πρόβλημα με τον πάροχο λύθηκε",
+        "headline_en": "The provider resolved the issue"
+      },
+      {
+        "fact_key": "telecom_reference",
+        "answer": "false",
+        "requires": [
+          "prior_company_contact",
+          "eett_unresolved"
+        ],
+        "reason_el": "Για την καταγγελία στην ΕΕΤΤ χρειάζεστε τον αριθμό αναφοράς που έδωσε ο πάροχος στο γραπτό παράπονό σας. Ο αριθμός πελάτη δεν αρκεί.",
+        "reason_en": "EETT asks for the reference number the provider gave your written complaint. Your customer number alone won’t do.",
+        "next_el": "Αναζητήστε τον αριθμό στην επιβεβαίωση παραλαβής. Αν λείπει, ζητήστε τον από τον πάροχο αναφέροντας πότε και πώς στείλατε το παράπονο.",
+        "next_en": "Check the acknowledgement for the number. If it’s missing, ask the provider for it and say when and how you sent your complaint.",
+        "source_ids": [
+          "src_eett_telecom",
+          "src_telecom_form"
+        ],
+        "headline_el": "Λείπει ο αριθμός αναφοράς",
+        "headline_en": "You need the complaint reference number"
+      }
+    ],
     "walkthrough": {
       "alternatives": false,
       "items": [
@@ -1101,8 +1418,8 @@
     "category": "telecom_postal",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
-    "title_el": "Επίλυση διαφοράς με την εταιρεία και προσφυγή στην ΕΕΤΤ",
-    "title_en": "If the parcel company hasn’t put things right",
+    "title_el": "Παράπονο στην ΕΕΤΤ για αποστολή δέματος",
+    "title_en": "Parcel complaints to EETT",
     "summary_el": "Αν η εταιρεία δεν απάντησε ή το πρόβλημα παραμένει, μπορείτε να ζητήσετε τη σύγκληση της Επιτροπής Επίλυσης Διαφορών. Η διαδικασία περιγράφεται στον Χάρτη Υποχρεώσεων προς τον Καταναλωτή της εταιρείας. Αν η διαφορά δεν επιλυθεί ή διαφωνείτε με το πόρισμα, δείτε τη φόρμα καταγγελιών της ΕΕΤΤ.",
     "summary_en": "If the company hasn’t replied or the problem continues, you can ask it to convene its dispute resolution committee. The company’s consumer charter explains how. If the issue remains unresolved or you disagree with the decision, you can use the EETT postal complaints form.",
     "keywords": ["εεττ", "courier", "δεμα", "χαμενο", "κατεστραμμενο", "ταχυδρομεια", "eett", "postal dispute"],
@@ -1134,13 +1451,70 @@
     "lawyer_recommended": false,
     "template_id": "tpl_eett_courier_escalation",
     "source_ids": ["src_eett_postal", "src_postal_steps", "src_gr_postal"],
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Πριν απευθυνθείτε στην ΕΕΤΤ, κρατήστε το αρχικό παράπονο και το αίτημα να εξετάσει το θέμα η επιτροπή της εταιρείας. Επισυνάψτε και το πόρισμα, αν το έχετε.",
     "next_step_en": "Before contacting EETT, gather your original complaint and your request for the company’s committee to hear the dispute. Include its findings if available.",
     "reading_source_id": "src_eett_postal",
+    "explanations": [
+      {
+        "fact_key": "eett_unresolved",
+        "answer": "false",
+        "requires": [
+          "prior_company_contact"
+        ],
+        "reason_el": "Η ΕΕΤΤ εξετάζει παράπονα που παραμένουν σε εκκρεμότητα μετά την επικοινωνία με την εταιρεία.",
+        "reason_en": "EETT looks at complaints that remain unresolved after you contact the company.",
+        "next_el": "Φυλάξτε το αποδεικτικό αποστολής και την απάντηση της εταιρείας. Αν σας υποσχέθηκαν αποζημίωση, ελέγξτε το ποσό και την ημερομηνία πληρωμής.",
+        "next_en": "Keep the proof of posting and the company’s reply. If it promised compensation, check how much it agreed to pay and when.",
+        "source_ids": [
+          "src_postal_steps",
+          "src_eett_postal"
+        ],
+        "headline_el": "Το πρόβλημα με το δέμα λύθηκε",
+        "headline_en": "The parcel issue is resolved"
+      },
+      {
+        "fact_key": "postal_in_time",
+        "answer": "false",
+        "requires": [
+          "prior_company_contact",
+          "eett_unresolved"
+        ],
+        "reason_el": "Η ΕΕΤΤ εξετάζει το παράπονο μόνο αν γράψατε στην εταιρεία μέσα σε έξι μήνες από την ημέρα που παρέλαβε το δέμα για αποστολή.",
+        "reason_en": "EETT requires a written complaint to the company within six months of the day it took the parcel for delivery.",
+        "next_el": "Ελέγξτε την ημερομηνία στο αποδεικτικό αποστολής και στο πρώτο μήνυμά σας προς την εταιρεία. Αν της είχατε γράψει νωρίτερα, διορθώστε την απάντηση.",
+        "next_en": "Compare the date on your posting receipt with your first message to the company. If you wrote to them earlier, change your answer.",
+        "source_ids": [
+          "src_eett_postal",
+          "src_postal_steps",
+          "src_gr_postal"
+        ],
+        "headline_el": "Το παράπονο στάλθηκε μετά το εξάμηνο",
+        "headline_en": "You complained after the six-month limit"
+      },
+      {
+        "fact_key": "postal_committee",
+        "answer": "false",
+        "requires": [
+          "prior_company_contact",
+          "eett_unresolved",
+          "postal_in_time"
+        ],
+        "reason_el": "Η ΕΕΤΤ εξετάζει την υπόθεση αν ζητήσατε να συνεδριάσει η Επιτροπή Επίλυσης Διαφορών και το πρόβλημα παραμένει.",
+        "reason_en": "EETT can review the issue if you’ve asked the dispute resolution committee to meet and the problem remains unresolved.",
+        "next_el": "Στο αίτημά σας προς την εταιρεία αναφέρετε τον αριθμό αποστολής. Επισυνάψτε το πρώτο γραπτό παράπονο και τυχόν απάντηση.",
+        "next_en": "Include the tracking number in your request to the company. Attach your first written complaint and any reply.",
+        "source_ids": [
+          "src_postal_steps",
+          "src_eett_postal"
+        ],
+        "headline_el": "Πρώτα η επιτροπή της εταιρείας",
+        "headline_en": "Contact the company’s committee first"
+      }
+    ],
     "walkthrough": {
       "alternatives": false,
       "items": [
@@ -1313,13 +1687,33 @@
     "lawyer_recommended": false,
     "template_id": "tpl_raaey_energy_complaint",
     "source_ids": ["src_raaey", "src_energy_myrae", "src_energy_mediation", "src_energy_portal", "src_gr_energy", "src_gr_regulator", "src_energy_enomos", "src_energy_mediation_rules"],
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Βρείτε το αρχικό αίτημα και την τελευταία απάντηση στο MyRAE. Αν δεν υπάρχει απάντηση, ελέγξτε την πορεία του αιτήματος πριν καταχωρίσετε νέο παράπονο.",
     "next_step_en": "Find the original complaint and the latest reply on MyRAE. If there is no reply, check the status before filing again.",
     "reading_source_id": "src_energy_portal",
+    "explanations": [
+      {
+        "fact_key": "energy_on_portal",
+        "answer": "false",
+        "requires": [
+          "prior_company_contact"
+        ],
+        "reason_el": "Έχετε ήδη απευθυνθεί στην εταιρεία. Για να δείτε όμως την πορεία του παραπόνου σας στο MyRAE, χρειάζεται να το υποβάλετε και εκεί.",
+        "reason_en": "You’ve contacted the company. To follow the progress of a complaint in MyRAE, you need to submit it there as well.",
+        "next_el": "Συνδεθείτε στο MyRAE. Για χρέωση επιλέξτε τον προμηθευτή σας, για ένδειξη μετρητή τον διαχειριστή δικτύου. Επισυνάψτε το πρώτο παράπονο και τυχόν απάντηση.",
+        "next_en": "Sign in to MyRAE. For a billing issue, select your supplier. For a meter reading, select the network operator. Attach your first complaint and any reply.",
+        "source_ids": [
+          "src_energy_portal",
+          "src_energy_myrae",
+          "src_energy_enomos"
+        ],
+        "headline_el": "Χρειάζεται υποβολή στο MyRAE",
+        "headline_en": "Submit the complaint through MyRAE"
+      }
+    ],
     "walkthrough": {
       "alternatives": false,
       "items": [
@@ -1622,9 +2016,12 @@
         "critical": true
       },
       {
-        "fact_key": "privacy_unresolved",
-        "op": "equals",
-        "value": true,
+        "fact_key": "privacy_reply",
+        "op": "in",
+        "value": [
+          "late",
+          "incomplete"
+        ],
         "critical": true
       }
     ],
@@ -1648,13 +2045,51 @@
     "lawyer_recommended": false,
     "template_id": "tpl_dpa_complaint",
     "source_ids": ["src_dpa_gr", "src_gdpr_2016_679", "src_dpa_kinds", "src_dpa_portal"],
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Για καταγγελία παραβίασης δικαιώματος, δείξτε πότε και πώς ασκήσατε πρώτα το δικαίωμα στον φορέα. Εξηγήστε τι έμεινε αναπάντητο.",
     "next_step_en": "For a complaint about a data right, show when and how you first exercised it with the organisation. Explain what it left unanswered.",
     "reading_source_id": "src_dpa_gr",
+    "explanations": [
+      {
+        "fact_key": "privacy_reply",
+        "answer": "waiting",
+        "requires": [
+          "privacy_issue",
+          "prior_company_contact"
+        ],
+        "reason_el": "Αν κάνετε τώρα καταγγελία για καθυστέρηση, η Αρχή μπορεί να τη θέσει στο αρχείο.",
+        "reason_en": "If you complain about a delay now, the authority may close your complaint without examining it.",
+        "next_el": "Κρατήστε το αρχικό αίτημα και το αποδεικτικό παραλαβής. Αν δεν λάβετε απάντηση εμπρόθεσμα, επιλέξτε «Η προθεσμία πέρασε χωρίς να μου απαντήσουν» για να δείτε πώς θα υποβάλετε καταγγελία.",
+        "next_en": "Keep your request and the delivery receipt. If the deadline passes without a reply, select that option in the guide to see how to complain.",
+        "source_ids": [
+          "src_dpa_gr",
+          "src_gdpr_2016_679"
+        ],
+        "headline_el": "Η προθεσμία απάντησης δεν έχει λήξει",
+        "headline_en": "There’s still time for a reply"
+      },
+      {
+        "fact_key": "privacy_reply",
+        "answer": "satisfied",
+        "requires": [
+          "privacy_issue",
+          "prior_company_contact"
+        ],
+        "reason_el": "Για αυτό το αίτημα δεν φαίνεται να εκκρεμεί ζήτημα που χρειάζεται να εξετάσει η Αρχή.",
+        "reason_en": "There doesn’t appear to be anything outstanding for the authority to review on this request.",
+        "next_el": "Κρατήστε αντίγραφο της απάντησης. Αν σας υποσχέθηκαν διόρθωση ή διαγραφή στοιχείων, ελέγξτε ότι έγινε.",
+        "next_en": "Keep a copy of the reply. If the organisation promised to correct or delete your data, check that it did so.",
+        "source_ids": [
+          "src_dpa_gr",
+          "src_gdpr_2016_679"
+        ],
+        "headline_el": "Η απάντηση σας κάλυψε",
+        "headline_en": "You’re satisfied with the reply"
+      }
+    ],
     "walkthrough": {
       "alternatives": false,
       "items": [
@@ -1718,8 +2153,8 @@
     "territorial_scope": "GR",
     "title_el": "Γραπτό παράπονο στην τράπεζα ή στον διαχειριστή δανείου",
     "title_en": "Write to your bank or loan servicer",
-    "summary_el": "Πριν απευθυνθείτε στον Ελληνικό Χρηματοοικονομικό Μεσολαβητή (hobis.gr), γράψτε στην υπηρεσία παραπόνων της τράπεζας, της επενδυτικής εταιρείας ή του διαχειριστή του δανείου σας.",
-    "summary_en": "Before approaching the Hellenic Financial Ombudsman (hobis.gr), write to the complaints team at your bank, investment firm or loan servicer.",
+    "summary_el": "Στείλτε το παράπονό σας στην υπηρεσία παραπόνων του ιδρύματος ή του διαχειριστή του δανείου. Ζητήστε γραπτή απάντηση και κρατήστε την επιβεβαίωση παραλαβής.",
+    "summary_en": "Write to the complaints team at the financial institution or loan servicer. Ask for a written reply and keep the acknowledgement.",
     "keywords": ["τραπεζα", "δανειο", "καρτα", "χρεωση καρτας", "προμηθεια", "λογαριασμος", "servicer", "bank", "loan", "credit card", "chargeback", "fee", "trapeza", "daneio", "karta"],
     "predicates": [
       {
@@ -1732,12 +2167,6 @@
         "fact_key": "bank_request",
         "op": "equals",
         "value": "complaint",
-        "critical": true
-      },
-      {
-        "fact_key": "financial_proceedings",
-        "op": "equals",
-        "value": false,
         "critical": true
       },
       {
@@ -1767,7 +2196,7 @@
     "lawyer_recommended": false,
     "template_id": "tpl_bank_written_complaint",
     "source_ids": ["src_hobis", "src_hobis_scope", "src_eu_adr", "src_bank_replies", "src_payment_replies", "src_bank_scope", "src_servicer_complaints", "src_servicer_mediation"],
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
@@ -1890,9 +2319,9 @@
         "critical": true
       },
       {
-        "fact_key": "policy_or_restructuring",
+        "fact_key": "bank_dispute",
         "op": "equals",
-        "value": false,
+        "value": "other",
         "critical": true
       },
       {
@@ -1933,14 +2362,150 @@
     },
     "lawyer_recommended": false,
     "template_id": "tpl_hobis_request",
-    "source_ids": ["src_hobis", "src_hobis_scope", "src_eu_adr", "src_servicer_mediation", "src_hobis_form", "src_hobis_paper"],
-    "version": "1.2.0",
+    "source_ids": ["src_hobis", "src_hobis_scope", "src_eu_adr", "src_servicer_mediation", "src_hobis_form", "src_hobis_paper", "src_debt_settlement"],
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Κρατήστε τον αριθμό της υπόθεσης. Αν ο Μεσολαβητής ζητήσει διευκρινίσεις, αναφέρετε τον αριθμό αυτό στην απάντησή σας.",
     "next_step_en": "Keep your case reference. Quote it if the Ombudsman asks for more information.",
     "reading_source_id": "src_hobis",
+    "explanations": [
+      {
+        "fact_key": "bank_dispute",
+        "answer": "restructuring",
+        "requires": [
+          "bank_request",
+          "prior_company_contact",
+          "finance_unresolved",
+          "financial_proceedings"
+        ],
+        "reason_el": "Ο Ελληνικός Χρηματοοικονομικός Μεσολαβητής δεν εξετάζει τέτοια αιτήματα στο πλαίσιο της δωρεάν διαδικασίας παραπόνων.",
+        "reason_en": "The Hellenic Financial Ombudsman’s free complaints service doesn’t handle restructuring requests.",
+        "next_el": "Ζητήστε γραπτή πρόταση ρύθμισης από την τράπεζα ή τον διαχειριστή του δανείου. Στο gov.gr μπορείτε να ελέγξετε αν πληροίτε τις προϋποθέσεις για τον εξωδικαστικό μηχανισμό.",
+        "next_en": "Ask the bank or loan servicer for a written repayment proposal. Check gov.gr to see whether you qualify for the out-of-court debt settlement scheme.",
+        "source_ids": [
+          "src_hobis_scope",
+          "src_debt_settlement"
+        ],
+        "headline_el": "Η ρύθμιση οφειλής γίνεται χωριστά",
+        "headline_en": "Debt restructuring has its own process"
+      },
+      {
+        "fact_key": "bank_dispute",
+        "answer": "policy",
+        "requires": [
+          "bank_request",
+          "prior_company_contact",
+          "finance_unresolved",
+          "financial_proceedings"
+        ],
+        "reason_el": "Η απόφαση για το ύψος μιας προμήθειας ή για τη χορήγηση δανείου ανήκει στην εμπορική πολιτική του ιδρύματος. Ο Μεσολαβητής δεν την επανεξετάζει.",
+        "reason_en": "Decisions such as setting a fee or approving a loan are part of the provider’s business policy. The Ombudsman doesn’t review those decisions.",
+        "next_el": "Συγκρίνετε τη χρέωση με τη σύμβασή σας. Αν σας χρέωσαν άλλο ποσό από το συμφωνημένο, επιλέξτε «Κάτι άλλο» και κρατήστε την κίνηση του λογαριασμού.",
+        "next_en": "Compare the charge with your agreement. If you were charged a different amount, select “Something else” and keep the account statement.",
+        "source_ids": [
+          "src_hobis_scope"
+        ],
+        "headline_el": "Πότε μπορεί να ελεγχθεί μια χρέωση",
+        "headline_en": "When the Ombudsman can look at a charge"
+      },
+      {
+        "fact_key": "finance_unresolved",
+        "answer": "false",
+        "requires": [
+          "bank_request",
+          "prior_company_contact"
+        ],
+        "reason_el": "Αφού λύθηκε το πρόβλημα με το ίδρυμα, δεν υπάρχει πια διαφορά για να εξετάσει ο Μεσολαβητής.",
+        "reason_en": "You’ve resolved the issue with the provider. There’s no outstanding dispute for the Ombudsman to review.",
+        "next_el": "Φυλάξτε τη γραπτή απάντηση. Αν συμφωνήσατε επιστροφή χρημάτων, δείτε στην κίνηση του λογαριασμού αν πιστώθηκε το ποσό.",
+        "next_en": "Keep the written reply. If the provider agreed to a refund, check your statement to make sure the money reached your account.",
+        "source_ids": [
+          "src_hobis_scope",
+          "src_hobis"
+        ],
+        "headline_el": "Η διαφορά με το ίδρυμα λύθηκε",
+        "headline_en": "The dispute with the provider is resolved"
+      },
+      {
+        "fact_key": "financial_proceedings",
+        "answer": "true",
+        "requires": [
+          "bank_request",
+          "prior_company_contact",
+          "finance_unresolved"
+        ],
+        "reason_el": "Δικαστήριο ή άλλος φορέας επίλυσης διαφορών εξετάζει ήδη την ίδια υπόθεση ή την έχει εξετάσει στο παρελθόν. Ο Μεσολαβητής δεν μπορεί να την αναλάβει ξανά.",
+        "reason_en": "A court or another dispute resolution body is already considering this case or has done so before. The Ombudsman can’t take up the same dispute.",
+        "next_el": "Ελέγξτε σε ποιον απευθυνθήκατε. Αν υποβάλατε παράπονο μόνο στο ίδιο το ίδρυμα, αυτό είναι το πρώτο βήμα της διαδικασίας. Μπορείτε να διορθώσετε την απάντηση.",
+        "next_en": "Check who dealt with your complaint. If you only complained to the provider itself, that’s the first step of this process. You can change your answer.",
+        "source_ids": [
+          "src_hobis_scope",
+          "src_servicer_mediation"
+        ],
+        "headline_el": "Η υπόθεση έχει ήδη ανατεθεί αλλού",
+        "headline_en": "Another body has already taken up the case"
+      },
+      {
+        "fact_key": "bank_applicant",
+        "answer": "false",
+        "requires": [
+          "bank_request",
+          "prior_company_contact",
+          "finance_unresolved",
+          "financial_proceedings"
+        ],
+        "reason_el": "Η διαδικασία καλύπτει ιδιώτες και επιχειρήσεις με ετήσιο κύκλο εργασιών έως 3 εκατομμύρια ευρώ.",
+        "reason_en": "The service is open to individuals and businesses with annual turnover of up to 3 million euros.",
+        "next_el": "Αν ενεργείτε για επιχείρηση, ελέγξτε τον ετήσιο κύκλο εργασιών της. Αν ξεπερνά το όριο, δείτε τι προβλέπει η σύμβαση για την επίλυση διαφορών.",
+        "next_en": "If you represent a business, check its annual turnover. If it’s over the limit, look for the dispute resolution clause in the contract.",
+        "source_ids": [
+          "src_hobis_scope"
+        ],
+        "headline_el": "Ποιες επιχειρήσεις καλύπτονται",
+        "headline_en": "Which businesses can use this service"
+      },
+      {
+        "fact_key": "participating_provider",
+        "answer": "false",
+        "requires": [
+          "bank_request",
+          "prior_company_contact",
+          "finance_unresolved",
+          "financial_proceedings"
+        ],
+        "reason_el": "Ο Μεσολαβητής εξετάζει διαφορές με ιδρύματα που είναι εγκατεστημένα στην Ελλάδα και συμμετέχουν στη διαδικασία του.",
+        "reason_en": "The Ombudsman handles disputes with providers established in Greece that take part in the scheme.",
+        "next_el": "Δείτε την πλήρη επωνυμία στη σύμβασή σας και ελέγξτε ξανά τον κατάλογο του Μεσολαβητή. Αν το ίδρυμα απουσιάζει, ζητήστε να σας υποδείξει σε ποιον φορέα μπορείτε να απευθυνθείτε.",
+        "next_en": "Check the full legal name in your agreement against the Ombudsman’s list. If the provider isn’t listed, ask it which dispute resolution body you can contact.",
+        "source_ids": [
+          "src_hobis_scope"
+        ],
+        "headline_el": "Το ίδρυμα δεν συμμετέχει στη διαδικασία",
+        "headline_en": "The provider doesn’t take part in the scheme"
+      },
+      {
+        "fact_key": "bank_in_time",
+        "answer": "false",
+        "requires": [
+          "bank_request",
+          "prior_company_contact",
+          "finance_unresolved",
+          "financial_proceedings"
+        ],
+        "reason_el": "Η προθεσμία για να απευθυνθείτε στον Μεσολαβητή μετρά από την ημέρα που υποβάλατε το παράπονο στο ίδρυμα, ανεξάρτητα από το πότε σας απάντησε.",
+        "reason_en": "The Ombudsman’s time limit runs from the date you complained to the provider, regardless of when it replied.",
+        "next_el": "Βρείτε την επιβεβαίωση υποβολής και ελέγξτε την ημερομηνία. Αν πέρασε το έτος, εξετάστε με δικηγόρο αν υπάρχουν άλλες αξιώσεις και ποιες προθεσμίες ισχύουν.",
+        "next_en": "Check the date on the acknowledgement. If the year has passed, ask a lawyer about other possible claims and their time limits.",
+        "source_ids": [
+          "src_hobis_scope",
+          "src_servicer_mediation"
+        ],
+        "headline_el": "Πέρασε πάνω από ένας χρόνος από το παράπονο",
+        "headline_en": "More than a year has passed since your complaint"
+      }
+    ],
     "walkthrough": {
       "alternatives": false,
       "items": [
@@ -2109,14 +2674,134 @@
     },
     "lawyer_recommended": true,
     "template_id": "tpl_consumer_ombudsman_adr",
-    "source_ids": ["src_synigoros_katanaloti", "src_insurer_complaints", "src_eu_adr", "src_ombudsman_limit", "src_ombudsman_finance", "src_ombudsman_competence", "src_no_email_ombudsman"],
-    "version": "1.2.0",
+    "source_ids": ["src_synigoros_katanaloti", "src_insurer_complaints", "src_eu_adr", "src_ombudsman_limit", "src_ombudsman_finance", "src_ombudsman_competence", "src_no_email_ombudsman", "src_fin_net_cross_border"],
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Φυλάξτε αντίγραφο της αναφοράς. Αν προταθεί συμβιβασμός, ελέγξτε τι καλύπτει και τι σημαίνει για τυχόν άλλες αξιώσεις σας πριν συμφωνήσετε.",
     "next_step_en": "Keep a copy of the complaint. Before accepting a settlement, check what it covers and how it affects any other claims.",
     "reading_source_id": "src_ombudsman_finance",
+    "explanations": [
+      {
+        "fact_key": "court_filed",
+        "answer": "true",
+        "requires": [
+          "insurance_role",
+          "prior_company_contact",
+          "finance_unresolved",
+          "insurance_goal"
+        ],
+        "reason_el": "Ο Συνήγορος του Καταναλωτή δεν μπορεί να μεσολαβήσει σε αυτή την υπόθεση.",
+        "reason_en": "The Consumer Ombudsman can’t mediate in the same case.",
+        "next_el": "Ελέγξτε ποιο ακριβώς αίτημα αφορά η δικαστική διαδικασία. Αν έχετε αμφιβολία για τις προθεσμίες, δείξτε τα έγγραφα της υπόθεσης σε δικηγόρο.",
+        "next_en": "Check which claim the court case covers. If you’re unsure about a deadline, take the case papers to a lawyer.",
+        "source_ids": [
+          "src_synigoros_katanaloti",
+          "src_ombudsman_limit"
+        ],
+        "headline_el": "Έχετε ήδη προσφύγει στη δικαιοσύνη",
+        "headline_en": "The dispute has already gone to court"
+      },
+      {
+        "fact_key": "finance_unresolved",
+        "answer": "false",
+        "requires": [
+          "insurance_role",
+          "prior_company_contact"
+        ],
+        "reason_el": "Δεν απομένει διαφορά για την οποία να ζητήσετε μεσολάβηση.",
+        "reason_en": "There’s no outstanding dispute to mediate.",
+        "next_el": "Κρατήστε την απάντηση μαζί με το ασφαλιστήριο. Αν συμφωνήσατε αποζημίωση, ελέγξτε πότε θα καταβληθεί και ποιο ποσό θα λάβετε.",
+        "next_en": "Keep the reply with your policy. If you agreed on a payout, check when it’s due and how much you’ll receive.",
+        "source_ids": [
+          "src_synigoros_katanaloti",
+          "src_ombudsman_finance"
+        ],
+        "headline_el": "Η διαφορά με την ασφαλιστική λύθηκε",
+        "headline_en": "The dispute with your insurer is resolved"
+      },
+      {
+        "fact_key": "insurance_private",
+        "answer": "false",
+        "requires": [
+          "insurance_role",
+          "prior_company_contact",
+          "finance_unresolved",
+          "insurance_goal"
+        ],
+        "reason_el": "Ο Συνήγορος του Καταναλωτή δεν αναλαμβάνει τέτοιες διαφορές.",
+        "reason_en": "The Consumer Ombudsman doesn’t handle this type of dispute.",
+        "next_el": "Δείτε τι προβλέπει το ασφαλιστήριο για την επίλυση διαφορών. Ζητήστε από την ασφαλιστική να σας υποδείξει γραπτώς τον όρο στον οποίο βασίζει την απόφασή της.",
+        "next_en": "Check the dispute resolution terms in your policy. Ask the insurer to identify in writing the clause it relied on.",
+        "source_ids": [
+          "src_synigoros_katanaloti",
+          "src_ombudsman_finance"
+        ],
+        "headline_el": "Η ασφάλιση αφορά επαγγελματική δραστηριότητα",
+        "headline_en": "The policy covers your work or business"
+      },
+      {
+        "fact_key": "insurer_in_gr",
+        "answer": "false",
+        "requires": [
+          "insurance_role",
+          "prior_company_contact",
+          "finance_unresolved",
+          "insurance_goal"
+        ],
+        "reason_el": "Η διαδικασία του Συνηγόρου του Καταναλωτή αφορά ασφαλιστικές με έδρα στην Ελλάδα.",
+        "reason_en": "This procedure with the Consumer Ombudsman covers insurers based in Greece.",
+        "next_el": "Δείτε ποια εταιρεία αναγράφεται στο ασφαλιστήριο. Αν κατοικείτε στον Ευρωπαϊκό Οικονομικό Χώρο και η ασφαλιστική εδρεύει σε άλλη χώρα του ίδιου χώρου, δείτε πώς θα ζητήσετε βοήθεια από το FIN-NET.",
+        "next_en": "Check which insurer is named on your policy. If you live in the European Economic Area and the insurer is based in another country in that area, see how to get help from FIN-NET.",
+        "source_ids": [
+          "src_synigoros_katanaloti",
+          "src_fin_net_cross_border"
+        ],
+        "headline_el": "Η ασφαλιστική έχει έδρα στο εξωτερικό",
+        "headline_en": "The insurer is based outside Greece"
+      },
+      {
+        "fact_key": "insurance_receipt",
+        "answer": "false",
+        "requires": [
+          "insurance_role",
+          "prior_company_contact",
+          "finance_unresolved",
+          "insurance_goal"
+        ],
+        "reason_el": "Ο Συνήγορος του Καταναλωτή δεν αναλαμβάνει υποθέσεις για συναλλαγές χωρίς νόμιμο παραστατικό. Αν εκδόθηκε παραστατικό και το χάσατε, μπορείτε να αναζητήσετε αντίγραφο.",
+        "reason_en": "The Consumer Ombudsman doesn’t handle transactions for which no valid receipt or equivalent document was issued. If you lost yours, you can ask for a copy.",
+        "next_el": "Ελέγξτε τα έγγραφα που συνόδευαν το ασφαλιστήριο ή ζητήστε από την ασφαλιστική το παραστατικό πληρωμής των ασφαλίστρων.",
+        "next_en": "Check the documents that came with your policy or ask the insurer for the premium receipt.",
+        "source_ids": [
+          "src_synigoros_katanaloti",
+          "src_ombudsman_finance"
+        ],
+        "headline_el": "Αναζητήστε το παραστατικό πληρωμής",
+        "headline_en": "Check for a premium receipt"
+      },
+      {
+        "fact_key": "insurance_in_time",
+        "answer": "false",
+        "requires": [
+          "insurance_role",
+          "prior_company_contact",
+          "finance_unresolved",
+          "insurance_goal"
+        ],
+        "reason_el": "Μετρά από τότε που μάθατε πλήρως για την πράξη ή την παράλειψη της ασφαλιστικής που σας έβλαψε.",
+        "reason_en": "It runs from when you became fully aware of what the insurer did or failed to do that harmed you.",
+        "next_el": "Βρείτε πότε λάβατε τη σχετική ενημέρωση. Για την ίδια την αξίωση αποζημίωσης μπορεί να ισχύει διαφορετική προθεσμία. Ελέγξτε τη με δικηγόρο.",
+        "next_en": "Check when you received the relevant information. The insurance claim itself may have a different time limit. Ask a lawyer to check it.",
+        "source_ids": [
+          "src_ombudsman_limit",
+          "src_synigoros_katanaloti"
+        ],
+        "headline_el": "Πέρασε η προθεσμία του ενός έτους",
+        "headline_en": "The one-year limit for filing has passed"
+      }
+    ],
     "walkthrough": {
       "alternatives": false,
       "items": [
@@ -2394,21 +3079,72 @@
       "official_url": "https://www.synigoros.gr/el/anafora/ipovoli-anaforas",
       "official_email": null,
       "phone": null,
-      "requires_taxisnet": true,
+      "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-27"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_public_authority_petition",
-    "source_ids": ["src_synigoros_politi", "src_ombudsman_law", "src_gr_ombudsman"],
-    "version": "1.1.0",
+    "source_ids": ["src_synigoros_politi", "src_ombudsman_law", "src_gr_ombudsman", "src_synigoros_katanaloti", "src_solvit", "src_eu_solvit"],
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Στην αναφορά γράψτε σε ποια υπηρεσία απευθυνθήκατε, τον αριθμό πρωτοκόλλου και τι ζητάτε να διορθωθεί.",
     "next_step_en": "Name the public office you contacted, give the registration number and say what you want the office to correct.",
-    "reading_source_id": "src_synigoros_politi"
+    "reading_source_id": "src_synigoros_politi",
+    "explanations": [
+      {
+        "fact_key": "counterparty_type",
+        "answer": "individual",
+        "requires": [],
+        "reason_el": "Ο Συνήγορος του Πολίτη εξετάζει κυρίως προβλήματα με δημόσιες υπηρεσίες. Υπάρχουν ειδικές αρμοδιότητες, όπως για την προστασία των δικαιωμάτων του παιδιού.",
+        "reason_en": "The Greek Ombudsman mainly deals with public authorities, with specific exceptions such as protecting children’s rights.",
+        "next_el": "Αν το θέμα αφορά παιδί ή διάκριση, δείτε τις ειδικές αρμοδιότητες του Συνηγόρου. Αν αφορά τον ιδιοκτήτη του σπιτιού που νοικιάζετε, επιλέξτε τον οδηγό για τις μισθώσεις.",
+        "next_en": "For a child’s rights or possible discrimination, check the Ombudsman’s specific powers. For a dispute with your landlord, open the renting guide.",
+        "source_ids": [
+          "src_ombudsman_law",
+          "src_synigoros_politi"
+        ],
+        "headline_el": "Η διαφορά αφορά ιδιώτη",
+        "headline_en": "Your dispute is with a private individual"
+      },
+      {
+        "fact_key": "counterparty_type",
+        "answer": "private_business",
+        "requires": [],
+        "reason_el": "Η συνήθης διαδικασία του Συνηγόρου του Πολίτη αφορά πράξεις ή παραλείψεις δημόσιων υπηρεσιών.",
+        "reason_en": "The Greek Ombudsman’s usual procedure deals with what a public authority did or failed to do.",
+        "next_el": "Για διαφορά με πωλητή επιλέξτε «Αγορές και εγγυήσεις». Για θέμα με εργοδότη επιλέξτε «Εργασία». Αν πρόκειται για διάκριση ή για δικαιώματα παιδιού, δείτε τις ειδικές αρμοδιότητες του Συνηγόρου.",
+        "next_en": "Choose Shopping for a problem with a seller or Work for an issue with an employer. For discrimination or a child’s rights, check the Ombudsman’s specific powers.",
+        "source_ids": [
+          "src_ombudsman_law",
+          "src_synigoros_politi",
+          "src_synigoros_katanaloti"
+        ],
+        "headline_el": "Η διαφορά αφορά επιχείρηση",
+        "headline_en": "Your dispute is with a business"
+      },
+      {
+        "fact_key": "public_scope",
+        "answer": "other",
+        "requires": [
+          "counterparty_type"
+        ],
+        "reason_el": "Οι διαθέσιμες επιλογές αφορούν ελληνική δημόσια υπηρεσία ή διασυνοριακό πρόβλημα με την εφαρμογή του δικαίου της ΕΕ.",
+        "reason_en": "This guide covers a Greek public authority or a cross-border problem with the application of EU law.",
+        "next_el": "Δείτε ποια αρχή εξέδωσε την απόφαση και αν αναφέρει πού και μέχρι πότε μπορείτε να την προσβάλετε. Αν δεν υπάρχει γραπτή απόφαση, ζητήστε από την υπηρεσία γραπτή απάντηση με αριθμό πρωτοκόλλου.",
+        "next_en": "Check who issued the decision and whether it says where and when to appeal. If there’s no written decision, ask the authority for a written reply with a reference number.",
+        "source_ids": [
+          "src_ombudsman_law",
+          "src_solvit",
+          "src_eu_solvit"
+        ],
+        "headline_el": "Ελέγξτε ποια αρχή εξέδωσε την απόφαση",
+        "headline_en": "Check which authority issued the decision"
+      }
+    ]
   },
   {
     "id": "proc_aead_transparency",
@@ -2897,24 +3633,44 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://ec.europa.eu/solvit/what-is-solvit/index_el.htm",
+      "official_url": "https://ec.europa.eu/eu-rights/enquiry-complaint-form/home?languageCode=el&origin=solvit-web",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-27"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": null,
-    "source_ids": ["src_solvit", "src_eu_solvit"],
-    "version": "1.1.0",
+    "source_ids": ["src_solvit", "src_eu_solvit", "src_solvit_form"],
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Εξηγήστε ποιες χώρες εμπλέκονται και επισυνάψτε την απόφαση της αρχής. Ελέγξτε χωριστά τις προθεσμίες προσφυγής όσο περιμένετε απάντηση.",
     "next_step_en": "Identify the countries involved and attach the authority’s decision. Track appeal deadlines separately while you wait for a reply.",
-    "reading_source_id": "src_solvit"
+    "reading_source_id": "src_solvit",
+    "explanations": [
+      {
+        "fact_key": "court_filed",
+        "answer": "true",
+        "requires": [
+          "counterparty_type",
+          "public_scope"
+        ],
+        "reason_el": "Έχετε ήδη προσφύγει στη δικαιοσύνη για την ίδια υπόθεση. Το SOLVIT δεν μπορεί πλέον να παρέμβει για να τη λύσει.",
+        "reason_en": "You’ve already taken the same matter to court. SOLVIT can no longer intervene to resolve it.",
+        "next_el": "Αν υποβάλατε μόνο ένσταση στην υπηρεσία, ελέγξτε αν έχει πράγματι ξεκινήσει δίκη και διορθώστε την απάντηση αν χρειάζεται. Για εκκρεμή δίκη, ελέγξτε τις προθεσμίες στα έγγραφα του δικαστηρίου.",
+        "next_en": "If you only challenged the decision with the authority, check whether a court case has actually started and correct your answer if needed. If a case is pending, check the deadlines in the court papers.",
+        "source_ids": [
+          "src_solvit",
+          "src_eu_solvit"
+        ],
+        "headline_el": "Το SOLVIT δεν παρεμβαίνει μετά την προσφυγή στο δικαστήριο",
+        "headline_en": "SOLVIT can’t step in after you’ve gone to court"
+      }
+    ]
   },
   {
     "id": "proc_ferry_cancel",
@@ -7380,13 +8136,30 @@
       "src_ombudsman_limit",
       "src_insurer_report"
     ],
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Σημειώστε πότε υποβάλατε την αιτίαση. Αν η διαφορά παραμένει, επιλέξτε αν θέλετε μεσολάβηση ή έλεγχο από την Τράπεζα της Ελλάδος.",
     "next_step_en": "Note when you filed the complaint. If the problem persists, decide whether to seek mediation or ask the Bank of Greece to investigate.",
     "reading_source_id": "src_insurer_complaints",
+    "explanations": [
+      {
+        "fact_key": "insurance_role",
+        "answer": "false",
+        "requires": [],
+        "reason_el": "Αυτός ο τρόπος υποβολής παραπόνου αφορά όποιον έχει συνάψει την ασφάλιση, τον ασφαλισμένο και τον δικαιούχο του ασφαλίσματος.",
+        "reason_en": "This complaints process is for the policyholder, the insured person or the beneficiary.",
+        "next_el": "Ελέγξτε ποιοι αναφέρονται στο ασφαλιστήριο. Αν θέλετε να δηλώσετε ζημιά ή να ζητήσετε αποζημίωση, επικοινωνήστε με το τμήμα ζημιών της ασφαλιστικής.",
+        "next_en": "Check the names on the policy. To report a loss or make an insurance claim, contact the insurer’s claims department.",
+        "source_ids": [
+          "src_insurer_complaints",
+          "src_insurer_procedure"
+        ],
+        "headline_el": "Ποιος μπορεί να υποβάλει παράπονο",
+        "headline_en": "Who can complain about a policy"
+      }
+    ],
     "walkthrough": {
       "alternatives": false,
       "items": [
@@ -7500,9 +8273,12 @@
         "critical": true
       },
       {
-        "fact_key": "insurance_reply_problem",
-        "op": "equals",
-        "value": true,
+        "fact_key": "insurance_reply",
+        "op": "in",
+        "value": [
+          "late",
+          "unexplained"
+        ],
         "critical": true
       }
     ],
@@ -7564,13 +8340,56 @@
       "src_synigoros_katanaloti",
       "src_ombudsman_limit"
     ],
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Για συμβιβασμό με την ασφαλιστική, ελέγξτε χωριστά τις προϋποθέσεις και την προθεσμία του Συνηγόρου του Καταναλωτή.",
     "next_step_en": "To seek a settlement with your insurer, check the Consumer Ombudsman’s conditions and filing deadline separately.",
     "reading_source_id": "src_insurer_complaints",
+    "explanations": [
+      {
+        "fact_key": "insurance_reply",
+        "answer": "waiting",
+        "requires": [
+          "insurance_role",
+          "prior_company_contact",
+          "finance_unresolved",
+          "insurance_goal"
+        ],
+        "reason_el": "Η ασφαλιστική έχει 50 ημερολογιακές ημέρες από την υποβολή του γραπτού παραπόνου σας για να απαντήσει αιτιολογημένα.",
+        "reason_en": "The insurer has 50 calendar days from your written complaint to give a reasoned reply.",
+        "next_el": "Δείτε την ημερομηνία στην επιβεβαίωση υποβολής του παραπόνου. Η αναγγελία της ζημιάς είναι άλλη διαδικασία και μπορεί να έχει γίνει νωρίτερα.",
+        "next_en": "Check the date on your complaint acknowledgement. Reporting a loss is a separate step and may have happened earlier.",
+        "source_ids": [
+          "src_insurer_complaints",
+          "src_insurer_procedure"
+        ],
+        "headline_el": "Η ασφαλιστική έχει ακόμη χρόνο να απαντήσει",
+        "headline_en": "Your insurer still has time to reply"
+      },
+      {
+        "fact_key": "insurance_reply",
+        "answer": "reasoned",
+        "requires": [
+          "insurance_role",
+          "prior_company_contact",
+          "finance_unresolved",
+          "insurance_goal"
+        ],
+        "reason_el": "Η διαφωνία σας με το αποτέλεσμα από μόνη της δεν αρκεί για τη συγκεκριμένη καταγγελία στην Τράπεζα της Ελλάδος.",
+        "reason_en": "Disagreeing with the outcome alone isn’t enough for this type of complaint to the Bank of Greece.",
+        "next_el": "Αν επιδιώκετε να λυθεί η διαφορά, γυρίστε στην ερώτηση για την ασφαλιστική και επιλέξτε μεσολάβηση. Η Τράπεζα της Ελλάδος δεν αποφασίζει αν δικαιούστε αποζημίωση.",
+        "next_en": "To try to settle the dispute, go back to the question about your insurer and select mediation. The Bank of Greece doesn’t decide whether you’re entitled to compensation.",
+        "source_ids": [
+          "src_insurer_complaints",
+          "src_insurer_procedure",
+          "src_ombudsman_finance"
+        ],
+        "headline_el": "Η ασφαλιστική αιτιολόγησε έγκαιρα την απόφασή της",
+        "headline_en": "The insurer gave reasons and replied on time"
+      }
+    ],
     "walkthrough": {
       "alternatives": false,
       "items": [
@@ -7726,13 +8545,32 @@
       "src_servicer_faq",
       "src_servicer_complaints"
     ],
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
     "next_step_el": "Αν λείπουν στοιχεία, καταγράψτε ποια είναι και ζητήστε γραπτώς να συμπληρωθούν. Φυλάξτε την απόδειξη υποβολής και ό,τι λάβατε.",
     "next_step_en": "If anything is missing, list the gaps and ask in writing for the missing records. Keep proof of your request and everything you received.",
     "reading_source_id": "src_servicer_breakdown",
+    "explanations": [
+      {
+        "fact_key": "borrower_role",
+        "answer": "false",
+        "requires": [
+          "bank_request"
+        ],
+        "reason_el": "Η διαδικασία αφορά τον δανειολήπτη ή πρόσωπο που έχει εξουσιοδοτήσει.",
+        "reason_en": "This procedure is for the borrower or someone authorised to act for them.",
+        "next_el": "Ζητήστε από τον διαχειριστή του δανείου να σας πει ποια έγγραφα εκπροσώπησης δέχεται. Ο δανειολήπτης μπορεί επίσης να υποβάλει ο ίδιος το αίτημα.",
+        "next_en": "Ask the loan servicer what proof of authority it accepts. The borrower can also make the request directly.",
+        "source_ids": [
+          "src_servicer_breakdown",
+          "src_servicer_faq"
+        ],
+        "headline_el": "Ποιος μπορεί να ζητήσει τα στοιχεία του δανείου",
+        "headline_en": "Who can request the loan records"
+      }
+    ],
     "walkthrough": {
       "alternatives": false,
       "items": [

@@ -28,6 +28,8 @@ def english_fields(item: dict) -> list[str]:
             fields.extend(value if isinstance(value, list) else [value])
     if item.get("deadline_rule"):
         fields.append(item["deadline_rule"]["note_en"])
+    for note in item.get("explanations", []):
+        fields.extend((note["headline_en"], note["reason_en"], note["next_en"]))
     for step in (item.get("walkthrough") or {}).get("items", []):
         fields.append(step["text_en"])
     return fields

@@ -188,7 +188,7 @@ internal class Intake {
                         choices["issue_type"] in setOf("defect", "non_conformity", "warranty")
                     "unresolved" -> contacted
                     "seller_location" -> mediation
-                    "lawful_receipt", "court_filed" -> mediation && seller == "gr"
+                    "lawful_receipt", "court_filed", "consumer_year_passed" -> mediation && seller == "gr"
                     "resident_gr", "purchase_proof", "pending_in_court" ->
                         mediation && seller in setOf("other_eu", "norway", "iceland", "uk")
                     else -> true
@@ -197,7 +197,7 @@ internal class Intake {
             "privacy" -> return when (key) {
                 "privacy_system" -> choices["privacy_issue"] == "systems"
                 "prior_company_contact" -> choices["privacy_issue"] == "rights"
-                "privacy_unresolved" -> choices["privacy_issue"] == "rights" &&
+                "privacy_reply" -> choices["privacy_issue"] == "rights" &&
                     choices["prior_company_contact"] == "true"
                 else -> true
             }
@@ -208,6 +208,7 @@ internal class Intake {
                 val pending = contacted && choices["eett_unresolved"] == "true"
                 val postal = sector?.key == "courier" && pending
                 return when (key) {
+                    "event_date" -> !contacted
                     "eett_unresolved" -> contacted
                     "telecom_reference" -> sector?.key == "telecom" && pending
                     "postal_in_time" -> postal
@@ -225,8 +226,8 @@ internal class Intake {
                     "statement_provided" -> statement && choices["borrower_role"] == "true"
                     "prior_company_contact" -> complaint
                     "finance_unresolved" -> contacted
-                    "financial_proceedings" -> unresolved || (complaint && choices["prior_company_contact"] == "false")
-                    "bank_applicant", "bank_in_time", "participating_provider", "policy_or_restructuring" ->
+                    "financial_proceedings" -> unresolved
+                    "bank_applicant", "bank_in_time", "participating_provider", "bank_dispute" ->
                         unresolved && choices["financial_proceedings"] == "false"
                     else -> true
                 }
@@ -239,7 +240,7 @@ internal class Intake {
                     "prior_company_contact" -> covered
                     "finance_unresolved" -> contacted
                     "insurance_goal" -> unresolved
-                    "insurance_reply_problem" -> unresolved && choices["insurance_goal"] == "review"
+                    "insurance_reply" -> unresolved && choices["insurance_goal"] == "review"
                     "insurance_private", "insurer_in_gr", "insurance_receipt", "insurance_in_time", "court_filed" ->
                         unresolved && choices["insurance_goal"] == "mediation"
                     else -> true

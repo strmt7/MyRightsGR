@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.Color
 import gr.myrights.app.ui.ReadingSize
 import gr.myrights.app.ui.LocalOptions
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,15 +53,19 @@ private val Dark = darkColorScheme(
 private fun type(size: Int, line: Int, weight: FontWeight, tracking: Double = 0.0) =
     TextStyle(fontSize = size.sp, lineHeight = line.sp, fontWeight = weight, letterSpacing = tracking.sp)
 
+// Balance short headings. Editable text keeps Android's fast simple break strategy.
+private fun heading(size: Int, line: Int, weight: FontWeight, tracking: Double = 0.0) =
+    type(size, line, weight, tracking).copy(lineBreak = LineBreak.Heading)
+
 // Keep controls lighter than page headings. Text stays in sp so Android
 // can apply its nonlinear scaling without shrinking labels to fit a row.
 private val StandardType = Typography(
-    headlineLarge = type(22, 28, FontWeight.Medium, -0.15),
-    headlineMedium = type(20, 26, FontWeight.Medium, -0.1),
-    headlineSmall = type(18, 24, FontWeight.Medium),
-    titleLarge = type(17, 24, FontWeight.SemiBold),
-    titleMedium = type(15, 21, FontWeight.Medium),
-    titleSmall = type(14, 20, FontWeight.Medium),
+    headlineLarge = heading(22, 28, FontWeight.Medium, -0.15),
+    headlineMedium = heading(20, 26, FontWeight.Medium, -0.1),
+    headlineSmall = heading(18, 24, FontWeight.Medium),
+    titleLarge = heading(17, 24, FontWeight.SemiBold),
+    titleMedium = heading(15, 21, FontWeight.Medium),
+    titleSmall = heading(14, 20, FontWeight.Medium),
     bodyLarge = type(15, 22, FontWeight.Normal),
     bodyMedium = type(14, 20, FontWeight.Normal),
     bodySmall = type(13, 18, FontWeight.Normal),
@@ -72,12 +77,12 @@ private val StandardType = Typography(
 // Adjust the text roles, never the device density. Small labels keep a
 // 12 sp baseline in the compact setting. There is no upper font-scale cap.
 private val CompactType = StandardType.copy(
-    headlineLarge = type(20, 26, FontWeight.Medium),
-    headlineMedium = type(18, 24, FontWeight.Medium),
-    headlineSmall = type(17, 22, FontWeight.Medium),
-    titleLarge = type(16, 22, FontWeight.SemiBold),
-    titleMedium = type(14, 20, FontWeight.Medium),
-    titleSmall = type(13, 18, FontWeight.Medium),
+    headlineLarge = heading(20, 26, FontWeight.Medium),
+    headlineMedium = heading(18, 24, FontWeight.Medium),
+    headlineSmall = heading(17, 22, FontWeight.Medium),
+    titleLarge = heading(16, 22, FontWeight.SemiBold),
+    titleMedium = heading(14, 20, FontWeight.Medium),
+    titleSmall = heading(13, 18, FontWeight.Medium),
     bodyLarge = type(14, 20, FontWeight.Normal),
     bodyMedium = type(13, 19, FontWeight.Normal),
     bodySmall = type(12, 17, FontWeight.Normal),
@@ -86,12 +91,12 @@ private val CompactType = StandardType.copy(
 )
 
 private val LargeType = StandardType.copy(
-    headlineLarge = type(26, 34, FontWeight.Medium),
-    headlineMedium = type(24, 32, FontWeight.Medium),
-    headlineSmall = type(22, 28, FontWeight.Medium),
-    titleLarge = type(20, 28, FontWeight.SemiBold),
-    titleMedium = type(18, 26, FontWeight.Medium),
-    titleSmall = type(16, 24, FontWeight.Medium),
+    headlineLarge = heading(26, 34, FontWeight.Medium),
+    headlineMedium = heading(24, 32, FontWeight.Medium),
+    headlineSmall = heading(22, 28, FontWeight.Medium),
+    titleLarge = heading(20, 28, FontWeight.SemiBold),
+    titleMedium = heading(18, 26, FontWeight.Medium),
+    titleSmall = heading(16, 24, FontWeight.Medium),
     bodyLarge = type(18, 26, FontWeight.Normal),
     bodyMedium = type(16, 24, FontWeight.Normal),
     bodySmall = type(15, 22, FontWeight.Normal),

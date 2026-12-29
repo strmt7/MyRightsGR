@@ -4,6 +4,7 @@ import gr.myrights.app.data.CatalogVerifier
 import gr.myrights.domain.CatalogPackage
 import gr.myrights.domain.ProcedureRecord
 import gr.myrights.domain.TriState
+import gr.myrights.domain.validExplanations
 import gr.myrights.rules.RightsGraphEngine
 import gr.myrights.rules.ReviewPolicy
 import java.time.Instant
@@ -72,14 +73,14 @@ class GuideCoverageTest {
         assertTrue(routes().isEmpty())
         form.answer("privacy_issue", "rights")
         form.answer("prior_company_contact", "true")
-        assertTrue(form.isRelevant("privacy_unresolved"))
+        assertTrue(form.isRelevant("privacy_reply"))
         assertEquals(setOf("proc_gdpr_dsr_controller"), routes())
-        for (answer in listOf("false", "", "true")) {
-            form.answer("privacy_unresolved", answer)
-            assertEquals(answer == "true", "proc_dpa_complaint" in routes())
+        for (answer in listOf("waiting", "satisfied", "", "late", "incomplete")) {
+            form.answer("privacy_reply", answer)
+            assertEquals(answer in setOf("late", "incomplete"), "proc_dpa_complaint" in routes())
         }
         form.answer("prior_company_contact", "false")
-        assertFalse("privacy_unresolved" in form.answers)
+        assertFalse("privacy_reply" in form.answers)
         form.answer("privacy_issue", "systems")
         assertFalse("prior_company_contact" in form.answers)
         assertTrue(form.isRelevant("privacy_system"))
@@ -94,7 +95,7 @@ class GuideCoverageTest {
             assertEquals(setOf("proc_dpa_$channel"), routes())
         }
         form.answer("privacy_issue", "rights")
-        assertFalse(form.isRelevant("privacy_unresolved"))
+        assertFalse(form.isRelevant("privacy_reply"))
         assertEquals(setOf("proc_gdpr_dsr_controller"), routes())
         form.answer("privacy_issue", null)
         assertTrue(routes().isEmpty())
@@ -160,6 +161,111 @@ class GuideCoverageTest {
             }
         }
         assertEquals(catalog.procedures.map { it.id }.toSet(), ids)
+    }
+
+    @Test fun everyVisiblePathGivesAnActionAReasonOrAQuestionYouCanAnswer() {
+        val fixedNow = Instant.parse(catalog.createdAt).plusSeconds(120)
+        val seen = linkedSetOf<String>()
+        val reached = mutableSetOf<String>()
+        var leaves = 0
+        for (topic in sectors) {
+            val state = Intake()
+            val fields = relevantQuestions(topic.key, catalog, engine)
+            state.choose(topic, fields.isEmpty())
+            fun visit(i: Int) {
+                if (i < fields.size) {
+                    val field = fields[i]
+                    if (!state.isRelevant(field.key)) {
+                        visit(i + 1)
+                        return
+                    }
+                    val answers = when (field.key) {
+                        "event_date" -> listOf("21/03/2026")
+                        "region" -> listOf("Δοκιμή")
+                        else -> field.options.map { it.id }.ifEmpty { listOf("true", "false") }
+                    }
+                    // Blank is the visible "not sure" answer, also equivalent to skipping.
+                    for (answer in answers + "") {
+                        state.answer(field.key, answer)
+                        visit(i + 1)
+                    }
+                    state.answer(field.key, null)
+                    return
+                }
+                leaves++
+                val facts = state.facts()
+                val result = engine.route(facts)
+                val suggested = result.eligible.map { it.procedure.id } - result.earlierContactIds
+                reached += suggested
+                val reasons = result.explanations
+                val missing = result.openQuestions(state)
+                if (suggested.isEmpty() && reasons.isEmpty() && missing.isEmpty()) fail("Dead end: $facts")
+                if (result.abstained != suggested.isEmpty()) fail("Earlier step repeated: $facts")
+                if (missing.any { q -> q.key in facts || fields.none { it.key == q.key } }) {
+                    fail("Question cannot be answered: $facts")
+                }
+                for (condition in reasons) {
+                    val p = condition.procedure
+                    val note = condition.note
+                    val id = "${p.id}/${note.factKey}/${note.answer}"
+                    if (p.id in suggested || facts[note.factKey] != note.answer ||
+                        note.requires.any { key -> key !in facts } || !state.isRelevant(note.factKey)) {
+                        fail("Wrong explanation $id for $facts")
+                    }
+                    if (seen.add(id)) {
+                        assertTrue(id, condition.currentIn(catalog, fixedNow))
+                        assertFalse(id, condition.currentIn(catalog, Instant.parse(catalog.expiresAt)))
+                        val without = engine.route(facts - note.factKey)
+                        assertTrue(id, without.explanations.none { it == condition })
+                        for (key in note.requires + "sector") {
+                            assertTrue(id, engine.route(facts - key).explanations.none { it == condition })
+                        }
+                    }
+                }
+            }
+            visit(0)
+        }
+        val expected = catalog.procedures.flatMap { p ->
+            p.explanations.map { "${p.id}/${it.factKey}/${it.answer}" }
+        }
+        assertTrue(expected.isNotEmpty())
+        assertEquals(expected.sorted(), seen.sorted())
+        assertEquals(catalog.procedures.map { it.id }.toSet() - "proc_emergency_112", reached)
+        println("Checked $leaves terminal answer combinations and ${seen.size} distinct explanations")
+    }
+
+    @Test fun aReasonNeedsTheStatedAnswerAndExactlyTheSameCurrentEvidence() {
+        val p = catalog.procedures.single { it.id == "proc_eett_courier_escalation" }
+        val state = answerVisibleQuestions(p, sectors.single { it.key == "courier" })
+        state.answer("postal_in_time", "false")
+        val facts = state.facts()
+        val outcome = engine.route(facts)
+        val reason = outcome.explanations.single()
+        assertTrue(outcome.abstained)
+        assertTrue(outcome.openQuestions(state).isEmpty())
+        assertEquals("postal_in_time", reason.note.factKey)
+        val now = Instant.parse(catalog.createdAt).plusSeconds(100)
+        val note = reason.note
+        val source = catalog.sources.single { it.id == note.sourceIds.first() }
+        val stale = catalog.copy(sources = catalog.sources - source + source.copy(nextReview = "2021-01-01"))
+        assertFalse(reason.currentIn(stale, now))
+        assertFalse(reason.currentIn(catalog.copy(sources = catalog.sources - source), now))
+        assertFalse(reason.currentIn(catalog.copy(sources = catalog.sources + source), now))
+        assertFalse(reason.copy(note = note.copy(answer = "true")).currentIn(catalog, now))
+        for (invalid in listOf(
+            note.copy(answer = "true"), note.copy(answer = ""), note.copy(factKey = "sector"),
+            note.copy(requires = listOf("other")), note.copy(requires = listOf(note.factKey)),
+            note.copy(sourceIds = emptyList()), note.copy(sourceIds = listOf("src_dpa_gr")),
+            note.copy(reasonEl = note.nextEl), note.copy(nextEn = "https://example.invalid/"),
+            note.copy(reasonEn = "No\nreason")
+        )) {
+            assertFalse(p.copy(explanations = listOf(invalid)).validExplanations())
+        }
+        assertFalse(p.copy(explanations = listOf(note, note)).validExplanations())
+        val blank = engine.route(facts + ("postal_in_time" to "  "))
+        assertTrue(blank.explanations.isEmpty())
+        assertEquals(listOf("postal_in_time"), blank.openQuestions(state).map { it.key })
+        assertTrue(engine.route(facts + ("is_emergency" to "true")).explanations.isEmpty())
     }
 
     @Test fun summaryLimitsFollowOnlyCurrentGuidanceAndTheExactForm() {

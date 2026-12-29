@@ -661,18 +661,8 @@ internal fun ConversationPage(
                         ready && question != null -> {
                             val prompt = if (greek) question.el else tr(question.en)
                             Text(prompt, style = fonts.titleMedium)
-                            val yes = stringResource(R.string.yes_answer)
-                            val no = stringResource(R.string.no_answer)
-                            val unknown = stringResource(R.string.unknown_answer)
-                            fun label(id: String): String {
-                                val answer = question.options.firstOrNull { it.id == id }
-                                return when {
-                                    answer != null -> if (greek) answer.el else tr(answer.en)
-                                    id == "true" -> yes
-                                    id == "false" -> no
-                                    else -> unknown
-                                }
-                            }
+                            QuestionHelp(question, catalog, greek)
+                            val label = question.answerLabel(greek)
                             fun confirm(id: String) {
                                 chat.confirmAnswer(prompt, label(id))
                                 state.answer(question.key, id)
@@ -700,7 +690,7 @@ internal fun ConversationPage(
                                 Text(if (greek) choice.titleEl else tr(choice.titleEn))
                             }
                         }
-                        ready && choice != null -> {
+                        ready && choice != null && route != null -> {
                             Text(if (greek) choice.titleEl else tr(choice.titleEn), Modifier.testTag("chat-current-" + choice.id),
                                 style = fonts.titleMedium)
                             val reply = currentReply.orEmpty()
@@ -709,10 +699,10 @@ internal fun ConversationPage(
                             else if (walk != null) GuideSteps(walk, catalog, greek)
                             else if (reply.isNotBlank()) Text(reply)
                             if (!gr.myrights.rules.ReviewPolicy.procedure(catalog, choice)) {
-                                Text(stringResource(R.string.unreviewed), style = fonts.bodySmall, color = colors.tertiary)
+                                DraftGuideLabel(greek)
                             }
-                            route?.freshnessWarning?.let { Notice(if (greek) it else tr(it)) }
-                            matches.first().warnings.filterNot { it == route?.freshnessWarning }.forEach { Notice(if (greek) it else tr(it)) }
+                            route.freshnessWarning?.let { Notice(if (greek) it else tr(it)) }
+                            matches.first().warnings.filterNot { it == route.freshnessWarning }.forEach { Notice(if (greek) it else tr(it)) }
                             Primary(if (greek) "Δείτε τον οδηγό" else tr("Open the guide")) {
                                 closeConversation()
                                 openGuide(state, Stage.Results)
@@ -733,7 +723,7 @@ internal fun ConversationPage(
                                     }, { Text(label) }, modifier = Modifier.testTag("chat-ask-" + intent.name))
                                 }
                             }
-                            if (matches.size > 1 && route != null) {
+                            if (matches.size > 1) {
                                 Text(if (greek) "Άλλες διαδικασίες για την ίδια υπόθεση" else tr("Other options for this case"),
                                     style = fonts.titleSmall)
                                 for (other in matches.drop(1)) {
@@ -750,6 +740,10 @@ internal fun ConversationPage(
                                     }
                                 }
                             }
+                            for (group in route.explanations.groupBy { it.procedure.id }.values) {
+                                ProcedureReasons(group, state, catalog, greek, chat)
+                            }
+                            MissingAnswers(route.openQuestions(state).filterNot { it == missingDetail }, state, catalog, greek, chat)
                             if (missingDetail != null) {
                                 Text(if (greek) "Μπορεί να υπάρχει και άλλη διαδικασία. Για να το ελέγξουμε, συμπληρώστε το στοιχείο που λείπει."
                                     else tr("One more detail could help us check for other options."), style = fonts.bodyMedium)
@@ -760,13 +754,16 @@ internal fun ConversationPage(
                             } else References(choice, catalog, greek, walk)
                         }
                         ready -> {
-                            // Free text stays out of confirmed facts. Offer the same explicit
-                            // date/region confirmation and correction path as the main guide.
-                            if (missingDetail != null) {
-                                key(missingDetail.key) { ConfirmDetail(state, missingDetail, greek) }
-                            } else {
-                                Text(if (greek) "Οι απαντήσεις σας δεν αρκούν για να προτείνω συγκεκριμένη διαδικασία."
-                                    else tr("I don’t have enough to suggest a procedure for this situation."))
+                            if (route != null) {
+                                if (route.explanations.isNotEmpty()) {
+                                    if (route.explanations.any { !gr.myrights.rules.ReviewPolicy.procedure(catalog, it.procedure) }) {
+                                        DraftGuideLabel(greek)
+                                    }
+                                    for (group in route.explanations.groupBy { it.procedure.id }.values) {
+                                        ProcedureReasons(group, state, catalog, greek, chat)
+                                    }
+                                }
+                                MissingAnswers(route.openQuestions(state), state, catalog, greek, chat)
                             }
                             if (state.hasQuestions()) TextButton({
                                 closeConversation()

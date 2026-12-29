@@ -125,13 +125,15 @@ internal fun References(
 }
 
 @Composable
-internal fun ReferenceLink(id: String, catalog: CatalogPackage, greek: Boolean, label: String? = null) {
+internal fun ReferenceLink(
+    id: String, catalog: CatalogPackage, greek: Boolean, label: String? = null, tagPrefix: String = "source"
+) {
     val context = LocalContext.current
     val repository = (context.applicationContext as MyRightsApplication).catalogRepository
     catalog.sourceById(id)?.let { source ->
         val url = remember(repository, source) { repository.readingLink(source) }
         if (url != null) {
-            ReadingButton(url, id, greek, label)
+            ReadingButton(url, id, greek, label, tagPrefix)
         } else {
             Text(if (greek) "Ο σύνδεσμος δεν είναι διαθέσιμος ακόμη."
                 else tr("This link isn’t available yet."), style = fonts.bodySmall)
@@ -162,7 +164,9 @@ internal fun GazetteLink(law: GazetteLaw, greek: Boolean) {
 }
 
 @Composable
-private fun ReadingButton(url: java.net.URI, id: String, greek: Boolean, label: String?) {
+private fun ReadingButton(
+    url: java.net.URI, id: String, greek: Boolean, label: String?, tagPrefix: String = "source"
+) {
     val context = LocalContext.current
     FilledTonalButton(onClick = {
         // A fixed reference link only. No case, query, attachment or recipient.
@@ -171,7 +175,9 @@ private fun ReadingButton(url: java.net.URI, id: String, greek: Boolean, label: 
                 Toast.makeText(context, if (greek) "Δεν άνοιξε η σελίδα της πηγής." else tr("Couldn’t open this page."),
                     Toast.LENGTH_SHORT).show()
             }
-    }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("source-" + id)) {
+    }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("$tagPrefix-$id"),
+        shape = MaterialTheme.shapes.medium,
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)) {
         Column(Modifier.weight(1f)) {
             if (label != null) Text(label, style = fonts.labelLarge)
             Text(url.host, style = if (label == null) fonts.labelLarge else fonts.bodySmall)

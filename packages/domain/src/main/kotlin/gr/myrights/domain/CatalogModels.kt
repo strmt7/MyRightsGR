@@ -151,7 +151,8 @@ data class ProcedureRecord(
     @SerialName("reading_source_id") val readingSourceId: String? = null,
     @SerialName("next_step_el") val nextStepEl: String? = null,
     @SerialName("next_step_en") val nextStepEn: String? = null,
-    val walkthrough: Walkthrough? = null
+    val walkthrough: Walkthrough? = null,
+    val explanations: List<RouteExplanation> = emptyList()
 )
 
 @Serializable

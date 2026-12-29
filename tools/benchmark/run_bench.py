@@ -40,7 +40,7 @@ def eval_predicate(pred: dict[str, Any], facts: dict[str, Any]) -> str:
     'UNKNOWN'
     """
     key = pred["fact_key"]
-    if key not in facts or facts[key] is None:
+    if key not in facts or facts[key] is None or (isinstance(facts[key], str) and not facts[key].strip()):
         return "UNKNOWN"
     val = facts[key]
     op = pred["op"]
@@ -63,7 +63,9 @@ def eval_predicate(pred: dict[str, Any], facts: dict[str, Any]) -> str:
     return "UNKNOWN"
 
 
-def route_deterministic(case: dict[str, Any], procedures: list[dict[str, Any]]) -> dict[str, Any]:
+def route_deterministic(
+    case: dict[str, Any], procedures: list[dict[str, Any]], initial_links: list[tuple[str, str]]
+) -> dict[str, Any]:
     facts = case["confirmed_facts"]
     if facts.get("is_emergency") is True:
         return {
@@ -71,34 +73,54 @@ def route_deterministic(case: dict[str, Any], procedures: list[dict[str, Any]]) 
             "eligible": ["proc_emergency_112"],
             "missing": [],
             "abstain": False,
+            "earlier": [],
+            "explanations": [],
         }
 
     eligible: list[str] = []
-    missing_critical: set[str] = set()
+    pending: dict[str, list[str]] = {}
+    explanations: list[str] = []
+    explained: set[str] = set()
 
     for proc in procedures:
         if proc["id"] == "proc_emergency_112":
             continue
         results = [(p, eval_predicate(p, facts)) for p in proc["predicates"]]
         if any(res == "FALSE" for _, res in results):
+            outcomes = {p["fact_key"]: res for p, res in results}
+            if outcomes.get("sector") == "TRUE":
+                for note in proc.get("explanations", []):
+                    key = note["fact_key"]
+                    answer = facts.get(key)
+                    if isinstance(answer, bool):
+                        answer = str(answer).lower()
+                    if (answer == note["answer"] and outcomes[key] == "FALSE"
+                            and all(outcomes[k] == "TRUE" for k in note["requires"])):
+                        explanations.append(f'{proc["id"]}/{key}/{answer}')
+                        explained.add(proc["id"])
             continue
         unknown_crit = [p["fact_key"] for p, res in results if res == "UNKNOWN" and p.get("critical")]
         if unknown_crit:
             # Track missing only if the sector itself matched
             sector_pred = next((p for p in proc["predicates"] if p["fact_key"] == "sector"), None)
             if sector_pred and eval_predicate(sector_pred, facts) == "TRUE":
-                missing_critical.update(unknown_crit)
+                pending[proc["id"]] = unknown_crit
             continue
         eligible.append(proc["id"])
 
-    if "sector" not in facts:
+    follow_ups = set(eligible) | set(pending) | explained
+    completed = {a for a, b in initial_links if b in follow_ups and facts.get("prior_company_contact") is True}
+    missing_critical = {key for pid, keys in pending.items() if pid not in completed for key in keys}
+    if not str(facts.get("sector") or "").strip():
         missing_critical.add("sector")
 
     return {
         "emergency": False,
         "eligible": eligible,
         "missing": sorted(missing_critical),
-        "abstain": len(eligible) == 0,
+        "earlier": sorted(completed.intersection(eligible)),
+        "explanations": sorted(explanations),
+        "abstain": not set(eligible) - completed,
     }
 
 
@@ -114,6 +136,7 @@ def main() -> int:
         (DATA_DIR / "procedures" / "edges.json").read_text(encoding="utf-8")
     ) if e.get("initial_contact") and e["relation"] == "escalates_to"]
     earlier_count = 0
+    checked_reasons = 0
     fact_sets = set()
     total = len(cases)
     emerg_total = 0
@@ -126,12 +149,15 @@ def main() -> int:
     failures: list[dict[str, Any]] = []
 
     for c in cases:
-        out = route_deterministic(c, procedures)
+        out = route_deterministic(c, procedures, initial_links)
         expected = set(c["expected_procedure_ids"])
         actual = set(out["eligible"])
         fact_sets.add(json.dumps(c["confirmed_facts"], sort_keys=True))
-        earlier = {a for a, b in initial_links if a in actual and b in actual
-                   and c["confirmed_facts"].get("prior_company_contact") is True}
+        earlier = set(out["earlier"])
+        if "expected_explanations" in c:
+            checked_reasons += 1
+            if sorted(c["expected_explanations"]) != out["explanations"]:
+                failures.append({"id": c["id"], "reason": "incorrect_explanation", "got": out["explanations"]})
         if actual == expected:
             exact_sets += 1
         if earlier:
@@ -193,6 +219,7 @@ def main() -> int:
         "exact_procedure_sets": exact_sets,
         "distinct_confirmed_fact_sets": len(fact_sets),
         "cases_with_earlier_contact": earlier_count,
+        "cases_checking_explanations": checked_reasons,
         "unknown_or_empty_source_references": sorted(invalid_refs),
         "failures_count": len(failures),
         "sample_failures": failures[:10],

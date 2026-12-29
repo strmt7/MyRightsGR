@@ -48,6 +48,9 @@ import gr.myrights.app.ui.Personalization
 import gr.myrights.app.ui.ReadingSize
 import gr.myrights.app.ui.SettingsSection
 import gr.myrights.app.ui.GuideSteps
+import gr.myrights.app.ui.ProcedureReasons
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonPrimitive
 import gr.myrights.app.ui.Translations
 import gr.myrights.app.ui.LocalLanguage
 import java.util.Locale
@@ -1193,7 +1196,8 @@ class SettingsJourneyTest {
         val rights = "Πρόσβαση, διόρθωση, διαγραφή ή άλλο δικαίωμα"
         tapSetting(rights)
         answerGuide("prior_company_contact", "Ναι")
-        answerGuide("privacy_unresolved", "Ναι")
+        answerGuide("privacy_reply", "Επιλέξτε απάντηση")
+        tapSetting("Η προθεσμία πέρασε χωρίς να μου απαντήσουν")
         answerGuide("privacy_issue", rights)
         tapSetting("Σένγκεν, VIS, Eurodac ή ΕΚΑΝΑ")
         answerGuide("privacy_system", "Επιλέξτε απάντηση")
@@ -1202,7 +1206,7 @@ class SettingsJourneyTest {
             val state = ViewModelProvider(it)[Session::class.java].intake
             assertEquals("vis", state.facts()["privacy_system"])
             assertFalse("prior_company_contact" in state.facts())
-            assertFalse("privacy_unresolved" in state.facts())
+            assertFalse("privacy_reply" in state.facts())
         }
         page.performScrollToNode(hasTextExactly("Συνέχεια"))
         compose.onNodeWithText("Συνέχεια").performScrollTo().performClick()
@@ -1248,12 +1252,14 @@ class SettingsJourneyTest {
         answerGuide("seller_location", "Επιλέξτε απάντηση")
         tapSetting("Ελλάδα")
         answerGuide("lawful_receipt", "Ναι")
+        answerGuide("consumer_year_passed", "Όχι")
         answerGuide("court_filed", "Όχι")
         answerGuide("seller_location", "Ελλάδα")
         tapSetting("Άλλη χώρα της ΕΕ")
         scenario.onActivity {
             val state = ViewModelProvider(it)[Session::class.java].intake
             assertFalse("lawful_receipt" in state.facts())
+            assertFalse("consumer_year_passed" in state.facts())
             assertFalse("court_filed" in state.facts())
         }
         answerGuide("resident_gr", "Ναι")
@@ -1304,7 +1310,8 @@ class SettingsJourneyTest {
         answerGuide("insurance_private", "Ναι")
         answerGuide("insurance_in_time", "Ναι")
         answerGuide("insurance_goal", "Να ζητήσω έλεγχο από την Τράπεζα της Ελλάδος")
-        answerGuide("insurance_reply_problem", "Ναι")
+        answerGuide("insurance_reply", "Επιλέξτε απάντηση")
+        tapSetting("Πέρασαν 50 ημερολογιακές ημέρες χωρίς απάντηση")
         scenario.onActivity {
             val state = ViewModelProvider(it)[Session::class.java].intake
             assertEquals("review", state.facts()["insurance_goal"])
@@ -1367,6 +1374,137 @@ class SettingsJourneyTest {
             val state = ViewModelProvider(it)[Session::class.java].intake
             assertFalse("postal_committee" in state.answers)
         }
+    }
+
+    @Test fun expiredPostalComplaintExplainsTheLimitAndAcceptsACorrection() = fixture { scenario ->
+        openTopic("Αποστολές δεμάτων")
+        val page = compose.onNodeWithTag("guide-page")
+        answerGuide("prior_company_contact", "Ναι")
+        answerGuide("eett_unresolved", "Ναι")
+        answerGuide("postal_in_time", "Όχι")
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        tapSetting("Συνέχεια")
+        val tag = "reason-proc_eett_courier_escalation-"
+        page.performScrollToNode(hasTestTag(tag + "postal_in_time"))
+        compose.onNodeWithTag(tag + "postal_in_time").performScrollTo().assertIsDisplayed()
+            .assertTextContains("έξι μήνες", substring = true)
+        for (link in listOf("src_eett_postal", "src_postal_steps", "src_gr_postal")) {
+            page.performScrollToNode(hasTestTag(tag + link))
+            compose.onNodeWithTag(tag + link).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        }
+        compose.onNodeWithTag("detail-event_date").assertDoesNotExist()
+        page.performScrollToNode(hasTestTag("correct-postal_in_time"))
+        compose.onNodeWithTag("correct-postal_in_time").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNode(hasTextExactly("Ναι") and hasAnyAncestor(hasTestTag("edit-postal_in_time")))
+            .performScrollTo().performClick()
+        compose.waitForIdle()
+        val missing = hasTestTag("missing-postal_committee")
+        page.performScrollToNode(missing)
+        compose.onNode(hasTextExactly("Όχι") and hasAnyAncestor(missing)).performScrollTo().performClick()
+        compose.waitForIdle()
+        page.performScrollToNode(hasTestTag(tag + "postal_committee"))
+        compose.onNodeWithTag(tag + "postal_committee").performScrollTo()
+            .assertTextContains("Επιτροπή Επίλυσης Διαφορών", substring = true)
+        compose.onNodeWithTag(tag + "postal_in_time").assertDoesNotExist()
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[Session::class.java].intake
+            assertEquals("true", state.facts()["postal_in_time"])
+            assertEquals("false", state.facts()["postal_committee"])
+        }
+    }
+
+    @Test fun anUnknownContactCanBeCompletedDirectlyInResults() = fixture { scenario ->
+        openTopic("Ρεύμα και φυσικό αέριο")
+        val page = compose.onNodeWithTag("guide-page")
+        answerGuide("prior_company_contact", "Ναι")
+        answerGuide("energy_on_portal", "Δεν γνωρίζω")
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        tapSetting("Συνέχεια")
+        val question = hasTestTag("missing-energy_on_portal")
+        page.performScrollToNode(question)
+        compose.onNodeWithTag("reasons-proc_raaey_energy_complaint").assertDoesNotExist()
+        compose.onNode(hasTextExactly("Όχι") and hasAnyAncestor(question)).performScrollTo().performClick()
+        compose.waitForIdle()
+        val why = "reason-proc_raaey_energy_complaint-"
+        page.performScrollToNode(hasTestTag(why + "energy_on_portal"))
+        compose.onNodeWithTag(why + "energy_on_portal").performScrollTo().assertTextContains("MyRAE", substring = true)
+        compose.onNodeWithTag(why + "src_energy_portal").performScrollTo().assertHasClickAction()
+        compose.onNode(question).assertDoesNotExist()
+        scenario.onActivity {
+            assertEquals("false", ViewModelProvider(it)[Session::class.java].intake.facts()["energy_on_portal"])
+        }
+    }
+
+    @Test fun multipleBarriersAppearTogetherWithOneLinkPerOfficialSource() = fixture {
+        openTopic("Αγορές και εγγυήσεις")
+        val page = compose.onNodeWithTag("guide-page")
+        answerGuide("counterparty_type", "Με επιχείρηση")
+        for (field in listOf("personal_purchase", "prior_company_contact", "unresolved")) answerGuide(field, "Ναι")
+        answerGuide("seller_location", "Επιλέξτε απάντηση")
+        tapSetting("Ελλάδα")
+        answerGuide("lawful_receipt", "Όχι")
+        answerGuide("court_filed", "Ναι")
+        answerGuide("consumer_year_passed", "Ναι")
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        tapSetting("Συνέχεια")
+        val tag = "reason-proc_synigoros_katanaloti_adr-"
+        for (name in listOf("lawful_receipt", "court_filed", "consumer_year_passed")) {
+            page.performScrollToNode(hasTestTag(tag + name))
+            compose.onNodeWithTag(tag + name).performScrollTo().assertIsDisplayed()
+        }
+        for (source in listOf("src_synigoros_katanaloti", "src_ombudsman_limit")) {
+            page.performScrollToNode(hasTestTag(tag + source))
+            compose.onNodeWithTag(tag + source).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
+    @Test fun chatAsksForMissingEvidenceWithoutRepeatingTheComplaintOrGuessing() = fixture { scenario ->
+        openAssistant(scenario)
+        compose.onNodeWithText("Μήνυμα").performTextInput("Το δέμα χάθηκε στη μεταφορά με courier")
+        compose.onNodeWithContentDescription("Αποστολή").performClick()
+        compose.waitForIdle()
+        val transcript = compose.onNodeWithTag("chat-transcript")
+        transcript.performScrollToNode(hasTestTag("chat-topic-courier"))
+        compose.onNodeWithTag("chat-topic-courier").performClick()
+        fun choose(label: String) {
+            compose.waitForIdle()
+            val reply = hasTextExactly(label) and androidx.compose.ui.test.hasClickAction()
+            transcript.performScrollToNode(reply)
+            compose.onNode(reply).performScrollTo().performClick()
+        }
+        choose("Ναι")
+        choose("Ναι")
+        choose("Δεν γνωρίζω")
+        compose.waitForIdle()
+        val field = hasTestTag("missing-postal_in_time")
+        transcript.performScrollToNode(field)
+        compose.onNodeWithTag("reasons-proc_eett_courier_escalation").assertDoesNotExist()
+        compose.onNode(hasTextExactly("Όχι") and hasAnyAncestor(field)).performScrollTo().performClick()
+        compose.waitForIdle()
+        val tag = "reason-proc_eett_courier_escalation-"
+        transcript.performScrollToNode(hasTestTag(tag + "postal_in_time"))
+        compose.onNodeWithTag(tag + "postal_in_time").performScrollTo().assertTextContains("έξι μήνες", substring = true)
+        compose.onNodeWithTag(tag + "src_postal_steps").performScrollTo().assertHasClickAction()
+        compose.onNodeWithTag("detail-event_date").assertDoesNotExist()
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[Session::class.java].intake.chat.intake
+            assertEquals("false", state.facts()["postal_in_time"])
+            assertFalse("postal_committee" in state.facts())
+        }
+        compose.onNodeWithTag("correct-postal_in_time").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNode(hasTextExactly("Ναι") and hasAnyAncestor(hasTestTag("edit-postal_in_time")))
+            .performScrollTo().performClick()
+        choose("Ναι")
+        tapSetting("Δείτε τον οδηγό")
+        scenario.onActivity {
+            val guide = requireNotNull(ViewModelProvider(it)[Session::class.java].intake.chatGuide)
+            assertEquals("true", guide.facts()["postal_in_time"])
+            assertEquals("true", guide.facts()["postal_committee"])
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
     }
 
     @Test fun guideRetainsAnswersAcrossEveryTabAndEmergencyOverlay() = fixture { scenario ->
@@ -1887,6 +2025,81 @@ class SettingsJourneyTest {
             }
             assertEquals(code, all.size, labels.distinct().size)
         }
+    }
+
+    @Test fun everyExplanationFitsAndNamesItsSourcesInEveryLanguage() = fixture { scenario ->
+        val catalog = app.catalogRepository.loadActiveCatalog()
+        val engine = gr.myrights.rules.RightsGraphEngine(catalog)
+        val conditions = catalog.procedures.flatMap { p ->
+            p.explanations.map { note ->
+                val state = gr.myrights.app.ui.Intake()
+                fun value(key: String): String {
+                    val raw = p.predicates.single { it.factKey == key }.value
+                    val choice = (raw as? JsonArray)?.first() ?: raw
+                    return (choice as JsonPrimitive).content
+                }
+                state.choose(sectors.single { it.key == value("sector") })
+                for (key in note.requires) state.answer(key, value(key))
+                assertTrue(note.factKey, state.isRelevant(note.factKey))
+                state.answer(note.factKey, note.answer)
+                val result = engine.route(state.facts())
+                state to result.explanations.single { it.procedure == p && it.note == note }
+            }
+        }
+        assertTrue(conditions.isNotEmpty())
+        val overflow = mutableListOf<String>()
+        try {
+            for (code in listOf("el", "en", "sq", "ro", "bg", "sr", "tr")) {
+                val config = Configuration(app.resources.configuration).apply { setLocale(Locale.forLanguageTag(code)) }
+                val resources = app.createConfigurationContext(config).resources
+                Translations.load(app, code)
+                for ((state, condition) in conditions) {
+                    val item = condition.note
+                    val label = "$code ${condition.procedure.id}/${item.factKey}/${item.answer}"
+                    fun fits(el: String, en: String) {
+                        val layout = mutableListOf<TextLayoutResult>()
+                        val text = if (code == "el") el else gr.myrights.app.ui.tr(en)
+                        compose.onNodeWithText(text, useUnmergedTree = true)
+                            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(label, it(layout)) }
+                        val result = layout.single()
+                        if (result.hasVisualOverflow) {
+                            overflow.add("$label ${text.take(28)} ${result.size} ${result.layoutInput.constraints} " +
+                                "width=${result.multiParagraph.width} height=${result.multiParagraph.height} " +
+                                "last=${result.getLineRight(result.lineCount - 1)} bottom=${result.getLineBottom(result.lineCount - 1)}")
+                        }
+                        assertEquals(label, text.length, result.getLineEnd(result.lineCount - 1))
+                    }
+                    scenario.onActivity { activity ->
+                        activity.setContent {
+                            CompositionLocalProvider(LocalLanguage provides code, LocalResources provides resources,
+                                LocalDensity provides Density(LocalDensity.current.density, 2f)) {
+                                MyRightsTheme {
+                                    Column(Modifier.width(244.dp).verticalScroll(rememberScrollState())) {
+                                        ProcedureReasons(listOf(condition), state, catalog, code == "el")
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    compose.waitForIdle()
+                    fits(condition.procedure.titleEl, condition.procedure.titleEn)
+                    fits(item.headlineEl, item.headlineEn)
+                    fits(item.reasonEl, item.reasonEn)
+                    fits(item.nextEl, item.nextEn)
+                    compose.onNodeWithTag("correct-" + item.factKey).assertHasClickAction()
+                    for (id in item.sourceIds) {
+                        val source = requireNotNull(catalog.sourceById(id))
+                        fits(source.titleEl, source.titleEn)
+                        compose.onNodeWithTag("reason-" + condition.procedure.id + "-" + id)
+                            .performScrollTo().assertIsDisplayed().assertHasClickAction()
+                    }
+                }
+            }
+            assertTrue("${overflow.size} overflows\n" + overflow.take(12).joinToString("\n"), overflow.isEmpty())
+        } finally {
+            Translations.load(app, "el")
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
     }
 
     @Test fun everyWalkthroughHasReadableStepsAndNamedLinksInAllLanguages() = fixture { scenario ->

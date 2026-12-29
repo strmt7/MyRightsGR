@@ -51,6 +51,9 @@ class IntakeTest {
         assertTrue(routeIds().isEmpty())
         state.answer("lawful_receipt", "true")
         state.answer("court_filed", "false")
+        assertTrue(routeIds().isEmpty())
+        assertTrue("consumer_year_passed" in engine.route(state.facts()).missingCriticalFacts)
+        state.answer("consumer_year_passed", "false")
         assertEquals(listOf("proc_synigoros_katanaloti_adr"), routeIds())
         state.answer("counterparty_type", "public_authority")
         assertEquals(setOf("sector", "counterparty_type"), state.facts().keys)
@@ -67,7 +70,7 @@ class IntakeTest {
         state.answer("bank_applicant", "true")
         state.answer("bank_in_time", "true")
         state.answer("participating_provider", "true")
-        state.answer("policy_or_restructuring", "false")
+        state.answer("bank_dispute", "other")
         assertEquals("proc_hobis_mediation", engine.route(state.facts()).eligible.single().procedure.id)
         state.answer("financial_proceedings", "true")
         assertTrue(engine.route(state.facts()).abstained)
@@ -82,7 +85,7 @@ class IntakeTest {
         fun route() = engine.route(state.facts()).eligible.singleOrNull()?.procedure?.id
         state.answer("bank_request", "complaint")
         state.answer("prior_company_contact", "false")
-        state.answer("financial_proceedings", "false")
+        assertFalse(state.isRelevant("financial_proceedings"))
         assertEquals("proc_bank_complaint_step1", route())
         state.answer("bank_request", "statement")
         assertEquals(setOf("bank_request", "sector"), state.facts().keys)
@@ -117,12 +120,12 @@ class IntakeTest {
         state.answer("insurance_goal", "review")
         assertTrue(specific.none { it in state.answers || state.isRelevant(it) })
         assertNull(route())
-        state.answer("insurance_reply_problem", "false")
+        state.answer("insurance_reply", "reasoned")
         assertNull(route())
-        state.answer("insurance_reply_problem", "true")
+        state.answer("insurance_reply", "unexplained")
         assertEquals("proc_insurer_supervision", route())
         state.answer("finance_unresolved", "false")
-        assertTrue(listOf("insurance_goal", "insurance_reply_problem").none { it in state.answers })
+        assertTrue(listOf("insurance_goal", "insurance_reply").none { it in state.answers })
         assertNull(route())
         state.answer("insurance_role", "")
         assertEquals(setOf("sector"), state.facts().keys)
@@ -240,7 +243,13 @@ class IntakeTest {
             assertEquals(id, expected, ids - actual.earlierContactIds)
             if (actual.earlierContactIds.isNotEmpty()) {
                 assertEquals(id, "true", facts["prior_company_contact"])
-                assertTrue(id, actual.eligible.first().procedure.id in expected)
+                if (expected.isNotEmpty()) assertTrue(id, actual.eligible.first().procedure.id in expected)
+            }
+            row["expected_explanations"]?.let { reasons ->
+                val expectedReasons = reasons.jsonArray.map { it.jsonPrimitive.content }.sorted()
+                assertEquals(id, expectedReasons, actual.explanations.map {
+                    it.procedure.id + "/" + it.note.factKey + "/" + it.note.answer
+                }.sorted())
             }
             if (row.getValue("tags").jsonArray.contains(JsonPrimitive("exact"))) {
                 assertEquals(id, expected, ids)

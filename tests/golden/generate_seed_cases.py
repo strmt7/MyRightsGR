@@ -86,7 +86,7 @@ def build_cases() -> list[dict]:
     # Confirm these facts explicitly. A complaint description does not establish them.
     shopping = dict(sector="consumer", counterparty_type="private_business", personal_purchase=True)
     dispute = dict(**shopping, prior_company_contact=True, unresolved=True)
-    domestic = dict(**dispute, seller_location="gr", lawful_receipt=True, court_filed=False)
+    domestic = dict(**dispute, seller_location="gr", lawful_receipt=True, court_filed=False, consumer_year_passed=False)
     cross_border = dict(**dispute, seller_location="other_eu", resident_gr=True, purchase_proof=True, pending_in_court=False)
     # 2. Consumer withdrawal & warranty & ADR (40 cases)
     for i in range(10):
@@ -194,7 +194,8 @@ def build_cases() -> list[dict]:
             "el" if i % 2 == 0 else "en",
             f"Υπερβολικός εκκαθαριστικός λογαριασμός ρεύματος #{i}" if i % 2 == 0 else f"Electricity bill dispute with supplier #{i}",
             {"sector": "energy", "prior_company_contact": prior, **({"energy_on_portal": i >= 8} if prior else {})},
-            ["proc_raaey_energy_complaint"] if i >= 8 else ["proc_energy_provider_step1"],
+            ["proc_raaey_energy_complaint"] if i >= 8 else ([] if prior else ["proc_energy_provider_step1"]),
+            abstain=prior and i < 8,
             cats=["energy_water"],
         )
     for i in range(8):
@@ -222,19 +223,20 @@ def build_cases() -> list[dict]:
                 f"Diagrafi prosopika dedomena gdpr #{i}",
             ][i % 3],
             {"sector": "privacy", "privacy_issue": "rights", "prior_company_contact": prior,
-             **({"privacy_unresolved": i >= 15} if prior else {})},
-            ["proc_dpa_complaint"] if i >= 15 else ["proc_gdpr_dsr_controller"],
+             **({"privacy_reply": "late" if i >= 15 else "waiting"} if prior else {})},
+            ["proc_dpa_complaint"] if i >= 15 else ([] if prior else ["proc_gdpr_dsr_controller"]),
+            abstain=prior and i < 15,
             cats=["privacy"],
         )
 
     # 7. Banking, Insurance & EU261 Flights (24 cases)
-    bank = dict(sector="banking", bank_request="complaint", prior_company_contact=False, financial_proceedings=False)
+    bank = dict(sector="banking", bank_request="complaint", prior_company_contact=False)
     mediation = dict(bank, prior_company_contact=True, finance_unresolved=True, bank_applicant=True,
-                     bank_in_time=True, participating_provider=True, policy_or_restructuring=False)
+                     bank_in_time=True, participating_provider=True, financial_proceedings=False, bank_dispute="other")
     insured = dict(sector="insurance", insurance_role=True, prior_company_contact=True, finance_unresolved=True)
     settlement = dict(insured, insurance_goal="mediation", insurance_private=True, insurer_in_gr=True,
                       court_filed=False, insurance_receipt=True, insurance_in_time=True)
-    supervision = dict(insured, insurance_goal="review", insurance_reply_problem=True)
+    supervision = dict(insured, insurance_goal="review", insurance_reply="late")
     request = dict(sector="banking", bank_request="statement", borrower_role=True, statement_provided=False)
     for i in range(10):
         prior = i >= 5
@@ -526,7 +528,7 @@ def build_cases() -> list[dict]:
         ("Court already examined the dispute", mediation, {"financial_proceedings": True}),
         ("Participant status unknown", bank, {"prior_company_contact": True}),
         ("Provider does not participate", mediation, {"participating_provider": False}),
-        ("Request for debt restructuring", mediation, {"policy_or_restructuring": True}),
+        ("Request for debt restructuring", mediation, {"bank_dispute": "restructuring"}),
     ]:
         add("mediation_boundary", "en", text, {**base, **changes}, [], abstain=True)
     for text, data, expected in [
@@ -539,7 +541,7 @@ def build_cases() -> list[dict]:
         add("finance", "el", text, data, [expected], cats=["banking_finance"], tags=["finance", "exact"])
     for text, data in [
         ("The insurer has already resolved it", dict(supervision, finance_unresolved=False)),
-        ("No evidence of a late or unsubstantiated reply", dict(supervision, insurance_reply_problem=False)),
+        ("No evidence of a late or unsubstantiated reply", dict(supervision, insurance_reply="reasoned")),
         ("No stated role in the insurance policy", dict(supervision, insurance_role=False)),
         ("Insurance action already before a court", dict(settlement, court_filed=True)),
         ("Private mediation outside the filing period", dict(settlement, insurance_in_time=False)),
@@ -552,7 +554,7 @@ def build_cases() -> list[dict]:
         ("Unauthorised third party", dict(request, borrower_role=False)),
     ]:
         add("finance", "en", text, data, [], abstain=True)
-    for key in ["financial_proceedings", "participating_provider", "policy_or_restructuring",
+    for key in ["financial_proceedings", "participating_provider", "bank_dispute",
                 "finance_unresolved", "bank_in_time", "bank_applicant"]:
         incomplete = {k: v for k, v in mediation.items() if k != key}
         add("banking", "en", "Missing check " + key, incomplete, [], missing=[key],
@@ -594,6 +596,86 @@ def build_cases() -> list[dict]:
     ]:
         add("privacy_boundaries", "en", "I am unsure about " + missing[0], facts, [],
             missing=missing, abstain=True)
+
+    # Each explanation has a hand-specified trigger. A partial application, another
+    # authority or an expired procedural window never decides the underlying claim.
+    def check_reasons(text: str, data: dict, procedure: str, keys: list[str], routes: list[str] | None = None):
+        add("explained", "en", text, data, routes or [], abstain=not routes)
+        cases[-1]["expected_explanations"] = [
+            f"proc_{procedure}/{key}/{str(data[key]).lower()}" for key in keys
+        ]
+
+    shop = "consumer_merchant_step1"
+    adr = "synigoros_katanaloti_adr"
+    ecc = "ecc_greece_cross_border"
+    for kind in ("individual", "public_authority"):
+        check_reasons("I did not buy it from a trader", dict(domestic, counterparty_type=kind),
+                      shop, ["counterparty_type"])
+    check_reasons("My shop bought supplies", dict(shopping, personal_purchase=False), shop, ["personal_purchase"])
+    check_reasons("I changed my mind about a shop purchase",
+                  dict(shopping, issue_type="change_mind", contract_channel="store", prior_company_contact=False),
+                  "consumer_withdrawal_14d", ["contract_channel"], ["proc_consumer_merchant_step1"])
+    check_reasons("They fixed the issue", dict(dispute, unresolved=False), adr, ["unresolved"])
+    check_reasons("No receipt, court case and out of time", dict(
+        domestic, lawful_receipt=False, court_filed=True, consumer_year_passed=True
+    ), adr, ["lawful_receipt", "court_filed", "consumer_year_passed"])
+    check_reasons("Exactly one year since I learnt about it", domestic.copy(), adr, [], ["proc_" + adr])
+    check_reasons("The seller is based outside the network", dict(dispute, seller_location="other"),
+                  ecc, ["seller_location"])
+    check_reasons("Court dispute abroad with no transaction record", dict(
+        cross_border, resident_gr=False, purchase_proof=False, pending_in_court=True
+    ), ecc, ["resident_gr", "purchase_proof", "pending_in_court"])
+
+    for sector in ("telecom", "courier"):
+        follow = dict(sector=sector, prior_company_contact=True)
+        check_reasons("My provider resolved it", dict(follow, eett_unresolved=False),
+                      "eett_" + sector + "_escalation", ["eett_unresolved"])
+    tel = dict(sector="telecom", prior_company_contact=True, eett_unresolved=True)
+    check_reasons("I have no reference", dict(tel, telecom_reference=False),
+                  "eett_telecom_escalation", ["telecom_reference"])
+    parcel = dict(tel, sector="courier")
+    post = "eett_courier_escalation"
+    check_reasons("My complaint was late", dict(parcel, postal_in_time=False, postal_committee=False),
+                  post, ["postal_in_time"])
+    check_reasons("No committee request", dict(parcel, postal_in_time=True, postal_committee=False),
+                  post, ["postal_committee"])
+    check_reasons("I am not sure when I wrote to them", dict(parcel, postal_in_time="  "), post, [])
+    check_reasons("I wrote outside the portal",
+                  dict(sector="energy", prior_company_contact=True, energy_on_portal=False),
+                  "raaey_energy_complaint", ["energy_on_portal"])
+    for reply in ("waiting", "satisfied", "late", "incomplete"):
+        check_reasons("Status of my data request", dict(
+            sector="privacy", privacy_issue="rights", prior_company_contact=True, privacy_reply=reply
+        ), "dpa_complaint", ["privacy_reply"] if reply in ("waiting", "satisfied") else [],
+            ["proc_dpa_complaint"] if reply in ("late", "incomplete") else [])
+    for change in (
+        dict(finance_unresolved=False), dict(financial_proceedings=True), dict(bank_applicant=False),
+        dict(participating_provider=False), dict(bank_dispute="restructuring"),
+        dict(bank_dispute="policy"), dict(bank_in_time=False)
+    ):
+        check_reasons("Check this financial complaint", dict(mediation, **change),
+                      "hobis_mediation", list(change))
+    check_reasons("I lack authority to act", dict(request, borrower_role=False),
+                  "servicer_breakdown", ["borrower_role"])
+    check_reasons("I have no role under this policy", dict(insured, insurance_role=False),
+                  "insurer_first", ["insurance_role"])
+    for change in (
+        dict(court_filed=True), dict(finance_unresolved=False), dict(insurance_private=False),
+        dict(insurer_in_gr=False), dict(insurance_receipt=False), dict(insurance_in_time=False)
+    ):
+        check_reasons("Check access to mediation for my insurance dispute", dict(settlement, **change),
+                      "insurance_dispute", list(change))
+    for reply in ("waiting", "reasoned"):
+        check_reasons("Check whether I can complain about my insurer", dict(supervision, insurance_reply=reply),
+                      "insurer_supervision", ["insurance_reply"])
+    for kind in ("individual", "private_business"):
+        check_reasons("This is not a public body", dict(sector="public_admin", counterparty_type=kind),
+                      "synigoros_politi", ["counterparty_type"])
+    public = dict(sector="public_admin", counterparty_type="public_authority")
+    check_reasons("Neither of those jurisdictions", dict(public, public_scope="other"),
+                  "synigoros_politi", ["public_scope"])
+    check_reasons("Already raised in court", dict(public, public_scope="eu_right", court_filed=True),
+                  "solvit_eu_public", ["court_filed"])
     return cases
 
 

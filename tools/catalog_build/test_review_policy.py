@@ -89,6 +89,46 @@ class ReviewInputTest(unittest.TestCase):
         walk["items"][1]["link_id"] = "s"
         self.assertTrue(builder.validate_catalog(self.cat))
 
+    def test_explanation_must_contradict_its_own_rule_and_bind_all_translations(self):
+        p = self.cat["procedures"][0]
+        p["predicates"] = [dict(fact_key=key, op="equals", value=value, critical=True)
+                           for key, value in (("sector", "parcel"), ("prior", True), ("timely", True))]
+        note = dict(fact_key="timely", answer="false", requires=["prior"], source_ids=["s"],
+                    headline_el="Προθεσμία", headline_en="Time limit",
+                    reason_el="Έληξε.", reason_en="It expired.",
+                    next_el="Ελέγξτε την ημερομηνία.", next_en="Check the date.")
+        p["explanations"] = [note]
+        self.assertEqual([], builder.validate_catalog(self.cat))
+        with self.assertRaises(ValueError):
+            review_digest(self.cat, self.packs)
+        for code, pack in self.packs.items():
+            for field in ("headline_en", "reason_en"):
+                pack[note[field]] = code + " " + field
+        digest = review_digest(self.cat, self.packs)
+        for field in ("headline_en", "reason_en", "next_en"):
+            modified = deepcopy(self.packs)
+            modified["bg"][note[field]] += " change"
+            self.assertNotEqual(digest, review_digest(self.cat, modified))
+        for change in (
+            dict(fact_key="sector"), dict(answer="true"), dict(answer=""), dict(fact_key="missing"),
+            dict(requires=["other"]), dict(requires=["timely"]), dict(requires=["prior", "prior"]),
+            dict(source_ids=[]), dict(source_ids=["other"]), dict(reason_el=" "), dict(headline_el="Έληξε."),
+            dict(headline_en="x" * 161), dict(next_en="It expired."), dict(next_el="https://example.org"),
+        ):
+            candidate = deepcopy(self.cat)
+            candidate["procedures"][0]["explanations"][0].update(change)
+            self.assertTrue(builder.validate_catalog(candidate), change)
+        p["explanations"].append(deepcopy(note))
+        self.assertTrue(builder.validate_catalog(self.cat))
+        p["explanations"].pop()
+        p["predicates"][1]["critical"] = False
+        self.assertTrue(builder.validate_catalog(self.cat))
+        p["predicates"][1]["critical"] = True
+        p["predicates"][2].update(op="in", value=["fast", "slower"])
+        self.assertEqual([], builder.validate_catalog(self.cat))
+        note["answer"] = "fast"
+        self.assertTrue(builder.validate_catalog(self.cat))
+
     def test_summary_limit_is_exclusive_to_the_linked_form(self):
         p = self.cat["procedures"][0]
         self.cat["sources"][0]["url"] = p["channel"]["official_url"]

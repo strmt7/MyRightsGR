@@ -6,6 +6,7 @@ import gr.myrights.app.BuildConfig
 import gr.myrights.app.security.VaultStore
 import gr.myrights.domain.CatalogManifest
 import gr.myrights.domain.SourceRecord
+import gr.myrights.domain.validExplanations
 import java.net.URI
 import gr.myrights.domain.CatalogPackage
 import gr.myrights.rules.CatalogFreshnessGuard
@@ -78,7 +79,7 @@ internal object CatalogVerifier {
             catalog.authorityById(p.authorityId) != null && p.sourceIds.isNotEmpty() &&
                 p.sourceIds.all { catalog.sourceById(it) != null } &&
                 p.readingSourceId in p.sourceIds && catalog.hasValidFormLimit(p) && catalog.hasValidWebDestination(p) &&
-                p.walkthrough?.isBoundTo(p.sourceIds, p.readingSourceId) != false &&
+                p.validExplanations() && p.walkthrough?.isBoundTo(p.sourceIds, p.readingSourceId) != false &&
                 (p.nextStepEl.isNullOrBlank() == p.nextStepEn.isNullOrBlank()) &&
                 (!p.nextStepEn.isNullOrBlank() || p.deadlineRule != null) &&
                 (p.deadlineRule?.let { it.sourceIds.isNotEmpty() && p.sourceIds.containsAll(it.sourceIds) } ?: true) &&

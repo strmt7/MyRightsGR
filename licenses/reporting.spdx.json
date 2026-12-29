@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "MyRightsGR-SBOM",
-  "documentNamespace": "https://myrights.gr/spdx/714d14d7fe6a121ddc1fcc8b36c4d85d292c64fe8d18be039b1fb8455d695503",
+  "documentNamespace": "https://myrights.gr/spdx/9440a6e8dab411c6ee94e8412cd2177c6c1fa968ab6dcaee93f2a5617c33ab12",
   "creationInfo": {
-    "created": "2026-12-29T13:46:20Z",
+    "created": "2026-12-29T15:28:43Z",
     "creators": [
       "Tool: myrightsgr-generate-sbom-2.0"
     ],
@@ -28,7 +28,7 @@
     {
       "SPDXID": "SPDXRef-Catalog",
       "name": "catalog.json",
-      "versionInfo": "2026.12.29.10",
+      "versionInfo": "2026.12.29.11",
       "filesAnalyzed": false,
       "downloadLocation": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
@@ -37,7 +37,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "161548b394faa790c482b4bf2c202739b6445ad6ba26e979a59a8c2a25112666"
+          "checksumValue": "d6d6428764c7eab46c87cc953094054ff649913d77fad9a1f1779238783dbf65"
         }
       ]
     },

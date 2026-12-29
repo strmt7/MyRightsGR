@@ -1,0 +1,164 @@
+package gr.myrights.app.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import gr.myrights.app.R
+import gr.myrights.domain.CatalogPackage
+import gr.myrights.rules.ExplainedCondition
+import gr.myrights.rules.RoutingResult
+
+internal fun RoutingResult.openQuestions(state: Intake): List<Question> =
+    questions.filter { it.key in missingCriticalFacts && state.isRelevant(it.key) }
+        .map { it.forTopic(state.sector?.key.orEmpty()) }
+
+@Composable
+internal fun Question.answerLabel(greek: Boolean): (String) -> String {
+    val yes = stringResource(R.string.yes_answer)
+    val no = stringResource(R.string.no_answer)
+    val unknown = stringResource(R.string.unknown_answer)
+    return { id ->
+        val answer = options.firstOrNull { it.id == id }
+        when {
+            answer != null -> if (greek) answer.el else tr(answer.en)
+            id == "true" -> yes
+            id == "false" -> no
+            else -> unknown
+        }
+    }
+}
+
+@Composable
+internal fun DraftGuideLabel(greek: Boolean) {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.semantics(mergeDescendants = true) {}) {
+        Icon(Icons.Outlined.Info, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.tertiary)
+        Text(if (greek) "Εκκρεμεί νομικός έλεγχος" else tr("Awaiting legal review of the guides"),
+            style = fonts.bodySmall, color = colors.tertiary)
+    }
+}
+
+/** Keep the scope of each reason visible, especially when another route remains open. */
+@Composable
+internal fun ProcedureReasons(
+    reasons: List<ExplainedCondition>, state: Intake, catalog: CatalogPackage, greek: Boolean,
+    chat: ConversationState? = null
+) {
+    val p = reasons.first().procedure
+    Panel(Modifier.testTag("reasons-" + p.id)) {
+        Text(if (greek) p.titleEl else tr(p.titleEn), Modifier.fillMaxWidth(),
+            style = fonts.labelMedium, color = colors.primary)
+        val current = reasons.all { it.currentIn(catalog) }
+        for ((i, reason) in reasons.withIndex()) {
+            val item = reason.note
+            if (i > 0) HorizontalDivider()
+            val field = questions.singleOrNull { it.key == item.factKey }?.forTopic(state.sector?.key.orEmpty())
+            if (current) {
+                Text(if (greek) item.headlineEl else tr(item.headlineEn), style = fonts.titleLarge,
+                    modifier = Modifier.fillMaxWidth().semantics { heading() })
+                Text(if (greek) item.reasonEl else tr(item.reasonEn),
+                    Modifier.fillMaxWidth().testTag("reason-" + p.id + "-" + item.factKey), style = fonts.bodyMedium)
+                Text(if (greek) item.nextEl else tr(item.nextEn), Modifier.fillMaxWidth(), style = fonts.bodyMedium)
+            }
+            if (field == null || !state.isRelevant(field.key)) continue
+            key(item.factKey, item.answer) {
+                val prompt = if (greek) field.el else tr(field.en)
+                val label = field.answerLabel(greek)
+                var editing by remember { mutableStateOf(false) }
+                if (!current || editing) {
+                    Text(prompt, style = fonts.titleSmall)
+                    if (!editing) Text(label(item.answer), style = fonts.bodyMedium)
+                }
+                if (editing) {
+                    Column(Modifier.fillMaxWidth().testTag("edit-" + item.factKey),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        QuestionHelp(field, catalog, greek)
+                        AnswerChoices(field, state.answers[field.key], greek) { id ->
+                            if (id != item.answer) {
+                                chat?.confirmAnswer(prompt, label(id))
+                                state.answer(field.key, id)
+                            }
+                            editing = false
+                        }
+                    }
+                }
+                TextButton(onClick = { editing = !editing }, modifier = Modifier.testTag("correct-" + item.factKey)) {
+                    if (!editing) {
+                        Icon(Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(6.dp))
+                    }
+                    Text(if (editing) (if (greek) "Άκυρο" else tr("Cancel"))
+                        else if (greek) "Αλλαγή απάντησης" else tr("Change this answer"))
+                }
+            }
+        }
+        if (!current) Notice(if (greek) "Οι πληροφορίες χρειάζονται επανέλεγχο. Συμβουλευτείτε την επίσημη πηγή πριν προχωρήσετε."
+            else tr("This guidance is due for review. Check the official source before acting."))
+        for (id in reasons.flatMap { it.note.sourceIds }.distinct()) {
+            val source = catalog.sourceById(id) ?: continue
+            ReferenceLink(id, catalog, greek, if (greek) source.titleEl else tr(source.titleEn), "reason-" + p.id)
+        }
+    }
+}
+
+@Composable
+internal fun MissingAnswers(
+    fields: List<Question>, state: Intake, catalog: CatalogPackage, greek: Boolean,
+    chat: ConversationState? = null
+) {
+    if (fields.isEmpty()) return
+    Panel(Modifier.testTag("missing-answers")) {
+        Text(if (greek) "Τι μένει να διευκρινιστεί" else tr("Details still to check"),
+            style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
+        for (field in fields) key(field.key) {
+            val prompt = if (greek) field.el else tr(field.en)
+            if (field.key == "event_date" || field.key == "region") {
+                ConfirmDetail(state, field, greek) { chat?.confirmAnswer(prompt, it) }
+            } else {
+                Column(Modifier.fillMaxWidth().testTag("missing-" + field.key),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(prompt, style = fonts.titleSmall)
+                    QuestionHelp(field, catalog, greek)
+                    val label = field.answerLabel(greek)
+                    AnswerChoices(field, state.answers[field.key], greek) { id ->
+                        chat?.confirmAnswer(prompt, label(id))
+                        state.answer(field.key, id)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun QuestionHelp(field: Question, catalog: CatalogPackage, greek: Boolean) {
+    if (field.key == "privacy_reply") {
+        Text(if (greek) "Δείτε πότε παρέλαβαν το αίτημα και αν σας ενημέρωσαν εγκαίρως για παράταση."
+            else tr("Check when the organisation received your request and whether it told you in time about an extension."),
+            style = fonts.bodySmall)
+        ReferenceLink("src_dpa_gr", catalog, greek, tagPrefix = "question")
+    }
+    if (field.key == "participating_provider") {
+        Text(if (greek) "Στην ιστοσελίδα του Μεσολαβητή θα βρείτε τις προϋποθέσεις και τα ιδρύματα που συμμετέχουν."
+            else tr("The Ombudsman’s website lists the criteria and participating providers."), style = fonts.bodySmall)
+        ReferenceLink("src_hobis_scope", catalog, greek)
+    }
+}

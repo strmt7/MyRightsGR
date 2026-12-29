@@ -120,12 +120,12 @@
     "jurisdiction": "GR",
     "sector": "public_admin",
     "official_domain": "synigoros.gr",
-    "official_url": "https://www.synigoros.gr/",
+    "official_url": "https://www.synigoros.gr/el/anafora/ipovoli-anaforas",
     "official_email": null,
     "hotline": null,
-    "requires_taxisnet": true,
+    "requires_taxisnet": false,
     "allows_anonymous": false,
-    "verified_at": "2026-12-24"
+    "verified_at": "2026-12-29"
   },
   {
     "id": "aead",
@@ -232,12 +232,12 @@
     "jurisdiction": "EU_CROSS_BORDER",
     "sector": "eu_cross_border",
     "official_domain": "ec.europa.eu",
-    "official_url": "https://ec.europa.eu/solvit/what-is-solvit/index_el.htm",
+    "official_url": "https://ec.europa.eu/eu-rights/enquiry-complaint-form/home?languageCode=el&origin=solvit-web",
     "official_email": null,
     "hotline": null,
     "requires_taxisnet": false,
     "allows_anonymous": false,
-    "verified_at": "2026-12-24"
+    "verified_at": "2026-12-29"
   },
   {
     "id": "emergency_112",

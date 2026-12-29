@@ -1052,7 +1052,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": true,
-      "court_filed": false
+      "court_filed": false,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1083,7 +1084,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": true,
-      "court_filed": false
+      "court_filed": false,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1114,7 +1116,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": true,
-      "court_filed": false
+      "court_filed": false,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1145,7 +1148,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": true,
-      "court_filed": false
+      "court_filed": false,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1176,7 +1180,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": true,
-      "court_filed": false
+      "court_filed": false,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1207,7 +1212,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": true,
-      "court_filed": false
+      "court_filed": false,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1238,7 +1244,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": true,
-      "court_filed": false
+      "court_filed": false,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1269,7 +1276,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": true,
-      "court_filed": false
+      "court_filed": false,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1300,7 +1308,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": true,
-      "court_filed": false
+      "court_filed": false,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -1331,7 +1340,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": true,
-      "court_filed": false
+      "court_filed": false,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3183,11 +3193,9 @@
     "expected_categories": [
       "energy_water"
     ],
-    "expected_procedure_ids": [
-      "proc_energy_provider_step1"
-    ],
+    "expected_procedure_ids": [],
     "expected_missing_facts": [],
-    "expected_abstain": false,
+    "expected_abstain": true,
     "notes": "",
     "tags": [
       "energy",
@@ -3209,11 +3217,9 @@
     "expected_categories": [
       "energy_water"
     ],
-    "expected_procedure_ids": [
-      "proc_energy_provider_step1"
-    ],
+    "expected_procedure_ids": [],
     "expected_missing_facts": [],
-    "expected_abstain": false,
+    "expected_abstain": true,
     "notes": "",
     "tags": [
       "energy",
@@ -3790,17 +3796,15 @@
       "sector": "privacy",
       "privacy_issue": "rights",
       "prior_company_contact": true,
-      "privacy_unresolved": false
+      "privacy_reply": "waiting"
     },
     "expected_emergency": false,
     "expected_categories": [
       "privacy"
     ],
-    "expected_procedure_ids": [
-      "proc_gdpr_dsr_controller"
-    ],
+    "expected_procedure_ids": [],
     "expected_missing_facts": [],
-    "expected_abstain": false,
+    "expected_abstain": true,
     "notes": "",
     "tags": [
       "privacy_gdpr",
@@ -3817,17 +3821,15 @@
       "sector": "privacy",
       "privacy_issue": "rights",
       "prior_company_contact": true,
-      "privacy_unresolved": false
+      "privacy_reply": "waiting"
     },
     "expected_emergency": false,
     "expected_categories": [
       "privacy"
     ],
-    "expected_procedure_ids": [
-      "proc_gdpr_dsr_controller"
-    ],
+    "expected_procedure_ids": [],
     "expected_missing_facts": [],
-    "expected_abstain": false,
+    "expected_abstain": true,
     "notes": "",
     "tags": [
       "privacy_gdpr",
@@ -3844,17 +3846,15 @@
       "sector": "privacy",
       "privacy_issue": "rights",
       "prior_company_contact": true,
-      "privacy_unresolved": false
+      "privacy_reply": "waiting"
     },
     "expected_emergency": false,
     "expected_categories": [
       "privacy"
     ],
-    "expected_procedure_ids": [
-      "proc_gdpr_dsr_controller"
-    ],
+    "expected_procedure_ids": [],
     "expected_missing_facts": [],
-    "expected_abstain": false,
+    "expected_abstain": true,
     "notes": "",
     "tags": [
       "privacy_gdpr",
@@ -3871,17 +3871,15 @@
       "sector": "privacy",
       "privacy_issue": "rights",
       "prior_company_contact": true,
-      "privacy_unresolved": false
+      "privacy_reply": "waiting"
     },
     "expected_emergency": false,
     "expected_categories": [
       "privacy"
     ],
-    "expected_procedure_ids": [
-      "proc_gdpr_dsr_controller"
-    ],
+    "expected_procedure_ids": [],
     "expected_missing_facts": [],
-    "expected_abstain": false,
+    "expected_abstain": true,
     "notes": "",
     "tags": [
       "privacy_gdpr",
@@ -3898,17 +3896,15 @@
       "sector": "privacy",
       "privacy_issue": "rights",
       "prior_company_contact": true,
-      "privacy_unresolved": false
+      "privacy_reply": "waiting"
     },
     "expected_emergency": false,
     "expected_categories": [
       "privacy"
     ],
-    "expected_procedure_ids": [
-      "proc_gdpr_dsr_controller"
-    ],
+    "expected_procedure_ids": [],
     "expected_missing_facts": [],
-    "expected_abstain": false,
+    "expected_abstain": true,
     "notes": "",
     "tags": [
       "privacy_gdpr",
@@ -3925,7 +3921,7 @@
       "sector": "privacy",
       "privacy_issue": "rights",
       "prior_company_contact": true,
-      "privacy_unresolved": true
+      "privacy_reply": "late"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3952,7 +3948,7 @@
       "sector": "privacy",
       "privacy_issue": "rights",
       "prior_company_contact": true,
-      "privacy_unresolved": true
+      "privacy_reply": "late"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -3979,7 +3975,7 @@
       "sector": "privacy",
       "privacy_issue": "rights",
       "prior_company_contact": true,
-      "privacy_unresolved": true
+      "privacy_reply": "late"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4006,7 +4002,7 @@
       "sector": "privacy",
       "privacy_issue": "rights",
       "prior_company_contact": true,
-      "privacy_unresolved": true
+      "privacy_reply": "late"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4033,7 +4029,7 @@
       "sector": "privacy",
       "privacy_issue": "rights",
       "prior_company_contact": true,
-      "privacy_unresolved": true
+      "privacy_reply": "late"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4059,8 +4055,7 @@
     "confirmed_facts": {
       "sector": "banking",
       "bank_request": "complaint",
-      "prior_company_contact": false,
-      "financial_proceedings": false
+      "prior_company_contact": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4086,8 +4081,7 @@
     "confirmed_facts": {
       "sector": "banking",
       "bank_request": "complaint",
-      "prior_company_contact": false,
-      "financial_proceedings": false
+      "prior_company_contact": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4113,8 +4107,7 @@
     "confirmed_facts": {
       "sector": "banking",
       "bank_request": "complaint",
-      "prior_company_contact": false,
-      "financial_proceedings": false
+      "prior_company_contact": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4140,8 +4133,7 @@
     "confirmed_facts": {
       "sector": "banking",
       "bank_request": "complaint",
-      "prior_company_contact": false,
-      "financial_proceedings": false
+      "prior_company_contact": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4167,8 +4159,7 @@
     "confirmed_facts": {
       "sector": "banking",
       "bank_request": "complaint",
-      "prior_company_contact": false,
-      "financial_proceedings": false
+      "prior_company_contact": false
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4195,12 +4186,12 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": true,
       "bank_applicant": true,
       "bank_in_time": true,
       "participating_provider": true,
-      "policy_or_restructuring": false
+      "financial_proceedings": false,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4227,12 +4218,12 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": true,
       "bank_applicant": true,
       "bank_in_time": true,
       "participating_provider": true,
-      "policy_or_restructuring": false
+      "financial_proceedings": false,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4259,12 +4250,12 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": true,
       "bank_applicant": true,
       "bank_in_time": true,
       "participating_provider": true,
-      "policy_or_restructuring": false
+      "financial_proceedings": false,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4291,12 +4282,12 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": true,
       "bank_applicant": true,
       "bank_in_time": true,
       "participating_provider": true,
-      "policy_or_restructuring": false
+      "financial_proceedings": false,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4323,12 +4314,12 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": true,
       "bank_applicant": true,
       "bank_in_time": true,
       "participating_provider": true,
-      "policy_or_restructuring": false
+      "financial_proceedings": false,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -8231,7 +8222,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": true,
-      "court_filed": false
+      "court_filed": false,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -8314,7 +8306,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": true,
-      "court_filed": false
+      "court_filed": false,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -8393,7 +8386,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": false,
-      "court_filed": false
+      "court_filed": false,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -8420,7 +8414,8 @@
       "unresolved": true,
       "seller_location": "gr",
       "lawful_receipt": true,
-      "court_filed": true
+      "court_filed": true,
+      "consumer_year_passed": false
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -8555,12 +8550,12 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": true,
       "finance_unresolved": true,
       "bank_applicant": true,
       "bank_in_time": true,
       "participating_provider": true,
-      "policy_or_restructuring": false
+      "financial_proceedings": true,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -8582,8 +8577,7 @@
     "confirmed_facts": {
       "sector": "banking",
       "bank_request": "complaint",
-      "prior_company_contact": true,
-      "financial_proceedings": false
+      "prior_company_contact": true
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -8606,12 +8600,12 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": true,
       "bank_applicant": true,
       "bank_in_time": true,
       "participating_provider": false,
-      "policy_or_restructuring": false
+      "financial_proceedings": false,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -8634,12 +8628,12 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": true,
       "bank_applicant": true,
       "bank_in_time": true,
       "participating_provider": true,
-      "policy_or_restructuring": true
+      "financial_proceedings": false,
+      "bank_dispute": "restructuring"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -8690,7 +8684,7 @@
       "prior_company_contact": true,
       "finance_unresolved": true,
       "insurance_goal": "review",
-      "insurance_reply_problem": true
+      "insurance_reply": "late"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -8773,7 +8767,7 @@
       "prior_company_contact": true,
       "finance_unresolved": false,
       "insurance_goal": "review",
-      "insurance_reply_problem": true
+      "insurance_reply": "late"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -8798,7 +8792,7 @@
       "prior_company_contact": true,
       "finance_unresolved": true,
       "insurance_goal": "review",
-      "insurance_reply_problem": false
+      "insurance_reply": "reasoned"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -8823,7 +8817,7 @@
       "prior_company_contact": true,
       "finance_unresolved": true,
       "insurance_goal": "review",
-      "insurance_reply_problem": true
+      "insurance_reply": "late"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -8991,12 +8985,12 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": true,
       "bank_applicant": false,
       "bank_in_time": true,
       "participating_provider": true,
-      "policy_or_restructuring": false
+      "financial_proceedings": false,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -9019,12 +9013,12 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": true,
       "bank_applicant": true,
       "bank_in_time": false,
       "participating_provider": true,
-      "policy_or_restructuring": false
+      "financial_proceedings": false,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -9047,12 +9041,12 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": false,
       "bank_applicant": true,
       "bank_in_time": true,
       "participating_provider": true,
-      "policy_or_restructuring": false
+      "financial_proceedings": false,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -9102,7 +9096,7 @@
       "bank_applicant": true,
       "bank_in_time": true,
       "participating_provider": true,
-      "policy_or_restructuring": false
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -9128,11 +9122,11 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": true,
       "bank_applicant": true,
       "bank_in_time": true,
-      "policy_or_restructuring": false
+      "financial_proceedings": false,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -9153,22 +9147,22 @@
     "id": "GC-0348",
     "family": "banking",
     "language": "en",
-    "input_text": "Missing check policy_or_restructuring",
+    "input_text": "Missing check bank_dispute",
     "confirmed_facts": {
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": true,
       "bank_applicant": true,
       "bank_in_time": true,
-      "participating_provider": true
+      "participating_provider": true,
+      "financial_proceedings": false
     },
     "expected_emergency": false,
     "expected_categories": [],
     "expected_procedure_ids": [],
     "expected_missing_facts": [
-      "policy_or_restructuring"
+      "bank_dispute"
     ],
     "expected_abstain": true,
     "notes": "",
@@ -9188,11 +9182,11 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "bank_applicant": true,
       "bank_in_time": true,
       "participating_provider": true,
-      "policy_or_restructuring": false
+      "financial_proceedings": false,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -9218,11 +9212,11 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": true,
       "bank_applicant": true,
       "participating_provider": true,
-      "policy_or_restructuring": false
+      "financial_proceedings": false,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -9248,11 +9242,11 @@
       "sector": "banking",
       "bank_request": "complaint",
       "prior_company_contact": true,
-      "financial_proceedings": false,
       "finance_unresolved": true,
       "bank_in_time": true,
       "participating_provider": true,
-      "policy_or_restructuring": false
+      "financial_proceedings": false,
+      "bank_dispute": "other"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -9662,5 +9656,1173 @@
       "en"
     ],
     "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0368",
+    "family": "explained",
+    "language": "en",
+    "input_text": "I did not buy it from a trader",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "individual",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false,
+      "consumer_year_passed": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_consumer_merchant_step1/counterparty_type/individual"
+    ]
+  },
+  {
+    "id": "GC-0369",
+    "family": "explained",
+    "language": "en",
+    "input_text": "I did not buy it from a trader",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "public_authority",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false,
+      "consumer_year_passed": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_consumer_merchant_step1/counterparty_type/public_authority"
+    ]
+  },
+  {
+    "id": "GC-0370",
+    "family": "explained",
+    "language": "en",
+    "input_text": "My shop bought supplies",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_consumer_merchant_step1/personal_purchase/false"
+    ]
+  },
+  {
+    "id": "GC-0371",
+    "family": "explained",
+    "language": "en",
+    "input_text": "I changed my mind about a shop purchase",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "issue_type": "change_mind",
+      "contract_channel": "store",
+      "prior_company_contact": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [
+      "proc_consumer_merchant_step1"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_consumer_withdrawal_14d/contract_channel/store"
+    ]
+  },
+  {
+    "id": "GC-0372",
+    "family": "explained",
+    "language": "en",
+    "input_text": "They fixed the issue",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_synigoros_katanaloti_adr/unresolved/false"
+    ]
+  },
+  {
+    "id": "GC-0373",
+    "family": "explained",
+    "language": "en",
+    "input_text": "No receipt, court case and out of time",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": false,
+      "court_filed": true,
+      "consumer_year_passed": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_synigoros_katanaloti_adr/lawful_receipt/false",
+      "proc_synigoros_katanaloti_adr/court_filed/true",
+      "proc_synigoros_katanaloti_adr/consumer_year_passed/true"
+    ]
+  },
+  {
+    "id": "GC-0374",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Exactly one year since I learnt about it",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "gr",
+      "lawful_receipt": true,
+      "court_filed": false,
+      "consumer_year_passed": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [
+      "proc_synigoros_katanaloti_adr"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0375",
+    "family": "explained",
+    "language": "en",
+    "input_text": "The seller is based outside the network",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "other"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_ecc_greece_cross_border/seller_location/other"
+    ]
+  },
+  {
+    "id": "GC-0376",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Court dispute abroad with no transaction record",
+    "confirmed_facts": {
+      "sector": "consumer",
+      "counterparty_type": "private_business",
+      "personal_purchase": true,
+      "prior_company_contact": true,
+      "unresolved": true,
+      "seller_location": "other_eu",
+      "resident_gr": false,
+      "purchase_proof": false,
+      "pending_in_court": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_ecc_greece_cross_border/resident_gr/false",
+      "proc_ecc_greece_cross_border/purchase_proof/false",
+      "proc_ecc_greece_cross_border/pending_in_court/true"
+    ]
+  },
+  {
+    "id": "GC-0377",
+    "family": "explained",
+    "language": "en",
+    "input_text": "My provider resolved it",
+    "confirmed_facts": {
+      "sector": "telecom",
+      "prior_company_contact": true,
+      "eett_unresolved": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_eett_telecom_escalation/eett_unresolved/false"
+    ]
+  },
+  {
+    "id": "GC-0378",
+    "family": "explained",
+    "language": "en",
+    "input_text": "My provider resolved it",
+    "confirmed_facts": {
+      "sector": "courier",
+      "prior_company_contact": true,
+      "eett_unresolved": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_eett_courier_escalation/eett_unresolved/false"
+    ]
+  },
+  {
+    "id": "GC-0379",
+    "family": "explained",
+    "language": "en",
+    "input_text": "I have no reference",
+    "confirmed_facts": {
+      "sector": "telecom",
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "telecom_reference": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_eett_telecom_escalation/telecom_reference/false"
+    ]
+  },
+  {
+    "id": "GC-0380",
+    "family": "explained",
+    "language": "en",
+    "input_text": "My complaint was late",
+    "confirmed_facts": {
+      "sector": "courier",
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "postal_in_time": false,
+      "postal_committee": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_eett_courier_escalation/postal_in_time/false"
+    ]
+  },
+  {
+    "id": "GC-0381",
+    "family": "explained",
+    "language": "en",
+    "input_text": "No committee request",
+    "confirmed_facts": {
+      "sector": "courier",
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "postal_in_time": true,
+      "postal_committee": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_eett_courier_escalation/postal_committee/false"
+    ]
+  },
+  {
+    "id": "GC-0382",
+    "family": "explained",
+    "language": "en",
+    "input_text": "I am not sure when I wrote to them",
+    "confirmed_facts": {
+      "sector": "courier",
+      "prior_company_contact": true,
+      "eett_unresolved": true,
+      "postal_in_time": "  "
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0383",
+    "family": "explained",
+    "language": "en",
+    "input_text": "I wrote outside the portal",
+    "confirmed_facts": {
+      "sector": "energy",
+      "prior_company_contact": true,
+      "energy_on_portal": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_raaey_energy_complaint/energy_on_portal/false"
+    ]
+  },
+  {
+    "id": "GC-0384",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Status of my data request",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_reply": "waiting"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_dpa_complaint/privacy_reply/waiting"
+    ]
+  },
+  {
+    "id": "GC-0385",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Status of my data request",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_reply": "satisfied"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_dpa_complaint/privacy_reply/satisfied"
+    ]
+  },
+  {
+    "id": "GC-0386",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Status of my data request",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_reply": "late"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [
+      "proc_dpa_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0387",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Status of my data request",
+    "confirmed_facts": {
+      "sector": "privacy",
+      "privacy_issue": "rights",
+      "prior_company_contact": true,
+      "privacy_reply": "incomplete"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [
+      "proc_dpa_complaint"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0388",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check this financial complaint",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "complaint",
+      "prior_company_contact": true,
+      "finance_unresolved": false,
+      "bank_applicant": true,
+      "bank_in_time": true,
+      "participating_provider": true,
+      "financial_proceedings": false,
+      "bank_dispute": "other"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_hobis_mediation/finance_unresolved/false"
+    ]
+  },
+  {
+    "id": "GC-0389",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check this financial complaint",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "complaint",
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
+      "participating_provider": true,
+      "financial_proceedings": true,
+      "bank_dispute": "other"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_hobis_mediation/financial_proceedings/true"
+    ]
+  },
+  {
+    "id": "GC-0390",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check this financial complaint",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "complaint",
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "bank_applicant": false,
+      "bank_in_time": true,
+      "participating_provider": true,
+      "financial_proceedings": false,
+      "bank_dispute": "other"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_hobis_mediation/bank_applicant/false"
+    ]
+  },
+  {
+    "id": "GC-0391",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check this financial complaint",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "complaint",
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
+      "participating_provider": false,
+      "financial_proceedings": false,
+      "bank_dispute": "other"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_hobis_mediation/participating_provider/false"
+    ]
+  },
+  {
+    "id": "GC-0392",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check this financial complaint",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "complaint",
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
+      "participating_provider": true,
+      "financial_proceedings": false,
+      "bank_dispute": "restructuring"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_hobis_mediation/bank_dispute/restructuring"
+    ]
+  },
+  {
+    "id": "GC-0393",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check this financial complaint",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "complaint",
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": true,
+      "participating_provider": true,
+      "financial_proceedings": false,
+      "bank_dispute": "policy"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_hobis_mediation/bank_dispute/policy"
+    ]
+  },
+  {
+    "id": "GC-0394",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check this financial complaint",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "complaint",
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "bank_applicant": true,
+      "bank_in_time": false,
+      "participating_provider": true,
+      "financial_proceedings": false,
+      "bank_dispute": "other"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_hobis_mediation/bank_in_time/false"
+    ]
+  },
+  {
+    "id": "GC-0395",
+    "family": "explained",
+    "language": "en",
+    "input_text": "I lack authority to act",
+    "confirmed_facts": {
+      "sector": "banking",
+      "bank_request": "statement",
+      "borrower_role": false,
+      "statement_provided": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_servicer_breakdown/borrower_role/false"
+    ]
+  },
+  {
+    "id": "GC-0396",
+    "family": "explained",
+    "language": "en",
+    "input_text": "I have no role under this policy",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": false,
+      "prior_company_contact": true,
+      "finance_unresolved": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_insurer_first/insurance_role/false"
+    ]
+  },
+  {
+    "id": "GC-0397",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check access to mediation for my insurance dispute",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": true,
+      "court_filed": true,
+      "insurance_receipt": true,
+      "insurance_in_time": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_insurance_dispute/court_filed/true"
+    ]
+  },
+  {
+    "id": "GC-0398",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check access to mediation for my insurance dispute",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": false,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": true,
+      "court_filed": false,
+      "insurance_receipt": true,
+      "insurance_in_time": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_insurance_dispute/finance_unresolved/false"
+    ]
+  },
+  {
+    "id": "GC-0399",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check access to mediation for my insurance dispute",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": false,
+      "insurer_in_gr": true,
+      "court_filed": false,
+      "insurance_receipt": true,
+      "insurance_in_time": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_insurance_dispute/insurance_private/false"
+    ]
+  },
+  {
+    "id": "GC-0400",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check access to mediation for my insurance dispute",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": false,
+      "court_filed": false,
+      "insurance_receipt": true,
+      "insurance_in_time": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_insurance_dispute/insurer_in_gr/false"
+    ]
+  },
+  {
+    "id": "GC-0401",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check access to mediation for my insurance dispute",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": true,
+      "court_filed": false,
+      "insurance_receipt": false,
+      "insurance_in_time": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_insurance_dispute/insurance_receipt/false"
+    ]
+  },
+  {
+    "id": "GC-0402",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check access to mediation for my insurance dispute",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "mediation",
+      "insurance_private": true,
+      "insurer_in_gr": true,
+      "court_filed": false,
+      "insurance_receipt": true,
+      "insurance_in_time": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_insurance_dispute/insurance_in_time/false"
+    ]
+  },
+  {
+    "id": "GC-0403",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check whether I can complain about my insurer",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "review",
+      "insurance_reply": "waiting"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_insurer_supervision/insurance_reply/waiting"
+    ]
+  },
+  {
+    "id": "GC-0404",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Check whether I can complain about my insurer",
+    "confirmed_facts": {
+      "sector": "insurance",
+      "insurance_role": true,
+      "prior_company_contact": true,
+      "finance_unresolved": true,
+      "insurance_goal": "review",
+      "insurance_reply": "reasoned"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_insurer_supervision/insurance_reply/reasoned"
+    ]
+  },
+  {
+    "id": "GC-0405",
+    "family": "explained",
+    "language": "en",
+    "input_text": "This is not a public body",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "individual"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_synigoros_politi/counterparty_type/individual"
+    ]
+  },
+  {
+    "id": "GC-0406",
+    "family": "explained",
+    "language": "en",
+    "input_text": "This is not a public body",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "private_business"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_synigoros_politi/counterparty_type/private_business"
+    ]
+  },
+  {
+    "id": "GC-0407",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Neither of those jurisdictions",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "other"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_synigoros_politi/public_scope/other"
+    ]
+  },
+  {
+    "id": "GC-0408",
+    "family": "explained",
+    "language": "en",
+    "input_text": "Already raised in court",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "eu_right",
+      "court_filed": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "explained",
+      "en"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_solvit_eu_public/court_filed/true"
+    ]
   }
 ]

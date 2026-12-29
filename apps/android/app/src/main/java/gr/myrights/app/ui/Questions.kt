@@ -100,7 +100,8 @@ internal val questions = listOf(
     )),
     Question("issue_type", "Ποιο ήταν το πρόβλημα;", "What went wrong?", listOf(
         Choice("defect", "Το προϊόν είναι ελαττωματικό", "The item is faulty"), Choice("non_conformity", "Το προϊόν διαφέρει από την περιγραφή του", "The item isn’t as described"),
-        Choice("warranty", "Έχω πρόβλημα με την εγγύηση", "I’m having trouble with the warranty"), Choice("digital_content", "Το πρόβλημα αφορά ψηφιακό περιεχόμενο ή εφαρμογή", "I have a problem with digital content")
+        Choice("warranty", "Έχω πρόβλημα με την εγγύηση", "I’m having trouble with the warranty"), Choice("digital_content", "Το πρόβλημα αφορά ψηφιακό περιεχόμενο ή εφαρμογή", "I have a problem with digital content"),
+        Choice("change_mind", "Άλλαξα γνώμη για την αγορά", "I changed my mind about the purchase")
     )),
     Question("privacy_issue", "Ποιο είναι το θέμα σας;",
         "What is your concern about your data?", listOf(
@@ -138,19 +139,28 @@ internal val questions = listOf(
         Choice("mediation", "Να ζητήσω μεσολάβηση για να βρεθεί λύση", "Seek mediation to settle the dispute"),
         Choice("review", "Να ζητήσω έλεγχο από την Τράπεζα της Ελλάδος", "Ask the Bank of Greece to investigate")
     )),
-    Question("insurance_reply_problem", "Πέρασαν 50 ημερολογιακές ημέρες χωρίς απάντηση ή λάβατε απάντηση χωρίς τεκμηρίωση;", "Did 50 calendar days pass without a reply, or did the insurer reply without giving reasons?"),
+    Question("insurance_reply", "Τι απάντηση πήρατε από την ασφαλιστική;", "How did the insurer respond?", listOf(
+        Choice("waiting", "Περιμένω ακόμη. Δεν έχουν περάσει 50 ημερολογιακές ημέρες", "I’m still waiting. It’s been less than 50 calendar days"),
+        Choice("late", "Πέρασαν 50 ημερολογιακές ημέρες χωρίς απάντηση", "I didn’t get a reply within 50 calendar days"),
+        Choice("unexplained", "Μου απάντησαν χωρίς να τεκμηριώσουν την απόφασή τους", "They replied without giving reasons for their decision"),
+        Choice("reasoned", "Μου απάντησαν έγκαιρα και εξήγησαν την απόφασή τους", "They replied in time and explained their decision")
+    )),
     Question("insurance_private", "Η ασφάλιση αφορά προσωπικές σας ανάγκες και όχι την επαγγελματική σας δραστηριότητα;", "Is the policy for personal use, unrelated to your work or business?"),
     Question("insurer_in_gr", "Η ασφαλιστική εταιρεία έχει την έδρα της στην Ελλάδα;", "Is the insurance company based in Greece?"),
     Question("insurance_receipt", "Έχετε νόμιμο παραστατικό για τη συναλλαγή με την ασφαλιστική;", "Do you have a valid receipt or equivalent document from the insurer?"),
     Question("insurance_in_time", "Είστε ακόμη μέσα στο έτος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε να κάνει η ασφαλιστική σε βάρος σας;", "Are you still within one year of learning the full facts about what the insurer did or failed to do that harmed you?"),
-    Question("privacy_unresolved", "Η απάντηση δεν σας κάλυψε ή πέρασε η προθεσμία χωρίς απάντηση; Υπολογίστε και τυχόν παράταση που σας εξήγησαν εγκαίρως.",
-        "Was the reply unsatisfactory, or has the time for a reply passed? Allow for any extension the organisation explained in time."),
+    Question("privacy_reply", "Τι έγινε με το αίτημά σας για τα προσωπικά σας δεδομένα;", "What happened after you made your data request?", listOf(
+        Choice("waiting", "Περιμένω ακόμη και η προθεσμία δεν έχει λήξει", "I’m waiting and there’s still time to reply"),
+        Choice("late", "Η προθεσμία πέρασε χωρίς να μου απαντήσουν", "The deadline passed without a reply"),
+        Choice("incomplete", "Έλαβα απάντηση που δεν με κάλυψε", "I’m not satisfied with the reply"),
+        Choice("satisfied", "Η απάντηση με κάλυψε", "I’m satisfied with the reply")
+    )),
     Question("energy_on_portal", "Υποβάλατε το παράπονο και στην πλατφόρμα MyRAE για την ενέργεια;",
         "Did you file the complaint on the MyRAE energy portal?"),
     Question("eett_unresolved", "Εξακολουθεί να υπάρχει πρόβλημα;", "Is the problem still unresolved?"),
     Question("telecom_reference", "Έχετε τον μοναδικό αριθμό αναφοράς που έδωσε ο πάροχος στο παράπονό σας;", "Do you have the reference number your provider gave you for this complaint?"),
-    Question("postal_in_time", "Στείλατε το παράπονο μέσα σε έξι μήνες από την ημέρα που η εταιρεία παρέλαβε το δέμα για αποστολή;", "Did you complain within six months of the company taking the parcel for delivery?"),
-    Question("postal_committee", "Απευθυνθήκατε στην Επιτροπή Επίλυσης Διαφορών της εταιρείας;", "Have you asked the company’s dispute resolution committee to look into your complaint?"),
+    Question("postal_in_time", "Γράψατε στην εταιρεία μέσα σε έξι μήνες από τότε που παρέλαβε το δέμα για αποστολή;", "Did you complain within six months of the company taking the parcel for delivery?"),
+    Question("postal_committee", "Ζητήσατε να εξετάσει το παράπονό σας η Επιτροπή Επίλυσης Διαφορών της εταιρείας;", "Have you asked the company’s dispute resolution committee to look into your complaint?"),
     Question("unresolved", "Εξακολουθεί να υπάρχει πρόβλημα μετά την επικοινωνία σας με τον πωλητή;", "Is the problem still unresolved after you wrote to the seller?"),
     Question("seller_location", "Πού έχει την έδρα του ο πωλητής;", "Where is the seller based?", listOf(
         Choice("gr", "Ελλάδα", "Greece"), Choice("other_eu", "Άλλη χώρα της ΕΕ", "Another EU country"),
@@ -158,6 +168,8 @@ internal val questions = listOf(
         Choice("uk", "Ηνωμένο Βασίλειο", "United Kingdom"), Choice("other", "Αλλού", "Elsewhere")
     )),
     Question("lawful_receipt", "Έχετε απόδειξη ή άλλο νόμιμο παραστατικό από τον πωλητή;", "Did the seller issue a valid receipt or equivalent document?"),
+    Question("consumer_year_passed", "Έχει περάσει πάνω από ένας χρόνος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε να κάνει ο πωλητής σε βάρος σας;",
+        "Has it been more than a year since you learned all the facts about what the seller did or failed to do that harmed you?"),
     Question("resident_gr", "Κατοικείτε στην Ελλάδα;", "Do you live in Greece?"),
     Question("purchase_proof", "Έχετε κάποιο αποδεικτικό αγοράς, όπως απόδειξη ή επιβεβαίωση παραγγελίας;", "Do you have proof of purchase such as a receipt or order confirmation?"),
     Question("court_filed", "Έχει κινηθεί δικαστική διαδικασία για την ίδια υπόθεση, ακόμη κι αν έχει ήδη ολοκληρωθεί;", "Have court proceedings ever started over this matter, even if they’ve since ended?"),
@@ -165,7 +177,11 @@ internal val questions = listOf(
     Question("bank_applicant", "Υποβάλλετε το παράπονο ως ιδιώτης ή για επιχείρηση με ετήσιο κύκλο εργασιών έως 3 εκατομμύρια ευρώ;", "Are you applying as an individual or for a business with annual turnover of up to €3 million?"),
     Question("bank_in_time", "Είστε ακόμη μέσα στο έτος από τότε που υποβάλατε το παράπονο στον πάροχο; Μετρήστε από το παράπονο, όχι από την απάντηση.", "Are you still within one year of complaining to the provider? Count from your complaint, even if the reply came later."),
     Question("participating_provider", "Συμμετέχει το χρηματοπιστωτικό ίδρυμα στην Ελλάδα στη διαδικασία του Ελληνικού Χρηματοοικονομικού Μεσολαβητή;", "Does your financial provider in Greece take part in the Hellenic Financial Ombudsman scheme?"),
-    Question("policy_or_restructuring", "Το αίτημά σας αφορά την εμπορική πολιτική του ιδρύματος ή τη ρύθμιση οφειλών;", "Is your request about the provider’s business policies or restructuring a debt?"),
+    Question("bank_dispute", "Τι ζητάτε από το χρηματοπιστωτικό ίδρυμα;", "What are you asking the financial institution to do?", listOf(
+        Choice("restructuring", "Να ρυθμίσει την οφειλή μου", "Restructure my debt"),
+        Choice("policy", "Να αλλάξει την εμπορική του πολιτική, π.χ. το ύψος μιας προμήθειας", "Change a business policy, such as the fee it sets"),
+        Choice("other", "Κάτι άλλο, π.χ. να διορθώσει μια λανθασμένη χρέωση", "Something else, such as correcting a billing error")
+    )),
     Question("pending_in_court", "Εκκρεμεί η υπόθεση σε δικαστήριο;", "Is the case currently before a court?"),
     Question("wants_anonymous", "Θέλετε να κάνετε την καταγγελία ανώνυμα;", "Do you want to report anonymously?"),
     Question("desired_outcome", "Ποιο αποτέλεσμα επιδιώκετε;", "What would you like to happen?", listOf(
@@ -216,7 +232,7 @@ internal fun Question.forTopic(topic: String): Question {
             en = tr("Have you already made this request to the organisation that uses your data?"))
         else -> return this
     }
-    return copy(el = "Έχετε διαμαρτυρηθεί γραπτώς ${target.first};",
+    return copy(el = "Στείλατε γραπτό παράπονο ${target.first};",
         en = tr("Have you written to {0} about the problem?", target.second))
 }
 
@@ -303,11 +319,7 @@ internal fun Details(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                     if (LocalOptions.current.reduceMotion) Modifier else Modifier.animateItem()
                 )) {
                     Text(title, style = fonts.titleMedium, modifier = Modifier.semantics { heading() })
-                    if (field.key == "participating_provider") {
-                        Text(if (greek) "Στην ιστοσελίδα του Μεσολαβητή θα βρείτε τις προϋποθέσεις και τα ιδρύματα που συμμετέχουν."
-                            else tr("The Ombudsman’s website lists the criteria and participating providers."), style = fonts.bodySmall)
-                        ReferenceLink("src_hobis_scope", catalog, greek)
-                    }
+                    QuestionHelp(field, catalog, greek)
                     AnswerChoices(field, value, greek) { state.answer(field.key, it) }
                 }
             }
@@ -405,38 +417,19 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
         }
         if (result.emergencyTriggered) {
             item { Primary(if (greek) "Άμεση βοήθεια · 112" else tr("Urgent help · 112"), onClick = emergency) }
-        } else if (result.abstained) {
-            item {
-                val missing = questions.filter { it.key in result.missingCriticalFacts && state.isRelevant(it.key) }
-                Panel {
-                    if (missing.isEmpty()) {
-                        Text(if (greek) "Δεν βρέθηκε διαδικασία για την περίπτωσή σας" else tr("We couldn’t find a match"), style = fonts.titleLarge)
-                        Text(if (greek) "Μπορείτε να αλλάξετε τις απαντήσεις σας ή να δείτε πότε ισχύει κάθε διαδικασία στους οδηγούς που ακολουθούν."
-                            else tr("Check your answers or consult the category guides to see when each procedure applies."))
-                    } else {
-                        Text(if (greek) "Χρειάζονται μερικά ακόμη στοιχεία" else tr("A few details would help"), style = fonts.titleLarge)
-                        Text(if (greek) "Απαντήστε παρακάτω για να βρείτε τη διαδικασία που σας αφορά. Μπορείτε επίσης να δείτε τους οδηγούς χωρίς να απαντήσετε." else tr("There isn’t enough information to suggest a route yet. Answer what you can here."))
-                        missing.forEach { raw ->
-                            val field = raw.forTopic(state.sector?.key.orEmpty())
-                            key(field.key) {
-                                if (field.key == "event_date" || field.key == "region") {
-                                    ConfirmDetail(state, field, greek)
-                                } else {
-                                    Text(if (greek) field.el else tr(field.en), style = fonts.titleSmall)
-                                    AnswerChoices(field, state.answers[field.key], greek) { state.answer(field.key, it) }
-                                }
-                            }
-                        }
-                    }
-                    state.sector?.let { BrowseCategory(it, catalog, engine, greek) }
-                    OutlinedButton(directory, Modifier.fillMaxWidth()) { Text(stringResource(R.string.directory_title)) }
-                }
-            }
         } else {
             if (!result.catalogFresh || catalog.status == CatalogStatus.draft) item {
-                Notice(result.freshnessWarning?.let { if (greek) it else tr(it) } ?: stringResource(R.string.unreviewed))
+                val warning = result.freshnessWarning
+                if (warning == null) DraftGuideLabel(greek) else Notice(if (greek) warning else tr(warning))
+            }
+            val missing = result.openQuestions(state)
+            val groups = result.explanations.groupBy { it.procedure.id }
+            items(groups.values.toList(), key = { "why-" + it.first().procedure.id }) { reasons ->
+                ProcedureReasons(reasons, state, catalog, greek)
             }
             val earlier = result.earlierContactIds
+            val actionable = result.eligible.any { it.procedure.id !in earlier }
+            if (!actionable && missing.isNotEmpty()) item { MissingAnswers(missing, state, catalog, greek) }
             val followUps = result.eligible.filter { it.procedure.id in earlier }.flatMap { it.escalatesTo }.toSet()
             items(state.ordered(result), key = { it.procedure.id }) { match ->
                 val p = match.procedure
@@ -445,9 +438,9 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                 Panel {
                     if (p.id in earlier) {
                         DetailLine(Icons.Outlined.History,
-                            if (greek) "Αρχική επικοινωνία" else tr("Your original complaint"),
-                            if (greek) "Έχετε ήδη στείλει γραπτό παράπονο. Κρατήστε ένα αντίγραφο και την απάντηση που τυχόν λάβατε."
-                            else tr("You’ve already written to the company. Keep a copy of your complaint and any reply."))
+                            if (greek) "Η πρώτη επικοινωνία" else tr("Your first contact"),
+                            if (greek) "Κρατήστε αντίγραφο του αιτήματός σας, την ημερομηνία υποβολής και τυχόν απάντηση."
+                            else tr("Keep a copy of your request, the date you sent it and any reply."))
                         References(p, catalog, greek)
                         return@Panel
                     } else if (p.id in followUps) {
@@ -487,6 +480,10 @@ internal fun Results(state: Intake, greek: Boolean, catalog: CatalogPackage, eng
                     }
                     Primary(if (greek) "Αποθήκευση υπόθεσης" else tr("Save case")) { create(match, state.query, facts) }
                 }
+            }
+            if (actionable && missing.isNotEmpty()) item { MissingAnswers(missing, state, catalog, greek) }
+            if (!actionable && groups.isEmpty() && missing.isEmpty()) item {
+                OutlinedButton(directory, Modifier.fillMaxWidth()) { Text(stringResource(R.string.directory_title)) }
             }
             state.sector?.let { sector -> item { BrowseCategory(sector, catalog, engine, greek) } }
         }

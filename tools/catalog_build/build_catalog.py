@@ -137,6 +137,56 @@ def primary_url(auth: dict[str, Any], url: str) -> bool:
     return bool(domain and host and (host == domain or host.endswith("." + domain)))
 
 
+def valid_explanations(proc: dict[str, Any]) -> bool:
+    """Only explicit, contradictory choices can explain a missing route."""
+    notes = proc.get("explanations", [])
+    if not notes:
+        return True
+    predicates = proc.get("predicates", [])
+    if not isinstance(predicates, list) or not all(isinstance(p, dict) for p in predicates):
+        return False
+    by_key = defaultdict(list)
+    for predicate in predicates:
+        if not isinstance(predicate.get("fact_key"), str):
+            return False
+        by_key[predicate["fact_key"]].append(predicate)
+    if len(by_key["sector"]) != 1:
+        return False
+    seen = set()
+    for note in notes:
+        key, answer = note["fact_key"], note["answer"]
+        pair = (key, answer)
+        if pair in seen or key in note["requires"] or not set(note["source_ids"]) <= set(proc.get("source_ids", [])):
+            return False
+        seen.add(pair)
+        for name in [key, *note["requires"]]:
+            if name == "sector" or len(by_key[name]) != 1 or by_key[name][0].get("critical", True) is not True:
+                return False
+        condition = by_key[key][0]
+        op, value = condition.get("op"), condition.get("value")
+        if op == "equals":
+            options = [value]
+        elif op == "in" and isinstance(value, list):
+            options = value
+        else:
+            return False
+        if not options:
+            return False
+        for option in options:
+            if isinstance(option, bool):
+                option = str(option).lower()
+            if not isinstance(option, str) or not re.fullmatch("[a-z][a-z0-9_]{0,63}", option) or option == answer:
+                return False
+        for lang in ("el", "en"):
+            lines = (note["headline_" + lang], note["reason_" + lang], note["next_" + lang])
+            if len(lines[0].encode("utf-16-le")) > 320 or len(set(lines)) != len(lines) or any(
+                not line.strip() or line.strip() != line or "://" in line or len(line.encode("utf-16-le")) > 1280
+                or re.search(r"[\x00-\x1f\x7f-\x9f]", line) for line in lines
+            ):
+                return False
+    return True
+
+
 def validate_catalog(catalog: dict[str, Any]) -> list[str]:
     errors: list[str] = []
 
@@ -212,6 +262,8 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
         cited = set(proc.get("source_ids", []))
         if proc.get("reading_source_id") not in cited:
             errors.append(f"Procedure {pid} needs a cited reading link")
+        if not valid_explanations(proc):
+            errors.append(f"Procedure {pid} needs a distinct, cited explanation for each failed condition")
         walk = proc.get("walkthrough")
         if walk:
             entries = walk["items"]

@@ -20,6 +20,13 @@ data class RouteMatch(
     val warnings: List<String>
 )
 
+/** A confirmed condition affecting only the named procedure. */
+data class ExplainedCondition(val procedure: ProcedureRecord, val note: RouteExplanation) {
+    fun currentIn(catalog: CatalogPackage, now: Instant = Instant.now()): Boolean =
+        note in procedure.explanations && procedure.validExplanations() &&
+            ReviewPolicy.currentGuidance(catalog, procedure, now)
+}
+
 data class RoutingResult(
     val emergencyTriggered: Boolean,
     val eligible: List<RouteMatch>,
@@ -29,7 +36,8 @@ data class RoutingResult(
     val catalogFresh: Boolean,
     val catalogVersion: String,
     val freshnessWarning: String? = null,
-    val earlierContactIds: Set<String> = emptySet()
+    val earlierContactIds: Set<String> = emptySet(),
+    val explanations: List<ExplainedCondition> = emptyList()
 )
 
 data class DeadlineCalculation(
@@ -131,7 +139,7 @@ object CatalogFreshnessGuard {
 class RightsGraphEngine(private val catalog: CatalogPackage) {
 
     fun evaluatePredicate(predicate: PredicateRule, confirmedFacts: Map<String, String>): TriState {
-        val raw = confirmedFacts[predicate.factKey] ?: return TriState.UNKNOWN
+        val raw = confirmedFacts[predicate.factKey]?.takeIf { it.isNotBlank() } ?: return TriState.UNKNOWN
         return when (predicate.op) {
             "equals" -> {
                 val target = jsonScalarToString(predicate.value) ?: return TriState.UNKNOWN
@@ -145,7 +153,6 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
             "exists" -> {
                 // Intake omits blank answers and malformed dates. Direct callers
                 // must get the same request for the missing fact.
-                if (raw.isBlank()) return TriState.UNKNOWN
                 if (predicate.factKey == "event_date") {
                     if (raw.length != 10) return TriState.UNKNOWN
                     try {
@@ -157,6 +164,17 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
                 TriState.TRUE
             }
             else -> TriState.UNKNOWN
+        }
+    }
+
+    private fun explain(proc: ProcedureRecord, facts: Map<String, String>): List<ExplainedCondition> {
+        if (proc.explanations.isEmpty() || !proc.validExplanations()) return emptyList()
+        fun result(key: String) = evaluatePredicate(proc.predicates.single { it.factKey == key }, facts)
+        if (result("sector") != TriState.TRUE) return emptyList()
+        return proc.explanations.mapNotNull { item ->
+            if (facts[item.factKey] == item.answer && result(item.factKey) == TriState.FALSE &&
+                item.requires.all { result(it) == TriState.TRUE }
+            ) ExplainedCondition(proc, item) else null
         }
     }
 
@@ -217,7 +235,8 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
 
         val eligible = mutableListOf<RouteMatch>()
         val excluded = mutableMapOf<String, String>()
-        val missingCritical = linkedSetOf<String>()
+        val pending = linkedMapOf<String, List<String>>()
+        val explanations = mutableListOf<ExplainedCondition>()
 
         for (proc in catalog.procedures) {
             if (proc.id == "proc_emergency_112") continue
@@ -243,12 +262,17 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
                     TriState.TRUE -> Unit
                 }
             }
-            if (anyFalse) continue
+            if (anyFalse) {
+                // Check *all* applicable failures, independently of predicate order.
+                // Neither a missing answer nor a failed sibling branch is a denial.
+                explanations.addAll(explain(proc, confirmedFacts))
+                continue
+            }
 
             if (procUnknownCritical.isNotEmpty()) {
                 val sectorPred = proc.predicates.firstOrNull { it.factKey == "sector" }
                 if (sectorPred != null && evaluatePredicate(sectorPred, confirmedFacts) == TriState.TRUE) {
-                    missingCritical.addAll(procUnknownCritical)
+                    pending[proc.id] = procUnknownCritical
                 }
                 continue
             }
@@ -286,28 +310,30 @@ class RightsGraphEngine(private val catalog: CatalogPackage) {
             )
         }
 
-        if (!confirmedFacts.containsKey("sector")) {
-            missingCritical.add("sector")
-        }
-
-        // Preserve the full result set. A prior contact answer changes presentation
-        // only when the corresponding follow-up also matched on confirmed facts.
+        // A missing prerequisite for a follow-up does not undo the initial contact.
+        // Keep the latter in history without asking for more details just to repeat it.
         val ids = eligible.mapTo(hashSetOf()) { it.procedure.id }
-        val earlier = if (confirmedFacts["prior_company_contact"] == "true") {
+        val completed = if (confirmedFacts["prior_company_contact"] == "true") {
+            val next = ids + pending.keys + explanations.map { it.procedure.id }
             catalog.edges.filter { it.initialContact && it.relation == EdgeRelation.escalates_to &&
-                it.from in ids && it.to in ids }.mapTo(linkedSetOf()) { it.from }
+                it.to in next }.mapTo(linkedSetOf()) { it.from }
         } else emptySet()
+        val earlier = completed.intersect(ids)
+        val missingCritical = linkedSetOf<String>()
+        for ((id, keys) in pending) if (id !in completed) missingCritical.addAll(keys)
+        if (confirmedFacts["sector"].isNullOrBlank()) missingCritical.add("sector")
         val sorted = eligible.sortedWith(compareBy<RouteMatch> { it.procedure.id in earlier }.thenByDescending { it.score })
         return RoutingResult(
             emergencyTriggered = false,
             eligible = sorted,
             missingCriticalFacts = missingCritical.toList(),
             excludedProcedures = excluded,
-            abstained = sorted.isEmpty(),
+            abstained = sorted.none { it.procedure.id !in earlier },
             catalogFresh = fresh,
             catalogVersion = catalog.catalogVersion,
             freshnessWarning = freshnessWarning,
-            earlierContactIds = earlier
+            earlierContactIds = earlier,
+            explanations = explanations
         )
     }
 
