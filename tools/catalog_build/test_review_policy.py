@@ -51,7 +51,7 @@ class ReviewInputTest(unittest.TestCase):
 
     def test_article_notes_need_pinned_sources_pages_and_reviewed_translations(self):
         source = self.cat["sources"][0]
-        note = dict(article="12Α", page=2, text_el="Δοκιμή.", text_en="Sample provision.")
+        note = dict(article="12Α", page=2, text_el="Δοκιμή.", text_en="Sample provision.", guide_ids=["p"])
         source["provisions"] = [note]
         self.assertTrue(builder.validate_catalog(self.cat))
         source["content_hash"] = "sha256:" + "0" * 64
@@ -63,7 +63,11 @@ class ReviewInputTest(unittest.TestCase):
         before = review_digest(self.cat, self.packs)
         self.packs["tr"][note["text_en"]] = "Changed."
         self.assertNotEqual(before, review_digest(self.cat, self.packs))
-        for bad in ([note, note], [dict(note, page=True)], [dict(note, page=0)], [dict(note, text_el=" ")],
+        for bad in ([note, note], [dict(note, guide_ids=[])], [dict(note, guide_ids=["p", "p"])],
+                    [dict(note, guide_ids=["p", "other"])], [dict(note, guide_ids="p")],
+                    [dict(note, guide_ids=[None])], [dict(note, read_with=[{}])],
+                    [dict(note, introduced_by=None)], [dict(note, introduced_by="missing")],
+                    [{k: v for k, v in note.items() if k != "guide_ids"}], [dict(note, page=True)], [dict(note, page=0)], [dict(note, text_el=" ")],
                     [dict(note, article="12-14")], [dict(note, url="https://example.org")],
                     [dict(note, read_with=["s"])], [dict(note, read_with=["other"])]):
             source["provisions"] = bad

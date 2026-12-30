@@ -35,7 +35,7 @@
     "title_en": "Directive 2011/83 · Consolidated text 27.09.2026",
     "url": "https://publications.europa.eu/resource/cellar/82067e60-3e52-11f1-814f-01aa75ed71a1.0005.02/DOC_2#page=19",
     "legal_reference": "Υπαναχώρηση, άρθρα 9 έως 16. Για την επιστροφή χρημάτων δείτε το άρθρο 13. Η ενοποίηση διευκολύνει την ανάγνωση. Νομική ισχύ έχουν τα κείμενα της Επίσημης Εφημερίδας της ΕΕ.",
-    "retrieved_at": "2026-12-29",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
@@ -43,7 +43,111 @@
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:aa91ade754ed1e26c15e2e165a71f9087c41919837f18a9fe1a6cc1b281246dd",
     "legal_reference_en": "Articles 9–16 cover withdrawal. See Article 13 for refunds. This version is for reference. The legally binding texts are in the Official Journal of the EU.",
-    "celex": "02011L0083-20260927"
+    "celex": "02011L0083-20260927",
+    "provisions": [
+      {
+        "article": "9",
+        "page": 16,
+        "text_el": "Σε αγορές από απόσταση ή εκτός καταστήματος έχετε κατά κανόνα 14 ημέρες για να αλλάξετε γνώμη χωρίς να εξηγήσετε γιατί. Κάθε χώρα μπορεί να ορίσει 30 ημέρες για απρογραμμάτιστες επισκέψεις πωλητών στο σπίτι ή εκδρομές με σκοπό την πώληση. Ελέγξτε τι ισχύει στη χώρα σας και αν υπάρχει εξαίρεση.",
+        "text_en": "For distance and off-premises purchases, you usually have 14 days to change your mind without giving a reason. Countries can allow 30 days for unsolicited sales visits at home or sales trips organised by the trader. Check the national rules and any exceptions.",
+        "read_with": [
+          "src_law_4933_2022",
+          "src_withdrawal_exceptions"
+        ],
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      },
+      {
+        "article": "10",
+        "page": 17,
+        "text_el": "Αν ο πωλητής δεν σας ενημέρωσε όπως όφειλε για την υπαναχώρηση, η προθεσμία λήγει 12 μήνες μετά τη λήξη της αρχικής. Αν σας ενημερώσει μέσα στους πρώτους 12 μήνες από τότε που άρχισε να μετρά η προθεσμία, έχετε 14 ή, όπου ισχύει, 30 ημέρες από τότε που λάβατε την ενημέρωση.",
+        "text_en": "If the seller left out the required information on withdrawal, the deadline falls 12 months after the original period ends. If the seller supplies the information within 12 months of the original starting date, you have 14 days or, where applicable, 30 days from the day you receive it.",
+        "read_with": [
+          "src_law_4933_2022"
+        ],
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      },
+      {
+        "article": "11",
+        "page": 17,
+        "text_el": "Πριν λήξει η προθεσμία, στείλτε στον πωλητή μια σαφή δήλωση ότι υπαναχωρείτε. Μπορείτε να το γράψετε με δικά σας λόγια. Το υπόδειγμα είναι προαιρετικό. Κρατήστε αντίγραφο και αποδεικτικό αποστολής, γιατί εσείς πρέπει να αποδείξετε ότι ασκήσατε το δικαίωμά σας.",
+        "text_en": "Before the deadline, send the seller a clear statement that you are withdrawing. You can use your own words. The model form is optional. Keep a copy and proof of sending because you may need to show that you exercised your right in time.",
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      },
+      {
+        "article": "11Α",
+        "page": 18,
+        "text_el": "Αν συνάψατε τη σύμβαση σε ιστότοπο ή εφαρμογή, η επιλογή υπαναχώρησης πρέπει να βρίσκεται σε εμφανές σημείο όσο διαρκεί η προθεσμία. Συμπληρώστε τα στοιχεία σας, προσδιορίστε τη σύμβαση, επιλέξτε πώς θα λάβετε ηλεκτρονική βεβαίωση και επιβεβαιώστε την υπαναχώρηση.",
+        "text_en": "If you entered into the contract on a website or in an app, the withdrawal option must be easy to find throughout the withdrawal period. Give your name, identify the contract, choose how to receive an electronic receipt and confirm your withdrawal.",
+        "read_with": [
+          "src_law_5317_2026",
+          "src_rights_online"
+        ],
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ],
+        "introduced_by": "src_rights_online"
+      },
+      {
+        "article": "12",
+        "page": 19,
+        "text_el": "Αν υπαναχωρήσετε έγκυρα, ούτε εσείς ούτε ο πωλητής είστε πια υποχρεωμένοι να εκτελέσετε τη σύμβαση. Αν είχατε κάνει μόνο προσφορά, παύει η υποχρέωση να συνάψετε τη σύμβαση. Για την επιστροφή χρημάτων και προϊόντων δείτε τα άρθρα 13 και 14.",
+        "text_en": "Once you validly withdraw, neither side has to carry out the contract. If you had only made an offer, you no longer have to enter into the contract. Articles 13 and 14 explain how refunds and returns work.",
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      },
+      {
+        "article": "13",
+        "page": 19,
+        "text_el": "Ο πωλητής οφείλει να σας επιστρέψει τα χρήματα χωρίς αδικαιολόγητη καθυστέρηση, κατά κανόνα μέσα σε 14 ημέρες από την ενημέρωσή του. Η επιστροφή καλύπτει και τη φθηνότερη συνήθη αποστολή που πρόσφερε. Αν διαλέξατε ακριβότερη αποστολή, δεν οφείλει να καλύψει τη διαφορά.",
+        "text_en": "The seller must refund you without undue delay, normally within 14 days of learning that you are withdrawing. The refund includes the cost of the cheapest standard delivery the seller offered. If you chose a more expensive option, the seller need not refund the difference.",
+        "read_with": [
+          "src_law_4933_2022"
+        ],
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      },
+      {
+        "article": "14",
+        "page": 20,
+        "text_el": "Αν ο πωλητής δεν προσφέρθηκε να παραλάβει το προϊόν, στείλτε το πίσω χωρίς καθυστέρηση, μέσα σε 14 ημέρες από τότε που δηλώσατε ότι υπαναχωρείτε. Αρκεί να το στείλετε εμπρόθεσμα. Κρατήστε το αποδεικτικό με την ημερομηνία αποστολής.",
+        "text_en": "Unless the seller offered to collect the goods, send them back without delay and within 14 days of giving notice of withdrawal. What matters for this deadline is when you send them. Keep dated proof of posting.",
+        "read_with": [
+          "src_goods_return"
+        ],
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      },
+      {
+        "article": "15",
+        "page": 22,
+        "text_el": "Αν υπαναχωρήσετε έγκυρα από την κύρια σύμβαση, κατά κανόνα λήγουν αυτόματα και οι συνδεδεμένες συμβάσεις. Ελέγξτε αν η πρόσθετη υπηρεσία συνδέεται πράγματι με την αγορά και ποια έξοδα επιτρέπονται. Για συνδεδεμένη καταναλωτική πίστη ισχύουν ειδικοί κανόνες.",
+        "text_en": "If you validly withdraw from the main contract, ancillary contracts generally end automatically. Check whether any extra service qualifies as an ancillary contract and which costs can still apply. Linked consumer credit has its own rules.",
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      },
+      {
+        "article": "16",
+        "page": 22,
+        "text_el": "Το δικαίωμα υπαναχώρησης έχει εξαιρέσεις. Για παράδειγμα, ένα προϊόν που αλλοιώνεται γρήγορα διαφέρει από ένα σφραγισμένο είδος υγιεινής. Στη δεύτερη περίπτωση έχει σημασία αν ανοίξατε τη σφραγίδα και αν το προϊόν είναι πλέον ακατάλληλο για επιστροφή για λόγους υγείας ή υγιεινής. Δείτε και τις ειδικές εθνικές ρυθμίσεις.",
+        "text_en": "There are exceptions to the right of withdrawal. Goods that spoil quickly are one example. Sealed goods are a different case. Check whether you broke the seal after delivery and whether the goods are unsuitable for return for health or hygiene reasons. Special national rules may apply.",
+        "read_with": [
+          "src_withdrawal_exceptions"
+        ],
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      }
+    ]
   },
   {
     "id": "src_synigoros_katanaloti",
@@ -155,73 +259,121 @@
         "article": "12",
         "page": 40,
         "text_el": "Για αιτήματα των άρθρων 15 έως 22, ο υπεύθυνος επεξεργασίας οφείλει να σας ενημερώσει χωρίς καθυστέρηση και το αργότερο σε έναν μήνα από την παραλαβή. Αν η πολυπλοκότητα ή ο αριθμός των αιτημάτων το απαιτεί, μπορεί να χρειαστούν έως δύο επιπλέον μήνες. Πρέπει να σας εξηγήσει τον λόγο της παράτασης μέσα στον πρώτο μήνα.",
-        "text_en": "For requests under Articles 15 to 22, the controller must respond promptly and within one month of receipt. Complex or numerous requests may justify up to two extra months. The controller must tell you about the extension and explain why within the first month."
+        "text_en": "For requests under Articles 15 to 22, the controller must respond promptly and within one month of receipt. Complex or numerous requests may justify up to two extra months. The controller must tell you about the extension and explain why within the first month.",
+        "guide_ids": [
+          "proc_gdpr_dsr_controller",
+          "proc_dpa_complaint"
+        ]
       },
       {
         "article": "13",
         "page": 40,
         "text_el": "Όταν δίνετε εσείς τα στοιχεία σας, πρέπει κατά κανόνα να μαθαίνετε εκείνη τη στιγμή ποιος θα τα χρησιμοποιήσει, για ποιον σκοπό και με ποια νομική βάση. Μπορείτε να ελέγξετε και για πόσο θα τα κρατήσει ή πώς καθορίζει αυτό το διάστημα.",
-        "text_en": "When you provide your own data, you should normally be told at that point who will use it, for what purpose and on what legal basis. Look for how long it will be kept or how that period is decided."
+        "text_en": "When you provide your own data, you should normally be told at that point who will use it, for what purpose and on what legal basis. Look for how long it will be kept or how that period is decided.",
+        "guide_ids": [
+          "proc_gdpr_dsr_controller",
+          "proc_dpa_processing"
+        ]
       },
       {
         "article": "14",
         "page": 41,
         "text_el": "Αν ο οργανισμός βρήκε τα στοιχεία σας αλλού, πρέπει κατά κανόνα να σας πει και από πού. Η ενημέρωση γίνεται σε εύλογο χρόνο, το αργότερο σε έναν μήνα. Αν σας προσεγγίσει ή κοινοποιήσει τα στοιχεία νωρίτερα, η ενημέρωση οφείλεται το αργότερο κατά την πρώτη επικοινωνία ή κοινοποίηση. Υπάρχουν εξαιρέσεις.",
-        "text_en": "If an organisation got your data elsewhere, it normally has to tell you the source. It must inform you within a reasonable time, at most one month. If it contacts you or discloses your data sooner, it must tell you by that first contact or disclosure. Exceptions apply."
+        "text_en": "If an organisation got your data elsewhere, it normally has to tell you the source. It must inform you within a reasonable time, at most one month. If it contacts you or discloses your data sooner, it must tell you by that first contact or disclosure. Exceptions apply.",
+        "guide_ids": [
+          "proc_gdpr_dsr_controller",
+          "proc_dpa_processing"
+        ]
       },
       {
         "article": "15",
         "page": 43,
         "text_el": "Μπορείτε να ρωτήσετε αν ένας οργανισμός επεξεργάζεται δεδομένα σας. Αν ναι, ζητήστε αντίγραφο και πληροφορίες για τον σκοπό, τους αποδέκτες και τον χρόνο τήρησης. Το πρώτο αντίγραφο δίνεται κατά κανόνα δωρεάν. Για επιπλέον αντίγραφα μπορεί να ζητηθεί εύλογη χρέωση.",
-        "text_en": "You can ask whether an organisation processes your personal data. If it does, ask for a copy and details of the purpose, recipients and retention period. The first copy is normally free. A reasonable fee may apply to extra copies."
+        "text_en": "You can ask whether an organisation processes your personal data. If it does, ask for a copy and details of the purpose, recipients and retention period. The first copy is normally free. A reasonable fee may apply to extra copies.",
+        "guide_ids": [
+          "proc_gdpr_dsr_controller",
+          "proc_dpa_complaint"
+        ]
       },
       {
         "article": "16",
         "page": 43,
         "text_el": "Ζητήστε να διορθωθούν χωρίς αδικαιολόγητη καθυστέρηση τα λάθη στα στοιχεία σας. Αν λείπουν πληροφορίες που έχουν σημασία για τον σκοπό της επεξεργασίας, μπορείτε να τις συμπληρώσετε και με δική σας δήλωση.",
-        "text_en": "Ask for mistakes in your data to be corrected without undue delay. If information relevant to the purpose is missing, you can provide a statement to fill in the gaps."
+        "text_en": "Ask for mistakes in your data to be corrected without undue delay. If information relevant to the purpose is missing, you can provide a statement to fill in the gaps.",
+        "guide_ids": [
+          "proc_gdpr_dsr_controller",
+          "proc_dpa_complaint"
+        ]
       },
       {
         "article": "17",
         "page": 43,
         "text_el": "Μπορείτε να ζητήσετε διαγραφή, για παράδειγμα όταν τα δεδομένα δεν χρειάζονται πια για τον σκοπό που συλλέχθηκαν. Ο οργανισμός μπορεί να χρειάζεται να κρατήσει ορισμένα στοιχεία, αν το επιβάλλει ο νόμος ή αν είναι αναγκαία για νομικές αξιώσεις.",
-        "text_en": "You can ask for deletion, for example if your data is no longer needed for the original purpose. The organisation may still need to keep some records to meet a legal obligation or to bring or defend a legal claim."
+        "text_en": "You can ask for deletion, for example if your data is no longer needed for the original purpose. The organisation may still need to keep some records to meet a legal obligation or to bring or defend a legal claim.",
+        "guide_ids": [
+          "proc_gdpr_dsr_controller",
+          "proc_dpa_complaint"
+        ]
       },
       {
         "article": "18",
         "page": 44,
         "text_el": "Αν αμφισβητείτε την ακρίβεια των δεδομένων σας, μπορείτε να ζητήσετε να περιοριστεί η χρήση τους όσο διαρκεί ο έλεγχος. Ο οργανισμός μπορεί να τα αποθηκεύει. Για άλλες χρήσεις ισχύουν ειδικές προϋποθέσεις. Πρέπει να σας ειδοποιήσει πριν άρει τον περιορισμό.",
-        "text_en": "If you dispute the accuracy of your data, you can ask for its use to be restricted while it’s checked. The organisation can keep the data, but other uses are subject to specific conditions. It must tell you before lifting the restriction."
+        "text_en": "If you dispute the accuracy of your data, you can ask for its use to be restricted while it’s checked. The organisation can keep the data, but other uses are subject to specific conditions. It must tell you before lifting the restriction.",
+        "guide_ids": [
+          "proc_gdpr_dsr_controller",
+          "proc_dpa_complaint"
+        ]
       },
       {
         "article": "19",
         "page": 45,
         "text_el": "Αν ο οργανισμός διόρθωσε ή διέγραψε δεδομένα σας ή περιόρισε την επεξεργασία τους, πρέπει κατά κανόνα να ενημερώσει όσους τα είχαν λάβει. Εξαιρείται η περίπτωση που αυτό είναι αδύνατο ή απαιτεί δυσανάλογη προσπάθεια. Μπορείτε να ρωτήσετε ποιοι ήταν οι αποδέκτες.",
-        "text_en": "After correcting or erasing your data or restricting its use, the organisation generally has to notify those who received it. This doesn’t apply if notification is impossible or would take disproportionate effort. You can ask who the recipients were."
+        "text_en": "After correcting or erasing your data or restricting its use, the organisation generally has to notify those who received it. This doesn’t apply if notification is impossible or would take disproportionate effort. You can ask who the recipients were.",
+        "guide_ids": [
+          "proc_gdpr_dsr_controller",
+          "proc_dpa_complaint"
+        ]
       },
       {
         "article": "20",
         "page": 45,
         "text_el": "Αν τα δεδομένα που δώσατε υποβάλλονται σε αυτοματοποιημένη επεξεργασία με βάση συγκατάθεση ή σύμβαση, μπορείτε υπό προϋποθέσεις να τα λάβετε σε δομημένη, κοινή μορφή που διαβάζεται από υπολογιστή. Μπορείτε να ζητήσετε απευθείας μεταφορά σε άλλον φορέα, αν είναι τεχνικά εφικτή.",
-        "text_en": "If data you provided is processed automatically on the basis of consent or a contract, you may be entitled to receive it in a structured, commonly used, machine-readable format. You can request a direct transfer to another controller where technically feasible."
+        "text_en": "If data you provided is processed automatically on the basis of consent or a contract, you may be entitled to receive it in a structured, commonly used, machine-readable format. You can request a direct transfer to another controller where technically feasible.",
+        "guide_ids": [
+          "proc_gdpr_dsr_controller",
+          "proc_dpa_complaint"
+        ]
       },
       {
         "article": "21",
         "page": 45,
         "text_el": "Μπορείτε ανά πάσα στιγμή να αντιταχθείτε στη χρήση των στοιχείων σας για απευθείας εμπορική προώθηση. Ο οργανισμός πρέπει τότε να σταματήσει να τα χρησιμοποιεί για αυτόν τον σκοπό. Για εναντίωση σε άλλες χρήσεις, σημασία έχει και η νομική βάση της επεξεργασίας.",
-        "text_en": "You can object to direct marketing at any time. The organisation must then stop using your data for that purpose. For objections to other uses, the legal basis for the processing matters."
+        "text_en": "You can object to direct marketing at any time. The organisation must then stop using your data for that purpose. For objections to other uses, the legal basis for the processing matters.",
+        "guide_ids": [
+          "proc_gdpr_dsr_controller",
+          "proc_dpa_complaint"
+        ]
       },
       {
         "article": "22",
         "page": 46,
         "text_el": "Κατά κανόνα, μια απόφαση που έχει έννομες ή ανάλογα σημαντικές συνέπειες για εσάς δεν μπορεί να λαμβάνεται αποκλειστικά με αυτοματοποιημένα μέσα. Υπάρχουν εξαιρέσεις. Αν η απόφαση είναι αναγκαία για σύμβαση ή βασίζεται στη ρητή συγκατάθεσή σας, μπορείτε να ζητήσετε ανθρώπινη παρέμβαση, να εκφράσετε την άποψή σας και να την αμφισβητήσετε.",
-        "text_en": "A decision with legal or similarly significant effects on you generally can’t be made entirely by automated means. There are exceptions. If the decision is necessary for a contract or based on your explicit consent, you can ask a person to intervene, give your side and challenge the decision."
+        "text_en": "A decision with legal or similarly significant effects on you generally can’t be made entirely by automated means. There are exceptions. If the decision is necessary for a contract or based on your explicit consent, you can ask a person to intervene, give your side and challenge the decision.",
+        "guide_ids": [
+          "proc_gdpr_dsr_controller",
+          "proc_dpa_processing"
+        ]
       },
       {
         "article": "77",
         "page": 80,
         "text_el": "Αν θεωρείτε ότι η επεξεργασία των δεδομένων σας παραβιάζει τον κανονισμό, μπορείτε να απευθυνθείτε σε εποπτική αρχή, ιδίως στη χώρα της συνήθους διαμονής σας, της εργασίας σας ή εκεί όπου θεωρείτε ότι έγινε η παράβαση. Η αρχή σάς ενημερώνει για την πορεία και το αποτέλεσμα της καταγγελίας.",
-        "text_en": "If you believe your data was processed in breach of the regulation, you can complain to a supervisory authority, particularly where you usually live, work or believe the breach occurred. The authority must keep you informed of progress and the outcome."
+        "text_en": "If you believe your data was processed in breach of the regulation, you can complain to a supervisory authority, particularly where you usually live, work or believe the breach occurred. The authority must keep you informed of progress and the outcome.",
+        "guide_ids": [
+          "proc_dpa_complaint",
+          "proc_dpa_processing"
+        ]
       }
     ]
   },
@@ -772,29 +924,78 @@
     "title_en": "Greek Law 5317/2026 on withdrawing from an online purchase",
     "url": "https://api.et.gr/apiLAW/1/2026/5317/pdf#page=63",
     "legal_reference": "ΦΕΚ Α΄ 108/10.07.2026. Το άρθρο 69 προσθέτει το άρθρο 3ζα στον ν. 2251/1994. Δείτε και το άρθρο 143 για την έναρξη ισχύος.",
-    "retrieved_at": "2026-12-27",
+    "retrieved_at": "2026-12-30",
     "effective_from": "2026-07-10",
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:a123a89df6adaf7573d6f6bce6ec2e9c759bb11d1b1745f6205ea1919d331014",
-    "legal_reference_en": "Government Gazette A 108, 10 July 2026. Article 69 adds Article 3ζα to Law 2251/1994. See Article 143 for the commencement provisions."
+    "legal_reference_en": "Government Gazette A 108, 10 July 2026. Article 69 adds Article 3ζα to Law 2251/1994. See Article 143 for the commencement provisions.",
+    "provisions": [
+      {
+        "article": "69",
+        "page": 63,
+        "text_el": "Αν αγοράσατε μέσω ιστοτόπου ή εφαρμογής και έχετε δικαίωμα υπαναχώρησης, αναζητήστε τη σχετική επιλογή. Αφού συμπληρώσετε τη δήλωση, μένει να επιβεβαιώσετε την υποβολή. Ο πωλητής οφείλει να σας στείλει χωρίς αδικαιολόγητη καθυστέρηση βεβαίωση που μπορείτε να φυλάξετε, με το κείμενο της δήλωσης και την ημερομηνία και ώρα υποβολής.",
+        "text_en": "If you have the right to withdraw from a purchase on a website or app, look for the withdrawal option. After filling in the statement, confirm that you want to send it. The seller must promptly send you a receipt you can save. It must include your statement and the date and time you submitted it.",
+        "read_with": [
+          "src_rights_online"
+        ],
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      }
+    ]
   },
   {
     "id": "src_law_4933_2022",
     "title_el": "Ν. 4933/2022 · Πότε μπορείτε να υπαναχωρήσετε",
     "title_en": "Greek Law 4933/2022 · When you can withdraw",
-    "url": "https://api.et.gr/apiLAW/1/2022/4933/pdf#page=15",
+    "url": "https://api.et.gr/apiLAW/1/2022/4933/pdf#page=16",
     "legal_reference": "Άρθρα 3ε έως 3ιβ του ν. 2251/1994. Δείτε πότε αρχίζει η προθεσμία και ποιες εξαιρέσεις ισχύουν.",
     "legal_reference_en": "Articles 3ε to 3ιβ of Law 2251/1994 explain when the period starts and which exceptions apply.",
-    "retrieved_at": "2026-12-27",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
-    "content_hash": "sha256:0c406c52731c0a8c7bf89e42807c2c3f993377e628d997079244cd735867d07b"
+    "content_hash": "sha256:0c406c52731c0a8c7bf89e42807c2c3f993377e628d997079244cd735867d07b",
+    "provisions": [
+      {
+        "article": "17",
+        "page": 15,
+        "text_el": "Στην Ελλάδα η προθεσμία υπαναχώρησης είναι συνήθως 14 ημερολογιακές ημέρες. Γίνεται 30 ημέρες αν η σύμβαση συνάφθηκε σε απρογραμμάτιστη επίσκεψη πωλητή στο σπίτι ή σε εκδρομή που οργάνωσε για να προωθήσει ή να πουλήσει προϊόντα. Αν είδη της ίδιας παραγγελίας έφτασαν χωριστά, μετρά η παραλαβή του τελευταίου.",
+        "text_en": "In Greece, the usual withdrawal period is 14 calendar days. It is 30 days for contracts made during an unsolicited sales visit at home or on a trip the trader organised to promote or sell products. If items in a single order arrive separately, count from receipt of the last item.",
+        "read_with": [
+          "src_withdrawal_exceptions"
+        ],
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      },
+      {
+        "article": "18",
+        "page": 16,
+        "text_el": "Δεν σας ενημέρωσαν για το δικαίωμα υπαναχώρησης όπως όφειλαν; Η προθεσμία λήγει 12 μήνες μετά το τέλος της αρχικής προθεσμίας. Αν σας δώσουν τις πληροφορίες μέσα σε 12 μήνες από την έναρξη της αρχικής προθεσμίας, έχετε από την παραλαβή τους 14 ημερολογιακές ημέρες ή 30 ημέρες αν ανήκετε στην ειδική περίπτωση.",
+        "text_en": "Did the seller omit the required information on your right to withdraw? The deadline is 12 months after the original period ends. If the seller supplies the information within 12 months of the original start date, you have 14 calendar days from receiving it, or 30 days if the longer period applies.",
+        "read_with": [
+          "src_withdrawal_exceptions"
+        ],
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      },
+      {
+        "article": "19",
+        "page": 16,
+        "text_el": "Για την επιστροφή χρημάτων ο πωλητής χρησιμοποιεί τον ίδιο τρόπο πληρωμής, εκτός αν συμφωνήσατε ρητά σε άλλον χωρίς κόστος για εσάς. Αν δεν προσφέρθηκε να παραλάβει το προϊόν, μπορεί να περιμένει ώσπου να το παραλάβει ή να του δώσετε απόδειξη αποστολής, όποιο από τα δύο συμβεί πρώτο.",
+        "text_en": "The seller must use your original payment method unless you expressly agree to another at no cost to you. Unless the seller offered to collect the goods, they can wait until they get the goods back or you supply proof of posting, whichever comes first.",
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      }
+    ]
   },
   {
     "id": "src_repair_5317_2026",
@@ -818,6 +1019,9 @@
         "text_en": "Before going ahead with a repair or replacement, the seller must explain your right to choose and tell you about the extended limitation period. This provision covers sales contracts made on or after 31 July 2026.",
         "read_with": [
           "src_repair_start"
+        ],
+        "guide_ids": [
+          "proc_consumer_warranty_2y"
         ]
       },
       {
@@ -827,6 +1031,9 @@
         "text_en": "During a repair, the seller may lend you another item for free, including a refurbished one. A loan item isn’t guaranteed. To replace your purchase permanently with a refurbished item, the seller needs your express request. This provision covers sales contracts made on or after 31 July 2026.",
         "read_with": [
           "src_repair_start"
+        ],
+        "guide_ids": [
+          "proc_consumer_warranty_2y"
         ]
       },
       {
@@ -836,6 +1043,9 @@
         "text_en": "If you choose repair, this article sets a 3-year limitation period for movable goods. It covers sales contracts made on or after 31 July 2026. The 3 years refer to your claim, not the time the seller has to finish the repair.",
         "read_with": [
           "src_repair_start"
+        ],
+        "guide_ids": [
+          "proc_consumer_warranty_2y"
         ]
       }
     ]
@@ -859,7 +1069,10 @@
         "article": "72",
         "page": 44,
         "text_el": "Για την ενδικοφανή προσφυγή, το άρθρο προβλέπει 30 ημέρες από την κοινοποίηση της πράξης ή τη συντέλεση της παράλειψης και 60 για κατοίκους εξωτερικού. Η προθεσμία αναστέλλεται από 1 έως 31 Αυγούστου. Ελέγξτε πρώτα αν η διαφορά σας υπάγεται σε αυτή τη διαδικασία.",
-        "text_en": "For an administrative tax appeal, this article allows 30 days from notification of the decision or from the date the authority’s failure to act takes legal effect. Residents abroad have 60 days. The clock stops from 1 to 31 August. First check whether this procedure covers your dispute."
+        "text_en": "For an administrative tax appeal, this article allows 30 days from notification of the decision or from the date the authority’s failure to act takes legal effect. Residents abroad have 60 days. The clock stops from 1 to 31 August. First check whether this procedure covers your dispute.",
+        "guide_ids": [
+          "proc_aade_ded_appeal"
+        ]
       }
     ]
   },
@@ -1260,6 +1473,10 @@
         "text_en": "Give your name when you complain to the Ombudsman. The usual period is 6 months from full knowledge, extended to 12 months for specified discrimination cases. Court deadlines keep running. Check the 2016 amendment too.",
         "read_with": [
           "src_gr_omb_time"
+        ],
+        "guide_ids": [
+          "proc_synigoros_politi",
+          "proc_public_equality"
         ]
       }
     ]
@@ -1443,7 +1660,10 @@
         "article": "9",
         "page": 25,
         "text_el": "Οι αρχές ελέγχουν τις επιχειρήσεις τακτικά. Το πόσο συχνά γίνεται έλεγχος εξαρτάται μεταξύ άλλων από τον κίνδυνο, το ιστορικό της επιχείρησης και τις πληροφορίες που έχουν οι αρχές για πιθανές παραβάσεις.",
-        "text_en": "Authorities carry out regular checks on businesses. How often they check depends in part on the risk, the business’s track record and any information about possible breaches."
+        "text_en": "Authorities carry out regular checks on businesses. How often they check depends in part on the risk, the business’s track record and any information about possible breaches.",
+        "guide_ids": [
+          "proc_efet_food_safety"
+        ]
       }
     ]
   },
@@ -1842,7 +2062,10 @@
         "article": "8",
         "page": 5,
         "text_el": "Αν δεν σας παρέδωσαν το ψηφιακό περιεχόμενο ή την υπηρεσία, ζητήστε πρώτα να σας τα διαθέσουν. Αν ο προμηθευτής καθυστερήσει αδικαιολόγητα ή περάσει και η πρόσθετη προθεσμία που συμφωνήσατε ρητά, μπορείτε να λύσετε τη σύμβαση. Δεν χρειάζεται να περιμένετε αν είναι σαφές ότι δεν θα τα παραδώσει ή αν η παράδοση είχε νόημα μόνο σε συγκεκριμένο χρόνο.",
-        "text_en": "If the digital content or service never arrived, first ask the supplier to provide it. You can end the contract if the supplier delays without good reason or misses an extra deadline you expressly agreed on. You needn’t wait if it’s clear the supplier won’t deliver or if delivery at a specific time was essential."
+        "text_en": "If the digital content or service never arrived, first ask the supplier to provide it. You can end the contract if the supplier delays without good reason or misses an extra deadline you expressly agreed on. You needn’t wait if it’s clear the supplier won’t deliver or if delivery at a specific time was essential.",
+        "guide_ids": [
+          "proc_consumer_digital_content"
+        ]
       }
     ]
   },
@@ -1865,7 +2088,10 @@
         "article": "19",
         "page": 7,
         "text_el": "Αν το ψηφιακό περιεχόμενο ή η υπηρεσία δεν ανταποκρίνεται στη σύμβαση, μπορείτε να ζητήσετε διόρθωση χωρίς χρέωση, σε εύλογο χρόνο και χωρίς σημαντική ταλαιπωρία. Εξαιρούνται οι περιπτώσεις όπου η διόρθωση είναι αδύνατη ή έχει δυσανάλογο κόστος για τον προμηθευτή.",
-        "text_en": "If the digital content or service doesn’t meet the contract terms, you can ask for it to be put right free of charge, within a reasonable time and without major inconvenience. This doesn’t apply if the fix is impossible or would cost the supplier a disproportionate amount."
+        "text_en": "If the digital content or service doesn’t meet the contract terms, you can ask for it to be put right free of charge, within a reasonable time and without major inconvenience. This doesn’t apply if the fix is impossible or would cost the supplier a disproportionate amount.",
+        "guide_ids": [
+          "proc_consumer_digital_content"
+        ]
       }
     ]
   },
@@ -1888,25 +2114,37 @@
         "article": "44",
         "page": 13,
         "text_el": "Αν ο πωλητής ευθύνεται επειδή το προϊόν δεν ανταποκρίνεται στη σύμβαση, έχετε διάφορες επιλογές. Μπορείτε να ζητήσετε να διορθωθεί το πρόβλημα, να μειωθεί η τιμή, να υπαναχωρήσετε ή να ζητήσετε αποζημίωση. Για κάθε επιλογή ισχύουν διαφορετικές προϋποθέσεις, που εξηγούνται στα επόμενα άρθρα.",
-        "text_en": "If the seller is responsible for a product that doesn’t meet the contract terms, you may be able to have it put right, reduce the price, withdraw from the contract or claim damages. The following articles set out different conditions for each option."
+        "text_en": "If the seller is responsible for a product that doesn’t meet the contract terms, you may be able to have it put right, reduce the price, withdraw from the contract or claim damages. The following articles set out different conditions for each option.",
+        "guide_ids": [
+          "proc_consumer_warranty_2y"
+        ]
       },
       {
         "article": "45",
         "page": 13,
         "text_el": "Εσείς επιλέγετε ανάμεσα σε επισκευή και αντικατάσταση. Ο πωλητής μπορεί να αρνηθεί τη λύση που ζητάτε αν είναι αδύνατη ή αν κοστίζει δυσανάλογα σε σχέση με την άλλη. Συνεκτιμώνται η αξία του προϊόντος, η σοβαρότητα του προβλήματος και η ταλαιπωρία που θα υποστείτε.",
-        "text_en": "You choose between repair and replacement. The seller may refuse your choice if it’s impossible or disproportionately expensive compared with the alternative. The value of the item, the seriousness of the problem and the inconvenience to you all matter."
+        "text_en": "You choose between repair and replacement. The seller may refuse your choice if it’s impossible or disproportionately expensive compared with the alternative. The value of the item, the seriousness of the problem and the inconvenience to you all matter.",
+        "guide_ids": [
+          "proc_consumer_warranty_2y"
+        ]
       },
       {
         "article": "46",
         "page": 13,
         "text_el": "Ο πωλητής οφείλει να επισκευάσει ή να αντικαταστήσει το προϊόν χωρίς να σας χρεώσει, μέσα σε εύλογο χρόνο και χωρίς σημαντική ταλαιπωρία. Το άρθρο δεν ορίζει συγκεκριμένο αριθμό ημερών.",
-        "text_en": "The seller must repair or replace the item at no cost to you, within a reasonable time and without causing you significant inconvenience. This article doesn’t set a fixed number of days."
+        "text_en": "The seller must repair or replace the item at no cost to you, within a reasonable time and without causing you significant inconvenience. This article doesn’t set a fixed number of days.",
+        "guide_ids": [
+          "proc_consumer_warranty_2y"
+        ]
       },
       {
         "article": "47",
         "page": 13,
         "text_el": "Αν το πρόβλημα φάνηκε μέσα σε 30 ημέρες από την παράδοση και ειδοποιήσατε τον πωλητή χωρίς υπαίτια καθυστέρηση, μπορείτε να ζητήσετε μείωση τιμής. Αν το πρόβλημα είναι ουσιώδες, μπορείτε και να υπαναχωρήσετε. Πέρασαν οι 30 ημέρες; Ελέγξτε αν υπάρχει άλλος λόγος, για παράδειγμα αν η επισκευή απέτυχε.",
-        "text_en": "A price reduction requires one of the conditions listed in this article. To withdraw, the problem must also be substantial. One ground is a problem that appears within 30 days of delivery if you notify the seller without delay on your part. Even after 30 days, other grounds may apply, such as a failed repair."
+        "text_en": "A price reduction requires one of the conditions listed in this article. To withdraw, the problem must also be substantial. One ground is a problem that appears within 30 days of delivery if you notify the seller without delay on your part. Even after 30 days, other grounds may apply, such as a failed repair.",
+        "guide_ids": [
+          "proc_consumer_warranty_2y"
+        ]
       }
     ]
   },
@@ -1916,14 +2154,25 @@
     "title_en": "Greek Law 4933/2022 · Article 20",
     "url": "https://api.et.gr/apiLAW/1/2022/4933/pdf#page=17",
     "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
-    "retrieved_at": "2026-12-29",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:0c406c52731c0a8c7bf89e42807c2c3f993377e628d997079244cd735867d07b",
-    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "20",
+        "page": 17,
+        "text_el": "Συνήθως πληρώνετε τα άμεσα έξοδα επιστροφής, εκτός αν τα ανέλαβε ο πωλητής ή δεν σας ενημέρωσε ότι σας επιβαρύνουν. Αν η σύμβαση έγινε εκτός καταστήματος και τότε παραλάβατε στο σπίτι προϊόν που κανονικά δεν επιστρέφεται ταχυδρομικά, ο πωλητής οφείλει να το παραλάβει με δικά του έξοδα.",
+        "text_en": "You normally pay the direct cost of returning the goods unless the seller agreed to cover it or failed to tell you it was yours to pay. For an off-premises contract, if the goods were delivered to your home when you made the contract and cannot normally be returned by post, the seller must collect them at their own expense.",
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      }
+    ]
   },
   {
     "id": "src_ombudsman_limit",
@@ -2051,14 +2300,25 @@
     "title_en": "Greek Law 4933/2022 · Article 21",
     "url": "https://api.et.gr/apiLAW/1/2022/4933/pdf#page=18",
     "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
-    "retrieved_at": "2026-12-29",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:0c406c52731c0a8c7bf89e42807c2c3f993377e628d997079244cd735867d07b",
-    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "21",
+        "page": 18,
+        "text_el": "Αν αγοράσατε σε απρογραμμάτιστη επίσκεψη πωλητή στο σπίτι ή σε εκδρομή που οργάνωσε για πωλήσεις, δεν ισχύουν οι εξαιρέσεις για υπηρεσίες που ολοκληρώθηκαν, τιμές που εξαρτώνται από διακυμάνσεις της χρηματαγοράς, προϊόντα φτιαγμένα στα μέτρα σας και αποσφραγισμένα είδη υγιεινής. Ελέγξτε τις υπόλοιπες εξαιρέσεις, όπως τα προϊόντα που αλλοιώνονται γρήγορα.",
+        "text_en": "For contracts made during an unsolicited sales visit at home or a sales trip organised by the trader, four exceptions do not apply. They concern completed services, prices tied to financial market fluctuations, personalised goods and unsealed hygiene products. Check for other exceptions, such as goods that spoil quickly.",
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      }
+    ]
   },
   {
     "id": "src_first_contact_eu",
@@ -2645,7 +2905,7 @@
     "title_en": "Directive 2011/83 · Articles 9–16",
     "url": "https://publications.europa.eu/resource/cellar/6c8e7593-7a75-4b58-b709-542f06ee7a28.0014.02/DOC_1#page=15",
     "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
-    "retrieved_at": "2026-12-29",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
@@ -2653,7 +2913,21 @@
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:49453a84bc2fca327d6096fb5540584f4dc5938685fb0ba30217d3ca14879801",
     "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
-    "celex": "32011L0083"
+    "celex": "32011L0083",
+    "provisions": [
+      {
+        "article": "9",
+        "page": 15,
+        "text_el": "Η αρχική οδηγία προβλέπει, με εξαιρέσεις, 14 ημέρες για υπαναχώρηση από σύμβαση που έγινε από απόσταση ή εκτός καταστήματος. Για υπηρεσίες μετρά η σύναψη της σύμβασης, για προϊόντα συνήθως η παραλαβή. Για μεταγενέστερες αλλαγές δείτε το ενοποιημένο κείμενο και τον ελληνικό νόμο.",
+        "text_en": "The original directive generally allows 14 days to withdraw from a distance or off-premises contract, subject to exceptions. For services, the starting point is the contract date. For goods, it is usually delivery. Check the consolidated text and Greek law for subsequent changes.",
+        "read_with": [
+          "src_law_4933_2022"
+        ],
+        "guide_ids": [
+          "proc_consumer_withdrawal_14d"
+        ]
+      }
+    ]
   },
   {
     "id": "src_rights_changes",
@@ -3404,7 +3678,10 @@
         "article": "143",
         "page": 122,
         "text_el": "Για τις νέες ρυθμίσεις των άρθρων 99 έως 102 μετράει η ημερομηνία που συνάψατε τη σύμβαση πώλησης. Αν έγινε πριν από τις 31 Ιουλίου 2026, οι ρυθμίσεις αυτές δεν εφαρμόζονται, ακόμη κι αν το πρόβλημα εμφανίστηκε αργότερα.",
-        "text_en": "For the new rules in Articles 99 to 102, what matters is when you entered into the sales contract. If it was before 31 July 2026, those rules don’t apply, even if the problem appeared later."
+        "text_en": "For the new rules in Articles 99 to 102, what matters is when you entered into the sales contract. If it was before 31 July 2026, those rules don’t apply, even if the problem appeared later.",
+        "guide_ids": [
+          "proc_consumer_warranty_2y"
+        ]
       }
     ]
   },
@@ -3431,25 +3708,37 @@
         "read_with": [
           "src_repair_5317_2026",
           "src_repair_start"
+        ],
+        "guide_ids": [
+          "proc_consumer_warranty_2y"
         ]
       },
       {
         "article": "53",
         "page": 14,
         "text_el": "Η παραγραφή αρχίζει με την παράδοση, ακόμη κι αν διαπιστώσατε το πρόβλημα αργότερα. Δεν μπορεί όμως να συμπληρωθεί πριν περάσουν 2 μήνες από τότε που το διαπιστώσατε. Αυτό δεν σημαίνει ότι ολόκληρη η προθεσμία ξεκινά ξανά.",
-        "text_en": "The limitation period starts on delivery, even if you discover the problem later. It cannot end until at least 2 months after you discovered the problem. That doesn’t restart the entire period."
+        "text_en": "The limitation period starts on delivery, even if you discover the problem later. It cannot end until at least 2 months after you discovered the problem. That doesn’t restart the entire period.",
+        "guide_ids": [
+          "proc_consumer_warranty_2y"
+        ]
       },
       {
         "article": "54",
         "page": 14,
         "text_el": "Αν συμφωνήσατε συγκεκριμένο διάστημα ευθύνης του πωλητή και το πρόβλημα εμφανίστηκε μέσα σε αυτό, ελέγξτε τι ακριβώς γράφει η συμφωνία. Σε περίπτωση αμφιβολίας, η παραγραφή αρχίζει όταν εμφανίστηκε το πρόβλημα.",
-        "text_en": "If you agreed on a period of seller liability and the problem appeared during that period, check the exact terms. Where the agreement is unclear, the limitation period starts when the problem appeared."
+        "text_en": "If you agreed on a period of seller liability and the problem appeared during that period, check the exact terms. Where the agreement is unclear, the limitation period starts when the problem appeared.",
+        "guide_ids": [
+          "proc_consumer_warranty_2y"
+        ]
       },
       {
         "article": "55",
         "page": 14,
         "text_el": "Αν ο πωλητής έκρυψε ή αποσιώπησε με δόλο το πρόβλημα, δεν μπορεί να επικαλεστεί την παραγραφή που προβλέπουν τα προηγούμενα άρθρα. Η καθυστερημένη διαπίστωση του προβλήματος από μόνη της δεν αποδεικνύει δόλο.",
-        "text_en": "A seller who deliberately concealed the problem or kept it from you cannot rely on the limitation periods in the preceding articles. Discovering the problem late doesn’t by itself prove deliberate concealment."
+        "text_en": "A seller who deliberately concealed the problem or kept it from you cannot rely on the limitation periods in the preceding articles. Discovering the problem late doesn’t by itself prove deliberate concealment.",
+        "guide_ids": [
+          "proc_consumer_warranty_2y"
+        ]
       }
     ]
   },
@@ -3592,7 +3881,10 @@
         "article": "351",
         "page": 119,
         "text_el": "Αν αμφισβητείτε το κύρος της απόλυσής σας από θέση εξαρτημένης εργασίας, η αγωγή πρέπει να κοινοποιηθεί μέσα σε 3 μήνες από τη λύση της σχέσης εργασίας. Για καταβολή ή συμπλήρωση αποζημίωσης απόλυσης, η αγωγή πρέπει να κοινοποιηθεί μέσα σε 6 μήνες από τότε που η αποζημίωση έγινε απαιτητή. Η καταγγελία στην Επιθεώρηση δεν υποκαθιστά την κοινοποίηση της αγωγής.",
-        "text_en": "For claims arising from invalid dismissal in an employment relationship, the lawsuit must be served within 3 months of the end of employment. For unpaid severance or a shortfall, the period is 6 months from when payment fell due. These limits concern service of the lawsuit. A complaint to the Labour Inspectorate cannot replace it."
+        "text_en": "For claims arising from invalid dismissal in an employment relationship, the lawsuit must be served within 3 months of the end of employment. For unpaid severance or a shortfall, the period is 6 months from when payment fell due. These limits concern service of the lawsuit. A complaint to the Labour Inspectorate cannot replace it.",
+        "guide_ids": [
+          "proc_hli_named_dispute"
+        ]
       }
     ]
   },
@@ -3618,6 +3910,10 @@
         "text_en": "The Labour Inspectorate examines complaints and requests and can intervene at the workplace. If you want to discuss a specific disagreement with your employer, see the separate labour dispute procedure.",
         "read_with": [
           "src_labour_dispute"
+        ],
+        "guide_ids": [
+          "proc_hli_named_report",
+          "proc_hli_anonymous_report"
         ]
       }
     ]
@@ -3641,7 +3937,10 @@
         "article": "569",
         "page": 207,
         "text_el": "Αν διαφωνείτε με τον εργοδότη για την εφαρμογή της εργατικής νομοθεσίας, μπορείτε να ζητήσετε την παρέμβαση επιθεωρητή εργασιακών σχέσεων. Το αίτημα μπορούν να υποβάλουν και περισσότεροι εργαζόμενοι με κοινό συμφέρον, ο εργοδότης ή οι αρμόδιες συνδικαλιστικές οργανώσεις.",
-        "text_en": "If you and your employer disagree about how labour law applies, you can ask a labour relations inspector to intervene. Employees with a common interest can apply together. The employer or the relevant unions can also apply."
+        "text_en": "If you and your employer disagree about how labour law applies, you can ask a labour relations inspector to intervene. Employees with a common interest can apply together. The employer or the relevant unions can also apply.",
+        "guide_ids": [
+          "proc_hli_named_dispute"
+        ]
       }
     ]
   },
@@ -3664,7 +3963,10 @@
         "article": "34",
         "page": 24,
         "text_el": "Η συζήτηση εργατικής διαφοράς μπορεί να γίνει εξ αποστάσεως αν στον τόπο όπου εργάζεστε ή κατοικείτε δεν εδρεύει αρμόδια υπηρεσία της Επιθεώρησης Εργασίας. Ρωτήστε το τμήμα που χειρίζεται την υπόθεσή σας πώς θα ζητήσετε να συμμετάσχετε από απόσταση.",
-        "text_en": "A labour dispute can be heard remotely if the Labour Inspectorate has no competent office where you work or live. Ask the office handling your case how to request remote attendance."
+        "text_en": "A labour dispute can be heard remotely if the Labour Inspectorate has no competent office where you work or live. Ask the office handling your case how to request remote attendance.",
+        "guide_ids": [
+          "proc_hli_named_dispute"
+        ]
       }
     ]
   },
@@ -3718,7 +4020,10 @@
         "article": "140",
         "page": 97,
         "text_el": "Πρέπει να υπάρχει τρόπος να αναφέρετε ακόμη και πιθανή παράβαση του κανονισμού. Το άρθρο προβλέπει διαδικασία για την παραλαβή και εξέταση των αναφορών, προστασία των προσωπικών σας δεδομένων και μέτρα κατά των αντιποίνων.",
-        "text_en": "You must be able to report a possible breach of the regulation even if it hasn’t been confirmed. The article requires a way to receive and follow up on reports, protect your personal data and guard against retaliation."
+        "text_en": "You must be able to report a possible breach of the regulation even if it hasn’t been confirmed. The article requires a way to receive and follow up on reports, protect your personal data and guard against retaliation.",
+        "guide_ids": [
+          "proc_efet_food_safety"
+        ]
       }
     ]
   },
@@ -3819,6 +4124,10 @@
         "text_en": "You can file with the Ombudsman even after making a formal administrative appeal. The Ombudsman waits for the appeal decision or for 3 months from the appeal to pass without a decision before examining the matter.",
         "read_with": [
           "src_gr_ombudsman"
+        ],
+        "guide_ids": [
+          "proc_synigoros_politi",
+          "proc_public_equality"
         ]
       }
     ]
@@ -3842,7 +4151,11 @@
         "article": "188",
         "page": 116,
         "text_el": "Όσο η υπόθεση εκκρεμεί σε δικαστική αρχή, ο Συνήγορος κατά κανόνα δεν παρεμβαίνει. Για την ίση μεταχείριση παίζει ρόλο το στάδιο της δίκης. Η έρευνα του εθνικού μηχανισμού για περιστατικά αυθαιρεσίας είναι ανεξάρτητη από τυχόν ποινική διαδικασία.",
-        "text_en": "The Ombudsman normally cannot act while a case is before a judicial authority. For equal treatment, the stage of the proceedings matters. The national mechanism’s inquiry into incidents of arbitrariness is independent of criminal proceedings."
+        "text_en": "The Ombudsman normally cannot act while a case is before a judicial authority. For equal treatment, the stage of the proceedings matters. The national mechanism’s inquiry into incidents of arbitrariness is independent of criminal proceedings.",
+        "guide_ids": [
+          "proc_synigoros_politi",
+          "proc_public_equality"
+        ]
       }
     ]
   },
@@ -3868,13 +4181,19 @@
         "text_en": "This amends Article 55 of the Labour Code. The Ombudsman’s duties now expressly include monitoring compliance with the principle of equal pay and the right to pay transparency.",
         "read_with": [
           "src_code_equal_work"
+        ],
+        "guide_ids": [
+          "proc_public_equality"
         ]
       },
       {
         "article": "22",
         "page": 17,
         "text_el": "Ο Συνήγορος μεσολαβεί σε διαφορές με δημόσιες υπηρεσίες, δήμους και άλλους φορείς που καλύπτει ο νόμος. Για την ίση μεταχείριση έχει και ειδικές αρμοδιότητες που μπορούν να αφορούν ιδιώτες.",
-        "text_en": "The Ombudsman mediates in disputes with public services, municipalities and other bodies covered by law. Specific equal treatment powers may also apply to private parties."
+        "text_en": "The Ombudsman mediates in disputes with public services, municipalities and other bodies covered by law. Specific equal treatment powers may also apply to private parties.",
+        "guide_ids": [
+          "proc_public_equality"
+        ]
       }
     ]
   },
@@ -3900,6 +4219,9 @@
         "text_en": "The office registers each document on the day it receives it and issues proof of registration. Keep this with a copy of the document and its attachments.",
         "read_with": [
           "src_gr_digital_register"
+        ],
+        "guide_ids": [
+          "proc_public_first"
         ]
       }
     ]
@@ -3923,7 +4245,10 @@
         "article": "19",
         "page": 16,
         "text_el": "Στο ηλεκτρονικό αποδεικτικό αναγράφονται, μεταξύ άλλων, ο μοναδικός αριθμός πρωτοκόλλου, το θέμα, η ημερομηνία και η ώρα καταχώρισης. Η ώρα αποστολής ενός email μπορεί να διαφέρει από την ώρα καταχώρισης.",
-        "text_en": "The electronic receipt shows the unique registration number, subject and the date and time of registration. The time you sent an email may differ from the registration time."
+        "text_en": "The electronic receipt shows the unique registration number, subject and the date and time of registration. The time you sent an email may differ from the registration time.",
+        "guide_ids": [
+          "proc_public_first"
+        ]
       }
     ]
   },
@@ -3979,6 +4304,9 @@
         "text_en": "Paragraph 3 excludes matters such as public employees’ service status, acts and decisions of judicial authorities and matters involving independent authorities from the National Transparency Authority’s review.",
         "read_with": [
           "src_gr_transparency"
+        ],
+        "guide_ids": [
+          "proc_aead_transparency"
         ]
       }
     ]
@@ -4050,6 +4378,10 @@
         "text_en": "A report of violence or harassment in a public body is registered confidentially. Use the designated integrity adviser if there is one. Check the amendment for the Ombudsman’s role. For the National Transparency Authority check the earlier report and the three months without action.",
         "read_with": [
           "src_gr_work_public_change"
+        ],
+        "guide_ids": [
+          "proc_public_harassment_first",
+          "proc_nta_harassment"
         ]
       }
     ]
@@ -4091,6 +4423,10 @@
         "text_en": "Public employees’ service status is normally outside the Ombudsman’s remit. An exception applies when the Ombudsman acts under equal treatment powers. For pending court cases see the later provision from 2020.",
         "read_with": [
           "src_gr_omb_court"
+        ],
+        "guide_ids": [
+          "proc_public_equality",
+          "proc_synigoros_politi"
         ]
       }
     ]
@@ -4114,7 +4450,11 @@
         "article": "6",
         "page": 3,
         "text_el": "Ο δημόσιος φορέας μπορεί να χρειαστεί να λάβει μέτρα για να αποτρέψει νέο περιστατικό ακόμη και όσο διερευνάται η καταγγελία. Περιγράψτε τον κίνδυνο και ζητήστε συγκεκριμένα μέτρα προστασίας. Σε άμεσο κίνδυνο καλέστε το 112.",
-        "text_en": "The public body may need to take steps to prevent a recurrence even while the complaint is under investigation. Describe the risk and request specific protection. In immediate danger call 112."
+        "text_en": "The public body may need to take steps to prevent a recurrence even while the complaint is under investigation. Describe the risk and request specific protection. In immediate danger call 112.",
+        "guide_ids": [
+          "proc_public_harassment_first",
+          "proc_nta_harassment"
+        ]
       }
     ]
   },
@@ -4155,6 +4495,9 @@
         "text_en": "This article designates the Greek Ombudsman as the body responsible for equal opportunities and equal treatment of men and women at work. For equal pay and pay transparency see the 2026 amendment too.",
         "read_with": [
           "src_gr_omb_equality"
+        ],
+        "guide_ids": [
+          "proc_public_equality"
         ]
       }
     ]

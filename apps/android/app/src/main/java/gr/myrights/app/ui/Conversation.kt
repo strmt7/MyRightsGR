@@ -343,6 +343,13 @@ internal class ConversationState {
         turns.add(Turn(text, mine, id, generatedBy, guideContext, lookup, isDraft && generatedBy != null && !mine,
             standalone || orderCount != null, orderCount, draftOrder.takeIf { isDraft && generatedBy != null && !mine }, stepIndex))
     }
+    fun chooseEdition(turn: Turn, citations: CitationIndex, code: String, greek: Boolean) {
+        if (urgent || privacyLanguage != null || turns.lastOrNull() !== turn || turn.mine) return
+        val next = citations.chooseEdition(turn.lookup ?: return, code) ?: return
+        // This is a local reading choice, not another sent message. Preserve the
+        // draft, original question, delivery boundary, edit history and guide.
+        turns[turns.lastIndex] = turn.copy(text = if (turn.standalone) turn.text else next.reply(greek), lookup = next)
+    }
     fun clear() {
         invalidate()
         submitted = null
@@ -652,7 +659,10 @@ internal fun ConversationPage(
             }
             itemsIndexed(chat.turns.toList()) { index, turn ->
                 MessageBubble(turn, catalog, greek, last = index == chat.turns.lastIndex,
-                    editable = !processing && turn === chat.editable, edit = { editing = turn })
+                    editable = !processing && turn === chat.editable, edit = { editing = turn },
+                    chooseEdition = if (index != chat.turns.lastIndex || processing || privacy != null) null else { code ->
+                        if (foreground && job == null) chat.chooseEdition(turn, citations, code, greek)
+                    })
             }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -166,7 +166,7 @@ def passages(rows, sources, procedures, archive=None):
     """Match authored Q&A to each precise, cited PDF passage and any companion sources."""
     import check_sources
 
-    linked = [set(p["source_ids"]) for p in procedures.values()]
+    linked = {name: set(p["source_ids"]) for name, p in procedures.items()}
     notes = {(key, note["article"]): note
              for key, source in sources.items() for note in source.get("provisions", [])}
     if (not notes or len(notes) != len(rows)
@@ -177,8 +177,13 @@ def passages(rows, sources, procedures, archive=None):
     seen = set()
     for (key, article), note in notes.items():
         others = note.get("read_with", [])
-        if (key in others or len(others) != len(set(others))
-                or not any({key, *others} <= group for group in linked)):
+        assigned = note.get("guide_ids")
+        if (not isinstance(assigned, list) or not 1 <= len(assigned) <= 12
+                or not isinstance(others, list) or len(others) > 4
+                or any(not isinstance(name, str) or not name.strip() for name in assigned + others)
+                or key in others or len(others) != len(set(others)) or len(assigned) != len(set(assigned))
+                or not all({key, *others} <= linked.get(name, set()) for name in assigned)
+                or not check_sources.valid_insertion(sources[key], note, sources)):
             raise ValueError("Unrelated companion source")
         for record_id in [key, *others]:
             source = sources.get(record_id)

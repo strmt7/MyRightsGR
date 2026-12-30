@@ -1,6 +1,6 @@
 # Review of the offline guides
 
-30 December 2026 · Catalogue 2026.12.30.4 · Engineering and editorial review. Independent legal and language decisions remain open.
+30 December 2026 · Catalogue 2026.12.30.5 · Engineering and editorial review. Independent legal and language decisions remain open.
 
 ## Reading individual articles
 
@@ -14,7 +14,9 @@ Read each short account alongside the cited PDF, including any linked commenceme
 ## Personal data and versions of EU acts
 
 * Ask for “άρθρο 15 ΓΚΠΔ” and then “και το 21;”. Compare [access and a copy](https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0005.01/DOC_1#page=43) with [objection](https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0005.01/DOC_1#page=45). Check which grounds for processing allow an objection, the separate rule for direct marketing and the information the controller must give. Check [response time and extensions](https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0005.01/DOC_1#page=40) against the text of Article 12, including what happens if the controller does nothing. Keep the [right to complain](https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0005.01/DOC_1#page=80) separate.
-* Ask for Article 9 of Directive 2011/83/EU. Where both the original and a consolidation are available, check the date and source on each choice. Follow up with the identifier of one edition. A consolidation is a reading aid. It cannot decide which provisions applied on the date of the transaction. An ordinary message about accessing data must still open the appropriate conversation.
+* Ask for Article 9 of Directive 2011/83/EU. Select the [original](https://publications.europa.eu/resource/cellar/6c8e7593-7a75-4b58-b709-542f06ee7a28.0014.02/DOC_1#page=15), start typing a follow-up and switch to the [consolidation of 27 September 2026](https://publications.europa.eu/resource/cellar/82067e60-3e52-11f1-814f-01aa75ed71a1.0005.02/DOC_2#page=16). Check the date, article and PDF page, retention of the unsent draft and the absence of a handoff. Ask for Article 11a in each edition. The [online withdrawal function](https://publications.europa.eu/resource/cellar/ba0121b2-8d8f-11ee-8aa6-01aa75ed71a1.0005.01/DOC_1#page=10) is a later amendment. Only an explicit link to the amending act justifies that explanation. Compare Article 10 in the original, where the absence of a local summary says nothing about whether the provision exists. A consolidation cannot decide which provisions applied on the date of the transaction.
+* For [Articles 17 and 18 of Law 4933/2022](https://api.et.gr/apiLAW/1/2022/4933/pdf#page=16), compare an ordinary distance sale, an unsolicited home visit and a trader’s sales trip. Distinguish the start of the initial period from its end. Check a complete absence of withdrawal information separately from late provision. Compare [the end of Article 21](https://api.et.gr/apiLAW/1/2022/4933/pdf#page=19) for personalised goods and goods that spoil quickly. Keep the notice, the return of goods and the refund separate. For website and app contracts, verify both [final confirmation and acknowledgment](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=64). Record when the contract was made.
+* Ask about Article 21 GDPR. Check the two suggested routes for the controller and the supervisory authority. References to the GDPR in other guides alone should never suggest a visa or debt-collection procedure for this article. Check the links to companion provisions against each assigned guide.
 
 ## Food complaints
 

@@ -66,14 +66,14 @@ internal class LibraryIndex(catalog: CatalogPackage) {
 
     private val references = catalog.sources.associate { it.id to references(it) }
     private val articleTerms = catalog.sources.associate { source ->
-        source.id to source.provisions.flatMap { note -> listOf(
+        source.id to source.provisions.map { note -> note.guideIds to listOf(
             "Άρθρο " + note.article, "Article " + note.article, tr("Article") + " " + note.article,
             note.textEl, note.textEn, tr(note.textEn)
         ) }
     }
     val sources = catalog.sources.associateWith { s ->
         val titles = related[s.id].orEmpty().flatMap { p -> listOf(p.titleEl, p.titleEn, tr(p.titleEn)) }
-        LibraryEntry(titles + s.id + articleTerms.getValue(s.id), references.getValue(s.id))
+        LibraryEntry(titles + s.id + articleTerms.getValue(s.id).flatMap { it.second }, references.getValue(s.id))
     }
     val guides = catalog.procedures.associateWith { p ->
         val authority = catalog.authorityById(p.authorityId)
@@ -91,7 +91,10 @@ internal class LibraryIndex(catalog: CatalogPackage) {
         val en = p.evidenceChecklistEn + p.warningsEn + p.exclusionsEn + steps.map { it.textEn } +
             notes.flatMap { listOf(it.headlineEn, it.reasonEn, it.nextEn) }
         val refs = p.sourceIds.flatMap { references[it].orEmpty() }
-        LibraryEntry(p.keywords + titles + el + en + en.map { tr(it) } + p.sourceIds.flatMap { articleTerms[it].orEmpty() }, refs)
+        val passages = p.sourceIds.flatMap { key ->
+            articleTerms[key].orEmpty().filter { p.id in it.first }.flatMap { it.second }
+        }
+        LibraryEntry(p.keywords + titles + el + en + en.map { tr(it) } + passages, refs)
     }
 }
 
@@ -129,7 +132,8 @@ internal fun isEuCitation(text: String) = euIdentifier.matches(text) || euReply.
 
 internal data class CitationResult(
     val ids: List<String>, val missing: List<String>, val laws: List<String> = emptyList(),
-    val publications: Int = 0, val focus: ArticleFocus? = null
+    val publications: Int = 0, val focus: ArticleFocus? = null,
+    val editionIds: List<String> = emptyList()
 )
 
 internal class CitationIndex(sources: List<SourceRecord>) {

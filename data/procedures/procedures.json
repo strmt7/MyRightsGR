@@ -432,8 +432,8 @@
       "unit": "calendar_days",
       "is_verified": false,
       "suspends_other_deadlines": false,
-      "note_el": "Συνήθως έχετε 14 ημερολογιακές ημέρες από την παραλαβή του προϊόντος ή τη σύναψη της σύμβασης υπηρεσιών. Για απρογραμμάτιστη επίσκεψη πωλητή στο σπίτι ή εκδρομή που οργανώνει για πωλήσεις, η προθεσμία είναι 30 ημέρες. Ελέγξτε τυχόν εξαιρέσεις.",
-      "note_en": "You usually have 14 calendar days from receiving the goods or agreeing to the service contract. For an unsolicited sales visit at home or a sales trip organised by the trader, the period is 30 days. Check the exceptions.",
+      "note_el": "Συνήθως έχετε 14 ημερολογιακές ημέρες από την παραλαβή του προϊόντος ή τη σύναψη της σύμβασης υπηρεσιών. Για απρογραμμάτιστη επίσκεψη πωλητή στο σπίτι ή εκδρομή που οργάνωσε για πωλήσεις, η προθεσμία είναι 30 ημέρες. Ελέγξτε τις εξαιρέσεις και πότε σας ενημέρωσε ο πωλητής για την υπαναχώρηση. Αν η ενημέρωση έλειπε ή άργησε, μπορεί να έχετε περισσότερο χρόνο.",
+      "note_en": "You usually have 14 calendar days from receiving the goods or entering into the service contract. You have 30 days for an unsolicited home visit or a sales trip organised by the seller. Check the exceptions and when the seller told you about withdrawal. Missing or late information may give you more time.",
       "source_ids": [
         "src_law_2251_1994",
         "src_eu_2011_83",
@@ -507,8 +507,7 @@
             "src_eu_2011_83",
             "src_rights_2011",
             "src_rights_changes"
-          ],
-          "link_id": "src_law_4933_2022"
+          ]
         },
         {
           "text_el": "Ελέγξτε πρώτα τις εξαιρέσεις. Αν έχετε δικαίωμα υπαναχώρησης, συνήθως έχετε 14 ημερολογιακές ημέρες για να το δηλώσετε. Για απροειδοποίητη επίσκεψη πωλητή στο σπίτι ή εκδρομή που οργανώνει για πωλήσεις, η προθεσμία είναι 30 ημέρες.",
@@ -519,8 +518,26 @@
             "src_rights_2011",
             "src_rights_changes",
             "src_eu_2011_83"
+          ]
+        },
+        {
+          "text_el": "Μήπως ο πωλητής ήρθε στο σπίτι χωρίς ραντεβού ή σας πούλησε το προϊόν σε εκδρομή που οργάνωσε για πωλήσεις; Τότε, ακόμη κι αν το προϊόν φτιάχτηκε στα μέτρα σας, αυτό από μόνο του δεν αποκλείει την υπαναχώρηση. Δείτε στο τέλος του άρθρου 21 ποιες άλλες εξαιρέσεις παύουν να ισχύουν.",
+          "text_en": "Did the seller visit your home uninvited or sell you the goods on a trip they organised to promote sales? Even if the goods were made to your specifications, that alone does not rule out withdrawal in those cases. The end of Article 21 lists the other exceptions that no longer apply.",
+          "source_ids": [
+            "src_withdrawal_exceptions",
+            "src_law_4933_2022",
+            "src_eu_2011_83"
           ],
           "link_id": "src_withdrawal_exceptions"
+        },
+        {
+          "text_el": "Αν δεν λάβατε την υποχρεωτική ενημέρωση για την υπαναχώρηση, η προθεσμία λήγει 12 μήνες μετά τη λήξη της αρχικής. Αν σας ενημέρωσαν αργότερα, κρατήστε την ημερομηνία που λάβατε τις πληροφορίες. Από αυτήν μπορεί να μετρά η προθεσμία των 14 ή 30 ημερών. Δείτε το άρθρο 18.",
+          "text_en": "If you never received the required withdrawal information, the deadline is 12 months after the original period ends. If you got the information late, note when you received it. Your 14 or 30 days may run from that date. See Article 18.",
+          "source_ids": [
+            "src_law_4933_2022",
+            "src_eu_2011_83"
+          ],
+          "link_id": "src_law_4933_2022"
         },
         {
           "text_el": "Πείτε καθαρά στον πωλητή ότι υπαναχωρείτε και για ποια παραγγελία. Αν αγοράσατε από ιστότοπο ή εφαρμογή, αναζητήστε την επιλογή υπαναχώρησης, συμπληρώστε τα στοιχεία και επιβεβαιώστε. Φυλάξτε τη βεβαίωση με ημερομηνία και ώρα.",

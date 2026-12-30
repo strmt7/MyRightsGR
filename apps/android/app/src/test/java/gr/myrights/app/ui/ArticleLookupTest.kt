@@ -26,7 +26,21 @@ class ArticleLookupTest {
             for (note in source.provisions) {
                 val query = "Τι λέει το άρθρο " + note.article + " " + act + ";"
                 val expected = ArticleFocus.Found(source.id, note.article)
-                assertEquals(query, expected, find(query).focus)
+                val result = find(query)
+                val code = source.celex
+                if (code != null) {
+                    val direct = "Article " + note.displayNumber(source, false) + " CELEX " + code
+                    assertEquals(direct, expected, find(direct).focus)
+                }
+                val editions = catalog.sources.mapNotNull { it.celex }.distinct().filter {
+                    it.drop(1).take(9) == code?.drop(1)?.take(9)
+                }
+                if (editions.size <= 1) assertEquals(query, expected, result.focus)
+                else {
+                    assertEquals(query, ArticleFocus.NeedEdition(note.article), result.focus)
+                    assertEquals(editions.toSet(), result.editionIds.map { index.byId.getValue(it).celex }.toSet())
+                    assertEquals(query, expected, index.chooseEdition(result, requireNotNull(code))?.focus)
+                }
                 val page = CatalogVerifier.provisionLink(source, note, catalog)
                 assertEquals(source.url.substringBefore('#') + "#page=" + note.page, page.toString())
                 val moved = note.copy(page = note.page + 1)
@@ -36,6 +50,33 @@ class ArticleLookupTest {
                 assertFalse(source.copy(provisions = listOf(note, note)).validProvisions())
                 assertFalse(source.copy(provisions = listOf(note.copy(page = 0))).validProvisions())
             }
+        }
+    }
+
+    @Test fun articleSuggestionsFollowOnlyTheAssignedGuidesAndTheirCompanionSources() {
+        for (source in catalog.sources) for (note in source.provisions) {
+            assertTrue(source.id + note.article, note.guideIds.isNotEmpty())
+            for (id in note.guideIds) {
+                val procedure = requireNotNull(catalog.procedureById(id))
+                assertTrue(source.id in procedure.sourceIds)
+                assertTrue(procedure.sourceIds.containsAll(note.readWith))
+            }
+        }
+        val gdpr = index.byId.getValue("src_gdpr_2016_679")
+        val note = gdpr.provisions.single { it.article == "21" }
+        assertEquals(listOf("proc_gdpr_dsr_controller", "proc_dpa_complaint"), note.guideIds)
+        fun check(ids: List<String>) = catalog.copy(sources = catalog.sources.map { source ->
+            if (source != gdpr) source else source.copy(provisions = listOf(note.copy(guideIds = ids)))
+        }).hasValidProvisions()
+        assertTrue(check(emptyList())) // previously signed catalogues offer no article-specific suggestions
+        assertFalse(check(note.guideIds + note.guideIds.first()))
+        assertFalse(check(note.guideIds + "missing"))
+        assertFalse(check(note.guideIds + "proc_public_first"))
+        val guides = LibraryIndex(catalog).guides
+        val query = LibraryQuery("απευθείας εμπορική προώθηση")
+        assertTrue(guides.getValue(requireNotNull(catalog.procedureById(note.guideIds.first()))).matches(query))
+        for (id in listOf("proc_dpa_vis", "proc_dpa_ekana", "proc_debt_third")) {
+            assertFalse(id, guides.getValue(requireNotNull(catalog.procedureById(id))).matches(query))
         }
     }
 
@@ -76,6 +117,77 @@ class ArticleLookupTest {
         assertFalse(original.focus is ArticleFocus.NeedEdition)
         assertNotNull(original.focus)
         assertEquals(listOf("src_eu_2011_83"), find("02011L0083-20260927", versions).ids)
+    }
+
+    @Test fun aShortAnswerSelectsOnlyTheEditionOfThePendingArticle() {
+        val request = find("Οδηγία 2011/83, άρθρο 9")
+        val initial = ArticleFocus.Found("src_rights_2011", "9")
+        val updated = ArticleFocus.Found("src_eu_2011_83", "9")
+        for (text in listOf("Το αρχικό.", "To arxiko", "the original", "versioni fillestar", "textul inițial",
+            "първоначалния текст", "изворни текст", "ilk metin", "CELEX 32011L0083")) {
+            assertEquals(text, initial, find(text, request).focus)
+        }
+        for (text in listOf("Την ενοποιημένη", "to enopoiimeno", "the consolidated text", "versioni i konsoliduar",
+            "textul consolidat", "консолидирания текст", "пречишћени текст", "konsolide metin", "02011L0083-20260927")) {
+            assertEquals(text, updated, find(text, request).focus)
+        }
+        val original = find("original", request)
+        val laterAddition = ArticleFocus.NotCovered("11Α", "src_rights_online")
+        assertEquals(laterAddition, find("και το άρθρο 11α;", original).focus)
+        val later = find("consolidated", original)
+        for (text in listOf("Και το άρθρο 11α;", "Kai to arthro 11a?", "and Article 11a?", "и чл. 11а")) {
+            val next = find(text, later)
+            assertEquals(text, ArticleFocus.Found("src_eu_2011_83", "11Α"), next.focus)
+            assertEquals(laterAddition, index.chooseEdition(next, "32011L0083")?.focus)
+        }
+        assertNull(index.chooseEdition(original, "32016R0679"))
+        assertNull(index.forConversation("I lost the original receipt", original))
+        assertNull(index.forConversation("Δείξε μου ό,τι ισχύει σήμερα", request))
+        assertNull(find("CELEX 32016R0679", request).focus)
+        assertEquals(ArticleFocus.Found("src_gdpr_2016_679", "15"), find("Article 15 GDPR", later).focus)
+        assertEquals(ArticleFocus.NeedEdition("9"), find("Article 9 of Directive 2011/83", later).focus)
+    }
+
+    @Test fun aMissingSummaryIsDifferentFromAProvenLaterInsertion() {
+        val added = ArticleFocus.NotCovered("11Α", "src_rights_online")
+        val response = find("Article 11a CELEX 32011L0083")
+        assertEquals(added, response.focus)
+        assertTrue(response.reply(true).contains("προστέθηκε"))
+        assertEquals(ArticleFocus.Found("src_eu_2011_83", "11Α"), find("consolidated", response).focus)
+        val missing = find("Article 10 CELEX 32011L0083")
+        assertEquals(ArticleFocus.NotCovered("10"), missing.focus)
+        assertFalse(missing.reply(true).contains("προστέθηκε"))
+        val source = index.byId.getValue("src_eu_2011_83")
+        val note = source.provisions.single { it.article == "11Α" }
+        fun changed(replacement: String?) = catalog.copy(sources = catalog.sources.map { record ->
+            if (record != source) record else source.copy(provisions = listOf(note.copy(introducedBy = replacement)))
+        })
+        assertFalse(changed("src_law_5317_2026").hasValidProvisions())
+        assertFalse(changed("src_rights_2011").hasValidProvisions())
+        assertFalse(changed("missing").hasValidProvisions())
+        val unconfirmed = CitationIndex(changed(null).sources)
+        assertEquals(ArticleFocus.NotCovered("11Α"),
+            unconfirmed.forConversation("Άρθρο 11α CELEX 32011L0083")?.focus)
+    }
+
+    @Test fun changingEditionReplacesOnlyTheLatestReadingEvenIfTheUserHasStartedTyping() {
+        val chat = ConversationState()
+        val draft = "Θέλω να ρωτήσω κάτι ακόμη"
+        val first = Turn("Οδηγία 2011/83 άρθρο 9", mine = true)
+        val choices = Turn("Ποια έκδοση;", lookup = find(first.text))
+        chat.turns.addAll(listOf(first, choices))
+        chat.draft = draft
+        chat.chooseEdition(choices, index, "32016R0679", true)
+        assertSame(choices, chat.turns.last())
+        chat.chooseEdition(choices, index, "32011L0083", true)
+        val changed = chat.turns.last()
+        assertEquals(ArticleFocus.Found("src_rights_2011", "9"), changed.lookup?.focus)
+        chat.chooseEdition(choices, index, "02011L0083-20260927", true)
+        assertSame(changed, chat.turns.last())
+        assertEquals(2, chat.turns.size)
+        assertSame(first, chat.turns.first())
+        assertEquals(draft, chat.draft)
+        assertTrue(chat.intake.facts().isEmpty())
     }
 
     @Test fun euInstrumentTypeAppliesInEverySupportedLanguage() {

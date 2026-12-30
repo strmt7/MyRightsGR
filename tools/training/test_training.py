@@ -1,5 +1,6 @@
 """Fast checks. No optional ML packages, network, model or private archive."""
 import dataclasses
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -56,9 +57,27 @@ class CorpusTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     corpus.prepare()
 
+    def test_a_later_addition_needs_a_matching_amending_act(self):
+        import check_sources
+
+        sources = json.loads((corpus.PROJECT / "data/sources/sources.json").read_bytes())
+        records = {s["id"]: s for s in sources}
+        source = records["src_eu_2011_83"]
+        note = next(n for n in source["provisions"] if n["article"] == "11Α")
+        change = note["introduced_by"]
+        self.assertTrue(check_sources.valid_insertion(source, note, records))
+        for key in ("src_law_5317_2026", "missing", None):
+            self.assertFalse(check_sources.valid_insertion(source, note | {"introduced_by": key}, records))
+        for code in ("32011L0083", "32027L0001", "32009L0001", ""):
+            docs = records | {change: records[change] | {"celex": code}}
+            self.assertFalse(check_sources.valid_insertion(source, note, docs))
+        original = records["src_rights_2011"]
+        conflict = records | {original["id"]: original | {"provisions": [note]}}
+        self.assertFalse(check_sources.valid_insertion(source, note, conflict))
+
     def test_unrelated_or_unverified_companions_are_excluded(self):
         rows = [dict(source="main", article="1", page=2, en=["Why?", "Yes."], el=["Γιατί;", "Ναι."])]
-        note = dict(article="1", page=2, read_with=["other"], text_en="A", text_el="Α")
+        note = dict(article="1", page=2, read_with=["other"], guide_ids=["p"], text_en="A", text_el="Α")
         ref = dict(url="https://api.et.gr/apiFEK/1/2025/121/pdf#page=2", id="main",
                    reuse_status="public_domain_statute_reference", content_hash="sha256:" + "a" * 64,
                    title_el="Α", title_en="A")
@@ -70,6 +89,10 @@ class CorpusTest(unittest.TestCase):
         self.assertNotEqual(samples[0].evidence, next(corpus.passages(rows, docs, group)).evidence)
         with self.assertRaises(ValueError):
             list(corpus.passages(rows, docs, {"p": {"source_ids": ["main"]}, "q": {"source_ids": ["other"]}}))
+        for guides in ([], ["unknown"], ["p", "unknown"], ["p", "p"], ["p", "unrelated"], "p", [None]):
+            changed = {"main": ref | {"provisions": [dict(note, guide_ids=guides)]}}
+            with self.subTest(guides=guides), self.assertRaises(ValueError):
+                list(corpus.passages(rows, docs | changed, group | {"unrelated": {"source_ids": ["main"]}}))
         with patch("check_sources.check_archive", return_value=["bad digest"]), self.assertRaises(ValueError):
             list(corpus.passages(rows, docs, group, corpus.HERE))
         for bad in ({"content_hash": ""}, {"media_type": "text/html"}, {"reuse_status": "unknown"},

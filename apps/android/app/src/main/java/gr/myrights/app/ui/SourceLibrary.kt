@@ -169,7 +169,10 @@ internal fun Publication(
 @Composable
 internal fun RelatedGuides(guides: List<ProcedureRecord>, catalog: CatalogPackage, greek: Boolean) {
     if (guides.isNotEmpty()) {
-        Text(if (greek) "Σχετικοί οδηγοί" else tr("Related guides"), style = fonts.titleSmall)
+        val title = if (guides.size == 1) {
+            if (greek) "Σχετικός οδηγός" else tr("Related guide")
+        } else if (greek) "Σχετικοί οδηγοί" else tr("Related guides")
+        Text(title, style = fonts.titleSmall)
         guides.forEach { GuideExcerpt(it, catalog, greek) }
     }
 }

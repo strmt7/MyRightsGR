@@ -124,13 +124,21 @@ def render(revision):
                 out.append(f'<a href="{escape(item["url"])}" rel="noreferrer">Ανάγνωση στην επίσημη σελίδα</a>')
                 for note in item.get("provisions", []):
                     page = note["page"]
+                    label = "Ενοποιημένο κείμενο" if (item.get("celex") or "").startswith("0") else "Πρωτότυπο"
                     url = item["url"].partition("#")[0] + f"#page={page}"
                     ident = f'{key}-article-{note["article"]}'
                     out.append(f'<section id="{escape(ident)}"><h4>Άρθρο {escape(note["article"])}</h4>'
                                f'<p>{escape(note["text_el"])}</p>'
-                               f'<a href="{escape(url)}" rel="noreferrer">Πρωτότυπο · Σελίδα {page}</a>')
+                               f'<a href="{escape(url)}" rel="noreferrer">{label} · Σελίδα {page}</a>')
+                    if note.get("guide_ids"):
+                        heading = "Σχετικός οδηγός" if len(note["guide_ids"]) == 1 else "Σχετικοί οδηγοί"
+                        out.append(f"<h5>{heading}</h5>" + links(note["guide_ids"]))
+                    if note.get("introduced_by"):
+                        out.append("<h5>Διάταξη που πρόσθεσε το άρθρο</h5>" + links([note["introduced_by"]]))
                     if note.get("read_with"):
-                        out.append(links(note["read_with"]))
+                        other = [key for key in note["read_with"] if key != note.get("introduced_by")]
+                        if other:
+                            out.append(links(other))
                     for code, label in {"en": "English", **LANGUAGES}.items():
                         line = note["text_en"]
                         rendered = line if code == "en" else packs[code][line]

@@ -48,6 +48,11 @@ import gr.myrights.app.ui.Personalization
 import gr.myrights.app.ui.ReadingSize
 import gr.myrights.app.ui.SettingsSection
 import gr.myrights.app.ui.GuideSteps
+import gr.myrights.app.ui.CitationDetails
+import gr.myrights.app.ui.CitationIndex
+import gr.myrights.app.ui.ArticleFocus
+import gr.myrights.app.ui.forConversation
+import gr.myrights.app.ui.reply
 import gr.myrights.app.ui.ProcedureReasons
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
@@ -939,8 +944,26 @@ class SettingsJourneyTest {
         send("Και το άρθρο 21;")
         compose.onNodeWithText("απευθείας εμπορική προώθηση", substring = true).performScrollTo().assertIsDisplayed()
         send("Οδηγία 2011/83, άρθρο 9")
-        compose.onNodeWithTag("edition-src_rights_2011").performScrollTo().assertHasClickAction()
+        val exchanges = chat.turns.size
         compose.onNodeWithTag("edition-src_eu_2011_83").performScrollTo().assertHasClickAction()
+        compose.onNodeWithTag("edition-src_rights_2011").performScrollTo().performClick()
+        compose.onNodeWithTag("article-src_rights_2011-9").performScrollTo().assertHasClickAction()
+        val draft = "Και το άρθρο 11α;"
+        compose.onNodeWithText("Μήνυμα").performTextInput(draft)
+        compose.onNodeWithTag("edition-src_eu_2011_83").performScrollTo().performClick()
+        compose.onNodeWithTag("article-src_eu_2011_83-9").performScrollTo().assertHasClickAction()
+        assertEquals(listOf("src_eu_2011_83"), chat.turns.last().lookup?.ids)
+        assertEquals(exchanges, chat.turns.size)
+        assertEquals(draft, chat.draft)
+        compose.onNodeWithContentDescription("Αποστολή").performClick()
+        compose.onNodeWithTag("article-src_eu_2011_83-11Α").performScrollTo().assertHasClickAction()
+        compose.onNodeWithTag("edition-src_rights_2011").performScrollTo().performClick()
+        compose.onNodeWithText("προστέθηκε αργότερα", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("amendment-src_rights_online").performScrollTo().assertHasClickAction()
+        compose.onNodeWithTag("document-src_rights_2011").assertDoesNotExist()
+        compose.onNodeWithTag("edition-src_eu_2011_83").performScrollTo().performClick()
+        compose.onNodeWithTag("article-src_eu_2011_83-11Α").performScrollTo().assertHasClickAction()
+        send("Οδηγία 2011/83, άρθρο 9")
         send("CELEX 02011L0083-20260927")
         assertEquals(listOf("src_eu_2011_83"), chat.turns.last().lookup?.ids)
         send("Κανονισμός 2017/625 άρθρο 140")
@@ -2405,6 +2428,61 @@ class SettingsJourneyTest {
             Translations.load(app, "el")
         }
         assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
+    @Test fun originalConsolidationAndAmendmentAreReadableAndDistinctInEveryLanguage() = fixture { scenario ->
+        val catalog = app.catalogRepository.loadActiveCatalog()
+        val index = CitationIndex(catalog.sources)
+        val requests = listOf("Article 11a Directive 2011/83", "Article 11a CELEX 32011L0083",
+            "Article 11a CELEX 02011L0083-20260927", "Article 10 CELEX 32011L0083")
+        try {
+            for (code in listOf("el", "en", "sq", "ro", "bg", "sr", "tr")) {
+                val config = Configuration(app.resources.configuration).apply { setLocale(Locale.forLanguageTag(code)) }
+                val resources = app.createConfigurationContext(config).resources
+                Translations.load(app, code)
+                for ((i, query) in requests.withIndex()) {
+                    val result = checkNotNull(index.forConversation(query))
+                    val text = result.reply(code == "el")
+                    if (code != "en") assertFalse(text.contains("article was added later"))
+                    scenario.onActivity { activity ->
+                        activity.setContent {
+                            CompositionLocalProvider(LocalLanguage provides code, LocalResources provides resources,
+                                LocalDensity provides Density(LocalDensity.current.density, 2f)) {
+                                MyRightsTheme {
+                                    Column(Modifier.width(244.dp).verticalScroll(rememberScrollState())) {
+                                        androidx.compose.material3.Text(text)
+                                        CitationDetails(result, catalog, code == "el") {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    compose.waitForIdle()
+                    val tag = when (i) {
+                        0 -> "edition-src_rights_2011"
+                        1 -> "amendment-src_rights_online"
+                        2 -> "article-src_eu_2011_83-11Α"
+                        else -> "document-src_rights_2011"
+                    }
+                    compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertHasClickAction()
+                    if (i == 1) assertEquals("src_rights_online", (result.focus as ArticleFocus.NotCovered).introducedBy)
+                    if (i == 3) assertNull((result.focus as ArticleFocus.NotCovered).introducedBy)
+                    if (i == 2) {
+                        val note = requireNotNull(catalog.sourceById("src_eu_2011_83")).provisions.single { it.article == "11Α" }
+                        val line = if (code == "el") note.textEl else gr.myrights.app.ui.tr(note.textEn)
+                        if (code != "en") assertFalse(note.textEn == line)
+                        val layouts = mutableListOf<TextLayoutResult>()
+                        compose.onNodeWithText(line, useUnmergedTree = true)
+                            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
+                        val layout = layouts.single()
+                        assertFalse(code, layout.hasVisualOverflow)
+                        assertEquals(code, line.length, layout.getLineEnd(layout.lineCount - 1))
+                    }
+                }
+            }
+        } finally {
+            Translations.load(app, "el")
+        }
     }
 
     @Test fun everyWalkthroughHasReadableStepsAndNamedLinksInAllLanguages() = fixture { scenario ->

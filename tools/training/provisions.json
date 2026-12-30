@@ -583,5 +583,213 @@
       "Which body oversees equal opportunities for men and women at work?",
       "The Greek Ombudsman. If your question is about equal pay or pay transparency, check the 2026 amendment too."
     ]
+  },
+  {
+    "source": "src_eu_2011_83",
+    "article": "9",
+    "page": 16,
+    "el": [
+      "Έχω πάντα έναν μήνα για να επιστρέψω κάτι που αγόρασα στο διαδίκτυο;",
+      "Συνήθως έχετε 14 ημέρες για να δηλώσετε ότι υπαναχωρείτε. Οι 30 ημέρες αφορούν ειδικές περιπτώσεις. Τι αγοράσατε;"
+    ],
+    "en": [
+      "Does every online order come with a month to change my mind?",
+      "The usual period to tell the seller you’re withdrawing is 14 days. The 30-day option is for specific situations. What did you buy?"
+    ]
+  },
+  {
+    "source": "src_eu_2011_83",
+    "article": "10",
+    "page": 17,
+    "el": [
+      "Ο πωλητής δεν μου είπε ποτέ ότι μπορώ να υπαναχωρήσω. Έχασα την προθεσμία;",
+      "Αν έλειπε η υποχρεωτική ενημέρωση, η προθεσμία λήγει 12 μήνες μετά τη λήξη της αρχικής. Πότε άρχισε να μετρά η αρχική προθεσμία;"
+    ],
+    "en": [
+      "The shop never told me I could withdraw. Have I missed my chance?",
+      "If the required information was missing, the deadline is 12 months after the original period would have ended. When did that period start?"
+    ]
+  },
+  {
+    "source": "src_eu_2011_83",
+    "article": "11",
+    "page": 17,
+    "el": [
+      "Χρειάζομαι οπωσδήποτε το έντυπο του καταστήματος;",
+      "Μπορείτε να γράψετε με δικά σας λόγια ότι υπαναχωρείτε. Στείλτε τη δήλωση πριν λήξει η προθεσμία και κρατήστε αποδεικτικό."
+    ],
+    "en": [
+      "Do I have to use the shop’s withdrawal form?",
+      "You can write it in your own words. Make it clear that you’re withdrawing and send it before the deadline. Keep a copy and proof of sending."
+    ]
+  },
+  {
+    "source": "src_eu_2011_83",
+    "article": "11Α",
+    "page": 18,
+    "el": [
+      "Τι συμπληρώνω όταν βρω την επιλογή υπαναχώρησης στην εφαρμογή;",
+      "Γράψτε το όνομά σας, προσδιορίστε τη σύμβαση και δηλώστε πώς θέλετε να λάβετε ηλεκτρονική βεβαίωση. Μετά επιβεβαιώστε την υπαναχώρηση."
+    ],
+    "en": [
+      "I found the withdrawal option in the app. What do I enter?",
+      "Give your name, identify the contract and say how you want to get an electronic receipt. Then confirm your withdrawal."
+    ]
+  },
+  {
+    "source": "src_eu_2011_83",
+    "article": "12",
+    "page": 19,
+    "el": [
+      "Αν υπαναχωρήσω σωστά, πρέπει ακόμα να εκτελέσω τη σύμβαση;",
+      "Όχι. Θα χρειαστεί όμως να δείτε τι ισχύει για την επιστροφή χρημάτων και προϊόντων στα άρθρα 13 και 14."
+    ],
+    "en": [
+      "If I withdraw properly, do I have to go through with the deal?",
+      "Neither side has to carry out the contract. Check Articles 13 and 14 for the separate rules on refunds and returns."
+    ]
+  },
+  {
+    "source": "src_eu_2011_83",
+    "article": "13",
+    "page": 19,
+    "el": [
+      "Πλήρωσα παραπάνω για να το πάρω αυθημερόν. Θα πάρω πίσω και τη διαφορά;",
+      "Ο πωλητής οφείλει να καλύψει τη φθηνότερη συνήθη αποστολή που πρόσφερε. Δεν υποχρεούται να καλύψει και την επιπλέον χρέωση για αυθημερόν παράδοση."
+    ],
+    "en": [
+      "I paid extra for same-day delivery. Does the refund have to cover the upgrade?",
+      "The seller has to cover the cheapest standard delivery they offered. They don’t have to refund the extra charge for same-day delivery."
+    ]
+  },
+  {
+    "source": "src_eu_2011_83",
+    "article": "14",
+    "page": 20,
+    "el": [
+      "Για την επιστροφή μετρά το πότε έφυγε το δέμα ή το πότε έφτασε;",
+      "Μετρά η αποστολή. Αν ο πωλητής δεν προσφέρθηκε να το παραλάβει, στείλτε το χωρίς καθυστέρηση, μέσα σε 14 ημέρες από τη δήλωση υπαναχώρησης."
+    ],
+    "en": [
+      "Does my return need to reach them before the deadline?",
+      "It’s the date you send it that counts. Unless they offered to collect it, send it back promptly, within 14 days of giving notice."
+    ]
+  },
+  {
+    "source": "src_eu_2011_83",
+    "article": "15",
+    "page": 22,
+    "el": [
+      "Αν ακυρωθεί η κύρια σύμβαση με υπαναχώρηση, τι γίνεται με την πρόσθετη υπηρεσία;",
+      "Αν πρόκειται για συνδεδεμένη σύμβαση, κατά κανόνα λήγει αυτόματα. Πώς συνδέεται η υπηρεσία με την αγορά;"
+    ],
+    "en": [
+      "What about the extra service I took out with the purchase?",
+      "If it counts as an ancillary contract, it generally ends automatically when you validly withdraw. How is the service linked to the purchase?"
+    ]
+  },
+  {
+    "source": "src_eu_2011_83",
+    "article": "16",
+    "page": 22,
+    "el": [
+      "Μου αρνήθηκαν την επιστροφή επειδή άνοιξα το κουτί. Αρκεί αυτό;",
+      "Τι προϊόν είναι; Για την εξαίρεση λόγω υγιεινής μετρά αν ανοίξατε τη σφραγίδα και αν για λόγους υγείας ή υγιεινής δεν μπορεί να επιστραφεί."
+    ],
+    "en": [
+      "They say I can’t withdraw because I opened the box. Is that enough?",
+      "What was in the box? For the hygiene exception, it matters whether you broke a seal and whether the goods are unsuitable for return on health or hygiene grounds."
+    ]
+  },
+  {
+    "source": "src_rights_2011",
+    "article": "9",
+    "page": 15,
+    "el": [
+      "Στην αρχική οδηγία, πότε αρχίζει η προθεσμία για υπηρεσίες;",
+      "Στο αρχικό κείμενο μετρά η ημέρα που συνάψατε τη σύμβαση. Ελέγξτε και τις αλλαγές που ίσχυαν όταν συμφωνήσατε την υπηρεσία."
+    ],
+    "en": [
+      "When did the clock start for services under the original text?",
+      "The original directive uses the day you entered into the service contract. Check which amendments applied on that date."
+    ]
+  },
+  {
+    "source": "src_law_4933_2022",
+    "article": "17",
+    "page": 15,
+    "el": [
+      "Μία παραγγελία μου ήρθε σε διαφορετικές ημέρες. Από πότε μετράω;",
+      "Αν πρόκειται για προϊόντα της ίδιας παραγγελίας που έφτασαν χωριστά, μετρά η ημέρα που παραλάβατε το τελευταίο."
+    ],
+    "en": [
+      "My order came in separate deliveries. Which one counts?",
+      "For items in the same order delivered separately, count from the day you received the last item."
+    ]
+  },
+  {
+    "source": "src_law_4933_2022",
+    "article": "18",
+    "page": 16,
+    "el": [
+      "Τελικά μου έστειλαν την ενημέρωση με καθυστέρηση. Από πότε μετρά η προθεσμία;",
+      "Τη λάβατε μέσα σε 12 μήνες από την έναρξη της αρχικής προθεσμίας; Αν ναι, οι 14 ή 30 ημέρες μετρούν από την παραλαβή της ενημέρωσης."
+    ],
+    "en": [
+      "They sent the withdrawal details late. When does the time start now?",
+      "Did you get the required information within 12 months of the original start date? If so, your 14 or 30 days run from when you received it."
+    ]
+  },
+  {
+    "source": "src_law_4933_2022",
+    "article": "19",
+    "page": 16,
+    "el": [
+      "Πλήρωσα με κάρτα και μου προτείνουν κουπόνι. Πρέπει να το δεχτώ;",
+      "Η επιστροφή γίνεται με τον ίδιο τρόπο που πληρώσατε. Για να αλλάξει χρειάζεται να συμφωνήσετε ρητά, χωρίς να επιβαρυνθείτε."
+    ],
+    "en": [
+      "I paid by card. Can the shop insist on a voucher instead?",
+      "The default is a refund to your card. A different method needs your express agreement and must cost you nothing."
+    ]
+  },
+  {
+    "source": "src_goods_return",
+    "article": "20",
+    "page": 17,
+    "el": [
+      "Ποιος πληρώνει τα μεταφορικά για να γυρίσει το προϊόν;",
+      "Συνήθως εσείς, εκτός αν ο πωλητής ανέλαβε τα έξοδα ή δεν σας ενημέρωσε ότι σας επιβαρύνουν. Πώς και πού παραλάβατε το προϊόν;"
+    ],
+    "en": [
+      "Who pays to send it back?",
+      "Usually you do, unless the seller agreed to cover the cost or didn’t tell you it was yours to pay. How and where did you receive the goods?"
+    ]
+  },
+  {
+    "source": "src_withdrawal_exceptions",
+    "article": "21",
+    "page": 18,
+    "el": [
+      "Σε εκδρομή πωλήσεων παρήγγειλα κάτι στα μέτρα μου. Αποκλείεται να υπαναχωρήσω;",
+      "Αν ο πωλητής οργάνωσε την εκδρομή για πωλήσεις, η εξατομίκευση από μόνη της δεν αποκλείει την υπαναχώρηση. Χρειάζεται να ελέγξετε και τις άλλες εξαιρέσεις."
+    ],
+    "en": [
+      "I bought something made to measure on a sales trip. Does that rule out withdrawal?",
+      "If the trader organised the trip to sell products, personalisation alone doesn’t rule out withdrawal. Other exceptions could still apply."
+    ]
+  },
+  {
+    "source": "src_law_5317_2026",
+    "article": "69",
+    "page": 63,
+    "el": [
+      "Μόλις επιβεβαίωσα την ηλεκτρονική υπαναχώρηση. Τι περιμένω τώρα;",
+      "Ο πωλητής οφείλει να σας στείλει βεβαίωση παραλαβής με τη δήλωσή σας, την ημερομηνία και την ώρα υποβολής. Φυλάξτε τη."
+    ],
+    "en": [
+      "I confirmed withdrawal on the website. What should I get now?",
+      "Look for a receipt from the seller showing what you submitted and the submission date and time. Keep a copy."
+    ]
   }
 ]

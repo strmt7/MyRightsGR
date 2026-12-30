@@ -34,7 +34,9 @@ data class ProvisionNote(
     val page: Int,
     @SerialName("text_el") val textEl: String,
     @SerialName("text_en") val textEn: String,
-    @SerialName("read_with") val readWith: List<String> = emptyList()
+    @SerialName("read_with") val readWith: List<String> = emptyList(),
+    @SerialName("guide_ids") val guideIds: List<String> = emptyList(),
+    @SerialName("introduced_by") val introducedBy: String? = null
 )
 
 private val articleNumber = Regex("[1-9][0-9]{0,3}(?:[Α-ΡΣ-Ω]{1,3}|[A-Z]{1,3})?")
@@ -46,6 +48,9 @@ fun SourceRecord.validProvisions(): Boolean = provisions.isEmpty() || (
         provisions.size <= 64 && provisions.distinctBy { it.article }.size == provisions.size &&
         provisions.all { note ->
             articleNumber.matches(note.article) && note.page in 1..99999 &&
+                (note.introducedBy == null || note.introducedBy in note.readWith && note.guideIds.isNotEmpty()) &&
+                note.guideIds.size <= 12 && note.guideIds.none(String::isBlank) &&
+                note.guideIds.distinct().size == note.guideIds.size &&
                 note.readWith.size <= 4 && note.readWith.distinct().size == note.readWith.size &&
                 note.readWith.none { it.isBlank() || it == id } &&
                 listOf(note.textEl, note.textEn).all { it.isNotBlank() && it.length <= 960 && it == it.trim() }
@@ -222,12 +227,31 @@ data class CatalogPackage(
     fun hasValidProvisions(): Boolean {
         val records = sources.associateBy { it.id }
         if (records.size != sources.size) return false
-        val cited = procedures.map { it.sourceIds.toSet() }
+        val cited = procedures.associate { it.id to it.sourceIds.toSet() }
+        if (cited.size != procedures.size) return false
+        fun validInsertion(source: SourceRecord, note: ProvisionNote): Boolean {
+            val id = note.introducedBy ?: return true
+            val change = records[id]?.celex ?: return false
+            val version = source.celex ?: return false
+            if (!version.matches(Regex("0[0-9]{4}[RLH][0-9]{4}-[0-9]{8}")) ||
+                !change.matches(Regex("3[0-9]{4}[RLH][0-9]{4}")) ||
+                change.substring(1, 5) !in version.substring(1, 5)..version.substring(11, 15)) return false
+            val original = "3" + version.substring(1, 10)
+            return change != original && sources.none {
+                it.celex == original && it.provisions.any { prior -> prior.article == note.article }
+            }
+        }
         val editions = mutableSetOf<Pair<String, String>>()
         return sources.all { source ->
             source.validProvisions() && source.provisions.all { note ->
-                editions.add(source.contentHash to note.article) &&
-                    cited.any { source.id in it && it.containsAll(note.readWith) } &&
+                validInsertion(source, note) && editions.add(source.contentHash to note.article) &&
+                    // Older signed catalogues have no assignment. Check the citation
+                    // but do not infer article recommendations from the whole law.
+                    (if (note.guideIds.isEmpty()) cited.values.any { source.id in it && it.containsAll(note.readWith) }
+                     else note.guideIds.all { key ->
+                         val refs = cited[key]
+                         refs != null && source.id in refs && refs.containsAll(note.readWith)
+                     }) &&
                     note.readWith.all { id ->
                         val related = records[id]
                         related?.reuseStatus == "public_domain_statute_reference" && pdfPin.matches(related.contentHash)

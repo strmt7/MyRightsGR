@@ -55,6 +55,25 @@ def eu_document(record: dict) -> re.Match | None:
     return match
 
 
+def valid_insertion(source: dict, note: dict, records: dict[str, dict]) -> bool:
+    """Only an explicit note can identify a later addition. Missing text alone proves nothing."""
+    if "introduced_by" not in note:
+        return True
+    key = note["introduced_by"]
+    if not isinstance(key, str) or not key or key not in note.get("read_with", []):
+        return False
+    amending = records.get(key, {})
+    version, change = source.get("celex"), amending.get("celex")
+    if (not isinstance(version, str) or not re.fullmatch("0[0-9]{4}[RLH][0-9]{4}-[0-9]{8}", version)
+            or not isinstance(change, str) or not re.fullmatch("3[0-9]{4}[RLH][0-9]{4}", change)
+            or not version[1:5] <= change[1:5] <= version[11:15] or change[1:] == version[1:10]
+            or not eu_document(source) or not eu_document(amending)):
+        return False
+    original = "3" + version[1:10]
+    return not any(prior.get("article") == note["article"] for item in records.values()
+                   if item.get("celex") == original for prior in item.get("provisions", []))
+
+
 def matching_titles(record: dict) -> bool:
     """Compare both displayed references to an already validated CELEX code."""
     code = record["celex"]

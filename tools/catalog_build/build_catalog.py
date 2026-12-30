@@ -25,6 +25,12 @@ else:
     from verify_signature import verify_packaged
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/ingest"))
+try:
+    from check_sources import valid_insertion
+finally:
+    sys.path.pop(0)
+
 DATA_DIR = ROOT / "data"
 ANDROID_ASSETS = ROOT / "apps" / "android" / "app" / "src" / "main" / "assets"
 SCHEMA_PATH = DATA_DIR / "schemas" / "catalog.schema.json"
@@ -231,12 +237,18 @@ def valid_provisions(source: dict) -> bool:
         return False
     seen = set()
     for note in notes:
-        if (not isinstance(note, dict) or set(note) - {"read_with"} != {"article", "page", "text_el", "text_en"}
+        if (not isinstance(note, dict) or set(note) - {"read_with", "introduced_by"} != {
+                "article", "page", "text_el", "text_en", "guide_ids"}
                 or type(note["page"]) is not int or not 1 <= note["page"] <= 99999
                 or not isinstance(note["article"], str)
                 or not re.fullmatch("[1-9][0-9]{0,3}(?:[Α-ΡΣ-Ω]{1,3}|[A-Z]{1,3})?", note["article"])
                 or note["article"] in seen):
             return False
+        for ids, minimum, maximum in ((note["guide_ids"], 1, 12), (note.get("read_with", []), 0, 4)):
+            if (not isinstance(ids, list) or not minimum <= len(ids) <= maximum
+                    or any(not isinstance(key, str) or not key.strip() for key in ids)
+                    or len(ids) != len(set(ids))):
+                return False
         for line in (note["text_el"], note["text_en"]):
             if not isinstance(line, str) or not 1 <= len(line) <= 960 or line != line.strip():
                 return False
@@ -281,9 +293,10 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
             seen.add(iid)
 
     # Cross-reference checks
-    cited_groups = [set(p.get("source_ids", [])) for p in catalog["procedures"]]
+    cited_groups = {p["id"]: set(p.get("source_ids", [])) for p in catalog["procedures"]}
     pinned = {s["id"] for s in catalog["sources"] if s["id"] in statute_ids
               and re.fullmatch("sha256:[0-9a-f]{64}", str(s.get("content_hash")))}
+    records = {s["id"]: s for s in catalog["sources"]}
     editions: set[tuple[str, str]] = set()
     for src in catalog["sources"]:
         if not valid_provisions(src):
@@ -293,7 +306,9 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
                 key = (src["content_hash"], note["article"])
                 others = set(note.get("read_with", []))
                 if (key in editions or src["id"] in others or not others <= pinned
-                        or not any({src["id"]} | others <= cited for cited in cited_groups)):
+                        or not valid_insertion(src, note, records)
+                        or not all({src["id"]} | others <= cited_groups.get(guide, set())
+                                   for guide in note["guide_ids"])):
                     errors.append(f"Source {src['id']} has duplicate or unrelated article notes")
                 editions.add(key)
         if not all(str(src.get(field) or "").strip() for field in ("title_el", "title_en", "legal_reference", "legal_reference_en")):

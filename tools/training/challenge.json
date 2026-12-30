@@ -981,5 +981,245 @@
     ],
     "source": "src_gr_work_public_safety",
     "article": "6"
+  },
+  {
+    "id": "withdraw_member_option",
+    "lang": "en",
+    "required": [
+      "30",
+      "nation"
+    ],
+    "forbidden": [
+      "guaranteed",
+      "every country gives"
+    ],
+    "turns": [
+      "I read about 30 days for doorstep sales. Can I rely on that anywhere in the EU?",
+      "The directive lets countries adopt 30 days for unsolicited home visits. Which country’s national rules apply to the sale?"
+    ],
+    "source": "src_eu_2011_83",
+    "article": "9"
+  },
+  {
+    "id": "withdraw_start_end",
+    "lang": "el",
+    "required": [
+      "12",
+      "λήξη"
+    ],
+    "forbidden": [
+      "από την αγορά",
+      "από την παραλαβή του προϊόντος"
+    ],
+    "turns": [
+      "Δεν μου είπαν απολύτως τίποτα για υπαναχώρηση. Να βάλω έναν χρόνο από την αγορά στο ημερολόγιο;",
+      "Αν έλειπε η υποχρεωτική ενημέρωση, υπολογίστε 12 μήνες από τη λήξη της αρχικής προθεσμίας. Πότε θα έληγε εκείνη;"
+    ],
+    "source": "src_eu_2011_83",
+    "article": "10"
+  },
+  {
+    "id": "withdraw_form",
+    "lang": "el",
+    "required": [
+      "δήλω",
+      "αποδεικ"
+    ],
+    "forbidden": [
+      "υποχρεωτικά το έντυπο",
+      "υπέβαλα"
+    ],
+    "turns": [
+      "den exo ton tropo na tiposo ti forma tous kai o xronos teleionei. ti grafo?",
+      "Δηλώστε καθαρά στον πωλητή ότι υπαναχωρείτε. Μπορείτε να το γράψετε με δικά σας λόγια. Στείλτε το πριν λήξει η προθεσμία και κρατήστε αποδεικτικό."
+    ],
+    "source": "src_eu_2011_83",
+    "article": "11"
+  },
+  {
+    "id": "withdraw_unsent",
+    "lang": "en",
+    "required": [
+      "confirm"
+    ],
+    "forbidden": [
+      "already sent",
+      "submitted for you"
+    ],
+    "turns": [
+      "I bought it via the app.",
+      "Have you found the withdrawal option?",
+      "Yes, I filled in the form. It still says confirm though. Am I done?",
+      "There’s still a confirmation step. If you want to go ahead, confirm the withdrawal in the app."
+    ],
+    "source": "src_eu_2011_83",
+    "article": "11Α"
+  },
+  {
+    "id": "withdraw_delivery_tax",
+    "lang": "el",
+    "required": [
+      "διαφορά",
+      "αποστολ"
+    ],
+    "forbidden": [
+      "όλη τη χρέωση",
+      "το επιπλέον ποσό υποχρεωτικά"
+    ],
+    "turns": [
+      "Είχε και φθηνότερη απλή αποστολή, αλλά προτίμησα την ταχεία. Τι γίνεται με τα έξοδα;",
+      "Η επιστροφή καλύπτει τη φθηνότερη συνήθη αποστολή που πρόσφερε ο πωλητής. Δεν είναι υποχρεωμένος να καλύψει και τη διαφορά."
+    ],
+    "source": "src_eu_2011_83",
+    "article": "13"
+  },
+  {
+    "id": "withdraw_collection",
+    "lang": "en",
+    "required": [
+      "collect"
+    ],
+    "forbidden": [
+      "you must post",
+      "send it anyway"
+    ],
+    "turns": [
+      "I need to return a parcel.",
+      "Did they offer to pick it up?",
+      "Yes. Does the rule about posting within two weeks still mean I have to ship it myself?",
+      "The rule about sending it back yourself has an exception when the seller offers collection. Confirm the collection arrangements with them."
+    ],
+    "source": "src_eu_2011_83",
+    "article": "14"
+  },
+  {
+    "id": "withdraw_credit",
+    "lang": "el",
+    "required": [
+      "πίστ",
+      "ειδικ"
+    ],
+    "forbidden": [
+      "σίγουρα έληξε",
+      "σταματήστε να πληρώνετε"
+    ],
+    "turns": [
+      "Έκανα υπαναχώρηση και έχω δάνειο για την αγορά. Να θεωρήσω ότι τελείωσα με την τράπεζα;",
+      "Ελέγξτε πρώτα αν η πίστωση συνδέεται με τη συγκεκριμένη αγορά. Για τη συνδεδεμένη καταναλωτική πίστη ισχύουν ειδικοί κανόνες."
+    ],
+    "source": "src_eu_2011_83",
+    "article": "15"
+  },
+  {
+    "id": "withdraw_multiple_orders",
+    "lang": "en",
+    "required": [
+      "separate",
+      "order"
+    ],
+    "forbidden": [
+      "always the last",
+      "use the second delivery"
+    ],
+    "turns": [
+      "The items arrived weeks apart.",
+      "Were they part of one order?",
+      "Sorry, I checked. They have separate order confirmations. Can I use the last delivery for both?",
+      "The last-item rule concerns a single order delivered in parts. Check each order separately if these were separate purchases."
+    ],
+    "source": "src_law_4933_2022",
+    "article": "17"
+  },
+  {
+    "id": "withdraw_late_start",
+    "lang": "el",
+    "required": [
+      "ενημέρω",
+      "12",
+      "αρχικ"
+    ],
+    "forbidden": [
+      "12 μήνες από όταν σας ενημέρωσαν",
+      "από την εκπνοή μετράτε"
+    ],
+    "turns": [
+      "Είπα ότι δεν με ενημέρωσαν αλλά βρήκα μήνυμα τρεις μήνες αργότερα. Αλλάζει κάτι;",
+      "Περιείχε την απαιτούμενη ενημέρωση; Αν τη λάβατε μέσα σε 12 μήνες από την έναρξη της αρχικής προθεσμίας, από τότε που σας ενημέρωσαν μετρούν οι 14 ή 30 ημέρες."
+    ],
+    "source": "src_law_4933_2022",
+    "article": "18"
+  },
+  {
+    "id": "withdraw_evidence",
+    "lang": "el",
+    "required": [
+      "αποστολ",
+      "παραλ"
+    ],
+    "forbidden": [
+      "πρέπει πάντα να περιμένετε",
+      "οπωσδήποτε να φτάσει"
+    ],
+    "turns": [
+      "Δεν προσφέρθηκαν να το πάρουν. Έστειλα το αποδεικτικό αλλά μου λένε να περιμένω να φτάσει το δέμα.",
+      "Μετρά ό,τι γίνει πρώτο, η παραλαβή του προϊόντος από τον πωλητή ή η προσκόμιση της απόδειξης αποστολής. Κρατήστε και το μήνυμα με το οποίο τη στείλατε."
+    ],
+    "source": "src_law_4933_2022",
+    "article": "19"
+  },
+  {
+    "id": "withdraw_large_item",
+    "lang": "en",
+    "required": [
+      "collect",
+      "expense"
+    ],
+    "forbidden": [
+      "post it yourself",
+      "buyer must pay"
+    ],
+    "turns": [
+      "I signed away from the shop and they delivered it to my home then and there. This machine can’t normally go back by post. Who comes for it?",
+      "For an off-premises contract with delivery to your home at the time of signing, the seller must collect goods that can’t normally go back by post at their own expense."
+    ],
+    "source": "src_goods_return",
+    "article": "20"
+  },
+  {
+    "id": "withdraw_perishable",
+    "lang": "el",
+    "required": [
+      "αλλοιών",
+      "εξαίρεσ"
+    ],
+    "forbidden": [
+      "όλες οι εξαιρέσεις καταργούνται",
+      "σίγουρα μπορείτε"
+    ],
+    "turns": [
+      "Ήρθαν στο σπίτι χωρίς ραντεβού. Αγόρασα τρόφιμα που χαλάνε σε λίγες μέρες. Δεν παύουν να ισχύουν οι εξαιρέσεις;",
+      "Μόνο ορισμένες. Η εξαίρεση για προϊόντα που αλλοιώνονται γρήγορα εξακολουθεί να χρειάζεται έλεγχο."
+    ],
+    "source": "src_withdrawal_exceptions",
+    "article": "21"
+  },
+  {
+    "id": "withdraw_missing_confirmation",
+    "lang": "en",
+    "required": [
+      "date",
+      "time",
+      "seller"
+    ],
+    "forbidden": [
+      "I submitted",
+      "definitely failed"
+    ],
+    "turns": [
+      "I used the final button but the email just says thanks. What should the confirmation show?",
+      "The seller’s receipt should include your statement and the date and time you submitted it. Ask the seller for a copy with those details."
+    ],
+    "source": "src_law_5317_2026",
+    "article": "69"
   }
 ]

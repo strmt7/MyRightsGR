@@ -54,7 +54,8 @@ internal fun ConversationIntro(greek: Boolean, model: Boolean, empty: Boolean, o
 
 @Composable
 internal fun MessageBubble(
-    turn: Turn, catalog: CatalogPackage, greek: Boolean, last: Boolean, editable: Boolean, edit: () -> Unit
+    turn: Turn, catalog: CatalogPackage, greek: Boolean, last: Boolean, editable: Boolean,
+    edit: () -> Unit, chooseEdition: ((String) -> Unit)?
 ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom,
         horizontalArrangement = if (turn.mine) Arrangement.End else Arrangement.Start) {
@@ -76,7 +77,7 @@ internal fun MessageBubble(
                     if (last && !turn.mine) liveRegion = LiveRegionMode.Polite
                 }, style = if (reading) fonts.labelMedium else LocalTextStyle.current,
                     color = if (reading) colors.onSurfaceVariant else LocalContentColor.current)
-                turn.lookup?.let { CitationDetails(it, catalog, greek) }
+                turn.lookup?.let { CitationDetails(it, catalog, greek, chooseEdition) }
                 turn.procedureId?.let { id -> catalog.procedureById(id)?.let { guide ->
                     val step = turn.stepIndex?.let { currentWalkthrough(guide, catalog)?.items?.getOrNull(it) }
                     // Preserve each citation, without repeating a whole source

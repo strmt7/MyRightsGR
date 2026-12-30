@@ -61,6 +61,9 @@ class ReviewReaderTest(unittest.TestCase):
                 self.assertEqual(rendered.count(marker), 1)
                 block = rendered.partition(marker)[2].partition("</section>")[0]
                 self.assertIn(escape(source["url"].split("#")[0] + "#page=" + str(note["page"])), block)
+                self.assertEqual("introduced_by" in note, "Διάταξη που πρόσθεσε το άρθρο" in block)
+                for guide in note["guide_ids"]:
+                    self.assertIn(f'href="#{guide}"', block)
                 for other in note.get("read_with", []):
                     self.assertIn(f'href="#{other}"', block)
                 for line in (note["text_el"], note["text_en"], *(p[note["text_en"]] for p in packs.values())):

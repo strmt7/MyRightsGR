@@ -1,5 +1,6 @@
 package gr.myrights.app.ui
 
+import gr.myrights.domain.ProvisionNote
 import gr.myrights.domain.SourceRecord
 import gr.myrights.retrieval.GreekTextNormalizer
 
@@ -7,13 +8,13 @@ import gr.myrights.retrieval.GreekTextNormalizer
 // question, selects a recipient, or determines which legal rule applies.
 internal sealed interface ArticleFocus {
     data class Found(val sourceId: String, val article: String) : ArticleFocus
-    data class NotCovered(val article: String) : ArticleFocus
+    data class NotCovered(val article: String, val introducedBy: String? = null) : ArticleFocus
     data class NeedDocument(val article: String) : ArticleFocus
     data class NeedEdition(val article: String) : ArticleFocus
     data object Separate : ArticleFocus
 }
 
-private const val numberPart = """([1-9][0-9]{0,3}(?:[Α-Ωα-ω]{1,3}|[A-Za-z]{1,3})?)"""
+private const val numberPart = """([1-9][0-9]{0,3}(?:[Α-Ωα-ω]{1,3}|[A-Za-z]{1,3}|[Аа])?)"""
 private val articleMarker = Regex(
     """(?<![\p{L}\d])(?:αρθρο[υν]?|αρθρ|arthr(?:o|ou|on)?|ar8ro|art(?:icle|icolul|icolului)?|neni[t]?|чл(?:ен|ан|ана)?|clan[a]?|madde)\.?\s*""" +
         numberPart + """(?![\p{L}\d]|\s*/\s*\d)"""
@@ -73,9 +74,50 @@ private val familiarActs = shortNames.mapValues { (_, names) ->
 
 private fun instrumentReply(message: String) = message.trim().trimEnd('.', ';', ';', '!', '?').trimEnd()
 
+// Carry the article only across an explicit answer about the same EU act.
+// An undated "current law" request is not enough to pick an edition.
+private val editionLabels = listOf(
+    listOf("αρχικό", "το αρχικό", "την αρχική", "αρχικό κείμενο", "το αρχικό κείμενο", "to arxiko",
+        "arxiko", "original", "the original", "original text", "the original one", "versioni fillestar",
+        "textul inițial", "inițial", "първоначалния текст", "изворни текст", "ilk metin"),
+    listOf("ενοποιημένο", "το ενοποιημένο", "την ενοποιημένη", "ενοποιημένο κείμενο",
+        "το ενοποιημένο κείμενο", "enopoiimeno", "to enopoiimeno", "consolidated", "the consolidated one",
+        "consolidated text", "the consolidated text", "versioni i konsoliduar", "textul consolidat",
+        "консолидирания текст", "пречишћени текст", "konsolide metin")
+).map { labels -> labels.map(GreekTextNormalizer::normalize).toSet() }
+
+private fun ArticleFocus?.articleNumber() = when (this) {
+    is ArticleFocus.Found -> article
+    is ArticleFocus.NeedEdition -> article
+    is ArticleFocus.NotCovered -> article
+    else -> null
+}
+
+private fun CitationIndex.editionReply(previous: CitationResult, text: String): CitationResult? {
+    if (previous.editionIds.isEmpty()) return null
+    val codes = previous.editionIds.mapNotNull { byId[it]?.celex }.distinct()
+    val key = GreekTextNormalizer.normalize(text)
+    val version = when (key) {
+        in editionLabels[0] -> codes.singleOrNull { it.startsWith('3') }
+        in editionLabels[1] -> codes.singleOrNull { it.startsWith('0') }
+        else -> if (isEuCitation(text)) lookup(text)?.ids?.mapNotNull { byId[it]?.celex }
+            ?.distinct()?.singleOrNull() else null
+    } ?: return null
+    return chooseEdition(previous, version)
+}
+
+internal fun CitationIndex.chooseEdition(previous: CitationResult, code: String): CitationResult? {
+    val article = previous.focus.articleNumber() ?: return null
+    val ids = previous.editionIds.filter { byId[it]?.celex == code }
+    if (ids.isEmpty()) return null
+    val chosen = CitationResult(ids, emptyList(), publications = 1, editionIds = previous.editionIds)
+    return focusOn(chosen, article)
+}
+
 internal fun CitationIndex.forConversation(message: String, previous: CitationResult? = null): CitationResult? {
     val request = requestingArticle(message)
     val short = instrumentReply(message)
+    if (request == null && previous != null) editionReply(previous, short)?.let { return it }
     val named = familiarActs.filterValues { marker ->
         if (request != null) marker.containsMatchIn(message) else marker.matches(short)
     }.keys
@@ -94,7 +136,6 @@ internal fun CitationIndex.forConversation(message: String, previous: CitationRe
     }
     val pending = when (val focus = previous?.focus) {
         is ArticleFocus.NeedDocument -> focus.article
-        is ArticleFocus.NeedEdition -> focus.article.takeIf { result?.ids?.any(previous.ids::contains) == true }
         else -> null
     }
     // An answer to "Which document?" must name one, not introduce an
@@ -106,6 +147,10 @@ internal fun CitationIndex.forConversation(message: String, previous: CitationRe
         request?.followUp == true && it.ids.isNotEmpty() && it.missing.isEmpty() &&
             it.focus != ArticleFocus.Separate
     } ?: return emptyCitation.copy(focus = ArticleFocus.NeedDocument(article))
+    return focusOn(current, article)
+}
+
+private fun CitationIndex.focusOn(current: CitationResult, article: String): CitationResult {
     if (current.ids.isEmpty()) return current
     val documents = current.ids.mapNotNull { byId[it] }
     // A companion web page about the same Greek law is a reading aid.
@@ -124,15 +169,37 @@ internal fun CitationIndex.forConversation(message: String, previous: CitationRe
         val oneAct = current.publications == 1 && current.missing.isEmpty() && documents.isNotEmpty() &&
             documents.all { it.celex != null } &&
             documents.map { it.celex.orEmpty().drop(1).take(9) }.distinct().size == 1
-        return current.copy(focus = if (oneAct) ArticleFocus.NeedEdition(article) else ArticleFocus.Separate)
+        return if (oneAct && documents.map { it.celex }.distinct().size > 1)
+            current.copy(focus = ArticleFocus.NeedEdition(article), editionIds = current.ids)
+        else current.copy(focus = ArticleFocus.Separate, editionIds = emptyList())
     }
-    val references = publications.filter { source -> source.provisions.any { it.article == article } }
+    val code = publications.firstOrNull()?.celex
+    val versions = if (code != null && code.firstOrNull() in listOf('0', '3')) {
+        byId.values.filter { record ->
+            val other = record.celex
+            other != null && other.firstOrNull() in listOf('0', '3') && other.drop(1).take(9) == code.drop(1).take(9)
+        }
+    } else emptyList()
+    val choices = versions.takeIf { it.map { s -> s.celex }.distinct().size > 1 }.orEmpty()
+    fun matches(note: ProvisionNote) = note.article == article || code != null &&
+        note.article.endsWith('Α') && article.replace('A', 'Α').replace('А', 'Α') == note.article
+    val references = publications.flatMap { source ->
+        source.provisions.filter(::matches).map { ArticleFocus.Found(source.id, it.article) }
+    }
     val focus = when (references.size) {
-        0 -> ArticleFocus.NotCovered(article)
-        1 -> ArticleFocus.Found(references.single().id, article)
+        0 -> {
+            // An unannotated provision may still exist in the full document.
+            // Explain absence only for a documented insertion after the original.
+            val insertion = if (code?.startsWith('3') == true) choices
+                .filter { it.celex?.startsWith('0') == true }
+                .flatMap { it.provisions }.filter(::matches)
+                .mapNotNull { note -> note.introducedBy?.let { note.article to it } }.distinct().singleOrNull() else null
+            ArticleFocus.NotCovered(insertion?.first ?: article, insertion?.second)
+        }
+        1 -> references.single()
         else -> ArticleFocus.Separate
     }
-    return current.copy(focus = focus)
+    return current.copy(focus = focus, editionIds = choices.map { it.id })
 }
 
 private val bareInstrument = Regex(
@@ -140,5 +207,11 @@ private val bareInstrument = Regex(
     RegexOption.IGNORE_CASE
 )
 private val emptyCitation = CitationResult(emptyList(), emptyList())
+
+internal fun String.displayEuNumber(greek: Boolean): String =
+    if (endsWith('Α')) dropLast(1) + if (greek) "α" else "a" else this
+
+internal fun ProvisionNote.displayNumber(source: SourceRecord, greek: Boolean): String =
+    if (source.celex != null) article.displayEuNumber(greek) else article
 
 internal fun SourceRecord.articleNote(number: String) = provisions.singleOrNull { it.article == number }

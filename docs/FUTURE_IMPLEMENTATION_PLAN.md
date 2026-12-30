@@ -90,7 +90,15 @@ The preceding Android build passed 255 JVM tests and 85 tests on the 16 KiB emul
 
 Next, complete the 21 procedures for ferry, rail, coach, package travel, rented housing, healthcare and contract terms. Check each exception as well as a positive outcome. In conversation, bind related guides to the precise article. Make it possible to choose between the original and a consolidation without typing a document identifier.
 
-The current private E4B set contains 288 training examples and 74 development questions. It covers the 57 selected statute references, 45 provision notes and authored conversations. Keep the 74 questions out of fitting. Audit failures on natural follow-ups, adverse facts, corrections and unsupported assurances. The previous adapters remain excluded. New material still needs training and a separate evaluation on the proposed mobile artifact.
+The earlier private E4B set contained 288 training examples and 74 development questions. It covers the 57 selected statute references, 45 provision notes and authored conversations. Keep the 74 questions out of fitting. Audit failures on natural follow-ups, adverse facts, corrections and unsupported assurances. The previous adapters remain excluded. New material still needs training and a separate evaluation on the proposed mobile artifact.
+
+### Selecting a version and reading withdrawal rules
+
+Catalogue `2026.12.30.5` retains 81 procedures, 60 walkthroughs and 53 templates. It brings the total to 374 steps and 61 article explanations from 17 publications. Each explanation names its own guides. Verify the [original and consolidated versions, exceptions and delayed notice](GUIDE_REVIEW.md#reading-individual-articles). Do not compute a withdrawal date from a delivery date alone. The 21 unfinished walkthroughs still require source, language and device review.
+
+The private E4B inputs now include 320 training examples and 87 development probes. The training has 114 examples locating 57 references, 122 examples explaining the 61 selected provisions, and 84 dialogue examples. Test edition changes, missing notices, partial refunds and ambiguous answers in addition to the earlier cases. Separate model changes from prompt changes and measure the same questions on the base model. The last two adapters remain excluded.
+
+The local register now links law numbers 1680 of 1987 through 5371 of 2026. A repeated issue in 1988 and the 1985 publication of a [later revoked decree](https://api.et.gr/apiLAW/2/1986/258/pdf#page=79) remain under investigation. Continue comparing individual publications and independent holdings. Keep the phone lookup restricted to the 38 directly cited statutes. Coverage of statute numbers cannot establish coverage of decrees, circulars, individual issues, amendments or local decisions.
 
 ### Optional downloads through Google Play
 
