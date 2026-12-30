@@ -428,6 +428,12 @@ def build_cases() -> list[dict]:
         ('bus', 'cancel', 'proc_bus_cancel', 'Ματαίωση λεωφορείου', 'Cancelled coach'),
         ('bus', 'delay', 'proc_bus_delay', 'Αναμονή στον σταθμό', 'Delay at the terminal'),
         ('bus', 'early', 'proc_bus_early', 'Πρόωρη αναχώρηση', 'Early departure'),
+        ('bus', 'full', 'proc_bus_full', 'Είχα κράτηση αλλά δεν είχε θέση το ΚΤΕΛ', 'The coach was overbooked'),
+        ('bus', 'breakdown', 'proc_bus_breakdown', 'Το λεωφορείο έμεινε στη διαδρομή', 'Breakdown on the road'),
+        ('bus', 'change', 'proc_bus_change', 'Θέλω να αλλάξω την κράτησή μου στο ΚΤΕΛ', 'Changing a bus ticket'),
+        ('bus', 'report', 'proc_bus_report', 'Πού να κάνω παράπονα για το λεωφορείο;', 'Review of a bus complaint'),
+        ('bus', 'access', 'proc_bus_access', 'Χρειάζομαι βοήθεια για να ανέβω στο λεωφορείο', 'Accessible bus travel'),
+        ('bus', 'bags', 'proc_bus_bags', 'Χάθηκε η βαλίτσα μου στο ΚΤΕΛ', 'Lost luggage on the coach'),
         ('tour', 'info', 'proc_tour_info', 'Ασαφής προσφορά πακέτου', 'Unclear package offer'),
         ('tour', 'change', 'proc_tour_change', 'Αλλαγή τιμής ή όρων πακέτου', 'Package price or terms changed'),
         ('tour', 'service', 'proc_tour_service', 'Παροχή που έλειπε στο ταξίδι', 'Missing package service'),
@@ -839,6 +845,48 @@ def build_cases() -> list[dict]:
         rail_case("pass", dict(rail_pass=duration), rail_list="included")
     for status in ("included", "absent", "unpublished"):
         rail_case("pass", dict(rail_pass="regular", rail_list=status))
+
+
+    def coach_case(issue: str, selected: dict, **obsolete):
+        route = "proc_bus_" + issue
+        data = dict(sector="bus", bus_issue=issue, **selected, **obsolete)
+        add("bus", "el", "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;", data,
+            [route], cats=["bus"], tags=["bus", "exact"])
+        cases[-1]["expected_advice"] = [f"{route}/{key}/{answer}" for key, answer in selected.items()]
+
+    # Old answers may arrive from a saved case even when an upstream choice has changed.
+    fixed = dict(bus_line="long", bus_ticket="fixed")
+    at_station = dict(fixed, bus_point="terminal")
+    for issue in ("cancel", "delay", "early", "full", "breakdown"):
+        for line in ("short", "occasional", "other"):
+            coach_case(issue, dict(bus_line=line), bus_ticket="fixed", bus_wait="over",
+                       bus_point="terminal", bus_length="over", bus_offer="none")
+        coach_case(issue, dict(bus_line="long", bus_ticket="open"), bus_wait="over", bus_offer="none")
+    for issue in ("cancel", "delay", "early"):
+        for duration in ("under", "over"):
+            coach_case(issue, dict(at_station, bus_length=duration))
+        coach_case(issue, dict(fixed, bus_point="stop"), bus_length="over", bus_offer="none")
+    for wait in ("up", "mid", "waiting"):
+        coach_case("delay", dict(at_station, bus_wait=wait), bus_offer="none")
+    for offer in ("choice", "none"):
+        coach_case("delay", dict(at_station, bus_wait="over", bus_offer=offer))
+        for issue in ("cancel", "early"):
+            coach_case(issue, dict(at_station, bus_offer=offer))
+        coach_case("full", dict(fixed, bus_offer=offer))
+    coach_case("breakdown", fixed, bus_wait="over", bus_offer="none")
+    coach_case("change", dict(bus_reserved="other"), bus_change="early")
+    for lead in ("early", "late", "gone", "switch"):
+        coach_case("change", dict(bus_reserved="seat", bus_change=lead))
+    for line in ("long", "short", "occasional", "other"):
+        coach_case("access", dict(bus_line=line), bus_ticket="fixed")
+    for service in ("domestic", "athens", "salonika", "tourism"):
+        coach_case("report", dict(bus_service=service))
+    for stage in ("initial", "expired", "pending", "silent", "review", "past", "authority"):
+        coach_case("report", dict(bus_stage=stage))
+    for help_type in ("request", "late", "refusal"):
+        coach_case("access", dict(bus_help=help_type))
+    for kind in ("checked", "accident", "equipment", "other"):
+        coach_case("bags", dict(bus_bag=kind))
 
     # A missing answer never chooses a disclosure or a remedy.
     for facts in ({}, {"wants_anonymous": False}, {"labour_goal": "dispute"},

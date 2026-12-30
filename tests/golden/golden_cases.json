@@ -7293,6 +7293,318 @@
   },
   {
     "id": "GC-0273",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Είχα κράτηση αλλά δεν είχε θέση το ΚΤΕΛ",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "full"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_full"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0274",
+    "family": "bus",
+    "language": "en",
+    "input_text": "The coach was overbooked",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "full"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_full"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0275",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Το λεωφορείο έμεινε στη διαδρομή",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "breakdown"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_breakdown"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0276",
+    "family": "bus",
+    "language": "en",
+    "input_text": "Breakdown on the road",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "breakdown"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_breakdown"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0277",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Θέλω να αλλάξω την κράτησή μου στο ΚΤΕΛ",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "change"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_change"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0278",
+    "family": "bus",
+    "language": "en",
+    "input_text": "Changing a bus ticket",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "change"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_change"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0279",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Πού να κάνω παράπονα για το λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0280",
+    "family": "bus",
+    "language": "en",
+    "input_text": "Review of a bus complaint",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0281",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Χρειάζομαι βοήθεια για να ανέβω στο λεωφορείο",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "access"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_access"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0282",
+    "family": "bus",
+    "language": "en",
+    "input_text": "Accessible bus travel",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "access"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_access"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0283",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Χάθηκε η βαλίτσα μου στο ΚΤΕΛ",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "bags"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_bags"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "el",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0284",
+    "family": "bus",
+    "language": "en",
+    "input_text": "Lost luggage on the coach",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "bags"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_bags"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "en",
+      "exact"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0285",
     "family": "tour",
     "language": "el",
     "input_text": "Ασαφής προσφορά πακέτου",
@@ -7318,7 +7630,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0274",
+    "id": "GC-0286",
     "family": "tour",
     "language": "en",
     "input_text": "Unclear package offer",
@@ -7344,7 +7656,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0275",
+    "id": "GC-0287",
     "family": "tour",
     "language": "el",
     "input_text": "Αλλαγή τιμής ή όρων πακέτου",
@@ -7370,7 +7682,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0276",
+    "id": "GC-0288",
     "family": "tour",
     "language": "en",
     "input_text": "Package price or terms changed",
@@ -7396,7 +7708,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0277",
+    "id": "GC-0289",
     "family": "tour",
     "language": "el",
     "input_text": "Παροχή που έλειπε στο ταξίδι",
@@ -7422,7 +7734,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0278",
+    "id": "GC-0290",
     "family": "tour",
     "language": "en",
     "input_text": "Missing package service",
@@ -7448,7 +7760,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0279",
+    "id": "GC-0291",
     "family": "lease",
     "language": "el",
     "input_text": "Ελάττωμα στο μίσθιο",
@@ -7474,7 +7786,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0280",
+    "id": "GC-0292",
     "family": "lease",
     "language": "en",
     "input_text": "Defect in rented property",
@@ -7500,7 +7812,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0281",
+    "id": "GC-0293",
     "family": "lease",
     "language": "el",
     "input_text": "Παράδοση μισθίου",
@@ -7526,7 +7838,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0282",
+    "id": "GC-0294",
     "family": "lease",
     "language": "en",
     "input_text": "Returning the property",
@@ -7552,7 +7864,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0283",
+    "id": "GC-0295",
     "family": "lease",
     "language": "el",
     "input_text": "Επιστροφή εγγύησης",
@@ -7578,7 +7890,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0284",
+    "id": "GC-0296",
     "family": "lease",
     "language": "en",
     "input_text": "Return of rental deposit",
@@ -7604,7 +7916,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0285",
+    "id": "GC-0297",
     "family": "health",
     "language": "el",
     "input_text": "Παράπονο για νοσοκομείο",
@@ -7630,7 +7942,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0286",
+    "id": "GC-0298",
     "family": "health",
     "language": "en",
     "input_text": "Hospital complaint",
@@ -7656,7 +7968,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0287",
+    "id": "GC-0299",
     "family": "health",
     "language": "el",
     "input_text": "Ενημέρωση ασθενούς",
@@ -7682,7 +7994,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0288",
+    "id": "GC-0300",
     "family": "health",
     "language": "en",
     "input_text": "Patient rights information",
@@ -7708,7 +8020,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0289",
+    "id": "GC-0301",
     "family": "health",
     "language": "el",
     "input_text": "Πρόσβαση χωρίς ασφάλιση",
@@ -7734,7 +8046,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0290",
+    "id": "GC-0302",
     "family": "health",
     "language": "en",
     "input_text": "Access without insurance",
@@ -7760,7 +8072,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0291",
+    "id": "GC-0303",
     "family": "terms",
     "language": "el",
     "input_text": "Αυτόματη ανανέωση",
@@ -7786,7 +8098,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0292",
+    "id": "GC-0304",
     "family": "terms",
     "language": "en",
     "input_text": "Automatic renewal",
@@ -7812,7 +8124,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0293",
+    "id": "GC-0305",
     "family": "terms",
     "language": "el",
     "input_text": "Υψηλή χρέωση ακύρωσης",
@@ -7838,7 +8150,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0294",
+    "id": "GC-0306",
     "family": "terms",
     "language": "en",
     "input_text": "High cancellation charge",
@@ -7864,7 +8176,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0295",
+    "id": "GC-0307",
     "family": "terms",
     "language": "el",
     "input_text": "Μονομερής αλλαγή όρων",
@@ -7890,7 +8202,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0296",
+    "id": "GC-0308",
     "family": "terms",
     "language": "en",
     "input_text": "Unilateral change",
@@ -7916,7 +8228,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0297",
+    "id": "GC-0309",
     "family": "geo",
     "language": "el",
     "input_text": "Ανακατεύθυνση ιστοσελίδας",
@@ -7942,7 +8254,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0298",
+    "id": "GC-0310",
     "family": "geo",
     "language": "en",
     "input_text": "Website redirection",
@@ -7968,7 +8280,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0299",
+    "id": "GC-0311",
     "family": "geo",
     "language": "el",
     "input_text": "Απόρριψη μέσου πληρωμής",
@@ -7994,7 +8306,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0300",
+    "id": "GC-0312",
     "family": "geo",
     "language": "en",
     "input_text": "Payment method rejected",
@@ -8020,7 +8332,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0301",
+    "id": "GC-0313",
     "family": "geo",
     "language": "el",
     "input_text": "Άρνηση τοπικής παραλαβής",
@@ -8046,7 +8358,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0302",
+    "id": "GC-0314",
     "family": "geo",
     "language": "en",
     "input_text": "Local collection refused",
@@ -8072,7 +8384,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0303",
+    "id": "GC-0315",
     "family": "debt",
     "language": "el",
     "input_text": "Επαναλαμβανόμενες κλήσεις",
@@ -8098,7 +8410,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0304",
+    "id": "GC-0316",
     "family": "debt",
     "language": "en",
     "input_text": "Repeated debt calls",
@@ -8124,7 +8436,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0305",
+    "id": "GC-0317",
     "family": "debt",
     "language": "el",
     "input_text": "Γνωστοποίηση σε τρίτο",
@@ -8150,7 +8462,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0306",
+    "id": "GC-0318",
     "family": "debt",
     "language": "en",
     "input_text": "Disclosure to another person",
@@ -8176,7 +8488,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0307",
+    "id": "GC-0319",
     "family": "debt",
     "language": "el",
     "input_text": "Κλήση με απόκρυψη",
@@ -8202,7 +8514,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0308",
+    "id": "GC-0320",
     "family": "debt",
     "language": "en",
     "input_text": "Withheld caller ID",
@@ -8228,7 +8540,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0309",
+    "id": "GC-0321",
     "family": "bank_supervision",
     "language": "el",
     "input_text": "Εποπτική αναφορά",
@@ -8254,7 +8566,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0310",
+    "id": "GC-0322",
     "family": "bank_supervision",
     "language": "en",
     "input_text": "Supervisory report",
@@ -8280,7 +8592,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0311",
+    "id": "GC-0323",
     "family": "bank_supervision",
     "language": "el",
     "input_text": "Ατομική τραπεζική διαφορά",
@@ -8306,7 +8618,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0312",
+    "id": "GC-0324",
     "family": "bank_supervision",
     "language": "en",
     "input_text": "Individual banking dispute",
@@ -8332,7 +8644,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0313",
+    "id": "GC-0325",
     "family": "ferry",
     "language": "en",
     "input_text": "Open ticket without a sailing time",
@@ -8355,7 +8667,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0314",
+    "id": "GC-0326",
     "family": "ferry",
     "language": "en",
     "input_text": "Cruise out of a Greek port",
@@ -8378,7 +8690,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0315",
+    "id": "GC-0327",
     "family": "ferry",
     "language": "en",
     "input_text": "Harbour sightseeing excursion",
@@ -8401,7 +8713,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0316",
+    "id": "GC-0328",
     "family": "ferry",
     "language": "en",
     "input_text": "Departure in another EU country",
@@ -8425,7 +8737,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0317",
+    "id": "GC-0329",
     "family": "ferry",
     "language": "en",
     "input_text": "Both ports outside the EU",
@@ -8449,7 +8761,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0318",
+    "id": "GC-0330",
     "family": "ferry",
     "language": "el",
     "input_text": "Άργησε να φτάσει το πλοίο της γραμμής.",
@@ -8474,7 +8786,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0319",
+    "id": "GC-0331",
     "family": "ferry",
     "language": "el",
     "input_text": "Πλοία",
@@ -8499,7 +8811,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0320",
+    "id": "GC-0332",
     "family": "rail",
     "language": "el",
     "input_text": "Τρένα",
@@ -8522,7 +8834,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0321",
+    "id": "GC-0333",
     "family": "bus",
     "language": "el",
     "input_text": "Λεωφορεία",
@@ -8545,7 +8857,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0322",
+    "id": "GC-0334",
     "family": "tour",
     "language": "el",
     "input_text": "Ταξιδιωτικά πακέτα",
@@ -8568,7 +8880,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0323",
+    "id": "GC-0335",
     "family": "lease",
     "language": "el",
     "input_text": "Ενοίκιο",
@@ -8591,7 +8903,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0324",
+    "id": "GC-0336",
     "family": "health",
     "language": "el",
     "input_text": "Υγεία",
@@ -8614,7 +8926,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0325",
+    "id": "GC-0337",
     "family": "terms",
     "language": "el",
     "input_text": "Συμβάσεις",
@@ -8637,7 +8949,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0326",
+    "id": "GC-0338",
     "family": "geo",
     "language": "el",
     "input_text": "Αγορές στην ΕΕ",
@@ -8660,7 +8972,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0327",
+    "id": "GC-0339",
     "family": "debt",
     "language": "el",
     "input_text": "Οχλήσεις",
@@ -8683,7 +8995,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0328",
+    "id": "GC-0340",
     "family": "bank_supervision",
     "language": "el",
     "input_text": "Εποπτεία τραπεζών",
@@ -8706,7 +9018,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0329",
+    "id": "GC-0341",
     "family": "public_admin",
     "language": "el",
     "input_text": "Ο δήμος στην Ελλάδα καθυστερεί να απαντήσει.",
@@ -8737,7 +9049,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0330",
+    "id": "GC-0342",
     "family": "public_admin",
     "language": "el",
     "input_text": "Ζητώ έλεγχο για παρατυπία σε ελληνική δημόσια υπηρεσία.",
@@ -8769,7 +9081,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0331",
+    "id": "GC-0343",
     "family": "public_admin",
     "language": "en",
     "input_text": "My local office has kept me waiting for two months. I have not taken it to court.",
@@ -8801,7 +9113,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0332",
+    "id": "GC-0344",
     "family": "public_admin",
     "language": "en",
     "input_text": "A public authority in another EU country denied recognition of a diploma. No court case.",
@@ -8828,7 +9140,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0333",
+    "id": "GC-0345",
     "family": "public_admin",
     "language": "el",
     "input_text": "Διασυνοριακή διαφορά με δημόσια υπηρεσία της ΕΕ. Έχει γίνει προσφυγή στο δικαστήριο.",
@@ -8851,7 +9163,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0334",
+    "id": "GC-0346",
     "family": "public_admin",
     "language": "greeklish",
     "input_text": "Arxi allis xoras tis EE. Den ksero an exei ginei prosfygi.",
@@ -8875,7 +9187,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0335",
+    "id": "GC-0347",
     "family": "public_admin",
     "language": "el",
     "input_text": "Αρχή εκτός Ευρώπης.",
@@ -8897,7 +9209,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0336",
+    "id": "GC-0348",
     "family": "public_admin",
     "language": "en",
     "input_text": "Purchase from a private business, despite selecting public services.",
@@ -8918,7 +9230,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0337",
+    "id": "GC-0349",
     "family": "public_admin",
     "language": "el",
     "input_text": "Δεν ξέρω ποια δημόσια αρχή είναι αρμόδια.",
@@ -8947,7 +9259,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0338",
+    "id": "GC-0350",
     "family": "public_admin",
     "language": "greeklish",
     "input_text": "Dikaioma tis EE se alli xora, den piga se dikastirio.",
@@ -8974,7 +9286,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0339",
+    "id": "GC-0351",
     "family": "public_admin",
     "language": "el",
     "input_text": "Δεν έχω καταθέσει αγωγή. Δεν ξέρω τι ισχύει για την άλλη διαδικασία.",
@@ -9000,7 +9312,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0340",
+    "id": "GC-0352",
     "family": "incomplete",
     "language": "en",
     "input_text": "Old domestic flag only",
@@ -9023,7 +9335,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0341",
+    "id": "GC-0353",
     "family": "incomplete",
     "language": "en",
     "input_text": "Old EU flag only",
@@ -9045,7 +9357,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0342",
+    "id": "GC-0354",
     "family": "incomplete",
     "language": "en",
     "input_text": "Former bank screen asked only about pending cases",
@@ -9067,7 +9379,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0343",
+    "id": "GC-0355",
     "family": "incomplete",
     "language": "en",
     "input_text": "Online purchase without seller status",
@@ -9089,7 +9401,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0344",
+    "id": "GC-0356",
     "family": "incomplete",
     "language": "en",
     "input_text": "Unknown seller of a defective item",
@@ -9111,7 +9423,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0345",
+    "id": "GC-0357",
     "family": "incomplete",
     "language": "en",
     "input_text": "Supervisory request without a seller",
@@ -9132,7 +9444,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0346",
+    "id": "GC-0358",
     "family": "incomplete",
     "language": "en",
     "input_text": "Unknown party for a subscription",
@@ -9153,7 +9465,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0347",
+    "id": "GC-0359",
     "family": "consumer_scope",
     "language": "el",
     "input_text": "Αγορά από Νορβηγία",
@@ -9183,7 +9495,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0348",
+    "id": "GC-0360",
     "family": "consumer_scope",
     "language": "el",
     "input_text": "Αγορά από Ισλανδία",
@@ -9213,7 +9525,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0349",
+    "id": "GC-0361",
     "family": "consumer_scope",
     "language": "el",
     "input_text": "Αγορά από Ηνωμένο Βασίλειο",
@@ -9243,7 +9555,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0350",
+    "id": "GC-0362",
     "family": "consumer_scope",
     "language": "el",
     "input_text": "Δεν έχω γράψει στο κατάστημα.",
@@ -9268,7 +9580,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0351",
+    "id": "GC-0363",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Public authority in Greece",
@@ -9296,7 +9608,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0352",
+    "id": "GC-0364",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Public authority abroad",
@@ -9324,7 +9636,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0353",
+    "id": "GC-0365",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Private seller",
@@ -9352,7 +9664,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0354",
+    "id": "GC-0366",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Professional purchase",
@@ -9380,7 +9692,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0355",
+    "id": "GC-0367",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Trader outside scope",
@@ -9408,7 +9720,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0356",
+    "id": "GC-0368",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Trader location unknown",
@@ -9432,7 +9744,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0357",
+    "id": "GC-0369",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "No lawful transaction document",
@@ -9460,7 +9772,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0358",
+    "id": "GC-0370",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Court proceedings already started in Greece",
@@ -9488,7 +9800,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0359",
+    "id": "GC-0371",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Court proceedings abroad pending",
@@ -9516,7 +9828,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0360",
+    "id": "GC-0372",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "No proof of purchase",
@@ -9544,7 +9856,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0361",
+    "id": "GC-0373",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Resident outside Greece",
@@ -9572,7 +9884,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0362",
+    "id": "GC-0374",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Seller resolved the problem",
@@ -9600,7 +9912,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0363",
+    "id": "GC-0375",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Court already examined the dispute",
@@ -9628,7 +9940,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0364",
+    "id": "GC-0376",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Participant status unknown",
@@ -9650,7 +9962,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0365",
+    "id": "GC-0377",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Provider does not participate",
@@ -9678,7 +9990,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0366",
+    "id": "GC-0378",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Request for debt restructuring",
@@ -9706,7 +10018,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0367",
+    "id": "GC-0379",
     "family": "finance",
     "language": "el",
     "input_text": "Δήλωσα τη ζημιά και θέλω να παραπονεθώ για πρώτη φορά.",
@@ -9732,7 +10044,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0368",
+    "id": "GC-0380",
     "family": "finance",
     "language": "el",
     "input_text": "Πέρασαν 50 ημέρες από την αιτίαση χωρίς απάντηση. Θέλω έλεγχο.",
@@ -9761,7 +10073,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0369",
+    "id": "GC-0381",
     "family": "finance",
     "language": "el",
     "input_text": "Θέλω αναλυτική κατάσταση της οφειλής από τον διαχειριστή.",
@@ -9788,7 +10100,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0370",
+    "id": "GC-0382",
     "family": "finance",
     "language": "el",
     "input_text": "Έχω ήδη λάβει τα στοιχεία του δανείου.",
@@ -9815,7 +10127,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0371",
+    "id": "GC-0383",
     "family": "finance",
     "language": "en",
     "input_text": "The insurer has already resolved it",
@@ -9840,7 +10152,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0372",
+    "id": "GC-0384",
     "family": "finance",
     "language": "en",
     "input_text": "No evidence of a late or unsubstantiated reply",
@@ -9865,7 +10177,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0373",
+    "id": "GC-0385",
     "family": "finance",
     "language": "en",
     "input_text": "No stated role in the insurance policy",
@@ -9890,7 +10202,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0374",
+    "id": "GC-0386",
     "family": "finance",
     "language": "en",
     "input_text": "Insurance action already before a court",
@@ -9919,7 +10231,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0375",
+    "id": "GC-0387",
     "family": "finance",
     "language": "en",
     "input_text": "Private mediation outside the filing period",
@@ -9948,7 +10260,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0376",
+    "id": "GC-0388",
     "family": "finance",
     "language": "en",
     "input_text": "Commercial policy",
@@ -9977,7 +10289,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0377",
+    "id": "GC-0389",
     "family": "finance",
     "language": "en",
     "input_text": "Insurer based abroad",
@@ -10006,7 +10318,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0378",
+    "id": "GC-0390",
     "family": "finance",
     "language": "en",
     "input_text": "Insurance transaction without valid proof",
@@ -10035,7 +10347,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0379",
+    "id": "GC-0391",
     "family": "finance",
     "language": "en",
     "input_text": "Ineligible business",
@@ -10063,7 +10375,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0380",
+    "id": "GC-0392",
     "family": "finance",
     "language": "en",
     "input_text": "Financial mediation outside its filing period",
@@ -10091,7 +10403,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0381",
+    "id": "GC-0393",
     "family": "finance",
     "language": "en",
     "input_text": "Bank dispute already settled",
@@ -10119,7 +10431,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0382",
+    "id": "GC-0394",
     "family": "finance",
     "language": "en",
     "input_text": "Unauthorised third party",
@@ -10142,7 +10454,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0383",
+    "id": "GC-0395",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check financial_proceedings",
@@ -10172,7 +10484,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0384",
+    "id": "GC-0396",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check participating_provider",
@@ -10202,7 +10514,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0385",
+    "id": "GC-0397",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check bank_dispute",
@@ -10232,7 +10544,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0386",
+    "id": "GC-0398",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check finance_unresolved",
@@ -10262,7 +10574,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0387",
+    "id": "GC-0399",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check bank_in_time",
@@ -10292,7 +10604,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0388",
+    "id": "GC-0400",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check bank_applicant",
@@ -10322,7 +10634,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0389",
+    "id": "GC-0401",
     "family": "privacy",
     "language": "el",
     "input_text": "Με καλούν για διαφημίσεις ενώ έχω γραφτεί στο μητρώο.",
@@ -10347,7 +10659,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0390",
+    "id": "GC-0402",
     "family": "privacy",
     "language": "el",
     "input_text": "Μου στέλνουν διαφημιστικά SMS παρά την αντίρρησή μου.",
@@ -10372,7 +10684,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0391",
+    "id": "GC-0403",
     "family": "privacy",
     "language": "el",
     "input_text": "Κάμερα καταγράφει την είσοδο του διαμερίσματός μου.",
@@ -10397,7 +10709,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0392",
+    "id": "GC-0404",
     "family": "privacy_system",
     "language": "en",
     "input_text": "Access to my Schengen Information System record",
@@ -10423,7 +10735,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0393",
+    "id": "GC-0405",
     "family": "privacy_system",
     "language": "en",
     "input_text": "Correct my national visa record",
@@ -10449,7 +10761,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0394",
+    "id": "GC-0406",
     "family": "privacy_system",
     "language": "en",
     "input_text": "Who holds the Eurodac record?",
@@ -10475,7 +10787,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0395",
+    "id": "GC-0407",
     "family": "privacy_system",
     "language": "en",
     "input_text": "Ask to have my EKANA entry removed",
@@ -10501,7 +10813,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0396",
+    "id": "GC-0408",
     "family": "digital_services",
     "language": "en",
     "input_text": "Report illegal content",
@@ -10526,7 +10838,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0397",
+    "id": "GC-0409",
     "family": "digital_services",
     "language": "en",
     "input_text": "The platform suspended my account",
@@ -10551,7 +10863,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0398",
+    "id": "GC-0410",
     "family": "digital_services",
     "language": "en",
     "input_text": "No way to flag content in Greece",
@@ -10577,7 +10889,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0399",
+    "id": "GC-0411",
     "family": "digital_services",
     "language": "en",
     "input_text": "Where do I file from another EU country?",
@@ -10603,7 +10915,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0400",
+    "id": "GC-0412",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about privacy_issue",
@@ -10625,7 +10937,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0401",
+    "id": "GC-0413",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about privacy_issue",
@@ -10648,7 +10960,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0402",
+    "id": "GC-0414",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about privacy_system",
@@ -10671,7 +10983,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0403",
+    "id": "GC-0415",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about digital_issue",
@@ -10693,7 +11005,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0404",
+    "id": "GC-0416",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about digital_in_greece",
@@ -10716,7 +11028,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0405",
+    "id": "GC-0417",
     "family": "explained",
     "language": "en",
     "input_text": "I did not buy it from a trader",
@@ -10747,7 +11059,7 @@
     ]
   },
   {
-    "id": "GC-0406",
+    "id": "GC-0418",
     "family": "explained",
     "language": "en",
     "input_text": "I did not buy it from a trader",
@@ -10778,7 +11090,7 @@
     ]
   },
   {
-    "id": "GC-0407",
+    "id": "GC-0419",
     "family": "explained",
     "language": "en",
     "input_text": "My shop bought supplies",
@@ -10803,7 +11115,7 @@
     ]
   },
   {
-    "id": "GC-0408",
+    "id": "GC-0420",
     "family": "explained",
     "language": "en",
     "input_text": "I changed my mind about a shop purchase",
@@ -10833,7 +11145,7 @@
     ]
   },
   {
-    "id": "GC-0409",
+    "id": "GC-0421",
     "family": "explained",
     "language": "en",
     "input_text": "They fixed the issue",
@@ -10860,7 +11172,7 @@
     ]
   },
   {
-    "id": "GC-0410",
+    "id": "GC-0422",
     "family": "explained",
     "language": "en",
     "input_text": "No receipt, court case and out of time",
@@ -10893,7 +11205,7 @@
     ]
   },
   {
-    "id": "GC-0411",
+    "id": "GC-0423",
     "family": "explained",
     "language": "en",
     "input_text": "Exactly one year since I learnt about it",
@@ -10924,7 +11236,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0412",
+    "id": "GC-0424",
     "family": "explained",
     "language": "en",
     "input_text": "The seller is based outside the network",
@@ -10952,7 +11264,7 @@
     ]
   },
   {
-    "id": "GC-0413",
+    "id": "GC-0425",
     "family": "explained",
     "language": "en",
     "input_text": "Court dispute abroad with no transaction record",
@@ -10985,7 +11297,7 @@
     ]
   },
   {
-    "id": "GC-0414",
+    "id": "GC-0426",
     "family": "explained",
     "language": "en",
     "input_text": "My provider resolved it",
@@ -11010,7 +11322,7 @@
     ]
   },
   {
-    "id": "GC-0415",
+    "id": "GC-0427",
     "family": "explained",
     "language": "en",
     "input_text": "My provider resolved it",
@@ -11035,7 +11347,7 @@
     ]
   },
   {
-    "id": "GC-0416",
+    "id": "GC-0428",
     "family": "explained",
     "language": "en",
     "input_text": "I have no reference",
@@ -11061,7 +11373,7 @@
     ]
   },
   {
-    "id": "GC-0417",
+    "id": "GC-0429",
     "family": "explained",
     "language": "en",
     "input_text": "My complaint was late",
@@ -11088,7 +11400,7 @@
     ]
   },
   {
-    "id": "GC-0418",
+    "id": "GC-0430",
     "family": "explained",
     "language": "en",
     "input_text": "No committee request",
@@ -11115,7 +11427,7 @@
     ]
   },
   {
-    "id": "GC-0419",
+    "id": "GC-0431",
     "family": "explained",
     "language": "en",
     "input_text": "I am not sure when I wrote to them",
@@ -11139,7 +11451,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0420",
+    "id": "GC-0432",
     "family": "explained",
     "language": "en",
     "input_text": "I wrote outside the portal",
@@ -11164,7 +11476,7 @@
     ]
   },
   {
-    "id": "GC-0421",
+    "id": "GC-0433",
     "family": "explained",
     "language": "en",
     "input_text": "Status of my data request",
@@ -11190,7 +11502,7 @@
     ]
   },
   {
-    "id": "GC-0422",
+    "id": "GC-0434",
     "family": "explained",
     "language": "en",
     "input_text": "Status of my data request",
@@ -11216,7 +11528,7 @@
     ]
   },
   {
-    "id": "GC-0423",
+    "id": "GC-0435",
     "family": "explained",
     "language": "en",
     "input_text": "Status of my data request",
@@ -11242,7 +11554,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0424",
+    "id": "GC-0436",
     "family": "explained",
     "language": "en",
     "input_text": "Status of my data request",
@@ -11268,7 +11580,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0425",
+    "id": "GC-0437",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -11299,7 +11611,7 @@
     ]
   },
   {
-    "id": "GC-0426",
+    "id": "GC-0438",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -11330,7 +11642,7 @@
     ]
   },
   {
-    "id": "GC-0427",
+    "id": "GC-0439",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -11361,7 +11673,7 @@
     ]
   },
   {
-    "id": "GC-0428",
+    "id": "GC-0440",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -11392,7 +11704,7 @@
     ]
   },
   {
-    "id": "GC-0429",
+    "id": "GC-0441",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -11423,7 +11735,7 @@
     ]
   },
   {
-    "id": "GC-0430",
+    "id": "GC-0442",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -11454,7 +11766,7 @@
     ]
   },
   {
-    "id": "GC-0431",
+    "id": "GC-0443",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -11485,7 +11797,7 @@
     ]
   },
   {
-    "id": "GC-0432",
+    "id": "GC-0444",
     "family": "explained",
     "language": "en",
     "input_text": "I lack authority to act",
@@ -11511,7 +11823,7 @@
     ]
   },
   {
-    "id": "GC-0433",
+    "id": "GC-0445",
     "family": "explained",
     "language": "en",
     "input_text": "I have no role under this policy",
@@ -11537,7 +11849,7 @@
     ]
   },
   {
-    "id": "GC-0434",
+    "id": "GC-0446",
     "family": "explained",
     "language": "en",
     "input_text": "Check access to mediation for my insurance dispute",
@@ -11569,7 +11881,7 @@
     ]
   },
   {
-    "id": "GC-0435",
+    "id": "GC-0447",
     "family": "explained",
     "language": "en",
     "input_text": "Check access to mediation for my insurance dispute",
@@ -11601,7 +11913,7 @@
     ]
   },
   {
-    "id": "GC-0436",
+    "id": "GC-0448",
     "family": "explained",
     "language": "en",
     "input_text": "Check access to mediation for my insurance dispute",
@@ -11633,7 +11945,7 @@
     ]
   },
   {
-    "id": "GC-0437",
+    "id": "GC-0449",
     "family": "explained",
     "language": "en",
     "input_text": "Check access to mediation for my insurance dispute",
@@ -11665,7 +11977,7 @@
     ]
   },
   {
-    "id": "GC-0438",
+    "id": "GC-0450",
     "family": "explained",
     "language": "en",
     "input_text": "Check access to mediation for my insurance dispute",
@@ -11697,7 +12009,7 @@
     ]
   },
   {
-    "id": "GC-0439",
+    "id": "GC-0451",
     "family": "explained",
     "language": "en",
     "input_text": "Check access to mediation for my insurance dispute",
@@ -11729,7 +12041,7 @@
     ]
   },
   {
-    "id": "GC-0440",
+    "id": "GC-0452",
     "family": "explained",
     "language": "en",
     "input_text": "Check whether I can complain about my insurer",
@@ -11757,7 +12069,7 @@
     ]
   },
   {
-    "id": "GC-0441",
+    "id": "GC-0453",
     "family": "explained",
     "language": "en",
     "input_text": "Check whether I can complain about my insurer",
@@ -11785,7 +12097,7 @@
     ]
   },
   {
-    "id": "GC-0442",
+    "id": "GC-0454",
     "family": "explained",
     "language": "en",
     "input_text": "This is not a public body",
@@ -11809,7 +12121,7 @@
     ]
   },
   {
-    "id": "GC-0443",
+    "id": "GC-0455",
     "family": "explained",
     "language": "en",
     "input_text": "This is not a public body",
@@ -11833,7 +12145,7 @@
     ]
   },
   {
-    "id": "GC-0444",
+    "id": "GC-0456",
     "family": "explained",
     "language": "en",
     "input_text": "Neither of those jurisdictions",
@@ -11858,7 +12170,7 @@
     ]
   },
   {
-    "id": "GC-0445",
+    "id": "GC-0457",
     "family": "explained",
     "language": "en",
     "input_text": "Already raised in court",
@@ -11884,7 +12196,7 @@
     ]
   },
   {
-    "id": "GC-0446",
+    "id": "GC-0458",
     "family": "explained",
     "language": "en",
     "input_text": "Check this route",
@@ -11908,7 +12220,7 @@
     ]
   },
   {
-    "id": "GC-0447",
+    "id": "GC-0459",
     "family": "explained",
     "language": "en",
     "input_text": "Check this route",
@@ -11932,7 +12244,7 @@
     ]
   },
   {
-    "id": "GC-0448",
+    "id": "GC-0460",
     "family": "explained",
     "language": "en",
     "input_text": "Check this route",
@@ -11956,7 +12268,7 @@
     ]
   },
   {
-    "id": "GC-0449",
+    "id": "GC-0461",
     "family": "explained",
     "language": "en",
     "input_text": "I changed my plans or the time changed",
@@ -11982,7 +12294,7 @@
     ]
   },
   {
-    "id": "GC-0450",
+    "id": "GC-0462",
     "family": "explained",
     "language": "en",
     "input_text": "I changed my plans or the time changed",
@@ -12008,7 +12320,7 @@
     ]
   },
   {
-    "id": "GC-0451",
+    "id": "GC-0463",
     "family": "explained",
     "language": "en",
     "input_text": "I have contacted the airline",
@@ -12035,7 +12347,7 @@
     ]
   },
   {
-    "id": "GC-0452",
+    "id": "GC-0464",
     "family": "explained",
     "language": "en",
     "input_text": "I have contacted the airline",
@@ -12062,7 +12374,7 @@
     ]
   },
   {
-    "id": "GC-0453",
+    "id": "GC-0465",
     "family": "explained",
     "language": "en",
     "input_text": "I have contacted the airline",
@@ -12089,7 +12401,7 @@
     ]
   },
   {
-    "id": "GC-0454",
+    "id": "GC-0466",
     "family": "explained",
     "language": "en",
     "input_text": "Do I still need the Greek authority?",
@@ -12117,7 +12429,7 @@
     ]
   },
   {
-    "id": "GC-0455",
+    "id": "GC-0467",
     "family": "explained",
     "language": "en",
     "input_text": "Do I still need the Greek authority?",
@@ -12145,7 +12457,7 @@
     ]
   },
   {
-    "id": "GC-0456",
+    "id": "GC-0468",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12177,7 +12489,7 @@
     ]
   },
   {
-    "id": "GC-0457",
+    "id": "GC-0469",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12209,7 +12521,7 @@
     ]
   },
   {
-    "id": "GC-0458",
+    "id": "GC-0470",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12241,7 +12553,7 @@
     ]
   },
   {
-    "id": "GC-0459",
+    "id": "GC-0471",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12273,7 +12585,7 @@
     ]
   },
   {
-    "id": "GC-0460",
+    "id": "GC-0472",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12305,7 +12617,7 @@
     ]
   },
   {
-    "id": "GC-0461",
+    "id": "GC-0473",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12337,7 +12649,7 @@
     ]
   },
   {
-    "id": "GC-0462",
+    "id": "GC-0474",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12369,7 +12681,7 @@
     ]
   },
   {
-    "id": "GC-0463",
+    "id": "GC-0475",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12401,7 +12713,7 @@
     ]
   },
   {
-    "id": "GC-0464",
+    "id": "GC-0476",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12433,7 +12745,7 @@
     ]
   },
   {
-    "id": "GC-0465",
+    "id": "GC-0477",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12465,7 +12777,7 @@
     ]
   },
   {
-    "id": "GC-0466",
+    "id": "GC-0478",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12497,7 +12809,7 @@
     ]
   },
   {
-    "id": "GC-0467",
+    "id": "GC-0479",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12529,7 +12841,7 @@
     ]
   },
   {
-    "id": "GC-0468",
+    "id": "GC-0480",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12561,7 +12873,7 @@
     ]
   },
   {
-    "id": "GC-0469",
+    "id": "GC-0481",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -12593,7 +12905,7 @@
     ]
   },
   {
-    "id": "GC-0470",
+    "id": "GC-0482",
     "family": "flight_rights",
     "language": "el",
     "input_text": "Άλλαξαν και την ώρα αναχώρησης και την ώρα άφιξης",
@@ -12627,7 +12939,7 @@
     ]
   },
   {
-    "id": "GC-0471",
+    "id": "GC-0483",
     "family": "flight_rights",
     "language": "el",
     "input_text": "Άλλαξαν και την ώρα αναχώρησης και την ώρα άφιξης",
@@ -12661,7 +12973,7 @@
     ]
   },
   {
-    "id": "GC-0472",
+    "id": "GC-0484",
     "family": "flight_rights",
     "language": "el",
     "input_text": "Άλλαξαν και την ώρα αναχώρησης και την ώρα άφιξης",
@@ -12695,7 +13007,7 @@
     ]
   },
   {
-    "id": "GC-0473",
+    "id": "GC-0485",
     "family": "flight_rights",
     "language": "el",
     "input_text": "Άλλαξαν και την ώρα αναχώρησης και την ώρα άφιξης",
@@ -12729,7 +13041,7 @@
     ]
   },
   {
-    "id": "GC-0474",
+    "id": "GC-0486",
     "family": "flight_rights",
     "language": "en",
     "input_text": "I corrected my earlier answer",
@@ -12757,7 +13069,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0475",
+    "id": "GC-0487",
     "family": "flight_rights",
     "language": "en",
     "input_text": "I corrected my earlier answer",
@@ -12784,7 +13096,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0476",
+    "id": "GC-0488",
     "family": "flight_rights",
     "language": "en",
     "input_text": "I corrected my earlier answer",
@@ -12811,7 +13123,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0477",
+    "id": "GC-0489",
     "family": "explained",
     "language": "en",
     "input_text": "Do these sailing rules apply to my ticket?",
@@ -12835,7 +13147,7 @@
     ]
   },
   {
-    "id": "GC-0478",
+    "id": "GC-0490",
     "family": "explained",
     "language": "en",
     "input_text": "Do these sailing rules apply to my ticket?",
@@ -12859,7 +13171,7 @@
     ]
   },
   {
-    "id": "GC-0479",
+    "id": "GC-0491",
     "family": "explained",
     "language": "en",
     "input_text": "Do these sailing rules apply to my ticket?",
@@ -12883,7 +13195,7 @@
     ]
   },
   {
-    "id": "GC-0480",
+    "id": "GC-0492",
     "family": "explained",
     "language": "en",
     "input_text": "Can I use the Greek form?",
@@ -12908,7 +13220,7 @@
     ]
   },
   {
-    "id": "GC-0481",
+    "id": "GC-0493",
     "family": "explained",
     "language": "en",
     "input_text": "Can I use the Greek form?",
@@ -12933,7 +13245,7 @@
     ]
   },
   {
-    "id": "GC-0482",
+    "id": "GC-0494",
     "family": "explained",
     "language": "en",
     "input_text": "The service is international",
@@ -12959,7 +13271,7 @@
     ]
   },
   {
-    "id": "GC-0483",
+    "id": "GC-0495",
     "family": "explained",
     "language": "en",
     "input_text": "The service is international",
@@ -12985,7 +13297,7 @@
     ]
   },
   {
-    "id": "GC-0484",
+    "id": "GC-0496",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13016,7 +13328,7 @@
     ]
   },
   {
-    "id": "GC-0485",
+    "id": "GC-0497",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13047,7 +13359,7 @@
     ]
   },
   {
-    "id": "GC-0486",
+    "id": "GC-0498",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13078,7 +13390,7 @@
     ]
   },
   {
-    "id": "GC-0487",
+    "id": "GC-0499",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13109,7 +13421,7 @@
     ]
   },
   {
-    "id": "GC-0488",
+    "id": "GC-0500",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13140,7 +13452,7 @@
     ]
   },
   {
-    "id": "GC-0489",
+    "id": "GC-0501",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13171,7 +13483,7 @@
     ]
   },
   {
-    "id": "GC-0490",
+    "id": "GC-0502",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13202,7 +13514,7 @@
     ]
   },
   {
-    "id": "GC-0491",
+    "id": "GC-0503",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13233,7 +13545,7 @@
     ]
   },
   {
-    "id": "GC-0492",
+    "id": "GC-0504",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13264,7 +13576,7 @@
     ]
   },
   {
-    "id": "GC-0493",
+    "id": "GC-0505",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13295,7 +13607,7 @@
     ]
   },
   {
-    "id": "GC-0494",
+    "id": "GC-0506",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13326,7 +13638,7 @@
     ]
   },
   {
-    "id": "GC-0495",
+    "id": "GC-0507",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13357,7 +13669,7 @@
     ]
   },
   {
-    "id": "GC-0496",
+    "id": "GC-0508",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13388,7 +13700,7 @@
     ]
   },
   {
-    "id": "GC-0497",
+    "id": "GC-0509",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13419,7 +13731,7 @@
     ]
   },
   {
-    "id": "GC-0498",
+    "id": "GC-0510",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13450,7 +13762,7 @@
     ]
   },
   {
-    "id": "GC-0499",
+    "id": "GC-0511",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13481,7 +13793,7 @@
     ]
   },
   {
-    "id": "GC-0500",
+    "id": "GC-0512",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13512,7 +13824,7 @@
     ]
   },
   {
-    "id": "GC-0501",
+    "id": "GC-0513",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13543,7 +13855,7 @@
     ]
   },
   {
-    "id": "GC-0502",
+    "id": "GC-0514",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13574,7 +13886,7 @@
     ]
   },
   {
-    "id": "GC-0503",
+    "id": "GC-0515",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13605,7 +13917,7 @@
     ]
   },
   {
-    "id": "GC-0504",
+    "id": "GC-0516",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13636,7 +13948,7 @@
     ]
   },
   {
-    "id": "GC-0505",
+    "id": "GC-0517",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13667,7 +13979,7 @@
     ]
   },
   {
-    "id": "GC-0506",
+    "id": "GC-0518",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13698,7 +14010,7 @@
     ]
   },
   {
-    "id": "GC-0507",
+    "id": "GC-0519",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13731,7 +14043,7 @@
     ]
   },
   {
-    "id": "GC-0508",
+    "id": "GC-0520",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13764,7 +14076,7 @@
     ]
   },
   {
-    "id": "GC-0509",
+    "id": "GC-0521",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13797,7 +14109,7 @@
     ]
   },
   {
-    "id": "GC-0510",
+    "id": "GC-0522",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13830,7 +14142,7 @@
     ]
   },
   {
-    "id": "GC-0511",
+    "id": "GC-0523",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13863,7 +14175,7 @@
     ]
   },
   {
-    "id": "GC-0512",
+    "id": "GC-0524",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13896,7 +14208,7 @@
     ]
   },
   {
-    "id": "GC-0513",
+    "id": "GC-0525",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13929,7 +14241,7 @@
     ]
   },
   {
-    "id": "GC-0514",
+    "id": "GC-0526",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13962,7 +14274,7 @@
     ]
   },
   {
-    "id": "GC-0515",
+    "id": "GC-0527",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -13995,7 +14307,7 @@
     ]
   },
   {
-    "id": "GC-0516",
+    "id": "GC-0528",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -14028,7 +14340,7 @@
     ]
   },
   {
-    "id": "GC-0517",
+    "id": "GC-0529",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -14061,7 +14373,7 @@
     ]
   },
   {
-    "id": "GC-0518",
+    "id": "GC-0530",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -14094,7 +14406,7 @@
     ]
   },
   {
-    "id": "GC-0519",
+    "id": "GC-0531",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -14127,7 +14439,7 @@
     ]
   },
   {
-    "id": "GC-0520",
+    "id": "GC-0532",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -14160,7 +14472,7 @@
     ]
   },
   {
-    "id": "GC-0521",
+    "id": "GC-0533",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -14193,7 +14505,7 @@
     ]
   },
   {
-    "id": "GC-0522",
+    "id": "GC-0534",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -14226,7 +14538,7 @@
     ]
   },
   {
-    "id": "GC-0523",
+    "id": "GC-0535",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -14262,7 +14574,7 @@
     ]
   },
   {
-    "id": "GC-0524",
+    "id": "GC-0536",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -14292,7 +14604,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0525",
+    "id": "GC-0537",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -14324,7 +14636,7 @@
     ]
   },
   {
-    "id": "GC-0526",
+    "id": "GC-0538",
     "family": "ferry",
     "language": "el",
     "input_text": "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;",
@@ -14354,7 +14666,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0527",
+    "id": "GC-0539",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14385,7 +14697,7 @@
     ]
   },
   {
-    "id": "GC-0528",
+    "id": "GC-0540",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14416,7 +14728,7 @@
     ]
   },
   {
-    "id": "GC-0529",
+    "id": "GC-0541",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14447,7 +14759,7 @@
     ]
   },
   {
-    "id": "GC-0530",
+    "id": "GC-0542",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14478,7 +14790,7 @@
     ]
   },
   {
-    "id": "GC-0531",
+    "id": "GC-0543",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14509,7 +14821,7 @@
     ]
   },
   {
-    "id": "GC-0532",
+    "id": "GC-0544",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14543,7 +14855,7 @@
     ]
   },
   {
-    "id": "GC-0533",
+    "id": "GC-0545",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14577,7 +14889,7 @@
     ]
   },
   {
-    "id": "GC-0534",
+    "id": "GC-0546",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14611,7 +14923,7 @@
     ]
   },
   {
-    "id": "GC-0535",
+    "id": "GC-0547",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14645,7 +14957,7 @@
     ]
   },
   {
-    "id": "GC-0536",
+    "id": "GC-0548",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14679,7 +14991,7 @@
     ]
   },
   {
-    "id": "GC-0537",
+    "id": "GC-0549",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14714,7 +15026,7 @@
     ]
   },
   {
-    "id": "GC-0538",
+    "id": "GC-0550",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14749,7 +15061,7 @@
     ]
   },
   {
-    "id": "GC-0539",
+    "id": "GC-0551",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14784,7 +15096,7 @@
     ]
   },
   {
-    "id": "GC-0540",
+    "id": "GC-0552",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14813,7 +15125,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0541",
+    "id": "GC-0553",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14844,7 +15156,7 @@
     ]
   },
   {
-    "id": "GC-0542",
+    "id": "GC-0554",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14875,7 +15187,7 @@
     ]
   },
   {
-    "id": "GC-0543",
+    "id": "GC-0555",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14906,7 +15218,7 @@
     ]
   },
   {
-    "id": "GC-0544",
+    "id": "GC-0556",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14937,7 +15249,7 @@
     ]
   },
   {
-    "id": "GC-0545",
+    "id": "GC-0557",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -14968,7 +15280,7 @@
     ]
   },
   {
-    "id": "GC-0546",
+    "id": "GC-0558",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15002,7 +15314,7 @@
     ]
   },
   {
-    "id": "GC-0547",
+    "id": "GC-0559",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15036,7 +15348,7 @@
     ]
   },
   {
-    "id": "GC-0548",
+    "id": "GC-0560",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15070,7 +15382,7 @@
     ]
   },
   {
-    "id": "GC-0549",
+    "id": "GC-0561",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15104,7 +15416,7 @@
     ]
   },
   {
-    "id": "GC-0550",
+    "id": "GC-0562",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15138,7 +15450,7 @@
     ]
   },
   {
-    "id": "GC-0551",
+    "id": "GC-0563",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15173,7 +15485,7 @@
     ]
   },
   {
-    "id": "GC-0552",
+    "id": "GC-0564",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15208,7 +15520,7 @@
     ]
   },
   {
-    "id": "GC-0553",
+    "id": "GC-0565",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15243,7 +15555,7 @@
     ]
   },
   {
-    "id": "GC-0554",
+    "id": "GC-0566",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15272,7 +15584,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0555",
+    "id": "GC-0567",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15301,7 +15613,7 @@
     ]
   },
   {
-    "id": "GC-0556",
+    "id": "GC-0568",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15330,7 +15642,7 @@
     ]
   },
   {
-    "id": "GC-0557",
+    "id": "GC-0569",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15359,7 +15671,7 @@
     ]
   },
   {
-    "id": "GC-0558",
+    "id": "GC-0570",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15388,7 +15700,7 @@
     ]
   },
   {
-    "id": "GC-0559",
+    "id": "GC-0571",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15417,7 +15729,7 @@
     ]
   },
   {
-    "id": "GC-0560",
+    "id": "GC-0572",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15446,7 +15758,7 @@
     ]
   },
   {
-    "id": "GC-0561",
+    "id": "GC-0573",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15475,7 +15787,7 @@
     ]
   },
   {
-    "id": "GC-0562",
+    "id": "GC-0574",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15504,7 +15816,7 @@
     ]
   },
   {
-    "id": "GC-0563",
+    "id": "GC-0575",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15533,7 +15845,7 @@
     ]
   },
   {
-    "id": "GC-0564",
+    "id": "GC-0576",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15562,7 +15874,7 @@
     ]
   },
   {
-    "id": "GC-0565",
+    "id": "GC-0577",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15591,7 +15903,7 @@
     ]
   },
   {
-    "id": "GC-0566",
+    "id": "GC-0578",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15620,7 +15932,7 @@
     ]
   },
   {
-    "id": "GC-0567",
+    "id": "GC-0579",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15649,7 +15961,7 @@
     ]
   },
   {
-    "id": "GC-0568",
+    "id": "GC-0580",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15678,7 +15990,7 @@
     ]
   },
   {
-    "id": "GC-0569",
+    "id": "GC-0581",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15707,7 +16019,7 @@
     ]
   },
   {
-    "id": "GC-0570",
+    "id": "GC-0582",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15736,7 +16048,7 @@
     ]
   },
   {
-    "id": "GC-0571",
+    "id": "GC-0583",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15765,7 +16077,7 @@
     ]
   },
   {
-    "id": "GC-0572",
+    "id": "GC-0584",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15794,7 +16106,7 @@
     ]
   },
   {
-    "id": "GC-0573",
+    "id": "GC-0585",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15823,7 +16135,7 @@
     ]
   },
   {
-    "id": "GC-0574",
+    "id": "GC-0586",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15852,7 +16164,7 @@
     ]
   },
   {
-    "id": "GC-0575",
+    "id": "GC-0587",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15881,7 +16193,7 @@
     ]
   },
   {
-    "id": "GC-0576",
+    "id": "GC-0588",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15910,7 +16222,7 @@
     ]
   },
   {
-    "id": "GC-0577",
+    "id": "GC-0589",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15939,7 +16251,7 @@
     ]
   },
   {
-    "id": "GC-0578",
+    "id": "GC-0590",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15969,7 +16281,7 @@
     ]
   },
   {
-    "id": "GC-0579",
+    "id": "GC-0591",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -15999,7 +16311,7 @@
     ]
   },
   {
-    "id": "GC-0580",
+    "id": "GC-0592",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -16029,7 +16341,7 @@
     ]
   },
   {
-    "id": "GC-0581",
+    "id": "GC-0593",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -16060,7 +16372,7 @@
     ]
   },
   {
-    "id": "GC-0582",
+    "id": "GC-0594",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -16091,7 +16403,7 @@
     ]
   },
   {
-    "id": "GC-0583",
+    "id": "GC-0595",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -16122,7 +16434,7 @@
     ]
   },
   {
-    "id": "GC-0584",
+    "id": "GC-0596",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -16153,7 +16465,7 @@
     ]
   },
   {
-    "id": "GC-0585",
+    "id": "GC-0597",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -16184,7 +16496,7 @@
     ]
   },
   {
-    "id": "GC-0586",
+    "id": "GC-0598",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -16214,7 +16526,7 @@
     ]
   },
   {
-    "id": "GC-0587",
+    "id": "GC-0599",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -16244,7 +16556,7 @@
     ]
   },
   {
-    "id": "GC-0588",
+    "id": "GC-0600",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -16275,7 +16587,7 @@
     ]
   },
   {
-    "id": "GC-0589",
+    "id": "GC-0601",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -16306,7 +16618,7 @@
     ]
   },
   {
-    "id": "GC-0590",
+    "id": "GC-0602",
     "family": "rail",
     "language": "el",
     "input_text": "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;",
@@ -16337,7 +16649,2214 @@
     ]
   },
   {
-    "id": "GC-0591",
+    "id": "GC-0603",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "cancel",
+      "bus_line": "short",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_cancel/bus_line/short"
+    ]
+  },
+  {
+    "id": "GC-0604",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "cancel",
+      "bus_line": "occasional",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_cancel/bus_line/occasional"
+    ]
+  },
+  {
+    "id": "GC-0605",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "cancel",
+      "bus_line": "other",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_cancel/bus_line/other"
+    ]
+  },
+  {
+    "id": "GC-0606",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "cancel",
+      "bus_line": "long",
+      "bus_ticket": "open",
+      "bus_wait": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_cancel/bus_line/long",
+      "proc_bus_cancel/bus_ticket/open"
+    ]
+  },
+  {
+    "id": "GC-0607",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay",
+      "bus_line": "short",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_delay/bus_line/short"
+    ]
+  },
+  {
+    "id": "GC-0608",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay",
+      "bus_line": "occasional",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_delay/bus_line/occasional"
+    ]
+  },
+  {
+    "id": "GC-0609",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay",
+      "bus_line": "other",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_delay/bus_line/other"
+    ]
+  },
+  {
+    "id": "GC-0610",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay",
+      "bus_line": "long",
+      "bus_ticket": "open",
+      "bus_wait": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_delay/bus_line/long",
+      "proc_bus_delay/bus_ticket/open"
+    ]
+  },
+  {
+    "id": "GC-0611",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "early",
+      "bus_line": "short",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_early"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_early/bus_line/short"
+    ]
+  },
+  {
+    "id": "GC-0612",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "early",
+      "bus_line": "occasional",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_early"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_early/bus_line/occasional"
+    ]
+  },
+  {
+    "id": "GC-0613",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "early",
+      "bus_line": "other",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_early"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_early/bus_line/other"
+    ]
+  },
+  {
+    "id": "GC-0614",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "early",
+      "bus_line": "long",
+      "bus_ticket": "open",
+      "bus_wait": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_early"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_early/bus_line/long",
+      "proc_bus_early/bus_ticket/open"
+    ]
+  },
+  {
+    "id": "GC-0615",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "full",
+      "bus_line": "short",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_full"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_full/bus_line/short"
+    ]
+  },
+  {
+    "id": "GC-0616",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "full",
+      "bus_line": "occasional",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_full"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_full/bus_line/occasional"
+    ]
+  },
+  {
+    "id": "GC-0617",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "full",
+      "bus_line": "other",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_full"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_full/bus_line/other"
+    ]
+  },
+  {
+    "id": "GC-0618",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "full",
+      "bus_line": "long",
+      "bus_ticket": "open",
+      "bus_wait": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_full"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_full/bus_line/long",
+      "proc_bus_full/bus_ticket/open"
+    ]
+  },
+  {
+    "id": "GC-0619",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "breakdown",
+      "bus_line": "short",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_breakdown"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_breakdown/bus_line/short"
+    ]
+  },
+  {
+    "id": "GC-0620",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "breakdown",
+      "bus_line": "occasional",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_breakdown"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_breakdown/bus_line/occasional"
+    ]
+  },
+  {
+    "id": "GC-0621",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "breakdown",
+      "bus_line": "other",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_point": "terminal",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_breakdown"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_breakdown/bus_line/other"
+    ]
+  },
+  {
+    "id": "GC-0622",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "breakdown",
+      "bus_line": "long",
+      "bus_ticket": "open",
+      "bus_wait": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_breakdown"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_breakdown/bus_line/long",
+      "proc_bus_breakdown/bus_ticket/open"
+    ]
+  },
+  {
+    "id": "GC-0623",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "cancel",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_length": "under"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_cancel/bus_line/long",
+      "proc_bus_cancel/bus_ticket/fixed",
+      "proc_bus_cancel/bus_point/terminal",
+      "proc_bus_cancel/bus_length/under"
+    ]
+  },
+  {
+    "id": "GC-0624",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "cancel",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_length": "over"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_cancel/bus_line/long",
+      "proc_bus_cancel/bus_ticket/fixed",
+      "proc_bus_cancel/bus_point/terminal",
+      "proc_bus_cancel/bus_length/over"
+    ]
+  },
+  {
+    "id": "GC-0625",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "cancel",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "stop",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_cancel/bus_line/long",
+      "proc_bus_cancel/bus_ticket/fixed",
+      "proc_bus_cancel/bus_point/stop"
+    ]
+  },
+  {
+    "id": "GC-0626",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_length": "under"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_delay/bus_line/long",
+      "proc_bus_delay/bus_ticket/fixed",
+      "proc_bus_delay/bus_point/terminal",
+      "proc_bus_delay/bus_length/under"
+    ]
+  },
+  {
+    "id": "GC-0627",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_length": "over"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_delay/bus_line/long",
+      "proc_bus_delay/bus_ticket/fixed",
+      "proc_bus_delay/bus_point/terminal",
+      "proc_bus_delay/bus_length/over"
+    ]
+  },
+  {
+    "id": "GC-0628",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "stop",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_delay/bus_line/long",
+      "proc_bus_delay/bus_ticket/fixed",
+      "proc_bus_delay/bus_point/stop"
+    ]
+  },
+  {
+    "id": "GC-0629",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "early",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_length": "under"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_early"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_early/bus_line/long",
+      "proc_bus_early/bus_ticket/fixed",
+      "proc_bus_early/bus_point/terminal",
+      "proc_bus_early/bus_length/under"
+    ]
+  },
+  {
+    "id": "GC-0630",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "early",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_length": "over"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_early"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_early/bus_line/long",
+      "proc_bus_early/bus_ticket/fixed",
+      "proc_bus_early/bus_point/terminal",
+      "proc_bus_early/bus_length/over"
+    ]
+  },
+  {
+    "id": "GC-0631",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "early",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "stop",
+      "bus_length": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_early"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_early/bus_line/long",
+      "proc_bus_early/bus_ticket/fixed",
+      "proc_bus_early/bus_point/stop"
+    ]
+  },
+  {
+    "id": "GC-0632",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_wait": "up",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_delay/bus_line/long",
+      "proc_bus_delay/bus_ticket/fixed",
+      "proc_bus_delay/bus_point/terminal",
+      "proc_bus_delay/bus_wait/up"
+    ]
+  },
+  {
+    "id": "GC-0633",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_wait": "mid",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_delay/bus_line/long",
+      "proc_bus_delay/bus_ticket/fixed",
+      "proc_bus_delay/bus_point/terminal",
+      "proc_bus_delay/bus_wait/mid"
+    ]
+  },
+  {
+    "id": "GC-0634",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_wait": "waiting",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_delay/bus_line/long",
+      "proc_bus_delay/bus_ticket/fixed",
+      "proc_bus_delay/bus_point/terminal",
+      "proc_bus_delay/bus_wait/waiting"
+    ]
+  },
+  {
+    "id": "GC-0635",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_wait": "over",
+      "bus_offer": "choice"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_delay/bus_line/long",
+      "proc_bus_delay/bus_ticket/fixed",
+      "proc_bus_delay/bus_point/terminal",
+      "proc_bus_delay/bus_wait/over",
+      "proc_bus_delay/bus_offer/choice"
+    ]
+  },
+  {
+    "id": "GC-0636",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "cancel",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_offer": "choice"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_cancel/bus_line/long",
+      "proc_bus_cancel/bus_ticket/fixed",
+      "proc_bus_cancel/bus_point/terminal",
+      "proc_bus_cancel/bus_offer/choice"
+    ]
+  },
+  {
+    "id": "GC-0637",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "early",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_offer": "choice"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_early"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_early/bus_line/long",
+      "proc_bus_early/bus_ticket/fixed",
+      "proc_bus_early/bus_point/terminal",
+      "proc_bus_early/bus_offer/choice"
+    ]
+  },
+  {
+    "id": "GC-0638",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "full",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_offer": "choice"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_full"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_full/bus_line/long",
+      "proc_bus_full/bus_ticket/fixed",
+      "proc_bus_full/bus_offer/choice"
+    ]
+  },
+  {
+    "id": "GC-0639",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "delay",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_wait": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_delay"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_delay/bus_line/long",
+      "proc_bus_delay/bus_ticket/fixed",
+      "proc_bus_delay/bus_point/terminal",
+      "proc_bus_delay/bus_wait/over",
+      "proc_bus_delay/bus_offer/none"
+    ]
+  },
+  {
+    "id": "GC-0640",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "cancel",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_cancel"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_cancel/bus_line/long",
+      "proc_bus_cancel/bus_ticket/fixed",
+      "proc_bus_cancel/bus_point/terminal",
+      "proc_bus_cancel/bus_offer/none"
+    ]
+  },
+  {
+    "id": "GC-0641",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "early",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_point": "terminal",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_early"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_early/bus_line/long",
+      "proc_bus_early/bus_ticket/fixed",
+      "proc_bus_early/bus_point/terminal",
+      "proc_bus_early/bus_offer/none"
+    ]
+  },
+  {
+    "id": "GC-0642",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "full",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_full"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_full/bus_line/long",
+      "proc_bus_full/bus_ticket/fixed",
+      "proc_bus_full/bus_offer/none"
+    ]
+  },
+  {
+    "id": "GC-0643",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "breakdown",
+      "bus_line": "long",
+      "bus_ticket": "fixed",
+      "bus_wait": "over",
+      "bus_offer": "none"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_breakdown"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_breakdown/bus_line/long",
+      "proc_bus_breakdown/bus_ticket/fixed"
+    ]
+  },
+  {
+    "id": "GC-0644",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "change",
+      "bus_reserved": "other",
+      "bus_change": "early"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_change"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_change/bus_reserved/other"
+    ]
+  },
+  {
+    "id": "GC-0645",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "change",
+      "bus_reserved": "seat",
+      "bus_change": "early"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_change"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_change/bus_reserved/seat",
+      "proc_bus_change/bus_change/early"
+    ]
+  },
+  {
+    "id": "GC-0646",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "change",
+      "bus_reserved": "seat",
+      "bus_change": "late"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_change"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_change/bus_reserved/seat",
+      "proc_bus_change/bus_change/late"
+    ]
+  },
+  {
+    "id": "GC-0647",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "change",
+      "bus_reserved": "seat",
+      "bus_change": "gone"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_change"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_change/bus_reserved/seat",
+      "proc_bus_change/bus_change/gone"
+    ]
+  },
+  {
+    "id": "GC-0648",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "change",
+      "bus_reserved": "seat",
+      "bus_change": "switch"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_change"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_change/bus_reserved/seat",
+      "proc_bus_change/bus_change/switch"
+    ]
+  },
+  {
+    "id": "GC-0649",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "access",
+      "bus_line": "long",
+      "bus_ticket": "fixed"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_access"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_access/bus_line/long"
+    ]
+  },
+  {
+    "id": "GC-0650",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "access",
+      "bus_line": "short",
+      "bus_ticket": "fixed"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_access"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_access/bus_line/short"
+    ]
+  },
+  {
+    "id": "GC-0651",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "access",
+      "bus_line": "occasional",
+      "bus_ticket": "fixed"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_access"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_access/bus_line/occasional"
+    ]
+  },
+  {
+    "id": "GC-0652",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "access",
+      "bus_line": "other",
+      "bus_ticket": "fixed"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_access"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_access/bus_line/other"
+    ]
+  },
+  {
+    "id": "GC-0653",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "report",
+      "bus_service": "domestic"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_report/bus_service/domestic"
+    ]
+  },
+  {
+    "id": "GC-0654",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "report",
+      "bus_service": "athens"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_report/bus_service/athens"
+    ]
+  },
+  {
+    "id": "GC-0655",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "report",
+      "bus_service": "salonika"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_report/bus_service/salonika"
+    ]
+  },
+  {
+    "id": "GC-0656",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "report",
+      "bus_service": "tourism"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_report/bus_service/tourism"
+    ]
+  },
+  {
+    "id": "GC-0657",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "report",
+      "bus_stage": "initial"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_report/bus_stage/initial"
+    ]
+  },
+  {
+    "id": "GC-0658",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "report",
+      "bus_stage": "expired"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_report/bus_stage/expired"
+    ]
+  },
+  {
+    "id": "GC-0659",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "report",
+      "bus_stage": "pending"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_report/bus_stage/pending"
+    ]
+  },
+  {
+    "id": "GC-0660",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "report",
+      "bus_stage": "silent"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_report/bus_stage/silent"
+    ]
+  },
+  {
+    "id": "GC-0661",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "report",
+      "bus_stage": "review"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_report/bus_stage/review"
+    ]
+  },
+  {
+    "id": "GC-0662",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "report",
+      "bus_stage": "past"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_report/bus_stage/past"
+    ]
+  },
+  {
+    "id": "GC-0663",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "report",
+      "bus_stage": "authority"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_report/bus_stage/authority"
+    ]
+  },
+  {
+    "id": "GC-0664",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "access",
+      "bus_help": "request"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_access"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_access/bus_help/request"
+    ]
+  },
+  {
+    "id": "GC-0665",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "access",
+      "bus_help": "late"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_access"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_access/bus_help/late"
+    ]
+  },
+  {
+    "id": "GC-0666",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "access",
+      "bus_help": "refusal"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_access"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_access/bus_help/refusal"
+    ]
+  },
+  {
+    "id": "GC-0667",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "bags",
+      "bus_bag": "checked"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_bags"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_bags/bus_bag/checked"
+    ]
+  },
+  {
+    "id": "GC-0668",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "bags",
+      "bus_bag": "accident"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_bags"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_bags/bus_bag/accident"
+    ]
+  },
+  {
+    "id": "GC-0669",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "bags",
+      "bus_bag": "equipment"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_bags"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_bags/bus_bag/equipment"
+    ]
+  },
+  {
+    "id": "GC-0670",
+    "family": "bus",
+    "language": "el",
+    "input_text": "Τι ισχύει για τη δική μου μετακίνηση με λεωφορείο;",
+    "confirmed_facts": {
+      "sector": "bus",
+      "bus_issue": "bags",
+      "bus_bag": "other"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "bus"
+    ],
+    "expected_procedure_ids": [
+      "proc_bus_bags"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "bus",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_bus_bags/bus_bag/other"
+    ]
+  },
+  {
+    "id": "GC-0671",
     "family": "labour_unknown",
     "language": "el",
     "input_text": "Δεν έχω αποφασίσει πώς να προχωρήσω.",
@@ -16358,7 +18877,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0592",
+    "id": "GC-0672",
     "family": "labour_unknown",
     "language": "el",
     "input_text": "Δεν έχω αποφασίσει πώς να προχωρήσω.",
@@ -16380,7 +18899,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0593",
+    "id": "GC-0673",
     "family": "labour_unknown",
     "language": "el",
     "input_text": "Δεν έχω αποφασίσει πώς να προχωρήσω.",
@@ -16402,7 +18921,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0594",
+    "id": "GC-0674",
     "family": "labour_unknown",
     "language": "el",
     "input_text": "Δεν έχω αποφασίσει πώς να προχωρήσω.",
@@ -16425,7 +18944,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0595",
+    "id": "GC-0675",
     "family": "labour_check",
     "language": "el",
     "input_text": "Θέλω να συζητήσω τη διαφορά μου με τον εργοδότη και τον επιθεωρητή.",
@@ -16452,7 +18971,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0596",
+    "id": "GC-0676",
     "family": "labour_check",
     "language": "el",
     "input_text": "Θέλω να συζητήσω τη διαφορά μου με τον εργοδότη και τον επιθεωρητή.",
@@ -16480,7 +18999,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0597",
+    "id": "GC-0677",
     "family": "labour_check",
     "language": "el",
     "input_text": "Θέλω να συζητήσω τη διαφορά μου με τον εργοδότη και τον επιθεωρητή.",
@@ -16510,7 +19029,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0598",
+    "id": "GC-0678",
     "family": "labour_check",
     "language": "el",
     "input_text": "Θέλω να γίνει έλεγχος στην επιχείρηση. Θα δώσω το όνομά μου.",
@@ -16537,7 +19056,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0599",
+    "id": "GC-0679",
     "family": "labour_check",
     "language": "el",
     "input_text": "Θέλω να γίνει έλεγχος στην επιχείρηση. Θα δώσω το όνομά μου.",
@@ -16565,7 +19084,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0600",
+    "id": "GC-0680",
     "family": "labour_check",
     "language": "el",
     "input_text": "Θέλω να γίνει έλεγχος στην επιχείρηση. Θα δώσω το όνομά μου.",
@@ -16595,7 +19114,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0601",
+    "id": "GC-0681",
     "family": "labour_check",
     "language": "el",
     "input_text": "Δεν θέλω να δώσω το όνομά μου για τον έλεγχο.",
@@ -16623,7 +19142,7 @@
     ]
   },
   {
-    "id": "GC-0602",
+    "id": "GC-0682",
     "family": "labour_check",
     "language": "el",
     "input_text": "Δεν θέλω να δώσω το όνομά μου για τον έλεγχο.",
@@ -16652,7 +19171,7 @@
     ]
   },
   {
-    "id": "GC-0603",
+    "id": "GC-0683",
     "family": "labour_check",
     "language": "el",
     "input_text": "Δεν θέλω να δώσω το όνομά μου για τον έλεγχο.",
@@ -16683,7 +19202,7 @@
     ]
   },
   {
-    "id": "GC-0604",
+    "id": "GC-0684",
     "family": "labour_check",
     "language": "el",
     "input_text": "Άλλαξα γνώμη, θέλω να μείνω ανώνυμος.",
@@ -16712,7 +19231,7 @@
     ]
   },
   {
-    "id": "GC-0605",
+    "id": "GC-0685",
     "family": "labour_check",
     "language": "el",
     "input_text": "Άλλαξα γνώμη, θέλω να μείνω ανώνυμος.",
@@ -16742,7 +19261,7 @@
     ]
   },
   {
-    "id": "GC-0606",
+    "id": "GC-0686",
     "family": "labour_check",
     "language": "el",
     "input_text": "Άλλαξα γνώμη, θέλω να μείνω ανώνυμος.",
@@ -16774,7 +19293,7 @@
     ]
   },
   {
-    "id": "GC-0607",
+    "id": "GC-0687",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -16808,7 +19327,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0608",
+    "id": "GC-0688",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -16843,7 +19362,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0609",
+    "id": "GC-0689",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -16878,7 +19397,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0610",
+    "id": "GC-0690",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -16912,7 +19431,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0611",
+    "id": "GC-0691",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -16948,7 +19467,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0612",
+    "id": "GC-0692",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -16983,7 +19502,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0613",
+    "id": "GC-0693",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -17015,7 +19534,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0614",
+    "id": "GC-0694",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -17047,7 +19566,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0615",
+    "id": "GC-0695",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -17079,7 +19598,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0616",
+    "id": "GC-0696",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -17114,7 +19633,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0617",
+    "id": "GC-0697",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -17150,7 +19669,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0618",
+    "id": "GC-0698",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -17186,7 +19705,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0619",
+    "id": "GC-0699",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -17221,7 +19740,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0620",
+    "id": "GC-0700",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -17257,7 +19776,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0621",
+    "id": "GC-0701",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -17293,7 +19812,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0622",
+    "id": "GC-0702",
     "family": "public_admin",
     "language": "el",
     "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
@@ -17324,7 +19843,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0623",
+    "id": "GC-0703",
     "family": "public_admin",
     "language": "el",
     "input_text": "Δεν έχω καταθέσει ακόμη αίτημα.",
@@ -17355,7 +19874,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0624",
+    "id": "GC-0704",
     "family": "public_admin",
     "language": "el",
     "input_text": "Κατέθεσα μόλις χτες την αίτηση.",
@@ -17386,7 +19905,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0625",
+    "id": "GC-0705",
     "family": "public_admin",
     "language": "el",
     "input_text": "Θέλω να αλλάξει η απόφαση του δικαστηρίου.",
@@ -17416,7 +19935,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0626",
+    "id": "GC-0706",
     "family": "public_admin",
     "language": "el",
     "input_text": "Δεν θυμάμαι πότε έμαθα για την απόφαση.",
@@ -17448,7 +19967,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0627",
+    "id": "GC-0707",
     "family": "public_admin",
     "language": "el",
     "input_text": "Έκανα και ενδικοφανή προσφυγή την προηγούμενη εβδομάδα.",
@@ -17484,7 +20003,7 @@
     ]
   },
   {
-    "id": "GC-0628",
+    "id": "GC-0708",
     "family": "public_admin",
     "language": "el",
     "input_text": "Έμαθα τα γεγονότα πριν από αρκετούς μήνες.",
@@ -17517,7 +20036,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0629",
+    "id": "GC-0709",
     "family": "public_admin",
     "language": "el",
     "input_text": "Έμαθα τα γεγονότα πριν από αρκετούς μήνες.",
@@ -17550,7 +20069,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0630",
+    "id": "GC-0710",
     "family": "public_admin",
     "language": "el",
     "input_text": "Δεν έχω καταθέσει ακόμη αίτημα.",
@@ -17581,7 +20100,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0631",
+    "id": "GC-0711",
     "family": "public_admin",
     "language": "el",
     "input_text": "Κατέθεσα μόλις χτες την αίτηση.",
@@ -17612,7 +20131,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0632",
+    "id": "GC-0712",
     "family": "public_admin",
     "language": "el",
     "input_text": "Θέλω να αλλάξει η απόφαση του δικαστηρίου.",
@@ -17642,7 +20161,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0633",
+    "id": "GC-0713",
     "family": "public_admin",
     "language": "el",
     "input_text": "Δεν θυμάμαι πότε έμαθα για την απόφαση.",
@@ -17673,7 +20192,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0634",
+    "id": "GC-0714",
     "family": "public_admin",
     "language": "el",
     "input_text": "Έκανα και ενδικοφανή προσφυγή την προηγούμενη εβδομάδα.",
@@ -17708,7 +20227,7 @@
     ]
   },
   {
-    "id": "GC-0635",
+    "id": "GC-0715",
     "family": "public_admin",
     "language": "el",
     "input_text": "Έμαθα τα γεγονότα πριν από αρκετούς μήνες.",
@@ -17740,7 +20259,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0636",
+    "id": "GC-0716",
     "family": "public_admin",
     "language": "el",
     "input_text": "Έμαθα τα γεγονότα πριν από αρκετούς μήνες.",
@@ -17772,7 +20291,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0637",
+    "id": "GC-0717",
     "family": "public_admin",
     "language": "el",
     "input_text": "Υπάρχει διάκριση και εκκρεμεί δίκη. Θέλω να ελέγξω αν μπορώ ακόμη να απευθυνθώ στον Συνήγορο.",
@@ -17804,7 +20323,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0638",
+    "id": "GC-0718",
     "family": "public_admin",
     "language": "el",
     "input_text": "Έμαθα την απόφαση πριν 8 μήνες και θέλω έλεγχο της υπηρεσίας.",
@@ -17839,7 +20358,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0639",
+    "id": "GC-0719",
     "family": "public_admin",
     "language": "el",
     "input_text": "Θέλω έλεγχο της απόφασης.",
@@ -17868,7 +20387,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0640",
+    "id": "GC-0720",
     "family": "public_admin",
     "language": "el",
     "input_text": "Θέλω έλεγχο της απόφασης.",
@@ -17897,7 +20416,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0641",
+    "id": "GC-0721",
     "family": "public_admin",
     "language": "el",
     "input_text": "Με παρενοχλούν στην υπηρεσία.",
@@ -17926,7 +20445,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0642",
+    "id": "GC-0722",
     "family": "public_admin",
     "language": "el",
     "input_text": "Δεν το έχω αναφέρει.",
@@ -17956,7 +20475,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0643",
+    "id": "GC-0723",
     "family": "public_admin",
     "language": "el",
     "input_text": "Εδώ και τρεις μήνες δεν έχει γίνει καμία ενέργεια.",
@@ -17986,7 +20505,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0644",
+    "id": "GC-0724",
     "family": "public_admin",
     "language": "el",
     "input_text": "Έχω ήδη κάνει την αναφορά στην υπηρεσία.",
@@ -18016,7 +20535,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0645",
+    "id": "GC-0725",
     "family": "public_admin",
     "language": "el",
     "input_text": "Έχω ήδη κάνει την αναφορά στην υπηρεσία.",

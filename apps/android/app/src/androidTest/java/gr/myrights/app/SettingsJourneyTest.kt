@@ -1706,6 +1706,50 @@ class SettingsJourneyTest {
         }
     }
 
+    @Test fun coachDelayCorrectionKeepsTheWaitButDropsTheTerminalOnlyClaims() = fixture { scenario ->
+        openUnpinnedTopic("Λεωφορεία")
+        val page = compose.onNodeWithTag("guide-page")
+        fun choose(field: String, option: String) {
+            answerGuide(field, "Επιλέξτε απάντηση")
+            tapSetting(option)
+        }
+        choose("bus_issue", "Το λεωφορείο άργησε να φύγει ή ακόμη περιμένω")
+        choose("bus_line", "Τακτική γραμμή τουλάχιστον 250 χλμ., με επιβίβαση ή αποβίβαση στην ΕΕ")
+        answerGuide("bus_ticket", "Ναι, ή έχω κάρτα ή εισιτήριο απεριορίστων διαδρομών")
+        answerGuide("bus_point", "Από σταθμό με προσωπικό και εγκαταστάσεις, όπως εκδοτήριο")
+        choose("bus_wait", "Πάνω από 120 λεπτά")
+        answerGuide("bus_length", "Πάνω από 3 ώρες")
+        answerGuide("bus_offer", "Όχι, δεν είχα αυτή την επιλογή")
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        tapSetting("Συνέχεια")
+        val reason = "reason-proc_bus_delay-"
+        page.performScrollToNode(hasTestTag(reason + "bus_offer"))
+        compose.onNodeWithTag(reason + "bus_offer").performScrollTo().assertIsDisplayed()
+            .assertTextContains("επιπλέον το 50%", substring = true)
+        page.performScrollToNode(hasTestTag("correct-bus_point"))
+        compose.onNodeWithTag("correct-bus_point").performScrollTo().performClick()
+        compose.onNode(hasTextExactly("Από απλή στάση") and hasAnyAncestor(hasTestTag("edit-bus_point")))
+            .performScrollTo().performClick()
+        compose.waitForIdle()
+        page.performScrollToNode(hasTestTag(reason + "bus_point"))
+        compose.onNodeWithTag(reason + "bus_point").performScrollTo().assertIsDisplayed()
+            .assertTextContains("αφορά αναχωρήσεις από σταθμό", substring = true)
+        for (key in listOf("bus_offer", "bus_length")) {
+            compose.onNodeWithTag(reason + key).assertDoesNotExist()
+        }
+        for (id in listOf("step-src_eu_bus-19", "step-src_bus_greece-3", "source-src_bus_ktel")) {
+            page.performScrollToNode(hasTestTag(id))
+            compose.onNodeWithTag(id).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        }
+        scenario.onActivity {
+            val facts = ViewModelProvider(it)[Session::class.java].intake.facts()
+            assertFalse("bus_offer" in facts || "bus_length" in facts)
+            assertEquals("stop", facts["bus_point"])
+            assertEquals("over", facts["bus_wait"])
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
     @Test fun trainDelayCorrectionDropsTheBreakdownThresholdAndKeepsTheCause() = fixture { scenario ->
         openUnpinnedTopic("Τρένα")
         val page = compose.onNodeWithTag("guide-page")

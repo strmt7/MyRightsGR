@@ -1765,11 +1765,11 @@
   },
   {
     "id": "src_eu_bus",
-    "title_el": "Κανονισμός 181/2011 · Άρθρα 19–21, 26–28",
-    "title_en": "Regulation 181/2011 · Articles 19–21, 26–28",
+    "title_el": "Κανονισμός 181/2011 · Λεωφορεία και πούλμαν",
+    "title_en": "Regulation 181/2011 · Bus and coach travel",
     "url": "https://publications.europa.eu/resource/cellar/42013690-354a-4289-b094-cef215ad6534.0008.02/DOC_1",
     "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
-    "retrieved_at": "2026-12-29",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
@@ -1777,7 +1777,156 @@
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:8b1e73730910677f5f2aa599429f6070316dd3d27ce355d9821129d6f03c6e60",
     "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
-    "celex": "32011R0181"
+    "celex": "32011R0181",
+    "provisions": [
+      {
+        "article": "2",
+        "page": 4,
+        "text_el": "Για τα άρθρα 19 και 21 ελέγξτε αν η γραμμή είναι τακτική, ανοιχτή στο κοινό, με επιβίβαση ή αποβίβαση στην ΕΕ. Πρέπει να καλύπτει τουλάχιστον 250 χλμ. από αφετηρία έως τέρμα, ακόμη κι αν εσείς κάνετε μικρότερο ταξίδι. Στις συντομότερες τακτικές γραμμές ισχύουν, μεταξύ άλλων, οι κανόνες για τα παράπονα.",
+        "text_en": "For Articles 19 and 21, check that it’s a regular service open to the public and that you board or get off in the EU. The full route must cover at least 250 km, even if you travel a shorter stretch. Shorter regular routes are still covered by the complaints rules, among others.",
+        "guide_ids": [
+          "proc_bus_cancel",
+          "proc_bus_delay",
+          "proc_bus_early",
+          "proc_bus_full",
+          "proc_bus_breakdown",
+          "proc_bus_report",
+          "proc_bus_access",
+          "proc_bus_bags"
+        ]
+      },
+      {
+        "article": "3",
+        "page": 4,
+        "text_el": "Τερματικός σταθμός μπορεί να είναι και ενδιάμεσος σταθμός της γραμμής. Έχει προσωπικό και εγκαταστάσεις, όπως αίθουσα αναμονής ή εκδοτήριο. Η απλή στάση είναι διαφορετική περίπτωση.",
+        "text_en": "A terminal can also be partway along the route. It has staff and facilities such as a waiting room or ticket office. An ordinary roadside stop is different.",
+        "guide_ids": [
+          "proc_bus_cancel",
+          "proc_bus_delay",
+          "proc_bus_early"
+        ]
+      },
+      {
+        "article": "19",
+        "page": 8,
+        "text_el": "Αν η εταιρεία αναμένει ακύρωση ή καθυστέρηση αναχώρησης από σταθμό πάνω από 120 λεπτά, ή έχει κάνει υπεράριθμες κρατήσεις, πρέπει αμέσως να σας δώσει επιλογή. Ζητήστε συνέχιση ή άλλο δρομολόγιο το συντομότερο, με ανάλογους όρους χωρίς χρέωση, ή επιστροφή χρημάτων και, όπου χρειάζεται, δωρεάν επιστροφή στην αφετηρία. Αν λείπει η επιλογή της παρ. 1, ζητήστε μαζί με την επιστροφή επιπλέον 50% της τιμής, πληρωτέο μέσα σε 1 μήνα από την αίτηση αποζημίωσης. Η επιστροφή οφείλεται μέσα σε 14 ημέρες από την προσφορά ή την παραλαβή του αιτήματος. Για στάσεις δείτε την παρ. 4 και για βλάβη καθ’ οδόν την παρ. 3.",
+        "text_en": "If the operator expects cancellation or a departure delay of more than 120 minutes at a terminal, or has overbooked, it must offer an immediate choice. Ask to continue or be rerouted as soon as possible at no extra cost on comparable terms, or get a refund and, where needed, a free ride back to the starting point. If the choice in paragraph 1 is missing, claim an extra 50% of the fare on top of the refund, payable within 1 month of the compensation request. The refund is due within 14 days of the offer or receipt of your request. For stops see paragraph 4 and for breakdowns on the way paragraph 3.",
+        "guide_ids": [
+          "proc_bus_cancel",
+          "proc_bus_delay",
+          "proc_bus_early",
+          "proc_bus_full",
+          "proc_bus_breakdown"
+        ]
+      },
+      {
+        "article": "20",
+        "page": 8,
+        "text_el": "Στον σταθμό πρέπει να σας ενημερώσουν για την ακύρωση ή την καθυστέρηση το συντομότερο και το αργότερο 30 λεπτά μετά την προγραμματισμένη αναχώρηση. Η εκτιμώμενη ώρα ανακοινώνεται μόλις γίνει γνωστή. Αν χάσατε ανταπόκριση, ρωτήστε ποιες άλλες συνδέσεις υπάρχουν.",
+        "text_en": "At a terminal you must be told about the cancellation or delay as soon as possible and no later than 30 minutes after scheduled departure. You should get an estimated departure time as soon as it’s known. If you miss a connection, ask about alternatives.",
+        "guide_ids": [
+          "proc_bus_cancel",
+          "proc_bus_delay",
+          "proc_bus_early"
+        ]
+      },
+      {
+        "article": "21",
+        "page": 9,
+        "text_el": "Αν το ταξίδι προβλεπόταν να διαρκέσει πάνω από 3 ώρες και το δρομολόγιο ακυρώθηκε ή η αναχώρηση από σταθμό καθυστερεί πάνω από 90 λεπτά, ζητήστε δωρεάν φαγητό και αναψυκτικά ανάλογα με την αναμονή, εφόσον μπορούν εύλογα να εξασφαλιστούν. Αν χρειάζεται διανυκτέρευση, ζητήστε κατάλυμα και βοήθεια για τη μεταφορά. Η εταιρεία μπορεί να περιορίσει τη διαμονή σε 80 ευρώ το βράδυ ανά επιβάτη για έως 2 βράδια, χωρίς τη μεταφορά.",
+        "text_en": "For a trip scheduled to last more than 3 hours, if the service is cancelled or departure from a terminal is delayed by more than 90 minutes, ask for free food and refreshments to suit the wait, if reasonably available. If you have to stay overnight, ask for accommodation and help with transfers. The operator may cap accommodation at €80 per passenger per night for up to 2 nights, excluding transfers.",
+        "guide_ids": [
+          "proc_bus_cancel",
+          "proc_bus_delay",
+          "proc_bus_early"
+        ]
+      },
+      {
+        "article": "23",
+        "page": 9,
+        "text_el": "Τα άρθρα 19 και 21 δεν καλύπτουν ανοιχτό εισιτήριο χωρίς ώρα αναχώρησης. Οι κάρτες και τα εισιτήρια απεριορίστων διαδρομών εξαιρούνται από αυτόν τον περιορισμό. Αν η εταιρεία αποδείξει ότι ακραία καιρικά φαινόμενα ή μεγάλη φυσική καταστροφή έθεταν σε κίνδυνο την ασφαλή μεταφορά και προκάλεσαν τη διακοπή, απαλλάσσεται μόνο από την παροχή καταλύματος και τη σχετική βοήθεια μεταφοράς.",
+        "text_en": "Articles 19 and 21 don’t cover an open ticket without a departure time. Travel passes and season tickets are exempt from this restriction. If the operator proves that extreme weather or a major natural disaster endangered safe operation and caused the disruption, that exception concerns only accommodation and related transfer assistance.",
+        "guide_ids": [
+          "proc_bus_cancel",
+          "proc_bus_delay",
+          "proc_bus_early",
+          "proc_bus_full",
+          "proc_bus_breakdown"
+        ]
+      },
+      {
+        "article": "27",
+        "page": 9,
+        "text_el": "Για παράπονο βάσει του ευρωπαϊκού κανονισμού απευθυνθείτε στην εταιρεία μέσα σε 3 μήνες από την ημέρα που έγινε ή έπρεπε να γίνει το τακτικό δρομολόγιο. Από την παραλαβή του παραπόνου η εταιρεία έχει 1 μήνα για να σας ενημερώσει για την πορεία του και έως 3 μήνες για την τελική απάντηση. Οι αξιώσεις λόγω ατυχήματος του άρθρου 7 εξετάζονται χωριστά.",
+        "text_en": "To complain under the EU regulation, contact the operator within 3 months of the day the regular service ran or should have run. From receipt, the operator has 1 month to update you and up to 3 months to give its final reply. Accident claims under Article 7 are separate.",
+        "guide_ids": [
+          "proc_bus_cancel",
+          "proc_bus_delay",
+          "proc_bus_early",
+          "proc_bus_full",
+          "proc_bus_breakdown",
+          "proc_bus_change",
+          "proc_bus_report",
+          "proc_bus_access",
+          "proc_bus_bags"
+        ]
+      },
+      {
+        "article": "9",
+        "page": 6,
+        "text_el": "Η αναπηρία ή η μειωμένη κινητικότητα δεν δικαιολογούν από μόνες τους άρνηση κράτησης, έκδοσης εισιτηρίου ή επιβίβασης. Δεν επιτρέπεται επιπλέον χρέωση για την κράτηση ή το εισιτήριο. Δείτε και τις εξαιρέσεις στο άρθρο 10.",
+        "text_en": "Disability or reduced mobility alone cannot justify refusing a booking, a ticket or boarding. There’s no surcharge for the booking or ticket. Check the exceptions in Article 10.",
+        "guide_ids": [
+          "proc_bus_access"
+        ]
+      },
+      {
+        "article": "10",
+        "page": 6,
+        "text_el": "Σε περίπτωση άρνησης ρωτήστε ποιος κανόνας ασφάλειας το επιβάλλει ή τι στο όχημα ή στη στάση καθιστά αδύνατη την ασφαλή μεταφορά. Όπου ισχύει η παρ. 5, ζητήστε αμέσως την αιτιολογία και γραπτή απάντηση μέσα σε 5 εργάσιμες ημέρες από το αίτημά σας.",
+        "text_en": "If you’re refused, ask which safety requirement applies or what about the vehicle or stop makes safe travel impossible. Where paragraph 5 applies, ask for the reason immediately and for a written response within 5 working days of your request.",
+        "guide_ids": [
+          "proc_bus_access"
+        ]
+      },
+      {
+        "article": "13",
+        "page": 7,
+        "text_el": "Στις γραμμές που καλύπτει το άρθρο 13 η βοήθεια παρέχεται δωρεάν στους καθορισμένους σταθμούς και μέσα στο λεωφορείο. Στο παράρτημα Ι δείτε τι περιλαμβάνει σε κάθε περίπτωση.",
+        "text_en": "On services covered by Article 13, assistance is free at designated terminals and on board. Annex I lists what’s included in each setting.",
+        "guide_ids": [
+          "proc_bus_access"
+        ]
+      },
+      {
+        "article": "14",
+        "page": 7,
+        "text_el": "Ειδοποιήστε τουλάχιστον 36 ώρες πριν χρειαστείτε τη βοήθεια. Πηγαίνετε στο σημείο συνάντησης την ώρα που σας όρισαν, το πολύ 60 λεπτά πριν από την ανακοινωμένη αναχώρηση. Αν δεν σας έδωσαν ώρα, πηγαίνετε τουλάχιστον 30 λεπτά νωρίτερα. Ακόμη και χωρίς ειδοποίηση πρέπει να γίνει κάθε εύλογη προσπάθεια για να εξυπηρετηθείτε.",
+        "text_en": "Give at least 36 hours’ notice before you need assistance. Go to the meeting point at the time specified, which can be no more than 60 minutes before the announced departure. If no time was set, arrive at least 30 minutes early. Even without notice, every reasonable effort must be made to help you.",
+        "guide_ids": [
+          "proc_bus_access"
+        ]
+      },
+      {
+        "article": "7",
+        "page": 5,
+        "text_el": "Αν η αποσκευή χάθηκε ή έπαθε ζημιά σε ατύχημα με το λεωφορείο, ζητήστε να καταγραφεί η ζημιά. Το ποσό υπολογίζεται με βάση το εφαρμοστέο εθνικό δίκαιο. Αν ο νόμος προβλέπει ανώτατο όριο, αυτό δεν μπορεί να είναι κάτω από 1200 ευρώ ανά αποσκευή. Δεν σημαίνει ότι θα πάρετε αυτό το ποσό.",
+        "text_en": "If a bus accident caused the loss or damage, have it recorded. The applicable national law determines the amount. Any cap on liability must be at least €1200 per item of luggage. This is not an automatic payout.",
+        "guide_ids": [
+          "proc_bus_bags"
+        ]
+      },
+      {
+        "article": "17",
+        "page": 8,
+        "text_el": "Για αμαξίδιο ή άλλο βοήθημα που χάθηκε ή έπαθε ζημιά, απευθυνθείτε στην εταιρεία ή στον διαχειριστή του σταθμού που ευθύνεται. Ζητήστε το κόστος επισκευής ή αντικατάστασης και επισυνάψτε προσφορά με το ποσό.",
+        "text_en": "If a wheelchair or other mobility aid is lost or damaged, contact the carrier or terminal operator responsible. Ask for the cost of repair or replacement and include a quote.",
+        "guide_ids": [
+          "proc_bus_access",
+          "proc_bus_bags"
+        ]
+      }
+    ]
   },
   {
     "id": "src_eu_tour",
@@ -5204,5 +5353,254 @@
     "review_status": "draft_needs_legal_review",
     "content_hash": "ref_only_rail_contact",
     "legal_reference_en": "Check the contact number, opening hours and call charge listed by the operator."
+  },
+  {
+    "id": "src_bus_greece",
+    "title_el": "ΥΑ 362897/2023 · Δικαιώματα επιβατών",
+    "title_en": "Ministerial Decision 362897/2023 · Passenger rights",
+    "url": "https://api.et.gr/apiFEK/2/2023/7483/pdf#page=15",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:e104df4db78520524a1895f2cb2d9b1d2d41a0caab41c32beb6b2f8b26f404aa",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "1",
+        "page": 2,
+        "text_el": "Ο ελληνικός κανονισμός καλύπτει αστικά λεωφορεία, τρόλεϊ, μετρό, τραμ και τακτικές υπεραστικές γραμμές λεωφορείων. Για τακτική διεθνή ή έκτακτη γραμμή λεωφορείου ελέγξτε αν η αρχική επιβίβαση ή η τελική αποβίβαση έγινε στην Ελλάδα.",
+        "text_en": "Greek rules cover city buses, trolleybuses, metro, trams and regular intercity buses. For regular international or occasional coach services, check whether you first boarded or finally got off in Greece.",
+        "guide_ids": [
+          "proc_bus_cancel",
+          "proc_bus_delay",
+          "proc_bus_early",
+          "proc_bus_full",
+          "proc_bus_breakdown",
+          "proc_bus_change",
+          "proc_bus_report",
+          "proc_bus_access",
+          "proc_bus_bags"
+        ]
+      },
+      {
+        "article": "3",
+        "page": 4,
+        "text_el": "Για ακύρωση ή καθυστέρηση σε τακτική υπεραστική ή διεθνή γραμμή, η παρ. 5 παραπέμπει στους όρους του άρθρου 19 του κανονισμού 181/2011. Αν η γραμμή είναι μικρότερη από 250 χλμ., ζητήστε να εξεταστεί χωριστά και το παράρτημα Ι της ελληνικής απόφασης.",
+        "text_en": "For cancellations or delays on regular intercity or international services, paragraph 5 refers to Article 19 of Regulation 181/2011. For a route shorter than 250 km, ask for a separate assessment under Annex I of the Greek decision too.",
+        "guide_ids": [
+          "proc_bus_cancel",
+          "proc_bus_delay",
+          "proc_bus_early"
+        ]
+      },
+      {
+        "article": "5",
+        "page": 13,
+        "text_el": "Αν ακυρώνετε εσείς κράτηση θέσης σε υπεραστική, διεθνή ή έκτακτη γραμμή πριν από την αναχώρηση, δείτε την παρ. 5, περ. β, στοιχείο βιθ, στη σελίδα 13 του PDF. Με τουλάχιστον 8 ώρες μέχρι την αναχώρηση προβλέπεται επιστροφή 70% της τιμής, με λιγότερες 50%. Μπορείτε επίσης να ζητήσετε αλλαγή ημερομηνίας ή μεταβίβαση χωρίς χρέωση. Χρειάζεται θεώρηση στο εισιτήριο από τον αρμόδιο υπάλληλο.",
+        "text_en": "If you cancel your seat on an intercity, international or occasional service before departure, see paragraph 5, point β, item βιθ on PDF page 13. With at least 8 hours to go, the refund is 70% of the fare. With less time, it’s 50%. You can also ask to change the date or transfer the ticket free of charge. An authorised member of staff must endorse the ticket.",
+        "guide_ids": [
+          "proc_bus_change"
+        ]
+      },
+      {
+        "article": "6",
+        "page": 15,
+        "text_el": "Για να ζητήσετε αποζημίωση στην Ελλάδα, υποβάλετε γραπτή καταγγελία στον αρμόδιο μεταφορέα μέσα σε 3 μήνες από την παράβαση. Αν διαφωνείτε με την απόφαση, ζητήστε γραπτώς επανεξέταση από τον αρμόδιο φορέα μέσα σε 1 μήνα από την κοινοποίηση της απάντησης. Επισυνάψτε την απάντηση και εξηγήστε πού διαφωνείτε. Δεν εξετάζεται ταυτόχρονα η ίδια υπόθεση και στα δύο στάδια. Ο μεταφορέας οφείλει να σας ενημερώσει μέσα σε 1 μήνα από την παραλαβή και να δώσει οριστική απάντηση μέσα σε 3 μήνες από την ίδια ημερομηνία. Στην επανεξέταση τα αντίστοιχα διαστήματα είναι 1 και 2 μήνες από την παραλαβή της νέας καταγγελίας.",
+        "text_en": "To claim compensation in Greece, complain in writing to the responsible operator within 3 months of the breach. If you disagree with the decision, write to the competent authority for a review within 1 month of being notified of the reply. Attach the reply and explain what you dispute. The two stages cannot run at the same time. The operator has 1 month from receipt to update you and 3 months from the same date for a final reply. On review, these periods are 1 and 2 months from receipt of the new complaint.",
+        "guide_ids": [
+          "proc_bus_cancel",
+          "proc_bus_delay",
+          "proc_bus_early",
+          "proc_bus_full",
+          "proc_bus_breakdown",
+          "proc_bus_change",
+          "proc_bus_report",
+          "proc_bus_access",
+          "proc_bus_bags"
+        ]
+      },
+      {
+        "article": "7",
+        "page": 16,
+        "text_el": "Η αποζημίωση καταβάλλεται μετά την εξέταση της καταγγελίας, εφόσον διαπιστωθεί ότι τη δικαιούστε. Καταβάλλεται σε χρήματα. Αν προτιμάτε, μπορείτε να επιλέξετε εισιτήρια ή άλλα προϊόντα κομίστρου αντίστοιχης αξίας.",
+        "text_en": "Compensation is paid after the complaint is examined if your claim is upheld. Payment is in money. You can choose tickets or other travel products of equivalent value instead.",
+        "guide_ids": [
+          "proc_bus_cancel",
+          "proc_bus_delay",
+          "proc_bus_early",
+          "proc_bus_full",
+          "proc_bus_breakdown",
+          "proc_bus_change",
+          "proc_bus_report",
+          "proc_bus_access",
+          "proc_bus_bags"
+        ]
+      },
+      {
+        "article": "10",
+        "page": 19,
+        "text_el": "Στο παράρτημα Ι δείτε τη γραμμή του πίνακα που ταιριάζει στην περίπτωσή σας. Η εγγραφή 10 αφορά επιβάτη που το λεωφορείο δεν παρέλαβε από αφετηρία ή στάση με υπαιτιότητα του μεταφορέα. Στην εγγραφή 11 για απώλεια αποσκευής προβλέπονται έως 1200 ευρώ αν αποδεικνύεται η αξία της, διαφορετικά 200 ευρώ ανά αποσκευή. Για ακύρωση ή μεγάλη καθυστέρηση αναχώρησης ελέγξτε τις εγγραφές 17 και 18.",
+        "text_en": "In Annex I find the row that matches your situation. Row 10 concerns a passenger left behind at the starting point or a stop through the operator’s fault. For lost luggage, row 11 provides up to €1200 per bag if its value is proved, otherwise €200 per bag. For cancellation or a long delay at departure check rows 17 and 18.",
+        "guide_ids": [
+          "proc_bus_cancel",
+          "proc_bus_delay",
+          "proc_bus_early",
+          "proc_bus_full",
+          "proc_bus_report",
+          "proc_bus_access",
+          "proc_bus_bags"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "src_bus_carrier",
+    "title_el": "Ν. 4313/2014 · Άρθρο 26",
+    "title_en": "Greek Law 4313/2014 · Article 26",
+    "url": "https://api.et.gr/apiLAW/1/2014/4313/pdf#page=9",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:de2c750720028361ea66848b47b1001ae9f608e7f7524eb48fe5156959d33f2d",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "26",
+        "page": 9,
+        "text_el": "Σύμφωνα με την παρ. 3, την καταγγελία εξετάζει πρώτα ο μεταφορέας. Για το ποιος εξετάζει στη συνέχεια τις αντιρρήσεις σας, δείτε την αλλαγή της παρ. 4 με το άρθρο 43 του ν. 4850/2021 και τη διαδικασία του άρθρου 6 της ΥΑ 362897/2023.",
+        "text_en": "Under paragraph 3, the operator examines the complaint first. For the authority that can review the decision, see paragraph 4 as amended by Article 43 of Law 4850/2021 and the procedure in Article 6 of Ministerial Decision 362897/2023.",
+        "guide_ids": [
+          "proc_bus_report"
+        ],
+        "read_with": [
+          "src_bus_review",
+          "src_bus_greece"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "src_bus_review",
+    "title_el": "Ν. 4850/2021 · Άρθρο 43",
+    "title_en": "Greek Law 4850/2021 · Article 43",
+    "url": "https://api.et.gr/apiLAW/1/2021/4850/pdf#page=26",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:dad81cb3932e52dcbf655fba47928bdd0aadd68afb669c5ab40902b726015435",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "43",
+        "page": 26,
+        "text_el": "Για επανεξέταση σε τακτική γραμμή εσωτερικού απευθυνθείτε στη Διεύθυνση Μεταφορών και Επικοινωνιών της αρμόδιας Περιφερειακής Ενότητας ή Περιφέρειας. Για αστικές συγκοινωνίες αρμοδιότητας ΟΑΣΑ ή ΟΣΕΘ απευθυνθείτε στον αντίστοιχο οργανισμό. Για διεθνείς τακτικές ή έκτακτες γραμμές δείτε στη σελίδα 27 τις Περιφερειακές Υπηρεσίες Τουρισμού.",
+        "text_en": "For a review on a regular domestic service, contact the Transport and Communications Directorate of the relevant regional unit or region. For urban services under OASA or OSETH, contact that organisation. For regular international or occasional services, see the regional tourism offices on page 27.",
+        "guide_ids": [
+          "proc_bus_report"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "src_bus_ktel",
+    "title_el": "ΚΤΕΛ ανά περιοχή",
+    "title_en": "KTEL operators by area",
+    "url": "https://ktelbus.com/sitemap/",
+    "legal_reference": "Στον κατάλογο της Ομοσπονδίας βρείτε το ΚΤΕΛ που αναγράφει το εισιτήριό σας.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_bus_ktel",
+    "legal_reference_en": "Look up the operator on your ticket in the KTEL federation’s directory."
+  },
+  {
+    "id": "src_oseth_report",
+    "title_el": "ΟΣΕΘ · Αναφορά για τις συγκοινωνίες της Θεσσαλονίκης",
+    "title_en": "OSETH · Report a problem on public transport in Thessaloniki",
+    "url": "https://report.oseth.com.gr/",
+    "legal_reference": "Επιλέξτε «Ξεκινήστε εδώ» για να περιγράψετε τι συνέβη.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_oseth_report",
+    "legal_reference_en": "Choose “Ξεκινήστε εδώ” to describe what happened."
+  },
+  {
+    "id": "src_bus_tourism",
+    "title_el": "Υπουργείο Τουρισμού · Περιφερειακές Υπηρεσίες Τουρισμού",
+    "title_en": "Ministry of Tourism · Regional tourism offices",
+    "url": "https://mintour.gov.gr/pyt-sxoles/",
+    "legal_reference": "Βρείτε την Περιφερειακή Υπηρεσία Τουρισμού (ΠΥΤ) της περιοχής που σας ενδιαφέρει.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_bus_tourism",
+    "legal_reference_en": "Find the regional tourism office (ΠΥΤ) for your area."
+  },
+  {
+    "id": "src_bus_terminals",
+    "title_el": "Ευρωπαϊκή Επιτροπή · Σταθμοί λεωφορείων με υπηρεσία βοήθειας",
+    "title_en": "European Commission · Bus stations offering assistance",
+    "url": "https://transport.ec.europa.eu/document/download/4c41b26b-da15-44ca-9116-06a751a86bbc_en#page=3",
+    "legal_reference": "Στον αγγλικό κατάλογο αναζητήστε την πόλη στην ενότητα «Greece».",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_bus_terminals",
+    "legal_reference_en": "Look for the town under “Greece” in the English list."
+  },
+  {
+    "id": "src_bus_authorities",
+    "title_el": "Ευρωπαϊκή Επιτροπή · Αρμόδιοι φορείς για λεωφορεία",
+    "title_en": "European Commission · Bus and coach enforcement bodies",
+    "url": "https://transport.ec.europa.eu/document/download/46c02909-95c7-4bdf-a571-29f3b7694356_en?filename=2011_0181_national_enforcement_bodies.pdf#page=6",
+    "legal_reference": "Δείτε ποιος φορέας ελέγχει την τήρηση των κανόνων στη χώρα όπου συνέβη το περιστατικό.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_bus_authorities",
+    "legal_reference_en": "Find the authority that enforces passenger rights in the country where the incident happened."
+  },
+  {
+    "id": "src_oseth_forwarding",
+    "title_el": "ΟΣΕΘ · Ποιος παραλαμβάνει την αναφορά σας",
+    "title_en": "OSETH · Who receives your report",
+    "url": "https://oseth.com.gr/el/article/reportosethcomgr-se-leitoyrgia-i-nea-psifiaki-platforma-gia-kataggelies-kai-parapona-gia-ta",
+    "legal_reference": "Η πύλη προωθεί την αναφορά στον φορέα που εκτελεί το δρομολόγιο, ανάλογα με το μέσο μεταφοράς.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_oseth_forwarding",
+    "legal_reference_en": "The portal forwards your report to the operator responsible for the service, depending on how you travelled."
   }
 ]

@@ -242,6 +242,62 @@ class GuideCoverageTest {
         println("Checked $leaves terminal answer combinations and ${seen.size} distinct explanations")
     }
 
+    @Test fun changingTheBoardingPointKeepsOnlyTheApplicableCoachRights() {
+        val form = Intake().apply {
+            choose(sectors.single { it.key == "bus" })
+            answer("bus_issue", "delay")
+            answer("bus_line", "long")
+            answer("bus_ticket", "fixed")
+            answer("bus_point", "terminal")
+            answer("bus_wait", "over")
+            answer("bus_length", "over")
+            answer("bus_offer", "none")
+        }
+        fun result() = engine.route(form.facts())
+        fun advice() = result().advice.associate { it.note.factKey to it.note.answer }
+        val original = form.facts()
+        assertEquals("none", advice()["bus_offer"])
+        for (replacement in listOf(
+            "bus_issue" to "bags", "bus_line" to "short", "bus_ticket" to "open",
+            "bus_point" to "stop", "bus_wait" to "mid", "bus_wait" to "unrecognised"
+        )) {
+            val forged = engine.route(original + replacement)
+            assertFalse(forged.advice.any { it.note.factKey == "bus_offer" })
+        }
+        form.answer("bus_wait", "mid")
+        assertFalse("bus_offer" in form.answers)
+        assertEquals("over", advice()["bus_length"])
+        form.answer("bus_wait", "over")
+        assertEquals(listOf("bus_offer"), result().optionalQuestions)
+        form.answer("bus_offer", "none")
+        form.answer("bus_point", "stop")
+        assertEquals("stop", advice()["bus_point"])
+        assertEquals("over", advice()["bus_wait"])
+        assertTrue(listOf("bus_length", "bus_offer").none { it in form.answers || it in advice() })
+        assertTrue(result().optionalQuestions.isEmpty())
+        form.answer("bus_ticket", "open")
+        assertEquals(mapOf("bus_line" to "long", "bus_ticket" to "open"), advice())
+        assertFalse("bus_point" in form.answers || "bus_wait" in form.answers)
+        form.answer("bus_line", "short")
+        assertFalse("bus_ticket" in form.answers)
+        assertEquals(mapOf("bus_line" to "short"), advice())
+        form.answer("bus_issue", "change")
+        form.answer("bus_reserved", "seat")
+        form.answer("bus_change", "early")
+        assertEquals("early", advice()["bus_change"])
+        form.answer("bus_reserved", "other")
+        assertFalse("bus_change" in form.answers)
+        assertEquals(mapOf("bus_reserved" to "other"), advice())
+        form.answer("bus_issue", "full")
+        form.answer("bus_line", "long")
+        form.answer("bus_ticket", "fixed")
+        assertEquals(listOf("bus_offer"), result().optionalQuestions)
+        form.answer("bus_offer", "none")
+        assertEquals("none", advice()["bus_offer"])
+        form.answer("bus_issue", "delay")
+        assertFalse("bus_offer" in form.answers)
+    }
+
     @Test fun railCorrectionsRemoveEveryDescendantOfAnObsoleteAnswer() {
         val form = Intake().apply {
             choose(sectors.single { it.key == "rail" })

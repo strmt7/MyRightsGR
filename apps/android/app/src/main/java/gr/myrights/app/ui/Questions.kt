@@ -249,9 +249,79 @@ internal val questions = listOf(
         Choice("late", "Έμαθα για την απόρριψη πριν από περισσότερους από 3 μήνες", "I was told of the rejection over 3 months ago")
     )),
     Question("bus_issue", "Τι συνέβη με το λεωφορείο;", "What happened on your bus or coach journey?", listOf(
-        Choice("cancel", "Το δρομολόγιο ακυρώθηκε", "The service was cancelled"),
-        Choice("delay", "Περίμενα στον σταθμό λόγω καθυστέρησης", "I was left waiting at the station"),
-        Choice("early", "Το λεωφορείο αναχώρησε πριν από την προγραμματισμένη ώρα", "It left early")
+        Choice("cancel", "Η εταιρεία ακύρωσε το δρομολόγιο", "The operator cancelled the service"),
+        Choice("delay", "Το λεωφορείο άργησε να φύγει ή ακόμη περιμένω", "The bus left late or I’m still waiting"),
+        Choice("early", "Το λεωφορείο έφυγε πριν από την ώρα του", "The bus left ahead of schedule"),
+        Choice("full", "Είχα κράτηση αλλά δεν υπήρχε θέση", "I had a booking but there was no seat"),
+        Choice("breakdown", "Το λεωφορείο έπαθε βλάβη στον δρόμο", "The bus broke down mid-journey"),
+        Choice("change", "Θέλω να αλλάξω ή να ακυρώσω την κράτησή μου", "I want to change or cancel my booking"),
+        Choice("access", "Χρειάζομαι βοήθεια για να ταξιδέψω ή μου αρνήθηκαν την επιβίβαση λόγω αναπηρίας", "I need assistance or was refused boarding because of a disability"),
+        Choice("bags", "Χάθηκε ή έπαθε ζημιά η αποσκευή μου", "My luggage was lost or damaged"),
+        Choice("report", "Θέλω να υποβάλω καταγγελία ή να ζητήσω επανεξέταση", "I want to complain or ask for a review")
+    )),
+    Question("bus_line", "Ποια διαδρομή καλύπτει ολόκληρη η γραμμή, από την αφετηρία ως το τέρμα;", "What kind of service is it, counting the whole route from end to end?", listOf(
+        Choice("long", "Τακτική γραμμή τουλάχιστον 250 χλμ., με επιβίβαση ή αποβίβαση στην ΕΕ", "Regular service of at least 250 km, boarding or getting off in the EU"),
+        Choice("short", "Τακτική γραμμή κάτω από 250 χλμ., με επιβίβαση ή αποβίβαση στην ΕΕ", "Regular service under 250 km, boarding or getting off in the EU"),
+        Choice("occasional", "Έκτακτο δρομολόγιο, π.χ. μισθωμένο πούλμαν για εκδρομή", "Occasional service, such as a coach hired for an excursion"),
+        Choice("other", "Άλλη περίπτωση ή δεν γνωρίζω τη συνολική απόσταση", "Something else or I don’t know the full distance")
+    )),
+    Question("bus_ticket", "Έχει το εισιτήριό σας συγκεκριμένη ώρα αναχώρησης;", "Is there a departure time on your ticket?", listOf(
+        Choice("fixed", "Ναι, ή έχω κάρτα ή εισιτήριο απεριορίστων διαδρομών", "Yes, or I have a travel pass or season ticket"),
+        Choice("open", "Έχω ανοιχτό εισιτήριο χωρίς ώρα αναχώρησης", "I have an open ticket with no departure time")
+    )),
+    Question("bus_point", "Από πού θα φεύγατε;", "Where were you due to board?", listOf(
+        Choice("terminal", "Από σταθμό με προσωπικό και εγκαταστάσεις, όπως εκδοτήριο", "A staffed station with facilities such as a ticket office"),
+        Choice("stop", "Από απλή στάση", "An ordinary bus stop")
+    )),
+    Question("bus_wait", "Πόσο καθυστέρησε η αναχώρηση από το σημείο όπου περιμένατε;", "How late was departure from the place where you were waiting?", listOf(
+        Choice("up", "Έως και 90 λεπτά", "Up to and including 90 minutes"),
+        Choice("mid", "Πάνω από 90 και έως 120 λεπτά", "More than 90 and up to 120 minutes"),
+        Choice("over", "Πάνω από 120 λεπτά", "More than 120 minutes"),
+        Choice("waiting", "Ακόμη περιμένω και δεν ξέρω πότε θα φύγουμε", "I’m still waiting and don’t know when we’ll leave")
+    )),
+    Question("bus_length", "Πόσο θα διαρκούσε το ταξίδι σύμφωνα με το πρόγραμμα;", "How long was the journey scheduled to take?", listOf(
+        Choice("under", "Έως και 3 ώρες", "3 hours or less"),
+        Choice("over", "Πάνω από 3 ώρες", "More than 3 hours")
+    )),
+    Question("bus_offer", "Σας άφησε η εταιρεία να επιλέξετε ανάμεσα σε μεταφορά και επιστροφή χρημάτων;", "Did the operator let you choose between travelling and getting a refund?", listOf(
+        Choice("choice", "Ναι, μου πρότειναν και τις δύο επιλογές", "Yes, I was offered both options"),
+        Choice("none", "Όχι, δεν είχα αυτή την επιλογή", "No, I wasn’t given that choice")
+    )),
+    Question("bus_reserved", "Τι εισιτήριο έχετε για το συγκεκριμένο δρομολόγιο;", "What kind of ticket do you want to change?", listOf(
+        Choice("seat", "Κράτηση θέσης σε υπεραστικό στην Ελλάδα ή σε διεθνές ή έκτακτο δρομολόγιο που ξεκινά ή τελειώνει στην Ελλάδα", "A seat booked on a Greek intercity service or an international or occasional service starting or ending in Greece"),
+        Choice("other", "Αστικό εισιτήριο, χωρίς κράτηση θέσης ή άλλη περίπτωση", "City ticket, no seat reservation or another situation")
+    )),
+    Question("bus_change", "Πότε ζητήσατε να ακυρώσετε τη θέση;", "When did you ask to cancel your reserved seat?", listOf(
+        Choice("early", "Τουλάχιστον 8 ώρες πριν από την αναχώρηση", "At least 8 hours before departure"),
+        Choice("late", "Λιγότερο από 8 ώρες πριν από την αναχώρηση", "Less than 8 hours before departure"),
+        Choice("gone", "Αφού είχε περάσει η ώρα αναχώρησης", "After the departure time"),
+        Choice("switch", "Θέλω να αλλάξω ημερομηνία ή να δώσω το εισιτήριο σε άλλο άτομο", "I want to change the date or give the ticket to someone else")
+    )),
+    Question("bus_help", "Τι βοήθεια χρειάζεστε για το ταξίδι;", "What help do you need with your bus journey?", listOf(
+        Choice("request", "Θέλω να ζητήσω βοήθεια για το ταξίδι", "I want to arrange assistance"),
+        Choice("late", "Μένουν λιγότερες από 36 ώρες και δεν έχω ειδοποιήσει", "I haven’t given notice and there are less than 36 hours left"),
+        Choice("refusal", "Δεν μου έδωσαν εισιτήριο ή δεν με άφησαν να επιβιβαστώ", "I was refused a ticket or boarding")
+    )),
+    Question("bus_bag", "Τι συνέβη με την αποσκευή σας;", "What happened to your luggage?", listOf(
+        Choice("checked", "Παρέδωσα την αποσκευή, αλλά δεν την πήρα πίσω", "I handed over my bag and didn’t get it back"),
+        Choice("accident", "Χάθηκε ή έπαθε ζημιά σε ατύχημα με το λεωφορείο", "A bus accident caused the loss or damage"),
+        Choice("equipment", "Πρόκειται για αμαξίδιο ή άλλο βοήθημα μετακίνησης", "It’s a wheelchair or other mobility aid"),
+        Choice("other", "Άφησα κάτι στο λεωφορείο ή πρόκειται για άλλη ζημιά", "I left something on the bus or there was other damage")
+    )),
+    Question("bus_service", "Σε ποια γραμμή έγινε το περιστατικό;", "Which service was involved?", listOf(
+        Choice("domestic", "Υπεραστικό ΚΤΕΛ ή άλλη τακτική γραμμή εσωτερικού εκτός ΟΑΣΑ και ΟΣΕΘ", "Intercity KTEL or another regular domestic route outside OASA and OSETH"),
+        Choice("athens", "Αστική γραμμή του ΟΑΣΑ στην Αττική", "OASA urban route in Attica"),
+        Choice("salonika", "Αστική γραμμή του ΟΣΕΘ στη Θεσσαλονίκη", "OSETH urban route in Thessaloniki"),
+        Choice("tourism", "Διεθνής γραμμή ή έκτακτο δρομολόγιο με πούλμαν", "International or occasional coach service")
+    )),
+    Question("bus_stage", "Τι έχετε κάνει μέχρι τώρα για την αποζημίωση;", "How far have you got with your compensation claim?", listOf(
+        Choice("initial", "Δεν έχω κάνει καταγγελία και δεν έχουν περάσει 3 μήνες από την παράβαση", "I haven’t complained and it’s been less than 3 months since the breach"),
+        Choice("expired", "Δεν έχω καταθέσει καταγγελία και πέρασαν πάνω από 3 μήνες από την παράβαση", "I haven’t complained and the breach was over 3 months ago"),
+        Choice("pending", "Περιμένω απάντηση στην πρώτη μου καταγγελία", "I’m waiting for a reply to my first complaint"),
+        Choice("silent", "Έχουν περάσει πάνω από 3 μήνες από την παραλαβή και δεν έχω οριστική απάντηση", "It’s been over 3 months since receipt and I have no final reply"),
+        Choice("review", "Διαφωνώ με την απόφαση και δεν έχει περάσει μήνας από την κοινοποίησή της", "I disagree and it’s been less than a month since I was notified"),
+        Choice("past", "Διαφωνώ με την απόφαση και πέρασε πάνω από μήνας από την κοινοποίησή της", "I disagree but it’s been over a month since I was notified"),
+        Choice("authority", "Ζήτησα επανεξέταση και περιμένω την απόφαση", "I’ve asked for a review and I’m waiting for a decision")
     )),
     Question("tour_issue", "Τι πρόβλημα αντιμετωπίσατε στο οργανωμένο ταξίδι;", "What went wrong with your package holiday?", listOf(
         Choice("info", "Δεν ήταν σαφές τι περιλάμβανε η τιμή", "It wasn’t clear what the price included"),

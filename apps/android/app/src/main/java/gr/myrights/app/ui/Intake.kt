@@ -311,6 +311,29 @@ internal class Intake {
                     else -> true
                 }
             }
+            "bus" -> {
+                val issue = choices["bus_issue"]
+                val departure = issue == "cancel" || issue == "delay" || issue == "early"
+                val disruption = departure || issue == "full" || issue == "breakdown"
+                val longRoute = choices["bus_line"] == "long"
+                val coveredTicket = longRoute && choices["bus_ticket"] == "fixed"
+                val atTerminal = departure && coveredTicket && choices["bus_point"] == "terminal"
+                return when (key) {
+                    "bus_line" -> disruption || issue == "access"
+                    "bus_ticket" -> disruption && longRoute
+                    "bus_point" -> departure && coveredTicket
+                    "bus_wait" -> issue == "delay" && coveredTicket
+                    "bus_length" -> atTerminal
+                    "bus_offer" -> (issue == "full" && coveredTicket) ||
+                        (atTerminal && (issue != "delay" || choices["bus_wait"] == "over"))
+                    "bus_reserved" -> issue == "change"
+                    "bus_change" -> issue == "change" && choices["bus_reserved"] == "seat"
+                    "bus_help" -> issue == "access"
+                    "bus_bag" -> issue == "bags"
+                    "bus_service", "bus_stage" -> issue == "report"
+                    else -> true
+                }
+            }
             "public_admin" -> Unit
             else -> return true
         }

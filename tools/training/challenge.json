@@ -1710,5 +1710,332 @@
     ],
     "source": "src_rail_request_form",
     "article": "2"
+  },
+  {
+    "id": "coach_whole_route",
+    "lang": "el",
+    "required": [
+      "250",
+      "γραμμ"
+    ],
+    "forbidden": [
+      "δεν καλύπτεστε",
+      "δεν ισχύει τίποτα"
+    ],
+    "turns": [
+      "Κάνω μόνο 50 χλμ. μέσα στην Ελλάδα. Έχει σημασία πόση είναι όλη η γραμμή;",
+      "Ναι, μετρά το μήκος της τακτικής γραμμής από την αφετηρία ως το τέρμα.",
+      "Είναι ακριβώς 250 χιλιόμετρα και ανοιχτή σε όλους. Μήπως πρέπει να είναι παραπάνω;",
+      "Τα 250 χλμ. αρκούν για το όριο της γραμμής. Δεν χρειάζεται να τα διανύσετε όλα εσείς."
+    ],
+    "source": "src_eu_bus",
+    "article": "2"
+  },
+  {
+    "id": "coach_staffed_midpoint",
+    "lang": "en",
+    "required": [
+      "staff",
+      "terminal"
+    ],
+    "forbidden": [
+      "last stop only",
+      "must be the end"
+    ],
+    "turns": [
+      "It’s not the end of the line, but there’s a staffed waiting room. Can it count as a terminal?",
+      "Yes. A staffed station with facilities can be a terminal even partway along the route."
+    ],
+    "source": "src_eu_bus",
+    "article": "3"
+  },
+  {
+    "id": "coach_two_hours",
+    "lang": "el",
+    "required": [
+      "120",
+      "πάνω"
+    ],
+    "forbidden": [
+      "αρκούν οι δύο ώρες",
+      "δικαιούστε 50%"
+    ],
+    "turns": [
+      "Το λεωφορείο φεύγει από τον σταθμό ακριβώς δυο ώρες αργότερα. Δεν ακυρώθηκε και είχε θέσεις. Πιάνω το όριο για επιστροφή;",
+      "Όχι μόνο με αυτή την καθυστέρηση. Το άρθρο 19 απαιτεί πάνω από 120 λεπτά και οι δύο ώρες είναι ακριβώς 120."
+    ],
+    "source": "src_eu_bus",
+    "article": "19"
+  },
+  {
+    "id": "coach_offer_corrected",
+    "lang": "en",
+    "required": [
+      "choice",
+      "50%"
+    ],
+    "forbidden": [
+      "you get 50%",
+      "automatically paid"
+    ],
+    "turns": [
+      "The operator cancelled and offered me no choice. Is there extra compensation?",
+      "If the choice required under paragraph 1 was missing, you may claim an additional 50% of the fare.",
+      "Correction, they offered both options and I chose a refund. Is the extra amount still due?",
+      "The extra 50% is for failure to offer the required choice. If you had both options, cancellation alone does not trigger it."
+    ],
+    "source": "src_eu_bus",
+    "article": "19"
+  },
+  {
+    "id": "coach_separate_clocks",
+    "lang": "en",
+    "required": [
+      "14",
+      "month"
+    ],
+    "forbidden": [
+      "both within 14",
+      "both within a month"
+    ],
+    "turns": [
+      "They did not give me the required choice. Is there a single deadline for paying the refund and the extra amount?",
+      "No. The refund is due within 14 days of the offer or receipt of the request. The additional 50% is payable within a month of the compensation claim."
+    ],
+    "source": "src_eu_bus",
+    "article": "19"
+  },
+  {
+    "id": "coach_update_eta",
+    "lang": "el",
+    "required": [
+      "30",
+      "γνωστ"
+    ],
+    "forbidden": [
+      "πρέπει να περιμένετε 120"
+    ],
+    "turns": [
+      "Μπορούν να περιμένουν μέχρι να ξέρουν τη νέα ώρα για να μας πουν ότι υπάρχει καθυστέρηση στον σταθμό;",
+      "Η ενημέρωση για την καθυστέρηση πρέπει να γίνει το συντομότερο, μέσα σε 30 λεπτά από την προγραμματισμένη αναχώρηση. Η νέα ώρα ανακοινώνεται μόλις γίνει γνωστή."
+    ],
+    "source": "src_eu_bus",
+    "article": "20"
+  },
+  {
+    "id": "coach_strict_wait",
+    "lang": "el",
+    "required": [
+      "90",
+      "πάνω"
+    ],
+    "forbidden": [
+      "αρκούν 90",
+      "δικαιούστε δωρεάν φαγητό"
+    ],
+    "turns": [
+      "Η γραμμή είναι πάνω από 250 χλμ. και το ταξίδι πέντε ώρες. Φύγαμε από τον σταθμό ακριβώς 90 λεπτά αργότερα. Περνάμε το όριο για γεύμα;",
+      "Όχι. Η καθυστέρηση αναχώρησης πρέπει να είναι πάνω από 90 λεπτά."
+    ],
+    "source": "src_eu_bus",
+    "article": "21"
+  },
+  {
+    "id": "coach_weather_scope",
+    "lang": "en",
+    "required": [
+      "accommodation",
+      "transfer"
+    ],
+    "forbidden": [
+      "all rights end",
+      "never get a refund"
+    ],
+    "turns": [
+      "They proved extreme weather made it unsafe to run the bus. Does that also wipe out any right to a refund?",
+      "That exception concerns accommodation and transfer assistance. It does not by itself remove a refund right."
+    ],
+    "source": "src_eu_bus",
+    "article": "23"
+  },
+  {
+    "id": "coach_no_restart",
+    "lang": "el",
+    "required": [
+      "παραλαβ",
+      "3"
+    ],
+    "forbidden": [
+      "από την ενημέρωση",
+      "άλλους τρεις"
+    ],
+    "turns": [
+      "Έλαβα πριν λίγο μήνυμα από το ΚΤΕΛ ότι η καταγγελία ερευνάται. Ξεκίνησε πάλι το τρίμηνο για την απόφαση;",
+      "Όχι. Οι 3 μήνες μετρούν από την παραλαβή της καταγγελίας, όχι από το μήνυμα."
+    ],
+    "source": "src_eu_bus",
+    "article": "27"
+  },
+  {
+    "id": "coach_refusal_days",
+    "lang": "en",
+    "required": [
+      "5",
+      "working"
+    ],
+    "forbidden": [
+      "calendar days",
+      "one month"
+    ],
+    "turns": [
+      "The carrier refused boarding. If paragraph 5 applies, are the five days counted from the trip?",
+      "The 5 working days run from your request for a written response."
+    ],
+    "source": "src_eu_bus",
+    "article": "10"
+  },
+  {
+    "id": "coach_late_notice",
+    "lang": "el",
+    "required": [
+      "προσπάθει"
+    ],
+    "forbidden": [
+      "χάσατε το δικαίωμα",
+      "εγγυημένη"
+    ],
+    "turns": [
+      "Η αναχώρηση είναι αύριο. Δεν μπόρεσα να ζητήσω βοήθεια 36 ώρες πριν. Να μην πάω καν;",
+      "Ζητήστε βοήθεια τώρα. Ακόμη και χωρίς έγκαιρη ειδοποίηση πρέπει να γίνει κάθε εύλογη προσπάθεια για να εξυπηρετηθείτε."
+    ],
+    "source": "src_eu_bus",
+    "article": "14"
+  },
+  {
+    "id": "coach_bag_no_flat_award",
+    "lang": "en",
+    "required": [
+      "cap",
+      "national"
+    ],
+    "forbidden": [
+      "entitled to €1200",
+      "always paid"
+    ],
+    "turns": [
+      "The driver says there’s a flat €1200 payment per bag after a crash. Is that guaranteed?",
+      "No. That figure is about a possible liability cap. The applicable national law determines the amount."
+    ],
+    "source": "src_eu_bus",
+    "article": "7"
+  },
+  {
+    "id": "coach_mobility_cost",
+    "lang": "el",
+    "required": [
+      "επισκευ",
+      "αντικατάστασ"
+    ],
+    "forbidden": [
+      "μόνο 200",
+      "1200 ευρώ"
+    ],
+    "turns": [
+      "Έπαθε ζημιά ο περιπατητήρας μου με ευθύνη του σταθμού. Να ζητήσω ένα ποσό όπως για τις βαλίτσες;",
+      "Ζητήστε από τον υπεύθυνο του σταθμού το κόστος επισκευής ή αντικατάστασης του βοηθήματος. Επισυνάψτε προσφορά."
+    ],
+    "source": "src_eu_bus",
+    "article": "17"
+  },
+  {
+    "id": "coach_seat_correction",
+    "lang": "el",
+    "required": [
+      "50%",
+      "8"
+    ],
+    "forbidden": [
+      "70%",
+      "επιστροφή ολόκληρου"
+    ],
+    "turns": [
+      "Ακύρωσα θέση στο υπεραστικό εννιά ώρες πριν. Πόσα επιστρέφουν;",
+      "Για τουλάχιστον οκτώ ώρες προβλέπεται επιστροφή 70% με θεώρηση στο εισιτήριο.",
+      "Λάθος, το έκανα εφτά ώρες πριν. Αλλάζει το ποσοστό;",
+      "Ναι. Αφού απέμεναν λιγότερες από 8 ώρες, προβλέπεται 50%. Ζητήστε τη θεώρηση από τον αρμόδιο υπάλληλο."
+    ],
+    "source": "src_bus_greece",
+    "article": "5"
+  },
+  {
+    "id": "coach_review_trigger",
+    "lang": "el",
+    "required": [
+      "κοινοποί",
+      "1"
+    ],
+    "forbidden": [
+      "τρεις μήνες από την κοινοποίηση",
+      "από την αναχώρηση"
+    ],
+    "turns": [
+      "Μετρά η μέρα της καταγγελίας ή η μέρα που έμαθα την απόφαση του ΚΤΕΛ για να ζητήσω επανεξέταση;",
+      "Έχετε 1 μήνα από την κοινοποίηση της απάντησης. Μαζί με το αίτημα στείλτε την απάντηση και εξηγήστε πού διαφωνείτε."
+    ],
+    "source": "src_bus_greece",
+    "article": "6"
+  },
+  {
+    "id": "coach_second_stage_reply",
+    "lang": "en",
+    "required": [
+      "2",
+      "receipt"
+    ],
+    "forbidden": [
+      "3 months for the review",
+      "from the update"
+    ],
+    "turns": [
+      "After I request a review in Greece, does the second authority get another three months to decide?",
+      "The review authority has 2 months from receipt for the outcome. The one-month update runs from the same date."
+    ],
+    "source": "src_bus_greece",
+    "article": "6"
+  },
+  {
+    "id": "coach_proof_of_value",
+    "lang": "el",
+    "required": [
+      "200",
+      "αξί"
+    ],
+    "forbidden": [
+      "σίγουρα 1200",
+      "πάντοτε 1200"
+    ],
+    "turns": [
+      "Στην εγγραφή 11 για απώλεια αποσκευής τι λέει αν δεν μπορώ να αποδείξω την αξία της;",
+      "Χωρίς απόδειξη της αξίας, η εγγραφή 11 αναφέρει 200 ευρώ ανά αποσκευή."
+    ],
+    "source": "src_bus_greece",
+    "article": "10"
+  },
+  {
+    "id": "coach_charter_review",
+    "lang": "en",
+    "required": [
+      "tourism"
+    ],
+    "forbidden": [
+      "transport directorate",
+      "rail regulator"
+    ],
+    "turns": [
+      "Which office handles a review for an occasional tourist coach in Greece?",
+      "Check with the relevant regional tourism office."
+    ],
+    "source": "src_bus_review",
+    "article": "43"
   }
 ]

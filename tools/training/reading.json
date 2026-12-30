@@ -752,5 +752,31 @@
       "Where can I read about a breakdown delaying a ferry departure between Greek ports?",
       "See Article 35 of Law 4948/2022. If the breakdown happened during the crossing, also check Article 36."
     ]
+  },
+  {
+    "source": "src_bus_carrier",
+    "law": "4313/2014",
+    "page": 9,
+    "el": [
+      "Σε ποιον πρέπει να κάνω πρώτα το παράπονο για το λεωφορείο; Πού το λέει αυτό;",
+      "Δείτε το άρθρο 26 παρ. 3 του ν. 4313/2014. Πρώτα το εξετάζει ο μεταφορέας. Για το επόμενο στάδιο δείτε και το άρθρο 43 του ν. 4850/2021."
+    ],
+    "en": [
+      "Where does it say who deals with a bus complaint first?",
+      "Article 26(3) of Law 4313/2014 names the operator. For the next stage check Article 43 of Law 4850/2021 as well."
+    ]
+  },
+  {
+    "source": "src_bus_review",
+    "law": "4850/2021",
+    "page": 26,
+    "el": [
+      "Πού βρίσκω ποιος εξετάζει την απόφαση του ΚΤΕΛ αν διαφωνώ;",
+      "Στο άρθρο 43 του ν. 4850/2021. Δείτε και το άρθρο 6 της ΥΑ 362897/2023 για τη διαδικασία ανά γραμμή."
+    ],
+    "en": [
+      "Which law sets out who can review a KTEL decision?",
+      "See Article 43 of Law 4850/2021. Article 6 of Ministerial Decision 362897/2023 sets out the steps for each type of route."
+    ]
   }
 ]

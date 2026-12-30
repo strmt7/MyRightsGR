@@ -1233,5 +1233,278 @@
       "Is an accessible version of the EU rail refund form available?",
       "Yes. The European Commission provides an accessible version on its website. The form is available in all official EU languages."
     ]
+  },
+  {
+    "source": "src_eu_bus",
+    "article": "2",
+    "page": 4,
+    "el": [
+      "Η γραμμή είναι 320 χλμ. αλλά το εισιτήριό μου είναι για 40. Ποιο από τα δύο μετρά;",
+      "Η απόσταση όλης της γραμμής. Τα 320 χλμ. ξεπερνούν το όριο των 250. Ελέγξτε επίσης αν είναι τακτική γραμμή για το κοινό και αν ανεβαίνετε ή κατεβαίνετε στην ΕΕ."
+    ],
+    "en": [
+      "My ticket is for 40 km on a 320 km route. Which distance matters?",
+      "Use the full 320 km, which meets the 250 km threshold. Check that the service is regular and open to the public and that you board or get off in the EU."
+    ]
+  },
+  {
+    "source": "src_eu_bus",
+    "article": "3",
+    "page": 4,
+    "el": [
+      "Ο σταθμός έχει εκδοτήριο και προσωπικό αλλά είναι στη μέση της διαδρομής. Είναι απλή στάση;",
+      "Μπορεί να είναι τερματικός σταθμός για τον κανονισμό ακόμη κι αν είναι ενδιάμεσος. Μετρούν το προσωπικό και οι εγκαταστάσεις."
+    ],
+    "en": [
+      "Does a staffed station with a ticket office have to be at the end of the route to count as a terminal?",
+      "No. A terminal can be partway along the route. Staffing and facilities matter."
+    ]
+  },
+  {
+    "source": "src_eu_bus",
+    "article": "19",
+    "page": 8,
+    "el": [
+      "Σε υπεράριθμη κράτηση μου έδωσαν κανονικά και τις δύο επιλογές. Παίρνω επιπλέον τα μισά χρήματα;",
+      "Το πρόσθετο 50% προβλέπεται όταν δεν προσφέρεται η επιλογή της παρ. 1. Αφού σας την έδωσαν, δεν προκύπτει από αυτόν τον λόγο."
+    ],
+    "en": [
+      "The coach was overbooked but both options were properly offered. Is there still a 50% bonus?",
+      "No. The extra 50% is for failure to offer the choice in paragraph 1. Overbooking alone is not enough."
+    ]
+  },
+  {
+    "source": "src_eu_bus",
+    "article": "20",
+    "page": 8,
+    "el": [
+      "Το λεωφορείο έπρεπε να φύγει στις 10. Πότε οφείλουν να μας πουν τι συμβαίνει στον σταθμό;",
+      "Το συντομότερο, το αργότερο στις 10.30. Τη νέα ώρα αναχώρησης πρέπει να σας την πουν μόλις τη γνωρίζουν."
+    ],
+    "en": [
+      "At the terminal we were due to leave at ten. When should we get an update?",
+      "As soon as possible, by ten thirty at the latest. The estimated departure time should be given as soon as it’s known."
+    ]
+  },
+  {
+    "source": "src_eu_bus",
+    "article": "21",
+    "page": 9,
+    "el": [
+      "Το ταξίδι με πούλμαν είναι ακριβώς τρεις ώρες. Δικαιούμαι φαγητό επειδή περιμένω δύο ώρες;",
+      "Το άρθρο 21 απαιτεί προγραμματισμένο ταξίδι πάνω από 3 ώρες. Ο χρόνος αναμονής δεν προστίθεται στο πρόγραμμα."
+    ],
+    "en": [
+      "It’s a three-hour coach trip. Does waiting another two hours qualify me for a meal?",
+      "Article 21 requires a scheduled trip longer than 3 hours. The wait does not extend the scheduled journey."
+    ]
+  },
+  {
+    "source": "src_eu_bus",
+    "article": "23",
+    "page": 9,
+    "el": [
+      "Έχω κάρτα απεριορίστων διαδρομών. Θεωρείται ανοιχτό εισιτήριο χωρίς ώρα;",
+      "Η εξαίρεση για ανοιχτά εισιτήρια χωρίς ώρα δεν ισχύει για την κάρτα σας. Χρειάζεται να ελεγχθούν και οι υπόλοιπες προϋποθέσεις."
+    ],
+    "en": [
+      "Does a season ticket fall under the exclusion for open tickets without a departure time?",
+      "No. That restriction does not apply to a season ticket. The other conditions still need to be checked."
+    ]
+  },
+  {
+    "source": "src_eu_bus",
+    "article": "27",
+    "page": 9,
+    "el": [
+      "Μου είπαν ότι εξετάζουν ακόμη το παράπονό μου για το πούλμαν. Από πότε μετρά το τρίμηνο για την οριστική απάντηση;",
+      "Από την παραλαβή του παραπόνου. Η ενδιάμεση ενημέρωση δεν ξεκινά νέο τρίμηνο."
+    ],
+    "en": [
+      "They sent a progress update. Does the three-month period for the final reply start again?",
+      "No. It runs from receipt of your complaint."
+    ]
+  },
+  {
+    "source": "src_eu_bus",
+    "article": "9",
+    "page": 6,
+    "el": [
+      "Μπορούν να με χρεώσουν περισσότερο για την κράτηση επειδή χρησιμοποιώ αμαξίδιο;",
+      "Όχι. Η χρήση αμαξιδίου δεν δικαιολογεί επιπλέον χρέωση στην κράτηση ή στο εισιτήριο."
+    ],
+    "en": [
+      "May I be charged a booking surcharge because I use a wheelchair?",
+      "No. There is no extra charge on the booking or ticket on that ground."
+    ]
+  },
+  {
+    "source": "src_eu_bus",
+    "article": "10",
+    "page": 6,
+    "el": [
+      "Μου αρνήθηκαν την επιβίβαση για λόγους ασφαλείας χωρίς εξήγηση. Τι να ζητήσω;",
+      "Ζητήστε τώρα τον συγκεκριμένο λόγο. Όπου ισχύει η παρ. 5, ζητήστε και γραπτή απάντηση μέσα σε 5 εργάσιμες ημέρες από το αίτημά σας."
+    ],
+    "en": [
+      "They said I couldn’t board for safety reasons. Can I ask for that in writing?",
+      "Ask which safety requirement applies. Where paragraph 5 applies, ask for a written response within 5 working days of your request."
+    ]
+  },
+  {
+    "source": "src_eu_bus",
+    "article": "13",
+    "page": 7,
+    "el": [
+      "Η βοήθεια για το λεωφορείο παρέχεται μόνο μέσα στον σταθμό;",
+      "Για τις γραμμές του άρθρου 13 υπάρχει δωρεάν βοήθεια και μέσα στο λεωφορείο. Δείτε το παράρτημα Ι για το τι περιλαμβάνει."
+    ],
+    "en": [
+      "Is help under Article 13 limited to designated stations?",
+      "No. It’s also available on board for covered services. See Annex I for what’s included."
+    ]
+  },
+  {
+    "source": "src_eu_bus",
+    "article": "14",
+    "page": 7,
+    "el": [
+      "Κανείς δεν μου είπε τι ώρα να πάω στο σημείο συνάντησης για βοήθεια. Πόσο νωρίτερα να είμαι εκεί;",
+      "Αν δεν σας όρισαν ώρα, πηγαίνετε τουλάχιστον 30 λεπτά πριν από την ανακοινωμένη αναχώρηση."
+    ],
+    "en": [
+      "No meeting time was set for boarding assistance. When should I be there?",
+      "At least 30 minutes before the announced departure."
+    ]
+  },
+  {
+    "source": "src_eu_bus",
+    "article": "7",
+    "page": 5,
+    "el": [
+      "Έπαθε ζημιά η αποσκευή μου στο τροχαίο. Θα πάρω οπωσδήποτε 1200 ευρώ;",
+      "Όχι. Τα 1200 ευρώ αφορούν το όριο ευθύνης ανά αποσκευή. Η αποζημίωση εξαρτάται από τη ζημιά και το εφαρμοστέο εθνικό δίκαιο."
+    ],
+    "en": [
+      "My bag was damaged in a coach accident. Will I automatically get €1200?",
+      "No. That figure concerns a possible cap on liability per item. The applicable national law determines the amount."
+    ]
+  },
+  {
+    "source": "src_eu_bus",
+    "article": "17",
+    "page": 8,
+    "el": [
+      "Το αμαξίδιο χάλασε στον σταθμό. Σε ποιον απευθύνομαι;",
+      "Απευθυνθείτε στον μεταφορέα ή στον διαχειριστή του σταθμού που ευθύνεται. Στείλτε προσφορά για επισκευή ή αντικατάσταση."
+    ],
+    "en": [
+      "My wheelchair was damaged at the terminal. What should I claim?",
+      "Ask the carrier or terminal operator responsible for the cost of repair or replacement. Include a quote."
+    ]
+  },
+  {
+    "source": "src_bus_greece",
+    "article": "1",
+    "page": 2,
+    "el": [
+      "Με καλύπτει ο ελληνικός κανονισμός για μισθωμένο πούλμαν που ξεκινά από τη Θεσσαλονίκη και πηγαίνει στο εξωτερικό;",
+      "Ο κανονισμός καλύπτει και έκτακτες γραμμές όταν η αρχική επιβίβαση γίνεται στην Ελλάδα. Ελέγξτε τι προβλέπεται για το δικό σας αίτημα."
+    ],
+    "en": [
+      "Our hired coach starts in Greece and ends abroad. Can Greek passenger rules apply?",
+      "Yes. Occasional services with initial boarding in Greece are covered. Check the provision for your particular issue."
+    ]
+  },
+  {
+    "source": "src_bus_greece",
+    "article": "3",
+    "page": 4,
+    "el": [
+      "Η υπεραστική γραμμή του ΚΤΕΛ είναι κάτω από 250 χιλιόμετρα. Αξίζει να υποβάλω αίτημα για την ακύρωση;",
+      "Ζητήστε να εξεταστεί και το παράρτημα Ι της ελληνικής απόφασης. Η μικρότερη απόσταση δεν αρκεί από μόνη της για να αποκλειστεί κάθε αξίωση."
+    ],
+    "en": [
+      "My intercity route is under 250 km. Should I give up on the cancellation claim?",
+      "Ask for an assessment under Annex I of the Greek decision. Distance alone does not rule out every claim."
+    ]
+  },
+  {
+    "source": "src_bus_greece",
+    "article": "5",
+    "page": 13,
+    "el": [
+      "Ακύρωσα την κράτηση θέσης στο υπεραστικό ακριβώς οκτώ ώρες πριν φύγει. Ποιο ποσοστό ισχύει;",
+      "Ακριβώς στις 8 ώρες προβλέπεται επιστροφή 70%. Ζητήστε από τον αρμόδιο υπάλληλο να θεωρήσει την ακύρωση."
+    ],
+    "en": [
+      "I cancelled my intercity seat exactly eight hours before departure. Which rate applies?",
+      "Exactly 8 hours qualifies for 70%. Have the authorised staff member endorse your ticket."
+    ]
+  },
+  {
+    "source": "src_bus_greece",
+    "article": "6",
+    "page": 15,
+    "el": [
+      "Η απάντηση του ΚΤΕΛ μού κοινοποιήθηκε χθες και διαφωνώ. Πόσο χρόνο έχω;",
+      "Έχετε 1 μήνα από την κοινοποίηση για να ζητήσετε γραπτώς επανεξέταση. Επισυνάψτε την απάντηση και εξηγήστε πού διαφωνείτε."
+    ],
+    "en": [
+      "The operator notified me of its decision yesterday. How long do I have to challenge it in Greece?",
+      "Ask the competent authority for a review in writing within 1 month of notification. Attach the reply and explain what you dispute."
+    ]
+  },
+  {
+    "source": "src_bus_greece",
+    "article": "7",
+    "page": 16,
+    "el": [
+      "Αν εγκριθεί η αποζημίωσή μου, είμαι υποχρεωμένος να πάρω εισιτήρια;",
+      "Όχι. Η αποζημίωση καταβάλλεται σε χρήματα. Ισόποσα εισιτήρια μπορείτε να πάρετε αν το επιλέξετε."
+    ],
+    "en": [
+      "If my claim is upheld, do I have to take tickets instead of money?",
+      "No. Tickets of equivalent value are an option you can choose."
+    ]
+  },
+  {
+    "source": "src_bus_greece",
+    "article": "10",
+    "page": 19,
+    "el": [
+      "Ποια εγγραφή του πίνακα να κοιτάξω για αποσκευή που χάθηκε;",
+      "Δείτε την εγγραφή 11 στο παράρτημα Ι. Η απόδειξη της αξίας έχει σημασία για το ποσό."
+    ],
+    "en": [
+      "Which entry should I check for lost luggage?",
+      "See row 11 of Annex I. Evidence of value matters."
+    ]
+  },
+  {
+    "source": "src_bus_carrier",
+    "article": "26",
+    "page": 9,
+    "el": [
+      "Ποιος θα εξετάσει πρώτος την καταγγελία μου για το λεωφορείο;",
+      "Ο μεταφορέας. Για επανεξέταση ελέγξτε το άρθρο 43 του ν. 4850/2021 και το άρθρο 6 της ΥΑ 362897/2023."
+    ],
+    "en": [
+      "Who first examines my passenger complaint?",
+      "The operator. For a review, check Article 43 of Law 4850/2021 and Article 6 of Ministerial Decision 362897/2023."
+    ]
+  },
+  {
+    "source": "src_bus_review",
+    "article": "43",
+    "page": 26,
+    "el": [
+      "Ποιος επανεξετάζει την καταγγελία μου για τη γραμμή του υπεραστικού ΚΤΕΛ εντός Ελλάδας;",
+      "Η Διεύθυνση Μεταφορών και Επικοινωνιών της αρμόδιας Περιφερειακής Ενότητας ή Περιφέρειας."
+    ],
+    "en": [
+      "Who reviews a complaint about a domestic intercity KTEL service?",
+      "The Transport and Communications Directorate of the relevant regional unit or region."
+    ]
   }
 ]
