@@ -5,6 +5,7 @@ finding that a provision is current or that the catalog has legal approval.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
@@ -13,6 +14,7 @@ import sys
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 MAGIC = b"MRGFEK2\n"
@@ -114,14 +116,58 @@ def validate(data: bytes, references: dict[int, list[Reference]] | None = None) 
         raise ValueError("Index and cited original fingerprints do not agree")
 
 
+def verify_artifact(artifact: Path, expected: Path | None = None) -> None:
+    """Check a standard APK or AAB. Play packs have their own delivery verifier."""
+    suffix = artifact.suffix.lower()
+    if suffix not in (".apk", ".aab") or (expected is not None and suffix != ".apk"):
+        raise ValueError("Only a local preview APK may contain the private index")
+    raw = None
+    if expected is not None:
+        with expected.open("rb") as stream:
+            raw = stream.read(MAX_INDEX + 1)
+        validate(raw)
+    manifest = "AndroidManifest.xml" if suffix == ".apk" else "base/manifest/AndroidManifest.xml"
+    found = False
+    with ZipFile(artifact) as package:
+        if package.namelist().count(manifest) != 1:
+            raise ValueError("Expected one base manifest")
+        for entry in package.infolist():
+            name = entry.orig_filename
+            normalized = name.replace("\\", "/").lower()
+            if normalized.endswith(".mrg"):
+                if (raw is None or found or name != "assets/gazette.mrg"
+                        or entry.file_size != len(raw) or package.read(entry) != raw):
+                    raise ValueError("Unexpected or mismatched private Gazette index")
+                found = True
+            elif not entry.is_dir() and ("assets/" in normalized or "res/raw" in normalized):
+                with package.open(entry) as stream:
+                    if stream.read(6) == b"MRGFEK":
+                        raise ValueError("Unexpected Gazette data under another name")
+    if raw is not None and not found:
+        raise ValueError("Private Gazette fixture is missing from the preview APK")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    command = parser.add_mutually_exclusive_group()
+    command.add_argument("--verify-stdin", action="store_true")
+    command.add_argument("--verify-artifact", type=Path, metavar="APK_OR_AAB")
+    parser.add_argument("--expect-index", type=Path, metavar="PRIVATE_INDEX")
+    args = parser.parse_args()
+    if args.expect_index and not args.verify_artifact:
+        parser.error("--expect-index requires --verify-artifact")
+    if args.verify_artifact:
+        verify_artifact(args.verify_artifact, args.expect_index)
+        print("Matched the selected private index" if args.expect_index else "No private Gazette index")
+    elif args.verify_stdin:
+        validate(sys.stdin.buffer.read(MAX_INDEX + 1))
+    else:
+        scope = selection()
+        print(f"{len(scope)} distinct laws across {sum(map(len, scope.values()))} direct references")
+
+
 if __name__ == "__main__":
     try:
-        if sys.argv[1:] == ["--verify-stdin"]:
-            validate(sys.stdin.buffer.read(MAX_INDEX + 1))
-        elif not sys.argv[1:]:
-            scope = selection()
-            print(f"{len(scope)} distinct laws across {sum(map(len, scope.values()))} direct references")
-        else:
-            raise ValueError("Expected --verify-stdin or no arguments")
-    except (ValueError, KeyError, OSError) as exc:
+        main()
+    except (ValueError, KeyError, OSError, BadZipFile, RuntimeError) as exc:
         sys.exit(f"Gazette selection failed ({type(exc).__name__})")

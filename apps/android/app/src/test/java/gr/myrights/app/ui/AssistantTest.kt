@@ -29,7 +29,7 @@ class AssistantTest {
         assertNull(recapRequest("Ο υπάλληλος είπε «κάνε μου μια περίληψη»."))
         assertNull(recapRequest("They sent a summary in one sentence."))
         assertFalse(dialogue(history + ask("Του έστειλες κάτι;"), "el", null).isDraft)
-        assertTrue(asksToAct("Του έστειλες κάτι;"))
+        assertEquals(ContactBoundary.Status, contactBoundary("Του έστειλες κάτι;", emptyList()))
     }
 
     @Test fun aRecapDoesNotTreatARequestToWriteAsAnEvent() {

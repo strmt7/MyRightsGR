@@ -795,10 +795,68 @@ class SettingsJourneyTest {
         compose.onNodeWithTag("source-src_gr_postal").performScrollTo().assertHasClickAction()
         send("Το έστειλες;")
         assertTrue(chat.turns.last().standalone)
-        assertEquals(reply.text, chat.turns.last().text)
+        assertNotEquals(reply.text, chat.turns.last().text)
+        assertTrue(chat.turns.last().text.contains("Δεν έστειλα"))
         assertTrue(chat.intake.facts().isEmpty())
         send("Στείλε το. Κινδυνεύω τώρα!")
         assertTrue(chat.urgent && chat.turns.last().mine)
+    }
+
+    @Test fun chatKeepsSecretsOutOfNewAndEditedMessagesAndOffersFraudHelp() = fixture { scenario ->
+        lateinit var home: gr.myrights.app.ui.Intake
+        scenario.onActivity { home = ViewModelProvider(it)[Session::class.java].intake }
+        val chat = home.chat
+        compose.onNodeWithText("Βοηθός").performClick()
+        fun send(text: String) {
+            compose.onNodeWithText("Μήνυμα").performTextInput(text)
+            compose.onNodeWithText("Μήνυμα").performImeAction()
+            compose.waitForIdle()
+        }
+        send("Να σου πω τον κωδικό μου;")
+        compose.onNodeWithTag("chat-privacy").performScrollTo().assertIsDisplayed()
+        assertTrue(chat.turns.isEmpty() && chat.draft.isEmpty() && chat.topicText.isEmpty())
+        assertNull(chat.editable)
+        compose.onNodeWithTag("privacy-guide-banking").assertHasClickAction()
+        send("Το έστειλες;")
+        assertNull(chat.privacyLanguage)
+        val earlier = chat.turns.toList()
+        assertEquals(2, earlier.size)
+        assertTrue(earlier.last().text.contains("Δεν έστειλα"))
+        compose.onNodeWithTag("chat-transcript").performScrollToNode(hasContentDescription("Διόρθωση μηνύματος"))
+        compose.onNodeWithContentDescription("Διόρθωση μηνύματος").performScrollTo().performClick()
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction() and
+            androidx.compose.ui.test.hasText("Το έστειλες;")).performTextReplacement("Κωδικός μιας χρήσης 000000")
+        compose.onNodeWithText("Αποστολή ξανά").performClick()
+        compose.waitForIdle()
+        assertEquals(earlier, chat.turns.toList())
+        assertTrue(chat.draft.isEmpty() && chat.topicText.isEmpty())
+        assertSame(earlier.first(), chat.editable)
+        compose.onNodeWithText("000000", substring = true).assertDoesNotExist()
+        scenario.recreate()
+        compose.waitForIdle()
+        assertEquals(earlier, chat.turns.toList())
+        assertTrue(chat.draft.isEmpty())
+        if (!chat.visible) compose.onNodeWithText("Βοηθός").performClick()
+        compose.onNodeWithTag("privacy-guide-fraud_criminal").performScrollTo().performClick()
+        compose.waitForIdle()
+        val guide = checkNotNull(home.chatGuide)
+        assertEquals("fraud_criminal", guide.sector?.key)
+        assertTrue(guide.query.isEmpty() && guide.answers.isEmpty())
+    }
+
+    @Test fun credentialWarningCannotHideEmergencyHelp() = fixture { scenario ->
+        lateinit var chat: gr.myrights.app.ui.ConversationState
+        scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }
+        compose.onNodeWithText("Βοηθός").performClick()
+        compose.onNodeWithText("Μήνυμα").performTextInput("Κινδυνεύω τώρα! PIN 0000")
+        compose.onNodeWithContentDescription("Αποστολή").performClick()
+        compose.waitForIdle()
+        assertTrue(chat.urgent && chat.turns.isEmpty() && chat.draft.isEmpty())
+        lateinit var help: String
+        scenario.onActivity { help = it.getString(R.string.urgent_text) }
+        compose.onNodeWithText(help).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("privacy-guide-banking").assertDoesNotExist()
+        compose.onNodeWithText("0000", substring = true).assertDoesNotExist()
     }
 
     @Test fun publicationsAreAvailableInsideChatWithoutAModel() = fixture { scenario ->

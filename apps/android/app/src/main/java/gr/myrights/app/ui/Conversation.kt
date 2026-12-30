@@ -235,6 +235,22 @@ internal class ConversationState {
             if (value.isEmpty()) composer = TextFieldState()
             else composer.setTextAndPlaceCursorAtEnd(value)
         }
+    // A warning lives outside the transcript. A rejected edit must not erase a
+    // valid exchange or become the draft restored by Undo or interruption.
+    var privacyLanguage by mutableStateOf<String?>(null)
+        private set
+    fun interceptCredential(text: String, language: String): Boolean {
+        if (!mentionsCredential(GreekTextNormalizer.normalize(text))) return false
+        invalidate()
+        draft = ""
+        privacyLanguage = replyLanguage(listOf(Turn(text, mine = true)), language)
+        if (EmergencyDetector.isEmergency(text)) {
+            urgent = true
+            position = null
+        }
+        return true
+    }
+
     private var submitted by mutableStateOf<Submitted?>(null)
     val editable: Turn? get() = submitted?.prompt?.takeIf { !urgent && draft.isEmpty() }
     var suggested by mutableStateOf<SuggestedAnswer?>(null)
@@ -313,6 +329,7 @@ internal class ConversationState {
         stepIndex: Int? = null
     ) {
         if (mine) {
+            privacyLanguage = null
             submitted = null
             suggested = null
         }
@@ -325,6 +342,7 @@ internal class ConversationState {
         submitted = null
         suggested = null
         turns.clear()
+        privacyLanguage = null
         draft = ""
         topicText = ""
         proposals = emptyList()
@@ -460,13 +478,15 @@ internal fun ConversationPage(
         if (raw.isBlank() || job != null || !foreground) return
         val message = raw.trim()
         focus.clearFocus()
+        if (chat.interceptCredential(message, language)) return
         val fresh = startsNewCase(message)
         val priorTurns = if (fresh) emptyList() else activeCaseTurns(chat.turns)
         val selected = pack
         val withModel = runtime != null && selected != null && useModel
         val intent = requestFor(message)
         val lookup = if (intent == Request.Urgent) null else citations.lookup(message)
-        val action = intent != Request.Urgent && asksToAct(message)
+        val boundary = if (intent == Request.Urgent) null else contactBoundary(message, priorTurns)
+        val action = boundary != null
         val move = if (!fresh && ready && choice != null && !action && lookup == null &&
             (intent == Request.Next || intent == Request.Topic)) stepCommand(message) else null
         val guideVisible = chat.turns.lastOrNull()?.let {
@@ -503,8 +523,8 @@ internal fun ConversationPage(
             return
         }
         if (!fresh && page != null) chat.position = page.copy(boundary = null)
-        if (action) {
-            chat.add(actionLimit(replyLocale), lookup = lookup, standalone = true)
+        if (boundary != null) {
+            chat.add(boundary.reply(replyLocale), lookup = lookup, standalone = true)
             return
         }
         if (lookup != null) {
@@ -578,7 +598,7 @@ internal fun ConversationPage(
 
     val title = stringResource(R.string.ask)
     PageDialog(title, greek, ::closeConversation, actions = {
-        if (chat.turns.isNotEmpty() || chat.draft.isNotEmpty()) {
+        if (chat.turns.isNotEmpty() || chat.draft.isNotEmpty() || chat.privacyLanguage != null) {
             IconButton({ deleting = true }) {
                 Icon(Icons.Outlined.DeleteOutline, if (greek) "Διαγραφή συνομιλίας" else tr("Clear conversation"))
             }
@@ -593,7 +613,7 @@ internal fun ConversationPage(
         editing?.let { original ->
             EditPrompt(original.text, greek, { editing = null }) { updated ->
                 editing = null
-                if (foreground && job == null && chat.rewind(original)) {
+                if (foreground && job == null && !chat.interceptCredential(updated, language) && chat.rewind(original)) {
                     // The current ask callback still belongs to the old page.
                     // Restore first, then submit with the recomposed route and
                     // position. An interrupted edit stays in the composer.
@@ -607,8 +627,11 @@ internal fun ConversationPage(
             resend = null
             if (foreground && job == null && chat.draft == replacement) ask(replacement)
         }
-        LaunchedEffect(chat.turns.size, chat.turns.lastOrNull(), chat.proposals, processing, question, choice?.id, chat.request) {
-            if (chat.turns.isNotEmpty()) {
+        val privacy = chat.privacyLanguage
+        LaunchedEffect(chat.turns.size, chat.turns.lastOrNull(), chat.proposals, processing, question, choice?.id,
+            chat.request, privacy, if (privacy != null) chat.generation else null) {
+            if (privacy != null) list.scrollToItem(chat.turns.size + 1)
+            else if (chat.turns.isNotEmpty()) {
                 // Show the newest answer from its beginning. Keep 112 and the stop action reachable.
                 val tail = processing || chat.urgent || chat.turns.last().mine
                 list.scrollToItem(chat.turns.size + if (tail) 1 else 0)
@@ -617,7 +640,7 @@ internal fun ConversationPage(
         LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("chat-transcript"), state = list, contentPadding = pageInsets,
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
-                ConversationIntro(greek, useModel, chat.turns.isEmpty(), chat.draft.isEmpty()) {
+                ConversationIntro(greek, useModel, chat.turns.isEmpty(), chat.draft.isEmpty() && privacy == null) {
                     chat.draft = it
                 }
             }
@@ -627,9 +650,21 @@ internal fun ConversationPage(
             }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (privacy != null && !chat.urgent) {
+                        CredentialActions(privacy) { topic ->
+                            val guide = Intake().apply {
+                                choose(topic, relevantQuestions(topic.key, catalog, engine).isEmpty())
+                            }
+                            closeConversation()
+                            openGuide(guide, guide.stage)
+                        }
+                    }
                     when {
                         processing -> runtime?.let { AssistantActivity(it, greek, chat.generation) }
-                        chat.urgent -> Primary(stringResource(R.string.urgent_text), onClick = emergency)
+                        chat.urgent -> {
+                            Primary(stringResource(R.string.urgent_text), onClick = emergency)
+                            if (privacy != null) Notice(credentialNotice(privacy))
+                        }
                         chat.turns.lastOrNull()?.lookup != null -> Unit
                         chat.turns.lastOrNull()?.standalone == true && !guideExpanded -> {
                             if (ready || chat.proposals.isNotEmpty()) TextButton({ guideExpanded = true }) {

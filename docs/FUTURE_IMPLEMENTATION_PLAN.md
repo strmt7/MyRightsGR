@@ -1,6 +1,6 @@
 # Implementation and release plan
 
-## Deployment decision on 29 December 2026
+## Deployment decision on 30 December 2026
 
 **Keep the product in internal testing.** The most consequential gap for someone using the app is an unexplained end to a guide. The production bundle also lacks generative conversation. Both must be resolved for the requested product. The outstanding legal reviews, distribution rights, physical device trials and publisher work cannot be replaced by a green build.
 
@@ -34,6 +34,12 @@ The [reference revision](https://github.com/strmt7/MyRightsGR/commit/9262ee965a4
 * [Local generation](../apps/android/app/src/localAi/java/gr/myrights/app/ui/AssistantProvider.kt) and [ordinary release](../apps/android/app/src/release/java/gr/myrights/app/ui/AssistantProvider.kt) have different providers. The local model can conduct a conversation in evaluation. The ordinary AAB cannot. The [runtime inventory](../tools/compliance/generate_sbom.py) and [notice extraction](../apps/android/app/build.gradle.kts) cover the normal distribution graph. The additional inference libraries need their own locked evidence.
 * [Publication lookup](../apps/android/app/src/main/java/gr/myrights/app/ui/Gazette.kt) is a private numerical index pointing to official documents. The archive, the checked law-number sequence, the app catalogue and model weights have separate coverage. A successful lookup proves neither consolidated current law nor full-text retrieval. No training on private conversations or cases.
 * The [CI workflow](../.github/workflows/ci.yml) uploads Android Lint, Ruff and actionlint diagnostics. All three local Lint variants completed with the same Kotlin extension suggestion. The hosted check on the preceding revision also reported two dependency updates. Publisher metadata lists [the runtime](https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-runtime/maven-metadata.xml) and [CCT backend](https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-backend-cct/maven-metadata.xml) at 5.0.1, with [the API](https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-api/maven-metadata.xml) still at 5.0.0. No open Dependabot alerts were returned at that check. The default CodeQL setup was unconfigured. Public visibility alone does not meet the [CodeQL CLI licence](https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md) condition for an open source codebase. Keep the no-fee and proprietary constraints in effect.
+
+### Conversation and package checks on 30 December
+
+The preview distinguishes drafting, a request to send something and a question about delivery. It interrupts likely account secrets before a new or edited turn can reach inference. It also checks proposed model replies. Use the [limitations and test cases](THREAT_MODEL_AND_GDPR_DPIA.md#conversation-boundaries) to test missing and overly broad matches. The prior E4B adapter remains excluded. These controls do not establish model accuracy.
+
+Verify the [actual packages](GUIDE_REVIEW.md#private-law-index) before running tests with a private law index. The standard CI builds must all exclude that index. Keep testing Play packs separately.
 
 ### Progress since the baseline on 29 December
 

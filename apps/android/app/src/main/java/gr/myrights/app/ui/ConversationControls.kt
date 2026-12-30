@@ -106,6 +106,20 @@ internal fun MessageBubble(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun CredentialActions(language: String, open: (Sector) -> Unit) {
+    Column(Modifier.fillMaxWidth().testTag("chat-privacy"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(credentialNotice(language), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = fonts.bodyMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (topic in sectors.filter { it.key == "fraud_criminal" || it.key == "banking" }) {
+                SuggestionChip({ open(topic) }, { Text(topic.localized()) },
+                    modifier = Modifier.testTag("privacy-guide-" + topic.key))
+            }
+        }
+    }
+}
+
 @Composable
 internal fun ConfirmClear(greek: Boolean, dismiss: () -> Unit, clear: () -> Unit) {
     DecisionDialog(

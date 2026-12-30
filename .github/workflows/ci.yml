@@ -92,6 +92,13 @@ jobs:
       - name: Run Kotlin and Android checks
         run: ./gradlew :packages:domain:test :packages:rules:test :packages:retrieval:test :packages:adapters:test :packages:inference:test :apps:android:app:testDebugUnitTest :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest :apps:android:app:lintDebug :apps:android:app:lintRelease :apps:android:app:assembleAssistant :apps:android:app:lintAssistant :apps:android:app:bundleRelease --no-daemon --max-workers=2
 
+      - name: Check that the standard builds exclude private law indexes
+        run: |
+          out=apps/android/app/build/outputs
+          for package in apk/debug/app-debug.apk apk/assistant/app-assistant.apk bundle/release/app-release.aab; do
+            python3 tools/ingest/gazette_scope.py --verify-artifact "$out/$package"
+          done
+
       - name: Verify that the assistant APK is offline and contains no model files
         run: |
           apk=apps/android/app/build/outputs/apk/assistant/app-assistant.apk

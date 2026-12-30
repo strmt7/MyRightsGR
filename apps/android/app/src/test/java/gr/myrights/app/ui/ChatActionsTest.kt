@@ -17,7 +17,7 @@ class ChatActionsTest {
             "Έχεις επικοινωνήσει μαζί τους;", "Εστάλη το μήνυμα;", "mporeis na to steileis?",
             "A mund ta dërgosh?", "Poți să o trimiți?", "Моля, изпратете го.",
             "Можеш ли да га пошаљеш?", "Benim adıma gönderir misin?"
-        )) assertTrue(request, asksToAct(request))
+        )) assertNotNull(request, contactBoundary(request, emptyList()))
         for (request in listOf(
             "I contacted them.", "They called me.", "What should I send next?",
             "Can you ask them to send a cable?", "Where do I file this?", "Email address for the office?",
@@ -25,7 +25,7 @@ class ChatActionsTest {
             "Τι να τους στείλω;", "Μου έστειλαν απάντηση.", "Έστειλα μήνυμα.",
             "Γράψε μου ένα μήνυμα. Στείλτε μου το δέμα.", "«Στείλε το» σημαίνει τι;",
             "Να το υποβάλω εγώ;", "Στείλε μου ένα παράδειγμα.", "Bu mesajı nasıl gönderebilirim?"
-        )) assertFalse(request, asksToAct(request))
+        )) assertNull(request, contactBoundary(request, emptyList()))
     }
 
     @Test fun aModelCannotPromiseActionsOrAssertItHasProofOfAnExchange() {
@@ -70,7 +70,7 @@ class ChatActionsTest {
             "bg" to "Напишете съобщение.", "sr" to "Напиши ми поруку.",
             "tr" to "Bir mesaj yazar mısın?"
         )) {
-            assertFalse(asksToAct(message))
+            assertNull(contactBoundary(message, emptyList()))
             assertTrue(language, dialogue(listOf(user(message)), language, null).isDraft)
         }
     }

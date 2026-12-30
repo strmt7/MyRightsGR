@@ -8,9 +8,10 @@ from contextlib import closing
 from datetime import date
 from pathlib import Path
 from unittest.mock import patch
+from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile
 
 import export_gazette as gazette
-from gazette_scope import Reference, validate
+from gazette_scope import Reference, validate, verify_artifact
 
 
 class GazetteTest(unittest.TestCase):
@@ -70,6 +71,65 @@ class GazetteTest(unittest.TestCase):
 
     def build(self):
         return gazette.build(self.root, self.cutoff)
+
+    def package(self, *files, bundle=False):
+        path = self.root / ("app.aab" if bundle else "app.apk")
+        with ZipFile(path, "w", ZIP_DEFLATED) as z:
+            z.writestr("base/manifest/AndroidManifest.xml" if bundle else "AndroidManifest.xml", b"fixture")
+            z.writestr("base/assets/catalog.json" if bundle else "assets/catalog.json", b"{}")
+            for name, data in files:
+                z.writestr(name, data)
+        return path
+
+    def test_artifact_requires_the_selected_index_in_the_expected_build_only(self):
+        gazette.export(self.root, self.output, self.cutoff)
+        fixture = ("assets/gazette.mrg", self.build())
+        apk = self.package(fixture)
+        verify_artifact(apk, self.output)
+        with self.assertRaises(ValueError):
+            verify_artifact(apk)
+        verify_artifact(self.package())
+        with self.assertRaises(ValueError):
+            verify_artifact(apk, self.output)
+        verify_artifact(self.package(bundle=True))
+        with self.assertRaises(ValueError):
+            verify_artifact(self.package(("base/" + fixture[0], fixture[1]), bundle=True))
+        with self.assertRaises(ValueError):
+            verify_artifact(self.package(fixture, bundle=True), self.output)
+
+    def test_artifact_rejects_replaced_invalid_duplicated_or_renamed_indexes(self):
+        gazette.export(self.root, self.output, self.cutoff)
+        raw = self.build()
+        name = "assets/gazette.mrg"
+        body = gazette.HEADER.pack(gazette.MAGIC, 20031230, 3) + raw[gazette.HEADER.size:-32]
+        other = body + hashlib.sha256(body).digest()
+        validate(other)
+        self.assertNotEqual(other, raw)
+        with self.assertRaises(ValueError):
+            verify_artifact(self.package((name, other)), self.output)
+        for alias in ("assets/second.MRG", "assets/../gazette.mrg", "res/raw/gazette",
+                      "assets/laws.bin", "assets/subfolder/legacy.db"):
+            with self.subTest(alias=alias), self.assertRaises(ValueError):
+                verify_artifact(self.package((name, raw), (alias, raw)), self.output)
+        with self.assertWarns(UserWarning):
+            duplicate = self.package((name, raw), (name, raw))
+        with self.assertRaises(ValueError):
+            verify_artifact(duplicate, self.output)
+        with self.assertRaises(ValueError):
+            verify_artifact(self.package(("base/assets/cache", b"MRGFEK1\n"), bundle=True))
+        self.output.write_bytes(raw[:-1])
+        with self.assertRaises(ValueError):
+            verify_artifact(self.package((name, raw[:-1])), self.output)
+
+    def test_artifact_cannot_be_an_empty_or_unreadable_archive(self):
+        path = self.root / "app.apk"
+        with ZipFile(path, "w"):
+            pass
+        with self.assertRaises(ValueError):
+            verify_artifact(path)
+        path.write_bytes(b"fixture")
+        with self.assertRaises(BadZipFile):
+            verify_artifact(path)
 
     def test_numeric_only_snapshot_is_deterministic_with_shared_issue_and_reversed_dates(self):
         payload = self.build()

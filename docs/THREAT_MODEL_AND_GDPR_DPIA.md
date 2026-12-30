@@ -17,6 +17,12 @@
 | Supply-chain / copyleft contamination | Pinned versions in `libs.versions.toml`, `license-policy.json`, `check_all.py`, SPDX 2.3 SBOM | Re-audit full transitive Gradle lockfile before Play Store upload |
 | Personal data leak in Git repo | `.gitleaks.toml` + `check_all.py` scan for personal names, emails, private keys, AMKA, local paths | Keep signing material and personal inputs outside Git. Review visibility and hosting costs with the publisher. |
 
+### Conversation boundaries
+
+A warning can interrupt an attempted chat message or edit before it joins the conversation or reaches inference. The warning offers independent fraud and banking guides. Immediate danger takes priority. A blocked edit must preserve the earlier message and confirmed answers. Asking who received a draft cannot set delivery status or create a case event.
+
+This is a language filter for common passwords, PINs and verification codes. It may miss unlabeled values, unfamiliar wording and other personal data. It may also interrupt a legitimate description of fraud. It cannot retract input from the keyboard, clipboard, accessibility or speech providers, guarantee memory erasure, or protect unrelated forms. Review both missed disclosures and false alarms with synthetic examples. Never collect actual blocked text for that review.
+
 ## 2. GDPR / DPIA Screening (Regulation (EU) 2016/679)
 
 See the [data flows and publication review](PRIVACY_AND_STORE_REVIEW.md). The publisher must assess each purpose, the roles of the platform and any service providers, and risks from sensitive cases, voice, support and exported copies. The app does not upload case records. Local processing can still create legal duties. The assessment of whether a DPIA is required remains open. Erasing a case cannot recall exports, screen captures or any information already shared outside the app.

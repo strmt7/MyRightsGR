@@ -914,6 +914,7 @@ internal fun screenReply(raw: String, request: Dialogue): ScreenedReply {
         .replace(Regex("""(?m)^[ \t]*[1-9][.)][ \t]+(?=\p{L})"""), "• ")
     if (text.isEmpty() || text.length > 1600) return ScreenedReply.Withheld
     val words = GreekTextNormalizer.normalize(text)
+    if (mentionsCredential(words)) return ScreenedReply.Withheld
     if (unsupportedContact(text, words, request)) return ScreenedReply.UnsupportedAction
     if (request.order?.let { !OrderFacts.agrees(text, it.count) } == true) return ScreenedReply.Withheld
     if (text.any { it.isDigit() } || restricted.containsMatchIn(text)) return ScreenedReply.Withheld
@@ -932,7 +933,7 @@ internal fun screenReply(raw: String, request: Dialogue): ScreenedReply {
     if (text.length > 100 && text.windowed(32, 16).groupingBy { it }.eachCount().any { it.value >= 3 }) return ScreenedReply.Withheld
     val order = request.order ?: return ScreenedReply.Accepted(text)
     val lead = GreekTextNormalizer.normalize(order.opening)
-    if (restricted.containsMatchIn(order.opening) || identifiers.containsMatchIn(lead) ||
+    if (mentionsCredential(lead) || restricted.containsMatchIn(order.opening) || identifiers.containsMatchIn(lead) ||
         unsupportedClaim.containsMatchIn(lead) || unsupportedContact(order.opening, lead, request)) return ScreenedReply.Withheld
     val closing = order.closing(text, request.account) ?: return ScreenedReply.Withheld
     return ScreenedReply.Accepted(order.opening + " " + closing)

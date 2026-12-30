@@ -79,9 +79,18 @@ python tools/ingest/export_gazette.py --archive "$ARCHIVE" --output "$INDEX" --c
 ./gradlew --offline --max-workers=1 "-PmyrightsGazette=$INDEX" :apps:android:app:assembleDebug :apps:android:app:assembleDebugAndroidTest :apps:android:app:assembleAssistant :apps:android:app:bundleRelease
 ```
 
-3. Use a disposable debug install with an empty vault. Run `SettingsJourneyTest#gazetteReadingStaysSeparateFromCaseFacts` with `disposableVault=true` and `gazetteFixture=true`. Check the year, calendar date, PDF page and issue. Check that the unrelated Law 2848/2000 stays out of the results. Validate the original PDFs separately.
-4. Check that the debug and assistant APKs contain exactly the supplied `assets/gazette.mrg`. Build again without the property and check that neither contains it. The release bundle must exclude it in both builds. A checksum detects transfer damage. It cannot certify authorship, legal accuracy, rights or currency.
-5. For a separate trial with an on-demand index, follow [Play delivery](PLAY_DELIVERY.md). Use one delivery method per build.
+3. Check the actual packages **before** installing them. Run these commands separately and stop on any error. The verifier checks the selected laws and exact index bytes, rejects additional copies and checks assets and raw resources for misplaced index data. It does not check the signing certificate.
+
+```sh
+out=apps/android/app/build/outputs
+python tools/ingest/gazette_scope.py --verify-artifact "$out/apk/debug/app-debug.apk" --expect-index "$INDEX"
+python tools/ingest/gazette_scope.py --verify-artifact "$out/apk/assistant/app-assistant.apk" --expect-index "$INDEX"
+python tools/ingest/gazette_scope.py --verify-artifact "$out/bundle/release/app-release.aab"
+```
+
+4. Use a disposable debug install with an empty vault. Run `SettingsJourneyTest#gazetteReadingStaysSeparateFromCaseFacts` with `disposableVault=true` and `gazetteFixture=true`. Check the year, calendar date, PDF page and issue. Check that the unrelated Law 2848/2000 stays out of the results. Validate the original PDFs separately.
+5. Build again without `-PmyrightsGazette`. Repeat all three checks, this time omitting `--expect-index "$INDEX"` for both APKs. All three builds must exclude the index. A checksum detects transfer damage. It cannot certify authorship, legal accuracy, rights or currency.
+6. For a separate trial with an on-demand index, follow [Play delivery](PLAY_DELIVERY.md). Use one delivery method per build.
 
 ## Coverage checks
 
