@@ -748,6 +748,26 @@ def build_cases() -> list[dict]:
             cases[-1]["expected_explanations"] = (
                 ["proc_hli_named_dispute/wants_anonymous/true"] if facts["wants_anonymous"] else []
             )
+    for in_court in (False, True, None):
+        for goal in ("individual_redress", "supervisory_report", None):
+            data = dict(sector="public_admin", counterparty_type="public_authority", public_scope="gr_eu")
+            missing = []
+            expected = ["proc_synigoros_politi"]
+            if in_court is None:
+                missing.append("court_filed")
+            else:
+                data["court_filed"] = in_court
+                if not in_court:
+                    expected.append("proc_solvit_eu_public")
+            if goal is None:
+                missing.append("desired_outcome")
+            else:
+                data["desired_outcome"] = goal
+                if goal == "supervisory_report":
+                    expected.append("proc_aead_transparency")
+            add("public_admin", "el", "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+                data, expected, missing=missing, cats=["public_admin"], tags=["public_admin", "exact"])
+            cases[-1]["expected_explanations"] = ["proc_solvit_eu_public/court_filed/true"] if in_court else []
     return cases
 
 

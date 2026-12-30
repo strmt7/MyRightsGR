@@ -49,6 +49,53 @@ class ArticleLookupTest {
         )) assertEquals(query, expected, find(query).focus)
     }
 
+    @Test fun articleNamesWorkWithoutHardCodingCaseFactsOrSelectingTheFirstVersion() {
+        val expected = ArticleFocus.Found("src_gdpr_2016_679", "15")
+        for (text in listOf(
+            "Άρθρο 15 του ΓΚΠΔ", "Άρθρο 15 του Γ.Κ.Π.Δ.", "GDPR art. 15", "Ti leei to arthro 15 tou GKPD?",
+            "Articolul 15 RGPD", "Чл. 15 ОРЗД", "Neni 15 GDPR", "Члан 15 GDPR", "GDPR 15. maddesi",
+            "GDPR (ΕΕ) 2016/679 άρθρο 15", "Article 15, CELEX 32016R0679"
+        )) assertEquals(text, expected, find(text).focus)
+        val need = find("Άρθρο 15;")
+        assertEquals(expected, find("ΓΚΠΔ.", need).focus)
+        assertEquals(expected, find("Γ. Κ. Π. Δ.", need).focus)
+        assertNull(index.forConversation("Άλλαξε η πολιτική μας για τον Γ.Κ.Π.Δ.", need))
+        assertEquals(expected, find("CELEX: 32016R0679", need).focus)
+        assertEquals(expected, find("Regulation (EU) 2016/679", need).focus)
+        assertNull(index.forConversation("Does my employer comply with GDPR?", need))
+        assertEquals(ArticleFocus.Separate, find("DSA, GDPR, άρθρο 15").focus)
+        assertEquals(ArticleFocus.Separate, find("ΓΚΠΔ και Ν. 4967/2022, άρθρο 15").focus)
+        assertNull(index.forConversation("Our GDPRpolicy changed"))
+        assertEquals(ArticleFocus.NotCovered("150"), find("Art. 150 GDPR").focus)
+        val versions = find("Article 9 of Directive 2011/83/EU")
+        assertEquals(ArticleFocus.NeedEdition("9"), versions.focus)
+        assertEquals(2, versions.ids.size)
+        assertNull(find("Ν. 4967/2022", versions).focus)
+        val original = find("CELEX 32011L0083", versions)
+        assertEquals(listOf("src_rights_2011"), original.ids)
+        assertFalse(original.focus is ArticleFocus.NeedEdition)
+        assertNotNull(original.focus)
+        assertEquals(listOf("src_eu_2011_83"), find("02011L0083-20260927", versions).ids)
+    }
+
+    @Test fun euInstrumentTypeAppliesInEverySupportedLanguage() {
+        val query = find("Article 140")
+        val expected = ArticleFocus.Found("src_eu_food_report", "140")
+        for (label in listOf("Κανονισμού (ΕΕ)", "kanonismou", "Regulation (EU)", "Rregullorja (BE)",
+            "Regulamentul (UE)", "Регламент (ЕС)", "Уредба (ЕУ)")) {
+            assertEquals(label, expected, find("$label 2017/625", query).focus)
+            assertFalse(find("Article 45 of $label 4967/2022").focus is ArticleFocus.Found)
+        }
+        assertEquals(expected, find("2017/625 sayılı Tüzük", query).focus)
+        assertEquals(ArticleFocus.Found("src_eu_food", "9"),
+            find("Και το άρθρο 9;", find("Κανονισμός 2017/625", query)).focus)
+        for (label in listOf("Οδηγίας", "Directive", "Direktiva", "Directiva", "Директива", "Директиве")) {
+            assertTrue(label, find("Article 140, $label 2017/625").ids.isEmpty())
+        }
+        assertTrue(find("2017/625 sayılı Yönerge", query).ids.isEmpty())
+        assertNull(find("I checked Regulation 2017/625 but have a new question", query).focus)
+    }
+
     @Test fun correctionsAndClarificationsCanChangeTheArticleOrTheAct() {
         val incomplete = find("Τι λέει το άρθρο 45;")
         assertEquals(ArticleFocus.NeedDocument("45"), incomplete.focus)

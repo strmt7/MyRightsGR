@@ -9,6 +9,7 @@ internal sealed interface ArticleFocus {
     data class Found(val sourceId: String, val article: String) : ArticleFocus
     data class NotCovered(val article: String) : ArticleFocus
     data class NeedDocument(val article: String) : ArticleFocus
+    data class NeedEdition(val article: String) : ArticleFocus
     data object Separate : ArticleFocus
 }
 
@@ -51,17 +52,55 @@ private fun requestingArticle(message: String): AskedArticle? {
 
 private val marks = Regex("""\p{M}+""")
 
+// Short names are unambiguous in an article request or as the entire
+// reply to a clarification. "Does my employer follow GDPR?" stays a
+// question about the reader's situation and must not turn into a lookup.
+private val shortNames = mapOf(
+    "32016R0679" to listOf("GDPR", "ΓΚΠΔ", "GKPD", "RGPD", "ОРЗД"),
+    "32022R2065" to listOf("DSA"),
+    "32024R1689" to listOf("AI Act")
+)
+
+internal fun SourceRecord.shortNamesForSearch(): List<String> = celex?.let(shortNames::get).orEmpty()
+
+private val familiarActs = shortNames.mapValues { (_, names) ->
+    val terms = names.joinToString("|") { name ->
+        if (' ' in name) name.split(' ').joinToString("""\s+""", transform = { Regex.escape(it) })
+        else name.toList().joinToString("""(?:\.\s*)?""") { Regex.escape(it.toString()) }
+    }
+    Regex("""(?<![\p{L}\d])(?:$terms)(?![\p{L}\d])""", RegexOption.IGNORE_CASE)
+}
+
+private fun instrumentReply(message: String) = message.trim().trimEnd('.', ';', ';', '!', '?').trimEnd()
+
 internal fun CitationIndex.forConversation(message: String, previous: CitationResult? = null): CitationResult? {
-    val result = lookup(message)
     val request = requestingArticle(message)
+    val short = instrumentReply(message)
+    val named = familiarActs.filterValues { marker ->
+        if (request != null) marker.containsMatchIn(message) else marker.matches(short)
+    }.keys
+    val direct = lookup(message)
+    val result = if (named.isEmpty()) direct else {
+        val known = named.mapNotNull { lookup("CELEX $it") }
+        val identified = known.singleOrNull()
+        if (identified == null || direct != null && (direct.ids.toSet() != identified.ids.toSet() ||
+                direct.publications != 1 || direct.missing.isNotEmpty())) {
+            return emptyCitation.copy(focus = ArticleFocus.Separate)
+        }
+        identified
+    }
     if (request?.number == "") {
         return (result ?: emptyCitation).copy(focus = ArticleFocus.Separate)
     }
-    val pending = previous?.focus as? ArticleFocus.NeedDocument
+    val pending = when (val focus = previous?.focus) {
+        is ArticleFocus.NeedDocument -> focus.article
+        is ArticleFocus.NeedEdition -> focus.article.takeIf { result?.ids?.any(previous.ids::contains) == true }
+        else -> null
+    }
     // An answer to "Which document?" must name one, not introduce an
     // unrelated case mentioning legislation. Never inherit across a new case.
-    val article = request?.number ?: pending?.article?.takeIf {
-        result != null && bareInstrument.matches(message.trim())
+    val article = request?.number ?: pending?.takeIf {
+        result != null && (named.size == 1 || bareInstrument.matches(short) || isEuCitation(short))
     } ?: return result
     val current = result ?: previous?.takeIf {
         request?.followUp == true && it.ids.isNotEmpty() && it.missing.isEmpty() &&
@@ -71,7 +110,10 @@ internal fun CitationIndex.forConversation(message: String, previous: CitationRe
     val documents = current.ids.mapNotNull { byId[it] }
     val edition = documents.map { it.url.substringBefore('#') to it.contentHash }.distinct()
     if (current.missing.isNotEmpty() || edition.size != 1 || current.publications != 1) {
-        return current.copy(focus = ArticleFocus.Separate)
+        val oneAct = current.publications == 1 && current.missing.isEmpty() && documents.isNotEmpty() &&
+            documents.all { it.celex != null } &&
+            documents.map { it.celex.orEmpty().drop(1).take(9) }.distinct().size == 1
+        return current.copy(focus = if (oneAct) ArticleFocus.NeedEdition(article) else ArticleFocus.Separate)
     }
     val references = documents.filter { source -> source.provisions.any { it.article == article } }
     val focus = when (references.size) {

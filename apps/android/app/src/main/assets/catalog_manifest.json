@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "catalog_version": "2026.12.30.2",
+  "catalog_version": "2026.12.30.3",
   "created_at": "2026-12-30T00:00:00Z",
   "expires_at": "2027-03-30T00:00:00Z",
   "min_app_version": 1,
-  "sha256": "a90ddbd5317c39b224b31c5d6b0e759ea761b52203b8d781b3c830e4b23ae613",
-  "size": 984620,
+  "sha256": "e7a0d6e55da2c992ab461659007b2f323885a21d95862fa48b61bd5911fe83d9",
+  "size": 1009740,
   "signature": "UNSIGNED_DRAFT_BUILD",
   "key_id": "unsigned-draft"
 }

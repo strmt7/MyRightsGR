@@ -152,6 +152,12 @@ internal fun MissingAnswers(
 
 @Composable
 internal fun QuestionHelp(field: Question, catalog: CatalogPackage, greek: Boolean) {
+    if (field.key == "public_scope") {
+        Text(if (greek) "Στον Ευρωπαϊκό Οικονομικό Χώρο (ΕΟΧ) ανήκουν οι χώρες της ΕΕ, η Ισλανδία, το Λιχτενστάιν και η Νορβηγία. Ένα παράδειγμα είναι η αναγνώριση στην Ελλάδα χρόνου ασφάλισης από εργασία σε άλλη χώρα του ΕΟΧ."
+            else tr("The European Economic Area (EEA) includes the EU countries, Iceland, Liechtenstein and Norway. One example is asking Greece to recognise social insurance periods from work in another EEA country."), style = fonts.bodySmall)
+        ReferenceLink("src_eu_solvit", catalog, greek, tagPrefix = "question")
+        ReferenceLink("src_solvit", catalog, greek, tagPrefix = "question")
+    }
     if (field.key == "wants_anonymous") {
         Text(if (greek) "Μπορείτε να ζητήσετε έλεγχο ανώνυμα. Για να συζητηθεί η διαφορά σας με τον εργοδότη, χρειάζεται αίτηση με τα στοιχεία σας."
             else tr("You can ask for an inspection anonymously. To have your dispute heard with your employer, you’ll need to give your details on the application."), style = fonts.bodySmall)

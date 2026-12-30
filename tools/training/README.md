@@ -5,10 +5,10 @@ This is an offline development experiment with the text backbone of [Gemma 4 E4B
 ## Scope of the examples
 
 * [Reading questions](reading.json) cover each Greek statute reference selected by [the same scope as the phone index](../ingest/gazette_scope.py). Each pair of original Greek and English examples is bound to the source ID, year, statute number and PDF location. Some questions are written in Greeklish. The prompt includes the related guide titles, a reference, a short project-authored note and checked publication details. Several references can point to different articles of one law.
-* [Article questions](provisions.json) use a project-authored explanation of one provision and the civil, employment or tax question it helps answer. Each example must match the cited document, article, PDF page, digest and guide. Check all companion sources in the same guide, for example when a second provision limits application to newer sales contracts. The training run reads the local originals to check the publication references. A matching digest does not establish that an explanation is correct or current.
+* [Article questions](provisions.json) use a project-authored explanation of one provision and a question it helps answer about sales, work, tax, data protection or food controls. Each example must match the cited document, article, PDF page, digest and guide. Check all companion sources in the same guide, for example when a second provision limits application to newer sales contracts. The training run reads the local originals to check the publication references. A matching digest does not establish that an explanation is correct or current.
 * [Conversations](dialogues.json) and [follow-ups](followups.json) are invented examples of drafting, correction, role changes, promises, uncertainty and language switching. No imported cases, transcripts, device data, feedback or raw OCR are accepted. Do not copy real complaints into fixtures. Adding a newly cited law without its corresponding example fails the scope check.
 * [Development probes](evaluation.json) and [additional questions](challenge.json) are held out of the training loop. Probes include incomplete evidence, competing citations, invented facts and follow-ups. They share subject areas with training. The authors can read them. They are unsuitable for independent qualification.
-* The scope excludes uncited laws, copyrighted commentary and third-party web copy. Broader material, including applicable EU instruments, circulars, unrepresented provisions of presidential decrees, repeals and subsequent changes, still needs a separate mapping by provision, date, procedure and permitted use. Only the cited metadata and written examples enter this experiment. **It does not train on the complete text of the laws.**
+* The scope excludes uncited laws, copyrighted commentary and third-party web copy. Broader material, including other provisions of EU instruments, circulars, unrepresented provisions of presidential decrees, repeals and subsequent changes, still needs a separate mapping by provision, date, procedure and permitted use. Only the cited metadata and written examples enter this experiment. **It does not train on the complete text of the laws.**
 
 ## Run privately
 
@@ -49,3 +49,18 @@ A [PEFT checkpoint](https://huggingface.co/docs/peft/developer_guides/checkpoint
 Reading all 36 responses exposed a serious regression. The original model acknowledged that the offer might not apply. Its adapted answer treated a conditional refund as established. Both models confused receiving a letter with sending it, omitted the law number in one citation and failed to explicitly discourage password sharing. The adapted model answered a corrected meeting location more directly. Improved likelihood on reference text did not establish better judgment. The lexical screen also missed changes of speaker and rejected valid paraphrases.
 
 Handle actions, delivery status and credentials at the application boundary. Require evidence for each case fact and keep missing conditions visible. Revisit the training mix and evaluate new candidates on broader scenarios before mobile conversion. These prompts are now known regression examples. Keep a separate, unseen evaluation set for qualification.
+
+## Second candidate, 30 December 2026
+
+**Rejected.** Run `f70de79e2d38951340b14995e865f1f7dabd9bd9c2ba59b6a017cb4b80e8cede` at revision `6e89e05` used 220 examples and 14 updates. The inputs included questions on 19 provisions, 49 publication references for 34 national laws and 84 dialogue examples. This was an offline CPU experiment. No adapter was added to the app.
+
+| Development measure | Original | With adapter |
+| --- | ---: | ---: |
+| Mean negative log likelihood per target token | 2.0893 | 2.0692 |
+| Dialogue answers passing the word checks | 20/32 | 20/32 |
+| Answers with a supplied provision passing the word checks | 2/8 | 2/8 |
+| Answers cut off during generation | 2/40 | 2/40 |
+
+Of 40 greedy responses, 39 matched the original text exactly. In the one changed answer the model lost a detail about a key. The responses still switched who had sent a shipment, assumed what a public body had received and omitted the need for service of a claim when explaining a period for severance. A correct refusal to guarantee a loan item failed a word check. One answer on dismissal and another on the timing of a tax appeal ran out of space. The screen misses meaning in both directions. The first and second experiments have different development sets.
+
+Test the cost and quality of concise prompts and adequate answer length separately from the effect of training. Preserve role, negation, time, conditions and the requested action in evaluation. Compare a frozen base before tuning, keep new examples apart from the assessment, and check performance on the intended mobile runtime. Expanding the current data with questions about EU instruments does not change the results of this experiment.

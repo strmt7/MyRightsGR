@@ -345,6 +345,28 @@ class IntakeTest {
         }
     }
 
+    @Test fun aGreekAuthorityMayAlsoBePartOfACrossBorderDispute() {
+        val state = Intake()
+        state.choose(sectors.first { it.key == "public_admin" })
+        fun routes() = engine.route(state.facts()).eligible.map { it.procedure.id }.toSet()
+        state.answer("counterparty_type", "public_authority")
+        state.answer("public_scope", "gr_eu")
+        assertTrue(state.isRelevant("court_filed"))
+        assertTrue(state.isRelevant("desired_outcome"))
+        state.answer("desired_outcome", "individual_redress")
+        assertFalse("proc_solvit_eu_public" in routes())
+        state.answer("court_filed", "false")
+        assertEquals(setOf("proc_solvit_eu_public", "proc_synigoros_politi"), routes())
+        state.answer("court_filed", "true")
+        assertFalse("proc_solvit_eu_public" in routes())
+        state.answer("public_scope", "eu_right")
+        assertFalse("desired_outcome" in state.facts())
+        assertTrue(routes().isEmpty())
+        state.answer("public_scope", "gr")
+        assertFalse("court_filed" in state.facts())
+        assertFalse("proc_solvit_eu_public" in routes())
+    }
+
     @Test fun changingJurisdictionRemovesInapplicableAnswers() {
         val state = Intake()
         state.choose(sectors.first { it.key == "public_admin" })

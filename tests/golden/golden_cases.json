@@ -12216,5 +12216,283 @@
     "expected_explanations": [
       "proc_hli_named_dispute/wants_anonymous/true"
     ]
+  },
+  {
+    "id": "GC-0456",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "court_filed": false,
+      "desired_outcome": "individual_redress"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi",
+      "proc_solvit_eu_public"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0457",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "court_filed": false,
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi",
+      "proc_solvit_eu_public",
+      "proc_aead_transparency"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0458",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "court_filed": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi",
+      "proc_solvit_eu_public"
+    ],
+    "expected_missing_facts": [
+      "desired_outcome"
+    ],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0459",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "court_filed": true,
+      "desired_outcome": "individual_redress"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_solvit_eu_public/court_filed/true"
+    ]
+  },
+  {
+    "id": "GC-0460",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "court_filed": true,
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi",
+      "proc_aead_transparency"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_solvit_eu_public/court_filed/true"
+    ]
+  },
+  {
+    "id": "GC-0461",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "court_filed": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi"
+    ],
+    "expected_missing_facts": [
+      "desired_outcome"
+    ],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_solvit_eu_public/court_filed/true"
+    ]
+  },
+  {
+    "id": "GC-0462",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "desired_outcome": "individual_redress"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi"
+    ],
+    "expected_missing_facts": [
+      "court_filed"
+    ],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0463",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi",
+      "proc_aead_transparency"
+    ],
+    "expected_missing_facts": [
+      "court_filed"
+    ],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0464",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi"
+    ],
+    "expected_missing_facts": [
+      "court_filed",
+      "desired_outcome"
+    ],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": []
   }
 ]

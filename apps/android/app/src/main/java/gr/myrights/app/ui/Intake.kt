@@ -276,8 +276,8 @@ internal class Intake {
         }
         if (choices["counterparty_type"] != "public_authority") return false
         return when (key) {
-            "court_filed" -> choices["public_scope"] == "eu_right"
-            "desired_outcome" -> choices["public_scope"] == "gr"
+            "court_filed" -> choices["public_scope"] in setOf("eu_right", "gr_eu")
+            "desired_outcome" -> choices["public_scope"] in setOf("gr", "gr_eu")
             else -> true
         }
     }

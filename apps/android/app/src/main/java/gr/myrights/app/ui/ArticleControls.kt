@@ -23,6 +23,9 @@ internal fun CitationResult.reply(greek: Boolean): String = when (val target = f
     is ArticleFocus.NeedDocument -> articleLabel(target.article, greek) + "\n" +
         if (greek) "Ποιο κείμενο εννοείτε; Γράψτε τον αριθμό και το έτος του, για παράδειγμα «Ν. 4967/2022»."
         else tr("Which document do you mean? Enter its number and year, for example “Law 4967/2022”.")
+    is ArticleFocus.NeedEdition -> articleLabel(target.article, greek) + "\n" +
+        if (greek) "Υπάρχουν διαφορετικές εκδόσεις. Επιλέξτε το κείμενο που θέλετε να διαβάσετε ή γράψτε τον κωδικό CELEX της έκδοσης."
+        else tr("There are several versions. Choose a text to read or enter its CELEX code.")
     is ArticleFocus.NotCovered -> articleLabel(target.article, greek) + "\n" +
         if (greek) "Δεν έχω σύνοψη γι’ αυτό το άρθρο. Στο πλήρες κείμενο μπορείτε να το αναζητήσετε με τον αριθμό του."
         else tr("I don’t have a summary for this article. You can search the full text by article number.")
@@ -104,6 +107,26 @@ internal fun CitationDetails(result: CitationResult, catalog: CatalogPackage, gr
             } else {
                 Text(if (greek) "Ο σύνδεσμος δεν είναι διαθέσιμος ακόμη." else tr("This link isn’t available yet."),
                     style = fonts.bodySmall)
+            }
+        }
+        is ArticleFocus.NeedEdition -> {
+            // Do not open the first version or jump to its default article.
+            val candidates = result.ids.mapNotNull { catalog.sourceById(it) }.groupBy { it.celex }
+            val repository = (LocalContext.current.applicationContext as MyRightsApplication).catalogRepository
+            for ((code, group) in candidates) {
+                val source = group.firstOrNull { it.articleNote(requested.article) != null } ?: group.first()
+                val passage = source.articleNote(requested.article)
+                val page = passage?.let { repository.provisionLink(source, it) }
+                val url = page ?: repository.readingLink(source)?.let {
+                    java.net.URI(it.toASCIIString().substringBefore('#'))
+                } ?: continue
+                val label = when {
+                    code == null -> continue
+                    code.startsWith('0') -> if (greek) source.titleEl else tr(source.titleEn)
+                    greek -> "Αρχικό κείμενο"
+                    else -> tr("Original publication")
+                }
+                ReadingButton(url, source.id, greek, label + "\nCELEX " + code, "edition")
             }
         }
         is ArticleFocus.NeedDocument -> Unit

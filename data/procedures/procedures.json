@@ -4043,9 +4043,30 @@
     "summary_en": "If you’re having trouble with a public service, check whether the Greek Ombudsman can intervene. Keep a copy of the request you sent to the service.",
     "keywords": ["δημοσιο", "υπηρεσια", "δημος", "κακοδιοικηση", "καθυστερηση δημοσιου", "συνηγορος του πολιτη", "διακρισεις", "greek ombudsman", "public authority", "municipality", "maladministration", "discrimination", "dimosio"],
     "predicates": [
-      { "fact_key": "sector", "op": "in", "value": ["public_admin", "discrimination"], "critical": true },
-      { "fact_key": "counterparty_type", "op": "equals", "value": "public_authority", "critical": true },
-      { "fact_key": "public_scope", "op": "equals", "value": "gr", "critical": true }
+      {
+        "fact_key": "sector",
+        "op": "in",
+        "value": [
+          "public_admin",
+          "discrimination"
+        ],
+        "critical": true
+      },
+      {
+        "fact_key": "counterparty_type",
+        "op": "equals",
+        "value": "public_authority",
+        "critical": true
+      },
+      {
+        "fact_key": "public_scope",
+        "op": "in",
+        "value": [
+          "gr",
+          "gr_eu"
+        ],
+        "critical": true
+      }
     ],
     "exclusions_el": [
       "Οι διαφορές με ιδιωτικές επιχειρήσεις είναι γενικά εκτός αρμοδιότητάς του. Υπάρχουν ειδικές εξαιρέσεις για θέματα διακρίσεων ή δικαιωμάτων του παιδιού.",
@@ -4156,10 +4177,36 @@
     "summary_en": "You can report suspected corruption, fraud, conflicts of interest or other misconduct in the public sector.",
     "keywords": ["εαδ", "διαφανεια", "διαφθορα", "ακεραιοτητα", "δημοσιο ελεγχος", "transparency", "corruption", "nta", "aead"],
     "predicates": [
-      { "fact_key": "sector", "op": "equals", "value": "public_admin", "critical": true },
-      { "fact_key": "counterparty_type", "op": "equals", "value": "public_authority", "critical": true },
-      { "fact_key": "public_scope", "op": "equals", "value": "gr", "critical": true },
-      { "fact_key": "desired_outcome", "op": "in", "value": ["supervisory_report", "inspection"], "critical": true }
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "public_admin",
+        "critical": true
+      },
+      {
+        "fact_key": "counterparty_type",
+        "op": "equals",
+        "value": "public_authority",
+        "critical": true
+      },
+      {
+        "fact_key": "public_scope",
+        "op": "in",
+        "value": [
+          "gr",
+          "gr_eu"
+        ],
+        "critical": true
+      },
+      {
+        "fact_key": "desired_outcome",
+        "op": "in",
+        "value": [
+          "supervisory_report",
+          "inspection"
+        ],
+        "critical": true
+      }
     ],
     "exclusions_el": ["Η καταγγελία στην Αρχή δεν υποκαθιστά τη διοικητική προσφυγή για τη δική σας υπόθεση ούτε τη μήνυση."],
     "exclusions_en": ["Reporting misconduct doesn’t replace an administrative appeal in your own case or a criminal complaint."],
@@ -4385,20 +4432,20 @@
     "category": "food_health",
     "remedy_type": "supervisory_complaint",
     "territorial_scope": "GR",
-    "title_el": "Καταγγελία στον ΕΦΕΤ για τρόφιμα ή θέματα υγιεινής",
-    "title_en": "Report a food safety concern to EFET",
-    "summary_el": "Ενημερώστε τον ΕΦΕΤ αν εντοπίσετε αλλοιωμένα ή επικίνδυνα τρόφιμα, λάθη στην ετικέτα ή προβλήματα υγιεινής σε κατάστημα εστίασης ή σούπερ μάρκετ.",
-    "summary_en": "Contact the Hellenic Food Authority (EFET) about spoiled or unsafe food, incorrect labels or hygiene problems at a restaurant or supermarket.",
+    "title_el": "Ασφάλεια τροφίμων και υγιεινή",
+    "title_en": "Food safety and hygiene",
+    "summary_el": "Στον ΕΦΕΤ μπορείτε να αναφέρετε, για παράδειγμα, ένα αλλοιωμένο τρόφιμο, λάθος στην ετικέτα ή πρόβλημα καθαριότητας σε κουζίνα εστιατορίου.",
+    "summary_en": "You can report spoiled food, a misleading label or an unhygienic restaurant kitchen to EFET.",
     "keywords": ["τροφιμα", "εφετ", "αλλοιωμενο", "δηλητηριαση", "εστιατοριο", "σουπερ μαρκετ", "υγιεινη", "food", "efet", "spoiled food", "hygiene", "food poisoning", "trofima"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "food_health", "critical": true }
     ],
     "exclusions_el": ["Σε περίπτωση οξείας τροφικής δηλητηρίασης καλέστε αμέσως το 166 ή το 112."],
     "exclusions_en": ["For acute food poisoning, call 166 or 112 immediately for medical help."],
-    "warnings_el": ["Φυλάξτε την απόδειξη αγοράς και, αν είναι ασφαλές, το προϊόν ή τη συσκευασία του. Σημειώστε τον αριθμό παρτίδας και την ημερομηνία λήξης."],
-    "warnings_en": ["Keep the receipt and, if safe, the product or its packaging. Note the batch number and expiry date."],
-    "evidence_checklist_el": ["Φωτογραφία της ετικέτας με τον αριθμό παρτίδας", "Απόδειξη αγοράς", "Διεύθυνση του καταστήματος"],
-    "evidence_checklist_en": ["Photo of the label showing the batch number", "Receipt", "Store or restaurant address"],
+    "warnings_el": ["Αν κάνετε ανώνυμη καταγγελία, προσέξτε μήπως φαίνονται το όνομά σας ή άλλα στοιχεία σας στις φωτογραφίες."],
+    "warnings_en": ["If you report anonymously, check that your photos don’t show your name or other personal details."],
+    "evidence_checklist_el": ["Επωνυμία και διεύθυνση καταστήματος", "Ημερομηνία και περιγραφή του περιστατικού", "Για συσκευασμένο τρόφιμο, στοιχεία ετικέτας και αριθμός παρτίδας, αν φαίνεται"],
+    "evidence_checklist_en": ["Business name and address", "Date and description of what happened", "For packaged food, label details and the batch number if visible"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -4408,18 +4455,75 @@
       "requires_taxisnet": false,
       "allows_anonymous": true,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-27"
+      "verified_at": "2026-12-30"
     },
     "lawyer_recommended": false,
     "template_id": null,
-    "source_ids": ["src_efet", "src_eu_food"],
-    "version": "1.1.0",
+    "source_ids": ["src_efet", "src_eu_food", "src_efet_gov", "src_efet_procedure", "src_eu_food_report"],
+    "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "next_step_el": "Σημειώστε την ακριβή διεύθυνση του καταστήματος, την ημερομηνία αγοράς και ποιο προϊόν ή πιάτο αφορά η αναφορά.",
-    "next_step_en": "Note the exact address of the shop or restaurant, when you bought the food and which product or dish was involved.",
-    "reading_source_id": "src_efet"
+    "next_step_el": "Σημειώστε πού και πότε διαπιστώσατε το πρόβλημα. Αν έχετε φωτογραφίες της ετικέτας ή του προϊόντος, διαλέξτε όσες δείχνουν καθαρά τι συνέβη.",
+    "next_step_en": "Note where and when you spotted the problem. If you have photos of the label or food, pick the ones that show it clearly.",
+    "reading_source_id": "src_efet_procedure",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Καταγράψτε τι είδατε, πού και πότε. Αν αφορά γεύμα, αναφέρετε το πιάτο. Αν αφορά κατάστημα, γράψτε σε ποιο σημείο διαπιστώσατε το πρόβλημα.",
+          "text_en": "Describe what you saw, where and when. For a meal, name the dish. For a hygiene concern, say where in the shop or restaurant you noticed it.",
+          "source_ids": [
+            "src_efet_gov",
+            "src_efet"
+          ]
+        },
+        {
+          "text_el": "Για συσκευασμένο προϊόν αντιγράψτε από την ετικέτα την ονομασία, τον παραγωγό, τον αριθμό παρτίδας και την ημερομηνία που αναγράφεται. Παραλείψτε όσα δεν διαβάζονται.",
+          "text_en": "For packaged food, copy the product name, producer, batch number and date from the label. Leave out anything you can’t read.",
+          "source_ids": [
+            "src_efet"
+          ]
+        },
+        {
+          "text_el": "Μπορείτε να κάνετε την καταγγελία με ή χωρίς το όνομά σας. Αν θέλετε να παραδώσετε δείγμα, ο ΕΦΕΤ το δέχεται μόνο με επώνυμη καταγγελία. Ρωτήστε πρώτα πού και πώς θα το παραδώσετε.",
+          "text_en": "You can report anonymously or give your name. EFET only accepts a physical sample if you give your name with the report. Ask where and how to hand it in first.",
+          "source_ids": [
+            "src_efet_gov",
+            "src_efet_procedure",
+            "src_eu_food_report"
+          ],
+          "link_id": "src_efet_gov"
+        },
+        {
+          "text_el": "Στη φόρμα του ΕΦΕΤ συμπληρώστε τα στοιχεία της επιχείρησης και περιγράψτε το περιστατικό. Μπορείτε να προσθέσετε έως 10 φωτογραφίες. Ελέγξτε την καταχώριση και πατήστε «Υποβολή Καταγγελίας».",
+          "text_en": "In the EFET form, enter the business details and describe what happened. You can add up to 10 photos. Review the report and select “Υποβολή Καταγγελίας” to submit it.",
+          "source_ids": [
+            "src_efet",
+            "src_efet_procedure"
+          ],
+          "link_id": "src_efet"
+        },
+        {
+          "text_el": "Κρατήστε αντίγραφο και τυχόν επιβεβαίωση υποβολής. Αν δεν μπορείτε να χρησιμοποιήσετε τη φόρμα, ο ΕΦΕΤ δέχεται καταγγελίες και ταχυδρομικά, τηλεφωνικά ή από κοντά.",
+          "text_en": "Keep a copy and any submission receipt. If you can’t use the form, EFET also takes reports by post, by phone or in person.",
+          "source_ids": [
+            "src_efet_procedure",
+            "src_eu_food_report"
+          ],
+          "link_id": "src_efet_procedure"
+        },
+        {
+          "text_el": "Ο ΕΦΕΤ αξιολογεί την καταγγελία και αποφασίζει αν χρειάζεται διερεύνηση. Η υποβολή από μόνη της δεν σημαίνει ότι θα γίνει επιτόπιος έλεγχος. Αν αρμόδια είναι άλλη αρχή, η αναφορά διαβιβάζεται εκεί.",
+          "text_en": "EFET assesses the report and decides whether to investigate. An on-site inspection isn’t automatic. If another authority is responsible, EFET forwards the report to it.",
+          "source_ids": [
+            "src_eu_food",
+            "src_efet_procedure"
+          ],
+          "link_id": "src_eu_food"
+        }
+      ]
+    }
   },
   {
     "id": "proc_ydom_municipality_env",
@@ -4611,23 +4715,46 @@
     "category": "eu_cross_border",
     "remedy_type": "mediation_adr",
     "territorial_scope": "EU_CROSS_BORDER",
-    "title_el": "Βοήθεια από το SOLVIT για διαφορά με δημόσια αρχή",
-    "title_en": "Get help from SOLVIT with a public authority abroad",
-    "summary_el": "Το SOLVIT παρέχει δωρεάν βοήθεια αν θεωρείτε ότι δημόσια αρχή άλλης χώρας της ΕΕ ή του ΕΟΧ εφάρμοσε λάθος το δίκαιο της ΕΕ. Ενδεικτικά θέματα είναι η αναγνώριση πτυχίου, η διαμονή και η κοινωνική ασφάλιση.",
-    "summary_en": "SOLVIT offers free help if a public authority in another EU or EEA country appears to have applied EU law incorrectly. Examples include recognition of qualifications, residence and social security.",
+    "title_el": "SOLVIT · Διαφορά με δημόσια υπηρεσία",
+    "title_en": "SOLVIT · Problem with a public authority",
+    "summary_el": "Εργαστήκατε σε άλλη χώρα και η υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισής σας; Το SOLVIT βοηθά δωρεάν σε τέτοιες διαφορές όταν μπορεί να έχει εφαρμοστεί λάθος το δίκαιο της ΕΕ.",
+    "summary_en": "Has a public authority refused to count periods of social insurance from another country? SOLVIT offers free help with cross-border problems like this when EU rules may have been misapplied.",
     "keywords": ["solvit", "ενωσιακο δικαιο", "δημοσια αρχη ευρωπη", "διασυνοριακο δημοσιο", "eu rights", "solvit greece", "diploma recognition"],
     "predicates": [
-      { "fact_key": "sector", "op": "equals", "value": "public_admin", "critical": true },
-      { "fact_key": "counterparty_type", "op": "equals", "value": "public_authority", "critical": true },
-      { "fact_key": "public_scope", "op": "equals", "value": "eu_right", "critical": true },
-      { "fact_key": "court_filed", "op": "equals", "value": false, "critical": true }
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "public_admin",
+        "critical": true
+      },
+      {
+        "fact_key": "counterparty_type",
+        "op": "equals",
+        "value": "public_authority",
+        "critical": true
+      },
+      {
+        "fact_key": "public_scope",
+        "op": "in",
+        "value": [
+          "eu_right",
+          "gr_eu"
+        ],
+        "critical": true
+      },
+      {
+        "fact_key": "court_filed",
+        "op": "equals",
+        "value": false,
+        "critical": true
+      }
     ],
     "exclusions_el": ["Το SOLVIT δεν εξετάζει διαφορές καταναλωτών με επιχειρήσεις. Για αγορά από το εξωτερικό δείτε αν μπορεί να σας βοηθήσει το Ευρωπαϊκό Κέντρο Καταναλωτή Ελλάδας."],
     "exclusions_en": ["SOLVIT doesn’t handle disputes between consumers and businesses. For a purchase abroad, check whether ECC Greece can help."],
-    "warnings_el": ["Πριν υποβάλετε αίτημα, ελέγξτε αν η υπόθεση εκκρεμεί σε δικαστήριο."],
-    "warnings_en": ["Before you apply, check whether court proceedings are already underway."],
-    "evidence_checklist_el": ["Απόφαση ή αλληλογραφία με τη δημόσια αρχή της άλλης χώρας", "Σύντομη περιγραφή του ευρωπαϊκού δικαιώματος που θεωρείτε ότι παραβιάστηκε"],
-    "evidence_checklist_en": ["Decision or correspondence from the public authority abroad", "Brief description of the EU right you believe was affected"],
+    "warnings_el": ["Η υποβολή στο SOLVIT δεν σταματά τις προθεσμίες για ένσταση ή προσφυγή. Αν πλησιάζει η λήξη τους, μην περιμένετε την απάντηση του δικτύου."],
+    "warnings_en": ["Applying to SOLVIT doesn’t pause the time limit for an objection or appeal. If a deadline is close, don’t wait for a reply."],
+    "evidence_checklist_el": ["Απόφαση ή αλληλογραφία με την υπηρεσία και ημερομηνίες επικοινωνίας", "Σύντομη περιγραφή του ευρωπαϊκού δικαιώματος που θεωρείτε ότι παραβιάστηκε"],
+    "evidence_checklist_en": ["Decision or correspondence with the authority and dates of contact", "Brief description of the EU right you believe was affected"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
@@ -4637,11 +4764,11 @@
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-30"
     },
     "lawyer_recommended": false,
     "template_id": null,
-    "source_ids": ["src_solvit", "src_eu_solvit", "src_solvit_form"],
+    "source_ids": ["src_solvit", "src_eu_solvit", "src_solvit_form", "src_ecc_el", "src_solvit_process"],
     "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
@@ -4649,6 +4776,63 @@
     "next_step_el": "Εξηγήστε ποιες χώρες εμπλέκονται και επισυνάψτε την απόφαση της αρχής. Ελέγξτε χωριστά τις προθεσμίες προσφυγής όσο περιμένετε απάντηση.",
     "next_step_en": "Identify the countries involved and attach the authority’s decision. Track appeal deadlines separately while you wait for a reply.",
     "reading_source_id": "src_solvit",
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Ποιες δύο χώρες αφορά η υπόθεση; Το δίκτυο καλύπτει τις χώρες της ΕΕ, την Ισλανδία, το Λιχτενστάιν και τη Νορβηγία. Σημειώστε ποια υπηρεσία χειρίστηκε την υπόθεση και τι αποφάσισε ή παρέλειψε να κάνει.",
+          "text_en": "Which two countries are involved? The network covers the EU countries, Iceland, Liechtenstein and Norway. Name the authority and explain what it decided or failed to do.",
+          "source_ids": [
+            "src_solvit",
+            "src_eu_solvit"
+          ],
+          "link_id": "src_solvit"
+        },
+        {
+          "text_el": "Η υπηρεσία μπορεί να βρίσκεται και στη δική σας χώρα. Εξηγήστε πώς συνδέεται το πρόβλημα με τη μετακίνησή σας, για παράδειγμα αν επιστρέψατε στην Ελλάδα μετά από εργασία στο εξωτερικό ή ετοιμάζεστε να φύγετε για δουλειά.",
+          "text_en": "The authority can be in your own country. Explain the link with moving between countries, for example if you came back to Greece after working abroad or are about to leave for a job.",
+          "source_ids": [
+            "src_eu_solvit"
+          ],
+          "link_id": "src_eu_solvit"
+        },
+        {
+          "text_el": "Αν η διαφορά έχει ήδη φτάσει σε δικαστήριο ή σε όργανο που την κρίνει με αντίστοιχη διαδικασία, το SOLVIT δεν παρεμβαίνει. Μια διοικητική προσφυγή στην ίδια την υπηρεσία που προκάλεσε το πρόβλημα δεν σας αποκλείει από μόνη της.",
+          "text_en": "SOLVIT can’t step in if you’ve taken the matter to a court or a body that decides disputes in a similar way. An administrative appeal to the authority that caused the problem doesn’t by itself rule out help.",
+          "source_ids": [
+            "src_eu_solvit",
+            "src_solvit"
+          ]
+        },
+        {
+          "text_el": "Στη φόρμα της Ευρωπαϊκής Επιτροπής απαντήστε στις ερωτήσεις για τη δικαστική διαδικασία, τις χώρες και την αρχή. Περιγράψτε τι ζητήσατε, ποιο εμπόδιο συναντήσατε και τι θα έλυνε το πρόβλημα. Ελέγξτε τα στοιχεία πριν τα στείλετε.",
+          "text_en": "On the European Commission form, answer the questions about court proceedings, the countries and the authority. Explain what you asked for, what stood in the way and what would resolve it. Check your answers before sending.",
+          "source_ids": [
+            "src_solvit_form",
+            "src_solvit"
+          ],
+          "link_id": "src_solvit_form"
+        },
+        {
+          "text_el": "Το τοπικό κέντρο συνήθως επικοινωνεί μαζί σας μέσα σε μία εβδομάδα. Στείλτε όσα έγγραφα σας ζητήσει. Στόχος είναι να βρεθεί λύση μέσα σε 10 εβδομάδες από την αποδοχή της υπόθεσης από το κέντρο της χώρας όπου προέκυψε το πρόβλημα.",
+          "text_en": "The local centre normally contacts you within a week. Send any documents it asks for. Once the centre in the country where the problem arose accepts the case, the aim is to find a solution within 10 weeks.",
+          "source_ids": [
+            "src_solvit_process",
+            "src_eu_solvit"
+          ],
+          "link_id": "src_solvit_process"
+        },
+        {
+          "text_el": "Αν η υπόθεση δεν προχωρά, ζητήστε ενημέρωση από το τοπικό κέντρο. Αν δεν μπορεί να σας βοηθήσει, ρωτήστε πού αλλού μπορείτε να απευθυνθείτε. Ελέγξτε χωριστά και έγκαιρα τις προθεσμίες προσφυγής.",
+          "text_en": "Ask your local centre for an update if there’s no progress. If it can’t help, ask where else you can turn. Check appeal deadlines separately and in good time.",
+          "source_ids": [
+            "src_solvit",
+            "src_eu_solvit",
+            "src_solvit_process"
+          ]
+        }
+      ]
+    },
     "explanations": [
       {
         "fact_key": "court_filed",

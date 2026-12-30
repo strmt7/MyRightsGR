@@ -76,6 +76,12 @@ The second message in chat exposed a fault when using Android key events. A sema
 
 Another 43 numbered laws in 39 Gazette issues extend the local register to 1828/1989. There are now 3,544 consecutive numbers through 5371/2026 across 3,431 files. The app selection is unchanged. Register continuity cannot establish coverage of circulars, republications or other series.
 
+### Cross-border complaints, food safety and personal data
+
+Catalogue `2026.12.30.3` covers 54 of 77 procedures with 330 individual steps. The remaining 23 cover public bodies, transport, package travel, rented housing, healthcare and contract terms. Check each outcome and the wording of its alternatives in every language. New [review scenarios](GUIDE_REVIEW.md#personal-data-and-versions-of-eu-acts) cover the Greek and cross-border routes together, named and anonymous food reports and finding a particular edition of an EU act. There are now 33 article summaries. Twelve address data protection and two address official controls. Neither an abbreviation in a message nor a general subject match determines which edition applies.
+
+Keep the general register separate. The 34 national laws selected for the app are unchanged in this revision. The additional EU questions extend the private evaluation set. An older training run cannot count as coverage of these additions.
+
 ### Optional downloads through Google Play
 
 The [delivery evaluation](PLAY_DELIVERY.md) keeps the seven languages, core guides and manual controls in the base app. It separates executable code into an on-demand feature and private data into asset packs. The CI path carries only the engine. A separate local build exercises the index and a registered E4B model split into three parts. The offline release excludes all three. Check the [size limits](https://support.google.com/googleplay/android-developer/answer/9859372?hl=en) for each final pack and for the complete app.

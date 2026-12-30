@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "catalog_version": "2026.12.30.2",
+  "catalog_version": "2026.12.30.3",
   "created_at": "2026-12-30T00:00:00Z",
   "expires_at": "2027-03-30T00:00:00Z",
   "status": "draft",
@@ -146,16 +146,90 @@
       "title_el": "Γενικός Κανονισμός για την Προστασία Δεδομένων (ΕΕ) 2016/679",
       "title_en": "General Data Protection Regulation (EU) 2016/679",
       "url": "https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0005.01/DOC_1",
-      "legal_reference": "Κανονισμός (ΕΕ) 2016/679, άρθρα 12, 15 έως 22 και 77",
-      "retrieved_at": "2026-12-29",
+      "legal_reference": "Κανονισμός (ΕΕ) 2016/679, άρθρα 12 έως 22 και 77",
+      "retrieved_at": "2026-12-30",
       "effective_from": "2018-05-25",
       "effective_to": null,
       "next_review": "2027-01-24",
       "reuse_status": "public_domain_statute_reference",
       "review_status": "draft_needs_legal_review",
       "content_hash": "sha256:fb373c99486fb7c2d462098b58e18f44c2dc78ded1dbc48e6c862f121bb77db6",
-      "legal_reference_en": "Regulation (EU) 2016/679, Articles 12, 15–22 and 77",
-      "celex": "32016R0679"
+      "legal_reference_en": "Regulation (EU) 2016/679, Articles 12–22 and 77",
+      "celex": "32016R0679",
+      "provisions": [
+        {
+          "article": "12",
+          "page": 40,
+          "text_el": "Για αιτήματα των άρθρων 15 έως 22, ο υπεύθυνος επεξεργασίας οφείλει να σας ενημερώσει χωρίς καθυστέρηση και το αργότερο σε έναν μήνα από την παραλαβή. Αν η πολυπλοκότητα ή ο αριθμός των αιτημάτων το απαιτεί, μπορεί να χρειαστούν έως δύο επιπλέον μήνες. Πρέπει να σας εξηγήσει τον λόγο της παράτασης μέσα στον πρώτο μήνα.",
+          "text_en": "For requests under Articles 15 to 22, the controller must respond promptly and within one month of receipt. Complex or numerous requests may justify up to two extra months. The controller must tell you about the extension and explain why within the first month."
+        },
+        {
+          "article": "13",
+          "page": 40,
+          "text_el": "Όταν δίνετε εσείς τα στοιχεία σας, πρέπει κατά κανόνα να μαθαίνετε εκείνη τη στιγμή ποιος θα τα χρησιμοποιήσει, για ποιον σκοπό και με ποια νομική βάση. Μπορείτε να ελέγξετε και για πόσο θα τα κρατήσει ή πώς καθορίζει αυτό το διάστημα.",
+          "text_en": "When you provide your own data, you should normally be told at that point who will use it, for what purpose and on what legal basis. Look for how long it will be kept or how that period is decided."
+        },
+        {
+          "article": "14",
+          "page": 41,
+          "text_el": "Αν ο οργανισμός βρήκε τα στοιχεία σας αλλού, πρέπει κατά κανόνα να σας πει και από πού. Η ενημέρωση γίνεται σε εύλογο χρόνο, το αργότερο σε έναν μήνα. Αν σας προσεγγίσει ή κοινοποιήσει τα στοιχεία νωρίτερα, η ενημέρωση οφείλεται το αργότερο κατά την πρώτη επικοινωνία ή κοινοποίηση. Υπάρχουν εξαιρέσεις.",
+          "text_en": "If an organisation got your data elsewhere, it normally has to tell you the source. It must inform you within a reasonable time, at most one month. If it contacts you or discloses your data sooner, it must tell you by that first contact or disclosure. Exceptions apply."
+        },
+        {
+          "article": "15",
+          "page": 43,
+          "text_el": "Μπορείτε να ρωτήσετε αν ένας οργανισμός επεξεργάζεται δεδομένα σας. Αν ναι, ζητήστε αντίγραφο και πληροφορίες για τον σκοπό, τους αποδέκτες και τον χρόνο τήρησης. Το πρώτο αντίγραφο δίνεται κατά κανόνα δωρεάν. Για επιπλέον αντίγραφα μπορεί να ζητηθεί εύλογη χρέωση.",
+          "text_en": "You can ask whether an organisation processes your personal data. If it does, ask for a copy and details of the purpose, recipients and retention period. The first copy is normally free. A reasonable fee may apply to extra copies."
+        },
+        {
+          "article": "16",
+          "page": 43,
+          "text_el": "Ζητήστε να διορθωθούν χωρίς αδικαιολόγητη καθυστέρηση τα λάθη στα στοιχεία σας. Αν λείπουν πληροφορίες που έχουν σημασία για τον σκοπό της επεξεργασίας, μπορείτε να τις συμπληρώσετε και με δική σας δήλωση.",
+          "text_en": "Ask for mistakes in your data to be corrected without undue delay. If information relevant to the purpose is missing, you can provide a statement to fill in the gaps."
+        },
+        {
+          "article": "17",
+          "page": 43,
+          "text_el": "Μπορείτε να ζητήσετε διαγραφή, για παράδειγμα όταν τα δεδομένα δεν χρειάζονται πια για τον σκοπό που συλλέχθηκαν. Ο οργανισμός μπορεί να χρειάζεται να κρατήσει ορισμένα στοιχεία, αν το επιβάλλει ο νόμος ή αν είναι αναγκαία για νομικές αξιώσεις.",
+          "text_en": "You can ask for deletion, for example if your data is no longer needed for the original purpose. The organisation may still need to keep some records to meet a legal obligation or to bring or defend a legal claim."
+        },
+        {
+          "article": "18",
+          "page": 44,
+          "text_el": "Αν αμφισβητείτε την ακρίβεια των δεδομένων σας, μπορείτε να ζητήσετε να περιοριστεί η χρήση τους όσο διαρκεί ο έλεγχος. Ο οργανισμός μπορεί να τα αποθηκεύει. Για άλλες χρήσεις ισχύουν ειδικές προϋποθέσεις. Πρέπει να σας ειδοποιήσει πριν άρει τον περιορισμό.",
+          "text_en": "If you dispute the accuracy of your data, you can ask for its use to be restricted while it’s checked. The organisation can keep the data, but other uses are subject to specific conditions. It must tell you before lifting the restriction."
+        },
+        {
+          "article": "19",
+          "page": 45,
+          "text_el": "Αν ο οργανισμός διόρθωσε ή διέγραψε δεδομένα σας ή περιόρισε την επεξεργασία τους, πρέπει κατά κανόνα να ενημερώσει όσους τα είχαν λάβει. Εξαιρείται η περίπτωση που αυτό είναι αδύνατο ή απαιτεί δυσανάλογη προσπάθεια. Μπορείτε να ρωτήσετε ποιοι ήταν οι αποδέκτες.",
+          "text_en": "After correcting or erasing your data or restricting its use, the organisation generally has to notify those who received it. This doesn’t apply if notification is impossible or would take disproportionate effort. You can ask who the recipients were."
+        },
+        {
+          "article": "20",
+          "page": 45,
+          "text_el": "Αν τα δεδομένα που δώσατε υποβάλλονται σε αυτοματοποιημένη επεξεργασία με βάση συγκατάθεση ή σύμβαση, μπορείτε υπό προϋποθέσεις να τα λάβετε σε δομημένη, κοινή μορφή που διαβάζεται από υπολογιστή. Μπορείτε να ζητήσετε απευθείας μεταφορά σε άλλον φορέα, αν είναι τεχνικά εφικτή.",
+          "text_en": "If data you provided is processed automatically on the basis of consent or a contract, you may be entitled to receive it in a structured, commonly used, machine-readable format. You can request a direct transfer to another controller where technically feasible."
+        },
+        {
+          "article": "21",
+          "page": 45,
+          "text_el": "Μπορείτε ανά πάσα στιγμή να αντιταχθείτε στη χρήση των στοιχείων σας για απευθείας εμπορική προώθηση. Ο οργανισμός πρέπει τότε να σταματήσει να τα χρησιμοποιεί για αυτόν τον σκοπό. Για εναντίωση σε άλλες χρήσεις, σημασία έχει και η νομική βάση της επεξεργασίας.",
+          "text_en": "You can object to direct marketing at any time. The organisation must then stop using your data for that purpose. For objections to other uses, the legal basis for the processing matters."
+        },
+        {
+          "article": "22",
+          "page": 46,
+          "text_el": "Κατά κανόνα, μια απόφαση που έχει έννομες ή ανάλογα σημαντικές συνέπειες για εσάς δεν μπορεί να λαμβάνεται αποκλειστικά με αυτοματοποιημένα μέσα. Υπάρχουν εξαιρέσεις. Αν η απόφαση είναι αναγκαία για σύμβαση ή βασίζεται στη ρητή συγκατάθεσή σας, μπορείτε να ζητήσετε ανθρώπινη παρέμβαση, να εκφράσετε την άποψή σας και να την αμφισβητήσετε.",
+          "text_en": "A decision with legal or similarly significant effects on you generally can’t be made entirely by automated means. There are exceptions. If the decision is necessary for a contract or based on your explicit consent, you can ask a person to intervene, give your side and challenge the decision."
+        },
+        {
+          "article": "77",
+          "page": 80,
+          "text_el": "Αν θεωρείτε ότι η επεξεργασία των δεδομένων σας παραβιάζει τον κανονισμό, μπορείτε να απευθυνθείτε σε εποπτική αρχή, ιδίως στη χώρα της συνήθους διαμονής σας, της εργασίας σας ή εκεί όπου θεωρείτε ότι έγινε η παράβαση. Η αρχή σάς ενημερώνει για την πορεία και το αποτέλεσμα της καταγγελίας.",
+          "text_en": "If you believe your data was processed in breach of the regulation, you can complain to a supervisory authority, particularly where you usually live, work or believe the breach occurred. The authority must keep you informed of progress and the outcome."
+        }
+      ]
     },
     {
       "id": "src_dpa_gr",
@@ -264,11 +338,11 @@
     },
     {
       "id": "src_efet",
-      "title_el": "ΕΦΕΤ — Ενιαίος Φορέας Ελέγχου Τροφίμων",
-      "title_en": "EFET — Hellenic Food Authority",
+      "title_el": "ΕΦΕΤ · Ηλεκτρονική καταγγελία",
+      "title_en": "EFET · Online report form",
       "url": "https://www.efet.gr/index.php/el/consumers/ilektroniki-ypovoli",
       "legal_reference": "Αναφορές για την ασφάλεια και την υγιεινή των τροφίμων",
-      "retrieved_at": "2026-12-27",
+      "retrieved_at": "2026-12-30",
       "effective_from": "1999-01-01",
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -297,15 +371,15 @@
       "title_el": "SOLVIT — Δίκτυο επίλυσης προβλημάτων εσωτερικής αγοράς ΕΕ",
       "title_en": "SOLVIT — EU Single Market Problem-Solving Network",
       "url": "https://ec.europa.eu/solvit/what-is-solvit/index_el.htm",
-      "legal_reference": "Ευρωπαϊκή Επιτροπή · Διαφορές με δημόσιες αρχές άλλου κράτους και δικαστικές διαδικασίες",
-      "retrieved_at": "2026-12-26",
+      "legal_reference": "Πότε βοηθά το SOLVIT και ποιες προθεσμίες συνεχίζουν να τρέχουν.",
+      "retrieved_at": "2026-12-30",
       "effective_from": "2013-09-17",
       "effective_to": null,
       "next_review": "2027-01-24",
       "reuse_status": "original_summary_link_only",
       "review_status": "draft_needs_legal_review",
       "content_hash": "ref_only_solvit",
-      "legal_reference_en": "European Commission · Disputes with public authorities abroad and the effect of court proceedings"
+      "legal_reference_en": "When SOLVIT can help and which deadlines still apply."
     },
     {
       "id": "src_gov_gr",
@@ -1348,9 +1422,9 @@
       "id": "src_eu_food",
       "title_el": "Κανονισμός 2017/625 · Άρθρο 9",
       "title_en": "Regulation 2017/625 · Article 9",
-      "url": "https://publications.europa.eu/resource/cellar/27d35592-1b59-11e7-aeb3-01aa75ed71a1.0005.01/DOC_1",
+      "url": "https://publications.europa.eu/resource/cellar/27d35592-1b59-11e7-aeb3-01aa75ed71a1.0005.01/DOC_1#page=25",
       "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
-      "retrieved_at": "2026-12-29",
+      "retrieved_at": "2026-12-30",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -1358,22 +1432,30 @@
       "review_status": "draft_needs_legal_review",
       "content_hash": "sha256:04de33795489208316b538ce0f5404a1fd37ada5b7bb155bcbfd42c188f2462d",
       "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
-      "celex": "32017R0625"
+      "celex": "32017R0625",
+      "provisions": [
+        {
+          "article": "9",
+          "page": 25,
+          "text_el": "Οι αρχές ελέγχουν τις επιχειρήσεις τακτικά. Το πόσο συχνά γίνεται έλεγχος εξαρτάται μεταξύ άλλων από τον κίνδυνο, το ιστορικό της επιχείρησης και τις πληροφορίες που έχουν οι αρχές για πιθανές παραβάσεις.",
+          "text_en": "Authorities carry out regular checks on businesses. How often they check depends in part on the risk, the business’s track record and any information about possible breaches."
+        }
+      ]
     },
     {
       "id": "src_eu_solvit",
       "title_el": "Σύσταση 2013/461",
       "title_en": "Recommendation 2013/461",
-      "url": "https://publications.europa.eu/resource/cellar/425cdc4e-2102-11e3-8d1c-01aa75ed71a1.0005.01/DOC_1",
-      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
-      "retrieved_at": "2026-12-29",
+      "url": "https://publications.europa.eu/resource/cellar/425cdc4e-2102-11e3-8d1c-01aa75ed71a1.0005.01/DOC_1#page=2",
+      "legal_reference": "Ενότητες I έως III, σελ. 2 και 3 του PDF. Πότε μια υπόθεση αφορά δύο χώρες, ποιες διαδικασίες αποκλείουν την παρέμβαση και πώς λειτουργεί το SOLVIT.",
+      "retrieved_at": "2026-12-30",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
       "reuse_status": "public_domain_statute_reference",
       "review_status": "draft_needs_legal_review",
       "content_hash": "sha256:6e232f4f98fe22330b030a7b33f4eab448e95ec8bfe5cb00169ec2205b3139ef",
-      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
+      "legal_reference_en": "Sections I to III on pages 2 and 3 of the PDF cover cross-border cases, proceedings that prevent intervention and how SOLVIT works.",
       "celex": "32013H0461"
     },
     {
@@ -3042,7 +3124,7 @@
       "title_en": "SOLVIT · Submit a problem",
       "url": "https://ec.europa.eu/eu-rights/enquiry-complaint-form/home?languageCode=el&origin=solvit-web",
       "legal_reference": "Έντυπο της Ευρωπαϊκής Επιτροπής για ερωτήματα και καταγγελίες που αφορούν δικαιώματα στην ΕΕ.",
-      "retrieved_at": "2026-12-29",
+      "retrieved_at": "2026-12-30",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -3580,6 +3662,75 @@
           "text_en": "A labour dispute can be heard remotely if the Labour Inspectorate has no competent office where you work or live. Ask the office handling your case how to request remote attendance."
         }
       ]
+    },
+    {
+      "id": "src_efet_procedure",
+      "title_el": "ΕΦΕΤ · Παραλαβή και εξέταση καταγγελιών",
+      "title_en": "EFET · How reports are handled",
+      "url": "https://mitos.gov.gr/index.php/%CE%94%CE%94%3A%CE%A5%CF%80%CE%BF%CE%B2%CE%BF%CE%BB%CE%AE_%CE%91%CE%BD%CE%B1%CF%86%CE%BF%CF%81%CE%AC%CF%82/%CE%9A%CE%B1%CF%84%CE%B1%CE%B3%CE%B3%CE%B5%CE%BB%CE%AF%CE%B1%CF%82_%CF%83%CF%84%CE%BF%CE%BD_%CE%95%CE%A6%CE%95%CE%A4_%28%CE%95%CE%BD%CE%B9%CE%B1%CE%AF%CE%BF_%CE%A6%CE%BF%CF%81%CE%AD%CE%B1_%CE%95%CE%BB%CE%AD%CE%B3%CF%87%CE%BF%CF%85_%CE%A4%CF%81%CE%BF%CF%86%CE%AF%CE%BC%CF%89%CE%BD%29",
+      "legal_reference": "Πώς υποβάλλετε την αναφορά, πότε δέχονται δείγμα και πώς αποφασίζουν αν χρειάζεται έρευνα.",
+      "retrieved_at": "2026-12-30",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_efet_procedure",
+      "legal_reference_en": "How to report a concern, when you can hand in a sample and how EFET decides whether to investigate."
+    },
+    {
+      "id": "src_efet_gov",
+      "title_el": "Τι μπορείτε να αναφέρετε στον ΕΦΕΤ",
+      "title_en": "What you can report to EFET",
+      "url": "https://www.gov.gr/el/services/1001902/upobole-anaphoras-kataggelias-ston-eniaio-phorea-elegkhou-trophimon",
+      "legal_reference": "Αναφορές με ή χωρίς όνομα για την υγιεινή, την καταλληλότητα και την επισήμανση τροφίμων.",
+      "retrieved_at": "2026-12-30",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_efet_gov",
+      "legal_reference_en": "Named and anonymous reports about food hygiene, safety and labelling."
+    },
+    {
+      "id": "src_eu_food_report",
+      "title_el": "Κανονισμός 2017/625 · Άρθρο 140",
+      "title_en": "Regulation 2017/625 · Article 140",
+      "url": "https://publications.europa.eu/resource/cellar/27d35592-1b59-11e7-aeb3-01aa75ed71a1.0005.01/DOC_1#page=97",
+      "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+      "retrieved_at": "2026-12-30",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:04de33795489208316b538ce0f5404a1fd37ada5b7bb155bcbfd42c188f2462d",
+      "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
+      "celex": "32017R0625",
+      "provisions": [
+        {
+          "article": "140",
+          "page": 97,
+          "text_el": "Πρέπει να υπάρχει τρόπος να αναφέρετε ακόμη και πιθανή παράβαση του κανονισμού. Το άρθρο προβλέπει διαδικασία για την παραλαβή και εξέταση των αναφορών, προστασία των προσωπικών σας δεδομένων και μέτρα κατά των αντιποίνων.",
+          "text_en": "You must be able to report a possible breach of the regulation even if it hasn’t been confirmed. The article requires a way to receive and follow up on reports, protect your personal data and guard against retaliation."
+        }
+      ]
+    },
+    {
+      "id": "src_solvit_process",
+      "title_el": "SOLVIT · Ποιος αναλαμβάνει την υπόθεση",
+      "title_en": "SOLVIT · Who handles your case",
+      "url": "https://ec.europa.eu/solvit/how-solvit-works/index_el.htm",
+      "legal_reference": "Πότε θα επικοινωνήσει μαζί σας το τοπικό κέντρο και πότε αρχίζει το διάστημα των 10 εβδομάδων.",
+      "retrieved_at": "2026-12-30",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_solvit_process",
+      "legal_reference_en": "When to expect the local centre to contact you and when the 10 weeks start."
     }
   ],
   "authorities": [
@@ -9482,8 +9633,11 @@
         },
         {
           "fact_key": "public_scope",
-          "op": "equals",
-          "value": "gr",
+          "op": "in",
+          "value": [
+            "gr",
+            "gr_eu"
+          ],
           "critical": true
         }
       ],
@@ -9639,8 +9793,11 @@
         },
         {
           "fact_key": "public_scope",
-          "op": "equals",
-          "value": "gr",
+          "op": "in",
+          "value": [
+            "gr",
+            "gr_eu"
+          ],
           "critical": true
         },
         {
@@ -9981,10 +10138,10 @@
       "category": "food_health",
       "remedy_type": "supervisory_complaint",
       "territorial_scope": "GR",
-      "title_el": "Καταγγελία στον ΕΦΕΤ για τρόφιμα ή θέματα υγιεινής",
-      "title_en": "Report a food safety concern to EFET",
-      "summary_el": "Ενημερώστε τον ΕΦΕΤ αν εντοπίσετε αλλοιωμένα ή επικίνδυνα τρόφιμα, λάθη στην ετικέτα ή προβλήματα υγιεινής σε κατάστημα εστίασης ή σούπερ μάρκετ.",
-      "summary_en": "Contact the Hellenic Food Authority (EFET) about spoiled or unsafe food, incorrect labels or hygiene problems at a restaurant or supermarket.",
+      "title_el": "Ασφάλεια τροφίμων και υγιεινή",
+      "title_en": "Food safety and hygiene",
+      "summary_el": "Στον ΕΦΕΤ μπορείτε να αναφέρετε, για παράδειγμα, ένα αλλοιωμένο τρόφιμο, λάθος στην ετικέτα ή πρόβλημα καθαριότητας σε κουζίνα εστιατορίου.",
+      "summary_en": "You can report spoiled food, a misleading label or an unhygienic restaurant kitchen to EFET.",
       "keywords": [
         "τροφιμα",
         "εφετ",
@@ -10015,20 +10172,20 @@
         "For acute food poisoning, call 166 or 112 immediately for medical help."
       ],
       "warnings_el": [
-        "Φυλάξτε την απόδειξη αγοράς και, αν είναι ασφαλές, το προϊόν ή τη συσκευασία του. Σημειώστε τον αριθμό παρτίδας και την ημερομηνία λήξης."
+        "Αν κάνετε ανώνυμη καταγγελία, προσέξτε μήπως φαίνονται το όνομά σας ή άλλα στοιχεία σας στις φωτογραφίες."
       ],
       "warnings_en": [
-        "Keep the receipt and, if safe, the product or its packaging. Note the batch number and expiry date."
+        "If you report anonymously, check that your photos don’t show your name or other personal details."
       ],
       "evidence_checklist_el": [
-        "Φωτογραφία της ετικέτας με τον αριθμό παρτίδας",
-        "Απόδειξη αγοράς",
-        "Διεύθυνση του καταστήματος"
+        "Επωνυμία και διεύθυνση καταστήματος",
+        "Ημερομηνία και περιγραφή του περιστατικού",
+        "Για συσκευασμένο τρόφιμο, στοιχεία ετικέτας και αριθμός παρτίδας, αν φαίνεται"
       ],
       "evidence_checklist_en": [
-        "Photo of the label showing the batch number",
-        "Receipt",
-        "Store or restaurant address"
+        "Business name and address",
+        "Date and description of what happened",
+        "For packaged food, label details and the batch number if visible"
       ],
       "deadline_rule": null,
       "channel": {
@@ -10039,21 +10196,81 @@
         "requires_taxisnet": false,
         "allows_anonymous": true,
         "auto_submit_supported": false,
-        "verified_at": "2026-12-27"
+        "verified_at": "2026-12-30"
       },
       "lawyer_recommended": false,
       "template_id": null,
       "source_ids": [
         "src_efet",
-        "src_eu_food"
+        "src_eu_food",
+        "src_efet_gov",
+        "src_efet_procedure",
+        "src_eu_food_report"
       ],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "next_step_el": "Σημειώστε την ακριβή διεύθυνση του καταστήματος, την ημερομηνία αγοράς και ποιο προϊόν ή πιάτο αφορά η αναφορά.",
-      "next_step_en": "Note the exact address of the shop or restaurant, when you bought the food and which product or dish was involved.",
-      "reading_source_id": "src_efet"
+      "next_step_el": "Σημειώστε πού και πότε διαπιστώσατε το πρόβλημα. Αν έχετε φωτογραφίες της ετικέτας ή του προϊόντος, διαλέξτε όσες δείχνουν καθαρά τι συνέβη.",
+      "next_step_en": "Note where and when you spotted the problem. If you have photos of the label or food, pick the ones that show it clearly.",
+      "reading_source_id": "src_efet_procedure",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Καταγράψτε τι είδατε, πού και πότε. Αν αφορά γεύμα, αναφέρετε το πιάτο. Αν αφορά κατάστημα, γράψτε σε ποιο σημείο διαπιστώσατε το πρόβλημα.",
+            "text_en": "Describe what you saw, where and when. For a meal, name the dish. For a hygiene concern, say where in the shop or restaurant you noticed it.",
+            "source_ids": [
+              "src_efet_gov",
+              "src_efet"
+            ]
+          },
+          {
+            "text_el": "Για συσκευασμένο προϊόν αντιγράψτε από την ετικέτα την ονομασία, τον παραγωγό, τον αριθμό παρτίδας και την ημερομηνία που αναγράφεται. Παραλείψτε όσα δεν διαβάζονται.",
+            "text_en": "For packaged food, copy the product name, producer, batch number and date from the label. Leave out anything you can’t read.",
+            "source_ids": [
+              "src_efet"
+            ]
+          },
+          {
+            "text_el": "Μπορείτε να κάνετε την καταγγελία με ή χωρίς το όνομά σας. Αν θέλετε να παραδώσετε δείγμα, ο ΕΦΕΤ το δέχεται μόνο με επώνυμη καταγγελία. Ρωτήστε πρώτα πού και πώς θα το παραδώσετε.",
+            "text_en": "You can report anonymously or give your name. EFET only accepts a physical sample if you give your name with the report. Ask where and how to hand it in first.",
+            "source_ids": [
+              "src_efet_gov",
+              "src_efet_procedure",
+              "src_eu_food_report"
+            ],
+            "link_id": "src_efet_gov"
+          },
+          {
+            "text_el": "Στη φόρμα του ΕΦΕΤ συμπληρώστε τα στοιχεία της επιχείρησης και περιγράψτε το περιστατικό. Μπορείτε να προσθέσετε έως 10 φωτογραφίες. Ελέγξτε την καταχώριση και πατήστε «Υποβολή Καταγγελίας».",
+            "text_en": "In the EFET form, enter the business details and describe what happened. You can add up to 10 photos. Review the report and select “Υποβολή Καταγγελίας” to submit it.",
+            "source_ids": [
+              "src_efet",
+              "src_efet_procedure"
+            ],
+            "link_id": "src_efet"
+          },
+          {
+            "text_el": "Κρατήστε αντίγραφο και τυχόν επιβεβαίωση υποβολής. Αν δεν μπορείτε να χρησιμοποιήσετε τη φόρμα, ο ΕΦΕΤ δέχεται καταγγελίες και ταχυδρομικά, τηλεφωνικά ή από κοντά.",
+            "text_en": "Keep a copy and any submission receipt. If you can’t use the form, EFET also takes reports by post, by phone or in person.",
+            "source_ids": [
+              "src_efet_procedure",
+              "src_eu_food_report"
+            ],
+            "link_id": "src_efet_procedure"
+          },
+          {
+            "text_el": "Ο ΕΦΕΤ αξιολογεί την καταγγελία και αποφασίζει αν χρειάζεται διερεύνηση. Η υποβολή από μόνη της δεν σημαίνει ότι θα γίνει επιτόπιος έλεγχος. Αν αρμόδια είναι άλλη αρχή, η αναφορά διαβιβάζεται εκεί.",
+            "text_en": "EFET assesses the report and decides whether to investigate. An on-site inspection isn’t automatic. If another authority is responsible, EFET forwards the report to it.",
+            "source_ids": [
+              "src_eu_food",
+              "src_efet_procedure"
+            ],
+            "link_id": "src_eu_food"
+          }
+        ]
+      }
     },
     {
       "id": "proc_ydom_municipality_env",
@@ -10337,10 +10554,10 @@
       "category": "eu_cross_border",
       "remedy_type": "mediation_adr",
       "territorial_scope": "EU_CROSS_BORDER",
-      "title_el": "Βοήθεια από το SOLVIT για διαφορά με δημόσια αρχή",
-      "title_en": "Get help from SOLVIT with a public authority abroad",
-      "summary_el": "Το SOLVIT παρέχει δωρεάν βοήθεια αν θεωρείτε ότι δημόσια αρχή άλλης χώρας της ΕΕ ή του ΕΟΧ εφάρμοσε λάθος το δίκαιο της ΕΕ. Ενδεικτικά θέματα είναι η αναγνώριση πτυχίου, η διαμονή και η κοινωνική ασφάλιση.",
-      "summary_en": "SOLVIT offers free help if a public authority in another EU or EEA country appears to have applied EU law incorrectly. Examples include recognition of qualifications, residence and social security.",
+      "title_el": "SOLVIT · Διαφορά με δημόσια υπηρεσία",
+      "title_en": "SOLVIT · Problem with a public authority",
+      "summary_el": "Εργαστήκατε σε άλλη χώρα και η υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισής σας; Το SOLVIT βοηθά δωρεάν σε τέτοιες διαφορές όταν μπορεί να έχει εφαρμοστεί λάθος το δίκαιο της ΕΕ.",
+      "summary_en": "Has a public authority refused to count periods of social insurance from another country? SOLVIT offers free help with cross-border problems like this when EU rules may have been misapplied.",
       "keywords": [
         "solvit",
         "ενωσιακο δικαιο",
@@ -10365,8 +10582,11 @@
         },
         {
           "fact_key": "public_scope",
-          "op": "equals",
-          "value": "eu_right",
+          "op": "in",
+          "value": [
+            "eu_right",
+            "gr_eu"
+          ],
           "critical": true
         },
         {
@@ -10383,17 +10603,17 @@
         "SOLVIT doesn’t handle disputes between consumers and businesses. For a purchase abroad, check whether ECC Greece can help."
       ],
       "warnings_el": [
-        "Πριν υποβάλετε αίτημα, ελέγξτε αν η υπόθεση εκκρεμεί σε δικαστήριο."
+        "Η υποβολή στο SOLVIT δεν σταματά τις προθεσμίες για ένσταση ή προσφυγή. Αν πλησιάζει η λήξη τους, μην περιμένετε την απάντηση του δικτύου."
       ],
       "warnings_en": [
-        "Before you apply, check whether court proceedings are already underway."
+        "Applying to SOLVIT doesn’t pause the time limit for an objection or appeal. If a deadline is close, don’t wait for a reply."
       ],
       "evidence_checklist_el": [
-        "Απόφαση ή αλληλογραφία με τη δημόσια αρχή της άλλης χώρας",
+        "Απόφαση ή αλληλογραφία με την υπηρεσία και ημερομηνίες επικοινωνίας",
         "Σύντομη περιγραφή του ευρωπαϊκού δικαιώματος που θεωρείτε ότι παραβιάστηκε"
       ],
       "evidence_checklist_en": [
-        "Decision or correspondence from the public authority abroad",
+        "Decision or correspondence with the authority and dates of contact",
         "Brief description of the EU right you believe was affected"
       ],
       "deadline_rule": null,
@@ -10405,14 +10625,16 @@
         "requires_taxisnet": false,
         "allows_anonymous": false,
         "auto_submit_supported": false,
-        "verified_at": "2026-12-29"
+        "verified_at": "2026-12-30"
       },
       "lawyer_recommended": false,
       "template_id": null,
       "source_ids": [
         "src_solvit",
         "src_eu_solvit",
-        "src_solvit_form"
+        "src_solvit_form",
+        "src_ecc_el",
+        "src_solvit_process"
       ],
       "version": "1.3.0",
       "status": "candidate",
@@ -10421,6 +10643,63 @@
       "next_step_el": "Εξηγήστε ποιες χώρες εμπλέκονται και επισυνάψτε την απόφαση της αρχής. Ελέγξτε χωριστά τις προθεσμίες προσφυγής όσο περιμένετε απάντηση.",
       "next_step_en": "Identify the countries involved and attach the authority’s decision. Track appeal deadlines separately while you wait for a reply.",
       "reading_source_id": "src_solvit",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Ποιες δύο χώρες αφορά η υπόθεση; Το δίκτυο καλύπτει τις χώρες της ΕΕ, την Ισλανδία, το Λιχτενστάιν και τη Νορβηγία. Σημειώστε ποια υπηρεσία χειρίστηκε την υπόθεση και τι αποφάσισε ή παρέλειψε να κάνει.",
+            "text_en": "Which two countries are involved? The network covers the EU countries, Iceland, Liechtenstein and Norway. Name the authority and explain what it decided or failed to do.",
+            "source_ids": [
+              "src_solvit",
+              "src_eu_solvit"
+            ],
+            "link_id": "src_solvit"
+          },
+          {
+            "text_el": "Η υπηρεσία μπορεί να βρίσκεται και στη δική σας χώρα. Εξηγήστε πώς συνδέεται το πρόβλημα με τη μετακίνησή σας, για παράδειγμα αν επιστρέψατε στην Ελλάδα μετά από εργασία στο εξωτερικό ή ετοιμάζεστε να φύγετε για δουλειά.",
+            "text_en": "The authority can be in your own country. Explain the link with moving between countries, for example if you came back to Greece after working abroad or are about to leave for a job.",
+            "source_ids": [
+              "src_eu_solvit"
+            ],
+            "link_id": "src_eu_solvit"
+          },
+          {
+            "text_el": "Αν η διαφορά έχει ήδη φτάσει σε δικαστήριο ή σε όργανο που την κρίνει με αντίστοιχη διαδικασία, το SOLVIT δεν παρεμβαίνει. Μια διοικητική προσφυγή στην ίδια την υπηρεσία που προκάλεσε το πρόβλημα δεν σας αποκλείει από μόνη της.",
+            "text_en": "SOLVIT can’t step in if you’ve taken the matter to a court or a body that decides disputes in a similar way. An administrative appeal to the authority that caused the problem doesn’t by itself rule out help.",
+            "source_ids": [
+              "src_eu_solvit",
+              "src_solvit"
+            ]
+          },
+          {
+            "text_el": "Στη φόρμα της Ευρωπαϊκής Επιτροπής απαντήστε στις ερωτήσεις για τη δικαστική διαδικασία, τις χώρες και την αρχή. Περιγράψτε τι ζητήσατε, ποιο εμπόδιο συναντήσατε και τι θα έλυνε το πρόβλημα. Ελέγξτε τα στοιχεία πριν τα στείλετε.",
+            "text_en": "On the European Commission form, answer the questions about court proceedings, the countries and the authority. Explain what you asked for, what stood in the way and what would resolve it. Check your answers before sending.",
+            "source_ids": [
+              "src_solvit_form",
+              "src_solvit"
+            ],
+            "link_id": "src_solvit_form"
+          },
+          {
+            "text_el": "Το τοπικό κέντρο συνήθως επικοινωνεί μαζί σας μέσα σε μία εβδομάδα. Στείλτε όσα έγγραφα σας ζητήσει. Στόχος είναι να βρεθεί λύση μέσα σε 10 εβδομάδες από την αποδοχή της υπόθεσης από το κέντρο της χώρας όπου προέκυψε το πρόβλημα.",
+            "text_en": "The local centre normally contacts you within a week. Send any documents it asks for. Once the centre in the country where the problem arose accepts the case, the aim is to find a solution within 10 weeks.",
+            "source_ids": [
+              "src_solvit_process",
+              "src_eu_solvit"
+            ],
+            "link_id": "src_solvit_process"
+          },
+          {
+            "text_el": "Αν η υπόθεση δεν προχωρά, ζητήστε ενημέρωση από το τοπικό κέντρο. Αν δεν μπορεί να σας βοηθήσει, ρωτήστε πού αλλού μπορείτε να απευθυνθείτε. Ελέγξτε χωριστά και έγκαιρα τις προθεσμίες προσφυγής.",
+            "text_en": "Ask your local centre for an update if there’s no progress. If it can’t help, ask where else you can turn. Check appeal deadlines separately and in good time.",
+            "source_ids": [
+              "src_solvit",
+              "src_eu_solvit",
+              "src_solvit_process"
+            ]
+          }
+        ]
+      },
       "explanations": [
         {
           "fact_key": "court_filed",

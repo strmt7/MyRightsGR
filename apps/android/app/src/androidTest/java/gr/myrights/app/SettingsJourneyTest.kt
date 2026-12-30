@@ -923,6 +923,30 @@ class SettingsJourneyTest {
         assertTrue(chat.urgent && chat.turns.last().mine)
     }
 
+    @Test fun chatDistinguishesEuEditionsAndNamesDataRightsWithoutOpeningAComplaint() = fixture { scenario ->
+        lateinit var chat: gr.myrights.app.ui.ConversationState
+        scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }
+        compose.onNodeWithText("Βοηθός").performClick()
+        fun send(prompt: String) {
+            compose.onNodeWithText("Μήνυμα").performTextInput(prompt)
+            compose.onNodeWithContentDescription("Αποστολή").performClick()
+            compose.waitForIdle()
+            assertTrue(chat.intake.facts().isEmpty())
+            assertNull(chat.turns.last().generatedBy)
+        }
+        send("αρθρο 15 ΓΚΠΔ")
+        compose.onNodeWithTag("article-src_gdpr_2016_679-15").performScrollTo().assertHasClickAction()
+        send("Και το άρθρο 21;")
+        compose.onNodeWithText("απευθείας εμπορική προώθηση", substring = true).performScrollTo().assertIsDisplayed()
+        send("Οδηγία 2011/83, άρθρο 9")
+        compose.onNodeWithTag("edition-src_rights_2011").performScrollTo().assertHasClickAction()
+        compose.onNodeWithTag("edition-src_eu_2011_83").performScrollTo().assertHasClickAction()
+        send("CELEX 02011L0083-20260927")
+        assertEquals(listOf("src_eu_2011_83"), chat.turns.last().lookup?.ids)
+        send("Κανονισμός 2017/625 άρθρο 140")
+        compose.onNodeWithTag("article-src_eu_food_report-140").performScrollTo().assertHasClickAction()
+    }
+
     @Test fun publicationsAreAvailableInsideChatWithoutAModel() = fixture { scenario ->
         lateinit var chat: gr.myrights.app.ui.ConversationState
         scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }

@@ -1,6 +1,6 @@
 # Review of the offline guides
 
-30 December 2026 · Catalogue 2026.12.30.2 · Engineering and editorial review. Independent legal and language decisions remain open.
+30 December 2026 · Catalogue 2026.12.30.3 · Engineering and editorial review. Independent legal and language decisions remain open.
 
 ## Reading individual articles
 
@@ -10,6 +10,19 @@ Read each short account alongside the cited PDF, including any linked commenceme
 * Check the sales provisions below. Ask for Article 47, then 46, then an article without a summary. Expect a specific page for the first two, then an explanation of the gap and a link to the document. An agreement made before the cutoff is a useful check on [the transition rule](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=122).
 * For [Article 72 of the Tax Procedure Code](https://api.et.gr/apiLAW/1/2024/5104/pdf#page=44), check the type of dispute, service or omission, residence and suspension in August. Distinguish the administrative appeal from a court filing. Check subsequent amendments and exceptions.
 * Compare the three provisions of Presidential Decree 62/2025 below with the later amendment. Ask about the decree and a law with the same number in separate messages. Look for an explicit correction when the reader names a new act. A reference must never fill in case details or decide an entitlement.
+
+## Personal data and versions of EU acts
+
+* Ask for “άρθρο 15 ΓΚΠΔ” and then “και το 21;”. Compare [access and a copy](https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0005.01/DOC_1#page=43) with [objection](https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0005.01/DOC_1#page=45). Check which grounds for processing allow an objection, the separate rule for direct marketing and the information the controller must give. Check [response time and extensions](https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0005.01/DOC_1#page=40) against the text of Article 12, including what happens if the controller does nothing. Keep the [right to complain](https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0005.01/DOC_1#page=80) separate.
+* Ask for Article 9 of Directive 2011/83/EU. Where both the original and a consolidation are available, check the date and source on each choice. Follow up with the identifier of one edition. A consolidation is a reading aid. It cannot decide which provisions applied on the date of the transaction. An ordinary message about accessing data must still open the appropriate conversation.
+
+## Food complaints
+
+Try a meal eaten out, a package with a missing lot number and an anonymous report with a physical sample. Compare [what EFET accepts](https://mitos.gov.gr/index.php/%CE%94%CE%94%3A%CE%A5%CF%80%CE%BF%CE%B2%CE%BF%CE%BB%CE%AE_%CE%91%CE%BD%CE%B1%CF%86%CE%BF%CF%81%CE%AC%CF%82/%CE%9A%CE%B1%CF%84%CE%B1%CE%B3%CE%B3%CE%B5%CE%BB%CE%AF%CE%B1%CF%82_%CF%83%CF%84%CE%BF%CE%BD_%CE%95%CE%A6%CE%95%CE%A4_%28%CE%95%CE%BD%CE%B9%CE%B1%CE%AF%CE%BF_%CE%A6%CE%BF%CF%81%CE%AD%CE%B1_%CE%95%CE%BB%CE%AD%CE%B3%CF%87%CE%BF%CF%85_%CE%A4%CF%81%CE%BF%CF%86%CE%AF%CE%BC%CF%89%CE%BD%29) with [the submission form](https://www.efet.gr/index.php/el/consumers/ilektroniki-ypovoli). Check the difference between photographs and handing over a sample, which requires a named complaint. Acknowledge uncertainty about inspection and referral. Read [Article 9 on controls](https://publications.europa.eu/resource/cellar/27d35592-1b59-11e7-aeb3-01aa75ed71a1.0005.01/DOC_1#page=25) and [Article 140 on reporting](https://publications.europa.eu/resource/cellar/27d35592-1b59-11e7-aeb3-01aa75ed71a1.0005.01/DOC_1#page=97) of Regulation (EU) 2017/625 alongside the national process. Neither a submission nor an app draft can guarantee a visit.
+
+## When another EEA country is involved
+
+Start with someone returning to Greece whose insurance record abroad has not been recognised. Both a Greek route and SOLVIT may need consideration. Then switch to an authority elsewhere in the EEA and to a wholly domestic case. Check that obsolete answers are cleared. Compare a court case with a request for the issuing authority to reconsider. Use the [definition of legal proceedings](https://publications.europa.eu/resource/cellar/425cdc4e-2102-11e3-8d1c-01aa75ed71a1.0005.01/DOC_1#page=2), the [Commission questionnaire](https://ec.europa.eu/eu-rights/enquiry-complaint-form/home?languageCode=el&origin=solvit-web) and [what happens after referral](https://ec.europa.eu/solvit/how-solvit-works/index_el.htm). Check where the ten-week target starts. An informal proposal does not stop a domestic time limit.
 
 ## Faulty goods and later discovery
 

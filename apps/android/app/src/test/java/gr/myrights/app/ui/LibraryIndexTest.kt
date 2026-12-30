@@ -130,6 +130,15 @@ class LibraryIndexTest {
         }
     }
 
+    @Test fun familiarNamesFindTheSamePublicationInTheLibraryAsInChat() {
+        for (alias in listOf("ΓΚΠΔ", "GDPR", "GKPD", "RGPD", "ОРЗД")) {
+            assertTrue(alias, "src_gdpr_2016_679" in sources("$alias άρθρο 15"))
+        }
+        assertTrue("src_gdpr_2016_679" !in sources("GDPR 2017/625"))
+        assertTrue("src_eu_food_report" in sources("2017/625 Άρθρο 140"))
+        assertTrue("src_eu_food" !in sources("2017/625 Άρθρο 140"))
+    }
+
     @Test fun allGuideSourcesCanBeFoundByTheirActualReferences() {
         assertEquals(catalog.sources.size, sources("").size)
         assertEquals(setOf("src_gdpr_2016_679"), sources("2016/679"))

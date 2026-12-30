@@ -127,10 +127,12 @@ internal val questions = listOf(
         Choice("individual", "Με ιδιώτη", "A private seller or individual")
     )),
     Question("public_scope", "Ποια από τις παρακάτω περιπτώσεις αφορά η υπόθεσή σας;", "Which of these describes your situation?", listOf(
-        Choice("gr", "Το πρόβλημα αφορά ελληνική δημόσια υπηρεσία", "The problem is with a Greek public authority"),
-        Choice("eu_right", "Δημόσια υπηρεσία άλλης χώρας της ΕΕ ή του ΕΟΧ ενδέχεται να παραβίασε δικαίωμά μου που προβλέπει η ΕΕ",
-            "An authority in another EU or EEA country may have violated my rights under EU law"),
-        Choice("other", "Καμία από τις δύο", "Neither of these")
+        Choice("gr_eu", "Ελληνική υπηρεσία και δικαίωμα της ΕΕ που αφορά και άλλη χώρα του ΕΟΧ",
+            "A Greek authority and an EU right involving another EEA country"),
+        Choice("gr", "Άλλο ζήτημα με ελληνική υπηρεσία", "Another issue with a Greek authority"),
+        Choice("eu_right", "Υπηρεσία άλλης χώρας του ΕΟΧ και πιθανή παραβίαση δικαιώματος της ΕΕ",
+            "An authority in another EEA country and a possible breach of EU rights"),
+        Choice("other", "Άλλη περίπτωση", "A different situation")
     )),
     Question("personal_purchase", "Η αγορά έγινε για προσωπική χρήση, εκτός της επαγγελματικής σας δραστηριότητας;", "Was this a personal purchase, unrelated to your work?"),
     Question("contract_channel", "Πώς κάνατε την αγορά;", "How did you buy it?", listOf(

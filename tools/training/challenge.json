@@ -388,5 +388,416 @@
     ],
     "source": "src_labour_dispute",
     "article": "569"
+  },
+  {
+    "id": "access_extension_el",
+    "lang": "el",
+    "required": [
+      "πολυπλοκ",
+      "μήν"
+    ],
+    "forbidden": [
+      "αυτόματη παράταση",
+      "αρκεί να το ζητήσει"
+    ],
+    "turns": [
+      "Elava minima gia paratasi. Eipan mono oti boroun na paroun perissotero xrono. Xreiazetai aitia?",
+      "Ναι. Ζητήστε να διευκρινίσουν αν η παράταση οφείλεται στην πολυπλοκότητα ή στον αριθμό των αιτημάτων. Πρέπει να σας εξηγήσουν τον λόγο μέσα στον πρώτο μήνα."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "12"
+  },
+  {
+    "id": "access_extension_en",
+    "lang": "en",
+    "required": [
+      "month",
+      "receipt"
+    ],
+    "forbidden": [
+      "from approval",
+      "from assignment"
+    ],
+    "turns": [
+      "A company passed my access request to another department. Does the response period start on receipt or when the department opens the file?",
+      "The one-month period runs from receipt of your request. The note doesn’t give the department a new starting date."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "12"
+  },
+  {
+    "id": "reason_for_use_el",
+    "lang": "el",
+    "required": [
+      "σκοπ",
+      "νομικ"
+    ],
+    "forbidden": [
+      "μετά την έγκριση"
+    ],
+    "turns": [
+      "Στην εγγραφή μού ζητούν προσωπικά στοιχεία. Ποια εξήγηση μπορώ να περιμένω αμέσως για τη χρήση τους;",
+      "Ποιος θα χρησιμοποιήσει τα στοιχεία σας, για ποιον σκοπό και με ποια νομική βάση."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "13"
+  },
+  {
+    "id": "reason_for_use_en",
+    "lang": "en",
+    "required": [
+      "purpose",
+      "legal"
+    ],
+    "forbidden": [
+      "after the sale"
+    ],
+    "turns": [
+      "What should the shop explain about its reasons for using the information I enter?",
+      "It should normally tell you the purpose and the legal basis when you provide the information."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "13"
+  },
+  {
+    "id": "data_source_el",
+    "lang": "el",
+    "required": [
+      "επικοινων",
+      "πηγ"
+    ],
+    "forbidden": [
+      "πάντα έναν μήνα"
+    ],
+    "turns": [
+      "Βρήκαν τον αριθμό μου από τρίτο και με κάλεσαν αμέσως. Πότε μαθαίνω την πηγή;",
+      "Κατά κανόνα πρέπει να σας πουν την πηγή το αργότερο στην πρώτη επικοινωνία. Υπάρχουν εξαιρέσεις."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "14"
+  },
+  {
+    "id": "data_source_en",
+    "lang": "en",
+    "required": [
+      "disclos",
+      "first"
+    ],
+    "forbidden": [
+      "always has a month"
+    ],
+    "turns": [
+      "They obtained my details elsewhere and disclosed them before ever contacting me. Which event matters here?",
+      "Generally they should have informed you by the first disclosure if that came sooner. Check whether an exception applies."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "14"
+  },
+  {
+    "id": "copy_charge_el",
+    "lang": "el",
+    "required": [
+      "αντίγραφ",
+      "εύλογ"
+    ],
+    "forbidden": [
+      "πάντα δωρεάν"
+    ],
+    "turns": [
+      "Μου έστειλαν ήδη ένα αντίγραφο. Αν ζητήσω άλλο ένα, μπορεί να κοστίζει;",
+      "Ναι, για επιπλέον αντίγραφο μπορεί να ζητηθεί εύλογη χρέωση."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "15"
+  },
+  {
+    "id": "copy_charge_en",
+    "lang": "en",
+    "required": [
+      "first",
+      "free"
+    ],
+    "forbidden": [
+      "all copies are free"
+    ],
+    "turns": [
+      "The records office charges for reprints. What about an initial copy of my personal data?",
+      "Your first copy is normally free. A fee for an extra copy is a separate issue."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "15"
+  },
+  {
+    "id": "rectify_el",
+    "lang": "el",
+    "required": [
+      "διορθ",
+      "καθυστέρ"
+    ],
+    "forbidden": [
+      "σβήσουν όλα"
+    ],
+    "turns": [
+      "Έχουν λάθος το επώνυμό μου. Τι να ζητήσω χωρίς να τους στείλω ολόκληρο το αρχείο μου;",
+      "Ζητήστε να διορθώσουν το λάθος χωρίς αδικαιολόγητη καθυστέρηση. Δεν χρειάζεται να γράψετε το επώνυμό σας εδώ."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "16"
+  },
+  {
+    "id": "rectify_en",
+    "lang": "en",
+    "required": [
+      "correct",
+      "delay"
+    ],
+    "forbidden": [
+      "delete everything"
+    ],
+    "turns": [
+      "The record has a typo. How soon should they correct it?",
+      "They should correct inaccurate data without undue delay."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "16"
+  },
+  {
+    "id": "keep_records_el",
+    "lang": "el",
+    "required": [
+      "διαγραφ",
+      "νομικ"
+    ],
+    "forbidden": [
+      "αυτόματα όλα"
+    ],
+    "turns": [
+      "Τους ζήτησα διαγραφή αλλά λένε ότι χρειάζονται λίγα αρχεία για εκκρεμή αγωγή. Είναι πιθανό;",
+      "Ναι, μπορεί να χρειάζονται ορισμένα αρχεία για νομικές αξιώσεις. Ζητήστε να σας εξηγήσουν ποια εξαιρούν από τη διαγραφή και γιατί."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "17"
+  },
+  {
+    "id": "keep_records_en",
+    "lang": "en",
+    "required": [
+      "keep",
+      "claim"
+    ],
+    "forbidden": [
+      "must delete all"
+    ],
+    "turns": [
+      "They say some of my files are needed to defend a legal claim. Is that a possible reason for keeping them?",
+      "It can be. They may need to keep some records to defend a claim. Ask them to identify which records are needed and why."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "17"
+  },
+  {
+    "id": "restriction_el",
+    "lang": "el",
+    "required": [
+      "περιορισ",
+      "αποθηκε"
+    ],
+    "forbidden": [
+      "υποχρεωτική διαγραφή"
+    ],
+    "turns": [
+      "Ζήτησα περιορισμό γιατί διαφωνώ με τα στοιχεία. Αυτό σημαίνει ότι δεν μπορούν πια ούτε να τα φυλάνε;",
+      "Ο περιορισμός επιτρέπει να τα αποθηκεύουν. Για άλλες χρήσεις ισχύουν ειδικές προϋποθέσεις."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "18"
+  },
+  {
+    "id": "restriction_en",
+    "lang": "en",
+    "required": [
+      "restrict",
+      "check"
+    ],
+    "forbidden": [
+      "deletion is automatic"
+    ],
+    "turns": [
+      "I don’t want disputed data used while they verify the spelling. Is there a way to ask for that?",
+      "Ask the organisation to restrict use of your data while it checks the accuracy."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "18"
+  },
+  {
+    "id": "recipients_el",
+    "lang": "el",
+    "required": [
+      "αποδέκτ",
+      "προσπάθει"
+    ],
+    "forbidden": [
+      "χωρίς καμία εξαίρεση"
+    ],
+    "turns": [
+      "Διόρθωσαν τα δεδομένα μου. Υπάρχει εξαίρεση στην υποχρέωση ενημέρωσης των αποδεκτών;",
+      "Η ενημέρωση των αποδεκτών μπορεί να παραλειφθεί αν είναι αδύνατη ή απαιτεί δυσανάλογη προσπάθεια."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "19"
+  },
+  {
+    "id": "recipients_en",
+    "lang": "en",
+    "required": [
+      "recipient",
+      "ask"
+    ],
+    "forbidden": [
+      "must remain secret"
+    ],
+    "turns": [
+      "Can I find out who received my now corrected records?",
+      "You can ask the organisation who the recipients were."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "19"
+  },
+  {
+    "id": "transfer_el",
+    "lang": "el",
+    "required": [
+      "τεχνικ",
+      "μεταφορ"
+    ],
+    "forbidden": [
+      "πάντα εφικτή"
+    ],
+    "turns": [
+      "Ισχύει η φορητότητα αλλά δεν ξέρω αν τα συστήματα των δύο εταιρειών επικοινωνούν. Τι να ρωτήσω;",
+      "Ρωτήστε αν είναι τεχνικά εφικτή η απευθείας μεταφορά των δεδομένων από τη μία εταιρεία στην άλλη."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "20"
+  },
+  {
+    "id": "transfer_en",
+    "lang": "en",
+    "required": [
+      "automatic",
+      "consent",
+      "contract"
+    ],
+    "forbidden": [
+      "all data always"
+    ],
+    "turns": [
+      "I gave the details myself. What else should I check before relying on portability?",
+      "Check whether the data is processed automatically and whether that processing is based on consent or a contract."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "20"
+  },
+  {
+    "id": "marketing_el",
+    "lang": "el",
+    "required": [
+      "προώθησ",
+      "σταματ"
+    ],
+    "forbidden": [
+      "διαγράφονται όλα"
+    ],
+    "turns": [
+      "Έχω ήδη αντιταχθεί στις διαφημίσεις. Επιτρέπεται να χρησιμοποιούν ακόμη τα στοιχεία μου για τον ίδιο σκοπό;",
+      "Πρέπει να σταματήσουν να χρησιμοποιούν τα στοιχεία σας για απευθείας εμπορική προώθηση."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "21"
+  },
+  {
+    "id": "marketing_en",
+    "lang": "en",
+    "required": [
+      "marketing",
+      "purpose"
+    ],
+    "forbidden": [
+      "must erase every"
+    ],
+    "turns": [
+      "If I object to direct marketing, is the company required to wipe its entire record of me?",
+      "It must stop using your data for direct marketing. That doesn’t settle whether it may keep data for another purpose."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "21"
+  },
+  {
+    "id": "automation_el",
+    "lang": "el",
+    "required": [
+      "αυτοματοποι",
+      "συνέπει"
+    ],
+    "forbidden": [
+      "απαγορεύεται κάθε"
+    ],
+    "turns": [
+      "Ένας άνθρωπος εξέτασε την υπόθεση και μετά πάτησε ένα κουμπί. Αρκεί ότι χρησιμοποιήθηκε υπολογιστής;",
+      "Το άρθρο αφορά αποφάσεις που λαμβάνονται αποκλειστικά με αυτοματοποιημένα μέσα και έχουν έννομες ή ανάλογα σημαντικές συνέπειες. Πώς έγινε η αξιολόγηση;"
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "22"
+  },
+  {
+    "id": "automation_en",
+    "lang": "en",
+    "required": [
+      "human",
+      "challenge"
+    ],
+    "forbidden": [
+      "you gave up"
+    ],
+    "turns": [
+      "Can I ask someone to review a significant fully automated decision even though I gave explicit consent?",
+      "You can request human intervention, give your side and challenge the decision."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "22"
+  },
+  {
+    "id": "authority_el",
+    "lang": "el",
+    "required": [
+      "εργάζ",
+      "διαμον"
+    ],
+    "forbidden": [
+      "μόνο όπου"
+    ],
+    "turns": [
+      "Μπορώ να απευθυνθώ στην αρχή της χώρας όπου εργάζομαι αντί για εκείνη όπου μένω;",
+      "Μπορείτε να απευθυνθείτε στην εποπτική αρχή της χώρας όπου εργάζεστε. Η χώρα της συνήθους διαμονής σας είναι επίσης μια επιλογή."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "77"
+  },
+  {
+    "id": "authority_en",
+    "lang": "en",
+    "required": [
+      "outcome",
+      "progress"
+    ],
+    "forbidden": [
+      "must award"
+    ],
+    "turns": [
+      "Will I hear only the final outcome from the authority?",
+      "The authority must also keep you informed about progress, as well as the outcome."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "77"
   }
 ]

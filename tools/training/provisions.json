@@ -245,5 +245,187 @@
       "The office is far away. Can I assume my hearing will be online?",
       "No. Check whether there is a competent Inspectorate office where you work or live. Ask the office handling the dispute how to request remote attendance."
     ]
+  },
+  {
+    "source": "src_eu_food",
+    "article": "9",
+    "page": 25,
+    "el": [
+      "Έκαναν έλεγχο πέρσι. Αυτό σημαίνει ότι φέτος δεν θα ξαναπεράσουν;",
+      "Ο περσινός έλεγχος δεν αρκεί για να το ξέρουμε. Οι αρχές συνεκτιμούν τον κίνδυνο, το ιστορικό της επιχείρησης και τυχόν πληροφορίες για παραβάσεις."
+    ],
+    "en": [
+      "Does every shop get inspected on the same schedule?",
+      "The frequency depends on factors such as risk, the business’s record and information about possible breaches. You can’t tell when a particular shop will be inspected from this article."
+    ]
+  },
+  {
+    "source": "src_eu_food_report",
+    "article": "140",
+    "page": 97,
+    "el": [
+      "Νομίζω πως κάτι δεν πάει καλά, αλλά δεν έχω αποδείξει παράβαση. Πρέπει να είμαι βέβαιος;",
+      "Μπορείτε να αναφέρετε και πιθανή παράβαση. Περιγράψτε τι παρατηρήσατε και εξηγήστε για ποιο σημείο έχετε αμφιβολίες."
+    ],
+    "en": [
+      "Does the rule say anything about what happens to me if I speak up?",
+      "It calls for protection of your personal data and safeguards against retaliation. It doesn’t tell us whether a particular report will stay anonymous."
+    ]
+  },
+  {
+    "source": "src_gdpr_2016_679",
+    "article": "12",
+    "page": 40,
+    "el": [
+      "Μου είπαν ότι έχουν πάντα τρεις μήνες για να μου απαντήσουν στο αίτημα πρόσβασης. Ισχύει;",
+      "Η κανονική προθεσμία είναι ένας μήνας από την παραλαβή. Για παράταση χρειάζεται λόγος που σχετίζεται με την πολυπλοκότητα ή τον αριθμό των αιτημάτων. Σας εξήγησαν τον λόγο μέσα στον πρώτο μήνα;"
+    ],
+    "en": [
+      "They asked for longer to answer my access request. Do I have to guess why?",
+      "They must tell you about the extension within the first month and explain the delay. Did the notice give a reason?"
+    ]
+  },
+  {
+    "source": "src_gdpr_2016_679",
+    "article": "13",
+    "page": 40,
+    "el": [
+      "Συμπληρώνω μια αίτηση. Μπορώ να μάθω από τώρα γιατί ζητούν τα στοιχεία μου;",
+      "Ναι, κατά κανόνα πρέπει να σας εξηγούν τον σκοπό και τη νομική βάση τη στιγμή που συλλέγουν τα στοιχεία σας. Δείτε και ποιος είναι υπεύθυνος για την επεξεργασία."
+    ],
+    "en": [
+      "When I give a company my details, should it tell me how long it plans to keep them?",
+      "Normally, yes. Look for the retention period or an explanation of how the company decides it."
+    ]
+  },
+  {
+    "source": "src_gdpr_2016_679",
+    "article": "14",
+    "page": 41,
+    "el": [
+      "Πρώτη φορά μου γράφουν. Μπορώ να μάθω ποιος τους έδωσε τα στοιχεία μου;",
+      "Αν τα πήραν από αλλού, πρέπει συνήθως να σας ενημερώσουν και για την πηγή. Δείτε αν το πρώτο μήνυμα περιέχει τέτοια ενημέρωση. Υπάρχουν εξαιρέσεις."
+    ],
+    "en": [
+      "A company got my data elsewhere and contacted me the next day. Does it always have a full month to tell me?",
+      "Usually it must inform you by that first contact if it comes sooner. There are exceptions, so check the notice and where the data came from."
+    ]
+  },
+  {
+    "source": "src_gdpr_2016_679",
+    "article": "15",
+    "page": 43,
+    "el": [
+      "Thelo na do ti kratane gia mena. Ti na zitiso?",
+      "Ζητήστε να σας πουν αν επεξεργάζονται προσωπικά σας δεδομένα. Αν ναι, ζητήστε αντίγραφο και ρωτήστε για ποιον σκοπό τα χρησιμοποιούν, σε ποιους τα δίνουν και πόσο τα κρατούν."
+    ],
+    "en": [
+      "Will every copy of my personal data be free?",
+      "The first copy is usually free. The organisation may charge a reasonable fee for additional copies."
+    ]
+  },
+  {
+    "source": "src_gdpr_2016_679",
+    "article": "16",
+    "page": 43,
+    "el": [
+      "Η διεύθυνση που έχουν για μένα είναι παλιά και λείπουν στοιχεία. Μπορώ να στείλω διορθώσεις;",
+      "Ζητήστε να διορθώσουν την παλιά διεύθυνση χωρίς αδικαιολόγητη καθυστέρηση. Μπορείτε να συμπληρώσετε με δήλωσή σας όσα στοιχεία λείπουν και έχουν σημασία για τον σκοπό της επεξεργασίας."
+    ],
+    "en": [
+      "My record isn’t wrong, but it’s incomplete. Can I add a statement?",
+      "You can ask to complete the record with a statement if the missing information matters for the purpose of processing."
+    ]
+  },
+  {
+    "source": "src_gdpr_2016_679",
+    "article": "17",
+    "page": 43,
+    "el": [
+      "Έκλεισα τον λογαριασμό μου. Πρέπει να διαγράψουν και κάθε παλιά συναλλαγή;",
+      "Μπορείτε να ζητήσετε διαγραφή για στοιχεία που δεν χρειάζονται πια. Για ορισμένες συναλλαγές μπορεί να υπάρχει υποχρέωση τήρησης. Ρωτήστε ποια στοιχεία κρατούν και με ποια αιτιολογία."
+    ],
+    "en": [
+      "Why might an organisation keep a record even after I ask for deletion?",
+      "It may need that record to meet a legal obligation or for a legal claim. Ask which records it still needs and why."
+    ]
+  },
+  {
+    "source": "src_gdpr_2016_679",
+    "article": "18",
+    "page": 44,
+    "el": [
+      "Αν διαφωνώ με την ακρίβεια μιας καταχώρισης, μπορώ να ζητήσω να μη χρησιμοποιηθεί ώσπου να ελεγχθεί;",
+      "Μπορείτε να ζητήσετε περιορισμό για όσο διαρκεί ο έλεγχος. Ο οργανισμός μπορεί να αποθηκεύει την καταχώριση, ενώ για άλλες χρήσεις ισχύουν ειδικές προϋποθέσεις."
+    ],
+    "en": [
+      "Can the company lift the restriction on my data without telling me first?",
+      "It must notify you before lifting the restriction."
+    ]
+  },
+  {
+    "source": "src_gdpr_2016_679",
+    "article": "19",
+    "page": 45,
+    "el": [
+      "Διόρθωσαν το λάθος. Πώς μαθαίνω σε ποιους είχαν στείλει τα παλιά στοιχεία;",
+      "Ζητήστε από τον οργανισμό να σας πει ποιοι είχαν λάβει τα στοιχεία σας. Κατά κανόνα οφείλει και να τους ενημερώσει για τη διόρθωση."
+    ],
+    "en": [
+      "Are there circumstances where recipients might not be told about a correction?",
+      "Yes. Notification may be impossible or require disproportionate effort. You can still ask who received your data."
+    ]
+  },
+  {
+    "source": "src_gdpr_2016_679",
+    "article": "20",
+    "page": 45,
+    "el": [
+      "Mporo na tous po na steiloun ta stoixeia kateftheian ston kainourgio parocho?",
+      "Αν ισχύει το δικαίωμα φορητότητας, μπορείτε να ζητήσετε απευθείας μεταφορά εφόσον είναι τεχνικά εφικτή. Πώς επεξεργάζονται τα δεδομένα που δώσατε και σε ποια βάση;"
+    ],
+    "en": [
+      "Does a portability request cover everything an organisation has ever written about me?",
+      "It concerns data you provided that is processed automatically on the basis of consent or a contract. What kind of data do you want to move?"
+    ]
+  },
+  {
+    "source": "src_gdpr_2016_679",
+    "article": "21",
+    "page": 45,
+    "el": [
+      "Αν τους πω ότι δεν θέλω άλλες διαφημίσεις, πρέπει να σταματήσουν και κάθε άλλη χρήση;",
+      "Πρέπει να σταματήσουν να χρησιμοποιούν τα στοιχεία σας για απευθείας εμπορική προώθηση. Για κάθε άλλη χρήση χρειάζεται να δούμε σε ποια νομική βάση στηρίζεται."
+    ],
+    "en": [
+      "Can I object to direct marketing after it’s already started?",
+      "Yes, you can object at any time. The organisation must then stop using your data for direct marketing."
+    ]
+  },
+  {
+    "source": "src_gdpr_2016_679",
+    "article": "22",
+    "page": 46,
+    "el": [
+      "Η απάντηση ήρθε αυτόματα. Αυτό αρκεί για να ξέρω ότι με καλύπτει το άρθρο;",
+      "Χρειάζεται να ξέρουμε πώς πάρθηκε η απόφαση και τι συνέπειες έχει για εσάς. Έκρινε την υπόθεση κάποιος άνθρωπος ή έγινε όλη η αξιολόγηση αυτόματα;"
+    ],
+    "en": [
+      "I explicitly consented to a fully automated decision with legal effects. Can I still challenge it?",
+      "Yes. Where the decision rests on explicit consent, you can ask for human intervention, explain your position and challenge it."
+    ]
+  },
+  {
+    "source": "src_gdpr_2016_679",
+    "article": "77",
+    "page": 80,
+    "el": [
+      "Μένω αλλού και εργάζομαι σε άλλη χώρα της ΕΕ. Πού μπορώ να καταγγείλω παράνομη χρήση των στοιχείων μου;",
+      "Μπορείτε να απευθυνθείτε, μεταξύ άλλων, στην εποπτική αρχή της χώρας όπου ζείτε συνήθως ή της χώρας όπου εργάζεστε. Μια ακόμη επιλογή είναι η χώρα όπου πιστεύετε ότι έγινε η παράβαση."
+    ],
+    "en": [
+      "Does the authority have to tell me what happens to my complaint?",
+      "Yes, the authority must keep you informed about its progress and the outcome. The article doesn’t promise a particular result."
+    ]
   }
 ]

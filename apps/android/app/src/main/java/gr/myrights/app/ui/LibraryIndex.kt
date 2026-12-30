@@ -62,7 +62,7 @@ internal class LibraryIndex(catalog: CatalogPackage) {
 
     private fun references(s: SourceRecord) = listOfNotNull(
         s.titleEl, s.titleEn, tr(s.titleEn), s.celex, s.legalReference, s.legalReferenceEn, s.legalReferenceEn?.let { tr(it) }
-    ).distinct()
+    ).distinct() + s.shortNamesForSearch()
 
     private val references = catalog.sources.associate { it.id to references(it) }
     private val articleTerms = catalog.sources.associate { source ->
@@ -97,6 +97,18 @@ internal class LibraryIndex(catalog: CatalogPackage) {
 
 // A chat lookup identifies publications, not entitlements. Only index titles here.
 // A reference mentioned in a summary may be a different law entirely.
+private const val euDirective = """οδηγ[ίι]α[ςσ]?|directive|odigia[s]?|direktiv[ëae]s?|directiv[ăa]|директив[аеи](?:та)?|yönerge"""
+private const val euRegulation = """κανονισμ(?:[οό][ςσ]|[οό][υύ])|kanonism(?:os|ou)|regulation|rregullor(?:ja|es|ës)|regulament(?:ul|ului)?|регламент(?:а|ът)?|уредб[ае]|tüzük"""
+private const val euRegion = """(?:[(]?(?:εε|eu|εκ|ec|ue|ес|еу|ab)[)]?|[(]be[)])"""
+private const val euNumber = """(?:(?:no|nr|αρ|αριθ|бр)\.?\s*|№\s*)?"""
+private val euReply = Regex(
+    """(?:(?:$euRegulation|$euDirective)\s+(?:$euRegion\s*)?|$euRegion\s*)?$euNumber""" +
+        """\d{1,6}\s*/\s*\d{1,6}(?:\s*/\s*$euRegion|\s+sayılı\s+(?:tüzük|yönerge))?""",
+    RegexOption.IGNORE_CASE
+)
+
+internal fun isEuCitation(text: String) = euIdentifier.matches(text) || euReply.matches(text)
+
 internal data class CitationResult(
     val ids: List<String>, val missing: List<String>, val laws: List<String> = emptyList(),
     val publications: Int = 0, val focus: ArticleFocus? = null
@@ -148,7 +160,8 @@ internal class CitationIndex(sources: List<SourceRecord>) {
             if (after.firstOrNull() == '/' && after.drop(1).trimStart().firstOrNull()?.isDigit() == true) continue
             if (text.getOrNull(match.range.last + 1)?.isLetter() == true) continue
             val cue = instrument.find(before)
-            val different = cue != null || euSuffix.containsMatchIn(after)
+            val turkish = turkishEu.find(after)
+            val different = cue != null || turkish != null || euSuffix.containsMatchIn(after)
             val statute = !different && (start != null || turkishLaw.containsMatchIn(after))
             val ids = matched.getOrPut(key) { linkedSetOf() }
             for (source in known) {
@@ -157,8 +170,10 @@ internal class CitationIndex(sources: List<SourceRecord>) {
                 val decree = presidential.containsMatchIn(source.titleEl)
                 if (cue?.groups?.get(1) != null && (!decree || !presidential.matches(cue.value))) continue
                 if (decree && different && cue?.groups?.get(1) == null) continue
-                if (cue?.groups?.get(2) != null && !source.titleEl.contains("Οδηγία", ignoreCase = true)) continue
-                if (cue?.groups?.get(3) != null && !source.titleEl.contains("Κανονισμός", ignoreCase = true)) continue
+                if ((cue?.groups?.get(2) != null || turkish?.groups?.get(1) != null) &&
+                    source.celex?.getOrNull(5) != 'L') continue
+                if ((cue?.groups?.get(3) != null || turkish?.groups?.get(2) != null) &&
+                    source.celex?.getOrNull(5) != 'R') continue
                 ids.add(source.id)
             }
             if (lawNumber && (statute || (bare && (known.isEmpty() || known.any { lawPrefix.containsMatchIn(it.titleEl) })))) {
@@ -171,7 +186,8 @@ internal class CitationIndex(sources: List<SourceRecord>) {
 
     private companion object {
         val turkishLaw = Regex("""^sayılı\s+kanun\b""", RegexOption.IGNORE_CASE)
-        val euSuffix = Regex("""^/\s*(?:ΕΕ|EU|ΕΚ|EC)\b""", RegexOption.IGNORE_CASE)
+        val euSuffix = Regex("""^/\s*$euRegion(?!\p{L})""", RegexOption.IGNORE_CASE)
+        val turkishEu = Regex("""^sayılı\s+(?:(yönerge)|(tüzük))\b""", RegexOption.IGNORE_CASE)
         // A numbered instrument may also have an EU marker before its number.
         val presidential = Regex(
             """^(?:π\.?\s*δ\.?|p\.?\s*d\.?|προεδρικ[όο] (?:δι[άα]ταγμα)|προεδρικ[οό]υ διατ[αά]γματος|presidential decree)""",
@@ -179,7 +195,7 @@ internal class CitationIndex(sources: List<SourceRecord>) {
         )
         val instrument = Regex(
             """(?<!\p{L})(?:(?:(π\.?\s*δ\.?|p\.?\s*d\.?|προεδρικ[όο] δι[άα]ταγμα|προεδρικ[οό]υ διατ[αά]γματος|presidential decree|ν\.?\s*δ\.?|κ\.?υ\.?α\.?|φεκ(?:\s+\p{L}[΄'’]?)?|decree)|""" +
-                """(οδηγ[ίι]α|directive)|(κανονισμ[οό]ς|regulation))(?:\s+[(]?(?:εε|eu|εκ|ec)[)]?)?|[(]?(?:εε|eu|εκ|ec)[)]?)$""",
+                """($euDirective)|($euRegulation))(?:\s+$euRegion)?|$euRegion)\s*$euNumber$""",
             RegexOption.IGNORE_CASE
         )
         val calendarDate = Regex("""(?<!\d)\d{1,4}\s*/\s*\d{1,2}\s*/\s*\d{1,4}(?!\d)""")
