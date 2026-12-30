@@ -121,16 +121,16 @@ internal fun GuideAdvice(p: ProcedureRecord, catalog: CatalogPackage, greek: Boo
         Text(if (greek) "Επόμενο βήμα" else tr("What to do next"), style = fonts.titleSmall, color = colors.primary)
         Text(it, style = fonts.bodyMedium)
     }
-    readingAdvice(p, catalog, greek, timing = true)?.let {
-        Surface(color = colors.surfaceContainer, shape = MaterialTheme.shapes.medium) {
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(if (greek) "Προθεσμίες και προϋποθέσεις" else tr("Which time limit to check"),
-                    style = fonts.titleSmall, color = colors.primary)
-                Text(it, style = fonts.bodyMedium)
-                Text(if (greek) "Ρωτήστε την αρμόδια υπηρεσία ποια προθεσμία ισχύει στη δική σας περίπτωση."
-                    else tr("These are general rules. Confirm the deadline for your case with the relevant office."),
-                    style = fonts.bodySmall, color = colors.onSurfaceVariant)
-            }
+    val timing = readingAdvice(p, catalog, greek, timing = true) ?: return
+    if (walk?.items?.any { timing == if (greek) it.textEl else tr(it.textEn) } == true) return
+    Surface(color = colors.surfaceContainer, shape = MaterialTheme.shapes.medium) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(if (greek) "Προθεσμίες και προϋποθέσεις" else tr("Which time limit to check"),
+                style = fonts.titleSmall, color = colors.primary)
+            Text(timing, style = fonts.bodyMedium)
+            Text(if (greek) "Ρωτήστε την αρμόδια υπηρεσία ποια προθεσμία ισχύει στη δική σας περίπτωση."
+                else tr("These are general rules. Confirm the deadline for your case with the relevant office."),
+                style = fonts.bodySmall, color = colors.onSurfaceVariant)
         }
     }
 }

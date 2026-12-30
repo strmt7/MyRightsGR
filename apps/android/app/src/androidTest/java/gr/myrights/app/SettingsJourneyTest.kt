@@ -1723,7 +1723,8 @@ class SettingsJourneyTest {
         val reason = "reason-proc_rail_delay-"
         page.performScrollToNode(hasTestTag(reason + "rail_still"))
         compose.onNodeWithTag(reason + "rail_still").performScrollTo().assertIsDisplayed()
-            .assertTextContains("δεν ξεπέρασε τα 180 λεπτά", substring = true)
+            .assertTextContains("πάνω από 180 λεπτά στην άφιξη", substring = true)
+        compose.onNode(hasTextExactly("Η καθυστέρηση δεν ξεπέρασε τα 180 λεπτά")).assertExists()
         page.performScrollToNode(hasTestTag("correct-rail_late"))
         compose.onNodeWithTag("correct-rail_late").performScrollTo().performClick()
         compose.onNode(hasTextExactly("Από 60 έως 119 λεπτά") and hasAnyAncestor(hasTestTag("edit-rail_late")))
@@ -1731,7 +1732,8 @@ class SettingsJourneyTest {
         compose.waitForIdle()
         page.performScrollToNode(hasTestTag(reason + "rail_late"))
         compose.onNodeWithTag(reason + "rail_late").performScrollTo().assertIsDisplayed()
-            .assertTextContains("Από 60 έως 119 λεπτά", substring = true)
+            .assertTextContains("τουλάχιστον 25%", substring = true)
+        compose.onNode(hasTextExactly("Από 60 έως 119 λεπτά στην άφιξη")).assertExists()
         compose.onNodeWithTag(reason + "rail_still").assertDoesNotExist()
         for (id in listOf("step-src_eu_rail-18", "step-src_eu_rail-19", "source-src_rail_payment")) {
             page.performScrollToNode(hasTestTag(id))
@@ -2412,6 +2414,9 @@ class SettingsJourneyTest {
                 compose.onNode(androidx.compose.ui.test.hasText(p.summaryEl) and hasAnyAncestor(card)).assertExists()
                 p.walkthrough?.items?.forEach { step ->
                     compose.onNode(androidx.compose.ui.test.hasText(step.textEl) and hasAnyAncestor(card)).assertExists()
+                }
+                p.deadlineRule?.let { rule ->
+                    compose.onNode(hasTextExactly(rule.noteEl) and hasAnyAncestor(card)).assertExists()
                 }
                 for (id in p.sourceIds) {
                     val links = p.walkthrough?.items.orEmpty().filter { it.linkId == id }
