@@ -100,7 +100,7 @@ internal fun CitationIndex.forConversation(message: String, previous: CitationRe
     // An answer to "Which document?" must name one, not introduce an
     // unrelated case mentioning legislation. Never inherit across a new case.
     val article = request?.number ?: pending?.takeIf {
-        result != null && (named.size == 1 || bareInstrument.matches(short) || isEuCitation(short))
+        result != null && (named.size == 1 || bareInstrument.matches(short) || isEuCitation(short) || isGazetteCitation(short))
     } ?: return result
     val current = result ?: previous?.takeIf {
         request?.followUp == true && it.ids.isNotEmpty() && it.missing.isEmpty() &&
@@ -108,14 +108,25 @@ internal fun CitationIndex.forConversation(message: String, previous: CitationRe
     } ?: return emptyCitation.copy(focus = ArticleFocus.NeedDocument(article))
     if (current.ids.isEmpty()) return current
     val documents = current.ids.mapNotNull { byId[it] }
-    val edition = documents.map { it.url.substringBefore('#') to it.contentHash }.distinct()
+    // A companion web page about the same Greek law is a reading aid.
+    // It does not compete with the original PDF for an article anchor.
+    // Keep distinct originals and consolidations separate.
+    val statutes = documents.filter {
+        it.reuseStatus == "public_domain_statute_reference" && it.contentHash.startsWith("sha256:") &&
+            it.url.startsWith("https://api.et.gr/apiLAW/") && lawPrefix.containsMatchIn(it.titleEl)
+    }
+    val publications = if (statutes.isEmpty()) documents else documents.filterNot {
+        it.reuseStatus == "original_summary_link_only" && it.celex == null &&
+            it.provisions.isEmpty() && lawPrefix.containsMatchIn(it.titleEl)
+    }
+    val edition = publications.map { it.url.substringBefore('#') to it.contentHash }.distinct()
     if (current.missing.isNotEmpty() || edition.size != 1 || current.publications != 1) {
         val oneAct = current.publications == 1 && current.missing.isEmpty() && documents.isNotEmpty() &&
             documents.all { it.celex != null } &&
             documents.map { it.celex.orEmpty().drop(1).take(9) }.distinct().size == 1
         return current.copy(focus = if (oneAct) ArticleFocus.NeedEdition(article) else ArticleFocus.Separate)
     }
-    val references = documents.filter { source -> source.provisions.any { it.article == article } }
+    val references = publications.filter { source -> source.provisions.any { it.article == article } }
     val focus = when (references.size) {
         0 -> ArticleFocus.NotCovered(article)
         1 -> ArticleFocus.Found(references.single().id, article)

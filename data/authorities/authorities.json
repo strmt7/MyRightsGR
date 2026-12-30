@@ -125,7 +125,7 @@
     "hotline": null,
     "requires_taxisnet": false,
     "allows_anonymous": false,
-    "verified_at": "2026-12-29"
+    "verified_at": "2026-12-30"
   },
   {
     "id": "aead",
@@ -134,12 +134,12 @@
     "jurisdiction": "GR",
     "sector": "public_admin",
     "official_domain": "aead.gr",
-    "official_url": "https://aead.gr/",
+    "official_url": "https://aead.gr/kataggelies/ti-eidos-kataggelias",
     "official_email": null,
     "hotline": null,
     "requires_taxisnet": false,
     "allows_anonymous": true,
-    "verified_at": "2026-12-24"
+    "verified_at": "2026-12-30"
   },
   {
     "id": "aade",

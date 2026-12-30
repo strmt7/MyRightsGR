@@ -635,5 +635,109 @@
       "I work somewhere with no local office. Which amendment covers attending a labour dispute hearing remotely?",
       "Article 34 of Law 5316/2026 amends Article 569(6) of the Labour Code. The Inspectorate’s video hearing instructions explain how to take part."
     ]
+  },
+  {
+    "source": "src_gr_omb_time",
+    "law": "4443/2016",
+    "page": 9,
+    "el": [
+      "Πού μπορώ να δω αν η προθεσμία για τον Συνήγορο είναι εξάμηνη ή ετήσια;",
+      "Δείτε το άρθρο 20 του ν. 4443/2016. Εκεί θα βρείτε τον γενικό κανόνα και την ειδική πρόβλεψη για ορισμένες περιπτώσεις διάκρισης."
+    ],
+    "en": [
+      "Where can I check which time limit applies to a complaint to the Greek Ombudsman?",
+      "Start with Article 20 of Law 4443/2016. It sets out the usual time limit and the exception for certain discrimination complaints."
+    ]
+  },
+  {
+    "source": "src_gr_omb_court",
+    "law": "4662/2020",
+    "page": 116,
+    "el": [
+      "Σε ποιον νόμο αναφέρεται τι γίνεται αν εκκρεμεί και δίκη για το ίδιο θέμα;",
+      "Δείτε το άρθρο 188 του ν. 4662/2020 για τις αρμοδιότητες του Συνηγόρου όσο εκκρεμεί δικαστική διαδικασία."
+    ],
+    "en": [
+      "I have a court hearing coming up. Where can I check whether the Ombudsman can still get involved?",
+      "See Article 188 of Law 4662/2020 for the rules on pending proceedings and the exceptions."
+    ]
+  },
+  {
+    "source": "src_gr_omb_equality",
+    "law": "5316/2026",
+    "page": 17,
+    "el": [
+      "Πού αναφέρεται ο ρόλος του Συνηγόρου σε θέματα διαφάνειας στις αποδοχές;",
+      "Δείτε τα άρθρα 21 και 22 του ν. 5316/2026. Ξεκινήστε από το άρθρο 21 για τη μισθολογική διαφάνεια."
+    ],
+    "en": [
+      "Which amendment covers the Ombudsman’s role in pay transparency?",
+      "Look at Articles 21 and 22 of Law 5316/2026. Article 21 deals specifically with equal pay and pay transparency."
+    ]
+  },
+  {
+    "source": "src_gr_register",
+    "law": "2690/1999",
+    "page": 4,
+    "el": [
+      "Σε ποιο άρθρο στηρίζεται το αίτημά μου για βεβαίωση ότι η υπηρεσία παρέλαβε το έγγραφο;",
+      "Στο άρθρο 12 του ν. 2690/1999. Αφορά την καταχώριση των εγγράφων που παραλαμβάνει η υπηρεσία και τη σχετική βεβαίωση."
+    ],
+    "en": [
+      "Which provision can I cite to ask for proof that an authority registered my letter?",
+      "Article 12 of Law 2690/1999 covers registration of incoming documents and the certificate the authority issues."
+    ]
+  },
+  {
+    "source": "src_gr_digital_register",
+    "law": "4727/2020",
+    "page": 16,
+    "el": [
+      "Πού γράφει τι στοιχεία πρέπει να έχει το αποδεικτικό του ηλεκτρονικού πρωτοκόλλου;",
+      "Στο άρθρο 19 του ν. 4727/2020 θα βρείτε τα στοιχεία που αναγράφονται στο ηλεκτρονικό αποδεικτικό καταχώρισης."
+    ],
+    "en": [
+      "Where can I check what an electronic registration receipt should show?",
+      "See Article 19 of Law 4727/2020 for the details recorded on the receipt."
+    ]
+  },
+  {
+    "source": "src_gr_nta_scope",
+    "law": "4622/2019",
+    "page": 39,
+    "el": [
+      "Θέλω να διαβάσω ποιες υποθέσεις δεν μπορεί να ελέγξει η Εθνική Αρχή Διαφάνειας.",
+      "Δείτε το άρθρο 83 του ν. 4622/2019, ιδίως την παράγραφο 3 για τις εξαιρέσεις."
+    ],
+    "en": [
+      "Which law tells me what falls outside the National Transparency Authority’s remit?",
+      "Read Article 83 of Law 4622/2019. Paragraph 3 sets out the exclusions."
+    ]
+  },
+  {
+    "source": "src_gr_omb_scope",
+    "law": "4443/2016",
+    "page": 7,
+    "el": [
+      "Ποιο άρθρο αναφέρει την εξαίρεση για ζητήματα ίσης μεταχείρισης στο Δημόσιο;",
+      "Το άρθρο 19 του ν. 4443/2016 αφορά, μεταξύ άλλων, την αρμοδιότητα του Συνηγόρου σε θέματα υπηρεσιακής κατάστασης και ίσης μεταχείρισης."
+    ],
+    "en": [
+      "Where does the law address equal treatment in public staffing disputes?",
+      "Article 19 of Law 4443/2016 covers the Ombudsman’s remit, including the exception for equal treatment."
+    ]
+  },
+  {
+    "source": "src_gr_equal_work",
+    "law": "3896/2010",
+    "page": 6,
+    "el": [
+      "Πού είχε οριστεί ο Συνήγορος ως αρμόδιος για την ίση μεταχείριση ανδρών και γυναικών στην εργασία;",
+      "Δείτε το άρθρο 25 του ν. 3896/2010. Είναι το κείμενο εκείνης της δημοσίευσης. Ελέγξτε και τις νεότερες διατάξεις για την υπόθεσή σας."
+    ],
+    "en": [
+      "Which earlier law named the Ombudsman as the body responsible for equal treatment of women and men at work?",
+      "See Article 25 of Law 3896/2010. It is the text as published at the time, so check the later provisions too."
+    ]
   }
 ]

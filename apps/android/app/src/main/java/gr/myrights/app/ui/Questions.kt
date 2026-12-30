@@ -134,6 +134,37 @@ internal val questions = listOf(
             "An authority in another EEA country and a possible breach of EU rights"),
         Choice("other", "Άλλη περίπτωση", "A different situation")
     )),
+    Question("public_issue", "Ποιο είναι το πρόβλημα με την υπηρεσία;", "What is the issue with the authority?", listOf(
+        Choice("ordinary", "Καθυστέρηση, απόφαση ή άλλη ενέργεια της υπηρεσίας", "A delay, a decision or something else the authority did"),
+        Choice("equality", "Διάκριση σε βάρος μου", "Discrimination against me"),
+        Choice("harassment", "Βία ή παρενόχληση στην εργασία μου στο Δημόσιο", "Violence or harassment at my public sector job"),
+        Choice("status", "Μόνο υπηρεσιακό θέμα, όπως η αξιολόγηση ή η προαγωγή μου", "A staffing matter only, such as my appraisal or promotion"),
+        Choice("independent", "Απόφαση ανεξάρτητης αρχής για θέμα της αρμοδιότητάς της", "A decision by an independent authority on its core duties")
+    )),
+    Question("public_proceedings", "Έχει πάει η ίδια υπόθεση σε δικαστήριο ή σε όργανο που την κρίνει με παρόμοια διαδικασία;", "Has this matter gone to court or to a body that decides cases in a similar way?", listOf(
+        Choice("none", "Όχι, ή απευθύνθηκα μόνο στην ίδια υπηρεσία", "No, or I’ve only asked the same authority to reconsider"),
+        Choice("pending", "Εκκρεμεί σε δικαστήριο ή άλλη δικαστική αρχή", "It’s pending before a court or another judicial authority"),
+        Choice("closed", "Η δίκη τελείωσε. Το πρόβλημα με την υπηρεσία παραμένει", "The court case is over but the problem with the authority remains"),
+        Choice("tribunal", "Απευθύνθηκα σε όργανο που κρίνει τη διαφορά όπως ένα δικαστήριο", "I took it to a body that decides disputes like a court"),
+        Choice("judgment", "Θέλω να προσβάλω την ίδια τη δικαστική απόφαση", "I want to challenge the court ruling itself")
+    )),
+    Question("public_contact", "Απευθυνθήκατε ήδη στην αρμόδια υπηρεσία;", "Have you taken this up with the authority responsible?", listOf(
+        Choice("first", "Δεν έχω απευθυνθεί ακόμη στην υπηρεσία", "I haven’t contacted it yet"),
+        Choice("waiting", "Μόλις υπέβαλα αίτημα και περιμένω", "I’ve just made a request and I’m waiting"),
+        Choice("unresolved", "Η απάντηση δεν έλυσε το πρόβλημα ή η υπηρεσία καθυστερεί", "The reply didn’t resolve it or the authority is taking too long")
+    )),
+    Question("omb_age", "Πόσος καιρός πέρασε από τότε που μάθατε πλήρως τι έκανε ή τι παρέλειψε η υπηρεσία;", "How long ago did you learn all the facts about what the authority did or failed to do?", listOf(
+        Choice("six", "Έως 6 μήνες", "Up to 6 months"),
+        Choice("year", "Πάνω από 6 και έως 12 μήνες", "Over 6 months, up to 12"),
+        Choice("older", "Πάνω από 12 μήνες", "More than 12 months")
+    )),
+    Question("omb_appeal", "Περιμένετε ακόμη απόφαση για ενδικοφανή προσφυγή που ασκήσατε πριν από λιγότερους από 3 μήνες;", "Have you been waiting less than 3 months for a decision on a formal administrative appeal (ενδικοφανής προσφυγή)?"),
+    Question("mobbing_stage", "Τι έγινε με την αναφορά για το περιστατικό στην εργασία;", "What happened with your report of the incident at work?", listOf(
+        Choice("first", "Δεν έχω υποβάλει αναφορά", "I haven’t made a report"),
+        Choice("recent", "Δεν έχουν περάσει 3 μήνες και δεν έχει γίνει καμία ενέργεια", "Less than 3 months have passed and no action has been taken"),
+        Choice("idle", "Πέρασαν τουλάχιστον 3 μήνες χωρίς ενέργεια για την εξέτασή της", "At least 3 months have passed with no action to examine it"),
+        Choice("active", "Έγιναν ενέργειες για να εξεταστεί η αναφορά", "Steps have been taken to examine the report")
+    )),
     Question("personal_purchase", "Η αγορά έγινε για προσωπική χρήση, εκτός της επαγγελματικής σας δραστηριότητας;", "Was this a personal purchase, unrelated to your work?"),
     Question("contract_channel", "Πώς κάνατε την αγορά;", "How did you buy it?", listOf(
         Choice("online", "Μέσω διαδικτύου", "Online"), Choice("distance", "Από απόσταση, π.χ. τηλεφωνικά", "Remotely, for example by phone"),

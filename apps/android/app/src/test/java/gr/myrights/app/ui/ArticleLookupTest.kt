@@ -127,6 +127,33 @@ class ArticleLookupTest {
         }
     }
 
+    @Test fun gazetteArticlesStayInTheCorrectSeriesWhenReadersClarifyOrCorrectTheNumber() {
+        val fifth = ArticleFocus.Found("src_gr_work_public", "5")
+        val sixth = ArticleFocus.Found("src_gr_work_public_safety", "6")
+        val pending = find("Και το άρθρο 5;")
+        for (ref in listOf("ΦΕΚ Β΄ 343/2023", "ΦΕΚ Β' 343/2023", "FEK B 343/2023", "Gazette B 343/2023",
+            "Government Gazette B 343/2023", "ΦΕΚ τεύχος Β 343/2023")) {
+            val result = find(ref, pending)
+            assertEquals(ref, fifth, result.focus)
+            assertTrue(result.laws.isEmpty())
+            assertEquals(ref, sixth, find("Και το άρθρο 6;", result).focus)
+        }
+        for (wrong in listOf("ΦΕΚ Α΄", "FEK A", "ΦΕΚ Γ", "ΦΕΚ", "Ν.", "Π.Δ.", "Regulation", "Directive")) {
+            assertTrue(wrong, find("$wrong 343/2023, άρθρο 6").ids.isEmpty())
+        }
+        assertEquals(ArticleFocus.Separate, find("ΦΕΚ Α 343/2023 και ΦΕΚ Β 343/2023, άρθρο 6").focus)
+    }
+
+    @Test fun aLinkOnlyOverviewDoesNotDisplaceTheOriginalNorResolveTwoEditions() {
+        val first = find("Άρθρο 4 του ν. 3094/2003")
+        assertTrue("src_ombudsman_law" in first.ids)
+        assertEquals(ArticleFocus.Found("src_gr_ombudsman", "4"), first.focus)
+        val pdf = index.byId.getValue("src_gr_ombudsman")
+        val extra = pdf.copy(id = "another_edition", contentHash = "sha256:" + "a".repeat(64), provisions = emptyList())
+        val result = CitationIndex(catalog.sources + extra).forConversation("Άρθρο 4 του ν. 3094/2003")
+        assertEquals(ArticleFocus.Separate, result?.focus)
+    }
+
     @Test fun rangesUnknownActsAndAmbiguousQuestionsNeverGuessOnePassage() {
         val before = find("Law 4967/2022")
         for (query in listOf("άρθρα 45 και 46", "Article 45–47", "Article 45, 46", "Article 45 and Article 46",

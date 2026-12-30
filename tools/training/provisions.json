@@ -427,5 +427,161 @@
       "Does the authority have to tell me what happens to my complaint?",
       "Yes, the authority must keep you informed about its progress and the outcome. The article doesn’t promise a particular result."
     ]
+  },
+  {
+    "source": "src_gr_ombudsman",
+    "article": "4",
+    "page": 2,
+    "el": [
+      "Θέλω να κάνω αναφορά στον Συνήγορο χωρίς να αναφέρω το όνομά μου. Γίνεται;",
+      "Θα χρειαστεί να δώσετε το όνομά σας. Αν έχετε προθεσμία για να κινηθείτε δικαστικά, συνεχίζει να τρέχει και μετά την αναφορά."
+    ],
+    "en": [
+      "Can I leave my name off a complaint to the Greek Ombudsman?",
+      "The Ombudsman needs your name. If you also have a court deadline, making a complaint won’t put it on hold."
+    ]
+  },
+  {
+    "source": "src_gr_omb_time",
+    "article": "20",
+    "page": 9,
+    "el": [
+      "Έχω ήδη κάνει ενδικοφανή προσφυγή. Πρέπει να περιμένω για να στείλω την αναφορά;",
+      "Μπορείτε να τη στείλετε και τώρα. Ο Συνήγορος θα περιμένει την απόφαση ή, αν δεν εκδοθεί, να περάσουν 3 μήνες από τότε που ασκήσατε την προσφυγή."
+    ],
+    "en": [
+      "Can I contact the Ombudsman while my administrative appeal is pending?",
+      "You can submit your complaint now. The Ombudsman will wait for a decision or, if none comes, until 3 months have passed since you filed the appeal."
+    ]
+  },
+  {
+    "source": "src_gr_omb_court",
+    "article": "188",
+    "page": 116,
+    "el": [
+      "Η υπόθεση είναι ήδη στο δικαστήριο. Μπορεί να παρέμβει ο Συνήγορος;",
+      "Συνήθως δεν παρεμβαίνει όσο εκκρεμεί η δίκη. Αν το θέμα αφορά ίση μεταχείριση, σε ποιο στάδιο βρίσκεται η υπόθεση;"
+    ],
+    "en": [
+      "The case is already in court. Is the Ombudsman still an option?",
+      "Usually the Ombudsman can’t intervene while a court case is pending. If it concerns equal treatment, what stage have the proceedings reached?"
+    ]
+  },
+  {
+    "source": "src_gr_omb_equality",
+    "article": "21",
+    "page": 17,
+    "el": [
+      "Για τη διαφάνεια στις αποδοχές μπορώ να απευθυνθώ και στον Συνήγορο;",
+      "Ναι, ο Συνήγορος παρακολουθεί την εφαρμογή των κανόνων για την ίση αμοιβή και τη μισθολογική διαφάνεια. Τι θέλετε να μάθετε για τις αποδοχές σας;"
+    ],
+    "en": [
+      "Does the Ombudsman have any role in pay transparency?",
+      "Yes. The Ombudsman monitors how the rules on equal pay and pay transparency are applied. What would you like to find out about your pay?"
+    ]
+  },
+  {
+    "source": "src_gr_omb_equality",
+    "article": "22",
+    "page": 17,
+    "el": [
+      "Η διαφορά μου είναι με δήμο. Μπορεί να μεσολαβήσει ο Συνήγορος;",
+      "Ο Συνήγορος μπορεί να μεσολαβεί και σε διαφορές με δήμους. Τι συνέβη με τον δήμο σας;"
+    ],
+    "en": [
+      "Does the Ombudsman only deal with central government departments?",
+      "No. The Ombudsman can also mediate in disputes with municipalities and other bodies the law covers. Which authority is involved?"
+    ]
+  },
+  {
+    "source": "src_gr_register",
+    "article": "12",
+    "page": 4,
+    "el": [
+      "Μόλις κατέθεσα τα χαρτιά μου. Τι να ζητήσω από την υπηρεσία πριν φύγω;",
+      "Ζητήστε βεβαίωση καταχώρισης. Η υπηρεσία πρέπει να καταχωρίσει το έγγραφο την ίδια μέρα. Κρατήστε τη βεβαίωση μαζί με αντίγραφα όσων καταθέσατε."
+    ],
+    "en": [
+      "I handed in a written request today. What should I ask for at the counter?",
+      "Ask for proof of registration. The authority must register the document the day it receives it. Keep the receipt with copies of everything you handed in."
+    ]
+  },
+  {
+    "source": "src_gr_digital_register",
+    "article": "19",
+    "page": 16,
+    "el": [
+      "Αρκεί η ώρα που φαίνεται στα απεσταλμένα μου για να ξέρω πότε πρωτοκολλήθηκε η αίτηση;",
+      "Η ώρα αποστολής μπορεί να διαφέρει. Αναζητήστε στο ηλεκτρονικό αποδεικτικό τον αριθμό πρωτοκόλλου, το θέμα, την ημερομηνία και την ώρα καταχώρισης."
+    ],
+    "en": [
+      "Is the time on my sent email the official registration time?",
+      "They can differ. Check the electronic receipt for the registration number, the subject and the date and time the authority recorded your request."
+    ]
+  },
+  {
+    "source": "src_gr_nta_scope",
+    "article": "83",
+    "page": 39,
+    "el": [
+      "Μπορεί η Εθνική Αρχή Διαφάνειας να ελέγξει την απόφαση του δικαστηρίου;",
+      "Οι δικαστικές αποφάσεις εξαιρούνται από τον έλεγχο της Εθνικής Αρχής Διαφάνειας. Αυτό προβλέπει η παράγραφος 3."
+    ],
+    "en": [
+      "Can the National Transparency Authority review a court ruling?",
+      "No. Paragraph 3 excludes court rulings from the matters the National Transparency Authority can investigate."
+    ]
+  },
+  {
+    "source": "src_gr_work_public",
+    "article": "5",
+    "page": 2,
+    "el": [
+      "Υπάρχει Σύμβουλος Ακεραιότητας στη δουλειά μου στο Δημόσιο. Πώς να αναφέρω την παρενόχληση;",
+      "Απευθυνθείτε στον αρμόδιο Σύμβουλο Ακεραιότητας. Η καταγγελία για παρενόχληση καταχωρίζεται εμπιστευτικά."
+    ],
+    "en": [
+      "My public sector employer has an Integrity Adviser. Where should I report harassment?",
+      "Contact the Integrity Adviser responsible for your workplace. The complaint is registered confidentially."
+    ]
+  },
+  {
+    "source": "src_gr_omb_scope",
+    "article": "19",
+    "page": 7,
+    "el": [
+      "Είμαι δημόσιος υπάλληλος. Ο Συνήγορος μπορεί να εξετάσει το θέμα της προαγωγής μου;",
+      "Συνήθως δεν εξετάζει θέματα υπηρεσιακής κατάστασης. Αν όμως τίθεται ζήτημα ίσης μεταχείρισης, υπάρχει εξαίρεση. Για ποιον λόγο θεωρείτε ότι σας παρέλειψαν;"
+    ],
+    "en": [
+      "I was passed over for promotion in the civil service. Can the Ombudsman look into it?",
+      "The Ombudsman doesn’t usually deal with staffing decisions. Equal treatment can be an exception. Why do you think you were passed over?"
+    ]
+  },
+  {
+    "source": "src_gr_work_public_safety",
+    "article": "6",
+    "page": 3,
+    "el": [
+      "Φοβάμαι μήπως συμβεί ξανά ώσπου να εξετάσουν την καταγγελία μου. Τι μπορώ να κάνω;",
+      "Αν κινδυνεύετε τώρα, καλέστε το 112. Περιγράψτε στον φορέα τι φοβάστε και ζητήστε συγκεκριμένα μέτρα προστασίας όσο εξετάζεται η καταγγελία σας."
+    ],
+    "en": [
+      "Do I have to wait for the investigation to end before I ask for protection?",
+      "You can ask for protection now. Explain the risk to the authority and say what measures would help. If you’re in immediate danger, call 112."
+    ]
+  },
+  {
+    "source": "src_code_equal_work",
+    "article": "55",
+    "page": 28,
+    "el": [
+      "Ποιος παρακολουθεί αν οι γυναίκες και οι άνδρες έχουν ίσες ευκαιρίες στην εργασία;",
+      "Αρμόδιος είναι ο Συνήγορος του Πολίτη. Αν σας απασχολεί η ίση αμοιβή, δείτε και την τροποποίηση του 2026."
+    ],
+    "en": [
+      "Which body oversees equal opportunities for men and women at work?",
+      "The Greek Ombudsman. If your question is about equal pay or pay transparency, check the 2026 amendment too."
+    ]
   }
 ]

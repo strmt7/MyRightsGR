@@ -1569,6 +1569,73 @@ class SettingsJourneyTest {
         }
     }
 
+    private fun openDomesticPublicService() {
+        openUnpinnedTopic("Δημόσιες υπηρεσίες")
+        answerGuide("counterparty_type", "Με δημόσια υπηρεσία")
+        answerGuide("public_scope", "Επιλέξτε απάντηση")
+        tapSetting("Άλλο ζήτημα με ελληνική υπηρεσία")
+        answerGuide("public_issue", "Επιλέξτε απάντηση")
+    }
+
+    @Test fun publicComplaintExplainsWhenTimeStartedAndReopensTheFormOnCorrection() = fixture {
+        openDomesticPublicService()
+        tapSetting("Καθυστέρηση, απόφαση ή άλλη ενέργεια της υπηρεσίας")
+        val page = compose.onNodeWithTag("guide-page")
+        answerGuide("public_proceedings", "Επιλέξτε απάντηση")
+        tapSetting("Όχι, ή απευθύνθηκα μόνο στην ίδια υπηρεσία")
+        answerGuide("public_contact", "Η απάντηση δεν έλυσε το πρόβλημα ή η υπηρεσία καθυστερεί")
+        answerGuide("omb_age", "Πάνω από 6 και έως 12 μήνες")
+        answerGuide("omb_appeal", "Όχι")
+        answerGuide("desired_outcome", "Να επιλυθεί η διαφορά μου")
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        tapSetting("Συνέχεια")
+        val prefix = "reason-proc_synigoros_politi-"
+        page.performScrollToNode(hasTestTag(prefix + "omb_age"))
+        compose.onNodeWithTag(prefix + "omb_age").performScrollTo().assertIsDisplayed()
+            .assertTextContains("προθεσμία των 6 μηνών", substring = true)
+            .assertTextContains("μάθατε πλήρως", substring = true)
+        page.performScrollToNode(hasTestTag(prefix + "src_gr_omb_time"))
+        compose.onNodeWithTag(prefix + "src_gr_omb_time").performScrollTo().assertHasClickAction()
+        page.performScrollToNode(hasTestTag("correct-omb_age"))
+        compose.onNodeWithTag("correct-omb_age").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNode(hasTextExactly("Έως 6 μήνες") and hasAnyAncestor(hasTestTag("edit-omb_age")))
+            .performScrollTo().performClick()
+        compose.waitForIdle()
+        val title = "Αναφορά στον Συνήγορο του Πολίτη"
+        page.performScrollToNode(hasTextExactly(title))
+        compose.onNodeWithText(title).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag(prefix + "omb_age").assertDoesNotExist()
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
+    @Test fun staffReportDropsUnrelatedAnswersAndDistinguishesActionFromAFinalReply() = fixture { scenario ->
+        openDomesticPublicService()
+        tapSetting("Διάκριση σε βάρος μου")
+        answerGuide("public_proceedings", "Επιλέξτε απάντηση")
+        tapSetting("Όχι, ή απευθύνθηκα μόνο στην ίδια υπηρεσία")
+        answerGuide("public_contact", "Η απάντηση δεν έλυσε το πρόβλημα ή η υπηρεσία καθυστερεί")
+        answerGuide("omb_age", "Πάνω από 6 και έως 12 μήνες")
+        answerGuide("public_issue", "Διάκριση σε βάρος μου")
+        tapSetting("Βία ή παρενόχληση στην εργασία μου στο Δημόσιο")
+        answerGuide("mobbing_stage", "Επιλέξτε απάντηση")
+        tapSetting("Έγιναν ενέργειες για να εξεταστεί η αναφορά")
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[Session::class.java].intake
+            for (key in listOf("public_proceedings", "public_contact", "omb_age")) {
+                assertFalse(key, key in state.facts())
+            }
+        }
+        val page = compose.onNodeWithTag("guide-page")
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        tapSetting("Συνέχεια")
+        val tag = "reason-proc_nta_harassment-mobbing_stage"
+        page.performScrollToNode(hasTestTag(tag))
+        compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
+            .assertTextContains("δεν έχει εκδοθεί ακόμη πόρισμα", substring = true)
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
     @Test fun expiredPostalComplaintExplainsTheLimitAndAcceptsACorrection() = fixture { scenario ->
         openTopic("Αποστολές δεμάτων")
         val page = compose.onNodeWithTag("guide-page")

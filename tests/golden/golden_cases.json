@@ -5187,8 +5187,12 @@
     "expected_procedure_ids": [],
     "expected_missing_facts": [
       "public_scope",
-      "court_filed",
-      "desired_outcome"
+      "public_issue",
+      "public_proceedings",
+      "public_contact",
+      "omb_age",
+      "desired_outcome",
+      "mobbing_stage"
     ],
     "expected_abstain": true,
     "notes": "Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
@@ -5214,8 +5218,12 @@
     "expected_procedure_ids": [],
     "expected_missing_facts": [
       "public_scope",
-      "court_filed",
-      "desired_outcome"
+      "public_issue",
+      "public_proceedings",
+      "public_contact",
+      "omb_age",
+      "desired_outcome",
+      "mobbing_stage"
     ],
     "expected_abstain": true,
     "notes": "Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
@@ -5241,8 +5249,12 @@
     "expected_procedure_ids": [],
     "expected_missing_facts": [
       "public_scope",
-      "court_filed",
-      "desired_outcome"
+      "public_issue",
+      "public_proceedings",
+      "public_contact",
+      "omb_age",
+      "desired_outcome",
+      "mobbing_stage"
     ],
     "expected_abstain": true,
     "notes": "Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
@@ -5268,8 +5280,12 @@
     "expected_procedure_ids": [],
     "expected_missing_facts": [
       "public_scope",
-      "court_filed",
-      "desired_outcome"
+      "public_issue",
+      "public_proceedings",
+      "public_contact",
+      "omb_age",
+      "desired_outcome",
+      "mobbing_stage"
     ],
     "expected_abstain": true,
     "notes": "Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
@@ -5641,8 +5657,12 @@
     "expected_procedure_ids": [],
     "expected_missing_facts": [
       "public_scope",
-      "court_filed",
-      "desired_outcome"
+      "public_issue",
+      "public_proceedings",
+      "public_contact",
+      "omb_age",
+      "desired_outcome",
+      "mobbing_stage"
     ],
     "expected_abstain": true,
     "notes": "Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
@@ -5670,8 +5690,12 @@
     "expected_procedure_ids": [],
     "expected_missing_facts": [
       "public_scope",
-      "court_filed",
-      "desired_outcome"
+      "public_issue",
+      "public_proceedings",
+      "public_contact",
+      "omb_age",
+      "desired_outcome",
+      "mobbing_stage"
     ],
     "expected_abstain": true,
     "notes": "Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
@@ -7726,6 +7750,10 @@
       "sector": "public_admin",
       "counterparty_type": "public_authority",
       "public_scope": "gr",
+      "public_issue": "ordinary",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "omb_age": "six",
       "desired_outcome": "individual_redress"
     },
     "expected_emergency": false,
@@ -7753,6 +7781,10 @@
       "sector": "public_admin",
       "counterparty_type": "public_authority",
       "public_scope": "gr",
+      "public_issue": "ordinary",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "omb_age": "six",
       "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
@@ -7776,11 +7808,15 @@
     "id": "GC-0295",
     "family": "public_admin",
     "language": "en",
-    "input_text": "I need help with a public service in Greece.",
+    "input_text": "My local office has kept me waiting for two months. I have not taken it to court.",
     "confirmed_facts": {
       "sector": "public_admin",
       "counterparty_type": "public_authority",
-      "public_scope": "gr"
+      "public_scope": "gr",
+      "public_issue": "ordinary",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "omb_age": "six"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -7809,7 +7845,7 @@
       "sector": "public_admin",
       "counterparty_type": "public_authority",
       "public_scope": "eu_right",
-      "court_filed": false
+      "public_proceedings": "none"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -7836,7 +7872,7 @@
       "sector": "public_admin",
       "counterparty_type": "public_authority",
       "public_scope": "eu_right",
-      "court_filed": true
+      "public_proceedings": "pending"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -7864,7 +7900,7 @@
     "expected_categories": [],
     "expected_procedure_ids": [],
     "expected_missing_facts": [
-      "court_filed"
+      "public_proceedings"
     ],
     "expected_abstain": true,
     "notes": "",
@@ -7931,8 +7967,12 @@
     "expected_procedure_ids": [],
     "expected_missing_facts": [
       "public_scope",
-      "court_filed",
-      "desired_outcome"
+      "public_issue",
+      "public_proceedings",
+      "public_contact",
+      "omb_age",
+      "desired_outcome",
+      "mobbing_stage"
     ],
     "expected_abstain": true,
     "notes": "",
@@ -7951,7 +7991,7 @@
       "sector": "public_admin",
       "counterparty_type": "public_authority",
       "public_scope": "eu_right",
-      "court_filed": false
+      "public_proceedings": "none"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -7971,6 +8011,32 @@
   },
   {
     "id": "GC-0303",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Δεν έχω καταθέσει αγωγή. Δεν ξέρω τι ισχύει για την άλλη διαδικασία.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "eu_right",
+      "court_filed": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "public_proceedings"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact",
+      "legacy_court_answer"
+    ],
+    "review_status": "synthetic_seed"
+  },
+  {
+    "id": "GC-0304",
     "family": "incomplete",
     "language": "en",
     "input_text": "Old domestic flag only",
@@ -7993,7 +8059,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0304",
+    "id": "GC-0305",
     "family": "incomplete",
     "language": "en",
     "input_text": "Old EU flag only",
@@ -8015,7 +8081,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0305",
+    "id": "GC-0306",
     "family": "incomplete",
     "language": "en",
     "input_text": "Former bank screen asked only about pending cases",
@@ -8037,7 +8103,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0306",
+    "id": "GC-0307",
     "family": "incomplete",
     "language": "en",
     "input_text": "Online purchase without seller status",
@@ -8059,7 +8125,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0307",
+    "id": "GC-0308",
     "family": "incomplete",
     "language": "en",
     "input_text": "Unknown seller of a defective item",
@@ -8081,7 +8147,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0308",
+    "id": "GC-0309",
     "family": "incomplete",
     "language": "en",
     "input_text": "Supervisory request without a seller",
@@ -8102,7 +8168,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0309",
+    "id": "GC-0310",
     "family": "incomplete",
     "language": "en",
     "input_text": "Unknown party for a subscription",
@@ -8123,7 +8189,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0310",
+    "id": "GC-0311",
     "family": "consumer_scope",
     "language": "el",
     "input_text": "Αγορά από Νορβηγία",
@@ -8153,7 +8219,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0311",
+    "id": "GC-0312",
     "family": "consumer_scope",
     "language": "el",
     "input_text": "Αγορά από Ισλανδία",
@@ -8183,7 +8249,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0312",
+    "id": "GC-0313",
     "family": "consumer_scope",
     "language": "el",
     "input_text": "Αγορά από Ηνωμένο Βασίλειο",
@@ -8213,7 +8279,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0313",
+    "id": "GC-0314",
     "family": "consumer_scope",
     "language": "el",
     "input_text": "Δεν έχω γράψει στο κατάστημα.",
@@ -8238,7 +8304,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0314",
+    "id": "GC-0315",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Public authority in Greece",
@@ -8266,7 +8332,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0315",
+    "id": "GC-0316",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Public authority abroad",
@@ -8294,7 +8360,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0316",
+    "id": "GC-0317",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Private seller",
@@ -8322,7 +8388,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0317",
+    "id": "GC-0318",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Professional purchase",
@@ -8350,7 +8416,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0318",
+    "id": "GC-0319",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Trader outside scope",
@@ -8378,7 +8444,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0319",
+    "id": "GC-0320",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Trader location unknown",
@@ -8402,7 +8468,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0320",
+    "id": "GC-0321",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "No lawful transaction document",
@@ -8430,7 +8496,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0321",
+    "id": "GC-0322",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Court proceedings already started in Greece",
@@ -8458,7 +8524,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0322",
+    "id": "GC-0323",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Court proceedings abroad pending",
@@ -8486,7 +8552,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0323",
+    "id": "GC-0324",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "No proof of purchase",
@@ -8514,7 +8580,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0324",
+    "id": "GC-0325",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Resident outside Greece",
@@ -8542,7 +8608,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0325",
+    "id": "GC-0326",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Seller resolved the problem",
@@ -8570,7 +8636,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0326",
+    "id": "GC-0327",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Court already examined the dispute",
@@ -8598,7 +8664,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0327",
+    "id": "GC-0328",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Participant status unknown",
@@ -8620,7 +8686,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0328",
+    "id": "GC-0329",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Provider does not participate",
@@ -8648,7 +8714,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0329",
+    "id": "GC-0330",
     "family": "mediation_boundary",
     "language": "en",
     "input_text": "Request for debt restructuring",
@@ -8676,7 +8742,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0330",
+    "id": "GC-0331",
     "family": "finance",
     "language": "el",
     "input_text": "Δήλωσα τη ζημιά και θέλω να παραπονεθώ για πρώτη φορά.",
@@ -8702,7 +8768,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0331",
+    "id": "GC-0332",
     "family": "finance",
     "language": "el",
     "input_text": "Πέρασαν 50 ημέρες από την αιτίαση χωρίς απάντηση. Θέλω έλεγχο.",
@@ -8731,7 +8797,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0332",
+    "id": "GC-0333",
     "family": "finance",
     "language": "el",
     "input_text": "Θέλω αναλυτική κατάσταση της οφειλής από τον διαχειριστή.",
@@ -8758,7 +8824,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0333",
+    "id": "GC-0334",
     "family": "finance",
     "language": "el",
     "input_text": "Έχω ήδη λάβει τα στοιχεία του δανείου.",
@@ -8785,7 +8851,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0334",
+    "id": "GC-0335",
     "family": "finance",
     "language": "en",
     "input_text": "The insurer has already resolved it",
@@ -8810,7 +8876,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0335",
+    "id": "GC-0336",
     "family": "finance",
     "language": "en",
     "input_text": "No evidence of a late or unsubstantiated reply",
@@ -8835,7 +8901,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0336",
+    "id": "GC-0337",
     "family": "finance",
     "language": "en",
     "input_text": "No stated role in the insurance policy",
@@ -8860,7 +8926,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0337",
+    "id": "GC-0338",
     "family": "finance",
     "language": "en",
     "input_text": "Insurance action already before a court",
@@ -8889,7 +8955,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0338",
+    "id": "GC-0339",
     "family": "finance",
     "language": "en",
     "input_text": "Private mediation outside the filing period",
@@ -8918,7 +8984,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0339",
+    "id": "GC-0340",
     "family": "finance",
     "language": "en",
     "input_text": "Commercial policy",
@@ -8947,7 +9013,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0340",
+    "id": "GC-0341",
     "family": "finance",
     "language": "en",
     "input_text": "Insurer based abroad",
@@ -8976,7 +9042,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0341",
+    "id": "GC-0342",
     "family": "finance",
     "language": "en",
     "input_text": "Insurance transaction without valid proof",
@@ -9005,7 +9071,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0342",
+    "id": "GC-0343",
     "family": "finance",
     "language": "en",
     "input_text": "Ineligible business",
@@ -9033,7 +9099,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0343",
+    "id": "GC-0344",
     "family": "finance",
     "language": "en",
     "input_text": "Financial mediation outside its filing period",
@@ -9061,7 +9127,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0344",
+    "id": "GC-0345",
     "family": "finance",
     "language": "en",
     "input_text": "Bank dispute already settled",
@@ -9089,7 +9155,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0345",
+    "id": "GC-0346",
     "family": "finance",
     "language": "en",
     "input_text": "Unauthorised third party",
@@ -9112,7 +9178,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0346",
+    "id": "GC-0347",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check financial_proceedings",
@@ -9142,7 +9208,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0347",
+    "id": "GC-0348",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check participating_provider",
@@ -9172,7 +9238,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0348",
+    "id": "GC-0349",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check bank_dispute",
@@ -9202,7 +9268,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0349",
+    "id": "GC-0350",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check finance_unresolved",
@@ -9232,7 +9298,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0350",
+    "id": "GC-0351",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check bank_in_time",
@@ -9262,7 +9328,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0351",
+    "id": "GC-0352",
     "family": "banking",
     "language": "en",
     "input_text": "Missing check bank_applicant",
@@ -9292,7 +9358,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0352",
+    "id": "GC-0353",
     "family": "privacy",
     "language": "el",
     "input_text": "Με καλούν για διαφημίσεις ενώ έχω γραφτεί στο μητρώο.",
@@ -9317,7 +9383,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0353",
+    "id": "GC-0354",
     "family": "privacy",
     "language": "el",
     "input_text": "Μου στέλνουν διαφημιστικά SMS παρά την αντίρρησή μου.",
@@ -9342,7 +9408,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0354",
+    "id": "GC-0355",
     "family": "privacy",
     "language": "el",
     "input_text": "Κάμερα καταγράφει την είσοδο του διαμερίσματός μου.",
@@ -9367,7 +9433,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0355",
+    "id": "GC-0356",
     "family": "privacy_system",
     "language": "en",
     "input_text": "Access to my Schengen Information System record",
@@ -9393,7 +9459,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0356",
+    "id": "GC-0357",
     "family": "privacy_system",
     "language": "en",
     "input_text": "Correct my national visa record",
@@ -9419,7 +9485,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0357",
+    "id": "GC-0358",
     "family": "privacy_system",
     "language": "en",
     "input_text": "Who holds the Eurodac record?",
@@ -9445,7 +9511,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0358",
+    "id": "GC-0359",
     "family": "privacy_system",
     "language": "en",
     "input_text": "Ask to have my EKANA entry removed",
@@ -9471,7 +9537,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0359",
+    "id": "GC-0360",
     "family": "digital_services",
     "language": "en",
     "input_text": "Report illegal content",
@@ -9496,7 +9562,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0360",
+    "id": "GC-0361",
     "family": "digital_services",
     "language": "en",
     "input_text": "The platform suspended my account",
@@ -9521,7 +9587,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0361",
+    "id": "GC-0362",
     "family": "digital_services",
     "language": "en",
     "input_text": "No way to flag content in Greece",
@@ -9547,7 +9613,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0362",
+    "id": "GC-0363",
     "family": "digital_services",
     "language": "en",
     "input_text": "Where do I file from another EU country?",
@@ -9573,7 +9639,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0363",
+    "id": "GC-0364",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about privacy_issue",
@@ -9595,7 +9661,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0364",
+    "id": "GC-0365",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about privacy_issue",
@@ -9618,7 +9684,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0365",
+    "id": "GC-0366",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about privacy_system",
@@ -9641,7 +9707,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0366",
+    "id": "GC-0367",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about digital_issue",
@@ -9663,7 +9729,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0367",
+    "id": "GC-0368",
     "family": "privacy_boundaries",
     "language": "en",
     "input_text": "I am unsure about digital_in_greece",
@@ -9686,7 +9752,7 @@
     "review_status": "synthetic_seed"
   },
   {
-    "id": "GC-0368",
+    "id": "GC-0369",
     "family": "explained",
     "language": "en",
     "input_text": "I did not buy it from a trader",
@@ -9717,7 +9783,7 @@
     ]
   },
   {
-    "id": "GC-0369",
+    "id": "GC-0370",
     "family": "explained",
     "language": "en",
     "input_text": "I did not buy it from a trader",
@@ -9748,7 +9814,7 @@
     ]
   },
   {
-    "id": "GC-0370",
+    "id": "GC-0371",
     "family": "explained",
     "language": "en",
     "input_text": "My shop bought supplies",
@@ -9773,7 +9839,7 @@
     ]
   },
   {
-    "id": "GC-0371",
+    "id": "GC-0372",
     "family": "explained",
     "language": "en",
     "input_text": "I changed my mind about a shop purchase",
@@ -9803,7 +9869,7 @@
     ]
   },
   {
-    "id": "GC-0372",
+    "id": "GC-0373",
     "family": "explained",
     "language": "en",
     "input_text": "They fixed the issue",
@@ -9830,7 +9896,7 @@
     ]
   },
   {
-    "id": "GC-0373",
+    "id": "GC-0374",
     "family": "explained",
     "language": "en",
     "input_text": "No receipt, court case and out of time",
@@ -9863,7 +9929,7 @@
     ]
   },
   {
-    "id": "GC-0374",
+    "id": "GC-0375",
     "family": "explained",
     "language": "en",
     "input_text": "Exactly one year since I learnt about it",
@@ -9894,7 +9960,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0375",
+    "id": "GC-0376",
     "family": "explained",
     "language": "en",
     "input_text": "The seller is based outside the network",
@@ -9922,7 +9988,7 @@
     ]
   },
   {
-    "id": "GC-0376",
+    "id": "GC-0377",
     "family": "explained",
     "language": "en",
     "input_text": "Court dispute abroad with no transaction record",
@@ -9955,7 +10021,7 @@
     ]
   },
   {
-    "id": "GC-0377",
+    "id": "GC-0378",
     "family": "explained",
     "language": "en",
     "input_text": "My provider resolved it",
@@ -9980,7 +10046,7 @@
     ]
   },
   {
-    "id": "GC-0378",
+    "id": "GC-0379",
     "family": "explained",
     "language": "en",
     "input_text": "My provider resolved it",
@@ -10005,7 +10071,7 @@
     ]
   },
   {
-    "id": "GC-0379",
+    "id": "GC-0380",
     "family": "explained",
     "language": "en",
     "input_text": "I have no reference",
@@ -10031,7 +10097,7 @@
     ]
   },
   {
-    "id": "GC-0380",
+    "id": "GC-0381",
     "family": "explained",
     "language": "en",
     "input_text": "My complaint was late",
@@ -10058,7 +10124,7 @@
     ]
   },
   {
-    "id": "GC-0381",
+    "id": "GC-0382",
     "family": "explained",
     "language": "en",
     "input_text": "No committee request",
@@ -10085,7 +10151,7 @@
     ]
   },
   {
-    "id": "GC-0382",
+    "id": "GC-0383",
     "family": "explained",
     "language": "en",
     "input_text": "I am not sure when I wrote to them",
@@ -10109,7 +10175,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0383",
+    "id": "GC-0384",
     "family": "explained",
     "language": "en",
     "input_text": "I wrote outside the portal",
@@ -10134,7 +10200,7 @@
     ]
   },
   {
-    "id": "GC-0384",
+    "id": "GC-0385",
     "family": "explained",
     "language": "en",
     "input_text": "Status of my data request",
@@ -10160,7 +10226,7 @@
     ]
   },
   {
-    "id": "GC-0385",
+    "id": "GC-0386",
     "family": "explained",
     "language": "en",
     "input_text": "Status of my data request",
@@ -10186,7 +10252,7 @@
     ]
   },
   {
-    "id": "GC-0386",
+    "id": "GC-0387",
     "family": "explained",
     "language": "en",
     "input_text": "Status of my data request",
@@ -10212,7 +10278,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0387",
+    "id": "GC-0388",
     "family": "explained",
     "language": "en",
     "input_text": "Status of my data request",
@@ -10238,7 +10304,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0388",
+    "id": "GC-0389",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -10269,7 +10335,7 @@
     ]
   },
   {
-    "id": "GC-0389",
+    "id": "GC-0390",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -10300,7 +10366,7 @@
     ]
   },
   {
-    "id": "GC-0390",
+    "id": "GC-0391",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -10331,7 +10397,7 @@
     ]
   },
   {
-    "id": "GC-0391",
+    "id": "GC-0392",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -10362,7 +10428,7 @@
     ]
   },
   {
-    "id": "GC-0392",
+    "id": "GC-0393",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -10393,7 +10459,7 @@
     ]
   },
   {
-    "id": "GC-0393",
+    "id": "GC-0394",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -10424,7 +10490,7 @@
     ]
   },
   {
-    "id": "GC-0394",
+    "id": "GC-0395",
     "family": "explained",
     "language": "en",
     "input_text": "Check this financial complaint",
@@ -10455,7 +10521,7 @@
     ]
   },
   {
-    "id": "GC-0395",
+    "id": "GC-0396",
     "family": "explained",
     "language": "en",
     "input_text": "I lack authority to act",
@@ -10481,7 +10547,7 @@
     ]
   },
   {
-    "id": "GC-0396",
+    "id": "GC-0397",
     "family": "explained",
     "language": "en",
     "input_text": "I have no role under this policy",
@@ -10507,7 +10573,7 @@
     ]
   },
   {
-    "id": "GC-0397",
+    "id": "GC-0398",
     "family": "explained",
     "language": "en",
     "input_text": "Check access to mediation for my insurance dispute",
@@ -10539,7 +10605,7 @@
     ]
   },
   {
-    "id": "GC-0398",
+    "id": "GC-0399",
     "family": "explained",
     "language": "en",
     "input_text": "Check access to mediation for my insurance dispute",
@@ -10571,7 +10637,7 @@
     ]
   },
   {
-    "id": "GC-0399",
+    "id": "GC-0400",
     "family": "explained",
     "language": "en",
     "input_text": "Check access to mediation for my insurance dispute",
@@ -10603,7 +10669,7 @@
     ]
   },
   {
-    "id": "GC-0400",
+    "id": "GC-0401",
     "family": "explained",
     "language": "en",
     "input_text": "Check access to mediation for my insurance dispute",
@@ -10635,7 +10701,7 @@
     ]
   },
   {
-    "id": "GC-0401",
+    "id": "GC-0402",
     "family": "explained",
     "language": "en",
     "input_text": "Check access to mediation for my insurance dispute",
@@ -10667,7 +10733,7 @@
     ]
   },
   {
-    "id": "GC-0402",
+    "id": "GC-0403",
     "family": "explained",
     "language": "en",
     "input_text": "Check access to mediation for my insurance dispute",
@@ -10699,7 +10765,7 @@
     ]
   },
   {
-    "id": "GC-0403",
+    "id": "GC-0404",
     "family": "explained",
     "language": "en",
     "input_text": "Check whether I can complain about my insurer",
@@ -10727,7 +10793,7 @@
     ]
   },
   {
-    "id": "GC-0404",
+    "id": "GC-0405",
     "family": "explained",
     "language": "en",
     "input_text": "Check whether I can complain about my insurer",
@@ -10755,7 +10821,7 @@
     ]
   },
   {
-    "id": "GC-0405",
+    "id": "GC-0406",
     "family": "explained",
     "language": "en",
     "input_text": "This is not a public body",
@@ -10779,7 +10845,7 @@
     ]
   },
   {
-    "id": "GC-0406",
+    "id": "GC-0407",
     "family": "explained",
     "language": "en",
     "input_text": "This is not a public body",
@@ -10803,7 +10869,7 @@
     ]
   },
   {
-    "id": "GC-0407",
+    "id": "GC-0408",
     "family": "explained",
     "language": "en",
     "input_text": "Neither of those jurisdictions",
@@ -10828,7 +10894,7 @@
     ]
   },
   {
-    "id": "GC-0408",
+    "id": "GC-0409",
     "family": "explained",
     "language": "en",
     "input_text": "Already raised in court",
@@ -10836,7 +10902,7 @@
       "sector": "public_admin",
       "counterparty_type": "public_authority",
       "public_scope": "eu_right",
-      "court_filed": true
+      "public_proceedings": "pending"
     },
     "expected_emergency": false,
     "expected_categories": [],
@@ -10850,11 +10916,11 @@
     ],
     "review_status": "synthetic_seed",
     "expected_explanations": [
-      "proc_solvit_eu_public/court_filed/true"
+      "proc_solvit_eu_public/public_proceedings/pending"
     ]
   },
   {
-    "id": "GC-0409",
+    "id": "GC-0410",
     "family": "explained",
     "language": "en",
     "input_text": "Check this route",
@@ -10878,7 +10944,7 @@
     ]
   },
   {
-    "id": "GC-0410",
+    "id": "GC-0411",
     "family": "explained",
     "language": "en",
     "input_text": "Check this route",
@@ -10902,7 +10968,7 @@
     ]
   },
   {
-    "id": "GC-0411",
+    "id": "GC-0412",
     "family": "explained",
     "language": "en",
     "input_text": "Check this route",
@@ -10926,7 +10992,7 @@
     ]
   },
   {
-    "id": "GC-0412",
+    "id": "GC-0413",
     "family": "explained",
     "language": "en",
     "input_text": "I changed my plans or the time changed",
@@ -10952,7 +11018,7 @@
     ]
   },
   {
-    "id": "GC-0413",
+    "id": "GC-0414",
     "family": "explained",
     "language": "en",
     "input_text": "I changed my plans or the time changed",
@@ -10978,7 +11044,7 @@
     ]
   },
   {
-    "id": "GC-0414",
+    "id": "GC-0415",
     "family": "explained",
     "language": "en",
     "input_text": "I have contacted the airline",
@@ -11005,7 +11071,7 @@
     ]
   },
   {
-    "id": "GC-0415",
+    "id": "GC-0416",
     "family": "explained",
     "language": "en",
     "input_text": "I have contacted the airline",
@@ -11032,7 +11098,7 @@
     ]
   },
   {
-    "id": "GC-0416",
+    "id": "GC-0417",
     "family": "explained",
     "language": "en",
     "input_text": "I have contacted the airline",
@@ -11059,7 +11125,7 @@
     ]
   },
   {
-    "id": "GC-0417",
+    "id": "GC-0418",
     "family": "explained",
     "language": "en",
     "input_text": "Do I still need the Greek authority?",
@@ -11087,7 +11153,7 @@
     ]
   },
   {
-    "id": "GC-0418",
+    "id": "GC-0419",
     "family": "explained",
     "language": "en",
     "input_text": "Do I still need the Greek authority?",
@@ -11115,7 +11181,7 @@
     ]
   },
   {
-    "id": "GC-0419",
+    "id": "GC-0420",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11147,7 +11213,7 @@
     ]
   },
   {
-    "id": "GC-0420",
+    "id": "GC-0421",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11179,7 +11245,7 @@
     ]
   },
   {
-    "id": "GC-0421",
+    "id": "GC-0422",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11211,7 +11277,7 @@
     ]
   },
   {
-    "id": "GC-0422",
+    "id": "GC-0423",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11243,7 +11309,7 @@
     ]
   },
   {
-    "id": "GC-0423",
+    "id": "GC-0424",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11275,7 +11341,7 @@
     ]
   },
   {
-    "id": "GC-0424",
+    "id": "GC-0425",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11307,7 +11373,7 @@
     ]
   },
   {
-    "id": "GC-0425",
+    "id": "GC-0426",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11339,7 +11405,7 @@
     ]
   },
   {
-    "id": "GC-0426",
+    "id": "GC-0427",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11371,7 +11437,7 @@
     ]
   },
   {
-    "id": "GC-0427",
+    "id": "GC-0428",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11403,7 +11469,7 @@
     ]
   },
   {
-    "id": "GC-0428",
+    "id": "GC-0429",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11435,7 +11501,7 @@
     ]
   },
   {
-    "id": "GC-0429",
+    "id": "GC-0430",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11467,7 +11533,7 @@
     ]
   },
   {
-    "id": "GC-0430",
+    "id": "GC-0431",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11499,7 +11565,7 @@
     ]
   },
   {
-    "id": "GC-0431",
+    "id": "GC-0432",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11531,7 +11597,7 @@
     ]
   },
   {
-    "id": "GC-0432",
+    "id": "GC-0433",
     "family": "flight_rights",
     "language": "en",
     "input_text": "What can I ask the airline for?",
@@ -11563,7 +11629,7 @@
     ]
   },
   {
-    "id": "GC-0433",
+    "id": "GC-0434",
     "family": "flight_rights",
     "language": "el",
     "input_text": "Άλλαξαν και την ώρα αναχώρησης και την ώρα άφιξης",
@@ -11597,7 +11663,7 @@
     ]
   },
   {
-    "id": "GC-0434",
+    "id": "GC-0435",
     "family": "flight_rights",
     "language": "el",
     "input_text": "Άλλαξαν και την ώρα αναχώρησης και την ώρα άφιξης",
@@ -11631,7 +11697,7 @@
     ]
   },
   {
-    "id": "GC-0435",
+    "id": "GC-0436",
     "family": "flight_rights",
     "language": "el",
     "input_text": "Άλλαξαν και την ώρα αναχώρησης και την ώρα άφιξης",
@@ -11665,7 +11731,7 @@
     ]
   },
   {
-    "id": "GC-0436",
+    "id": "GC-0437",
     "family": "flight_rights",
     "language": "el",
     "input_text": "Άλλαξαν και την ώρα αναχώρησης και την ώρα άφιξης",
@@ -11699,7 +11765,7 @@
     ]
   },
   {
-    "id": "GC-0437",
+    "id": "GC-0438",
     "family": "flight_rights",
     "language": "en",
     "input_text": "I corrected my earlier answer",
@@ -11727,7 +11793,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0438",
+    "id": "GC-0439",
     "family": "flight_rights",
     "language": "en",
     "input_text": "I corrected my earlier answer",
@@ -11754,7 +11820,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0439",
+    "id": "GC-0440",
     "family": "flight_rights",
     "language": "en",
     "input_text": "I corrected my earlier answer",
@@ -11781,33 +11847,11 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0440",
-    "family": "labour_unknown",
-    "language": "el",
-    "input_text": "Δεν έχω αποφασίσει πώς να προχωρήσω.",
-    "confirmed_facts": {
-      "sector": "labour"
-    },
-    "expected_emergency": false,
-    "expected_categories": [],
-    "expected_procedure_ids": [],
-    "expected_missing_facts": [],
-    "expected_abstain": true,
-    "notes": "",
-    "tags": [
-      "labour_unknown",
-      "el"
-    ],
-    "review_status": "synthetic_seed",
-    "expected_advice": []
-  },
-  {
     "id": "GC-0441",
     "family": "labour_unknown",
     "language": "el",
     "input_text": "Δεν έχω αποφασίσει πώς να προχωρήσω.",
     "confirmed_facts": {
-      "wants_anonymous": false,
       "sector": "labour"
     },
     "expected_emergency": false,
@@ -11829,7 +11873,7 @@
     "language": "el",
     "input_text": "Δεν έχω αποφασίσει πώς να προχωρήσω.",
     "confirmed_facts": {
-      "labour_goal": "dispute",
+      "wants_anonymous": false,
       "sector": "labour"
     },
     "expected_emergency": false,
@@ -11847,6 +11891,28 @@
   },
   {
     "id": "GC-0443",
+    "family": "labour_unknown",
+    "language": "el",
+    "input_text": "Δεν έχω αποφασίσει πώς να προχωρήσω.",
+    "confirmed_facts": {
+      "labour_goal": "dispute",
+      "sector": "labour"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "labour_unknown",
+      "el"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0444",
     "family": "labour_unknown",
     "language": "el",
     "input_text": "Δεν έχω αποφασίσει πώς να προχωρήσω.",
@@ -11869,7 +11935,7 @@
     "expected_advice": []
   },
   {
-    "id": "GC-0444",
+    "id": "GC-0445",
     "family": "labour_check",
     "language": "el",
     "input_text": "Θέλω να συζητήσω τη διαφορά μου με τον εργοδότη και τον επιθεωρητή.",
@@ -11896,7 +11962,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0445",
+    "id": "GC-0446",
     "family": "labour_check",
     "language": "el",
     "input_text": "Θέλω να συζητήσω τη διαφορά μου με τον εργοδότη και τον επιθεωρητή.",
@@ -11924,7 +11990,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0446",
+    "id": "GC-0447",
     "family": "labour_check",
     "language": "el",
     "input_text": "Θέλω να συζητήσω τη διαφορά μου με τον εργοδότη και τον επιθεωρητή.",
@@ -11954,7 +12020,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0447",
+    "id": "GC-0448",
     "family": "labour_check",
     "language": "el",
     "input_text": "Θέλω να γίνει έλεγχος στην επιχείρηση. Θα δώσω το όνομά μου.",
@@ -11981,7 +12047,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0448",
+    "id": "GC-0449",
     "family": "labour_check",
     "language": "el",
     "input_text": "Θέλω να γίνει έλεγχος στην επιχείρηση. Θα δώσω το όνομά μου.",
@@ -12009,7 +12075,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0449",
+    "id": "GC-0450",
     "family": "labour_check",
     "language": "el",
     "input_text": "Θέλω να γίνει έλεγχος στην επιχείρηση. Θα δώσω το όνομά μου.",
@@ -12039,7 +12105,7 @@
     "expected_explanations": []
   },
   {
-    "id": "GC-0450",
+    "id": "GC-0451",
     "family": "labour_check",
     "language": "el",
     "input_text": "Δεν θέλω να δώσω το όνομά μου για τον έλεγχο.",
@@ -12067,7 +12133,7 @@
     ]
   },
   {
-    "id": "GC-0451",
+    "id": "GC-0452",
     "family": "labour_check",
     "language": "el",
     "input_text": "Δεν θέλω να δώσω το όνομά μου για τον έλεγχο.",
@@ -12096,7 +12162,7 @@
     ]
   },
   {
-    "id": "GC-0452",
+    "id": "GC-0453",
     "family": "labour_check",
     "language": "el",
     "input_text": "Δεν θέλω να δώσω το όνομά μου για τον έλεγχο.",
@@ -12127,35 +12193,6 @@
     ]
   },
   {
-    "id": "GC-0453",
-    "family": "labour_check",
-    "language": "el",
-    "input_text": "Άλλαξα γνώμη, θέλω να μείνω ανώνυμος.",
-    "confirmed_facts": {
-      "wants_anonymous": true,
-      "labour_goal": "dispute",
-      "sector": "labour"
-    },
-    "expected_emergency": false,
-    "expected_categories": [
-      "labour"
-    ],
-    "expected_procedure_ids": [
-      "proc_hli_anonymous_report"
-    ],
-    "expected_missing_facts": [],
-    "expected_abstain": false,
-    "notes": "",
-    "tags": [
-      "exact"
-    ],
-    "review_status": "synthetic_seed",
-    "expected_advice": [],
-    "expected_explanations": [
-      "proc_hli_named_dispute/wants_anonymous/true"
-    ]
-  },
-  {
     "id": "GC-0454",
     "family": "labour_check",
     "language": "el",
@@ -12163,8 +12200,7 @@
     "confirmed_facts": {
       "wants_anonymous": true,
       "labour_goal": "dispute",
-      "sector": "labour",
-      "labour_dismissal": false
+      "sector": "labour"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -12194,6 +12230,36 @@
       "wants_anonymous": true,
       "labour_goal": "dispute",
       "sector": "labour",
+      "labour_dismissal": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [],
+    "expected_explanations": [
+      "proc_hli_named_dispute/wants_anonymous/true"
+    ]
+  },
+  {
+    "id": "GC-0456",
+    "family": "labour_check",
+    "language": "el",
+    "input_text": "Άλλαξα γνώμη, θέλω να μείνω ανώνυμος.",
+    "confirmed_facts": {
+      "wants_anonymous": true,
+      "labour_goal": "dispute",
+      "sector": "labour",
       "labour_dismissal": true
     },
     "expected_emergency": false,
@@ -12218,15 +12284,18 @@
     ]
   },
   {
-    "id": "GC-0456",
+    "id": "GC-0457",
     "family": "public_admin",
     "language": "el",
-    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
     "confirmed_facts": {
       "sector": "public_admin",
       "counterparty_type": "public_authority",
       "public_scope": "gr_eu",
-      "court_filed": false,
+      "public_issue": "ordinary",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "omb_age": "six",
       "desired_outcome": "individual_redress"
     },
     "expected_emergency": false,
@@ -12234,39 +12303,8 @@
       "public_admin"
     ],
     "expected_procedure_ids": [
-      "proc_synigoros_politi",
-      "proc_solvit_eu_public"
-    ],
-    "expected_missing_facts": [],
-    "expected_abstain": false,
-    "notes": "",
-    "tags": [
-      "public_admin",
-      "exact"
-    ],
-    "review_status": "synthetic_seed",
-    "expected_explanations": []
-  },
-  {
-    "id": "GC-0457",
-    "family": "public_admin",
-    "language": "el",
-    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
-    "confirmed_facts": {
-      "sector": "public_admin",
-      "counterparty_type": "public_authority",
-      "public_scope": "gr_eu",
-      "court_filed": false,
-      "desired_outcome": "supervisory_report"
-    },
-    "expected_emergency": false,
-    "expected_categories": [
-      "public_admin"
-    ],
-    "expected_procedure_ids": [
-      "proc_synigoros_politi",
       "proc_solvit_eu_public",
-      "proc_aead_transparency"
+      "proc_synigoros_politi"
     ],
     "expected_missing_facts": [],
     "expected_abstain": false,
@@ -12276,30 +12314,34 @@
       "exact"
     ],
     "review_status": "synthetic_seed",
-    "expected_explanations": []
+    "expected_explanations": [],
+    "expected_advice": []
   },
   {
     "id": "GC-0458",
     "family": "public_admin",
     "language": "el",
-    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
     "confirmed_facts": {
       "sector": "public_admin",
       "counterparty_type": "public_authority",
       "public_scope": "gr_eu",
-      "court_filed": false
+      "public_issue": "ordinary",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "omb_age": "six",
+      "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
     "expected_categories": [
       "public_admin"
     ],
     "expected_procedure_ids": [
+      "proc_solvit_eu_public",
       "proc_synigoros_politi",
-      "proc_solvit_eu_public"
+      "proc_aead_transparency"
     ],
-    "expected_missing_facts": [
-      "desired_outcome"
-    ],
+    "expected_missing_facts": [],
     "expected_abstain": false,
     "notes": "",
     "tags": [
@@ -12307,28 +12349,34 @@
       "exact"
     ],
     "review_status": "synthetic_seed",
-    "expected_explanations": []
+    "expected_explanations": [],
+    "expected_advice": []
   },
   {
     "id": "GC-0459",
     "family": "public_admin",
     "language": "el",
-    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
     "confirmed_facts": {
       "sector": "public_admin",
       "counterparty_type": "public_authority",
       "public_scope": "gr_eu",
-      "court_filed": true,
-      "desired_outcome": "individual_redress"
+      "public_issue": "ordinary",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "omb_age": "six"
     },
     "expected_emergency": false,
     "expected_categories": [
       "public_admin"
     ],
     "expected_procedure_ids": [
+      "proc_solvit_eu_public",
       "proc_synigoros_politi"
     ],
-    "expected_missing_facts": [],
+    "expected_missing_facts": [
+      "desired_outcome"
+    ],
     "expected_abstain": false,
     "notes": "",
     "tags": [
@@ -12336,20 +12384,258 @@
       "exact"
     ],
     "review_status": "synthetic_seed",
-    "expected_explanations": [
-      "proc_solvit_eu_public/court_filed/true"
-    ]
+    "expected_explanations": [],
+    "expected_advice": []
   },
   {
     "id": "GC-0460",
     "family": "public_admin",
     "language": "el",
-    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
     "confirmed_facts": {
       "sector": "public_admin",
       "counterparty_type": "public_authority",
       "public_scope": "gr_eu",
-      "court_filed": true,
+      "public_issue": "ordinary",
+      "public_proceedings": "pending",
+      "public_contact": "unresolved",
+      "omb_age": "six",
+      "desired_outcome": "individual_redress"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_solvit_eu_public/public_proceedings/pending",
+      "proc_synigoros_politi/public_proceedings/pending"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0461",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "public_issue": "ordinary",
+      "public_proceedings": "pending",
+      "public_contact": "unresolved",
+      "omb_age": "six",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_aead_transparency"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_solvit_eu_public/public_proceedings/pending",
+      "proc_synigoros_politi/public_proceedings/pending"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0462",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "public_issue": "ordinary",
+      "public_proceedings": "pending",
+      "public_contact": "unresolved",
+      "omb_age": "six"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "desired_outcome"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_solvit_eu_public/public_proceedings/pending",
+      "proc_synigoros_politi/public_proceedings/pending"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0463",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "public_issue": "ordinary",
+      "public_contact": "unresolved",
+      "omb_age": "six",
+      "desired_outcome": "individual_redress"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "public_proceedings"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0464",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "public_issue": "ordinary",
+      "public_contact": "unresolved",
+      "omb_age": "six",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "public_proceedings"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0465",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "public_issue": "ordinary",
+      "public_contact": "unresolved",
+      "omb_age": "six"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "public_proceedings",
+      "desired_outcome"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0466",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "public_issue": "ordinary",
+      "public_proceedings": "closed",
+      "public_contact": "unresolved",
+      "omb_age": "six",
+      "desired_outcome": "individual_redress"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_solvit_eu_public/public_proceedings/closed"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0467",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "public_issue": "ordinary",
+      "public_proceedings": "closed",
+      "public_contact": "unresolved",
+      "omb_age": "six",
       "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
@@ -12369,19 +12655,23 @@
     ],
     "review_status": "synthetic_seed",
     "expected_explanations": [
-      "proc_solvit_eu_public/court_filed/true"
-    ]
+      "proc_solvit_eu_public/public_proceedings/closed"
+    ],
+    "expected_advice": []
   },
   {
-    "id": "GC-0461",
+    "id": "GC-0468",
     "family": "public_admin",
     "language": "el",
-    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
     "confirmed_facts": {
       "sector": "public_admin",
       "counterparty_type": "public_authority",
       "public_scope": "gr_eu",
-      "court_filed": true
+      "public_issue": "ordinary",
+      "public_proceedings": "closed",
+      "public_contact": "unresolved",
+      "omb_age": "six"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -12401,18 +12691,23 @@
     ],
     "review_status": "synthetic_seed",
     "expected_explanations": [
-      "proc_solvit_eu_public/court_filed/true"
-    ]
+      "proc_solvit_eu_public/public_proceedings/closed"
+    ],
+    "expected_advice": []
   },
   {
-    "id": "GC-0462",
+    "id": "GC-0469",
     "family": "public_admin",
     "language": "el",
-    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
     "confirmed_facts": {
       "sector": "public_admin",
       "counterparty_type": "public_authority",
       "public_scope": "gr_eu",
+      "public_issue": "ordinary",
+      "public_proceedings": "tribunal",
+      "public_contact": "unresolved",
+      "omb_age": "six",
       "desired_outcome": "individual_redress"
     },
     "expected_emergency": false,
@@ -12422,9 +12717,7 @@
     "expected_procedure_ids": [
       "proc_synigoros_politi"
     ],
-    "expected_missing_facts": [
-      "court_filed"
-    ],
+    "expected_missing_facts": [],
     "expected_abstain": false,
     "notes": "",
     "tags": [
@@ -12432,17 +12725,24 @@
       "exact"
     ],
     "review_status": "synthetic_seed",
-    "expected_explanations": []
+    "expected_explanations": [
+      "proc_solvit_eu_public/public_proceedings/tribunal"
+    ],
+    "expected_advice": []
   },
   {
-    "id": "GC-0463",
+    "id": "GC-0470",
     "family": "public_admin",
     "language": "el",
-    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
     "confirmed_facts": {
       "sector": "public_admin",
       "counterparty_type": "public_authority",
       "public_scope": "gr_eu",
+      "public_issue": "ordinary",
+      "public_proceedings": "tribunal",
+      "public_contact": "unresolved",
+      "omb_age": "six",
       "desired_outcome": "supervisory_report"
     },
     "expected_emergency": false,
@@ -12453,9 +12753,7 @@
       "proc_synigoros_politi",
       "proc_aead_transparency"
     ],
-    "expected_missing_facts": [
-      "court_filed"
-    ],
+    "expected_missing_facts": [],
     "expected_abstain": false,
     "notes": "",
     "tags": [
@@ -12463,17 +12761,24 @@
       "exact"
     ],
     "review_status": "synthetic_seed",
-    "expected_explanations": []
+    "expected_explanations": [
+      "proc_solvit_eu_public/public_proceedings/tribunal"
+    ],
+    "expected_advice": []
   },
   {
-    "id": "GC-0464",
+    "id": "GC-0471",
     "family": "public_admin",
     "language": "el",
-    "input_text": "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
     "confirmed_facts": {
       "sector": "public_admin",
       "counterparty_type": "public_authority",
-      "public_scope": "gr_eu"
+      "public_scope": "gr_eu",
+      "public_issue": "ordinary",
+      "public_proceedings": "tribunal",
+      "public_contact": "unresolved",
+      "omb_age": "six"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -12483,7 +12788,6 @@
       "proc_synigoros_politi"
     ],
     "expected_missing_facts": [
-      "court_filed",
       "desired_outcome"
     ],
     "expected_abstain": false,
@@ -12493,6 +12797,762 @@
       "exact"
     ],
     "review_status": "synthetic_seed",
-    "expected_explanations": []
+    "expected_explanations": [
+      "proc_solvit_eu_public/public_proceedings/tribunal"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0472",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr_eu",
+      "public_issue": "ordinary",
+      "public_proceedings": "judgment"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_solvit_eu_public/public_proceedings/judgment",
+      "proc_public_first/public_proceedings/judgment"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0473",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Δεν έχω καταθέσει ακόμη αίτημα.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "ordinary",
+      "public_proceedings": "none",
+      "public_contact": "first"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_public_first"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0474",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Κατέθεσα μόλις χτες την αίτηση.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "ordinary",
+      "public_proceedings": "none",
+      "public_contact": "waiting"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_public_first/public_contact/waiting"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0475",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Θέλω να αλλάξει η απόφαση του δικαστηρίου.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "ordinary",
+      "public_proceedings": "judgment"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_public_first/public_proceedings/judgment"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0476",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Δεν θυμάμαι πότε έμαθα για την απόφαση.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "ordinary",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "desired_outcome": "individual_redress"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "omb_age"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0477",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Έκανα και ενδικοφανή προσφυγή την προηγούμενη εβδομάδα.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "ordinary",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "desired_outcome": "individual_redress",
+      "omb_age": "six",
+      "omb_appeal": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_synigoros_politi"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": [
+      "proc_synigoros_politi/omb_appeal/true"
+    ]
+  },
+  {
+    "id": "GC-0478",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Έμαθα τα γεγονότα πριν από αρκετούς μήνες.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "ordinary",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "desired_outcome": "individual_redress",
+      "omb_age": "year"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_synigoros_politi/omb_age/year"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0479",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Έμαθα τα γεγονότα πριν από αρκετούς μήνες.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "ordinary",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "desired_outcome": "individual_redress",
+      "omb_age": "older"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_synigoros_politi/omb_age/older"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0480",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Δεν έχω καταθέσει ακόμη αίτημα.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "equality",
+      "public_proceedings": "none",
+      "public_contact": "first"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_public_first"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0481",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Κατέθεσα μόλις χτες την αίτηση.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "equality",
+      "public_proceedings": "none",
+      "public_contact": "waiting"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_public_first/public_contact/waiting"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0482",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Θέλω να αλλάξει η απόφαση του δικαστηρίου.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "equality",
+      "public_proceedings": "judgment"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_public_first/public_proceedings/judgment"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0483",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Δεν θυμάμαι πότε έμαθα για την απόφαση.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "equality",
+      "public_proceedings": "none",
+      "public_contact": "unresolved"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "omb_age"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0484",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Έκανα και ενδικοφανή προσφυγή την προηγούμενη εβδομάδα.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "equality",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "omb_age": "six",
+      "omb_appeal": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_public_equality"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": [
+      "proc_public_equality/omb_appeal/true"
+    ]
+  },
+  {
+    "id": "GC-0485",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Έμαθα τα γεγονότα πριν από αρκετούς μήνες.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "equality",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "omb_age": "year"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_public_equality"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0486",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Έμαθα τα γεγονότα πριν από αρκετούς μήνες.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "equality",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "omb_age": "older"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_public_equality/omb_age/older"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0487",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Υπάρχει διάκριση και εκκρεμεί δίκη. Θέλω να ελέγξω αν μπορώ ακόμη να απευθυνθώ στον Συνήγορο.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "equality",
+      "public_proceedings": "pending",
+      "public_contact": "unresolved",
+      "omb_age": "six"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_public_equality"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0488",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Έμαθα την απόφαση πριν 8 μήνες και θέλω έλεγχο της υπηρεσίας.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "ordinary",
+      "public_proceedings": "none",
+      "public_contact": "unresolved",
+      "omb_age": "year",
+      "desired_outcome": "supervisory_report"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_aead_transparency"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_synigoros_politi/omb_age/year"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0489",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Θέλω έλεγχο της απόφασης.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "status"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_synigoros_politi/public_issue/status"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0490",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Θέλω έλεγχο της απόφασης.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "independent"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_synigoros_politi/public_issue/independent"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0491",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Με παρενοχλούν στην υπηρεσία.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "harassment"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [
+      "mobbing_stage"
+    ],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0492",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Δεν το έχω αναφέρει.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "harassment",
+      "mobbing_stage": "first"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_public_harassment_first"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0493",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Εδώ και τρεις μήνες δεν έχει γίνει καμία ενέργεια.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "harassment",
+      "mobbing_stage": "idle"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [
+      "proc_nta_harassment"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0494",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Έχω ήδη κάνει την αναφορά στην υπηρεσία.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "harassment",
+      "mobbing_stage": "recent"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_nta_harassment/mobbing_stage/recent"
+    ],
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0495",
+    "family": "public_admin",
+    "language": "el",
+    "input_text": "Έχω ήδη κάνει την αναφορά στην υπηρεσία.",
+    "confirmed_facts": {
+      "sector": "public_admin",
+      "counterparty_type": "public_authority",
+      "public_scope": "gr",
+      "public_issue": "harassment",
+      "mobbing_stage": "active"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "public_admin"
+    ],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "public_admin",
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_explanations": [
+      "proc_nta_harassment/mobbing_stage/active"
+    ],
+    "expected_advice": []
   }
 ]

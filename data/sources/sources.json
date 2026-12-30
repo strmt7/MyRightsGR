@@ -276,7 +276,7 @@
     "title_en": "Greek Ombudsman (synigoros.gr)",
     "url": "https://www.synigoros.gr/el/anafora/ipovoli-anaforas",
     "legal_reference": "Ν. 3094/2003 · Αρμοδιότητες του Συνηγόρου και διαδικασία υποβολής αναφοράς",
-    "retrieved_at": "2026-12-27",
+    "retrieved_at": "2026-12-30",
     "effective_from": "2003-01-22",
     "effective_to": null,
     "next_review": "2027-01-24",
@@ -291,7 +291,7 @@
     "title_en": "National Transparency Authority (aead.gr)",
     "url": "https://aead.gr/kataggelies/ti-eidos-kataggelias",
     "legal_reference": "Ν. 4622/2019 · Αναφορές για κακοδιοίκηση και ζητήματα ακεραιότητας στο Δημόσιο",
-    "retrieved_at": "2026-12-27",
+    "retrieved_at": "2026-12-30",
     "effective_from": "2019-08-07",
     "effective_to": null,
     "next_review": "2027-01-24",
@@ -960,7 +960,7 @@
     "url": "https://www.amea.gov.gr/legislation/2/945",
     "legal_reference": "Άρθρο 4 · Υποβολή αναφοράς και προθεσμίες",
     "legal_reference_en": "Article 4 · Filing a report and time limits",
-    "retrieved_at": "2026-12-27",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
@@ -1244,14 +1244,25 @@
     "title_en": "Greek Law 3094/2003 · Article 4",
     "url": "https://api.et.gr/apiLAW/1/2003/3094/pdf#page=2",
     "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
-    "retrieved_at": "2026-12-27",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:05e5e482418ab67a234614f16e62a8af645b893715ec8763c794c699c11dfa57",
-    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "4",
+        "page": 2,
+        "text_el": "Η αναφορά στον Συνήγορο είναι επώνυμη. Η συνήθης προθεσμία είναι 6 μήνες από την πλήρη γνώση. Για ορισμένες διακρίσεις προβλέπονται 12 μήνες. Η αναφορά δεν σταματά τις δικαστικές προθεσμίες. Δείτε και την τροποποίηση του 2016.",
+        "text_en": "Give your name when you complain to the Ombudsman. The usual period is 6 months from full knowledge, extended to 12 months for specified discrimination cases. Court deadlines keep running. Check the 2016 amendment too.",
+        "read_with": [
+          "src_gr_omb_time"
+        ]
+      }
+    ]
   },
   {
     "id": "src_gr_consumer",
@@ -3725,5 +3736,427 @@
     "review_status": "draft_needs_legal_review",
     "content_hash": "ref_only_solvit_process",
     "legal_reference_en": "When to expect the local centre to contact you and when the 10 weeks start."
+  },
+  {
+    "id": "src_omb_requirements",
+    "title_el": "Συνήγορος του Πολίτη · Τι χρειάζεται για την αναφορά",
+    "title_en": "Greek Ombudsman · What to include in a complaint",
+    "url": "https://www.synigoros.gr/el/category/pws-mporoyme-na-boh8hsoyme/post/proypo8eseis-anaforas",
+    "legal_reference": "Πρώτη επαφή με την υπηρεσία, υπογραφή και στοιχεία επικοινωνίας",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_omb_requirements",
+    "legal_reference_en": "Contacting the authority first, signing and giving contact details"
+  },
+  {
+    "id": "src_omb_limits",
+    "title_el": "Συνήγορος του Πολίτη · Πότε δεν μπορεί να παρέμβει",
+    "title_en": "When the Greek Ombudsman cannot intervene",
+    "url": "https://www.synigoros.gr/el/category/pws-mporoyme-na-boh8hsoyme/post/periptwseis-anarmodiothtas",
+    "legal_reference": "Περιορισμοί και εξαιρέσεις ανάλογα με την υπόθεση",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_omb_limits",
+    "legal_reference_en": "Limits and exceptions by type of case"
+  },
+  {
+    "id": "src_omb_online_help",
+    "title_el": "Συνήγορος του Πολίτη · Οδηγίες για την ηλεκτρονική αναφορά",
+    "title_en": "Greek Ombudsman · Online complaint instructions",
+    "url": "https://www.synigoros.gr/complaint_instructions_el.pdf#page=4",
+    "legal_reference": "Προεπισκόπηση, επιβεβαίωση και προσθήκη εγγράφων",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_omb_online_help",
+    "legal_reference_en": "Preview, confirmation and adding documents"
+  },
+  {
+    "id": "src_omb_track",
+    "title_el": "Συνήγορος του Πολίτη · Παρακολούθηση αναφοράς",
+    "title_en": "Greek Ombudsman · Track a complaint",
+    "url": "https://www.synigoros.gr/el/anafora/parakolouthisi-anaforas",
+    "legal_reference": "Πρόσβαση με την ηλεκτρονική διεύθυνση που δηλώσατε",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_omb_track",
+    "legal_reference_en": "Use the email address you gave when you filed"
+  },
+  {
+    "id": "src_gr_omb_time",
+    "title_el": "Ν. 4443/2016 · Άρθρο 20",
+    "title_en": "Greek Law 4443/2016 · Article 20",
+    "url": "https://api.et.gr/apiLAW/1/2016/4443/pdf#page=9",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:52ceee0c28b27eaace553083581c5da26e580f2e98e0500a7d0e5d73ef5cfa14",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "20",
+        "page": 9,
+        "text_el": "Ακόμη κι αν ασκήσατε ενδικοφανή προσφυγή, μπορείτε να υποβάλετε αναφορά στον Συνήγορο. Για να την εξετάσει, περιμένει την απόφαση ή την πάροδο 3 μηνών από την άσκηση της προσφυγής χωρίς να εκδοθεί απόφαση.",
+        "text_en": "You can file with the Ombudsman even after making a formal administrative appeal. The Ombudsman waits for the appeal decision or for 3 months from the appeal to pass without a decision before examining the matter.",
+        "read_with": [
+          "src_gr_ombudsman"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "src_gr_omb_court",
+    "title_el": "Ν. 4662/2020 · Άρθρο 188",
+    "title_en": "Greek Law 4662/2020 · Article 188",
+    "url": "https://api.et.gr/apiLAW/1/2020/4662/pdf#page=116",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:5b00690f66a8c284f1c6db5983dfe74059804b21354a4ce9c3860c9a86a7f9fc",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "188",
+        "page": 116,
+        "text_el": "Όσο η υπόθεση εκκρεμεί σε δικαστική αρχή, ο Συνήγορος κατά κανόνα δεν παρεμβαίνει. Για την ίση μεταχείριση παίζει ρόλο το στάδιο της δίκης. Η έρευνα του εθνικού μηχανισμού για περιστατικά αυθαιρεσίας είναι ανεξάρτητη από τυχόν ποινική διαδικασία.",
+        "text_en": "The Ombudsman normally cannot act while a case is before a judicial authority. For equal treatment, the stage of the proceedings matters. The national mechanism’s inquiry into incidents of arbitrariness is independent of criminal proceedings."
+      }
+    ]
+  },
+  {
+    "id": "src_gr_omb_equality",
+    "title_el": "Ν. 5316/2026 · Άρθρα 21–22",
+    "title_en": "Greek Law 5316/2026 · Articles 21–22",
+    "url": "https://api.et.gr/apiLAW/1/2026/5316/pdf#page=17",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:8c7dd43519230c4f9df126a241a79658c806d8fb4a4ec53ec14c4d86047f3308",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "21",
+        "page": 17,
+        "text_el": "Το άρθρο 55 του Κώδικα Εργατικού Δικαίου αλλάζει. Στις αρμοδιότητες του Συνηγόρου περιλαμβάνεται πλέον ρητά η παρακολούθηση της εφαρμογής της αρχής της ίσης αμοιβής και του δικαιώματος στη μισθολογική διαφάνεια.",
+        "text_en": "This amends Article 55 of the Labour Code. The Ombudsman’s duties now expressly include monitoring compliance with the principle of equal pay and the right to pay transparency.",
+        "read_with": [
+          "src_code_equal_work"
+        ]
+      },
+      {
+        "article": "22",
+        "page": 17,
+        "text_el": "Ο Συνήγορος μεσολαβεί σε διαφορές με δημόσιες υπηρεσίες, δήμους και άλλους φορείς που καλύπτει ο νόμος. Για την ίση μεταχείριση έχει και ειδικές αρμοδιότητες που μπορούν να αφορούν ιδιώτες.",
+        "text_en": "The Ombudsman mediates in disputes with public services, municipalities and other bodies covered by law. Specific equal treatment powers may also apply to private parties."
+      }
+    ]
+  },
+  {
+    "id": "src_gr_register",
+    "title_el": "Ν. 2690/1999 · Άρθρο 12",
+    "title_en": "Greek Law 2690/1999 · Article 12",
+    "url": "https://api.et.gr/apiLAW/1/1999/2690/pdf#page=4",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:e5c5758631b17d0c08a889ab9db7700de8f02e427e2e74743419f26b246ad6ff",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "12",
+        "page": 4,
+        "text_el": "Η υπηρεσία καταχωρίζει αυθημερόν κάθε έγγραφο που παραλαμβάνει και χορηγεί βεβαίωση καταχώρισης. Φυλάξτε τη μαζί με αντίγραφο του εγγράφου και των συνημμένων.",
+        "text_en": "The office registers each document on the day it receives it and issues proof of registration. Keep this with a copy of the document and its attachments.",
+        "read_with": [
+          "src_gr_digital_register"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "src_gr_digital_register",
+    "title_el": "Ν. 4727/2020 · Άρθρο 19",
+    "title_en": "Greek Law 4727/2020 · Article 19",
+    "url": "https://api.et.gr/apiLAW/1/2020/4727/pdf#page=16",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:59bf8a3910cc9288d287e45d6e6d92daed5b19af13398ea042a90b59c84327a6",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "19",
+        "page": 16,
+        "text_el": "Στο ηλεκτρονικό αποδεικτικό αναγράφονται, μεταξύ άλλων, ο μοναδικός αριθμός πρωτοκόλλου, το θέμα, η ημερομηνία και η ώρα καταχώρισης. Η ώρα αποστολής ενός email μπορεί να διαφέρει από την ώρα καταχώρισης.",
+        "text_en": "The electronic receipt shows the unique registration number, subject and the date and time of registration. The time you sent an email may differ from the registration time."
+      }
+    ]
+  },
+  {
+    "id": "src_nta_requirements",
+    "title_el": "Εθνική Αρχή Διαφάνειας · Προϋποθέσεις και φόρμα γενικής καταγγελίας",
+    "title_en": "National Transparency Authority · General complaint requirements and form",
+    "url": "https://aead.gr/genika/faq-ipovoli-kataggelion",
+    "legal_reference": "Αρμοδιότητες, ενέργειες πριν από την καταγγελία και ανωνυμία",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_nta_requirements",
+    "legal_reference_en": "What the authority covers, what to do first and how anonymity works"
+  },
+  {
+    "id": "src_nta_process",
+    "title_el": "Μίτος · Πώς εξετάζει η Εθνική Αρχή Διαφάνειας μια καταγγελία",
+    "title_en": "Mitos · How the National Transparency Authority handles complaints",
+    "url": "https://mitos.gov.gr/index.php/%CE%94%CE%94%3A%CE%9A%CE%B1%CF%84%CE%B1%CE%B3%CE%B3%CE%B5%CE%BB%CE%AF%CE%B1_%CF%83%CF%84%CE%B7%CE%BD_%CE%95%CE%B8%CE%BD%CE%B9%CE%BA%CE%AE_%CE%91%CF%81%CF%87%CE%AE_%CE%94%CE%B9%CE%B1%CF%86%CE%AC%CE%BD%CE%B5%CE%B9%CE%B1%CF%82",
+    "legal_reference": "Τρόποι υποβολής, αξιολόγηση και παραπομπή",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_nta_process",
+    "legal_reference_en": "Filing options, assessment and referral"
+  },
+  {
+    "id": "src_gr_nta_scope",
+    "title_el": "Ν. 4622/2019 · Άρθρο 83",
+    "title_en": "Greek Law 4622/2019 · Article 83",
+    "url": "https://api.et.gr/apiLAW/1/2019/4622/pdf#page=39",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:6f1f56801c4f57aa9fce1d99c3eca9bdb59a6b204416abd467e7601946327fca",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "83",
+        "page": 39,
+        "text_el": "Η παράγραφος 3 εξαιρεί από τον έλεγχο της Εθνικής Αρχής Διαφάνειας, μεταξύ άλλων, θέματα υπηρεσιακής κατάστασης, πράξεις και αποφάσεις δικαστικών αρχών και θέματα ανεξάρτητων αρχών.",
+        "text_en": "Paragraph 3 excludes matters such as public employees’ service status, acts and decisions of judicial authorities and matters involving independent authorities from the National Transparency Authority’s review.",
+        "read_with": [
+          "src_gr_transparency"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "src_nta_work_check",
+    "title_el": "Εθνική Αρχή Διαφάνειας · Παρενόχληση στην εργασία στο Δημόσιο",
+    "title_en": "National Transparency Authority · Harassment at work in the public sector",
+    "url": "https://aead.gr/kataggelies/mobbing-exete-prosfigei",
+    "legal_reference": "Έλεγχος προηγούμενης αναφοράς και παρέλευσης τριμήνου",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_nta_work_check",
+    "legal_reference_en": "Check for an earlier report and three months without action"
+  },
+  {
+    "id": "src_nta_work_review",
+    "title_el": "Μίτος · Καταγγελία για βία ή παρενόχληση στην Εθνική Αρχή Διαφάνειας",
+    "title_en": "Mitos · Reporting violence or harassment to the National Transparency Authority",
+    "url": "https://mitos.gov.gr/index.php/%CE%94%CE%94%3A%CE%9A%CE%B1%CF%84%CE%B1%CE%B3%CE%B3%CE%B5%CE%BB%CE%AF%CE%B1_%CE%B3%CE%B9%CE%B1_%CF%86%CE%B1%CE%B9%CE%BD%CE%BF%CE%BC%CE%AD%CE%BD%CE%B1_%CE%B2%CE%AF%CE%B1%CF%82_%CE%BA%CE%B1%CE%B9_%CF%80%CE%B1%CF%81%CE%B5%CE%BD%CF%8C%CF%87%CE%BB%CE%B7%CF%83%CE%B7%CF%82_%CF%83%CF%84%CE%B7%CE%BD_%CE%B5%CF%81%CE%B3%CE%B1%CF%83%CE%AF%CE%B1_%CF%83%CE%B5_%CF%86%CE%BF%CF%81%CE%B5%CE%AF%CF%82_%CF%84%CE%BF%CF%85_%CE%94%CE%B7%CE%BC%CE%BF%CF%83%CE%AF%CE%BF%CF%85",
+    "legal_reference": "Αποδεικτικά, έλεγχος προϋποθέσεων και ενημέρωση για το αποτέλεσμα",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_nta_work_review",
+    "legal_reference_en": "Evidence, admissibility checks and notice of the outcome"
+  },
+  {
+    "id": "src_public_work_internal",
+    "title_el": "Μίτος · Πρώτη αναφορά για βία ή παρενόχληση σε δημόσιο φορέα",
+    "title_en": "Mitos · First report of violence or harassment in a public body",
+    "url": "https://mitos.gov.gr/index.php/%CE%94%CE%94%3A%CE%A5%CF%80%CE%BF%CE%B2%CE%BF%CE%BB%CE%AE_%CE%B1%CE%BD%CE%B1%CF%86%CE%BF%CF%81%CF%8E%CE%BD_%CE%B3%CE%B9%CE%B1_%CF%80%CE%B5%CF%81%CE%B9%CF%83%CF%84%CE%B1%CF%84%CE%B9%CE%BA%CE%AC_%CE%B2%CE%AF%CE%B1%CF%82_%CE%BA%CE%B1%CE%B9_%CF%80%CE%B1%CF%81%CE%B5%CE%BD%CF%8C%CF%87%CE%BB%CE%B7%CF%83%CE%B7%CF%82_%CF%83%CF%84%CE%B7%CE%BD_%CE%B5%CF%81%CE%B3%CE%B1%CF%83%CE%AF%CE%B1_%CF%83%CE%B5_%CF%86%CE%BF%CF%81%CE%B5%CE%AF%CF%82_%CF%84%CE%BF%CF%85_%CE%94%CE%B7%CE%BC%CE%BF%CF%83%CE%AF%CE%BF%CF%85",
+    "legal_reference": "Ποιος παραλαμβάνει την αναφορά και πώς την εξετάζει",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_public_work_internal",
+    "legal_reference_en": "Who receives the report and how it is examined"
+  },
+  {
+    "id": "src_gr_work_public",
+    "title_el": "ΦΕΚ Β΄ 343/2023 · Άρθρα 3 και 5",
+    "title_en": "Government Gazette B 343/2023 · Articles 3 and 5",
+    "url": "https://api.et.gr/apiFEK/2/2023/343/pdf#page=2",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:aa3f0c5a67e60db2ed06ee0b55f085b34d9dc0bf7bc3ba29795fc2201b45417c",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "5",
+        "page": 2,
+        "text_el": "Η καταγγελία για βία ή παρενόχληση σε δημόσιο φορέα καταχωρίζεται εμπιστευτικά. Αν υπάρχει αρμόδιος Σύμβουλος Ακεραιότητας, απευθυνθείτε σε αυτόν. Για την παρέμβαση του Συνηγόρου δείτε την τροποποίηση. Για την Εθνική Αρχή Διαφάνειας ελέγξτε την προηγούμενη αναφορά και το τρίμηνο αδράνειας.",
+        "text_en": "A report of violence or harassment in a public body is registered confidentially. Use the designated integrity adviser if there is one. Check the amendment for the Ombudsman’s role. For the National Transparency Authority check the earlier report and the three months without action.",
+        "read_with": [
+          "src_gr_work_public_change"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "src_gr_work_public_change",
+    "title_el": "ΦΕΚ Β΄ 2561/2023 · Άρθρο 1 της δεύτερης απόφασης",
+    "title_en": "Government Gazette B 2561/2023 · Second decision, Article 1",
+    "url": "https://api.et.gr/apiFEK/2/2023/2561/pdf#page=4",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:4681e9253b390036cab96873ab242299a86812f60fd17b8752cb965ea75cc54d",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+  },
+  {
+    "id": "src_gr_omb_scope",
+    "title_el": "Ν. 4443/2016 · Άρθρο 19",
+    "title_en": "Greek Law 4443/2016 · Article 19",
+    "url": "https://api.et.gr/apiLAW/1/2016/4443/pdf#page=7",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:52ceee0c28b27eaace553083581c5da26e580f2e98e0500a7d0e5d73ef5cfa14",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "19",
+        "page": 7,
+        "text_el": "Ο Συνήγορος κατά κανόνα δεν εξετάζει την υπηρεσιακή κατάσταση του προσωπικού του Δημοσίου. Υπάρχει εξαίρεση όταν ενεργεί στο πλαίσιο των αρμοδιοτήτων του για την ίση μεταχείριση. Για εκκρεμή δίκη ισχύει η νεότερη ρύθμιση του 2020.",
+        "text_en": "Public employees’ service status is normally outside the Ombudsman’s remit. An exception applies when the Ombudsman acts under equal treatment powers. For pending court cases see the later provision from 2020.",
+        "read_with": [
+          "src_gr_omb_court"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "src_gr_work_public_safety",
+    "title_el": "ΦΕΚ Β΄ 343/2023 · Μέτρα προστασίας, άρθρο 6",
+    "title_en": "Government Gazette B 343/2023 · Protective measures, Article 6",
+    "url": "https://api.et.gr/apiFEK/2/2023/343/pdf#page=3",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:aa3f0c5a67e60db2ed06ee0b55f085b34d9dc0bf7bc3ba29795fc2201b45417c",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "6",
+        "page": 3,
+        "text_el": "Ο δημόσιος φορέας μπορεί να χρειαστεί να λάβει μέτρα για να αποτρέψει νέο περιστατικό ακόμη και όσο διερευνάται η καταγγελία. Περιγράψτε τον κίνδυνο και ζητήστε συγκεκριμένα μέτρα προστασίας. Σε άμεσο κίνδυνο καλέστε το 112.",
+        "text_en": "The public body may need to take steps to prevent a recurrence even while the complaint is under investigation. Describe the risk and request specific protection. In immediate danger call 112."
+      }
+    ]
+  },
+  {
+    "id": "src_gr_equal_work",
+    "title_el": "Ν. 3896/2010 · Άρθρο 25",
+    "title_en": "Greek Law 3896/2010 · Article 25",
+    "url": "https://api.et.gr/apiLAW/1/2010/3896/pdf#page=6",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:7f128a6a5857c90cacc8d228df2799cd4e9fe34ca1d7fa0dd0da1bc3742d6f7e",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+  },
+  {
+    "id": "src_code_equal_work",
+    "title_el": "Π.Δ. 62/2025 · Άρθρο 55",
+    "title_en": "Presidential Decree 62/2025 · Article 55",
+    "url": "https://api.et.gr/apiFEK/1/2025/121/pdf#page=28",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:c1468c507d5bb7720782984af44597e4db7fed9a50f55b978739b7ea1a4ac9dd",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "55",
+        "page": 28,
+        "text_el": "Το άρθρο ορίζει τον Συνήγορο του Πολίτη ως αρμόδιο φορέα για τις ίσες ευκαιρίες και την ίση μεταχείριση ανδρών και γυναικών στην εργασία. Για την ίση αμοιβή και τη μισθολογική διαφάνεια δείτε και την τροποποίηση του 2026.",
+        "text_en": "This article designates the Greek Ombudsman as the body responsible for equal opportunities and equal treatment of men and women at work. For equal pay and pay transparency see the 2026 amendment too.",
+        "read_with": [
+          "src_gr_omb_equality"
+        ]
+      }
+    ]
   }
 ]

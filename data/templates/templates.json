@@ -93,10 +93,10 @@
     "id": "tpl_public_authority_petition",
     "title_el": "Αίτημα προς δημόσια υπηρεσία",
     "title_en": "Request to a public authority",
-    "required_facts": ["sender_name", "recipient_name", "summary"],
-    "body_el": "Προς: {{recipient_name}}\nΘέμα: Αίτημα για την υπόθεση με αριθμό {{case_number}}\n\nΗμερομηνία περιστατικού: {{event_date}}\n\n{{summary}}\n\nΠαρακαλώ να πρωτοκολλήσετε το αίτημά μου, να μου γνωστοποιήσετε τον αριθμό πρωτοκόλλου και να μου απαντήσετε γραπτώς. Αν χρειάζονται συμπληρωματικά δικαιολογητικά, ενημερώστε με πώς μπορώ να τα υποβάλω.\n\nΠαρακαλώ να διευκρινίσετε αν απαιτείται χωριστή ένσταση ή προσφυγή και ποια διαδικασία ισχύει. Χρειάζεται να ελέγξω τις προθεσμίες για τυχόν διοικητική ή δικαστική προσφυγή ανεξάρτητα από το αίτημα αυτό.\n\nΜε εκτίμηση,\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
-    "body_en": "To: {{recipient_name}}\nSubject: Request concerning case {{case_number}}\n\nDate of incident: {{event_date}}\n\n{{summary}}\n\nPlease register my request, send me the registration number and respond in writing. If you need any further documents, please let me know how to submit them.\n\nPlease tell me whether I need to file a separate objection or appeal and how to do so. I need to check any administrative or court deadlines independently of this request.\n\nKind regards,\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
-    "source_ids": ["src_synigoros_politi", "src_ombudsman_law"]
+    "required_facts": ["sender_name", "recipient_name", "summary", "desired_remedy", "sender_contact"],
+    "body_el": "Προς: {{recipient_name}}\n{{today}}\n\n{{summary}}\n\nΠαρακαλώ να εξετάσετε το αίτημά μου και να μου απαντήσετε γραπτώς.\nΖητώ να γίνει η ακόλουθη ενέργεια: {{desired_remedy}}\n\nΘα ήθελα να μου στείλετε τη βεβαίωση καταχώρισης με τον αριθμό πρωτοκόλλου και την ημερομηνία. Αν χρειάζεστε άλλα δικαιολογητικά, παρακαλώ ενημερώστε με ποια είναι και πώς μπορώ να τα υποβάλω.\n\nΜε εκτίμηση,\n{{sender_name}}\nΕπικοινωνία: {{sender_contact}}",
+    "body_en": "To: {{recipient_name}}\n{{today}}\n\n{{summary}}\n\nPlease look into my request and reply in writing.\nI’m asking you to take the following action: {{desired_remedy}}\n\nPlease send me a receipt showing the registration number and date. If you need any further documents, please tell me which ones and how to submit them.\n\nKind regards,\n{{sender_name}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_omb_requirements", "src_gr_register", "src_gr_digital_register"]
   },
   {
     "id": "tpl_ferry_cancel",
@@ -624,6 +624,26 @@
     "body_en": "To: {{recipient_name}}\n{{today}}\n\nSubject: Records for loan agreement {{bank_ref}}\n\n{{summary}}\n\nUnder Article 37A of Greek Law 5072/2023, please provide, free of charge, the agreements, addenda and amendments, a detailed history of all payments and the method used to calculate the current interest rate.\nPlease also send a statement showing the outstanding principal, contractual interest, default interest, commissions, expenses and any other charges separately.\n\nPostal address: {{postal_address}}\nEmail address: {{contact_email}}\n\nKind regards,\n{{sender_name}}",
     "source_ids": [
       "src_servicer_breakdown"
+    ]
+  },
+  {
+    "id": "tpl_omb_intervention",
+    "title_el": "Αίτημα παρέμβασης του Συνηγόρου του Πολίτη",
+    "title_en": "Request for the Greek Ombudsman to intervene",
+    "required_facts": [
+      "sender_name",
+      "sender_contact",
+      "postal_address",
+      "summary",
+      "request_details",
+      "desired_remedy"
+    ],
+    "body_el": "Προς τον Συνήγορο του Πολίτη\n{{today}}\n\nΠαρακαλώ να παρέμβετε για το ακόλουθο ζήτημα.\n{{summary}}\n\nΗ επικοινωνία μου με την υπηρεσία και η εξέλιξη του αιτήματός μου\n{{request_details}}\n\nΤι ζητώ να αλλάξει\n{{desired_remedy}}\n\nΜε εκτίμηση,\n{{sender_name}}\nΤαχυδρομική διεύθυνση: {{postal_address}}\nΤηλέφωνο επικοινωνίας: {{sender_contact}}",
+    "body_en": "To the Greek Ombudsman\n{{today}}\n\nI am asking for your help with the following matter.\n{{summary}}\n\nMy correspondence with the authority and what happened next\n{{request_details}}\n\nWhat I would like to see resolved\n{{desired_remedy}}\n\nKind regards,\n{{sender_name}}\nPostal address: {{postal_address}}\nTelephone: {{sender_contact}}",
+    "source_ids": [
+      "src_synigoros_politi",
+      "src_omb_requirements",
+      "src_gr_ombudsman"
     ]
   }
 ]

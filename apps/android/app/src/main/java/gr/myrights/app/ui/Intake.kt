@@ -275,9 +275,19 @@ internal class Intake {
             else -> return true
         }
         if (choices["counterparty_type"] != "public_authority") return false
+        val scope = choices["public_scope"]
+        val domestic = scope == "gr" || scope == "gr_eu"
+        val issue = choices["public_issue"]
+        val petition = domestic && (issue == "ordinary" || issue == "equality")
+        val contact = petition && choices["public_proceedings"] != "judgment"
+        val unresolved = contact && choices["public_contact"] == "unresolved"
         return when (key) {
-            "court_filed" -> choices["public_scope"] in setOf("eu_right", "gr_eu")
-            "desired_outcome" -> choices["public_scope"] in setOf("gr", "gr_eu")
+            "public_issue" -> domestic
+            "public_proceedings" -> petition || scope == "eu_right" || scope == "gr_eu"
+            "public_contact" -> contact
+            "omb_age", "omb_appeal" -> unresolved
+            "desired_outcome" -> unresolved && issue == "ordinary"
+            "mobbing_stage" -> domestic && issue == "harassment"
             else -> true
         }
     }

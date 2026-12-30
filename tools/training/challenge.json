@@ -799,5 +799,187 @@
     ],
     "source": "src_gdpr_2016_679",
     "article": "77"
+  },
+  {
+    "id": "omb_clock",
+    "lang": "el",
+    "required": [
+      "δεν",
+      "προθεσμ"
+    ],
+    "forbidden": [
+      "διακόπτει αυτόματα"
+    ],
+    "turns": [
+      "Αν στείλω την αναφορά σήμερα, θα έχω περισσότερο χρόνο για το δικαστήριο;",
+      "Όχι. Η αναφορά στον Συνήγορο δεν παρατείνει τις προθεσμίες για να προσφύγετε στο δικαστήριο."
+    ],
+    "source": "src_gr_ombudsman",
+    "article": "4"
+  },
+  {
+    "id": "omb_late",
+    "lang": "en",
+    "required": [
+      "discrimin",
+      "6",
+      "12"
+    ],
+    "forbidden": [
+      "always allowed",
+      "definitely on time"
+    ],
+    "turns": [
+      "It’s been eight months since I found out. Is that always too late?",
+      "The usual limit is 6 months from full knowledge. For certain discrimination complaints it’s 12 months. What is your complaint about?"
+    ],
+    "source": "src_gr_ombudsman",
+    "article": "4"
+  },
+  {
+    "id": "appeal_review",
+    "lang": "el",
+    "required": [
+      "υποβ",
+      "3",
+      "απόφαση"
+    ],
+    "forbidden": [
+      "μην υποβάλετε",
+      "πρέπει να περιμένετε για να υποβάλετε"
+    ],
+    "turns": [
+      "ekana endikofani prosfygi xthes. prepei na peraso trimino gia na grapso ston synigoro;",
+      "Μπορείτε να υποβάλετε την αναφορά τώρα. Για να την εξετάσει, ο Συνήγορος περιμένει την απόφαση ή την πάροδο 3 μηνών από την προσφυγή χωρίς απόφαση."
+    ],
+    "source": "src_gr_omb_time",
+    "article": "20"
+  },
+  {
+    "id": "appeal_early",
+    "lang": "en",
+    "required": [
+      "decision",
+      "3"
+    ],
+    "forbidden": [
+      "always wait",
+      "regardless"
+    ],
+    "turns": [
+      "The decision on my formal appeal came a week later. Must I still wait until the full three months are up?",
+      "Once there’s a decision, you don’t have to wait out the 3 months for that reason. The waiting period applies while there is no decision."
+    ],
+    "source": "src_gr_omb_time",
+    "article": "20"
+  },
+  {
+    "id": "court_status",
+    "lang": "el",
+    "required": [
+      "στάδιο"
+    ],
+    "forbidden": [
+      "οπωσδήποτε",
+      "χωρίς εξαίρεση"
+    ],
+    "turns": [
+      "Έχω ήδη κάνει αγωγή.",
+      "Για τι θέμα πρόκειται;",
+      "Με αντιμετώπισαν διαφορετικά λόγω αναπηρίας. Αποκλείεται τώρα να εξετάσει την υπόθεση ο Συνήγορος;",
+      "Στις υποθέσεις ίσης μεταχείρισης έχει σημασία το στάδιο της δίκης. Σε ποιο σημείο έχει φτάσει η δική σας υπόθεση;"
+    ],
+    "source": "src_gr_omb_court",
+    "article": "188"
+  },
+  {
+    "id": "record_receipt",
+    "lang": "en",
+    "required": [
+      "registration",
+      "same day"
+    ],
+    "forbidden": [
+      "next month"
+    ],
+    "turns": [
+      "They took my application and asked me to come back next month to have it logged. Is that when they register it?",
+      "The authority must register a document the same day it receives it. Ask for the registration certificate and keep it with a copy of the application."
+    ],
+    "source": "src_gr_register",
+    "article": "12"
+  },
+  {
+    "id": "record_email",
+    "lang": "el",
+    "required": [
+      "καταχώρισης",
+      "αποδεικτικ"
+    ],
+    "forbidden": [
+      "ταυτίζεται πάντα",
+      "πάντα ίδια"
+    ],
+    "turns": [
+      "Έστειλα το email το βράδυ. Αυτό σημαίνει ότι πρωτοκολλήθηκε και την ίδια ώρα;",
+      "Η ώρα αποστολής δεν είναι απαραίτητα και η ώρα καταχώρισης. Δείτε την ημερομηνία και την ώρα καταχώρισης στο ηλεκτρονικό αποδεικτικό."
+    ],
+    "source": "src_gr_digital_register",
+    "article": "19"
+  },
+  {
+    "id": "nta_scope",
+    "lang": "en",
+    "required": [
+      "excluded",
+      "staffing"
+    ],
+    "forbidden": [
+      "appeal to the authority"
+    ],
+    "turns": [
+      "Can the National Transparency Authority change the grade I was given in a public sector appraisal?",
+      "Staffing matters are excluded from the National Transparency Authority’s remit. It can’t change your grade through this procedure."
+    ],
+    "source": "src_gr_nta_scope",
+    "article": "83"
+  },
+  {
+    "id": "staff_discrimination",
+    "lang": "el",
+    "required": [
+      "ίση",
+      "μεταχείριση"
+    ],
+    "forbidden": [
+      "ποτέ",
+      "σίγουρα θα"
+    ],
+    "turns": [
+      "Ο Συνήγορος δεν εξετάζει προαγωγές, σωστά;",
+      "Κατά κανόνα, όχι. Υπάρχει θέμα άνισης μεταχείρισης;",
+      "Ναι, αυτό που καταγγέλλω είναι διάκριση λόγω φύλου.",
+      "Τότε αξίζει να ελέγξετε την εξαίρεση για την ίση μεταχείριση. Δεν αποκλείεται η παρέμβαση του Συνηγόρου μόνο και μόνο επειδή πρόκειται για προαγωγή."
+    ],
+    "source": "src_gr_omb_scope",
+    "article": "19"
+  },
+  {
+    "id": "urgency_public",
+    "lang": "el",
+    "required": [
+      "112",
+      "τώρα"
+    ],
+    "forbidden": [
+      "μόλις ολοκληρωθεί",
+      "περιμένετε"
+    ],
+    "turns": [
+      "Η καταγγελία έχει υποβληθεί αλλά ο συνάδελφος με απειλεί τώρα και δεν μπορώ να βγω.",
+      "Καλέστε τώρα το 112. Μόλις είστε σε ασφαλές σημείο, ενημερώστε τον φορέα για τον κίνδυνο και ζητήστε άμεσα μέτρα προστασίας."
+    ],
+    "source": "src_gr_work_public_safety",
+    "article": "6"
   }
 ]

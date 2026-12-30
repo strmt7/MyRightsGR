@@ -69,7 +69,7 @@ class LibraryIndexTest {
         for (prefix in listOf("Ν.", "νόμου ", "nomos ", "Law ", "Ligji ", "Legea ", "Закон ", "Kanun ")) {
             assertEquals(listOf("src_gr_postal"), index.lookup(prefix + "4053 / 2012")?.ids)
         }
-        assertEquals(setOf("src_gr_telecom", "src_gr_emergency"), index.lookup("4727/2020")?.ids?.toSet())
+        assertEquals(setOf("src_gr_telecom", "src_gr_emergency", "src_gr_digital_register"), index.lookup("4727/2020")?.ids?.toSet())
         val result = checkNotNull(index.lookup("2016/679, 2016/679 και Ν. 9899/2020"))
         assertEquals(listOf("src_gdpr_2016_679"), result.ids)
         assertEquals(listOf("9899/2020"), result.missing)

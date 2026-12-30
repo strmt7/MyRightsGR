@@ -107,6 +107,24 @@ private val euReply = Regex(
     RegexOption.IGNORE_CASE
 )
 
+// Gazette issues are numbered separately in each series and year.
+// Do not interpret B 343/2023 as Law 343/2023 or an issue of series A.
+private const val gazette = """(?:φεκ|fek|(?:government\s+)?gazette)(?:\s*(?:τεύχος\s+)?[\p{L}]{1,6}[΄'’ʹ′]?)?"""
+private val gazetteCue = Regex("""(?<!\p{L})($gazette)\s*$euNumber$""", RegexOption.IGNORE_CASE)
+private val gazetteNumber = Regex("""$gazette\s*$euNumber\d{1,6}\s*/\s*\d{4}""", RegexOption.IGNORE_CASE)
+
+private fun series(cue: String): String? {
+    val code = cue.lowercase().substringAfterLast("τεύχος").trimEnd('΄', '\'', '’', 'ʹ', '′')
+        .substringAfterLast("gazette").substringAfterLast("φεκ").substringAfterLast("fek").trim()
+    return when (code) {
+        "α", "a" -> "Α"
+        "β", "b", "v" -> "Β"
+        else -> null
+    }
+}
+
+internal fun isGazetteCitation(text: String) = gazetteNumber.matches(text)
+
 internal fun isEuCitation(text: String) = euIdentifier.matches(text) || euReply.matches(text)
 
 internal data class CitationResult(
@@ -160,11 +178,20 @@ internal class CitationIndex(sources: List<SourceRecord>) {
             if (after.firstOrNull() == '/' && after.drop(1).trimStart().firstOrNull()?.isDigit() == true) continue
             if (text.getOrNull(match.range.last + 1)?.isLetter() == true) continue
             val cue = instrument.find(before)
+            val issue = gazetteCue.find(before)
+            val requestedSeries = issue?.groupValues?.get(1)?.let(::series)
             val turkish = turkishEu.find(after)
-            val different = cue != null || turkish != null || euSuffix.containsMatchIn(after)
+            val different = issue != null || cue != null || turkish != null || euSuffix.containsMatchIn(after)
             val statute = !different && (start != null || turkishLaw.containsMatchIn(after))
-            val ids = matched.getOrPut(key) { linkedSetOf() }
+            val query = if (issue != null) "ΦΕΚ " + (requestedSeries ?: "?") + " " + key else key
+            val ids = matched.getOrPut(query) { linkedSetOf() }
             for (source in known) {
+                if (issue != null) {
+                    if (requestedSeries != null && source.titleEl.startsWith("ΦΕΚ $requestedSeries΄ ")) {
+                        ids.add(source.id)
+                    }
+                    continue
+                }
                 val domestic = lawPrefix.containsMatchIn(source.titleEl)
                 if (statute && !domestic || different && domestic) continue
                 val decree = presidential.containsMatchIn(source.titleEl)
@@ -194,7 +221,7 @@ internal class CitationIndex(sources: List<SourceRecord>) {
             RegexOption.IGNORE_CASE
         )
         val instrument = Regex(
-            """(?<!\p{L})(?:(?:(π\.?\s*δ\.?|p\.?\s*d\.?|προεδρικ[όο] δι[άα]ταγμα|προεδρικ[οό]υ διατ[αά]γματος|presidential decree|ν\.?\s*δ\.?|κ\.?υ\.?α\.?|φεκ(?:\s+\p{L}[΄'’]?)?|decree)|""" +
+            """(?<!\p{L})(?:(?:(π\.?\s*δ\.?|p\.?\s*d\.?|προεδρικ[όο] δι[άα]ταγμα|προεδρικ[οό]υ διατ[αά]γματος|presidential decree|ν\.?\s*δ\.?|κ\.?υ\.?α\.?|decree)|""" +
                 """($euDirective)|($euRegulation))(?:\s+$euRegion)?|$euRegion)\s*$euNumber$""",
             RegexOption.IGNORE_CASE
         )

@@ -152,6 +152,23 @@ internal fun MissingAnswers(
 
 @Composable
 internal fun QuestionHelp(field: Question, catalog: CatalogPackage, greek: Boolean) {
+    if (field.key == "mobbing_stage") {
+        Text(if (greek) "Μετρήστε από την ημέρα που καταθέσατε την αναφορά στον φορέα σας, στον εποπτεύοντα φορέα ή στον αρμόδιο Συνήγορο του Πολίτη. Αν κινδυνεύετε τώρα, καλέστε το 112."
+            else tr("Count from the day you filed with your employer, its supervisory body or the Ombudsman where competent. In immediate danger, call 112."), style = fonts.bodySmall)
+        ReferenceLink("src_public_work_internal", catalog, greek, tagPrefix = "question")
+        ReferenceLink("src_nta_work_check", catalog, greek, tagPrefix = "question")
+    }
+    if (field.key == "omb_age") {
+        Text(if (greek) "Ελέγξτε την ημερομηνία που ενημερωθήκατε για την πράξη ή την παράλειψη. Αν ο χρόνος είναι οριακός ή η παράλειψη συνεχίζεται, ζητήστε έλεγχο από τον Συνήγορο."
+            else tr("Check when you learned of the action or omission. If you’re close to a time limit or the omission is ongoing, ask the Ombudsman to check."), style = fonts.bodySmall)
+        ReferenceLink("src_gr_omb_time", catalog, greek, tagPrefix = "question")
+    }
+    if (field.key == "omb_appeal") {
+        Text(if (greek) "Δείτε πώς ονομάζεται η προσφυγή στην απόφαση της υπηρεσίας. Μια απλή αίτηση ή υπενθύμιση δεν είναι ενδικοφανής προσφυγή."
+            else tr("Look for the name of the appeal on the decision. An ordinary request or reminder is not a formal administrative appeal."), style = fonts.bodySmall)
+        ReferenceLink("src_ombudsman_law", catalog, greek, tagPrefix = "question")
+        ReferenceLink("src_gr_omb_time", catalog, greek, tagPrefix = "question")
+    }
     if (field.key == "public_scope") {
         Text(if (greek) "Στον Ευρωπαϊκό Οικονομικό Χώρο (ΕΟΧ) ανήκουν οι χώρες της ΕΕ, η Ισλανδία, το Λιχτενστάιν και η Νορβηγία. Ένα παράδειγμα είναι η αναγνώριση στην Ελλάδα χρόνου ασφάλισης από εργασία σε άλλη χώρα του ΕΟΧ."
             else tr("The European Economic Area (EEA) includes the EU countries, Iceland, Liechtenstein and Norway. One example is asking Greece to recognise social insurance periods from work in another EEA country."), style = fonts.bodySmall)

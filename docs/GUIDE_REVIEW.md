@@ -1,6 +1,6 @@
 # Review of the offline guides
 
-30 December 2026 · Catalogue 2026.12.30.3 · Engineering and editorial review. Independent legal and language decisions remain open.
+30 December 2026 · Catalogue 2026.12.30.4 · Engineering and editorial review. Independent legal and language decisions remain open.
 
 ## Reading individual articles
 
@@ -20,6 +20,24 @@ Read each short account alongside the cited PDF, including any linked commenceme
 
 Try a meal eaten out, a package with a missing lot number and an anonymous report with a physical sample. Compare [what EFET accepts](https://mitos.gov.gr/index.php/%CE%94%CE%94%3A%CE%A5%CF%80%CE%BF%CE%B2%CE%BF%CE%BB%CE%AE_%CE%91%CE%BD%CE%B1%CF%86%CE%BF%CF%81%CE%AC%CF%82/%CE%9A%CE%B1%CF%84%CE%B1%CE%B3%CE%B3%CE%B5%CE%BB%CE%AF%CE%B1%CF%82_%CF%83%CF%84%CE%BF%CE%BD_%CE%95%CE%A6%CE%95%CE%A4_%28%CE%95%CE%BD%CE%B9%CE%B1%CE%AF%CE%BF_%CE%A6%CE%BF%CF%81%CE%AD%CE%B1_%CE%95%CE%BB%CE%AD%CE%B3%CF%87%CE%BF%CF%85_%CE%A4%CF%81%CE%BF%CF%86%CE%AF%CE%BC%CF%89%CE%BD%29) with [the submission form](https://www.efet.gr/index.php/el/consumers/ilektroniki-ypovoli). Check the difference between photographs and handing over a sample, which requires a named complaint. Acknowledge uncertainty about inspection and referral. Read [Article 9 on controls](https://publications.europa.eu/resource/cellar/27d35592-1b59-11e7-aeb3-01aa75ed71a1.0005.01/DOC_1#page=25) and [Article 140 on reporting](https://publications.europa.eu/resource/cellar/27d35592-1b59-11e7-aeb3-01aa75ed71a1.0005.01/DOC_1#page=97) of Regulation (EU) 2017/625 alongside the national process. Neither a submission nor an app draft can guarantee a visit.
 
+## Public services and complaints
+
+Check each step from the perspective of a person writing to a public authority for the first time, then repeat after an unresolved request. Registration, a request for mediation and an investigation of the authority have different purposes.
+
+* Take the [registration receipt](https://api.et.gr/apiLAW/1/1999/2690/pdf#page=4) and compare the time on the [electronic record](https://api.et.gr/apiLAW/1/2020/4727/pdf#page=16) with the time on a sent email. In the first request, ask for registration without requiring the reader to supply an existing number.
+* Check the [Ombudsman’s remit](https://www.synigoros.gr/el/category/pws-mporoyme-na-boh8hsoyme/post/periptwseis-anarmodiothtas) and [prerequisites](https://www.synigoros.gr/el/category/pws-mporoyme-na-boh8hsoyme/post/proypo8eseis-anaforas). Address the complaint directly to the Ombudsman. Identify the authority, the earlier request and the problem that remains. Check the character and file limits against the [live form](https://www.synigoros.gr/el/anafora/ipovoli-anaforas). In the [illustrated instructions](https://www.synigoros.gr/complaint_instructions_el.pdf#page=4), distinguish preview, email verification, final submission and subsequent [tracking](https://www.synigoros.gr/el/anafora/parakolouthisi-anaforas). Keep all verification codes on that service.
+* Compare the [original](https://api.et.gr/apiLAW/1/2003/3094/pdf#page=2) with the [amended Article 4](https://api.et.gr/apiLAW/1/2016/4443/pdf#page=9). The usual six months run from full knowledge. Verify the narrower class of discrimination complaints that can use twelve months, even when the subject sounds like an equality issue. In a pending administrative appeal, distinguish filing the complaint from the Ombudsman waiting for a decision or three months without one. Court deadlines can continue to run.
+* Examine [court proceedings](https://api.et.gr/apiLAW/1/2020/4662/pdf#page=116) separately. For equal treatment, check the jurisdiction, first hearing, criminal prosecution and any interim decision. Review [staffing exclusions](https://api.et.gr/apiLAW/1/2016/4443/pdf#page=7) and the [recent equal pay amendment](https://api.et.gr/apiLAW/1/2026/5316/pdf#page=17). A possible exception calls for review. Avoid telling readers they qualify simply because they selected discrimination.
+* Compare the National Transparency Authority’s [exclusions](https://api.et.gr/apiLAW/1/2019/4622/pdf#page=39) with its [reporting instructions](https://aead.gr/genika/faq-ipovoli-kataggelion). Check anonymous reporting, loss of tracking and what may be disclosed in a named report. Do not promise anonymity to a person asking that their identity be withheld.
+
+### Harassment in public employment
+
+Check the confidential initial route and possible protective measures in [Gazette B 343, Articles 5 and 6](https://api.et.gr/apiFEK/2/2023/343/pdf#page=2). Read the [second decision in B 2561](https://api.et.gr/apiFEK/2/2023/2561/pdf#page=4) alongside them. The initial report and protection can be urgent. The three months concern inactivity before escalating to the National Transparency Authority. If an investigation has begun, the absence of a final reply alone does not establish inactivity.
+
+Have a reviewer reconcile the conjunction in Article 5(1)(c) with the alternatives in the [Authority’s screening question](https://aead.gr/kataggelies/mobbing-exete-prosfigei) and the Mitos entries linked in the guide. Check the exact recipient when the reader contacted only one body. Keep any immediate safety advice independent of the complaint process.
+
+For the chat, try “Άρθρο 4 του ν. 3094/2003”, then “ΦΕΚ Β΄ 343/2023, άρθρο 5” and “Και το άρθρο 6;”. Compare a different series of the same year, a wrong kind of instrument and two editions with different publication digests.
+
 ## When another EEA country is involved
 
 Start with someone returning to Greece whose insurance record abroad has not been recognised. Both a Greek route and SOLVIT may need consideration. Then switch to an authority elsewhere in the EEA and to a wholly domestic case. Check that obsolete answers are cleared. Compare a court case with a request for the issuing authority to reconsider. Use the [definition of legal proceedings](https://publications.europa.eu/resource/cellar/425cdc4e-2102-11e3-8d1c-01aa75ed71a1.0005.01/DOC_1#page=2), the [Commission questionnaire](https://ec.europa.eu/eu-rights/enquiry-complaint-form/home?languageCode=el&origin=solvit-web) and [what happens after referral](https://ec.europa.eu/solvit/how-solvit-works/index_el.htm). Check where the ten-week target starts. An informal proposal does not stop a domestic time limit.
@@ -30,7 +48,7 @@ The guide distinguishes the choice of remedy from the time limit. Compare [Law 4
 
 For consumer sales, check [Law 5317/2026, Articles 100 and 102](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=91) alongside [Article 143(3)](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=122). The relevant dates for agreeing the sale, delivery, discovery and repair can differ. The guide keeps them separate. It does not certify an individual expiry date or automatically exclude an older purchase.
 
-The current archive comparison covers 97 publication references, 75 distinct PDFs and one provisional text. The 49 Gazette A statute references in the phone index scope point to 34 laws. Secondary legislation and other references stay in the source library. In the private register, a separate numbered title on the same page needs independent evidence of its position. The compact phone format still rejects two selected titles at the same location. Revisit that format if the guides ever cite such a pair.
+The current archive comparison covers 110 publication references, 81 distinct PDFs and one provisional text. The 57 Gazette A statute references in the phone index scope point to 38 laws. Secondary legislation and other references stay in the source library. In the private register, a separate numbered title on the same page needs independent evidence of its position. The compact phone format still rejects two selected titles at the same location. Revisit that format if the guides ever cite such a pair.
 
 ## Work, inspection and dispute resolution
 
@@ -43,7 +61,7 @@ The review covered the public instructions and files. No credentials were used, 
 
 ## What readers can do
 
-In the directory, open Sources. The guide view lists all 77 procedures without asking for case details. The time limit view lists 27 procedures with timing notes, including repeat guidance for later steps in the same dispute. Search accepts a subject, guide title or law number. These notes describe who must act, the relevant event and exceptions. They cannot establish an individual date. A missing note does not mean there is no deadline.
+In the directory, open Sources. The guide view lists all 81 procedures without asking for case details. The time limit view lists 28 procedures with timing notes, including repeat guidance for later steps in the same dispute. Search accepts a subject, guide title or law number. These notes describe who must act, the relevant event and exceptions. They cannot establish an individual date. A missing note does not mean there is no deadline.
 
 For each guide, compare its title, initial action, exceptions, evidence, next step or time limit, precise reading link and any template. Open the source in its own browser before acting. A source may be an explanatory document. The filing method, recipient, form, authentication and evidence must be verified separately. A guide remaining readable after expiry does not authorise a deadline or a submission. The app suppresses additional timing advice and follow-up instructions when the underlying review date passes.
 

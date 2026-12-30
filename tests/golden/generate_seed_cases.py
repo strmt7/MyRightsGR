@@ -298,7 +298,8 @@ def build_cases() -> list[dict]:
             f"Καθυστέρηση από δημόσια υπηρεσία/δήμο #{i}",
             {"sector": "public_admin", "counterparty_type": "public_authority"},
             [],
-            missing=["public_scope", "court_filed", "desired_outcome"],
+            missing=["public_scope", "public_issue", "public_proceedings", "public_contact",
+                     "omb_age", "desired_outcome", "mobbing_stage"],
             abstain=True,
             notes="Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
             cats=["public_admin"],
@@ -347,7 +348,8 @@ def build_cases() -> list[dict]:
             f"Foreign EU public authority refused diploma recognition #{i}",
             {"sector": "public_admin", "cross_border_eu": True, "counterparty_type": "public_authority"},
             [],
-            missing=["public_scope", "court_filed", "desired_outcome"],
+            missing=["public_scope", "public_issue", "public_proceedings", "public_contact",
+                     "omb_age", "desired_outcome", "mobbing_stage"],
             abstain=True,
             notes="Legacy example without explicit jurisdiction. Free text and a cross-border flag do not confirm EU law or court history.",
             cats=["public_admin", "eu_cross_border"],
@@ -457,29 +459,31 @@ def build_cases() -> list[dict]:
             abstain=True, tags=[family, "unknown", "exact"])
 
     # Jurisdiction, court history and unknown facts are separate concerns.
+    public_gr = dict(sector="public_admin", counterparty_type="public_authority", public_scope="gr",
+                     public_issue="ordinary", public_proceedings="none", public_contact="unresolved", omb_age="six")
     add("public_admin", "el", "Ο δήμος στην Ελλάδα καθυστερεί να απαντήσει.",
-        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'gr', 'desired_outcome': 'individual_redress'},
+        dict(public_gr, desired_outcome="individual_redress"),
         ['proc_synigoros_politi'], missing=[], abstain=False,
         cats=['public_admin'], tags=["public_admin", "exact"])
     add("public_admin", "el", "Ζητώ έλεγχο για παρατυπία σε ελληνική δημόσια υπηρεσία.",
-        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'gr', 'desired_outcome': 'supervisory_report'},
+        dict(public_gr, desired_outcome="supervisory_report"),
         ['proc_synigoros_politi', 'proc_aead_transparency'], missing=[], abstain=False,
         cats=['public_admin'], tags=["public_admin", "exact"])
-    add("public_admin", "en", "I need help with a public service in Greece.",
-        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'gr'},
+    add("public_admin", "en", "My local office has kept me waiting for two months. I have not taken it to court.",
+        public_gr,
         ['proc_synigoros_politi'], missing=['desired_outcome'], abstain=False,
         cats=['public_admin'], tags=["public_admin", "exact"])
     add("public_admin", "en", "A public authority in another EU country denied recognition of a diploma. No court case.",
-        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'eu_right', 'court_filed': False},
+        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'eu_right', 'public_proceedings': 'none'},
         ['proc_solvit_eu_public'], missing=[], abstain=False,
         cats=['public_admin'], tags=["public_admin", "exact"])
     add("public_admin", "el", "Διασυνοριακή διαφορά με δημόσια υπηρεσία της ΕΕ. Έχει γίνει προσφυγή στο δικαστήριο.",
-        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'eu_right', 'court_filed': True},
+        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'eu_right', 'public_proceedings': 'pending'},
         [], missing=[], abstain=True,
         cats=[], tags=["public_admin", "exact"])
     add("public_admin", "greeklish", "Arxi allis xoras tis EE. Den ksero an exei ginei prosfygi.",
         {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'eu_right'},
-        [], missing=['court_filed'], abstain=True,
+        [], missing=['public_proceedings'], abstain=True,
         cats=[], tags=["public_admin", "exact"])
     add("public_admin", "el", "Αρχή εκτός Ευρώπης.",
         {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'other'},
@@ -491,12 +495,17 @@ def build_cases() -> list[dict]:
         cats=[], tags=["public_admin", "exact"])
     add("public_admin", "el", "Δεν ξέρω ποια δημόσια αρχή είναι αρμόδια.",
         {'sector': 'public_admin', 'counterparty_type': 'public_authority'},
-        [], missing=['public_scope', 'court_filed', 'desired_outcome'], abstain=True,
+        [], missing=['public_scope', 'public_issue', 'public_proceedings', 'public_contact',
+                     'omb_age', 'desired_outcome', 'mobbing_stage'], abstain=True,
         cats=[], tags=["public_admin", "exact"])
     add("public_admin", "greeklish", "Dikaioma tis EE se alli xora, den piga se dikastirio.",
-        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'eu_right', 'court_filed': False},
+        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'eu_right', 'public_proceedings': 'none'},
         ['proc_solvit_eu_public'], missing=[], abstain=False,
         cats=['public_admin'], tags=["public_admin", "exact"])
+    add("public_admin", "el", "Δεν έχω καταθέσει αγωγή. Δεν ξέρω τι ισχύει για την άλλη διαδικασία.",
+        {'sector': 'public_admin', 'counterparty_type': 'public_authority', 'public_scope': 'eu_right', 'court_filed': False},
+        [], missing=['public_proceedings'], abstain=True,
+        cats=[], tags=["public_admin", "exact", "legacy_court_answer"])
     # Boundary cases deliberately keep old, incomplete fact sets as well as fully
     # answered examples. Historical booleans cannot establish seller or court scope.
     for text, incomplete in [
@@ -676,8 +685,8 @@ def build_cases() -> list[dict]:
     public = dict(sector="public_admin", counterparty_type="public_authority")
     check_reasons("Neither of those jurisdictions", dict(public, public_scope="other"),
                   "synigoros_politi", ["public_scope"])
-    check_reasons("Already raised in court", dict(public, public_scope="eu_right", court_filed=True),
-                  "solvit_eu_public", ["court_filed"])
+    check_reasons("Already raised in court", dict(public, public_scope="eu_right", public_proceedings="pending"),
+                  "solvit_eu_public", ["public_proceedings"])
 
     # Checks about the underlying entitlement do not decide the contact route.
     flight = dict(sector="flight", flight_route="gr", flight_issue="delay", event_date="2026-10-12")
@@ -748,26 +757,84 @@ def build_cases() -> list[dict]:
             cases[-1]["expected_explanations"] = (
                 ["proc_hli_named_dispute/wants_anonymous/true"] if facts["wants_anonymous"] else []
             )
-    for in_court in (False, True, None):
+    ombudsman = "proc_synigoros_politi"
+    equal = "proc_public_equality"
+    oversight = "proc_aead_transparency"
+    union = "proc_solvit_eu_public"
+    first = "proc_public_first"
+
+    def public_case(text, data, expected, reasons=(), missing=(), advice=()):
+        add("public_admin", "el", text, data, list(expected), missing=list(missing), abstain=not expected,
+            cats=["public_admin"], tags=["public_admin", "exact"])
+        cases[-1]["expected_explanations"] = list(reasons)
+        cases[-1]["expected_advice"] = list(advice)
+
+    for proceeding in ("none", "pending", None, "closed", "tribunal", "judgment"):
         for goal in ("individual_redress", "supervisory_report", None):
-            data = dict(sector="public_admin", counterparty_type="public_authority", public_scope="gr_eu")
-            missing = []
-            expected = ["proc_synigoros_politi"]
-            if in_court is None:
-                missing.append("court_filed")
+            data = dict(public_gr, public_scope="gr_eu")
+            missing, expected, reasons = [], [], []
+            if proceeding is None:
+                del data["public_proceedings"]
+                missing.append("public_proceedings")
             else:
-                data["court_filed"] = in_court
-                if not in_court:
-                    expected.append("proc_solvit_eu_public")
-            if goal is None:
-                missing.append("desired_outcome")
-            else:
-                data["desired_outcome"] = goal
-                if goal == "supervisory_report":
-                    expected.append("proc_aead_transparency")
-            add("public_admin", "el", "Εργάστηκα σε άλλη χώρα της ΕΕ και η ελληνική υπηρεσία δεν αναγνωρίζει τον χρόνο ασφάλισης.",
-                data, expected, missing=missing, cats=["public_admin"], tags=["public_admin", "exact"])
-            cases[-1]["expected_explanations"] = ["proc_solvit_eu_public/court_filed/true"] if in_court else []
+                data["public_proceedings"] = proceeding
+                if proceeding == "none":
+                    expected.append(union)
+                else:
+                    reasons.append(f"{union}/public_proceedings/{proceeding}")
+                if proceeding == "pending":
+                    reasons.append(f"{ombudsman}/public_proceedings/pending")
+                elif proceeding == "judgment":
+                    reasons.append(f"{first}/public_proceedings/judgment")
+                    del data["public_contact"], data["omb_age"]
+                else:
+                    expected.append(ombudsman)
+            if proceeding != "judgment":
+                if goal is None:
+                    missing.append("desired_outcome")
+                else:
+                    data["desired_outcome"] = goal
+                    if goal == "supervisory_report" and proceeding is not None:
+                        expected.append(oversight)
+            elif goal is not None:
+                continue
+            public_case("Η υπηρεσία στην Ελλάδα δεν αναγνωρίζει τον χρόνο ασφάλισης από εργασία σε άλλη χώρα της ΕΕ.",
+                        data, expected, reasons, missing)
+    local = dict(public, public_scope="gr")
+    for topic in ("ordinary", "equality"):
+        req = dict(local, public_issue=topic, public_proceedings="none")
+        public_case("Δεν έχω καταθέσει ακόμη αίτημα.", dict(req, public_contact="first"), [first])
+        public_case("Κατέθεσα μόλις χτες την αίτηση.", dict(req, public_contact="waiting"),
+                    [], [f"{first}/public_contact/waiting"])
+        public_case("Θέλω να αλλάξει η απόφαση του δικαστηρίου.",
+                    dict(req, public_proceedings="judgment"), [], [f"{first}/public_proceedings/judgment"])
+        reported = dict(req, public_contact="unresolved")
+        route = equal if topic == "equality" else ombudsman
+        if topic == "ordinary":
+            reported["desired_outcome"] = "individual_redress"
+        public_case("Δεν θυμάμαι πότε έμαθα για την απόφαση.", reported, [], missing=["omb_age"])
+        public_case("Έκανα και ενδικοφανή προσφυγή την προηγούμενη εβδομάδα.",
+                    dict(reported, omb_age="six", omb_appeal=True), [route], advice=[f"{route}/omb_appeal/true"])
+        for age in ("year", "older"):
+            allowed = topic == "equality" and age == "year"
+            public_case("Έμαθα τα γεγονότα πριν από αρκετούς μήνες.", dict(reported, omb_age=age),
+                        [route] if allowed else [], [] if allowed else [f"{route}/omb_age/{age}"])
+    public_case("Υπάρχει διάκριση και εκκρεμεί δίκη. Θέλω να ελέγξω αν μπορώ ακόμη να απευθυνθώ στον Συνήγορο.",
+                dict(public_gr, public_issue="equality", public_proceedings="pending"), [equal])
+    public_case("Έμαθα την απόφαση πριν 8 μήνες και θέλω έλεγχο της υπηρεσίας.",
+                dict(public_gr, omb_age="year", desired_outcome="supervisory_report"),
+                [oversight], [f"{ombudsman}/omb_age/year"])
+    for kind in ("status", "independent"):
+        public_case("Θέλω έλεγχο της απόφασης.", dict(local, public_issue=kind),
+                    [], [f"{ombudsman}/public_issue/{kind}"])
+    harass = dict(local, public_issue="harassment")
+    public_case("Με παρενοχλούν στην υπηρεσία.", harass, [], missing=["mobbing_stage"])
+    public_case("Δεν το έχω αναφέρει.", dict(harass, mobbing_stage="first"), ["proc_public_harassment_first"])
+    public_case("Εδώ και τρεις μήνες δεν έχει γίνει καμία ενέργεια.", dict(harass, mobbing_stage="idle"),
+                ["proc_nta_harassment"])
+    for when in ("recent", "active"):
+        public_case("Έχω ήδη κάνει την αναφορά στην υπηρεσία.", dict(harass, mobbing_stage=when),
+                    [], [f"proc_nta_harassment/mobbing_stage/{when}"])
     return cases
 
 
