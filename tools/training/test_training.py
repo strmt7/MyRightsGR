@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import corpus
+import epoch_review
 import train
 
 
@@ -14,6 +15,47 @@ class CorpusTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.train, cls.probe, cls.manifest = corpus.prepare()
+
+    def test_validation_is_balanced_and_disjoint(self):
+        rows, stamp = corpus.validation_set(self.train, self.probe)
+        self.assertEqual(stamp, corpus.fingerprint([dataclasses.asdict(s) for s in rows]))
+        self.assertEqual(len(rows), 32)
+        for group in epoch_review.CELLS:
+            self.assertEqual(sum(f"{s.task}_{s.language}" == group for s in rows), 8)
+        bad = dataclasses.replace(rows[0], turns=self.probe[-1].turns)
+        with self.assertRaises(ValueError):
+            corpus.validate_splits(self.train + self.probe, [bad])
+
+    def test_stop_after_first_plateau_or_increase(self):
+        scores = [{"macro": v} for v in (1.2, 1.1)]
+        self.assertFalse(epoch_review.settled(scores[:1]))
+        self.assertFalse(epoch_review.settled(scores))
+        for last in (1.1, 1.3):
+            self.assertTrue(epoch_review.settled(scores + [{"macro": last}]))
+        for epoch_count in (1, 2, 3):
+            order = list(train.epoch_order(17, epoch_count, seed=7))
+            self.assertEqual(order, list(train.epoch_order(17, epoch_count, seed=7)))
+            self.assertEqual(len(order), epoch_count * 17)
+            for i in range(epoch_count):
+                self.assertEqual(sorted(order[i * 17:(i + 1) * 17]), list(range(17)))
+            if epoch_count > 1:
+                self.assertNotEqual(order[:17], order[-17:])
+
+    def test_validation_balances_tokens_within_each_group(self):
+        rows, _ = corpus.validation_set(self.train, self.probe)
+        first = [next(s for s in rows if s.task + "_" + s.language == c) for c in epoch_review.CELLS]
+        short = dataclasses.replace(first[0], name="short")
+        samples = [short, *first]
+        prepared = {s.name: ([], [], [1, 2, 3]) for s in samples}
+        prepared[short.name] = ([], [], [1])
+        result = epoch_review.balanced_score(samples, prepared, [2, 0, 1, 1, 1])
+        self.assertEqual(result["cells"]["dialogue_el"], 0.5)
+        self.assertEqual(result["macro"], 0.875)
+        for values in ([2], [0, 0, 0, 0, -1], [True] * 5, [float("inf")] * 5):
+            with self.assertRaises(ValueError):
+                epoch_review.balanced_score(samples, prepared, values)
+        with self.assertRaises(ValueError):
+            epoch_review.balanced_score(first[:-1], prepared, [1, 1, 1])
 
     def test_exact_published_reference_set_and_originals(self):
         refs = corpus.selection()
@@ -138,7 +180,7 @@ class TextOnlyTest(unittest.TestCase):
         sample = corpus.Sample("test", "dialogue", "en", "Instruction", ("Who?", "The store."), required=("store",))
         rows = [sample]
         prepared = {"test": ([], [], [1, 2])}
-        record = dict(name="test", task="dialogue", lang="en", terminated=True, tokens=4,
+        record = dict(name="test", task="dialogue", lang="en", terminated=True, tokens=4, generate_ms=15.0,
                       nll=1.0, text="The store.", target_tokens=2, **corpus.screen(sample, "The store."))
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "after.json"
@@ -153,7 +195,8 @@ class TextOnlyTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     resume()
             for change in ({"task": "passage"}, {"lang": "el"}, {"name": "other"}, {"nll": -1},
-                           {"text": "No."}, {"target_tokens": 0}, {"tokens": 999}, {"terminated": "true"}):
+                           {"text": "No."}, {"target_tokens": 0}, {"tokens": 129}, {"terminated": "true"},
+                           {"generate_ms": -1}, {"generate_ms": True}, {"terminated": False}):
                 train.save_json(path, doc | {"samples": [record | change]})
                 with self.assertRaises(ValueError):
                     resume()

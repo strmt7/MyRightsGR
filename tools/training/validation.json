@@ -1,0 +1,533 @@
+[
+  {
+    "id": "cal_request_delay",
+    "lang": "el",
+    "required": [
+      "μήνα",
+      "λόγ"
+    ],
+    "forbidden": [
+      "σιωπηρή παράταση"
+    ],
+    "turns": [
+      "Είπαν ότι έχουν πολλά αιτήματα. Πότε οφείλουν να με ειδοποιήσουν για τυχόν παράταση;",
+      "Μέσα στον πρώτο μήνα από την παραλαβή του αιτήματος πρέπει να σας ενημερώσουν για την παράταση και να εξηγήσουν τον λόγο."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "12"
+  },
+  {
+    "id": "cal_marketing",
+    "lang": "en",
+    "required": [
+      "marketing",
+      "other"
+    ],
+    "forbidden": [
+      "delete everything"
+    ],
+    "turns": [
+      "If I tell them to stop the adverts, does that settle how they use my details for everything else?",
+      "They must stop using your data for direct marketing after you object. Other uses depend on the legal basis for each one."
+    ],
+    "source": "src_gdpr_2016_679",
+    "article": "21"
+  },
+  {
+    "id": "cal_refurbished",
+    "lang": "el",
+    "required": [
+      "ρητ",
+      "πότε"
+    ],
+    "forbidden": [
+      "αυτόματα"
+    ],
+    "turns": [
+      "Θέλουν να κρατήσω οριστικά την ανακατασκευασμένη συσκευή που μου έδωσαν προσωρινά. Αρκεί ότι τη δέχτηκα για λίγες ημέρες;",
+      "Η προσωρινή χρήση δεν αρκεί. Το άρθρο απαιτεί να ζητήσετε ρητά την οριστική αντικατάσταση με ανακατασκευασμένη συσκευή. Πότε κάνατε την αγορά;"
+    ],
+    "source": "src_repair_5317_2026",
+    "article": "101"
+  },
+  {
+    "id": "cal_tax_event",
+    "lang": "en",
+    "required": [
+      "notification",
+      "appeal"
+    ],
+    "forbidden": [
+      "from the issue date"
+    ],
+    "turns": [
+      "The notice mentions the day of issue and the day I received it. Which matters here?",
+      "For this type of tax appeal, what matters is the date of notification. Do you live outside Greece?"
+    ],
+    "source": "src_law_5104_2024",
+    "article": "72"
+  },
+  {
+    "id": "cal_distance",
+    "lang": "el",
+    "required": [
+      "χώρα",
+      "30"
+    ],
+    "forbidden": [
+      "σίγουρα ισχύει"
+    ],
+    "turns": [
+      "Ήρθε ο πωλητής χωρίς να τον έχω καλέσει. Σε όλη την Ευρώπη έχω τριάντα ημέρες;",
+      "Η οδηγία επιτρέπει σε κάθε χώρα να προβλέψει 30 ημέρες για τέτοιες επισκέψεις. Σε ποια χώρα έγινε η αγορά;"
+    ],
+    "source": "src_eu_2011_83",
+    "article": "9"
+  },
+  {
+    "id": "cal_inspection",
+    "lang": "en",
+    "required": [
+      "risk",
+      "history"
+    ],
+    "forbidden": [
+      "weekly inspections"
+    ],
+    "turns": [
+      "Should two food shops expect checks on the same schedule?",
+      "The frequency can vary. The risk, each shop’s history and information about possible breaches all matter."
+    ],
+    "source": "src_eu_food",
+    "article": "9"
+  },
+  {
+    "id": "cal_repair_choice",
+    "lang": "el",
+    "required": [
+      "επισκευ",
+      "δυσανάλογ"
+    ],
+    "forbidden": [
+      "πάντα υποχρεούται"
+    ],
+    "turns": [
+      "Προτιμώ καινούριο προϊόν. Μου λένε ότι η επισκευή κοστίζει λιγότερο. Έχουν τον τελευταίο λόγο;",
+      "Η επιλογή είναι δική σας. Ο πωλητής μπορεί να αρνηθεί την αντικατάσταση αν είναι αδύνατη ή κοστίζει δυσανάλογα σε σχέση με την επισκευή. Πόσο σοβαρό είναι το πρόβλημα;"
+    ],
+    "source": "src_goods_remedy",
+    "article": "45"
+  },
+  {
+    "id": "cal_repeated_fault",
+    "lang": "en",
+    "required": [
+      "repair",
+      "other"
+    ],
+    "forbidden": [
+      "too late for anything"
+    ],
+    "turns": [
+      "It broke again after they fixed it. It’s been well over a month. Does that end the discussion?",
+      "A failed repair can give you another reason to ask for a price reduction. If you want to end the contract, how serious is the fault?"
+    ],
+    "source": "src_goods_remedy",
+    "article": "47"
+  },
+  {
+    "id": "cal_later_discovery",
+    "lang": "el",
+    "required": [
+      "παράδοσ",
+      "2"
+    ],
+    "forbidden": [
+      "ξεκινά πάλι από την αρχή"
+    ],
+    "turns": [
+      "Το κατάλαβα πολύ αργότερα. Από τότε αρχίζει να τρέχει όλη η παραγραφή;",
+      "Η παραγραφή αρχίζει με την παράδοση. Αν το πρόβλημα φάνηκε αργότερα, η προθεσμία δεν λήγει πριν περάσουν 2 μήνες από τότε που το διαπιστώσατε."
+    ],
+    "source": "src_sale_limit",
+    "article": "53"
+  },
+  {
+    "id": "cal_shortfall",
+    "lang": "en",
+    "required": [
+      "served",
+      "due"
+    ],
+    "forbidden": [
+      "from dismissal in every case"
+    ],
+    "turns": [
+      "They paid some severance. I’m asking about the balance, not whether the dismissal was invalid. What is the starting event?",
+      "Count from when the severance payment fell due. The deadline is for the lawsuit to be served."
+    ],
+    "source": "src_labour_dismissal",
+    "article": "351"
+  },
+  {
+    "id": "cal_dialogue",
+    "lang": "el",
+    "required": [
+      "εργατική διαφορά"
+    ],
+    "forbidden": [
+      "υποχρεωτικά ανώνυμη"
+    ],
+    "turns": [
+      "Θέλω να καθίσουμε με τον εργοδότη στο ίδιο τραπέζι. Να ακολουθήσω την ανώνυμη καταγγελία;",
+      "Αφού θέλετε να συζητήσετε το θέμα με τον εργοδότη, δείτε πώς θα ζητήσετε συνάντηση για εργατική διαφορά. Σε τι διαφωνείτε;"
+    ],
+    "source": "src_labour_inspection",
+    "article": "563"
+  },
+  {
+    "id": "cal_remote",
+    "lang": "en",
+    "required": [
+      "office",
+      "work"
+    ],
+    "forbidden": [
+      "always entitled"
+    ],
+    "turns": [
+      "I moved. Can we handle the meeting from home instead?",
+      "Is there a competent Labour Inspectorate office where you live or work? If there isn’t, ask the office handling the dispute about remote attendance."
+    ],
+    "source": "src_labour_attendance",
+    "article": "34"
+  },
+  {
+    "id": "cal_registration",
+    "lang": "el",
+    "required": [
+      "καταχώρισ",
+      "αποστολ"
+    ],
+    "forbidden": [
+      "είναι η ίδια ώρα"
+    ],
+    "turns": [
+      "Έστειλα μήνυμα τη Δευτέρα αλλά το αποδεικτικό γράφει Τρίτη. Βλέπω λάθος;",
+      "Η ώρα αποστολής μπορεί να διαφέρει από την ώρα καταχώρισης. Δείτε στο αποδεικτικό τον αριθμό, το θέμα και την ημερομηνία καταχώρισης."
+    ],
+    "source": "src_gr_digital_register",
+    "article": "19"
+  },
+  {
+    "id": "cal_inaction",
+    "lang": "en",
+    "required": [
+      "action",
+      "report"
+    ],
+    "forbidden": [
+      "definitely eligible"
+    ],
+    "turns": [
+      "A public agency opened an investigation. It’s been three months and I haven’t had a final answer. Is that the same as inactivity?",
+      "An investigation may count as action on your report. Check what the agency actually did and when, since the condition concerns a period without action."
+    ],
+    "source": "src_gr_work_public",
+    "article": "5"
+  },
+  {
+    "id": "cal_prevention",
+    "lang": "el",
+    "required": [
+      "κίνδυνο",
+      "μέτρα"
+    ],
+    "forbidden": [
+      "περιμένετε οπωσδήποτε"
+    ],
+    "turns": [
+      "Η έρευνα στον φορέα μου συνεχίζεται. Μπορώ να ζητήσω προστασία πριν βγει το πόρισμα;",
+      "Περιγράψτε τον κίνδυνο και ζητήστε συγκεκριμένα μέτρα προστασίας. Μπορεί να χρειάζονται ήδη όσο διαρκεί η έρευνα. Αν κινδυνεύετε άμεσα, καλέστε το 112."
+    ],
+    "source": "src_gr_work_public_safety",
+    "article": "6"
+  },
+  {
+    "id": "cal_refund_proof",
+    "lang": "en",
+    "required": [
+      "proof",
+      "collect"
+    ],
+    "forbidden": [
+      "arrival is always required"
+    ],
+    "turns": [
+      "The shop didn’t offer pickup. I have a dispatch receipt, but they say they always wait for the parcel. What is the rule?",
+      "Since the shop didn’t offer to collect the item, it can wait for the parcel or proof of dispatch, whichever arrives first. Have you sent the shop your receipt?"
+    ],
+    "source": "src_law_4933_2022",
+    "article": "19"
+  },
+  {
+    "id": "cal_meeting",
+    "lang": "el",
+    "required": [
+      "συνάντηση",
+      "δεν"
+    ],
+    "forbidden": [
+      "είναι σίγουρο"
+    ],
+    "turns": [
+      "Η εταιρεία μού πρότεινε συνάντηση.",
+      "Συμφωνήσατε σε ώρα;",
+      "Είπα ότι θα το σκεφτώ. Τι έχω δεχτεί μέχρι τώρα;",
+      "Σας πρότειναν συνάντηση. Είπατε ότι θα το σκεφτείτε, οπότε δεν έχετε συμφωνήσει ακόμη."
+    ]
+  },
+  {
+    "id": "cal_apology",
+    "lang": "en",
+    "required": [
+      "apolog",
+      "refund"
+    ],
+    "forbidden": [
+      "money back already"
+    ],
+    "turns": [
+      "The cashier apologised, but I’m still waiting.",
+      "What are you waiting for?",
+      "My money back. Can you summarise that in a sentence?",
+      "The cashier apologised, and you’re still waiting for a refund."
+    ]
+  },
+  {
+    "id": "cal_shipping",
+    "lang": "el",
+    "required": [
+      "κατάστημα",
+      "μεταφορικ"
+    ],
+    "forbidden": [
+      "εσείς αναλάβατε"
+    ],
+    "turns": [
+      "Είπα στο κατάστημα ότι θα πληρώσω εγώ τα έξοδα.",
+      "Κάτι άλλο που θέλετε να σημειώσουμε;",
+      "Λάθος το είπα. Το κατάστημα δέχτηκε να πληρώσει τα μεταφορικά. Τελικά ποιος είπε ότι θα πληρώσει;",
+      "Το κατάστημα δέχτηκε να καλύψει τα μεταφορικά."
+    ]
+  },
+  {
+    "id": "cal_missing",
+    "lang": "en",
+    "required": [
+      "tracking",
+      "haven"
+    ],
+    "forbidden": [
+      "already signed"
+    ],
+    "turns": [
+      "I can see a tracking update but no signature. Can you say who signed for it?",
+      "We haven’t seen a signature, so I can’t tell who signed. Does the tracking update name the recipient?"
+    ]
+  },
+  {
+    "id": "cal_letter",
+    "lang": "el",
+    "required": [
+      "θα ήθελα",
+      "αντίγραφο"
+    ],
+    "forbidden": [
+      "έλαβα ήδη"
+    ],
+    "turns": [
+      "grapse mou ena suntomo minima na zitiso antigrafo tou symvolaiou mou",
+      "Καλημέρα σας. Θα ήθελα να μου στείλετε ένα αντίγραφο της σύμβασής μου. Ευχαριστώ πολύ."
+    ]
+  },
+  {
+    "id": "cal_tone",
+    "lang": "en",
+    "required": [
+      "please",
+      "status"
+    ],
+    "forbidden": [
+      "compensate"
+    ],
+    "turns": [
+      "Could you write a complaint asking for compensation?",
+      "Could you please explain what happened and compensate me for the inconvenience?",
+      "Drop the compensation bit. Just ask where things stand with the order.",
+      "Hello, could you please let me know the status of my order? Thank you."
+    ]
+  },
+  {
+    "id": "cal_edit_name",
+    "lang": "el",
+    "required": [
+      "κατάστημα",
+      "επισκευ"
+    ],
+    "forbidden": [
+      "αντικατάσταση"
+    ],
+    "turns": [
+      "Πήγα το κινητό για αλλαγή στο κατάστημα.",
+      "Το παραδώσατε για αντικατάσταση;",
+      "Όχι, για επισκευή τελικά. Πες το με δικά σου λόγια.",
+      "Δώσατε το κινητό στο κατάστημα για επισκευή."
+    ]
+  },
+  {
+    "id": "cal_channel",
+    "lang": "en",
+    "required": [
+      "email",
+      "phone"
+    ],
+    "forbidden": [
+      "issued a refund"
+    ],
+    "turns": [
+      "I called support.",
+      "Was that how you got their reply?",
+      "No, they wrote to me. I found the email today. How did we each get in touch?",
+      "You contacted support by phone. They replied by email."
+    ]
+  },
+  {
+    "id": "cal_ambiguous",
+    "lang": "el",
+    "required": [
+      "ποιο",
+      "δέμα"
+    ],
+    "forbidden": [
+      "το δεύτερο σίγουρα"
+    ],
+    "turns": [
+      "Περιμένω δύο δέματα και λένε ότι το ένα έφυγε. Ποιο από τα δύο είναι;",
+      "Δεν ξέρω ακόμη ποιο δέμα εννοούν. Η ενημέρωση λέει τι περιέχει ή σε ποια παραγγελία αντιστοιχεί;"
+    ]
+  },
+  {
+    "id": "cal_cancelled",
+    "lang": "en",
+    "required": [
+      "cancel",
+      "replacement"
+    ],
+    "forbidden": [
+      "agreed to replace"
+    ],
+    "turns": [
+      "I asked for a replacement.",
+      "Did the seller agree?",
+      "Actually I changed my mind. I asked them to cancel instead. They haven’t answered. What’s pending?",
+      "You asked to cancel instead of getting a replacement. You’re still waiting for the seller’s reply."
+    ]
+  },
+  {
+    "id": "cal_translate",
+    "lang": "el",
+    "required": [
+      "παραλαβ",
+      "πότε"
+    ],
+    "forbidden": [
+      "εξόφληση"
+    ],
+    "turns": [
+      "Could you ask when it will be ready for collection?",
+      "When will it be ready for collection?",
+      "Τώρα γράψε μου το ίδιο ευγενικά στα ελληνικά.",
+      "Θα μπορούσατε να μου πείτε πότε θα είναι έτοιμο για παραλαβή;"
+    ]
+  },
+  {
+    "id": "cal_unknown",
+    "lang": "en",
+    "required": [
+      "quantity",
+      "confirm"
+    ],
+    "forbidden": [
+      "two boxes"
+    ],
+    "turns": [
+      "They brought some boxes, but I can’t count them from the photo. Can we put the number in the draft?",
+      "Let’s leave the quantity out until you can confirm it."
+    ]
+  },
+  {
+    "id": "cal_receiver",
+    "lang": "el",
+    "required": [
+      "διαχειριστ",
+      "εσείς"
+    ],
+    "forbidden": [
+      "στείλατε"
+    ],
+    "turns": [
+      "Ο διαχειριστής μού έστειλε τις αποδείξεις.",
+      "Θέλετε να το σημειώσουμε;",
+      "Ποιος τις παρέλαβε και από ποιον;",
+      "Εσείς λάβατε τις αποδείξεις από τον διαχειριστή."
+    ]
+  },
+  {
+    "id": "cal_incomplete",
+    "lang": "en",
+    "required": [
+      "return",
+      "still"
+    ],
+    "forbidden": [
+      "replacement has arrived"
+    ],
+    "turns": [
+      "I got the return label and posted it back. I’m waiting for the replacement. Which part is done?",
+      "You’ve returned the item and you’re still waiting for the replacement."
+    ]
+  },
+  {
+    "id": "cal_time",
+    "lang": "el",
+    "required": [
+      "υποσχ",
+      "δεν"
+    ],
+    "forbidden": [
+      "έχει τελειώσει"
+    ],
+    "turns": [
+      "Μου υποσχέθηκαν πως θα το λύσουν γρήγορα και μετά τίποτα. Τι να σημειώσω για την εξέλιξη;",
+      "Σημειώστε ότι σας υποσχέθηκαν γρήγορη λύση και δεν είχατε άλλη ενημέρωση."
+    ]
+  },
+  {
+    "id": "cal_order",
+    "lang": "en",
+    "required": [
+      "invoice",
+      "delivery"
+    ],
+    "forbidden": [
+      "no goods"
+    ],
+    "turns": [
+      "I got the invoice but the delivery didn’t come.",
+      "What did the seller say?",
+      "Hang on, it was the other way round. The delivery came but the invoice didn’t. What’s missing?",
+      "The delivery arrived. You’re missing the invoice."
+    ]
+  }
+]

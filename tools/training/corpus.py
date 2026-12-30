@@ -262,6 +262,17 @@ def challenges(rows, passages):
                       required=tuple(row["required"]), forbidden=tuple(row["forbidden"]))
 
 
+def validation_set(train, probe):
+    """Use only the checked provision contexts or synthetic dialogue instructions."""
+    explained = [s for s in train if s.task == "passage"]
+    held = list(challenges(read("validation.json"), explained))
+    validate_splits(train + probe, held)
+    if {(s.task, s.language) for s in held} != {
+            (task, lang) for task in ("passage", "dialogue") for lang in EXPLAIN}:
+        raise ValueError("Expected both tasks and languages in validation")
+    return held, fingerprint([asdict(s) for s in held])
+
+
 def prepare(archive: Path | None = None):
     refs = selection()
     sources = {s["id"]: s for s in json.loads((PROJECT / "data/sources/sources.json").read_bytes())}

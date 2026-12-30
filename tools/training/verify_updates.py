@@ -1,7 +1,9 @@
 """Optional numerical and restart checks for the pinned, offline CPU environment."""
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import train
@@ -31,6 +33,78 @@ def toy_loss(model, row):
 class NumericChecks(unittest.TestCase):
     short = ([[1.0, 0.0]], None, [0.1])
     long = ([[0.2, 0.3], [0.7, 0.4], [0.5, 0.6]], None, [0.0, -0.1, 0.05])
+
+    @patch.object(train, "loss_for", toy_loss)
+    @patch.object(train, "progress")
+    def test_epoch_validation_restarts_only_from_the_completed_update(self, _progress):
+        from safetensors.torch import load_file
+
+        count = train.BATCH + 1
+        examples = [SimpleNamespace(name=str(i)) for i in range(count)]
+        validation = [SimpleNamespace(name=c, task=c.split("_")[0], language=c.split("_")[1])
+                      for c in train.epoch_review.CELLS]
+        prepared = {s.name: self.short for s in examples}
+        # Training increases the first weight. These targets prefer the opposite.
+        prepared.update({s.name: (self.short[0], None, [-0.1]) for s in validation})
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+
+            def resume():
+                model, params, opt = fresh()
+                report = train.fit(path, "experiment", model, params, opt, examples, validation, prepared)
+                return report, params["weight"]
+
+            # Leave a complete optimizer step, but no validation receipt.
+            with patch.object(train, "check_load", side_effect=[None] * (count + 1) + [SystemExit(75)]):
+                with self.assertRaises(SystemExit):
+                    resume()
+                self.assertTrue((path / "checkpoint.safetensors").exists())
+                self.assertFalse((path / "validation-1.json").exists())
+            with patch.object(train, "check_load"):
+                result, selected = resume()
+                self.assertEqual((result["examples"], result["updates"], result["selected_epoch"]),
+                                 (2 * count, 4, 1))
+                self.assertFalse((path / "epoch-3.safetensors").exists())
+                self.assertTrue(torch.equal(selected, load_file(path / "epoch-1.safetensors")["weight"]))
+                self.assertFalse(torch.equal(selected, load_file(path / "epoch-2.safetensors")["weight"]))
+                report, again = resume()
+                self.assertEqual(report, result)
+                self.assertTrue(torch.equal(again, selected))
+                # A stale snapshot with its matching receipt must not override the optimizer.
+                receipt = path / "validation-2.json"
+                orig = receipt.read_bytes()
+                other = path / "epoch-2.safetensors"
+                raw = other.read_bytes()
+                other.write_bytes((path / "epoch-1.safetensors").read_bytes())
+                train.save_json(receipt, json.loads(orig) | {"weights": train.sha(other)})
+                with self.assertRaisesRegex(ValueError, "differs from"):
+                    resume()
+                other.write_bytes(raw)
+                receipt.write_bytes(orig)
+                first = path / "epoch-1.safetensors"
+                first.write_bytes(b"damaged")
+                with self.assertRaisesRegex(ValueError, "Incompatible validation"):
+                    resume()
+                (path / "validation-1.json").unlink()
+                with self.assertRaisesRegex(ValueError, "Missing validation"):
+                    resume()
+
+    @patch.object(train, "loss_for", toy_loss)
+    @patch.object(train, "check_load")
+    @patch.object(train, "progress")
+    def test_every_epoch_can_improve_and_unused_parameters_fail(self, _progress, _guard):
+        model, params, opt = fresh()
+        examples = [SimpleNamespace(name="training")]
+        validation = [SimpleNamespace(name=c, task=c.split("_")[0], language=c.split("_")[1])
+                      for c in train.epoch_review.CELLS]
+        prepared = {s.name: self.short for s in examples + validation}
+        with tempfile.TemporaryDirectory() as temp:
+            result = train.fit(Path(temp), "experiment", model, params, opt, examples, validation, prepared)
+            self.assertEqual(result["selected_epoch"], train.EPOCHS)
+            self.assertEqual(result["updates"], train.EPOCHS)
+        params["inactive"] = torch.nn.Parameter(torch.zeros(1))
+        with self.assertRaisesRegex(ValueError, "unused parameters"):
+            train.update(model, params, opt, [self.short], 1, 2)
 
     @patch.object(train, "check_load", return_value=None)
     @patch.object(train, "loss_for", toy_loss)
