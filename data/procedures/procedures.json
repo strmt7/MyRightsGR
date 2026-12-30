@@ -116,13 +116,13 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "email_handoff",
-      "official_url": "https://www.synigoroskatanaloti.gr/",
+      "official_url": "https://www.synigoroskatanaloti.gr/el/ypoboli-anaforas",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_merchant_step1",
@@ -271,13 +271,13 @@
     },
     "channel": {
       "channel_type": "email_handoff",
-      "official_url": "https://www.synigoroskatanaloti.gr/",
+      "official_url": "https://www.synigoroskatanaloti.gr/el/ypoboli-anaforas",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_withdrawal_14d",
@@ -430,22 +430,24 @@
       "source_ids": [
         "src_law_4967_2022",
         "src_law_2251_1994",
-        "src_repair_5317_2026"
+        "src_repair_5317_2026",
+        "src_repair_start",
+        "src_sale_limit"
       ]
     },
     "channel": {
       "channel_type": "email_handoff",
-      "official_url": "https://www.synigoroskatanaloti.gr/",
+      "official_url": "https://www.synigoroskatanaloti.gr/el/ypoboli-anaforas",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_defect_warranty",
-    "source_ids": ["src_law_4967_2022", "src_law_2251_1994", "src_repair_5317_2026", "src_synigoros_katanaloti", "src_ecc_scope", "src_goods_remedy", "src_ombudsman_competence", "src_ecc_el"],
+    "source_ids": ["src_law_4967_2022", "src_law_2251_1994", "src_repair_5317_2026", "src_synigoros_katanaloti", "src_ecc_scope", "src_goods_remedy", "src_ombudsman_competence", "src_ecc_el", "src_repair_start", "src_sale_limit"],
     "version": "1.2.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
@@ -460,18 +462,16 @@
           "text_el": "Φωτογραφίστε το πρόβλημα. Σημειώστε πότε παραλάβατε το προϊόν, πότε εμφανίστηκε το ελάττωμα και τι υποσχόταν η περιγραφή του. Στείλτε τα στοιχεία στον πωλητή μόλις διαπιστώσετε το πρόβλημα.",
           "text_en": "Photograph the problem. Note when the goods arrived, when the fault first appeared and what the product description promised. Tell the seller as soon as you discover the fault.",
           "source_ids": [
-            "src_law_4967_2022",
-            "src_goods_remedy"
+            "src_law_4967_2022"
           ]
         },
         {
           "text_el": "Ζητήστε γραπτώς από τον πωλητή επισκευή ή αντικατάσταση χωρίς χρέωση. Αν σας πει ότι η λύση που προτιμάτε είναι αδύνατη ή κοστίζει δυσανάλογα, ζητήστε να εξηγήσει γιατί και τι άλλο προτείνει.",
           "text_en": "Ask the seller in writing to repair or replace the goods at no cost to you. If the seller says your choice is impossible or disproportionately expensive, ask why and what they offer instead.",
           "source_ids": [
-            "src_repair_5317_2026",
             "src_goods_remedy"
           ],
-          "link_id": "src_repair_5317_2026"
+          "link_id": "src_goods_remedy"
         },
         {
           "text_el": "Αν ο πωλητής αρνείται να διορθώσει το πρόβλημα ή το ελάττωμα επανεμφανιστεί, δείτε το άρθρο 545 του Αστικού Κώδικα για μείωση τιμής ή, αν το πρόβλημα είναι ουσιώδες, υπαναχώρηση. Ελέγξτε και την ειδική περίπτωση ελαττώματος που εμφανίστηκε μέσα σε 30 ημέρες από την παράδοση και αναφέρατε χωρίς καθυστέρηση.",
@@ -479,8 +479,34 @@
           "source_ids": [
             "src_goods_remedy",
             "src_law_4967_2022"
+          ]
+        },
+        {
+          "text_el": "Βρείτε την ημερομηνία της σύμβασης. Αν συμφωνήσατε την αγορά πριν από τις 31 Ιουλίου 2026, δεν ισχύει η νέα τριετής παραγραφή λόγω επισκευής, ακόμη κι αν το προϊόν επισκευάστηκε αργότερα.",
+          "text_en": "Check when you agreed to buy the item. If the contract was made before 31 July 2026, the new three-year period for claims when you choose repair does not apply, even if the repair took place later.",
+          "source_ids": [
+            "src_repair_start",
+            "src_repair_5317_2026"
           ],
-          "link_id": "src_goods_remedy"
+          "link_id": "src_repair_start"
+        },
+        {
+          "text_el": "Για συμβάσεις από τις 31 Ιουλίου 2026 και μετά, κρατήστε την επιβεβαίωση του πωλητή ότι επιλέξατε επισκευή. Για την παραγραφή μετρά η ημερομηνία παράδοσης του προϊόντος. Η επισκευή δεν ξεκινά νέα τριετία.",
+          "text_en": "For purchases agreed on or after 31 July 2026, keep the seller’s confirmation if you chose a repair. Count from delivery of the item. The repair doesn’t start a new three-year period.",
+          "source_ids": [
+            "src_repair_5317_2026",
+            "src_repair_start",
+            "src_sale_limit"
+          ],
+          "link_id": "src_repair_5317_2026"
+        },
+        {
+          "text_el": "Σημειώστε πότε διαπιστώσατε το ελάττωμα. Κατά το άρθρο 555 του Αστικού Κώδικα, η παραγραφή δεν συμπληρώνεται πριν περάσουν 2 μήνες από τότε. Αν πλησιάζει η λήξη της προθεσμίας, ζητήστε άμεσα νομική βοήθεια.",
+          "text_en": "Note when you discovered the fault. Under Civil Code Article 555, the time limit cannot expire until at least 2 months after that date. If time is running short, seek legal help promptly.",
+          "source_ids": [
+            "src_sale_limit"
+          ],
+          "link_id": "src_sale_limit"
         },
         {
           "text_el": "Αν η διαφορά παραμένει και η επιχείρηση έχει έδρα στην Ελλάδα, δείτε αν μπορείτε να ζητήσετε τη μεσολάβηση του Συνηγόρου του Καταναλωτή.",
@@ -529,13 +555,13 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "email_handoff",
-      "official_url": "https://www.synigoroskatanaloti.gr/",
+      "official_url": "https://www.synigoroskatanaloti.gr/el/ypoboli-anaforas",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_consumer_digital_content",
@@ -1143,13 +1169,13 @@
     },
     "channel": {
       "channel_type": "email_handoff",
-      "official_url": "https://www.eett.gr/",
+      "official_url": "https://www.eett.gr/katanalotes/tilefonia-amp-diadiktyo/diacheirisi-kataggelion/",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_telecom_dispute",
@@ -1356,13 +1382,13 @@
     },
     "channel": {
       "channel_type": "email_handoff",
-      "official_url": "https://www.eett.gr/",
+      "official_url": "https://www.eett.gr/katanalotes/tachydromikes-ypiresies/diacheirisi-kataggelion/",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-29"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_courier_damaged_parcel",

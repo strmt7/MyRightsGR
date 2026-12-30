@@ -1,6 +1,14 @@
 # Review of the offline guides
 
-29 December 2026 · Catalogue 2026.12.29.8 · Engineering and editorial review. Independent legal and language decisions remain open.
+29 December 2026 · Catalogue 2026.12.29.13 · Engineering and editorial review. Independent legal and language decisions remain open.
+
+## Faulty goods and later discovery
+
+The guide distinguishes the choice of remedy from the time limit. Compare [Law 4967/2022, Articles 44–47](https://api.et.gr/apiLAW/1/2022/4967/pdf#page=13), including Civil Code Articles 543–545, with [Articles 52–55](https://api.et.gr/apiLAW/1/2022/4967/pdf#page=14). The latter cover the ordinary period for goods and the earliest expiry following discovery. Check special rules for digital elements, updates, agreed liability periods and deliberate concealment. Do not treat the discovery of a problem as the start of a fresh general period.
+
+For consumer sales, check [Law 5317/2026, Articles 100 and 102](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=91) alongside [Article 143(3)](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=122). The relevant dates for agreeing the sale, delivery, discovery and repair can differ. The guide keeps them separate. It does not certify an individual expiry date or automatically exclude an older purchase.
+
+The current archive comparison covers 93 publication references, 73 distinct PDFs and one provisional text. The 48 Gazette A statute references in the phone index scope point to 33 laws. Secondary legislation and other references stay in the source library. In the private register, a separate numbered title on the same page needs independent evidence of its position. The compact phone format still rejects two selected titles at the same location. Revisit that format if the guides ever cite such a pair.
 
 ## What readers can do
 

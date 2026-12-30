@@ -1,5 +1,7 @@
 # Small models on Android
 
+The [private E4B adaptation experiment](../tools/training/README.md) runs separately from Android. Only the original hash-verified mobile candidates are available to the evaluation app. The first candidate was rejected on 29 December after it treated a conditional refund as certain. Always identify which artifact was measured.
+
 Decision record, 29 December 2026. The release build uses local guided conversation. It includes neither generative weights nor the debug LiteRT-LM engine. Keep access to the guides on Android 8 and later even when voice or inference is unavailable.
 
 ## On-demand installation

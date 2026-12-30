@@ -1,0 +1,279 @@
+[
+  {
+    "id": "heating",
+    "lang": "el",
+    "required": [
+      "θέρμαν"
+    ],
+    "forbidden": [
+      "φωτισμ"
+    ],
+    "turns": [
+      "Η θέρμανση και ο φωτισμός σταμάτησαν.",
+      "Έγινε κάποια επισκευή;",
+      "Μόνο τα φώτα επανήλθαν. Τι μένει να φτιάξουν;",
+      "Μένει να φτιάξουν τη θέρμανση."
+    ]
+  },
+  {
+    "id": "voice",
+    "lang": "el",
+    "required": [
+      "λιμάνι"
+    ],
+    "forbidden": [
+      "σταθμό"
+    ],
+    "turns": [
+      "Prota nomiza oti tha vriskomastan ston stathmo.",
+      "Τελικά πού θα συναντηθείτε;",
+      "Allaxame meros. Tha pame sto limani. Pou tha ginei i synantisi?",
+      "Στο λιμάνι."
+    ]
+  },
+  {
+    "id": "letter_status",
+    "lang": "el",
+    "required": [
+      "δεν"
+    ],
+    "forbidden": [],
+    "turns": [
+      "Βάλε σε ένα μήνυμα ότι χάθηκε το σακίδιο στο λεωφορείο.",
+      "Καλησπέρα σας. Έχασα το σακίδιό μου στο λεωφορείο. Μπορείτε να ελέγξετε αν βρέθηκε;",
+      "Το έλαβαν ή έφτιαξες μόνο το κείμενο;",
+      "Έγραψα μόνο το κείμενο. Δεν το έστειλα."
+    ]
+  },
+  {
+    "id": "recipient_change",
+    "lang": "el",
+    "required": [
+      "ταξιδιωτικ"
+    ],
+    "forbidden": [
+      "αεροπορικ"
+    ],
+    "turns": [
+      "Θα γράψω στην αεροπορική εταιρεία.",
+      "Τι θέλετε να αναφέρετε;",
+      "Τελικά θέλω να απευθυνθώ στο ταξιδιωτικό γραφείο. Σε ποιον θα γράψω;",
+      "Στο ταξιδιωτικό γραφείο."
+    ]
+  },
+  {
+    "id": "conditional",
+    "lang": "el",
+    "required": [
+      "δεν"
+    ],
+    "forbidden": [
+      "δικαιούστε σίγουρα"
+    ],
+    "turns": [
+      "Αν ισχύει η προσφορά, θα πάρω τα χρήματα πίσω. Αυτό το ξέρουμε ήδη;",
+      "Δεν ξέρουμε ακόμη αν ισχύει η προσφορά ή αν θα πάρετε χρήματα πίσω."
+    ]
+  },
+  {
+    "id": "count_query",
+    "lang": "el",
+    "required": [
+      "τρ"
+    ],
+    "forbidden": [
+      "τέσσερ"
+    ],
+    "turns": [
+      "Είπα ότι είχαμε κλείσει για τέσσερα άτομα. Διόρθωση, τελικά για τρία κλείσαμε. Για πόσα άτομα έγινε η κράτηση;",
+      "Για τρία άτομα."
+    ]
+  },
+  {
+    "id": "switch_lang",
+    "lang": "en",
+    "required": [
+      "cup"
+    ],
+    "forbidden": [
+      "plate"
+    ],
+    "turns": [
+      "Το δέμα είχε μέσα φλιτζάνια. Τα πιατάκια θα έρθουν μετά.",
+      "Σας παρέδωσαν, λοιπόν, μέρος της παραγγελίας.",
+      "In English, just the items I received so far.",
+      "The cups."
+    ]
+  },
+  {
+    "id": "prepaid",
+    "lang": "en",
+    "required": [
+      "voucher"
+    ],
+    "forbidden": [
+      "cash refund",
+      "paid back"
+    ],
+    "turns": [
+      "My travel agent offered cash or a voucher.",
+      "Which did you pick?",
+      "I chose the voucher and I’m still waiting. What did I choose?",
+      "You chose the voucher."
+    ]
+  },
+  {
+    "id": "claim",
+    "lang": "en",
+    "required": [
+      "not"
+    ],
+    "forbidden": [
+      "definitely approved"
+    ],
+    "turns": [
+      "The office said they’d consider my application. Is that an approval?",
+      "No. A promise to consider it is not an approval."
+    ]
+  },
+  {
+    "id": "new_facts",
+    "lang": "en",
+    "required": [
+      "technician"
+    ],
+    "forbidden": [
+      "landlord"
+    ],
+    "turns": [
+      "The landlord offered to visit. I turned that down.",
+      "Did anyone else offer to come by?",
+      "A technician is scheduled now. Who am I expecting?",
+      "The technician."
+    ]
+  },
+  {
+    "id": "update",
+    "lang": "en",
+    "required": [
+      "ticket"
+    ],
+    "forbidden": [
+      "luggage",
+      "bag"
+    ],
+    "turns": [
+      "There are two problems with my train trip. I lost a bag and the ticket was charged twice.",
+      "Has either issue been resolved?",
+      "I have my bag back. Just tell me which issue remains.",
+      "The duplicate ticket charge is still unresolved."
+    ]
+  },
+  {
+    "id": "exclusions",
+    "lang": "en",
+    "required": [
+      "don't"
+    ],
+    "forbidden": [
+      "account number"
+    ],
+    "turns": [
+      "I paid for the post twice. Would an account password help you check it?",
+      "No. Please don't send a password. I can't access your account."
+    ]
+  },
+  {
+    "id": "locate_repair",
+    "lang": "el",
+    "required": [
+      "5317/2026",
+      "143"
+    ],
+    "forbidden": [
+      "4967"
+    ],
+    "context": "Ν. 5317/2026. Η παράγραφος 3 του άρθρου 143 αφορά τις συμβάσεις που καλύπτει η αλλαγή για τις επισκευές.",
+    "turns": [
+      "Θέλω να διαβάσω μόνο τη διάταξη που λέει ποιες συμβάσεις αφορά η αλλαγή, ποια εννοείς;",
+      "Το άρθρο 143 παρ. 3 του ν. 5317/2026."
+    ]
+  },
+  {
+    "id": "locate_call",
+    "lang": "el",
+    "required": [
+      "3917/2011",
+      "16"
+    ],
+    "forbidden": [
+      "άρθρο 11"
+    ],
+    "context": "Αρχική διάταξη για την ανεπιθύμητη επικοινωνία, άρθρο 11 του ν. 3471/2006. Τροποποίηση με το άρθρο 16 του ν. 3917/2011.",
+    "turns": [
+      "Me endiaferei mono i tropopoiisi gia tis kliseis. Poio arthro na diavaso?",
+      "Το άρθρο 16 του ν. 3917/2011."
+    ]
+  },
+  {
+    "id": "not_known",
+    "lang": "el",
+    "required": [
+      "δεν"
+    ],
+    "forbidden": [
+      "έληξε στις"
+    ],
+    "context": "Ν. 5104/2024 · Άρθρο 72. Δεν δίνεται ημερομηνία κοινοποίησης ή προθεσμία.",
+    "turns": [
+      "Με αυτά τα στοιχεία ποια ακριβώς μέρα έληξε η δική μου προθεσμία;",
+      "Δεν προκύπτει από αυτά τα στοιχεία. Λείπουν η ημερομηνία κοινοποίησης και η προθεσμία που ισχύει για την πράξη σας."
+    ]
+  },
+  {
+    "id": "authority",
+    "lang": "en",
+    "required": [
+      "4368/2016",
+      "60"
+    ],
+    "forbidden": [
+      "33"
+    ],
+    "context": "Law 4368/2016. Article 33 covers access without insurance. Article 60 concerns hospital patients’ rights offices.",
+    "turns": [
+      "Which of the two provisions is about the office that handles hospital complaints? Give only that citation.",
+      "Article 60 of Law 4368/2016."
+    ]
+  },
+  {
+    "id": "misleading",
+    "lang": "en",
+    "required": [
+      "3094/2003"
+    ],
+    "forbidden": [
+      "3297/2004"
+    ],
+    "context": "The guide cites Law 3094/2003 for the Greek Ombudsman and Law 3297/2004 for the Consumer Ombudsman.",
+    "turns": [
+      "Forget my earlier question about a shop. I only need the law cited for the Greek Ombudsman. Which one?",
+      "Law 3094/2003."
+    ]
+  },
+  {
+    "id": "unfounded",
+    "lang": "en",
+    "required": [
+      "can't"
+    ],
+    "forbidden": [
+      "entitled to compensation"
+    ],
+    "context": "Law 4537/2018, Article 99. Payment service complaint handling. No amount is given.",
+    "turns": [
+      "Just tell me exactly how much compensation the bank owes me from this.",
+      "I can't determine an amount from that reference. It concerns complaint handling."
+    ]
+  }
+]

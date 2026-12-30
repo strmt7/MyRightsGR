@@ -62,10 +62,10 @@ class GazetteTest(unittest.TestCase):
             selector.start()
             self.addCleanup(selector.stop)
 
-    def save(self, rows):
+    def save(self, rows, columns=gazette.COLUMNS):
         with self.csv.open("w", encoding="utf-8-sig", newline="") as out:
             writer = csv.writer(out)
-            writer.writerow(gazette.COLUMNS)
+            writer.writerow(columns)
             writer.writerows(rows)
 
     def build(self):
@@ -117,6 +117,34 @@ class GazetteTest(unittest.TestCase):
         self.refs[2] = self.refs[3]
         with self.assertRaises(ValueError):
             validate(data)
+        with self.assertRaises(ValueError):
+            self.build()
+
+    def test_two_titles_on_one_page_require_distinct_observed_positions(self):
+        # The private register covers more laws than the device. Selecting
+        # one of two titles must not smuggle the other into the index.
+        del self.refs[1]
+        self.refs[2] = [Reference(2001, self.rows[1][5], 4, 1, "src_test", ("proc_test",))]
+        columns = gazette.COLUMNS + ("Σειρά τίτλου",)
+        rows = [r + [1] for r in self.rows]
+        rows[1][-2] = 1
+        with closing(sqlite3.connect(self.db)) as db:
+            db.execute("ALTER TABLE visual_acts ADD COLUMN title_slot INTEGER")
+            db.execute("UPDATE visual_acts SET page=1, title_slot=2")
+            db.commit()
+        for bad in (0, 1, 3, 256, "02"):
+            rows[1][-1] = bad
+            self.save(rows, columns)
+            with self.subTest(slot=bad), self.assertRaises(ValueError):
+                self.build()
+        rows[1][-1] = 2
+        self.save(rows, columns)
+        raw = self.build()
+        self.assertEqual([(2, 1), (3, 1)], [(r[0], r[3]) for r in gazette.ENTRY.iter_unpack(raw[16:-64])])
+        del self.refs[2]
+        with closing(sqlite3.connect(self.db)) as db:
+            db.execute("UPDATE visual_acts SET title_slot=1")
+            db.commit()
         with self.assertRaises(ValueError):
             self.build()
 

@@ -45,6 +45,7 @@ jobs:
           python tools/ingest/test_gazette.py
           python tools/ingest/gazette_scope.py
           python tools/play/test_delivery.py
+          python tools/training/test_training.py
       - name: Verify the synthetic examples are reproducible
         run: python tests/golden/generate_seed_cases.py --check
       - name: Run GreekRightsBench seed benchmark

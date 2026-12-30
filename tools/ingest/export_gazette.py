@@ -34,12 +34,16 @@ def _positive(value: str, maximum: int) -> int:
 
 def _records(raw: bytes, cutoff: date, first: int, last: int):
     reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
-    if tuple(next(reader, ())) != COLUMNS:
+    columns = tuple(next(reader, ()))
+    if columns not in (COLUMNS, COLUMNS + ("Σειρά τίτλου",)):
         raise ValueError("Expected the checked register with a title page column")
-    records, issues, identities, locations = [], {}, {}, set()
+    records, issues, identities, locations = [], {}, {}, {}
     for expected, fields in enumerate(reader, first):
-        if len(fields) != len(COLUMNS) or expected > last or fields[0] != str(expected):
+        if len(fields) != len(columns) or expected > last or fields[0] != str(expected):
             raise ValueError(f"Missing, duplicate or unexpected law at {expected}")
+        # A printed page can carry two actual law headings. A second
+        # position must be explicit, backed by an observation of that title.
+        slot = _positive(fields.pop(), 255) if len(fields) > len(COLUMNS) else 1
         _, year, issue, day, url, digest, size, pages, ok, stamp, page = fields
         published = date.fromisoformat(day)
         checked = datetime.fromisoformat(stamp)
@@ -56,10 +60,12 @@ def _records(raw: bytes, cutoff: date, first: int, last: int):
             raise ValueError(f"Unverified or inconsistent receipt for law {expected}")
         identity = (day, digest, length, total)
         if (issues.setdefault(url, identity) != identity or identities.setdefault(digest, url) != url
-                or (url, start) in locations):
+                or slot in locations.setdefault((url, start), set())):
             raise ValueError(f"Conflicting Gazette or repeated title location for law {expected}")
-        locations.add((url, start))
-        records.append((expected, published.year, number, day, url, digest, length, total, start))
+        locations[url, start].add(slot)
+        records.append((expected, published.year, number, day, url, digest, length, total, start, slot))
+    if any(max(slots) != len(slots) for slots in locations.values()):
+        raise ValueError("Missing law title on a shared page")
     if len(records) != last - first + 1:
         raise ValueError("Incomplete register")
     return records
@@ -72,20 +78,22 @@ def _compare(root: Path, cutoff: date, first: int, last: int, records) -> None:
         db.execute("BEGIN")
         extra = ""
         if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='visual_acts'").fetchone():
-            extra = """
-                UNION ALL SELECT a.number,h.year,h.issue,h.url,h.sha,a.page
+            slot = "a.title_slot" if any(r[1] == "title_slot" for r in db.execute(
+                "PRAGMA table_info(visual_acts)")) else "1"
+            extra = f"""
+                UNION ALL SELECT a.number,h.year,h.issue,h.url,h.sha,a.page,{slot}
                 FROM sheet h JOIN visual_acts a ON a.sha=h.sha
-                WHERE a.kind='law' AND a.page>=2"""
-        # An issue can contain more than one law. A later title page needs
+                WHERE a.kind='law' AND a.page>=1 AND (a.page>1 OR {slot}>1)"""
+        # An issue can contain more than one law. Each additional title needs
         # its own independently observed record, even if a number is missing.
         rows = db.execute("""
             WITH sheet AS (
                 SELECT year,issue,number,url,sha FROM headings
                 WHERE series=1 AND kind='law' AND printed=issue AND number>0 AND year>=1975
-            ), acts(n,y,i,url,sha,pg) AS (
-                SELECT number,year,issue,url,sha,1 FROM sheet""" + extra + """
+            ), acts(n,y,i,url,sha,pg,pos) AS (
+                SELECT number,year,issue,url,sha,1,1 FROM sheet""" + extra + """
             )
-            SELECT a.n,a.y,a.i,t.source_date,a.url,a.sha,d.size,d.pages,a.pg
+            SELECT a.n,a.y,a.i,t.source_date,a.url,a.sha,d.size,d.pages,a.pg,a.pos
             FROM acts a JOIN documents d USING(sha)
             JOIN timeline t ON t.url=a.url AND t.sha=a.sha
             JOIN pages p ON p.sha=a.sha AND p.page=a.pg
@@ -118,14 +126,17 @@ def build(root: Path, cutoff: date) -> bytes:
     last = _positive(numbers[-1], MAX_NUMBER)
     # Check the whole register for gaps and conflicts, then retain only the
     # directly cited originals. Never read or package unrelated PDF content.
-    records = [row for row in _records(raw, cutoff, first, last) if row[0] in refs]
+    register_rows = _records(raw, cutoff, first, last)
+    records = [row for row in register_rows if row[0] in refs]
+    shared = {(row[5], row[8]) for row in register_rows if row[9] > 1}
+    checked = [row for row in register_rows if row[0] in refs or (row[5], row[8]) in shared]
     if len(records) != len(refs):
         raise ValueError("Required laws missing from the checked register")
-    _compare(root, cutoff, first, last, records)
+    _compare(root, cutoff, first, last, checked)
     body = bytearray(HEADER.pack(MAGIC, _ymd(cutoff), len(records)))
     binding = hashlib.sha256()
     verified = set()
-    for law, year, issue, day, url, digest, size, pages, page in records:
+    for law, year, issue, day, url, digest, size, pages, page, _ in records:
         if refs[law][0].sha != digest or refs[law][0].year != year:
             raise ValueError(f"Catalog and Gazette disagree for law {law}")
         if digest not in verified:
@@ -140,7 +151,7 @@ def build(root: Path, cutoff: date) -> bytes:
         body += ENTRY.pack(law, _ymd(date.fromisoformat(day)), issue, page, pages)
         binding.update(bytes.fromhex(digest))
     # Do not keep a read transaction open during a large sequential read.
-    _compare(root, cutoff, first, last, records)
+    _compare(root, cutoff, first, last, checked)
     body += binding.digest()
     body += hashlib.sha256(body).digest()
     payload = bytes(body)

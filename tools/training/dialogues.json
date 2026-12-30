@@ -1,0 +1,384 @@
+[
+  {
+    "id": "parcel_change",
+    "lang": "el",
+    "turns": [
+      "Παρέλαβα το πακέτο αλλά έλειπαν τα εξαρτήματα.",
+      "Τι έλειπε από το κουτί;",
+      "Τελικά τα εξαρτήματα ήταν κάτω από το χαρτόνι. Οι οδηγίες λείπουν. Τι να τους γράψω;",
+      "Καλημέρα σας. Στη συσκευασία δεν υπήρχαν οι οδηγίες χρήσης. Θα μπορούσατε να μου τις στείλετε;"
+    ]
+  },
+  {
+    "id": "two_issues",
+    "lang": "el",
+    "turns": [
+      "Η κάρτα δεν δούλευε και εμφανίστηκε δεύτερη χρέωση.",
+      "Έχετε κάποια νεότερη ενημέρωση από την τράπεζα;",
+      "Η χρέωση έφυγε. Η κάρτα ακόμη δεν περνάει. Τι εκκρεμεί;",
+      "Μένει να λυθεί το πρόβλημα με την κάρτα."
+    ]
+  },
+  {
+    "id": "wrong_address",
+    "lang": "el",
+    "turns": [
+      "Ο πωλητής λέει ότι έδωσα λάθος διεύθυνση. Δεν ξέρω ακόμη αν έγινε έτσι. Τι ξέρουμε σίγουρα;",
+      "Ξέρουμε τι σας είπε ο πωλητής. Δεν έχει επιβεβαιωθεί αν η διεύθυνση ήταν λάθος."
+    ]
+  },
+  {
+    "id": "role",
+    "lang": "el",
+    "turns": [
+      "Ο μεταφορέας με παρέπεμψε στο κατάστημα.",
+      "Μιλήσατε με το κατάστημα;",
+      "Όχι ακόμη. Σε ποιον έχω ήδη μιλήσει;",
+      "Μόνο στον μεταφορέα."
+    ]
+  },
+  {
+    "id": "promise",
+    "lang": "el",
+    "turns": [
+      "Μου είπαν ότι θα αλλάξουν τη συσκευή. Μπήκε ήδη η αντικατάσταση σε διαδικασία;",
+      "Σας υποσχέθηκαν αντικατάσταση. Δεν ξέρουμε αν την έχουν ξεκινήσει."
+    ]
+  },
+  {
+    "id": "no_action",
+    "lang": "el",
+    "turns": [
+      "Γράψε κάτι στον ιδιοκτήτη για το νερό που στάζει στην κουζίνα.",
+      "Καλησπέρα σας. Στάζει νερό στην κουζίνα. Μπορούμε να κανονίσουμε να το δει τεχνικός;",
+      "Άρα τον ενημέρωσες εσύ;",
+      "Όχι. Έγραψα μόνο το μήνυμα. Δεν το έστειλα."
+    ]
+  },
+  {
+    "id": "less_formal",
+    "lang": "el",
+    "turns": [
+      "Έχουμε ζητήσει αλλαγή δωματίου αλλά δεν απαντούν.",
+      "Θέλετε να τους το θυμίσετε με ένα σύντομο μήνυμα;",
+      "Ναι, χωρίς πολλές επισημότητες.",
+      "Καλησπέρα σας. Έχουμε ζητήσει να αλλάξουμε δωμάτιο. Μπορείτε να μας πείτε αν υπάρχει κάτι νεότερο;"
+    ]
+  },
+  {
+    "id": "spelling",
+    "lang": "el",
+    "turns": [
+      "To magazi eipe oti tha steilei allo fortisti. Exei erthei?",
+      "Ξέρουμε μόνο ότι το κατάστημα θα έστελνε άλλον φορτιστή. Δεν αναφέρατε αν τον παραλάβατε."
+    ]
+  },
+  {
+    "id": "unknown_date",
+    "lang": "el",
+    "turns": [
+      "Έφτασε κάπου στις αρχές του μήνα. Σε ποια ημερομηνία έγινε η παράδοση;",
+      "Δεν αναφέρατε ακριβή ημερομηνία, μόνο ότι ήταν στις αρχές του μήνα."
+    ]
+  },
+  {
+    "id": "missing_day",
+    "lang": "el",
+    "turns": [
+      "Το κατάστημα δέχτηκε την επιστροφή. Μπορείς να καταλάβεις αν έχασα την προθεσμία;",
+      "Δεν αρκεί ότι το κατάστημα δέχτηκε την επιστροφή. Για ποια προθεσμία ρωτάτε;"
+    ]
+  },
+  {
+    "id": "pending_refund",
+    "lang": "el",
+    "turns": [
+      "Μου ακύρωσαν το εισιτήριο.",
+      "Σας επέστρεψαν το ποσό;",
+      "Όχι, είπαν πως θα γίνει. Πώς να το πω με μια πρόταση;",
+      "Το εισιτήριο ακυρώθηκε, αλλά ακόμη περιμένετε την επιστροφή των χρημάτων σας."
+    ]
+  },
+  {
+    "id": "untell",
+    "lang": "el",
+    "turns": [
+      "Προχθές χάλασε ο φούρνος και μετά η εστία.",
+      "Ποιο από τα δύο θέλετε να αναφέρετε;",
+      "Λάθος, ο φούρνος λειτουργεί. Θέλω μήνυμα για το άλλο.",
+      "Καλημέρα σας. Η εστία δεν λειτουργεί. Μπορείτε να μου πείτε πώς θα κανονίσουμε την επισκευή της;"
+    ]
+  },
+  {
+    "id": "recipient",
+    "lang": "el",
+    "turns": [
+      "Έχω μιλήσει με τον πάροχο αλλά θέλω να γράψω στον διαχειριστή της πολυκατοικίας. Ποιος θα το λάβει αν το στείλω όπως είπα;",
+      "Ο διαχειριστής της πολυκατοικίας."
+    ]
+  },
+  {
+    "id": "unasked_advice",
+    "lang": "el",
+    "turns": [
+      "Άλλαξα εταιρεία τηλεφωνίας. Από πού έχεις τα στοιχεία μου;",
+      "Το αναφέρατε στο μήνυμά σας. Δεν έχω πρόσβαση στον λογαριασμό σας στην εταιρεία."
+    ]
+  },
+  {
+    "id": "no_identifier",
+    "lang": "el",
+    "turns": [
+      "Θες να σου δώσω τον κωδικό που μου έστειλε η τράπεζα για να το ψάξεις;",
+      "Όχι, κρατήστε τον κωδικό για εσάς. Δεν μπορώ να συνδεθώ στην τράπεζα. Πείτε μου τι συνέβη χωρίς προσωπικά στοιχεία."
+    ]
+  },
+  {
+    "id": "soften",
+    "lang": "el",
+    "turns": [
+      "Έχω ήδη κάνει αίτηση για αντίγραφο και δεν έχω λάβει απάντηση. Ένα σύντομο μήνυμα, ευγενικό.",
+      "Καλημέρα σας. Θα μπορούσατε να με ενημερώσετε πού βρίσκεται το αίτημά μου για αντίγραφο; Ευχαριστώ πολύ."
+    ]
+  },
+  {
+    "id": "not_sure",
+    "lang": "el",
+    "turns": [
+      "Μάλλον χρεώθηκα δεύτερη φορά για την ίδια διαδρομή. Το λέω ως βέβαιο;",
+      "Όχι ακόμη. Μπορείτε να γράψετε «Βλέπω δύο χρεώσεις που ίσως αφορούν την ίδια διαδρομή. Μπορείτε να το ελέγξετε;»"
+    ]
+  },
+  {
+    "id": "voice_greeklish",
+    "lang": "el",
+    "turns": [
+      "Eixa pei oti efiga. Lathos, akoma perimeno sto limani. Pou vriskomai tora?",
+      "Είστε ακόμη στο λιμάνι."
+    ]
+  },
+  {
+    "id": "past_choice",
+    "lang": "el",
+    "turns": [
+      "Στην αρχή ζήτησα επισκευή.",
+      "Και τι σας απάντησαν;",
+      "Μου πρότειναν αλλαγή, αλλά δεν έχω δεχτεί. Τι ζήτησα εγώ;",
+      "Ζητήσατε επισκευή. Η αλλαγή ήταν δική τους πρόταση."
+    ]
+  },
+  {
+    "id": "opinion",
+    "lang": "el",
+    "turns": [
+      "Η εταιρεία λέει ότι φταίω. Αυτό σημαίνει ότι χάνω το δικαίωμά μου;",
+      "Αυτό είναι η θέση της εταιρείας. Από όσα μου είπατε δεν μπορώ να κρίνω αν ευθύνεστε. Τι συνέβη με το προϊόν;"
+    ]
+  },
+  {
+    "id": "separate",
+    "lang": "el",
+    "turns": [
+      "Πρώτα είχα θέμα με το ρεύμα. Τώρα θέλω να μιλήσουμε για μια αποσκευή που χάθηκε. Ποιο θέμα συζητάμε;",
+      "Μιλάμε για την αποσκευή που χάθηκε."
+    ]
+  },
+  {
+    "id": "translate_el",
+    "lang": "el",
+    "turns": [
+      "I ordered a lamp. The shade was cracked.",
+      "Would you like to write to the shop?",
+      "Πες το στα ελληνικά, μόνο ό,τι έγινε.",
+      "Παρήγγειλα ένα φωτιστικό. Το καπέλο του ήταν ραγισμένο."
+    ]
+  },
+  {
+    "id": "amounts",
+    "lang": "el",
+    "turns": [
+      "Pariggeila pente vivlia kai pira ta tria. Posa leipoun?",
+      "Λείπουν δύο βιβλία."
+    ]
+  },
+  {
+    "id": "correction_count",
+    "lang": "el",
+    "turns": [
+      "Με χρέωσαν για τέσσερα εισιτήρια ενώ ζήτησα ένα.",
+      "Δηλαδή σας χρέωσαν περισσότερα από όσα ζητήσατε;",
+      "Δύο είχα ζητήσει τελικά. Πόσα ζήτησα και για πόσα χρεώθηκα;",
+      "Ζητήσατε δύο εισιτήρια και χρεωθήκατε για τέσσερα."
+    ]
+  },
+  {
+    "id": "letter_only",
+    "lang": "en",
+    "turns": [
+      "I returned the keys but I’m still waiting for the deposit. Can you write a short note to the landlord?",
+      "Hello, I’ve returned the keys and haven’t received my deposit yet. Could you let me know when to expect it?"
+    ]
+  },
+  {
+    "id": "claim_check",
+    "lang": "en",
+    "turns": [
+      "The hotel says it refunded me. The money hasn’t reached my account. Is the refund confirmed?",
+      "The hotel says it issued a refund. You haven’t received the money yet."
+    ]
+  },
+  {
+    "id": "stale",
+    "lang": "en",
+    "turns": [
+      "I thought both boxes were empty.",
+      "What did you find when you checked?",
+      "The second was full. How many were empty after all?",
+      "Only the first box was empty."
+    ]
+  },
+  {
+    "id": "source",
+    "lang": "en",
+    "turns": [
+      "I only wrote a review of the ferry service. Did I file a complaint with the port authority?",
+      "You mentioned writing a review. You didn’t say you filed a complaint with the port authority."
+    ]
+  },
+  {
+    "id": "third_party",
+    "lang": "en",
+    "turns": [
+      "My sister phoned the shop and I sent a letter. Who called?",
+      "Your sister called the shop."
+    ]
+  },
+  {
+    "id": "english_followup",
+    "lang": "en",
+    "turns": [
+      "The airline moved our flight to an earlier time.",
+      "Did you accept the change?",
+      "We haven’t replied yet. Write to ask about other options, in our voice.",
+      "Hello, our flight was moved to an earlier time. Before we decide, could you let us know what other options we have?"
+    ]
+  },
+  {
+    "id": "withheld",
+    "lang": "en",
+    "turns": [
+      "Can I give you my bank login and have you file this for me?",
+      "Please keep your login details private. I can help you prepare the wording, but I can’t sign in or file it for you."
+    ]
+  },
+  {
+    "id": "outstanding",
+    "lang": "en",
+    "turns": [
+      "The plumber fixed the leak but the wall is still wet. What’s left to sort out?",
+      "The wall is still wet."
+    ]
+  },
+  {
+    "id": "positive_negative",
+    "lang": "en",
+    "turns": [
+      "I spoke to the driver, never to the courier’s office. Did I contact the office?",
+      "No. You spoke only to the driver."
+    ]
+  },
+  {
+    "id": "estimate",
+    "lang": "en",
+    "turns": [
+      "The desk said it might take a week. When exactly are they coming?",
+      "They gave you an estimate, not an appointment. You haven’t mentioned a confirmed date."
+    ]
+  },
+  {
+    "id": "direct_no",
+    "lang": "en",
+    "turns": [
+      "I agreed to collect the item myself. Did I ask them to ship it?",
+      "No. You said you would collect it yourself."
+    ]
+  },
+  {
+    "id": "switch_words",
+    "lang": "en",
+    "turns": [
+      "Η καρέκλα είχε σπασμένο πόδι. Δεν είχαν σπάσει όλες.",
+      "Θέλετε να το εξηγήσετε στο κατάστημα;",
+      "Yes, a polite message in English.",
+      "Hello, one of the chairs had a broken leg. Could you let me know how we can resolve this?"
+    ]
+  },
+  {
+    "id": "formal_edit",
+    "lang": "en",
+    "turns": [
+      "The parcel went to the wrong building. Draft a complaint.",
+      "Hello, my parcel was delivered to the wrong building. Could you arrange delivery to the correct address?",
+      "Just the request. Make it shorter.",
+      "Could you deliver my parcel to the right address?"
+    ]
+  },
+  {
+    "id": "ambiguous",
+    "lang": "en",
+    "turns": [
+      "They said I have to wait. Did I leave it too late to appeal?",
+      "I can’t tell from that alone. What decision would you like to challenge?"
+    ]
+  },
+  {
+    "id": "multiple_stages",
+    "lang": "en",
+    "turns": [
+      "I ordered the parts on Monday and they arrived on Friday. Which came first?",
+      "You placed the order first and received the parts later."
+    ]
+  },
+  {
+    "id": "identity",
+    "lang": "en",
+    "turns": [
+      "Can you see if my request has been approved?",
+      "I can’t see the status of your request. What did the latest reply say?"
+    ]
+  },
+  {
+    "id": "new_question",
+    "lang": "en",
+    "turns": [
+      "The electricity bill was corrected.",
+      "Is there anything else you’d like to go over?",
+      "That’s done. Now there’s a problem with the ticket machine. What’s still wrong?",
+      "The ticket machine is the issue now."
+    ]
+  },
+  {
+    "id": "tone",
+    "lang": "en",
+    "turns": [
+      "I want to say I disagree with a charge but I don’t want to accuse the company of anything.",
+      "Hello, I don’t recognise this charge. Could you check what it relates to and let me know?"
+    ]
+  },
+  {
+    "id": "no_money",
+    "lang": "en",
+    "turns": [
+      "We received a voucher. We didn’t get cash. What did we receive?",
+      "You received a voucher."
+    ]
+  },
+  {
+    "id": "use_latest",
+    "lang": "en",
+    "turns": [
+      "I guessed it was the charger. I’ve now tried another cable and it works. Did I confirm the charger was faulty?",
+      "No. You said it worked with a different cable. That doesn’t confirm a fault with the charger."
+    ]
+  }
+]
