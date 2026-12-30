@@ -62,6 +62,12 @@ Catalogue `2026.12.30.1` separates [workplace inspections and disputes](GUIDE_RE
 
 Numbered laws from 1871/1990 through 5371/2026 map to 3,392 separate issues in the private register. That accounts for 3,501 statute numbers. A 1990 issue with two titles starting on page 5 illustrates why page number alone cannot identify an act. Continue checking earlier originals, missing issues and corrections. The private phone index contains 34 laws cited by the guides. The new reference for the 2026 amendment to the Labour Code is in the training inputs. It did not take part in the earlier adapter experiment.
 
+### Second E4B development set
+
+The [private experiment](../tools/training/README.md) now checks 49 source locations across 34 Greek laws. It also uses 19 explanations of provisions from five publications, including articles of the Labour Code. The input check matched 11 source records with the original PDFs. The tokenizer accepted 220 training examples and 40 held-out development questions, including eight new questions about provisions. The legal text itself stays outside Git. Keep this scope distinct from coverage of every relevant law or procedure.
+
+Check decisions and their conditions across follow-ups, especially after a correction. Read both answers to each question, including lexical passes. Confirm that a saved adapter and measurements agree on the exact weights. Evaluate a separate unseen set and the actual phone package before considering a replacement. No adapter has been approved for the device.
+
 ### Reading a provision in conversation
 
 Catalogue `2026.12.30.2` adds [19 short article summaries](GUIDE_REVIEW.md#reading-individual-articles) under 11 source records. The same text is available through the library, the guide references and a precise citation in chat. Ask for an article, identify the act in the next message and try a correction. With multiple plausible texts, ask the reader to separate the references. For a known document with no summary, provide the original and make the gap explicit. Expand coverage only after checking the relevant pages, changes and localised wording. The generator must never fill in missing law from memory.

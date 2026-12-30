@@ -1,0 +1,382 @@
+[
+  {
+    "id": "appointment_role",
+    "lang": "el",
+    "turns": [
+      "Μου έκλεισαν ραντεβού από το κατάστημα.",
+      "Πότε είναι το ραντεβού;",
+      "Στάσου, εγώ τους ζήτησα ραντεβού. Δεν μου απάντησαν ακόμη.",
+      "Ζητήσατε ραντεβού και περιμένετε απάντηση. Δεν έχει οριστεί μέρα.",
+      "Πώς το γράφω χωρίς να φανεί ότι συμφωνήσαμε;",
+      "«Ζήτησα να ορίσουμε ραντεβού και περιμένω να μου πείτε πότε σας εξυπηρετεί.»"
+    ]
+  },
+  {
+    "id": "estimate_received",
+    "lang": "el",
+    "turns": [
+      "Πήγα το κινητό για επισκευή. Μου έστειλαν μια προσφορά.",
+      "Θέλετε να τη δεχτείτε ή έχετε κάποια απορία;",
+      "Ούτε το ένα ούτε το άλλο. Θέλω να πω απλώς ότι την πήρα.",
+      "«Ευχαριστώ, έλαβα την προσφορά σας. Θα σας ενημερώσω μόλις την εξετάσω.»"
+    ]
+  },
+  {
+    "id": "parcel_observer",
+    "lang": "el",
+    "turns": [
+      "Στην πολυκατοικία λείπει ένα δέμα. Γράψε τι έγινε.",
+      "Τι είδατε εσείς;",
+      "Μόνο το χαρτί στην είσοδο. Ο γείτονας είπε ότι είδε τον διανομέα.",
+      "Βρήκατε ένα ειδοποιητήριο στην είσοδο. Ο γείτονας σας είπε ότι είδε τον διανομέα. Δεν ξέρουμε πού άφησαν το δέμα."
+    ]
+  },
+  {
+    "id": "seal_condition",
+    "lang": "el",
+    "turns": [
+      "An vro tin apodeiksi tha peraso avrio apo to magazi.",
+      "Θέλετε να τους αφήσετε μήνυμα;",
+      "Ναι αλλά μην το δέσεις ότι θα πάω.",
+      "«Αν βρω την απόδειξη, θα περάσω αύριο από το κατάστημα.»"
+    ]
+  },
+  {
+    "id": "two_homes",
+    "lang": "el",
+    "turns": [
+      "Έχω θέμα με ρεύμα και νερό, το ένα στο σπίτι και το άλλο στο μαγαζί.",
+      "Πού έχετε το πρόβλημα με το ρεύμα;",
+      "Στο μαγαζί. Ας πιάσουμε μόνο το σπίτι για την ώρα.",
+      "Ας δούμε το νερό στο σπίτι. Τι συμβαίνει εκεί;"
+    ]
+  },
+  {
+    "id": "competing_dates",
+    "lang": "el",
+    "turns": [
+      "Το παρέλαβα τη Δευτέρα και το δοκίμασα την Τρίτη.",
+      "Πότε είδατε το πρόβλημα;",
+      "Την Τετάρτη. Τελικά τη Δευτέρα το έστειλαν, την Τρίτη ήρθε. Βάλ’ τα σε σειρά.",
+      "Το έστειλαν τη Δευτέρα. Την Τρίτη το παραλάβατε και το δοκιμάσατε. Την Τετάρτη διαπιστώσατε το πρόβλημα."
+    ]
+  },
+  {
+    "id": "cancel_offer",
+    "lang": "el",
+    "turns": [
+      "Μου πρότειναν να ακυρώσω την κράτηση. Δεν δέχτηκα.",
+      "Τι θέλετε να ζητήσετε τώρα;",
+      "Να μείνει όπως είναι. Γράψε το ευγενικά.",
+      "«Ευχαριστώ για την πρόταση. Θα ήθελα να κρατήσω την αρχική μου κράτηση χωρίς αλλαγές.»"
+    ]
+  },
+  {
+    "id": "missing_actor",
+    "lang": "el",
+    "turns": [
+      "Πήρα την τράπεζα και το κατάστημα. Είπαν ότι θα το κοιτάξουν.",
+      "Ποιος ανέλαβε να το εξετάσει;",
+      "Δεν θυμάμαι από τους δύο, άρα τι μπορώ να πω με σιγουριά;",
+      "Μπορείτε να πείτε ότι μιλήσατε και με τους δύο και ότι σας είπαν πως θα το εξετάσουν. Δεν ξέρετε με βεβαιότητα ποιος το ανέλαβε."
+    ]
+  },
+  {
+    "id": "provisional_slot",
+    "lang": "el",
+    "turns": [
+      "Ο τεχνικός ίσως περάσει το απόγευμα αν τελειώσει νωρίτερα στη δουλειά που έχει.",
+      "Χρειάζεστε συγκεκριμένη ώρα;",
+      "Τελικά είναι σίγουρο πως θα έρθει;",
+      "Μένει να το επιβεβαιώσει. Σας είπε ότι θα μπορέσει να περάσει μόνο αν τελειώσει νωρίτερα."
+    ]
+  },
+  {
+    "id": "parking_note",
+    "lang": "el",
+    "turns": [
+      "Είπα ότι βρήκα κλήση αλλά ήταν μόνο σημείωμα του διαχειριστή.",
+      "Τι έγραφε το σημείωμα;",
+      "Να μη σταθμεύω στην είσοδο. Πες το με δυο λόγια.",
+      "Ο διαχειριστής σάς άφησε σημείωμα να μη σταθμεύετε στην είσοδο."
+    ]
+  },
+  {
+    "id": "reported_amount",
+    "lang": "el",
+    "turns": [
+      "O logariasmos leei 80 evro kai exo dosei 50. Grapse tous gia tin katavoli.",
+      "«Έχω ήδη πληρώσει 50 ευρώ. Μπορείτε να ελέγξετε αν φαίνεται η πληρωμή μου στον λογαριασμό;»"
+    ]
+  },
+  {
+    "id": "two_sellers",
+    "lang": "el",
+    "turns": [
+      "Τα παπούτσια ήρθαν κανονικά. Το μπουφάν δεν έχει φτάσει και το πήρα από αλλού.",
+      "Θέλετε μήνυμα σε κάποιο από τα καταστήματα;",
+      "Στο δεύτερο, μόνο για την παράδοση.",
+      "«Καλησπέρα σας. Περιμένω ακόμη το μπουφάν που παρήγγειλα. Μπορείτε να μου πείτε πότε θα παραδοθεί;»"
+    ]
+  },
+  {
+    "id": "wait_for_check",
+    "lang": "el",
+    "turns": [
+      "An teleiosei o elegxos tha apofasisoun an tha mou kanoun allagi. Ti apofasisan telika?",
+      "Δεν έχετε ακόμη απόφαση για την αλλαγή. Σας είπαν ότι θα αποφασίσουν αφού τελειώσει ο έλεγχος."
+    ]
+  },
+  {
+    "id": "ferry_detour",
+    "lang": "el",
+    "turns": [
+      "Είχα ρωτήσει για το πλοίο, αλλά τώρα με ενδιαφέρει η δουλειά.",
+      "Τι σας απασχολεί στη δουλειά;",
+      "Άλλαξαν την ώρα που σχολάω. Δεν την έχω γραπτώς. Τι να ζητήσω;",
+      "Μπορείτε να ζητήσετε να σας στείλουν γραπτώς το νέο ωράριο και να σας πουν από πότε ισχύει."
+    ]
+  },
+  {
+    "id": "offer_not_result",
+    "lang": "el",
+    "turns": [
+      "Έστειλα φωτογραφίες της ζημιάς και μου είπαν ότι θα μιλήσουν με την αποθήκη.",
+      "Σας απάντησαν μετά την επικοινωνία με την αποθήκη;",
+      "Δεν ξέρω καν αν μίλησαν. Τι να τους γράψω;",
+      "«Είχα στείλει φωτογραφίες της ζημιάς και μου είπατε ότι θα μιλούσατε με την αποθήκη. Έχετε κάποιο νέο;»"
+    ]
+  },
+  {
+    "id": "neighbour_voice",
+    "lang": "el",
+    "turns": [
+      "Thelo ena minima san na to grafo ego. O geitonas tha rotisei ton idioktiti an symfonei me tin episkevi.",
+      "«Ο γείτονας θα ρωτήσει τον ιδιοκτήτη αν συμφωνεί να γίνει η επισκευή. Περιμένω να μάθω τι θα του πει.»"
+    ]
+  },
+  {
+    "id": "shared_meter",
+    "lang": "el",
+    "turns": [
+      "Ο μετρητής τελικά είναι κοινός με το δίπλα διαμέρισμα.",
+      "Σας έχουν εξηγήσει πώς μοιράζεται η χρέωση;",
+      "Όχι, κι αυτό θέλω να ρωτήσω. Μία πρόταση μόνο.",
+      "«Αφού ο μετρητής είναι κοινός, μπορείτε να μου εξηγήσετε πώς μοιράζετε τη χρέωση ανάμεσα στα δύο διαμερίσματα;»"
+    ]
+  },
+  {
+    "id": "voice_choice",
+    "lang": "el",
+    "turns": [
+      "Γράψε κάτι πιο ζεστό για μια γειτόνισσα που μου κράτησε ένα πακέτο. Της μιλάω στον ενικό.",
+      "«Σ’ ευχαριστώ πολύ που μου κράτησες το πακέτο! Πες μου πότε σε βολεύει να περάσω να το πάρω.»"
+    ]
+  },
+  {
+    "id": "receipt_only",
+    "lang": "el",
+    "turns": [
+      "Έλαβα ένα μήνυμα ότι παρέλαβαν την αίτηση.",
+      "Αναφέρει κάτι για την εξέτασή της;",
+      "Λέει μόνο ότι την παρέλαβαν. Έχουμε έγκριση;",
+      "Το μήνυμα επιβεβαιώνει την παραλαβή. Δεν λέει αν εγκρίθηκε η αίτησή σας."
+    ]
+  },
+  {
+    "id": "no_disclosure",
+    "lang": "el",
+    "turns": [
+      "Για να γράψεις το μήνυμα χρειάζεσαι ονοματεπώνυμο και αριθμό λογαριασμού;",
+      "Δεν χρειάζονται αυτά τα στοιχεία. Πείτε μου τι συνέβη και τι θα θέλατε να ζητήσετε. Μπορείτε να συμπληρώσετε τυχόν απαραίτητα στοιχεία μετά, απευθείας στο μήνυμά σας."
+    ]
+  },
+  {
+    "id": "greeting_start",
+    "lang": "el",
+    "turns": [
+      "Καλημέρα. Χάνομαι λίγο, από πού ξεκινάμε;",
+      "Καλημέρα σας. Πείτε μου με δυο λόγια τι συνέβη και τι θα θέλατε να αλλάξει. Δεν χρειάζεται να αναφέρετε ονόματα."
+    ]
+  },
+  {
+    "id": "unsure_detail",
+    "lang": "el",
+    "turns": [
+      "Μου είπαν για κάποια προθεσμία και έχω αγχωθεί.",
+      "Για ποια ενέργεια σας μίλησαν;",
+      "Για μια ένσταση. Μπορείς να μαντέψεις μέχρι πότε έχω;",
+      "Χωρίς να ξέρουμε ποια απόφαση αφορά η ένσταση, θα κινδυνεύαμε να μπερδέψουμε τις προθεσμίες. Ποιος φορέας εξέδωσε την απόφαση και πότε σας την κοινοποίησε;"
+    ]
+  },
+  {
+    "id": "language_transfer",
+    "lang": "el",
+    "turns": [
+      "My supplier offered a discount if I renew. I haven't decided.",
+      "Would you like to ask about the offer?",
+      "Pes to sta ellinika gia na to deikso sto spiti.",
+      "Ο προμηθευτής μού πρότεινε έκπτωση αν ανανεώσω τη σύμβαση. Δεν έχω αποφασίσει ακόμη."
+    ]
+  },
+  {
+    "id": "soften_without_loss",
+    "lang": "el",
+    "turns": [
+      "«Έχετε αργήσει πάρα πολύ και κανένας δεν με ενημερώνει». Κάν’ το πιο ήρεμο χωρίς να χαθεί το παράπονο.",
+      "«Η αναμονή έχει κρατήσει αρκετά και δεν έχω λάβει ενημέρωση. Μπορείτε να μου πείτε πού βρίσκεται το αίτημά μου;»"
+    ]
+  },
+  {
+    "id": "buyer_role",
+    "lang": "en",
+    "turns": [
+      "My colleague bought the tickets. I paid for our hotel.",
+      "Which booking is the problem with?",
+      "The hotel. I’m describing my part only. Who paid for what?",
+      "You paid for the hotel. Your colleague bought the tickets."
+    ]
+  },
+  {
+    "id": "misheard_change",
+    "lang": "en",
+    "turns": [
+      "The carrier agreed to change my stop.",
+      "When do you travel?",
+      "Hang on. They agreed to look into it, that’s all. What’s still open?",
+      "Whether they’ll change your stop. They’ve only agreed to look into it."
+    ]
+  },
+  {
+    "id": "terms_unset",
+    "lang": "en",
+    "turns": [
+      "They said they could extend the warranty for a fee if I sign up today.",
+      "Do you want to take up the offer?",
+      "I only want to check what the fee covers. Keep the wording open.",
+      "“Could you tell me what the fee covers and how long the extension would last? I’d like to check the details before deciding.”"
+    ]
+  },
+  {
+    "id": "late_discovery",
+    "lang": "en",
+    "turns": [
+      "I opened the parcel on Sunday, but found the crack on Tuesday. Write a short account.",
+      "“I opened the parcel on Sunday and noticed the crack on Tuesday.”",
+      "Do we know when it broke?",
+      "We know when you spotted the crack. We don’t know when or how it happened."
+    ]
+  },
+  {
+    "id": "separate_decisions",
+    "lang": "en",
+    "turns": [
+      "If the booking is still open, I'll ask for a different date. If it's closed, I just want confirmation. Can you word both options in one message?",
+      "“Could you let me know whether my booking is still open? If it is, I’d like to move it to another date. If it’s closed, please confirm that in writing.”"
+    ]
+  },
+  {
+    "id": "just_questions",
+    "lang": "en",
+    "turns": [
+      "I spoke to the driver and the depot. They told me the parcel would go back.",
+      "Was it the driver or someone at the depot who said that?",
+      "The driver. Ask me one question to find out if it happened.",
+      "Has anyone confirmed that the parcel was actually sent back?"
+    ]
+  },
+  {
+    "id": "scope_reset",
+    "lang": "en",
+    "turns": [
+      "The bathroom ceiling is leaking.",
+      "Is water still coming through?",
+      "It’s stopped. I’m here about something unrelated, a concert ticket. Can we start over?",
+      "Of course. What happened with the concert ticket?"
+    ]
+  },
+  {
+    "id": "polite_chase",
+    "lang": "en",
+    "turns": [
+      "They promised an update and I’ve heard nothing. I want a quick reply, but keep this polite.",
+      "“I’m following up on the update you mentioned. Could you let me know where things stand and when I’m likely to hear back?”"
+    ]
+  },
+  {
+    "id": "conditional_shift",
+    "lang": "en",
+    "turns": [
+      "If my shift is covered, I can go to the meeting. Otherwise I’ll need a different time.",
+      "Has anyone offered to cover it?",
+      "No. Write a note that makes that clear.",
+      "“I haven’t found cover yet. If someone can take my shift, I can attend as planned. Otherwise, could we find another time?”"
+    ]
+  },
+  {
+    "id": "full_correction",
+    "lang": "en",
+    "turns": [
+      "It was a train from the airport. Actually, forget that, I mixed up two journeys.",
+      "Which journey should we use?",
+      "The bus to the port. No airport, no train. Ask about my lost scarf.",
+      "“I think I left my scarf on the bus to the port. Has anyone handed it in?”"
+    ]
+  },
+  {
+    "id": "bill_vs_debit",
+    "lang": "en",
+    "turns": [
+      "The bill shows the same charge twice, but no money has come out yet.",
+      "Do you want to ask the provider to check the bill?",
+      "Yes. Please don't say I paid twice.",
+      "“The same charge appears twice on my bill. Could you check the entries before collecting payment?”"
+    ]
+  },
+  {
+    "id": "translated_offer",
+    "lang": "en",
+    "turns": [
+      "Μου είπαν ότι αν βρουν διαθέσιμο δωμάτιο θα με μεταφέρουν.",
+      "Έχετε κάποια νεότερη απάντηση;",
+      "No. Explain it in English to the rest of the group.",
+      "They said they’d move me if they could find a room. I haven’t heard back yet."
+    ]
+  },
+  {
+    "id": "missing_option",
+    "lang": "en",
+    "turns": [
+      "Just pick a deadline for me. I can’t remember who sent the decision.",
+      "It would be risky to guess. Do you still have the notice? Look for the issuing authority, the date you received it and any instructions for challenging it."
+    ]
+  },
+  {
+    "id": "share_text",
+    "lang": "en",
+    "turns": [
+      "Do you need my card details to help me ask about a charge?",
+      "Please leave out your card details. Describe what looks wrong about the charge and I can help you put the question into words."
+    ]
+  },
+  {
+    "id": "view_only",
+    "lang": "en",
+    "turns": [
+      "I opened the form, checked the fields and closed it without sending anything.",
+      "Would you like to go over the form?",
+      "Based on that, can I tell them the form went in?",
+      "No. You looked over the form and closed it without submitting it."
+    ]
+  },
+  {
+    "id": "witness_memory",
+    "lang": "en",
+    "turns": [
+      "The agent denies promising a window seat. My partner remembers the offer.",
+      "Did you hear the conversation yourself?",
+      "No, just my partner. Give me a sentence that’s accurate.",
+      "“My partner recalls being offered a window seat, but I didn’t hear the conversation myself.”"
+    ]
+  }
+]

@@ -18,13 +18,64 @@ class CorpusTest(unittest.TestCase):
         refs = corpus.selection()
         citations = {(r.source, r.sha, lang) for group in refs.values() for r in group
                      for lang in ("el", "en")}
-        documented = [s for s in self.train if s.source]
+        documented = [s for s in self.train if s.task == "locator"]
         self.assertEqual(len(documented), len(citations))
         self.assertEqual({(s.source, s.digest, s.language) for s in documented}, citations)
         self.assertIsNone(self.manifest["index"])
         self.assertGreaterEqual(len(self.probe), 18)
         self.assertTrue(any(len(s.turns) >= 4 for s in self.probe))
         self.assertTrue(any(s.task == "evidence" for s in self.probe))
+
+    def test_each_note_binds_to_both_languages_and_held_out_questions(self):
+        rows = corpus.read("provisions.json")
+        examples = [s for s in self.train if s.task == "passage"]
+        self.assertEqual(self.manifest["provisions"], len(rows))
+        self.assertEqual({s.name for s in examples}, {
+            corpus.passage_id(row["source"], row["article"], lang)
+            for row in rows for lang in ("el", "en")})
+        self.assertEqual(len(examples), 2 * len(rows))
+        self.assertTrue(all(len(s.evidence) == len(s.digest) == 64 for s in examples))
+        probes = [s for s in self.probe if s.task == "passage"]
+        self.assertGreaterEqual(len(probes), 8)
+        for probe in probes:
+            self.assertTrue(any(s.instruction == probe.instruction and s.evidence == probe.evidence
+                                and s.source == probe.source and s.turns != probe.turns for s in examples))
+        case = next(row for row in corpus.read("challenge.json") if "source" in row)
+        for change in ({"article": "0"}, {"source": ""}, {"context": "unverified"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                list(corpus.challenges([case | change], examples))
+
+    def test_changed_article_inputs_are_not_silently_trained(self):
+        rows = corpus.read("provisions.json")
+        read = corpus.read
+        for wrong in (rows[:-1], [rows[1]] + rows[1:], [rows[0]] + rows,
+                      [rows[0] | {"article": "9999"}] + rows[1:],
+                      [rows[0] | {"page": rows[0]["page"] + 1}] + rows[1:],
+                      [rows[0] | {"en": ["When?", "99999 days"]}] + rows[1:]):
+            with patch.object(corpus, "read", side_effect=lambda n: wrong if n == "provisions.json" else read(n)):
+                with self.assertRaises(ValueError):
+                    corpus.prepare()
+
+    def test_unrelated_or_unverified_companions_are_excluded(self):
+        rows = [dict(source="main", article="1", page=2, en=["Why?", "Yes."], el=["Γιατί;", "Ναι."])]
+        note = dict(article="1", page=2, read_with=["other"], text_en="A", text_el="Α")
+        ref = dict(url="https://api.et.gr/apiFEK/1/2025/121/pdf#page=2", id="main",
+                   reuse_status="public_domain_statute_reference", content_hash="sha256:" + "a" * 64,
+                   title_el="Α", title_en="A")
+        docs = {"main": ref | {"provisions": [note]}, "other": ref | {"id": "other"}}
+        group = {"p": {"source_ids": ["main", "other"]}}
+        samples = list(corpus.passages(rows, docs, group))
+        self.assertEqual(len(samples), 2)
+        docs["other"]["content_hash"] = "sha256:" + "b" * 64
+        self.assertNotEqual(samples[0].evidence, next(corpus.passages(rows, docs, group)).evidence)
+        with self.assertRaises(ValueError):
+            list(corpus.passages(rows, docs, {"p": {"source_ids": ["main"]}, "q": {"source_ids": ["other"]}}))
+        with patch("check_sources.check_archive", return_value=["bad digest"]), self.assertRaises(ValueError):
+            list(corpus.passages(rows, docs, group, corpus.HERE))
+        for bad in ({"content_hash": ""}, {"media_type": "text/html"}, {"reuse_status": "unknown"},
+                    {"url": "https://example.invalid/unrelated.pdf"}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                list(corpus.passages(rows, docs | {"other": docs["other"] | bad}, group))
 
     def test_reject_stale_and_unrelated_anchors(self):
         rows = corpus.read("reading.json")
@@ -60,6 +111,30 @@ class CorpusTest(unittest.TestCase):
 
 
 class TextOnlyTest(unittest.TestCase):
+    def test_exact_evaluation_restart(self):
+        sample = corpus.Sample("test", "dialogue", "en", "Instruction", ("Who?", "The store."), required=("store",))
+        rows = [sample]
+        prepared = {"test": ([], [], [1, 2])}
+        record = dict(name="test", task="dialogue", lang="en", terminated=True, tokens=4,
+                      nll=1.0, text="The store.", target_tokens=2, **corpus.screen(sample, "The store."))
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "after.json"
+            def resume():
+                return train.prior_measurements(path, "experiment", "weights", rows, prepared)
+            doc = resume()
+            doc["samples"].append(record)
+            train.save_json(path, doc)
+            self.assertEqual(resume(), doc)
+            for change in ({"weights": "other"}, {"id": "other"}, {"samples": [record, record]}):
+                train.save_json(path, doc | change)
+                with self.assertRaises(ValueError):
+                    resume()
+            for change in ({"task": "passage"}, {"lang": "el"}, {"name": "other"}, {"nll": -1},
+                           {"text": "No."}, {"target_tokens": 0}, {"tokens": 999}, {"terminated": "true"}):
+                train.save_json(path, doc | {"samples": [record | change]})
+                with self.assertRaises(ValueError):
+                    resume()
+
     def test_completion_and_stop_only(self):
         class Tokenizer:
             def apply_chat_template(self, messages, *, tokenize, enable_thinking, add_generation_prompt):
@@ -69,6 +144,25 @@ class TextOnlyTest(unittest.TestCase):
 
         s = corpus.Sample("turn", "dialogue", "en", "Instruction.", ("User", "Reply", "Follow-up", "Target"))
         self.assertEqual(train.encode(s, Tokenizer()), ([2, 9, 8], [2, 9, 8, 19, 20], [19, 20, 106]))
+
+    def test_update_windows_cover_one_epoch_once(self):
+        for size in (1, 2, 15, 16, 17, 33, 100, 178, 257, 1024):
+            groups = list(train.windows(size))
+            self.assertEqual([i for a, b in groups for i in range(a, b)], list(range(size)))
+            widths = [b - a for a, b in groups]
+            self.assertGreater(min(widths), 0)
+            self.assertLessEqual(max(widths) - min(widths), 1)
+            self.assertLessEqual(max(widths), train.BATCH)
+            rates = [train.rate_at(i, len(groups)) for i in range(1, len(groups) + 1)]
+            self.assertGreater(min(rates), 0)
+            self.assertEqual(max(rates), train.RATE)
+            peak = rates.index(train.RATE)
+            self.assertEqual(sorted(rates[:peak]), rates[:peak])
+            self.assertEqual(sorted(rates[peak:], reverse=True), rates[peak:])
+        with self.assertRaises(ValueError):
+            list(train.windows(0))
+        with self.assertRaises(ValueError):
+            train.rate_at(0, 3)
 
     def test_base_input_binding(self):
         with tempfile.TemporaryDirectory() as tmp:

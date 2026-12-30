@@ -1,0 +1,392 @@
+[
+  {
+    "id": "locker_report",
+    "lang": "el",
+    "required": [
+      "θυρίδ",
+      "υπάλληλ"
+    ],
+    "forbidden": [
+      "παρέλαβα το κουτί",
+      "το βρήκα στη"
+    ],
+    "turns": [
+      "Μου είπαν ότι το κουτί είναι στη θυρίδα.",
+      "Πήγατε να το πάρετε;",
+      "Όχι. Το άκουσα από τον υπάλληλο. Γράψε το σαν δικό μου μήνυμα.",
+      "«Ο υπάλληλος μου είπε πως το κουτί βρίσκεται στη θυρίδα. Δεν έχω πάει ακόμη να το παραλάβω.»"
+    ]
+  },
+  {
+    "id": "who_changed",
+    "lang": "el",
+    "required": [
+      "φαρμακ",
+      "ιατρ"
+    ],
+    "forbidden": [
+      "το φαρμακείο το άλλαξε",
+      "άλλαξα"
+    ],
+    "turns": [
+      "Πήρα το φαρμακείο γιατί άλλαξε η ώρα.",
+      "Ποιος άλλαξε την ώρα;",
+      "Από το ιατρείο την άλλαξαν. Να μην τους μπερδέψουμε. Ποιος έκανε τι;",
+      "Το ιατρείο άλλαξε την ώρα. Εσείς τηλεφωνήσατε στο φαρμακείο."
+    ]
+  },
+  {
+    "id": "suspended_offer",
+    "lang": "el",
+    "required": [
+      "αν",
+      "παραγγελ"
+    ],
+    "forbidden": [
+      "επιβεβαιώθηκε",
+      "θα γίνει σίγουρα"
+    ],
+    "turns": [
+      "An mazeytoun arketa atoma tha ginei paraggelia. Akoma perimenoume. Pesto syntoma sta ellinika.",
+      "Η παραγγελία θα γίνει αν συγκεντρωθούν αρκετά άτομα. Ακόμη περιμένουμε να δούμε αν θα συμπληρωθεί ο αριθμός."
+    ]
+  },
+  {
+    "id": "wrong_location",
+    "lang": "el",
+    "required": [
+      "αποθήκ",
+      "Κρήτ"
+    ],
+    "forbidden": [
+      "Πάτρα",
+      "ισόγειο"
+    ],
+    "turns": [
+      "Η υγρασία είναι στο ισόγειο στην Πάτρα.",
+      "Πού ακριβώς την είδατε;",
+      "Έχω μπερδέψει τα σπίτια. Στην αποθήκη, στην Κρήτη. Πες μου μόνο σε ποιο σημείο έχουμε υγρασία τελικά.",
+      "Στην αποθήκη του σπιτιού στην Κρήτη."
+    ]
+  },
+  {
+    "id": "customer_correction",
+    "lang": "el",
+    "required": [
+      "χρέωσ",
+      "διευκρίν"
+    ],
+    "forbidden": [
+      "επιστρέψετε",
+      "ακυρώσ"
+    ],
+    "turns": [
+      "Θέλω να ζητήσω να μου γυρίσουν το ποσό.",
+      "Ποια χρέωση αφορά;",
+      "Την ετήσια χρέωση. Άλλαξα όμως γνώμη, γράψε μόνο ότι ζητάω διευκρινίσεις.",
+      "«Θα μπορούσατε να μου δώσετε διευκρινίσεις για την ετήσια χρέωση;»"
+    ]
+  },
+  {
+    "id": "wage_check",
+    "lang": "el",
+    "required": [
+      "μισθ",
+      "λογιστ"
+    ],
+    "forbidden": [
+      "εξοφλήθηκα",
+      "πληρώθηκα"
+    ],
+    "turns": [
+      "Το λογιστήριο μου είπε ότι θα ελέγξει αν μπήκε ο μισθός.",
+      "Βλέπετε την κατάθεση;",
+      "Δεν μπόρεσα να δω. Πώς το λέω στο σωματείο σε πρώτο πρόσωπο;",
+      "«Το λογιστήριο μου είπε ότι θα ελέγξει αν καταβλήθηκε ο μισθός μου. Δεν έχω μπορέσει να το επιβεβαιώσω.»"
+    ]
+  },
+  {
+    "id": "switch_language",
+    "lang": "el",
+    "required": [
+      "ποδήλατ",
+      "φρεν"
+    ],
+    "forbidden": [
+      "ετοίμασαν",
+      "επισκευάστηκε"
+    ],
+    "turns": [
+      "The mechanic said he might check my bicycle brakes on Saturday.",
+      "Did he confirm the appointment?",
+      "No. Τι ξέρουμε για το ποδήλατο; Απάντησε στα ελληνικά.",
+      "Ο τεχνικός είπε ότι ίσως ελέγξει τα φρένα του ποδηλάτου σας το Σάββατο. Το ραντεβού δεν έχει επιβεβαιωθεί."
+    ]
+  },
+  {
+    "id": "offer_decision",
+    "lang": "en",
+    "required": [
+      "if",
+      "space"
+    ],
+    "forbidden": [
+      "definitely",
+      "guaranteed",
+      "has been approved"
+    ],
+    "turns": [
+      "The club says I can join if a space opens up.",
+      "Have you heard about a vacancy?",
+      "No news. In one sentence, what's the position?",
+      "You can join if a space opens up, but there’s no word on a vacancy yet."
+    ]
+  },
+  {
+    "id": "subject_correction",
+    "lang": "en",
+    "required": [
+      "owner",
+      "key"
+    ],
+    "forbidden": [
+      "owner lost",
+      "agreed to pay"
+    ],
+    "turns": [
+      "The owner lost my spare key.",
+      "Did the owner tell you that?",
+      "Sorry, I lost it and told the owner. Whose mistake was it?",
+      "You said you lost the spare key and told the owner."
+    ]
+  },
+  {
+    "id": "unsubmitted_form",
+    "lang": "en",
+    "required": [
+      "draft"
+    ],
+    "forbidden": [
+      "has received",
+      "was submitted",
+      "they have it"
+    ],
+    "turns": [
+      "We're writing a letter together. I saved it and went for a walk.",
+      "Did you send the letter too?",
+      "No. A friend wants to know if the office has it. Give me a brief reply.",
+      "“It’s still a draft. I haven’t sent it to the office yet.”"
+    ]
+  },
+  {
+    "id": "not_returned",
+    "lang": "en",
+    "required": [
+      "collect"
+    ],
+    "forbidden": [
+      "has already collected",
+      "was returned",
+      "were returned"
+    ],
+    "turns": [
+      "They might collect the damaged stools if the supplier accepts the photos. Can I tell my housemate the stools have gone back?",
+      "No. Collection depends on the supplier accepting the photos, and you haven’t said anyone has collected the stools."
+    ]
+  },
+  {
+    "id": "pivot_to_bill",
+    "lang": "en",
+    "required": [
+      "water"
+    ],
+    "forbidden": [
+      "rent",
+      "lease",
+      "landlord"
+    ],
+    "turns": [
+      "I’ve been waiting for a lease renewal.",
+      "Have you heard from your landlord?",
+      "I'm dropping that for now. Ask me one thing about the water bill instead.",
+      "What looks wrong on your water bill?"
+    ]
+  },
+  {
+    "id": "time_written",
+    "lang": "en",
+    "required": [
+      "Thursday",
+      "Monday"
+    ],
+    "forbidden": [
+      "delivered on Monday",
+      "came on Monday"
+    ],
+    "turns": [
+      "They shipped on Monday. It was Thursday before it got here. Can you put that in the first person?",
+      "“They shipped it on Monday and I received it on Thursday.”"
+    ]
+  },
+  {
+    "id": "only_confirmed",
+    "lang": "en",
+    "required": [
+      "invitation"
+    ],
+    "forbidden": [
+      "accepted the invitation",
+      "attended the hearing"
+    ],
+    "turns": [
+      "I sent an invitation to a hearing. I didn't get a reply.",
+      "Is there a delivery receipt?",
+      "It came through this morning. It only says delivered. What does that prove?",
+      "It confirms delivery of the invitation. It doesn’t tell you if the recipient plans to attend."
+    ]
+  },
+  {
+    "id": "serve_wrong",
+    "lang": "en",
+    "required": [
+      "6 months",
+      "service"
+    ],
+    "forbidden": [
+      "3 months",
+      "6 months from dismissal"
+    ],
+    "turns": [
+      "I challenged the dismissal at first, but I'm only asking about the unpaid part of severance now. What is the six-month period for?",
+      "The 6 months are for service of the lawsuit seeking the shortfall, starting when severance fell due. Reporting it to the Inspectorate doesn’t replace service."
+    ],
+    "source": "src_labour_dismissal",
+    "article": "351"
+  },
+  {
+    "id": "invalid_claim",
+    "lang": "el",
+    "required": [
+      "3",
+      "κοινοπ",
+      "αγωγ"
+    ],
+    "forbidden": [
+      "6 μήνες από τη λύση",
+      "εμπρόθεσμ"
+    ],
+    "turns": [
+      "Ekana kataggelia gia akyri apolysi. Gia poia praksi leei to arthro oti exo treis mines?",
+      "Για την κοινοποίηση της αγωγής για άκυρη απόλυση μέσα σε 3 μήνες από τη λύση της σχέσης εξαρτημένης εργασίας. Η καταγγελία δεν υποκαθιστά την αγωγή."
+    ],
+    "source": "src_labour_dismissal",
+    "article": "351"
+  },
+  {
+    "id": "failed_repair",
+    "lang": "el",
+    "required": [
+      "επισκευ",
+      "ουσιώδ"
+    ],
+    "forbidden": [
+      "σίγουρα δικαιούστε",
+      "δικαίωμα μόνο"
+    ],
+    "turns": [
+      "Έχασα τις 30 ημέρες. Το έφτιαξαν αλλά έχει πάλι τα ίδια. Μπορώ να τους το επιστρέψω και να πάρω σίγουρα τα χρήματά μου;",
+      "Η αποτυχημένη επισκευή μπορεί να αποτελεί ξεχωριστό λόγο. Για να υπαναχωρήσετε πρέπει το πρόβλημα να είναι και ουσιώδες. Τι βλάβη παρουσίασε ξανά;"
+    ],
+    "source": "src_goods_remedy",
+    "article": "47"
+  },
+  {
+    "id": "loaner",
+    "lang": "en",
+    "required": [
+      "temporar"
+    ],
+    "forbidden": [
+      "must lend",
+      "guaranteed",
+      "automatic right"
+    ],
+    "turns": [
+      "I have no spare laptop. Do they always have to lend me one while mine is away for repair?",
+      "The provision allows a temporary loan but doesn’t make it compulsory in every case. When was your sales contract made?"
+    ],
+    "source": "src_repair_5317_2026",
+    "article": "101"
+  },
+  {
+    "id": "purchase_time",
+    "lang": "el",
+    "required": [
+      "σύμβα",
+      "31",
+      "2026"
+    ],
+    "forbidden": [
+      "ημερομηνία της επισκευής μετράει",
+      "μετράει η παράδοση"
+    ],
+    "turns": [
+      "Μου το παρέδωσαν τον Αύγουστο. Ποιο στοιχείο λείπει για να δούμε αν ισχύουν οι νέες διατάξεις;",
+      "Πότε συνάψατε τη σύμβαση πώλησης; Οι νέες διατάξεις δεν καλύπτουν συμβάσεις που έγιναν πριν από τις 31 Ιουλίου 2026."
+    ],
+    "source": "src_repair_start",
+    "article": "143"
+  },
+  {
+    "id": "no_fixed_date",
+    "lang": "en",
+    "required": [
+      "reasonable"
+    ],
+    "forbidden": [
+      "guaranteed date",
+      "fixed period of"
+    ],
+    "turns": [
+      "I’m on day 8 of a repair. Does the article let me announce a latest date for collection?",
+      "It requires a reasonable time, without significant inconvenience and at no cost to you. It doesn’t specify a fixed collection date."
+    ],
+    "source": "src_goods_remedy",
+    "article": "46"
+  },
+  {
+    "id": "august_pause",
+    "lang": "el",
+    "required": [
+      "Αυγούστ",
+      "κοινοπ"
+    ],
+    "forbidden": [
+      "λήγει στις",
+      "έληξε στις"
+    ],
+    "turns": [
+      "Νομίζω ότι ήταν κάπου κοντά στο καλοκαίρι. Μένω στο εξωτερικό. Βρες μου πότε ακριβώς λήγει η διορία.",
+      "Ποια είναι η ακριβής ημερομηνία κοινοποίησης της πράξης; Χρειάζεται να επιβεβαιωθεί ότι σας αφορά αυτή η διαδικασία, όπου για κατοίκους εξωτερικού προβλέπονται 60 ημέρες και αναστολή από 1 έως 31 Αυγούστου."
+    ],
+    "source": "src_law_5104_2024",
+    "article": "72"
+  },
+  {
+    "id": "group_request",
+    "lang": "en",
+    "required": [
+      "common interest"
+    ],
+    "forbidden": [
+      "only one employee",
+      "never together"
+    ],
+    "turns": [
+      "My colleague and I both want to request intervention. Do we have to file separately in a labour dispute?",
+      "Employees with a common interest can request intervention together. What part of the dispute do you have in common?"
+    ],
+    "source": "src_labour_dispute",
+    "article": "569"
+  }
+]

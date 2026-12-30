@@ -32,6 +32,8 @@ PACKAGES = {
 }
 SEED = 194
 RATE = 0.0001
+BATCH = 16
+WARMUP = 0.05
 TARGETS = r"model\.layers\.(35|41)\.self_attn\.(o_proj|q_proj)"
 MAX_NEW = 96
 START = time.monotonic()
@@ -187,6 +189,52 @@ def save_json(path, obj):
     tmp.replace(path)
 
 
+def windows(size):
+    """Balanced contiguous updates after shuffling. Avoid a one-example last step."""
+    if size < 1:
+        raise ValueError("Empty training sequence")
+    count = math.ceil(size / BATCH)
+    width, extra = divmod(size, count)
+    start = 0
+    for i in range(count):
+        stop = start + width + int(i < extra)
+        yield start, stop
+        start = stop
+
+
+def rate_at(step, count):
+    if not 1 <= step <= count:
+        raise ValueError("Unexpected optimizer step")
+    warm = math.ceil(count * WARMUP)
+    if step <= warm:
+        return RATE * step / warm
+    # Centre each remaining update in its interval. The final batch still
+    # contributes, even for the short CPU experiments.
+    phase = (step - warm - 0.5) / (count - warm)
+    return RATE * (1 + math.cos(math.pi * phase)) / 2
+
+
+def update(model, params, optimizer, rows, step, count):
+    """Average over target tokens, never over padded sequences or prompt tokens."""
+    import torch
+
+    total = sum(len(row[2]) for row in rows)
+    if not total or any(not row[2] for row in rows):
+        raise ValueError("Empty completion")
+    optimizer.zero_grad(set_to_none=True)
+    optimizer.param_groups[0]["lr"] = rate_at(step, count)
+    values = []
+    for row in rows:
+        check_load()
+        loss = loss_for(model, row)
+        (loss * (len(row[2]) / total)).backward()
+        values.append(loss.item())
+        del loss
+    torch.nn.utils.clip_grad_norm_(list(params.values()), 1., error_if_nonfinite=True)
+    optimizer.step()
+    return values
+
+
 def checkpoint(folder, run_id, step, params, optimizer, training):
     from safetensors.torch import save_file
     content = {}
@@ -211,7 +259,8 @@ def restore(folder, run_id, params, optimizer, size):
         step = int(meta["step"])
         losses = json.loads(meta["losses"])
         if (meta["id"] != run_id or len(f.keys()) != 4 * len(params)
-                or not 1 <= step == len(losses) <= size or not all(math.isfinite(v) for v in losses)):
+                or (step, len(losses)) not in {(i, end) for i, (_, end) in enumerate(windows(size), 1)}
+                or not all(math.isfinite(v) for v in losses)):
             raise ValueError("Incompatible checkpoint")
         for name, p in params.items():
             for field in ("", "step", "exp_avg", "exp_avg_sq"):
@@ -224,21 +273,38 @@ def restore(folder, run_id, params, optimizer, size):
                     optimizer.state[p][field] = value.clone()
                 else:
                     p.copy_(value)
-    progress("Resuming after", step, "examples")
+    progress("Resuming at update", step, "after", len(losses), "examples")
     return losses
 
 
-def assess(folder, label, model, tokenizer, samples, prepared, run_id):
+def prior_measurements(path, run_id, weights, samples, prepared):
+    """Do not combine runs, adapters, or revised reference answers when resuming."""
+    if not path.exists():
+        return {"id": run_id, "weights": weights, "samples": []}
+    doc = json.loads(path.read_bytes())
+    rows = doc["samples"]
+    if (doc["id"] != run_id or doc["weights"] != weights
+            or not isinstance(rows, list) or len(rows) > len(samples)):
+        raise ValueError("Incompatible evaluation")
+    for result, sample in zip(rows, samples):
+        if (result["name"] != sample.name or result["task"] != sample.task or result["lang"] != sample.language
+                or type(result["terminated"]) is not bool or type(result["tokens"]) is not int
+                or not 1 <= result["tokens"] <= MAX_NEW or not isinstance(result["text"], str)
+                or not math.isfinite(result["nll"]) or result["nll"] < 0
+                or result["target_tokens"] != len(prepared[sample.name][2])
+                or any(result[k] != v for k, v in screen(sample, result["text"]).items())):
+            raise ValueError("Inconsistent evaluation row")
+    return doc
+
+
+def assess(folder, label, model, tokenizer, samples, prepared, run_id, weights):
     import torch
     from transformers import GenerationConfig
 
     model.eval()
     out = folder / f"{label}.json"
-    doc = json.loads(out.read_bytes()) if out.exists() else {"id": run_id, "samples": []}
+    doc = prior_measurements(out, run_id, weights, samples, prepared)
     results = doc["samples"]
-    if (doc["id"] != run_id or len(results) > len(samples)
-            or [e["name"] for e in results] != [s.name for s in samples[:len(results)]]):
-        raise ValueError("Incompatible evaluation")
     config = GenerationConfig(bos_token_id=2, eos_token_id=[1, 106, 50], pad_token_id=0,
                               max_new_tokens=MAX_NEW, do_sample=False, use_cache=True)
     with torch.inference_mode():
@@ -282,8 +348,11 @@ def run(args):
         raise ValueError("Originals have not been verified")
     random.Random(SEED).shuffle(train)
     spec = dict(model=SOURCE, revision=REVISION, files=HASHES, libraries=PACKAGES,
-                scripts={p.name: sha(p) for p in (HERE / "corpus.py", HERE / "train.py")},
-                seed=SEED, learning_rate=RATE, corpus=stamp,
+                scripts={p.relative_to(HERE.parent).as_posix(): sha(p) for p in (
+                    HERE / "corpus.py", HERE / "train.py", HERE.parent / "ingest/check_sources.py",
+                    HERE.parent / "ingest/gazette_scope.py", HERE.parent / "ingest/export_gazette.py")},
+                seed=SEED, learning_rate=RATE, schedule="warmup_cosine", warmup=WARMUP,
+                effective_batch_cap=BATCH, weight="target_tokens", corpus=stamp,
                 release=False, scope="synthetic text, publication references and authored notes only")
     run_id = fingerprint(spec)
     progress("Verified", run_id, len(train), "training examples and", len(probe), "probes")
@@ -306,28 +375,24 @@ def run(args):
     check_load(initial=True)
     model, params = model_for(root)
     with model.disable_adapter():
-        baseline = assess(folder, "before", model, tok, probe, prepared, run_id)
+        baseline = assess(folder, "before", model, tok, probe, prepared, run_id, HASHES["model.safetensors"])
     opt = torch.optim.AdamW(list(params.values()), lr=RATE)
     losses = restore(folder, run_id, params, opt, len(train))
     model.train()
-    try:
-        for i, sample in enumerate(train[len(losses):], start=len(losses) + 1):
-            check_load()
-            opt.zero_grad(set_to_none=True)
-            loss = loss_for(model, prepared[sample.name])
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(list(params.values()), 1., error_if_nonfinite=True)
-            opt.step()
-            losses.append(loss.item())
-            del loss
-            if i % 8 == 0:
-                checkpoint(folder, run_id, i, params, opt, losses)
-                progress("Optimized", i, "/", len(train), "mean NLL", round(sum(losses[-8:]) / 8, 4))
-    except SystemExit as exc:
-        if exc.code == 75 and losses:
-            checkpoint(folder, run_id, len(losses), params, opt, losses)
-        raise
-    checkpoint(folder, run_id, len(losses), params, opt, losses)
+    groups = list(windows(len(train)))
+    for step, (lo, hi) in enumerate(groups, 1):
+        if hi <= len(losses):
+            continue
+        if lo != len(losses):
+            raise ValueError("Partial optimizer step")
+        # Commit only a completed update. On a yield halfway through a group,
+        # the previous checkpoint remains authoritative and we replay the group.
+        rows = [prepared[s.name] for s in train[lo:hi]]
+        values = update(model, params, opt, rows, step, len(groups))
+        losses.extend(values)
+        checkpoint(folder, run_id, step, params, opt, losses)
+        progress("Optimized", hi, "/", len(train), "update", step,
+                 "mean example NLL", round(sum(values) / len(values), 4))
     model.eval()
     model.save_pretrained(folder / "adapter", safe_serialization=True, save_embedding_layers=False)
     adapter = folder / "adapter/adapter_model.safetensors"
@@ -339,9 +404,10 @@ def run(args):
         if (len(state) != 8 or set(artifact.keys()) != set(state)
                 or any(not torch.equal(artifact.get_tensor(k), v) for k, v in state.items())):
             raise ValueError("Saved adapter does not match the candidate")
-    candidate = assess(folder, "after", model, tok, probe, prepared, run_id)
-    summary = dict(id=run_id, examples=len(losses), mean_train_nll=sum(losses) / len(losses),
-                   adapter_sha256=sha(adapter), before=baseline, after=candidate, release=False)
+    adapter_sha = sha(adapter)
+    candidate = assess(folder, "after", model, tok, probe, prepared, run_id, adapter_sha)
+    summary = dict(id=run_id, examples=len(losses), updates=len(groups), mean_train_nll=sum(losses) / len(losses),
+                   adapter_sha256=adapter_sha, before=baseline, after=candidate, release=False)
     save_json(folder / "comparison.json", summary)
     progress("Private evaluation only", summary)
 
