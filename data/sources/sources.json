@@ -639,7 +639,7 @@
     "title_en": "Rail passenger rights",
     "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/rail/index_el.htm",
     "legal_reference": "Κανονισμός (ΕΕ) 2021/782",
-    "retrieved_at": "2026-12-27",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
@@ -652,9 +652,9 @@
     "id": "src_railgr",
     "title_el": "Καταγγελίες επιβατών τρένου στην Ελλάδα",
     "title_en": "Rail passenger complaints in Greece",
-    "url": "https://ras-el.gr/epivates/",
+    "url": "https://ras-el.gr/epivates/#kataggelia",
     "legal_reference": "Ρυθμιστική Αρχή Σιδηροδρόμων · Θέματα επιβατών",
-    "retrieved_at": "2026-12-26",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
@@ -1625,11 +1625,11 @@
   },
   {
     "id": "src_eu_rail",
-    "title_el": "Κανονισμός 2021/782 · Άρθρα 18–20, 28, 33",
-    "title_en": "Regulation 2021/782 · Articles 18–20, 28, 33",
-    "url": "https://publications.europa.eu/resource/cellar/34492a31-b70d-11eb-8aca-01aa75ed71a1.0005.01/DOC_1",
+    "title_el": "Κανονισμός 2021/782 · Ταξίδια με τρένο",
+    "title_en": "Regulation 2021/782 · Rail travel",
+    "url": "https://publications.europa.eu/resource/cellar/34492a31-b70d-11eb-8aca-01aa75ed71a1.0005.01/DOC_1#page=18",
     "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
-    "retrieved_at": "2026-12-29",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
@@ -1637,7 +1637,131 @@
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:074013ce59391ad0ed7367f7a25af3aef9c0ea49baf1ad890047956d02f4e47e",
     "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
-    "celex": "32021R0782"
+    "celex": "32021R0782",
+    "provisions": [
+      {
+        "article": "12",
+        "page": 16,
+        "text_el": "Σε μία αγορά με ανταπόκριση, δείτε ποιος πούλησε τα εισιτήρια. Αν τα αγοράσατε μαζί από τη σιδηροδρομική εταιρεία, κατά κανόνα αποτελούν ενιαίο εισιτήριο. Ελέγξτε αν πριν αγοράσετε σας ενημέρωσαν για χωριστές συμβάσεις και αν αυτό φαίνεται στα εισιτήρια ή σε πληροφορίες που μπορείτε να κρατήσετε. Ο πωλητής πρέπει να αποδείξει ότι σας ενημέρωσε.",
+        "text_en": "For a single purchase involving a connection, check the seller. Tickets bought together from the train operator normally form a through-ticket. Check whether you were told before purchase about separate contracts and whether this is recorded on the tickets or in information you can keep. The seller must prove you were informed.",
+        "guide_ids": [
+          "proc_rail_connection"
+        ]
+      },
+      {
+        "article": "18",
+        "page": 18,
+        "text_el": "Αν αναμένεται να φτάσετε στον τελικό προορισμό τουλάχιστον 60 λεπτά αργότερα, επιλέξτε επιστροφή χρημάτων ή συνέχιση με ανάλογους όρους χωρίς επιβάρυνση, το συντομότερο ή σε μεταγενέστερη ημερομηνία που σας εξυπηρετεί. Αν δεν σας πουν ποιες εναλλακτικές έχετε μέσα σε 100 λεπτά, ελέγξτε την παρ. 3 πριν κλείσετε άλλο τρένο, πούλμαν ή λεωφορείο.",
+        "text_en": "If you can reasonably expect to reach your final destination at least 60 minutes late, choose a refund or travel under comparable conditions at no extra cost, at the earliest opportunity or on a later date that suits you. If no alternatives are communicated within 100 minutes, check paragraph 3 before booking another train, coach or bus.",
+        "guide_ids": [
+          "proc_rail_cancel",
+          "proc_rail_delay",
+          "proc_rail_connection"
+        ]
+      },
+      {
+        "article": "19",
+        "page": 19,
+        "text_el": "Αν δεν σας επιστράφηκε το αντίτιμο βάσει του άρθρου 18, μετρήστε την καθυστέρηση στην άφιξη. Από 60 έως 119 λεπτά η ελάχιστη αποζημίωση είναι 25% της τιμής, από 120 λεπτά και πάνω 50%. Δεν ισχύει αν ξέρατε την καθυστέρηση πριν αγοράσετε ή αν με άλλη διαδρομή φτάσατε με καθυστέρηση κάτω από 60 λεπτά. Ελέγξτε και την παρ. 10.",
+        "text_en": "If the fare was not refunded under Article 18, check the arrival delay. Minimum compensation is 25% of the fare for 60 to 119 minutes and 50% from 120 minutes. It does not apply if you knew of the delay before purchase or arrived less than 60 minutes late after rerouting. Check paragraph 10 as well.",
+        "guide_ids": [
+          "proc_rail_cancel",
+          "proc_rail_delay",
+          "proc_rail_connection",
+          "proc_rail_pass",
+          "proc_rail_urban"
+        ]
+      },
+      {
+        "article": "20",
+        "page": 21,
+        "text_el": "Σε ακύρωση ή καθυστέρηση τουλάχιστον 60 λεπτών στην αναχώρηση ή την άφιξη, ζητήστε δωρεάν φαγητό και αναψυκτικά ανάλογα με την αναμονή, εφόσον μπορούν εύλογα να διατεθούν. Αν χρειάζεται διανυκτέρευση και είναι εφικτή, ζητήστε κατάλυμα και μεταφορά. Στις περιπτώσεις του άρθρου 19 παρ. 10 η εταιρεία μπορεί να περιορίσει τη διαμονή σε 3 νύχτες.",
+        "text_en": "If the train is cancelled or at least 60 minutes late departing or arriving, ask for free food and refreshments appropriate to the wait, if reasonably available. If an overnight stay is needed and feasible, ask for accommodation and transfers. In the circumstances in Article 19(10) the operator may cap accommodation at 3 nights.",
+        "guide_ids": [
+          "proc_rail_cancel",
+          "proc_rail_delay",
+          "proc_rail_connection"
+        ]
+      },
+      {
+        "article": "21",
+        "page": 22,
+        "text_el": "Αν έχετε αναπηρία ή μειωμένη κινητικότητα, δεν επιβαρύνεστε επιπλέον για κράτηση ή έκδοση εισιτηρίου. Άρνηση ή απαίτηση να έχετε συνοδό επιτρέπεται μόνο αν είναι απολύτως αναγκαία για να τηρηθούν οι κανόνες πρόσβασης.",
+        "text_en": "If you have a disability or reduced mobility, there is no extra charge to book or buy a ticket. A booking or ticket may be refused, or a companion required, only if strictly necessary to meet the access rules.",
+        "guide_ids": [
+          "proc_rail_access"
+        ]
+      },
+      {
+        "article": "22",
+        "page": 22,
+        "text_el": "Αν σας αρνήθηκαν κράτηση ή εισιτήριο ή σας ζήτησαν υποχρεωτικά συνοδό, ζητήστε αμέσως γραπτή εξήγηση. Η προθεσμία των 5 εργάσιμων ημερών μετρά από την άρνηση ή την επιβολή του όρου. Ζητήστε και άλλη λύση που να καλύπτει τις ανάγκες σας.",
+        "text_en": "If you were refused a booking or ticket or told you must have a companion, ask for the reasons in writing straight away. The 5 working days run from the refusal or the date the condition was imposed. Ask for an alternative that meets your access needs.",
+        "guide_ids": [
+          "proc_rail_access"
+        ]
+      },
+      {
+        "article": "23",
+        "page": 22,
+        "text_el": "Αν η ίδια η σιδηροδρομική εταιρεία απαιτεί να ταξιδέψετε με συνοδό, ο συνοδός ταξιδεύει δωρεάν και, όπου είναι εφικτό, κάθεται δίπλα σας.",
+        "text_en": "If the train operator requires a companion, they travel free and sit next to you where practicable.",
+        "guide_ids": [
+          "proc_rail_access"
+        ]
+      },
+      {
+        "article": "24",
+        "page": 23,
+        "text_el": "Για δωρεάν βοήθεια, ειδοποιήστε τουλάχιστον 24 ώρες πριν τη χρειαστείτε. Μία ειδοποίηση για όλο το ταξίδι αρκεί. Ακόμη κι αν δεν προλάβατε, ζητήστε βοήθεια. Η εταιρεία και ο υπεύθυνος του σταθμού οφείλουν να κάνουν κάθε εύλογη προσπάθεια για να ταξιδέψετε.",
+        "text_en": "For free assistance, give at least 24 hours’ notice before you need it. One request covers the journey. Even if you missed that window, ask for help. The operator and the station manager must still make every reasonable effort to help you travel.",
+        "guide_ids": [
+          "proc_rail_access"
+        ]
+      },
+      {
+        "article": "25",
+        "page": 24,
+        "text_el": "Αν η εταιρεία ή ο υπεύθυνος του σταθμού προκάλεσε ζημιά ή απώλεια αμαξιδίου ή άλλου βοηθήματος, ζητήστε κάλυψη της επισκευής ή αντικατάστασης. Αν χρειάζεστε άμεσα προσωρινό βοήθημα, ζητήστε το. Αν δεν σας το δώσουν, κρατήστε αποδείξεις για το εύλογο κόστος. Το άρθρο καλύπτει και απώλεια ή τραυματισμό σκύλου οδηγού.",
+        "text_en": "If the operator or station manager caused the loss of or damage to a wheelchair or other aid, claim repair or replacement costs. Ask for a temporary aid if you need one straight away. If none is provided, keep receipts for reasonable costs. The article also covers loss of or injury to a guide dog.",
+        "guide_ids": [
+          "proc_rail_access",
+          "proc_rail_station"
+        ]
+      },
+      {
+        "article": "28",
+        "page": 25,
+        "text_el": "Στείλτε το παράπονο στην εταιρεία ή στον υπεύθυνο του σταθμού μέσα σε 3 μήνες από το περιστατικό, ανάλογα με το ποιος έχει την ευθύνη. Από την παραλαβή έχουν 1 μήνα για να σας απαντήσουν αιτιολογημένα ή, αν συντρέχει λόγος, να σας ενημερώσουν ότι θα απαντήσουν το αργότερο σε 3 μήνες από την παραλαβή.",
+        "text_en": "Complain to the operator or the station manager, depending on who is responsible, within 3 months of the incident. Within 1 month of receipt they must give a reasoned reply or, in justified cases, tell you they will reply no later than 3 months from receipt.",
+        "guide_ids": [
+          "proc_rail_cancel",
+          "proc_rail_delay",
+          "proc_rail_connection",
+          "proc_rail_pass",
+          "proc_rail_access",
+          "proc_rail_station",
+          "proc_rail_complaint",
+          "proc_rail_urban"
+        ]
+      },
+      {
+        "article": "33",
+        "page": 27,
+        "text_el": "Αν απορρίφθηκε το πρώτο παράπονο, έχετε 3 μήνες από τότε που ενημερωθήκατε για να απευθυνθείτε στην αρμόδια εθνική αρχή. Αν δεν λάβατε απάντηση, μπορείτε να απευθυνθείτε στην αρχή μόλις περάσουν 3 μήνες από την υποβολή του παραπόνου.",
+        "text_en": "If your first complaint was rejected, you have 3 months from when you were told to complain to the national authority. If you have no reply, you can contact the authority once 3 months have passed since you filed the complaint.",
+        "guide_ids": [
+          "proc_rail_cancel",
+          "proc_rail_delay",
+          "proc_rail_connection",
+          "proc_rail_pass",
+          "proc_rail_access",
+          "proc_rail_station",
+          "proc_rail_complaint",
+          "proc_rail_urban"
+        ]
+      }
+    ]
   },
   {
     "id": "src_eu_bus",
@@ -4830,5 +4954,255 @@
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:fe5efa2830997fc9ef16e9fa72df22953992814964a1fbe9f179f04f1d19ee01",
     "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+  },
+  {
+    "id": "src_rail_payment",
+    "title_el": "Hellenic Train · Επιστροφή χρημάτων ή αποζημίωση",
+    "title_en": "Hellenic Train · Refund or compensation",
+    "url": "https://www.hellenictrain.gr/eksypiretisi-epivaton/aitima-epistrofis-chrimaton-kai-apozimiosis/",
+    "legal_reference": "Στη φόρμα της εταιρείας επιλέξτε το αίτημά σας και δηλώστε το συγκεκριμένο δρομολόγιο.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_rail_payment",
+    "legal_reference_en": "Choose the type of request on the operator’s form and identify the train you took or booked."
+  },
+  {
+    "id": "src_rail_complaint",
+    "title_el": "Hellenic Train · Υποβολή παραπόνου",
+    "title_en": "Hellenic Train · Make a complaint",
+    "url": "https://www.hellenictrain.gr/eksypiretisi-epivaton/forma-paraponon/",
+    "legal_reference": "Για παράπονο σχετικό με υπηρεσία της εταιρείας. Για επιστροφή χρημάτων υπάρχει χωριστή φόρμα.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_rail_complaint",
+    "legal_reference_en": "Use this form for complaints about the operator’s service. Refunds have a separate form."
+  },
+  {
+    "id": "src_rail_terms",
+    "title_el": "Hellenic Train · Όροι εισιτηρίων και αποζημιώσεων",
+    "title_en": "Hellenic Train · Ticket and compensation terms",
+    "url": "https://www.hellenictrain.gr/organosi-taksidiou/oroi-kanonismoi/oroi-metaforas/",
+    "legal_reference": "Ελέγξτε τους όρους που ίσχυαν για την κράτησή σας. Η ενότητα 7 αφορά ακύρωση από τον επιβάτη, η 8 αλλαγές και η 10 προβλήματα στο δρομολόγιο.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_rail_terms",
+    "legal_reference_en": "Check the terms for your booking. Section 7 covers passenger cancellations, section 8 changes and section 10 service disruptions."
+  },
+  {
+    "id": "src_rail_pass",
+    "title_el": "Hellenic Train · Αποζημίωση για κάρτα διαδρομών",
+    "title_en": "Hellenic Train · Travel pass compensation",
+    "url": "https://www.hellenictrain.gr/eksypiretisi-epivaton/apozimioseis/",
+    "legal_reference": "Δείτε τους όρους για τις κάρτες πολλαπλών διαδρομών και τις γραμμές που ανακοινώνει η εταιρεία ανά μήνα.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_rail_pass",
+    "legal_reference_en": "Check the travel pass terms and the operator’s monthly list of affected routes."
+  },
+  {
+    "id": "src_rail_assistance",
+    "title_el": "Hellenic Train · Αίτημα βοήθειας στο ταξίδι",
+    "title_en": "Hellenic Train · Request travel assistance",
+    "url": "https://www.hellenictrain.gr/organosi-taksidiou/eksypiretisi-amea-amk/forma-metaforas-atomon-amea-amk/",
+    "legal_reference": "Δηλώστε πότε και πού χρειάζεστε βοήθεια για το ταξίδι. Ζητήστε επιβεβαίωση για το σημείο συνάντησης.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_rail_assistance",
+    "legal_reference_en": "Say when and where you need assistance. Ask for confirmation of the meeting point."
+  },
+  {
+    "id": "src_rail_station",
+    "title_el": "Σιδηρόδρομοι Ελλάδος · Παράπονο για σταθμό ή υποδομή",
+    "title_en": "Hellenic Railways · Station or infrastructure complaint",
+    "url": "https://www.hellenicrailways.gr/epikoinonia/forma",
+    "legal_reference": "Στη φόρμα του διαχειριστή επιλέξτε σταθμούς και εγκαταστάσεις, υποδομή και γραμμή ή προσβασιμότητα.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_rail_station",
+    "legal_reference_en": "On the infrastructure manager’s form choose stations and facilities, infrastructure and track, or accessibility."
+  },
+  {
+    "id": "src_rail_stasy",
+    "title_el": "ΣΤΑΣΥ · Επικοινωνία για το μετρό",
+    "title_en": "STASY · Contact the metro operator",
+    "url": "https://www.stasy.gr/%ce%b5%cf%80%ce%b9%ce%ba%ce%bf%ce%b9%ce%bd%cf%89%ce%bd%ce%af%ce%b1/",
+    "legal_reference": "Επιλέξτε θέμα και αναφέρετε γραμμή, κατεύθυνση, ημερομηνία και ώρα.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_rail_stasy",
+    "legal_reference_en": "Choose the subject and give the line, direction, date and time."
+  },
+  {
+    "id": "src_oasa_report",
+    "title_el": "ΟΑΣΑ · Αναφορά ή παράπονο",
+    "title_en": "OASA · Report a problem",
+    "url": "https://report.oasa.gr/",
+    "legal_reference": "Στην πύλη του ΟΑΣΑ επιλέξτε «Ξεκινήστε εδώ».",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_oasa_report",
+    "legal_reference_en": "On the OASA portal choose “Ξεκινήστε εδώ” to start."
+  },
+  {
+    "id": "src_rail_authorities",
+    "title_el": "Καταγγελίες επιβατών τρένου ανά χώρα",
+    "title_en": "Rail complaints by country",
+    "url": "https://transport.ec.europa.eu/document/download/e416e1e2-af3e-40c9-b54c-931e0b8fa76c_en#page=3",
+    "legal_reference": "Ευρωπαϊκή Επιτροπή · Εθνικές αρχές για τα δικαιώματα επιβατών τρένου. Για εταιρεία με άδεια άλλης χώρας αναζητήστε τη χώρα που της έδωσε την άδεια.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_rail_authorities",
+    "legal_reference_en": "European Commission · Rail enforcement bodies. For a complaint about a train operator, find the country that licensed it."
+  },
+  {
+    "id": "src_rail_review",
+    "title_el": "ΡΑΣ · Διαδικασία καταγγελίας επιβάτη",
+    "title_en": "RAS · Passenger complaint procedure",
+    "url": "https://ras-el.gr/wp-content/uploads/2024/02/diadikasia_xeirismou_kataggelias_epivati_2021_782apofasi-93_2023.pdf#page=3",
+    "legal_reference": "Απόφαση 93/2023 · Δείτε πότε εξετάζει η Αρχή την καταγγελία και τι πρέπει να περιέχει.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_rail_review",
+    "legal_reference_en": "Decision 93/2023 · Check when the regulator considers a complaint and what to include."
+  },
+  {
+    "id": "src_rail_common",
+    "title_el": "Έντυπο της ΕΕ για εισιτήρια τρένου",
+    "title_en": "EU rail refund and compensation form",
+    "url": "https://transport.ec.europa.eu/reimbursement-and-compensation-requests-form_en",
+    "legal_reference": "Κατεβάστε το έντυπο σε γλώσσα της ΕΕ και στείλτε το στην εταιρεία. Η Επιτροπή δεν παραλαμβάνει αιτήματα επιβατών μέσω αυτής της σελίδας.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_rail_common",
+    "legal_reference_en": "Download the form in an EU language and send it to the operator. This page does not submit your claim to the Commission."
+  },
+  {
+    "id": "src_rail_request_form",
+    "title_el": "Εκτελεστικός κανονισμός 2024/949 · Κοινό έντυπο",
+    "title_en": "Implementing Regulation 2024/949 · Common form",
+    "url": "https://publications.europa.eu/resource/cellar/2e439849-f091-11ee-8e14-01aa75ed71a1.0005.01/DOC_1#page=3",
+    "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:400f0f700a5c7746e8a0ae2401f75992c1dbaa0a1c3f2313672cf33c59a774fc",
+    "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
+    "celex": "32024R0949",
+    "provisions": [
+      {
+        "article": "1",
+        "page": 2,
+        "text_el": "Το κοινό έντυπο της ΕΕ για επιστροφή χρημάτων ή αποζημίωση σε ταξίδι με τρένο υποβάλλεται σε χαρτί ή ηλεκτρονικά.",
+        "text_en": "You can submit the EU form for a rail refund or compensation on paper or electronically.",
+        "guide_ids": [
+          "proc_rail_cancel",
+          "proc_rail_delay",
+          "proc_rail_connection"
+        ]
+      },
+      {
+        "article": "2",
+        "page": 2,
+        "text_el": "Στον ιστότοπο της Ευρωπαϊκής Επιτροπής θα βρείτε το έντυπο σε όλες τις επίσημες γλώσσες της ΕΕ και σε προσβάσιμη μορφή.",
+        "text_en": "The European Commission’s website has the form in all official EU languages and in an accessible format.",
+        "guide_ids": [
+          "proc_rail_cancel",
+          "proc_rail_delay",
+          "proc_rail_connection"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "src_rail_changes",
+    "title_el": "Hellenic Train · Ακύρωση ή αλλαγή εισιτηρίου",
+    "title_en": "Hellenic Train · Ticket cancellation and changes",
+    "url": "https://www.hellenictrain.gr/eksypiretisi-epivaton/akyroseis-allages-eisitirion/",
+    "legal_reference": "Δείτε ποια εισιτήρια αλλάζουν, πότε επιστρέφεται το αντίτιμο και πώς υποβάλλετε το αίτημα.",
+    "retrieved_at": "2026-12-29",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_rail_changes",
+    "legal_reference_en": "Check which tickets can be changed or refunded and how to ask."
+  },
+  {
+    "id": "src_stasy_lifts",
+    "title_el": "ΣΤΑΣΥ · Ανελκυστήρες ανά σταθμό",
+    "title_en": "STASY · Lift status by station",
+    "url": "https://www.stasy.gr/elevators/",
+    "legal_reference": "Δείτε ποιοι σταθμοί είναι προσβάσιμοι και πού δεν υπάρχουν διαθέσιμα στοιχεία.",
+    "retrieved_at": "2026-12-29",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_stasy_lifts",
+    "legal_reference_en": "Check which stations are accessible and where status information is unavailable."
+  },
+  {
+    "id": "src_rail_contact",
+    "title_el": "Hellenic Train · Τηλεφωνική επικοινωνία για βοήθεια",
+    "title_en": "Hellenic Train · Request assistance by phone",
+    "url": "https://www.hellenictrain.gr/organosi-taksidiou/eksypiretisi-amea-amk/programmatismos-metakinisis-amea/",
+    "legal_reference": "Δείτε το τηλέφωνο, τις ώρες εξυπηρέτησης και τη χρέωση που αναφέρει η εταιρεία.",
+    "retrieved_at": "2026-12-29",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_rail_contact",
+    "legal_reference_en": "Check the contact number, opening hours and call charge listed by the operator."
   }
 ]

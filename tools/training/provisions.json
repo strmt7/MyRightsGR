@@ -1064,5 +1064,174 @@
       "The ticket issuer and I still disagree. Can I try mediation?",
       "You can approach the Consumer Ombudsman. Check the filing conditions and time limit first."
     ]
+  },
+  {
+    "source": "src_eu_rail",
+    "article": "12",
+    "page": 16,
+    "el": [
+      "Το πρακτορείο λέει ότι μου εξήγησε πως έχω δύο συμβάσεις. Πώς το αποδεικνύω;",
+      "Το πρακτορείο που σας πούλησε τα εισιτήρια πρέπει να αποδείξει ότι σας ενημέρωσε πριν από την αγορά. Ζητήστε το σχετικό σημείο της κράτησης."
+    ],
+    "en": [
+      "The travel agent says it told me the tickets were separate. Do I have to prove it didn’t?",
+      "The agent that sold you the tickets must show it told you before you bought them. Ask for the notice you could keep with your booking."
+    ]
+  },
+  {
+    "source": "src_eu_rail",
+    "article": "18",
+    "page": 18,
+    "el": [
+      "Θα φτάσω μία ώρα αργότερα αλλά θέλω να πάω αύριο. Γίνεται;",
+      "Αν η αναμενόμενη καθυστέρηση στον τελικό προορισμό είναι 60 λεπτά, μπορείτε να ζητήσετε άλλη ημερομηνία με ανάλογους όρους χωρίς επιβάρυνση."
+    ],
+    "en": [
+      "They say I’ll get there an hour late. Can I travel tomorrow instead?",
+      "An expected delay of 60 minutes at your final destination meets the time threshold. You can ask for a later date that works for you, under comparable conditions at no extra cost."
+    ]
+  },
+  {
+    "source": "src_eu_rail",
+    "article": "19",
+    "page": 19,
+    "el": [
+      "Με έβαλαν σε άλλο τρένο και τελικά έφτασα 50 λεπτά αργότερα. Μου δίνουν το 25%;",
+      "Για το 25% χρειάζονται τουλάχιστον 60 λεπτά καθυστέρηση στην άφιξη. Με τα 50 λεπτά που αναφέρετε δεν συμπληρώνεται το όριο."
+    ],
+    "en": [
+      "My replacement train got me there 50 minutes late. Is that enough for a quarter of the fare?",
+      "No. On this journey the 25% rate starts at 60 minutes. You arrived 50 minutes late after changing trains."
+    ]
+  },
+  {
+    "source": "src_eu_rail",
+    "article": "20",
+    "page": 21,
+    "el": [
+      "Το τρένο ακυρώθηκε και μου λένε να περιμένω ως αύριο. Τι να ζητήσω;",
+      "Αν χρειάζεται να διανυκτερεύσετε και είναι εφικτό, ζητήστε κατάλυμα και μεταφορά. Ρωτήστε και για φαγητό ανάλογα με την αναμονή."
+    ],
+    "en": [
+      "They’ve cancelled the train and told me to wait until tomorrow. What can I ask for?",
+      "If an overnight stay is necessary and arrangements are feasible, ask for accommodation and transport. Ask about meals for the wait too, if they can reasonably be provided."
+    ]
+  },
+  {
+    "source": "src_eu_rail",
+    "article": "21",
+    "page": 22,
+    "el": [
+      "Χρησιμοποιώ αμαξίδιο. Επιτρέπεται να μου χρεώσουν κάτι παραπάνω για να βγάλω εισιτήριο;",
+      "Η κράτηση και η έκδοση εισιτηρίου γίνονται χωρίς πρόσθετη χρέωση λόγω αναπηρίας ή μειωμένης κινητικότητας."
+    ],
+    "en": [
+      "I use a wheelchair. Can they charge extra to issue my ticket?",
+      "There is no extra charge for booking or issuing a ticket because of disability or reduced mobility."
+    ]
+  },
+  {
+    "source": "src_eu_rail",
+    "article": "22",
+    "page": 22,
+    "el": [
+      "Χτες μου είπαν να φέρω συνοδό. Αν ζητήσω εξήγηση σήμερα, από πότε μετρά η προθεσμία;",
+      "Από χτες, όταν έθεσαν τον όρο. Ζητήστε τώρα γραπτή εξήγηση. Οι 5 εργάσιμες ημέρες μετρούν από την επιβολή του όρου."
+    ],
+    "en": [
+      "They made a companion a condition yesterday. If I ask for reasons today, when does the clock start?",
+      "Yesterday, when they imposed the condition. Ask for the reasons in writing now. The 5 working days run from when they told you a companion was required."
+    ]
+  },
+  {
+    "source": "src_eu_rail",
+    "article": "23",
+    "page": 22,
+    "el": [
+      "Η εταιρεία επιμένει ότι πρέπει να έχω συνοδό στο τρένο. Πληρώνει και εκείνος;",
+      "Αφού τον απαιτεί η ίδια η εταιρεία, ο συνοδός ταξιδεύει δωρεάν και, αν είναι εφικτό, κάθεται δίπλα σας."
+    ],
+    "en": [
+      "The operator insists I bring a companion. Does my companion pay?",
+      "If the operator requires the companion, they travel free and should be seated next to you where practicable."
+    ]
+  },
+  {
+    "source": "src_eu_rail",
+    "article": "24",
+    "page": 23,
+    "el": [
+      "Ξέχασα να ζητήσω βοήθεια για την επιβίβαση και φεύγω σε λίγο. Είναι αργά;",
+      "Ζητήστε βοήθεια τώρα. Ακόμη και χωρίς την ειδοποίηση 24 ώρες πριν, η εταιρεία και ο σταθμός πρέπει να κάνουν κάθε εύλογη προσπάθεια για να ταξιδέψετε."
+    ],
+    "en": [
+      "I forgot to request boarding assistance and I’m leaving soon. Is it too late to ask?",
+      "Ask now. Even without 24 hours’ notice, the operator and station manager must still make every reasonable effort to help you travel."
+    ]
+  },
+  {
+    "source": "src_eu_rail",
+    "article": "25",
+    "page": 24,
+    "el": [
+      "Το προσωπικό του σταθμού έσπασε το βοήθημά μου. Τι γίνεται ώσπου να επισκευαστεί;",
+      "Ζητήστε προσωρινό βοήθημα αν το χρειάζεστε άμεσα. Αν δεν σας το δώσουν, κρατήστε αποδείξεις για το εύλογο κόστος και ζητήστε και τα έξοδα επισκευής."
+    ],
+    "en": [
+      "Station staff damaged my mobility aid. What can I do while it’s being repaired?",
+      "If you need a replacement now, ask the station manager for a temporary one. If none is provided, keep receipts for reasonable costs and claim the repair costs too."
+    ]
+  },
+  {
+    "source": "src_eu_rail",
+    "article": "28",
+    "page": 25,
+    "el": [
+      "Το παράπονο παραδόθηκε στην εταιρεία πριν από έναν μήνα. Αρκεί να μου πουν ότι το παρέλαβαν;",
+      "Μέσα σε 1 μήνα από την παραλαβή πρέπει να απαντήσουν αιτιολογημένα ή, αν υπάρχει λόγος, να σας ενημερώσουν για απάντηση εντός 3 μηνών συνολικά."
+    ],
+    "en": [
+      "It’s a month since the operator got my complaint. Is an acknowledgement enough?",
+      "Within 1 month of receipt they owe you a reasoned reply or, in justified cases, notice that they will answer within 3 months of receipt."
+    ]
+  },
+  {
+    "source": "src_eu_rail",
+    "article": "33",
+    "page": 27,
+    "el": [
+      "Το παράπονο απορρίφθηκε. Πρέπει να περιμένω τρεις μήνες για να απευθυνθώ στην αρχή;",
+      "Μπορείτε να απευθυνθείτε στην αρχή τώρα. Έχετε 3 μήνες από τότε που μάθατε για την απόρριψη. Η αναμονή αφορά την περίπτωση που δεν ήρθε απάντηση."
+    ],
+    "en": [
+      "They’ve rejected my complaint. Must I wait three months to contact the authority?",
+      "You can contact the authority now. You have 3 months from when you learned of the rejection. The waiting period applies if there is no reply."
+    ]
+  },
+  {
+    "source": "src_rail_request_form",
+    "article": "1",
+    "page": 2,
+    "el": [
+      "Χρειάζεται να εκτυπώσω το ευρωπαϊκό έντυπο για την αποζημίωση;",
+      "Μπορείτε να υποβάλετε το κοινό έντυπο και ηλεκτρονικά. Η εκτύπωση δεν είναι απαραίτητη."
+    ],
+    "en": [
+      "Do I have to print the EU rail compensation form?",
+      "You can submit the common form electronically or on paper. You don’t have to print it."
+    ]
+  },
+  {
+    "source": "src_rail_request_form",
+    "article": "2",
+    "page": 2,
+    "el": [
+      "Υπάρχει προσβάσιμη έκδοση του εντύπου επιστροφής χρημάτων για τρένα;",
+      "Η Ευρωπαϊκή Επιτροπή διαθέτει και προσβάσιμη έκδοση στον ιστότοπό της. Θα βρείτε το έντυπο σε όλες τις επίσημες γλώσσες της ΕΕ."
+    ],
+    "en": [
+      "Is an accessible version of the EU rail refund form available?",
+      "Yes. The European Commission provides an accessible version on its website. The form is available in all official EU languages."
+    ]
   }
 ]

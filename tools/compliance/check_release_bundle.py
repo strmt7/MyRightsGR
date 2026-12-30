@@ -55,7 +55,37 @@ def verify_no_gazette(bundle: zipfile.ZipFile) -> None:
 def verify_revision(metadata: bytes, head: bytes) -> None:
     require(re.fullmatch(rb"(?:[a-f0-9]{40}|[a-f0-9]{64})", head) is not None, "Invalid source revision")
     expected = (b'repositories { system: GIT local_root_path: "$PROJECT_DIR" revision: "' + head + b'" }')
-    require(b" ".join(metadata.split()) == expected, "Bundle must identify only the current Git revision")
+    require(b" ".join(metadata.split()) == expected, "Artifact must identify only the current Git revision")
+
+
+def clean_revision() -> bytes:
+    require(not subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT),
+            "Check the artifact from a clean working tree")
+    return subprocess.check_output(["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT).strip()
+
+
+def verify_build_source(archive: zipfile.ZipFile, head: bytes, *, apk: bool) -> None:
+    marker = "META-INF/version-control-info.textproto"
+    path = marker if apk else "base/root/" + marker
+    matches = [name for name in archive.namelist() if name.endswith(marker)]
+    require(matches == [path], "Missing or ambiguous source revision")
+    require(archive.getinfo(path).file_size <= 1024, "Unexpected source revision record")
+    verify_revision(archive.read(path), head)
+
+
+def verify_assistant_content(archive: zipfile.ZipFile, assets: Path) -> None:
+    # The assistant has its own license overlay, checked against its dependency graph.
+    files = [assets / name for name in ("catalog.json", "catalog_manifest.json")]
+    files.extend(sorted((assets / "languages").glob("*.json")))
+    expected = {"assets/" + p.relative_to(assets).as_posix(): p for p in files}
+    names = archive.namelist()
+    require(len(names) == len(set(names)), "Duplicate assistant entries")
+    actual = {name for name in names if name.startswith(("assets/catalog", "assets/languages/"))
+              and not name.endswith("/")}
+    require(len(files) > 2 and actual == expected.keys(), "Unexpected assistant catalog or language inventory")
+    for name, file in expected.items():
+        require(archive.getinfo(name).file_size == file.stat().st_size and archive.read(name) == file.read_bytes(),
+                f"Assistant content differs from checkout: {name}")
 
 
 PRIVACY_FLAGS = {
@@ -158,9 +188,7 @@ def main() -> None:
     args = parser.parse_args()
     if not args.production and (args.upload_certificate_sha256 or args.catalog_public_key):
         parser.error("Use --production to check launch evidence")
-    require(not subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT),
-            "Check the release bundle from a clean working tree")
-    head = subprocess.check_output(["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT).strip()
+    head = clean_revision()
     base = ["java", "-Xmx384m", "-jar", str(args.bundletool)]
     target = "--bundle=" + str(args.bundle)
     subprocess.run(base + ["validate", target], check=True, stdout=subprocess.DEVNULL)
@@ -175,7 +203,7 @@ def main() -> None:
         verify_no_gazette(bundle)
         verify_play_mapping(bundle)
         print(f"Checked {verify_archive(bundle, assistant=False)} release libraries for 16 KiB pages")
-        verify_revision(bundle.read("base/root/META-INF/version-control-info.textproto"), head)
+        verify_build_source(bundle, head, apk=False)
         expected = {p.relative_to(APP / "src/main/assets").as_posix()
                     for p in (APP / "src/main/assets").rglob("*") if p.is_file()}
         packaged = {name.removeprefix("base/assets/") for name in names

@@ -31,9 +31,9 @@ try:
 finally:
     sys.path.pop(0)
 
-# First build that knows the new ferry questions and binds step links to articles.
+# First build with the rail follow-ups and article-specific links in chat.
 # Raise this when an older app could not present a new catalogue correctly.
-MIN_APP_VERSION = 5
+MIN_APP_VERSION = 6
 DATA_DIR = ROOT / "data"
 ANDROID_ASSETS = ROOT / "apps" / "android" / "app" / "src" / "main" / "assets"
 SCHEMA_PATH = DATA_DIR / "schemas" / "catalog.schema.json"

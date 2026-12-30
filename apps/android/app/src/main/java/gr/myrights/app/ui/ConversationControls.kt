@@ -91,7 +91,7 @@ internal fun MessageBubble(
                         Icon(if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
                     }
                     if (expanded) {
-                        if (step != null) StepLinks(step.sourceIds, catalog, greek)
+                        if (step != null) StepLinks(step, catalog, greek, includeSupporting = true)
                         else References(guide, catalog, greek)
                     }
                 } }

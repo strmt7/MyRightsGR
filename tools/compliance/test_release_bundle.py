@@ -2,6 +2,8 @@
 from datetime import date, datetime, timezone
 import hashlib
 import io
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import zipfile
 import unittest
 from xml.etree import ElementTree as ET
@@ -100,6 +102,45 @@ class ReleaseBundleTest(unittest.TestCase):
                     check.verify_revision(stale, revision)
         with self.assertRaises(SystemExit):
             check.verify_revision(repository(b"abc"), b"abc")
+
+    def test_preview_and_release_require_their_own_current_metadata(self):
+        head = b"c" * 64
+        marker = "META-INF/version-control-info.textproto"
+        for apk in (True, False):
+            path = marker if apk else "base/root/" + marker
+            with zipfile.ZipFile(io.BytesIO(), "w") as archive:
+                with self.assertRaises(SystemExit):
+                    check.verify_build_source(archive, head, apk=apk)
+                archive.writestr(path, repository(head))
+                check.verify_build_source(archive, head, apk=apk)
+                for other, kind in [(b"d" * 64, apk), (head, not apk)]:
+                    with self.assertRaises(SystemExit):
+                        check.verify_build_source(archive, other, apk=kind)
+                archive.writestr("extra/" + marker, repository(head))
+                with self.assertRaises(SystemExit):
+                    check.verify_build_source(archive, head, apk=apk)
+
+    def test_assistant_needs_the_current_guide_and_every_language(self):
+        with TemporaryDirectory() as root:
+            assets = Path(root) / "assets"
+            (assets / "languages").mkdir(parents=True)
+            data = ("catalog.json", "catalog_manifest.json", "languages/ro.json", "languages/tr.json")
+            with zipfile.ZipFile(io.BytesIO(), "w") as archive:
+                for name in data:
+                    (assets / name).write_bytes(b"v2")
+                for name in data:
+                    with self.assertRaises(SystemExit):
+                        check.verify_assistant_content(archive, assets)
+                    archive.writestr("assets/" + name, b"v2")
+                check.verify_assistant_content(archive, assets)
+                for name in data:
+                    (assets / name).write_bytes(b"v3")
+                    with self.assertRaises(SystemExit):
+                        check.verify_assistant_content(archive, assets)
+                    (assets / name).write_bytes(b"v2")
+                archive.writestr("assets/languages/old.json", b"v1")
+                with self.assertRaises(SystemExit):
+                    check.verify_assistant_content(archive, assets)
 
     def test_publisher_text_and_menu_must_match(self):
         digest = hashlib.sha256(b"example").hexdigest()

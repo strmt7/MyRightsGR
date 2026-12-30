@@ -291,6 +291,26 @@ internal class Intake {
                     else -> true
                 }
             }
+            "rail" -> {
+                val issue = choices["rail_issue"]
+                val disrupted = issue == "cancel" || issue == "delay"
+                return when (key) {
+                    "rail_progress" -> disrupted
+                    "rail_wait" -> disrupted && choices["rail_progress"] == "waiting"
+                    "rail_late", "rail_cause" -> disrupted && choices["rail_progress"] == "travel"
+                    "rail_still" -> disrupted && choices["rail_progress"] == "travel" &&
+                        choices["rail_late"] == "two" && choices["rail_cause"] == "technical"
+                    "rail_contract" -> issue == "connection"
+                    "rail_change" -> issue == "change"
+                    "rail_return" -> issue == "change" && choices["rail_change"] == "ordinary"
+                    "rail_pass" -> issue == "pass"
+                    "rail_list" -> issue == "pass" && choices["rail_pass"] == "regular"
+                    "rail_access" -> issue == "access"
+                    "rail_urban" -> issue == "urban"
+                    "rail_reply" -> issue == "station" || issue == "complaint"
+                    else -> true
+                }
+            }
             "public_admin" -> Unit
             else -> return true
         }

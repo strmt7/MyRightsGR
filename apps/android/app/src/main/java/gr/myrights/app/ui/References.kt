@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.collectionItemInfo
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import gr.myrights.domain.GuideStep
 import gr.myrights.domain.ProvisionNote
 import gr.myrights.domain.SourceRecord
 import gr.myrights.domain.Walkthrough
@@ -64,18 +65,24 @@ internal fun GuideSteps(walk: Walkthrough, catalog: CatalogPackage, greek: Boole
                         style = fonts.titleSmall, color = colors.primary)
                     Text(if (greek) item.textEl else tr(item.textEn), Modifier.weight(1f), style = fonts.bodyMedium)
                 }
-                item.linkId?.let { id ->
-                    catalog.sourceById(id)?.let { source ->
-                        if (item.linkArticle == null) {
-                            ReferenceLink(id, catalog, greek, if (greek) source.titleEl else tr(source.titleEn))
-                        } else {
-                            source.articleNote(requireNotNull(item.linkArticle))?.let { note ->
-                                ArticleStepLink(source, note, greek)
-                            }
-                        }
-                    }
-                }
+                StepLinks(item, catalog, greek)
             }
+        }
+    }
+}
+
+// A single step in chat includes all supporting sources. In a full guide
+// those appear below it. Use the same article target in either layout.
+@Composable
+internal fun StepLinks(item: GuideStep, catalog: CatalogPackage, greek: Boolean, includeSupporting: Boolean = false) {
+    val ids = if (includeSupporting) item.sourceIds else listOfNotNull(item.linkId)
+    for (id in ids) {
+        val source = catalog.sourceById(id) ?: continue
+        val article = item.linkArticle?.takeIf { id == item.linkId }
+        if (article == null) {
+            ReferenceLink(id, catalog, greek, if (greek) source.titleEl else tr(source.titleEn))
+        } else {
+            source.articleNote(article)?.let { ArticleStepLink(source, it, greek) }
         }
     }
 }

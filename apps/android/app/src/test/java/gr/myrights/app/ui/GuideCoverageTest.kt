@@ -242,6 +242,83 @@ class GuideCoverageTest {
         println("Checked $leaves terminal answer combinations and ${seen.size} distinct explanations")
     }
 
+    @Test fun railCorrectionsRemoveEveryDescendantOfAnObsoleteAnswer() {
+        val form = Intake().apply {
+            choose(sectors.single { it.key == "rail" })
+            answer("rail_issue", "delay")
+            answer("rail_progress", "travel")
+            answer("rail_late", "two")
+            answer("rail_cause", "technical")
+            answer("rail_still", "over")
+        }
+        fun result() = engine.route(form.facts())
+        fun advice() = result().advice.associate { it.note.factKey to it.note.answer }
+        val original = form.facts()
+        assertEquals("over", advice()["rail_still"])
+        for (replacement in listOf(
+            "rail_late" to "one", "rail_cause" to "strike", "rail_progress" to "waiting", "rail_issue" to "pass"
+        )) {
+            val forged = original + replacement
+            assertFalse(engine.route(forged).advice.any { it.note.factKey == "rail_still" })
+        }
+        form.answer("rail_late", "one")
+        assertFalse("rail_still" in form.answers)
+        assertEquals("technical", advice()["rail_cause"])
+        form.answer("rail_late", "two")
+        assertEquals(listOf("rail_still"), result().optionalQuestions)
+        form.answer("rail_still", "more")
+        form.answer("rail_progress", "waiting")
+        assertEquals(mapOf("rail_progress" to "waiting"), advice())
+        assertEquals(listOf("rail_wait"), result().optionalQuestions)
+        assertTrue(listOf("rail_late", "rail_cause", "rail_still").none { it in form.answers })
+        form.answer("rail_wait", "after")
+        form.answer("rail_progress", "refund")
+        assertEquals(mapOf("rail_progress" to "refund"), advice())
+        assertFalse("rail_wait" in form.answers)
+        form.answer("rail_issue", "change")
+        form.answer("rail_change", "ordinary")
+        form.answer("rail_return", "exact")
+        assertEquals("exact", advice()["rail_return"])
+        form.answer("rail_change", "discount")
+        assertEquals(mapOf("rail_change" to "discount"), advice())
+        assertFalse("rail_return" in form.answers)
+        form.answer("rail_issue", "pass")
+        form.answer("rail_pass", "regular")
+        form.answer("rail_list", "included")
+        form.answer("rail_pass", "short")
+        assertEquals(mapOf("rail_pass" to "short"), advice())
+        assertFalse("rail_list" in form.answers)
+        form.answer("rail_issue", "complaint")
+        assertEquals(listOf("rail_reply"), result().optionalQuestions)
+        assertTrue(advice().isEmpty())
+    }
+
+    @Test fun railwayOutcomesDistinguishPaymentAccessAndEscalation() {
+        val links = mapOf(
+            "delay" to "src_rail_payment", "connection" to "src_rail_payment",
+            "change" to "src_rail_changes", "pass" to "src_rail_pass",
+            "access" to "src_rail_assistance", "station" to "src_rail_station",
+            "urban" to "src_rail_stasy", "complaint" to "src_railgr"
+        )
+        for ((key, expected) in links) {
+            val p = requireNotNull(catalog.procedureById("proc_rail_$key"))
+            assertEquals(key, expected, p.readingSourceId)
+            val steps = requireNotNull(p.walkthrough).items
+            assertTrue(key, steps.any { it.linkId == expected })
+            assertTrue(key, p.deadlineRule?.isVerified != true)
+            if (key == "change") continue
+            assertTrue(key, steps.any { it.linkId == "src_railgr" })
+        }
+        val complaint = requireNotNull(catalog.procedureById("proc_rail_complaint"))
+        val reasons = complaint.advice.associate { it.answer to it.reasonEl }
+        assertTrue(reasons.getValue("expired").contains("περιστατικό"))
+        assertTrue(reasons.getValue("silent").contains("υποβολή"))
+        assertTrue(reasons.getValue("late").contains("απόρριψη"))
+        val delay = requireNotNull(catalog.procedureById("proc_rail_delay"))
+        val articlePages = requireNotNull(delay.walkthrough).items.mapNotNull { it.linkArticle }
+        assertEquals(listOf("18", "20", "19"), articlePages)
+    }
+
     @Test fun changingTheCrossingDropsAmountsThatNoLongerApply() {
         val form = Intake().apply {
             choose(sectors.single { it.key == "ferry" })

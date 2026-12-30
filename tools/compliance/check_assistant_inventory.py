@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
-from check_release_bundle import require, verify_notices
+from check_release_bundle import clean_revision, require, verify_assistant_content, verify_build_source, verify_notices
 from generate_sbom import APP, LICENSES, evaluation, graph
 
 
@@ -22,5 +22,7 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--apk", type=Path, required=True)
     with ZipFile(parser.parse_args().apk) as artifact:
+        verify_build_source(artifact, clean_revision(), apk=True)
+        verify_assistant_content(artifact, APP / "src/main/assets")
         verify(artifact, play=False, prefix="assets/")
-    print("Verified local assistant license inventory and publisher notices")
+    print("Verified assistant revision, offline content, license inventory and publisher notices")

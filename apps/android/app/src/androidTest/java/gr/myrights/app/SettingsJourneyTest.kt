@@ -48,7 +48,13 @@ import gr.myrights.app.ui.LocalOptions
 import gr.myrights.app.ui.Personalization
 import gr.myrights.app.ui.ReadingSize
 import gr.myrights.app.ui.SettingsSection
+import gr.myrights.app.ui.GuideKey
+import gr.myrights.app.ui.GuideSequence
 import gr.myrights.app.ui.GuideSteps
+import gr.myrights.app.ui.GuidedStep
+import gr.myrights.app.ui.MessageBubble
+import gr.myrights.app.ui.StepPosition
+import gr.myrights.app.ui.Turn
 import gr.myrights.app.ui.CitationDetails
 import gr.myrights.app.ui.sourceButtonLabel
 import gr.myrights.app.ui.stepArticleTitle
@@ -1700,6 +1706,46 @@ class SettingsJourneyTest {
         }
     }
 
+    @Test fun trainDelayCorrectionDropsTheBreakdownThresholdAndKeepsTheCause() = fixture { scenario ->
+        openUnpinnedTopic("Τρένα")
+        val page = compose.onNodeWithTag("guide-page")
+        fun choose(field: String, option: String) {
+            answerGuide(field, "Επιλέξτε απάντηση")
+            tapSetting(option)
+        }
+        choose("rail_issue", "Το τρένο καθυστέρησε")
+        choose("rail_progress", "Έφτασα στον προορισμό μου χωρίς επιστροφή χρημάτων για τη διαδρομή")
+        answerGuide("rail_late", "120 λεπτά ή περισσότερο")
+        choose("rail_cause", "Το τρένο της Hellenic Train ακινητοποιήθηκε λόγω βλάβης")
+        answerGuide("rail_still", "Από 120 έως και 180 λεπτά")
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        tapSetting("Συνέχεια")
+        val reason = "reason-proc_rail_delay-"
+        page.performScrollToNode(hasTestTag(reason + "rail_still"))
+        compose.onNodeWithTag(reason + "rail_still").performScrollTo().assertIsDisplayed()
+            .assertTextContains("δεν ξεπέρασε τα 180 λεπτά", substring = true)
+        page.performScrollToNode(hasTestTag("correct-rail_late"))
+        compose.onNodeWithTag("correct-rail_late").performScrollTo().performClick()
+        compose.onNode(hasTextExactly("Από 60 έως 119 λεπτά") and hasAnyAncestor(hasTestTag("edit-rail_late")))
+            .performScrollTo().performClick()
+        compose.waitForIdle()
+        page.performScrollToNode(hasTestTag(reason + "rail_late"))
+        compose.onNodeWithTag(reason + "rail_late").performScrollTo().assertIsDisplayed()
+            .assertTextContains("Από 60 έως 119 λεπτά", substring = true)
+        compose.onNodeWithTag(reason + "rail_still").assertDoesNotExist()
+        for (id in listOf("step-src_eu_rail-18", "step-src_eu_rail-19", "source-src_rail_payment")) {
+            page.performScrollToNode(hasTestTag(id))
+            compose.onNodeWithTag(id).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        }
+        scenario.onActivity {
+            val facts = ViewModelProvider(it)[Session::class.java].intake.facts()
+            assertFalse("rail_still" in facts)
+            assertEquals("technical", facts["rail_cause"])
+            assertEquals("one", facts["rail_late"])
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
     @Test fun ferryArrivalCorrectionReplacesTheThresholdAndKeepsTheCause() = fixture { scenario ->
         openUnpinnedTopic("Πλοία")
         val page = compose.onNodeWithTag("guide-page")
@@ -2368,7 +2414,13 @@ class SettingsJourneyTest {
                     compose.onNode(androidx.compose.ui.test.hasText(step.textEl) and hasAnyAncestor(card)).assertExists()
                 }
                 for (id in p.sourceIds) {
-                    compose.onNode(hasTestTag("source-" + id) and hasAnyAncestor(card)).assertHasClickAction()
+                    val links = p.walkthrough?.items.orEmpty().filter { it.linkId == id }
+                    if (links.isEmpty() || links.any { it.linkArticle == null }) {
+                        compose.onNode(hasTestTag("source-$id") and hasAnyAncestor(card)).assertHasClickAction()
+                    }
+                    for (article in links.mapNotNull { it.linkArticle }) {
+                        compose.onNode(hasTestTag("step-$id-$article") and hasAnyAncestor(card)).assertHasClickAction()
+                    }
                 }
                 title.performClick()
                 seen += p.id
@@ -2571,8 +2623,12 @@ class SettingsJourneyTest {
         val requests = mutableListOf<android.content.Intent>()
         for (guide in catalog.procedures) {
             val walk = guide.walkthrough ?: continue
-            val linked = walk.items.filter { it.linkArticle != null }
+            val linked = walk.items.indices.filter { walk.items[it].linkArticle != null }
             if (linked.isEmpty()) continue
+            val key = GuideKey(catalog.catalogVersion, guide.id, emptyMap())
+            val sequence = if (walk.alternatives) null else GuideSequence(key, walk)
+            val page = androidx.compose.runtime.mutableStateOf<Int?>(null)
+            val history = androidx.compose.runtime.mutableStateOf(false)
             scenario.onActivity { activity ->
                 // Keep every ACTION_VIEW inside this test even if a browser is installed.
                 val recorder = object : android.content.ContextWrapper(activity) {
@@ -2584,14 +2640,22 @@ class SettingsJourneyTest {
                     CompositionLocalProvider(androidx.compose.ui.platform.LocalContext provides recorder) {
                         MyRightsTheme {
                             Column(Modifier.verticalScroll(rememberScrollState())) {
-                                GuideSteps(walk, catalog, true)
+                                val index = page.value
+                                when {
+                                    index == null -> GuideSteps(walk, catalog, true)
+                                    history.value -> MessageBubble(
+                                        Turn(walk.items[index].textEl, procedureId = guide.id, stepIndex = index),
+                                        catalog, true, last = false, editable = false, edit = {}, chooseEdition = null
+                                    )
+                                    else -> GuidedStep(requireNotNull(sequence), StepPosition(key, index), catalog, true) { _, _ -> }
+                                }
                             }
                         }
                     }
                 }
             }
-            compose.waitForIdle()
-            for (step in linked) {
+            fun checkLink(index: Int) {
+                val step = walk.items[index]
                 val id = requireNotNull(step.linkId)
                 val src = requireNotNull(catalog.sourceById(id))
                 val article = src.provisions.single { it.article == step.linkArticle }
@@ -2605,6 +2669,21 @@ class SettingsJourneyTest {
                     assertNull(request.extras)
                     assertNull(request.clipData)
                 }
+            }
+            for (index in linked) checkLink(index)
+            if (sequence == null) continue
+            for (index in linked) {
+                compose.runOnIdle {
+                    page.value = index
+                    history.value = false
+                }
+                for (id in walk.items[index].sourceIds.filterNot { it == walk.items[index].linkId }) {
+                    compose.onNodeWithTag("source-$id").assertHasClickAction()
+                }
+                checkLink(index)
+                compose.runOnIdle { history.value = true }
+                compose.onNodeWithTag("chat-sources-$index").performScrollTo().performClick()
+                checkLink(index)
             }
         }
         assertTrue(requests.size > 1)

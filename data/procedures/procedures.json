@@ -7975,8 +7975,8 @@
     "territorial_scope": "GR",
     "title_el": "Ακύρωση δρομολογίου τρένου",
     "title_en": "When your train is cancelled",
-    "summary_el": "Ζητήστε από τη σιδηροδρομική εταιρεία να σας ενημερώσει γραπτώς αν μπορείτε να πάρετε πίσω το αντίτιμο του εισιτηρίου ή να συνεχίσετε το ταξίδι σας με άλλο τρόπο.",
-    "summary_en": "Ask the train operator to explain in writing what options you have for a refund or for continuing your journey.",
+    "summary_el": "Αν η εταιρεία ακύρωσε το τρένο σας, ρωτήστε πότε θα φτάσετε με το επόμενο δρομολόγιο. Από την αναμενόμενη ώρα άφιξης εξαρτάται αν μπορείτε να επιλέξετε επιστροφή χρημάτων ή άλλη διαδρομή βάσει του άρθρου 18.",
+    "summary_en": "If the operator cancelled your train, ask when the next service would get you there. Your expected arrival time determines whether Article 18 gives you a choice between a refund and another route.",
     "keywords": [
       "τρένο",
       "τρένου",
@@ -8002,10 +8002,10 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε τι ισχύει για το εισιτήριό σας και αν το συγκεκριμένο δρομολόγιο εξαιρείται."
+      "Αν πήρατε πίσω το αντίτιμο βάσει του άρθρου 18, δεν προβλέπεται και αποζημίωση καθυστέρησης του άρθρου 19 για την ίδια διαδρομή."
     ],
     "exclusions_en": [
-      "Check your ticket type and whether any exceptions apply to this rail service."
+      "If your fare was refunded under Article 18, Article 19 does not also provide delay compensation for the same journey."
     ],
     "warnings_el": [],
     "warnings_en": [],
@@ -8023,36 +8023,492 @@
       "unit": "calendar_months",
       "is_verified": false,
       "suspends_other_deadlines": false,
+      "note_el": "Για παράπονο βάσει του άρθρου 28 έχετε 3 μήνες από το περιστατικό. Αν απορριφθεί, το τρίμηνο για την αρμόδια αρχή αρχίζει όταν μάθετε για την απόρριψη. Χωρίς απάντηση, απευθυνθείτε στην αρχή αφού περάσουν 3 μήνες από την υποβολή.",
+      "note_en": "For complaints under Article 28, you have 3 months from the incident. If your complaint is rejected, the 3 months to contact the authority start when you are told of the rejection. If there is no reply, contact the authority once 3 months have passed since filing.",
       "source_ids": [
-        "src_rail"
-      ],
-      "note_el": "Αν ισχύουν οι ευρωπαϊκοί κανόνες, υποβάλετε πρώτα το παράπονο στη σιδηροδρομική εταιρεία μέσα σε 3 μήνες από το περιστατικό. Αν δεν απαντήσει ή διαφωνείτε με την απάντηση, δείτε πώς θα απευθυνθείτε στη ΡΑΣ.",
-      "note_en": "Where EU rules apply, complain first to the rail operator within 3 months of the incident. If you get no reply or disagree with it, check how to contact the Greek rail regulator."
+        "src_railgr",
+        "src_eu_rail",
+        "src_rail_review"
+      ]
     },
     "channel": {
       "channel_type": "information_only",
-      "official_url": "https://ras-el.gr/epivates/",
+      "official_url": "https://ras-el.gr/epivates/#kataggelia",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-26"
+      "verified_at": "2026-12-30"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_rail_cancel",
     "source_ids": [
       "src_rail",
       "src_railgr",
-      "src_eu_rail"
+      "src_eu_rail",
+      "src_rail_review",
+      "src_rail_payment",
+      "src_rail_terms",
+      "src_rail_complaint",
+      "src_rail_request_form",
+      "src_rail_common",
+      "src_rail_pass"
     ],
-    "version": "1.1.0",
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "reading_source_id": "src_railgr",
-    "next_step_el": "Στο γραπτό παράπονο αναφέρετε τον αριθμό του τρένου, τη διαδρομή και το αίτημά σας. Κρατήστε το εισιτήριο, το αποδεικτικό υποβολής και τυχόν απάντηση για την περίπτωση που χρειαστεί να απευθυνθείτε στη Ρυθμιστική Αρχή Σιδηροδρόμων.",
-    "next_step_en": "Include the train number, journey and requested outcome in your written complaint. Keep the ticket, proof of filing and any reply in case you need to contact the Greek railway regulator."
+    "reading_source_id": "src_rail_payment",
+    "advice": [
+      {
+        "fact_key": "rail_progress",
+        "answer": "waiting",
+        "requires": [],
+        "headline_el": "Ζητήστε τώρα τις επιλογές σας για το ταξίδι",
+        "headline_en": "Ask about your travel options now",
+        "reason_el": "Για το άρθρο 18 μετρά η αναμενόμενη άφιξη στον τελικό προορισμό. Δεν χρειάζεται να περάσει πρώτα μία ώρα στην αποβάθρα.",
+        "reason_en": "Article 18 looks at when you expect to reach your destination. You don’t have to wait an hour on the platform first.",
+        "next_el": "Αν αναμένεται να φτάσετε στον τελικό προορισμό τουλάχιστον 60 λεπτά αργότερα, επιλέξτε επιστροφή χρημάτων ή συνέχιση με ανάλογους όρους χωρίς επιβάρυνση, το συντομότερο ή σε μεταγενέστερη ημερομηνία που σας εξυπηρετεί. Αν δεν σας πουν ποιες εναλλακτικές έχετε μέσα σε 100 λεπτά, ελέγξτε την παρ. 3 πριν κλείσετε άλλο τρένο, πούλμαν ή λεωφορείο.",
+        "next_en": "If you can reasonably expect to reach your final destination at least 60 minutes late, choose a refund or travel under comparable conditions at no extra cost, at the earliest opportunity or on a later date that suits you. If no alternatives are communicated within 100 minutes, check paragraph 3 before booking another train, coach or bus.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail"
+        ],
+        "given": {
+          "rail_issue": "cancel"
+        }
+      },
+      {
+        "fact_key": "rail_progress",
+        "answer": "brief",
+        "requires": [],
+        "headline_el": "Η προβλεπόμενη καθυστέρηση είναι κάτω από μία ώρα",
+        "headline_en": "You expect to arrive less than an hour late",
+        "reason_el": "Η πρόβλεψη δεν φτάνει τα 60 λεπτά του άρθρου 18. Σε ακύρωση εξακολουθεί να έχει σημασία η βοήθεια του άρθρου 20 και, για προγραμματισμένη κατάργηση της Hellenic Train, η ενότητα 11 των όρων.",
+        "reason_en": "That estimate is below the 60 minutes in Article 18. For cancellations, check assistance under Article 20 and, for a planned Hellenic Train cancellation, section 11 of its terms.",
+        "next_el": "Ζητήστε νέα εκτίμηση και κρατήστε την ανακοίνωση. Αν φτάσατε ήδη, αλλάξτε την απάντηση για να ελέγξετε την πραγματική καθυστέρηση.",
+        "next_en": "Ask for an updated estimate and save the notice. If you have arrived, change your answer to check the actual delay.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_terms"
+        ],
+        "given": {
+          "rail_issue": "cancel"
+        }
+      },
+      {
+        "fact_key": "rail_progress",
+        "answer": "refund",
+        "requires": [],
+        "headline_el": "Ελέγξτε ποια διαδρομή καλύπτει η επιστροφή χρημάτων",
+        "headline_en": "Check which part of the trip was refunded",
+        "reason_el": "Αν πήρατε πίσω το αντίτιμο βάσει του άρθρου 18, δεν προβλέπεται και αποζημίωση καθυστέρησης του άρθρου 19 για την ίδια διαδρομή.",
+        "reason_en": "If your fare was refunded under Article 18, Article 19 does not also provide delay compensation for the same journey.",
+        "next_el": "Ζητήστε ανάλυση ανά σκέλος. Ελέγξτε χωριστά τα έξοδα που κάνατε για να συνεχίσετε το ταξίδι, με τις αποδείξεις τους.",
+        "next_en": "Ask for a breakdown by leg. Check expenses for arranging onward travel separately and keep the receipts.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "cancel"
+        }
+      },
+      {
+        "fact_key": "rail_progress",
+        "answer": "travel",
+        "requires": [],
+        "headline_el": "Μετρήστε την καθυστέρηση στην άφιξη",
+        "headline_en": "Work out how late you arrived",
+        "reason_el": "Με ενιαίο εισιτήριο μετρά η άφιξη στον τελευταίο σταθμό της κράτησης, ακόμη κι αν αλλάξατε τρένο.",
+        "reason_en": "With a through ticket, use your arrival at the final station on the booking, even if you changed trains.",
+        "next_el": "Συγκρίνετε την ώρα που γράφει το εισιτήριο με την πραγματική και ζητήστε βεβαίωση από την εταιρεία.",
+        "next_en": "Compare the time on the ticket with your actual arrival and ask the operator for confirmation.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_terms"
+        ],
+        "given": {
+          "rail_issue": "cancel"
+        }
+      },
+      {
+        "fact_key": "rail_wait",
+        "answer": "before",
+        "requires": [],
+        "headline_el": "Ζητήστε έγκριση πριν αγοράσετε άλλο εισιτήριο",
+        "headline_en": "Ask for approval before buying another ticket",
+        "reason_el": "Δεν έχουν περάσει ακόμη τα 100 λεπτά που προβλέπει το άρθρο 18 παρ. 3 για να κανονίσετε μόνοι σας άλλη μεταφορά χωρίς προηγούμενη άδεια.",
+        "reason_en": "The 100 minutes in Article 18(3) for arranging your own transport without prior permission have not yet passed.",
+        "next_el": "Ρωτήστε ποια διαδρομή καλύπτει η εταιρεία και ζητήστε να σας το επιβεβαιώσει γραπτώς.",
+        "next_en": "Ask which alternative the operator will cover and get that in writing.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "waiting"
+        }
+      },
+      {
+        "fact_key": "rail_wait",
+        "answer": "after",
+        "requires": [],
+        "headline_el": "Πέρασαν 100 λεπτά χωρίς πρόταση για άλλη διαδρομή",
+        "headline_en": "100 minutes passed without an alternative",
+        "reason_el": "Μετρήστε τα 100 λεπτά από την προγραμματισμένη αναχώρηση του τρένου που καθυστέρησε ή ακυρώθηκε ή από τη χαμένη ανταπόκριση. Αν δεν σας ενημέρωσαν για εναλλακτικές, μπορείτε να κλείσετε άλλο δημόσιο μέσο, δηλαδή τρένο, πούλμαν ή λεωφορείο. Κρατήστε τις αποδείξεις για τα αναγκαία, κατάλληλα και εύλογα έξοδα.",
+        "reason_en": "Count 100 minutes from the scheduled departure of the delayed or cancelled service or the missed connection. If no alternatives were communicated, you can book another public train, coach or bus service. Save receipts to claim necessary, appropriate and reasonable costs.",
+        "next_el": "Κρατήστε και την ώρα των ανακοινώσεων. Το ταξί δεν περιλαμβάνεται στα μέσα που απαριθμεί η παρ. 3 για αυτή την περίπτωση.",
+        "next_en": "Keep a record of the announcement times. Taxis are outside the list of services in paragraph 3 for this situation.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "waiting"
+        }
+      },
+      {
+        "fact_key": "rail_wait",
+        "answer": "offered",
+        "requires": [],
+        "headline_el": "Ελέγξτε την ώρα άφιξης και την κατηγορία θέσης",
+        "headline_en": "Check the arrival time and class offered",
+        "reason_el": "Σας πρότειναν άλλη διαδρομή μέσα στα 100 λεπτά. Δεν αρκεί να προτιμάτε άλλη λύση για να ζητήσετε τα έξοδά της χωρίς έγκριση. Η εταιρεία οφείλει να προτείνει συγκρίσιμους όρους χωρίς πρόσθετο κόστος.",
+        "reason_en": "The operator offered an alternative within 100 minutes. Preferring a different service alone is not enough to claim its cost without approval. The operator must offer comparable conditions at no extra charge.",
+        "next_el": "Αν η Hellenic Train σας μεταφέρει με τρένο κατώτερης κατηγορίας που κοστίζει λιγότερο, ζητήστε τη διαφορά τιμής.",
+        "next_en": "If Hellenic Train puts you on a cheaper train or in a lower class, ask for the fare difference.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_terms"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "waiting"
+        }
+      },
+      {
+        "fact_key": "rail_late",
+        "answer": "under",
+        "requires": [],
+        "headline_el": "Η άφιξη καθυστέρησε λιγότερο από 60 λεπτά",
+        "headline_en": "You arrived less than 60 minutes late",
+        "reason_el": "Για τη συγκεκριμένη διαδρομή δεν συμπληρώνεται η μία ώρα που απαιτεί το άρθρο 19 παρ. 1. Ακόμη κι αν περιμένατε περισσότερο στην αναχώρηση, εδώ μετρά η άφιξη.",
+        "reason_en": "This journey falls short of the hour required by Article 19(1). Even if you waited longer at departure, the arrival time is what counts here.",
+        "next_el": "Αν έχετε κάρτα πολλαπλών διαδρομών και οι καθυστερήσεις επαναλαμβάνονται, δείτε τον οδηγό για τις κάρτες. Εκεί μετρούν και μικρότερες καθυστερήσεις.",
+        "next_en": "For repeated delays on a travel pass, open the pass guide. Shorter delays can count there.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_pass"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_late",
+        "answer": "one",
+        "requires": [],
+        "headline_el": "Από 60 έως 119 λεπτά στην άφιξη",
+        "headline_en": "Arrival 60 to 119 minutes late",
+        "reason_el": "Για αυτή τη διάρκεια το άρθρο 19 προβλέπει τουλάχιστον 25% της τιμής, εφόσον δεν συντρέχει εξαίρεση. Ελέγξτε τι γνωρίζατε όταν αγοράσατε το εισιτήριο και την αιτία της καθυστέρησης.",
+        "reason_en": "For this length of delay, Article 19 sets a minimum of 25% of the fare unless an exception applies. Check what you knew when buying the ticket and what caused the delay.",
+        "next_el": "Υπολογίστε την αποζημίωση στην τιμή που πληρώσατε. Σε εισιτήριο με επιστροφή δείτε την τιμή του σκέλους που καθυστέρησε. Αν δεν αναγράφεται, πάρτε τη μισή συνολική τιμή. Ζητήστε πληρωμή σε χρήμα μέσα σε 1 μήνα από την υποβολή. Η εταιρεία μπορεί να ορίσει ελάχιστο ποσό πληρωμής έως 4 € ανά εισιτήριο.",
+        "next_en": "Use the fare you paid. On a return ticket use the price shown for the delayed leg, or half the total if no separate fare is shown. Ask for payment in money within 1 month of filing. The operator may set a minimum payout of up to €4 per ticket.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_late",
+        "answer": "two",
+        "requires": [],
+        "headline_el": "Τουλάχιστον 120 λεπτά στην άφιξη",
+        "headline_en": "Arrival at least 120 minutes late",
+        "reason_el": "Για αυτή τη διάρκεια το άρθρο 19 προβλέπει τουλάχιστον 50% της τιμής, εφόσον δεν συντρέχει εξαίρεση. Σε ακινητοποίηση τρένου της Hellenic Train λόγω βλάβης ελέγξτε και την ενότητα 10.1.3.",
+        "reason_en": "For this delay Article 19 sets a minimum of 50% of the fare unless an exception applies. If a Hellenic Train service stopped because of a breakdown, also check section 10.1.3.",
+        "next_el": "Υπολογίστε την αποζημίωση στην τιμή που πληρώσατε. Σε εισιτήριο με επιστροφή δείτε την τιμή του σκέλους που καθυστέρησε. Αν δεν αναγράφεται, πάρτε τη μισή συνολική τιμή. Ζητήστε πληρωμή σε χρήμα μέσα σε 1 μήνα από την υποβολή. Η εταιρεία μπορεί να ορίσει ελάχιστο ποσό πληρωμής έως 4 € ανά εισιτήριο.",
+        "next_en": "Use the fare you paid. On a return ticket use the price shown for the delayed leg, or half the total if no separate fare is shown. Ask for payment in money within 1 month of filing. The operator may set a minimum payout of up to €4 per ticket.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_terms"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_cause",
+        "answer": "known",
+        "requires": [],
+        "headline_el": "Η ενημέρωση έγινε πριν αγοράσετε το εισιτήριο",
+        "headline_en": "You knew about this delay before buying",
+        "reason_el": "Η παρ. 9 του άρθρου 19 αποκλείει την αποζημίωση για καθυστέρηση που σας είχε ήδη γνωστοποιηθεί πριν από την αγορά, ακόμη κι αν φτάσατε τουλάχιστον μία ώρα αργότερα.",
+        "reason_en": "Article 19(9) excludes compensation for a delay you were told about before purchase, even if you arrived at least an hour late.",
+        "next_el": "Συγκρίνετε το μήνυμα με την ώρα αγοράς. Αν η ενημέρωση ήρθε αργότερα ή αφορούσε άλλο περιστατικό, ζητήστε επανεξέταση με τα δύο αποδεικτικά.",
+        "next_en": "Compare the notice with the purchase time. If it came later or concerned a different incident, request a review with both records.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_cause",
+        "answer": "technical",
+        "requires": [],
+        "headline_el": "Ζητήστε βεβαίωση για τη βλάβη και τη διάρκεια της ακινητοποίησης",
+        "headline_en": "Ask for a record of the fault and time at a standstill",
+        "reason_el": "Η Hellenic Train έχει ειδικό όρο αν η ασφαλής απομάκρυνση των επιβατών μετά από βλάβη κράτησε πάνω από μία ώρα. Η ενότητα 10.1.2 προβλέπει διπλασιασμό της αποζημίωσης. Αυτή η ώρα αφορά την απομάκρυνση των επιβατών.",
+        "reason_en": "Hellenic Train has a separate rule if getting passengers safely off the site after a breakdown took more than an hour. Section 10.1.2 doubles the applicable compensation. This hour measures the evacuation itself.",
+        "next_el": "Στη φόρμα αποζημίωσης ξεχωρίστε την ώρα εκκένωσης από την ώρα άφιξης. Ζητήστε να σας δείξουν τον υπολογισμό πριν αθροίσετε ποσά.",
+        "next_en": "On the claim form distinguish the evacuation time from the arrival time. Ask for the calculation before adding amounts together.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_terms",
+          "src_rail_payment"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_cause",
+        "answer": "strike",
+        "requires": [],
+        "headline_el": "Η απεργία προσωπικού δεν είναι πράξη τρίτου",
+        "headline_en": "The operator’s own staff are not a third party",
+        "reason_el": "Η εταιρεία δεν μπορεί να επικαλεστεί ως πράξη τρίτου την απεργία του προσωπικού της. Η ίδια εξαίρεση δεν καλύπτει πράξεις ή παραλείψεις του διαχειριστή υποδομής, του υπευθύνου σταθμού ή άλλης εταιρείας που χρησιμοποιεί την ίδια υποδομή.",
+        "reason_en": "The operator cannot treat a strike by its own staff as third-party conduct. That exception also excludes acts or omissions by the infrastructure or station manager or another operator using the same infrastructure.",
+        "next_el": "Ζητήστε γραπτή εξήγηση και βεβαίωση με τις ώρες άφιξης. Αν διαφωνείτε, υποβάλετε παράπονο και επισυνάψτε την απάντηση.",
+        "next_en": "Ask for a written explanation and confirmation of arrival times. If you disagree, file a complaint and attach the reply.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_cause",
+        "answer": "exception",
+        "requires": [],
+        "headline_el": "Ποια εξαίρεση επικαλείται η εταιρεία;",
+        "headline_en": "Which exception is the operator relying on?",
+        "reason_el": "Η εταιρεία πρέπει να αποδείξει τη σύνδεση με δικό σας σφάλμα, με έκτακτο εξωτερικό γεγονός ή με συμπεριφορά τρίτου. Στις δύο τελευταίες περιπτώσεις πρέπει να εξηγήσει γιατί, με την απαιτούμενη επιμέλεια, δεν μπορούσε να αποφύγει το συμβάν ούτε να αποτρέψει τις συνέπειες.",
+        "reason_en": "The operator must prove a direct or inherent link to your fault, an extraordinary external event or third-party conduct. For the latter two, it must show that even with due care it could neither avoid the event nor prevent its consequences.",
+        "next_el": "Ζητήστε γραπτή εξήγηση και βεβαίωση με τις ώρες άφιξης. Αν διαφωνείτε, υποβάλετε παράπονο και επισυνάψτε την απάντηση.",
+        "next_en": "Ask for a written explanation and confirmation of arrival times. If you disagree, file a complaint and attach the reply.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_cause",
+        "answer": "other",
+        "requires": [],
+        "headline_el": "Η αιτία της καθυστέρησης μένει να διευκρινιστεί",
+        "headline_en": "The cause of the delay still needs checking",
+        "reason_el": "Η διάρκεια από μόνη της δεν αρκεί για να κριθεί αν ισχύει εξαίρεση του άρθρου 19 παρ. 10.",
+        "reason_en": "The length of the delay alone cannot establish an exception under Article 19(10).",
+        "next_el": "Ζητήστε γραπτή εξήγηση και βεβαίωση με τις ώρες άφιξης. Αν διαφωνείτε, υποβάλετε παράπονο και επισυνάψτε την απάντηση.",
+        "next_en": "Ask for a written explanation and confirmation of arrival times. If you disagree, file a complaint and attach the reply.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_terms"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_still",
+        "answer": "limit",
+        "requires": [],
+        "headline_el": "Η καθυστέρηση δεν ξεπέρασε τα 180 λεπτά",
+        "headline_en": "The delay did not exceed 180 minutes",
+        "reason_el": "Για να ισχύσει το 100% λόγω ακινητοποίησης από βλάβη, η ενότητα 10.1.3 απαιτεί πάνω από 180 λεπτά στην άφιξη. Ακριβώς στις 3 ώρες δεν πληρούται αυτός ο όρος.",
+        "reason_en": "Section 10.1.3 requires more than 180 minutes’ delay on arrival for the 100% rate after a breakdown stops the train. Exactly 3 hours does not meet that condition.",
+        "next_el": "Ελέγξτε την αποζημίωση για καθυστέρηση από 120 λεπτά και τη διάρκεια τυχόν εκκένωσης.",
+        "next_en": "Check the rate for delays of 120 minutes or more and how long any evacuation took.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "travel",
+          "rail_late": "two",
+          "rail_cause": "technical"
+        }
+      },
+      {
+        "fact_key": "rail_still",
+        "answer": "over",
+        "requires": [],
+        "headline_el": "Η βλάβη ακινητοποίησε το τρένο και φτάσατε πάνω από 3 ώρες αργότερα",
+        "headline_en": "A breakdown stopped the train and you arrived over 3 hours late",
+        "reason_el": "Για ακινητοποίηση από βλάβη του ίδιου του τρένου και καθυστέρηση πάνω από 180 λεπτά στην άφιξη, η Hellenic Train προβλέπει αποζημίωση 100% της ονομαστικής αξίας του εισιτηρίου.",
+        "reason_en": "If a fault on the train itself brought it to a standstill and you arrived more than 180 minutes late, Hellenic Train’s terms provide for 100% of the ticket’s face value.",
+        "next_el": "Στη φόρμα της Hellenic Train επιλέξτε επιστροφή χρημάτων ή αποζημίωση ανάλογα με το αίτημά σας. Συμπληρώστε τα στοιχεία του εισιτηρίου και του δρομολογίου και επισυνάψτε αποδείξεις αν ζητάτε έξοδα. Μπορείτε να απευθυνθείτε και σε ανοιχτό εκδοτήριο.",
+        "next_en": "On Hellenic Train’s form choose refund or compensation to match your claim. Give ticket and service details and attach receipts for any expenses you claim. You can also use an open ticket office.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_rail_payment"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "travel",
+          "rail_late": "two",
+          "rail_cause": "technical"
+        }
+      },
+      {
+        "fact_key": "rail_still",
+        "answer": "more",
+        "requires": [],
+        "headline_el": "Ζητήστε ανάλυση της προσαύξησης από τα 240 λεπτά",
+        "headline_en": "Ask for the extra amount to be itemised from 240 minutes",
+        "reason_el": "Για καθυστέρηση πάνω από 180 λεπτά από βλάβη που ακινητοποίησε το τρένο, η Hellenic Train προβλέπει 100% της ονομαστικής αξίας. Από τα 240 λεπτά αναφέρει προσαύξηση ίση με την αξία του εισιτηρίου για κάθε επιπλέον ώρα.",
+        "reason_en": "For delays over 180 minutes after a fault stops the train, Hellenic Train specifies 100% of the face value. From 240 minutes it lists an increase of one ticket value for each additional hour.",
+        "next_el": "Συμπληρώστε το έντυπο στον σταθμό ή την ηλεκτρονική φόρμα. Ζητήστε τον υπολογισμό για την ακριβή ώρα άφιξής σας.",
+        "next_en": "Use the station or online form. Ask for the calculation using your exact arrival time.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_rail_payment"
+        ],
+        "given": {
+          "rail_issue": "cancel",
+          "rail_progress": "travel",
+          "rail_late": "two",
+          "rail_cause": "technical"
+        }
+      }
+    ],
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Αν η Hellenic Train είχε ανακοινώσει κατάργηση του δρομολογίου και δεν ταξιδεύετε, ζητήστε το αντίτιμο του μέρους που δεν θα χρησιμοποιήσετε. Για συνδεδεμένη επιστροφή απευθυνθείτε στο εκδοτήριο πριν από την προγραμματισμένη αναχώρηση από την αφετηρία του δρομολογίου που εκτελείται κανονικά. Δείτε την ενότητα 11.",
+          "text_en": "If Hellenic Train announced a planned cancellation and you decide not to travel, claim the unused fare. To include a linked return, go to the ticket office before the service still running is due to leave its first station. See section 11.",
+          "source_ids": [
+            "src_rail_terms"
+          ],
+          "link_id": "src_rail_terms"
+        },
+        {
+          "text_el": "Αν αναμένεται να φτάσετε στον τελικό προορισμό τουλάχιστον 60 λεπτά αργότερα, επιλέξτε επιστροφή χρημάτων ή συνέχιση με ανάλογους όρους χωρίς επιβάρυνση, το συντομότερο ή σε μεταγενέστερη ημερομηνία που σας εξυπηρετεί. Αν δεν σας πουν ποιες εναλλακτικές έχετε μέσα σε 100 λεπτά, ελέγξτε την παρ. 3 πριν κλείσετε άλλο τρένο, πούλμαν ή λεωφορείο.",
+          "text_en": "If you can reasonably expect to reach your final destination at least 60 minutes late, choose a refund or travel under comparable conditions at no extra cost, at the earliest opportunity or on a later date that suits you. If no alternatives are communicated within 100 minutes, check paragraph 3 before booking another train, coach or bus.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "18"
+        },
+        {
+          "text_el": "Αν δεν συνεχίσετε, ζητήστε πίσω το αντίτιμο για ό,τι δεν ταξιδέψατε. Αν το ταξίδι δεν εξυπηρετεί πια τον σκοπό του, ζητήστε και τα χρήματα για τη διαδρομή που κάνατε, μαζί με επιστροφή στην αφετηρία το συντομότερο, όταν χρειάζεται. Η επιστροφή χρημάτων γίνεται μέσα σε 30 ημέρες από την παραλαβή του αιτήματος. Για κουπόνι χρειάζεται η συμφωνία σας.",
+          "text_en": "If you stop, ask for a refund for the unused part. If the trip no longer serves its purpose, include the part you travelled and, where needed, a return to your starting point as soon as possible. The refund is due within 30 days of receipt of your request. A voucher needs your agreement.",
+          "source_ids": [
+            "src_eu_rail"
+          ]
+        },
+        {
+          "text_el": "Μετρήστε τα 100 λεπτά από την προγραμματισμένη αναχώρηση του τρένου που καθυστέρησε ή ακυρώθηκε ή από τη χαμένη ανταπόκριση. Αν δεν σας ενημέρωσαν για εναλλακτικές, μπορείτε να κλείσετε άλλο δημόσιο μέσο, δηλαδή τρένο, πούλμαν ή λεωφορείο. Κρατήστε τις αποδείξεις για τα αναγκαία, κατάλληλα και εύλογα έξοδα.",
+          "text_en": "Count 100 minutes from the scheduled departure of the delayed or cancelled service or the missed connection. If no alternatives were communicated, you can book another public train, coach or bus service. Save receipts to claim necessary, appropriate and reasonable costs.",
+          "source_ids": [
+            "src_eu_rail"
+          ]
+        },
+        {
+          "text_el": "Σε ακύρωση ή καθυστέρηση τουλάχιστον 60 λεπτών στην αναχώρηση ή την άφιξη, ζητήστε δωρεάν φαγητό και αναψυκτικά ανάλογα με την αναμονή, εφόσον μπορούν εύλογα να διατεθούν. Αν χρειάζεται διανυκτέρευση και είναι εφικτή, ζητήστε κατάλυμα και μεταφορά. Στις περιπτώσεις του άρθρου 19 παρ. 10 η εταιρεία μπορεί να περιορίσει τη διαμονή σε 3 νύχτες.",
+          "text_en": "If the train is cancelled or at least 60 minutes late departing or arriving, ask for free food and refreshments appropriate to the wait, if reasonably available. If an overnight stay is needed and feasible, ask for accommodation and transfers. In the circumstances in Article 19(10) the operator may cap accommodation at 3 nights.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "20"
+        },
+        {
+          "text_el": "Αν δεν σας επιστράφηκε το αντίτιμο βάσει του άρθρου 18, μετρήστε την καθυστέρηση στην άφιξη. Από 60 έως 119 λεπτά η ελάχιστη αποζημίωση είναι 25% της τιμής, από 120 λεπτά και πάνω 50%. Δεν ισχύει αν ξέρατε την καθυστέρηση πριν αγοράσετε ή αν με άλλη διαδρομή φτάσατε με καθυστέρηση κάτω από 60 λεπτά. Ελέγξτε και την παρ. 10.",
+          "text_en": "If the fare was not refunded under Article 18, check the arrival delay. Minimum compensation is 25% of the fare for 60 to 119 minutes and 50% from 120 minutes. It does not apply if you knew of the delay before purchase or arrived less than 60 minutes late after rerouting. Check paragraph 10 as well.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "19"
+        },
+        {
+          "text_el": "Υπολογίστε την αποζημίωση στην τιμή που πληρώσατε. Σε εισιτήριο με επιστροφή δείτε την τιμή του σκέλους που καθυστέρησε. Αν δεν αναγράφεται, πάρτε τη μισή συνολική τιμή. Ζητήστε πληρωμή σε χρήμα μέσα σε 1 μήνα από την υποβολή. Η εταιρεία μπορεί να ορίσει ελάχιστο ποσό πληρωμής έως 4 € ανά εισιτήριο.",
+          "text_en": "Use the fare you paid. On a return ticket use the price shown for the delayed leg, or half the total if no separate fare is shown. Ask for payment in money within 1 month of filing. The operator may set a minimum payout of up to €4 per ticket.",
+          "source_ids": [
+            "src_eu_rail"
+          ]
+        },
+        {
+          "text_el": "Για τη Hellenic Train δείτε την ενότητα 10.1.3. Για καθυστέρηση στην άφιξη δέχεται αιτήματα από 24 ώρες έως και 3 μήνες μετά το περιστατικό. Προβλέπει πληρωμή μέσα σε 30 ημέρες από την αίτηση και δεν καταβάλλει ποσά κάτω από 4 €. Αν το τρένο ακινητοποιήθηκε λόγω βλάβης, ζητήστε τον ειδικό υπολογισμό.",
+          "text_en": "For Hellenic Train, see section 10.1.3. It accepts arrival delay claims from 24 hours to 3 months after the incident. Its terms specify payment within 30 days of the claim and no payout below €4. If a breakdown brought the train to a standstill, ask for the special calculation.",
+          "source_ids": [
+            "src_rail_terms",
+            "src_eu_rail"
+          ]
+        },
+        {
+          "text_el": "Στη φόρμα της Hellenic Train επιλέξτε επιστροφή χρημάτων ή αποζημίωση ανάλογα με το αίτημά σας. Συμπληρώστε τα στοιχεία του εισιτηρίου και του δρομολογίου και επισυνάψτε αποδείξεις αν ζητάτε έξοδα. Μπορείτε να απευθυνθείτε και σε ανοιχτό εκδοτήριο.",
+          "text_en": "On Hellenic Train’s form choose refund or compensation to match your claim. Give ticket and service details and attach receipts for any expenses you claim. You can also use an open ticket office.",
+          "source_ids": [
+            "src_rail_payment",
+            "src_rail_terms"
+          ],
+          "link_id": "src_rail_payment"
+        },
+        {
+          "text_el": "Αν προτιμάτε το κοινό έντυπο της ΕΕ, κατεβάστε το και στείλτε το στη σιδηροδρομική εταιρεία, σε χαρτί ή ηλεκτρονικά. Η εταιρεία δεν μπορεί να απορρίψει αίτημα των άρθρων 18 ή 19 μόνο επειδή δεν χρησιμοποιήσατε αυτό το έντυπο.",
+          "text_en": "If you prefer the EU form, download it and send it to the train operator on paper or electronically. The operator cannot reject an Article 18 or 19 claim solely because you did not use this form.",
+          "source_ids": [
+            "src_rail_common",
+            "src_rail_request_form",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_common"
+        },
+        {
+          "text_el": "Για παράπονο προς τη Hellenic Train χρησιμοποιήστε τη χωριστή φόρμα παραπόνων. Περιγράψτε τι έγινε, τι ζητήσατε και τι απάντηση πήρατε. Κρατήστε αντίγραφο και αποδεικτικό υποβολής.",
+          "text_en": "For a complaint to Hellenic Train, use its separate complaints form. Describe what happened, what you asked for and any reply. Keep a copy and proof of filing.",
+          "source_ids": [
+            "src_rail_complaint",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_complaint"
+        },
+        {
+          "text_el": "Για καταγγελία στη ΡΑΣ επισυνάψτε το πρώτο παράπονο, το αποδεικτικό υποβολής και την απάντηση, αν υπάρχει. Αν η ηλεκτρονική φόρμα απαιτεί απάντηση που δεν λάβατε, κατεβάστε το έντυπο και στείλτε το στη διεύθυνση που δημοσιεύει η ΡΑΣ. Αναφέρετε ότι δεν σας απάντησαν.",
+          "text_en": "For a complaint to the Greek rail regulator (RAS), attach your first complaint, proof of filing and any reply. If the online form requires a reply you never received, download the paper form and send it to the address RAS lists. Explain that you had no reply.",
+          "source_ids": [
+            "src_railgr",
+            "src_rail_review",
+            "src_eu_rail"
+          ],
+          "link_id": "src_railgr"
+        }
+      ]
+    },
+    "next_step_el": "Ζητήστε βεβαίωση για την ακύρωση ή την καθυστέρηση. Στο αίτημα γράψτε ποιο τρένο θα παίρνατε, αν συνεχίσατε το ταξίδι και ποιες ώρες αναχώρησης και άφιξης επιβεβαιώνει η εταιρεία.",
+    "next_step_en": "Ask for written confirmation of the cancellation or delay. Name the train you booked, say whether you continued your trip and give the departure and arrival times confirmed by the operator."
   },
   {
     "id": "proc_rail_delay",
@@ -8062,8 +8518,8 @@
     "territorial_scope": "GR",
     "title_el": "Καθυστέρηση τρένου",
     "title_en": "When your train arrives late",
-    "summary_el": "Ζητήστε βεβαίωση που να δείχνει πόσο αργότερα φτάσατε στον τελικό προορισμό σας. Ρωτήστε την εταιρεία αν προβλέπεται βοήθεια ή αποζημίωση.",
-    "summary_en": "Ask the train operator for written confirmation of the delay at your final destination. Find out what assistance or compensation may be available.",
+    "summary_el": "Όσο περιμένετε, ρωτήστε πότε υπολογίζεται ότι θα φτάσετε. Για την αποζημίωση μετρά πόσο αργότερα φτάσατε τελικά στον προορισμό που αναγράφει το εισιτήριο.",
+    "summary_en": "While you wait, ask for the estimated arrival time. For delay compensation, what counts is how late you actually reached the destination on your ticket.",
     "keywords": [
       "τρένο",
       "τρένου",
@@ -8089,10 +8545,10 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε τι ισχύει για το εισιτήριό σας και αν το συγκεκριμένο δρομολόγιο εξαιρείται."
+      "Αν πήρατε πίσω το αντίτιμο βάσει του άρθρου 18, δεν προβλέπεται και αποζημίωση καθυστέρησης του άρθρου 19 για την ίδια διαδρομή."
     ],
     "exclusions_en": [
-      "Check your ticket type and whether any exceptions apply to this rail service."
+      "If your fare was refunded under Article 18, Article 19 does not also provide delay compensation for the same journey."
     ],
     "warnings_el": [],
     "warnings_en": [],
@@ -8110,36 +8566,485 @@
       "unit": "calendar_months",
       "is_verified": false,
       "suspends_other_deadlines": false,
+      "note_el": "Για παράπονο βάσει του άρθρου 28 έχετε 3 μήνες από το περιστατικό. Αν απορριφθεί, το τρίμηνο για την αρμόδια αρχή αρχίζει όταν μάθετε για την απόρριψη. Χωρίς απάντηση, απευθυνθείτε στην αρχή αφού περάσουν 3 μήνες από την υποβολή.",
+      "note_en": "For complaints under Article 28, you have 3 months from the incident. If your complaint is rejected, the 3 months to contact the authority start when you are told of the rejection. If there is no reply, contact the authority once 3 months have passed since filing.",
       "source_ids": [
-        "src_rail"
-      ],
-      "note_el": "Αν ισχύουν οι ευρωπαϊκοί κανόνες, υποβάλετε πρώτα το παράπονο στη σιδηροδρομική εταιρεία μέσα σε 3 μήνες από το περιστατικό. Αν δεν απαντήσει ή διαφωνείτε με την απάντηση, δείτε πώς θα απευθυνθείτε στη ΡΑΣ.",
-      "note_en": "Where EU rules apply, complain first to the rail operator within 3 months of the incident. If you get no reply or disagree with it, check how to contact the Greek rail regulator."
+        "src_railgr",
+        "src_eu_rail",
+        "src_rail_review"
+      ]
     },
     "channel": {
       "channel_type": "information_only",
-      "official_url": "https://ras-el.gr/epivates/",
+      "official_url": "https://ras-el.gr/epivates/#kataggelia",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-26"
+      "verified_at": "2026-12-30"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_rail_delay",
     "source_ids": [
       "src_rail",
       "src_railgr",
-      "src_eu_rail"
+      "src_eu_rail",
+      "src_rail_review",
+      "src_rail_payment",
+      "src_rail_terms",
+      "src_rail_complaint",
+      "src_rail_request_form",
+      "src_rail_common",
+      "src_rail_pass"
     ],
-    "version": "1.1.0",
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "reading_source_id": "src_railgr",
-    "next_step_el": "Στο γραπτό παράπονο αναφέρετε τον αριθμό του τρένου, τη διαδρομή και το αίτημά σας. Κρατήστε το εισιτήριο, το αποδεικτικό υποβολής και τυχόν απάντηση για την περίπτωση που χρειαστεί να απευθυνθείτε στη Ρυθμιστική Αρχή Σιδηροδρόμων.",
-    "next_step_en": "Include the train number, journey and requested outcome in your written complaint. Keep the ticket, proof of filing and any reply in case you need to contact the Greek railway regulator."
+    "reading_source_id": "src_rail_payment",
+    "advice": [
+      {
+        "fact_key": "rail_progress",
+        "answer": "waiting",
+        "requires": [],
+        "headline_el": "Ζητήστε τώρα τις επιλογές σας για το ταξίδι",
+        "headline_en": "Ask about your travel options now",
+        "reason_el": "Για το άρθρο 18 μετρά η αναμενόμενη άφιξη στον τελικό προορισμό. Δεν χρειάζεται να περάσει πρώτα μία ώρα στην αποβάθρα.",
+        "reason_en": "Article 18 looks at when you expect to reach your destination. You don’t have to wait an hour on the platform first.",
+        "next_el": "Αν αναμένεται να φτάσετε στον τελικό προορισμό τουλάχιστον 60 λεπτά αργότερα, επιλέξτε επιστροφή χρημάτων ή συνέχιση με ανάλογους όρους χωρίς επιβάρυνση, το συντομότερο ή σε μεταγενέστερη ημερομηνία που σας εξυπηρετεί. Αν δεν σας πουν ποιες εναλλακτικές έχετε μέσα σε 100 λεπτά, ελέγξτε την παρ. 3 πριν κλείσετε άλλο τρένο, πούλμαν ή λεωφορείο.",
+        "next_en": "If you can reasonably expect to reach your final destination at least 60 minutes late, choose a refund or travel under comparable conditions at no extra cost, at the earliest opportunity or on a later date that suits you. If no alternatives are communicated within 100 minutes, check paragraph 3 before booking another train, coach or bus.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail"
+        ],
+        "given": {
+          "rail_issue": "delay"
+        }
+      },
+      {
+        "fact_key": "rail_progress",
+        "answer": "brief",
+        "requires": [],
+        "headline_el": "Η προβλεπόμενη καθυστέρηση είναι κάτω από μία ώρα",
+        "headline_en": "You expect to arrive less than an hour late",
+        "reason_el": "Η πρόβλεψη δεν φτάνει τα 60 λεπτά του άρθρου 18. Σε ακύρωση εξακολουθεί να έχει σημασία η βοήθεια του άρθρου 20 και, για προγραμματισμένη κατάργηση της Hellenic Train, η ενότητα 11 των όρων.",
+        "reason_en": "That estimate is below the 60 minutes in Article 18. For cancellations, check assistance under Article 20 and, for a planned Hellenic Train cancellation, section 11 of its terms.",
+        "next_el": "Ζητήστε νέα εκτίμηση και κρατήστε την ανακοίνωση. Αν φτάσατε ήδη, αλλάξτε την απάντηση για να ελέγξετε την πραγματική καθυστέρηση.",
+        "next_en": "Ask for an updated estimate and save the notice. If you have arrived, change your answer to check the actual delay.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_terms"
+        ],
+        "given": {
+          "rail_issue": "delay"
+        }
+      },
+      {
+        "fact_key": "rail_progress",
+        "answer": "refund",
+        "requires": [],
+        "headline_el": "Ελέγξτε ποια διαδρομή καλύπτει η επιστροφή χρημάτων",
+        "headline_en": "Check which part of the trip was refunded",
+        "reason_el": "Αν πήρατε πίσω το αντίτιμο βάσει του άρθρου 18, δεν προβλέπεται και αποζημίωση καθυστέρησης του άρθρου 19 για την ίδια διαδρομή.",
+        "reason_en": "If your fare was refunded under Article 18, Article 19 does not also provide delay compensation for the same journey.",
+        "next_el": "Ζητήστε ανάλυση ανά σκέλος. Ελέγξτε χωριστά τα έξοδα που κάνατε για να συνεχίσετε το ταξίδι, με τις αποδείξεις τους.",
+        "next_en": "Ask for a breakdown by leg. Check expenses for arranging onward travel separately and keep the receipts.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "delay"
+        }
+      },
+      {
+        "fact_key": "rail_progress",
+        "answer": "travel",
+        "requires": [],
+        "headline_el": "Μετρήστε την καθυστέρηση στην άφιξη",
+        "headline_en": "Work out how late you arrived",
+        "reason_el": "Με ενιαίο εισιτήριο μετρά η άφιξη στον τελευταίο σταθμό της κράτησης, ακόμη κι αν αλλάξατε τρένο.",
+        "reason_en": "With a through ticket, use your arrival at the final station on the booking, even if you changed trains.",
+        "next_el": "Συγκρίνετε την ώρα που γράφει το εισιτήριο με την πραγματική και ζητήστε βεβαίωση από την εταιρεία.",
+        "next_en": "Compare the time on the ticket with your actual arrival and ask the operator for confirmation.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_terms"
+        ],
+        "given": {
+          "rail_issue": "delay"
+        }
+      },
+      {
+        "fact_key": "rail_wait",
+        "answer": "before",
+        "requires": [],
+        "headline_el": "Ζητήστε έγκριση πριν αγοράσετε άλλο εισιτήριο",
+        "headline_en": "Ask for approval before buying another ticket",
+        "reason_el": "Δεν έχουν περάσει ακόμη τα 100 λεπτά που προβλέπει το άρθρο 18 παρ. 3 για να κανονίσετε μόνοι σας άλλη μεταφορά χωρίς προηγούμενη άδεια.",
+        "reason_en": "The 100 minutes in Article 18(3) for arranging your own transport without prior permission have not yet passed.",
+        "next_el": "Ρωτήστε ποια διαδρομή καλύπτει η εταιρεία και ζητήστε να σας το επιβεβαιώσει γραπτώς.",
+        "next_en": "Ask which alternative the operator will cover and get that in writing.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "waiting"
+        }
+      },
+      {
+        "fact_key": "rail_wait",
+        "answer": "after",
+        "requires": [],
+        "headline_el": "Πέρασαν 100 λεπτά χωρίς πρόταση για άλλη διαδρομή",
+        "headline_en": "100 minutes passed without an alternative",
+        "reason_el": "Μετρήστε τα 100 λεπτά από την προγραμματισμένη αναχώρηση του τρένου που καθυστέρησε ή ακυρώθηκε ή από τη χαμένη ανταπόκριση. Αν δεν σας ενημέρωσαν για εναλλακτικές, μπορείτε να κλείσετε άλλο δημόσιο μέσο, δηλαδή τρένο, πούλμαν ή λεωφορείο. Κρατήστε τις αποδείξεις για τα αναγκαία, κατάλληλα και εύλογα έξοδα.",
+        "reason_en": "Count 100 minutes from the scheduled departure of the delayed or cancelled service or the missed connection. If no alternatives were communicated, you can book another public train, coach or bus service. Save receipts to claim necessary, appropriate and reasonable costs.",
+        "next_el": "Κρατήστε και την ώρα των ανακοινώσεων. Το ταξί δεν περιλαμβάνεται στα μέσα που απαριθμεί η παρ. 3 για αυτή την περίπτωση.",
+        "next_en": "Keep a record of the announcement times. Taxis are outside the list of services in paragraph 3 for this situation.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "waiting"
+        }
+      },
+      {
+        "fact_key": "rail_wait",
+        "answer": "offered",
+        "requires": [],
+        "headline_el": "Ελέγξτε την ώρα άφιξης και την κατηγορία θέσης",
+        "headline_en": "Check the arrival time and class offered",
+        "reason_el": "Σας πρότειναν άλλη διαδρομή μέσα στα 100 λεπτά. Δεν αρκεί να προτιμάτε άλλη λύση για να ζητήσετε τα έξοδά της χωρίς έγκριση. Η εταιρεία οφείλει να προτείνει συγκρίσιμους όρους χωρίς πρόσθετο κόστος.",
+        "reason_en": "The operator offered an alternative within 100 minutes. Preferring a different service alone is not enough to claim its cost without approval. The operator must offer comparable conditions at no extra charge.",
+        "next_el": "Αν η Hellenic Train σας μεταφέρει με τρένο κατώτερης κατηγορίας που κοστίζει λιγότερο, ζητήστε τη διαφορά τιμής.",
+        "next_en": "If Hellenic Train puts you on a cheaper train or in a lower class, ask for the fare difference.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_terms"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "waiting"
+        }
+      },
+      {
+        "fact_key": "rail_late",
+        "answer": "under",
+        "requires": [],
+        "headline_el": "Η άφιξη καθυστέρησε λιγότερο από 60 λεπτά",
+        "headline_en": "You arrived less than 60 minutes late",
+        "reason_el": "Για τη συγκεκριμένη διαδρομή δεν συμπληρώνεται η μία ώρα που απαιτεί το άρθρο 19 παρ. 1. Ακόμη κι αν περιμένατε περισσότερο στην αναχώρηση, εδώ μετρά η άφιξη.",
+        "reason_en": "This journey falls short of the hour required by Article 19(1). Even if you waited longer at departure, the arrival time is what counts here.",
+        "next_el": "Αν έχετε κάρτα πολλαπλών διαδρομών και οι καθυστερήσεις επαναλαμβάνονται, δείτε τον οδηγό για τις κάρτες. Εκεί μετρούν και μικρότερες καθυστερήσεις.",
+        "next_en": "For repeated delays on a travel pass, open the pass guide. Shorter delays can count there.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_pass"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_late",
+        "answer": "one",
+        "requires": [],
+        "headline_el": "Από 60 έως 119 λεπτά στην άφιξη",
+        "headline_en": "Arrival 60 to 119 minutes late",
+        "reason_el": "Για αυτή τη διάρκεια το άρθρο 19 προβλέπει τουλάχιστον 25% της τιμής, εφόσον δεν συντρέχει εξαίρεση. Ελέγξτε τι γνωρίζατε όταν αγοράσατε το εισιτήριο και την αιτία της καθυστέρησης.",
+        "reason_en": "For this length of delay, Article 19 sets a minimum of 25% of the fare unless an exception applies. Check what you knew when buying the ticket and what caused the delay.",
+        "next_el": "Υπολογίστε την αποζημίωση στην τιμή που πληρώσατε. Σε εισιτήριο με επιστροφή δείτε την τιμή του σκέλους που καθυστέρησε. Αν δεν αναγράφεται, πάρτε τη μισή συνολική τιμή. Ζητήστε πληρωμή σε χρήμα μέσα σε 1 μήνα από την υποβολή. Η εταιρεία μπορεί να ορίσει ελάχιστο ποσό πληρωμής έως 4 € ανά εισιτήριο.",
+        "next_en": "Use the fare you paid. On a return ticket use the price shown for the delayed leg, or half the total if no separate fare is shown. Ask for payment in money within 1 month of filing. The operator may set a minimum payout of up to €4 per ticket.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_late",
+        "answer": "two",
+        "requires": [],
+        "headline_el": "Τουλάχιστον 120 λεπτά στην άφιξη",
+        "headline_en": "Arrival at least 120 minutes late",
+        "reason_el": "Για αυτή τη διάρκεια το άρθρο 19 προβλέπει τουλάχιστον 50% της τιμής, εφόσον δεν συντρέχει εξαίρεση. Σε ακινητοποίηση τρένου της Hellenic Train λόγω βλάβης ελέγξτε και την ενότητα 10.1.3.",
+        "reason_en": "For this delay Article 19 sets a minimum of 50% of the fare unless an exception applies. If a Hellenic Train service stopped because of a breakdown, also check section 10.1.3.",
+        "next_el": "Υπολογίστε την αποζημίωση στην τιμή που πληρώσατε. Σε εισιτήριο με επιστροφή δείτε την τιμή του σκέλους που καθυστέρησε. Αν δεν αναγράφεται, πάρτε τη μισή συνολική τιμή. Ζητήστε πληρωμή σε χρήμα μέσα σε 1 μήνα από την υποβολή. Η εταιρεία μπορεί να ορίσει ελάχιστο ποσό πληρωμής έως 4 € ανά εισιτήριο.",
+        "next_en": "Use the fare you paid. On a return ticket use the price shown for the delayed leg, or half the total if no separate fare is shown. Ask for payment in money within 1 month of filing. The operator may set a minimum payout of up to €4 per ticket.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_terms"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_cause",
+        "answer": "known",
+        "requires": [],
+        "headline_el": "Η ενημέρωση έγινε πριν αγοράσετε το εισιτήριο",
+        "headline_en": "You knew about this delay before buying",
+        "reason_el": "Η παρ. 9 του άρθρου 19 αποκλείει την αποζημίωση για καθυστέρηση που σας είχε ήδη γνωστοποιηθεί πριν από την αγορά, ακόμη κι αν φτάσατε τουλάχιστον μία ώρα αργότερα.",
+        "reason_en": "Article 19(9) excludes compensation for a delay you were told about before purchase, even if you arrived at least an hour late.",
+        "next_el": "Συγκρίνετε το μήνυμα με την ώρα αγοράς. Αν η ενημέρωση ήρθε αργότερα ή αφορούσε άλλο περιστατικό, ζητήστε επανεξέταση με τα δύο αποδεικτικά.",
+        "next_en": "Compare the notice with the purchase time. If it came later or concerned a different incident, request a review with both records.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_cause",
+        "answer": "technical",
+        "requires": [],
+        "headline_el": "Ζητήστε βεβαίωση για τη βλάβη και τη διάρκεια της ακινητοποίησης",
+        "headline_en": "Ask for a record of the fault and time at a standstill",
+        "reason_el": "Η Hellenic Train έχει ειδικό όρο αν η ασφαλής απομάκρυνση των επιβατών μετά από βλάβη κράτησε πάνω από μία ώρα. Η ενότητα 10.1.2 προβλέπει διπλασιασμό της αποζημίωσης. Αυτή η ώρα αφορά την απομάκρυνση των επιβατών.",
+        "reason_en": "Hellenic Train has a separate rule if getting passengers safely off the site after a breakdown took more than an hour. Section 10.1.2 doubles the applicable compensation. This hour measures the evacuation itself.",
+        "next_el": "Στη φόρμα αποζημίωσης ξεχωρίστε την ώρα εκκένωσης από την ώρα άφιξης. Ζητήστε να σας δείξουν τον υπολογισμό πριν αθροίσετε ποσά.",
+        "next_en": "On the claim form distinguish the evacuation time from the arrival time. Ask for the calculation before adding amounts together.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_terms",
+          "src_rail_payment"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_cause",
+        "answer": "strike",
+        "requires": [],
+        "headline_el": "Η απεργία προσωπικού δεν είναι πράξη τρίτου",
+        "headline_en": "The operator’s own staff are not a third party",
+        "reason_el": "Η εταιρεία δεν μπορεί να επικαλεστεί ως πράξη τρίτου την απεργία του προσωπικού της. Η ίδια εξαίρεση δεν καλύπτει πράξεις ή παραλείψεις του διαχειριστή υποδομής, του υπευθύνου σταθμού ή άλλης εταιρείας που χρησιμοποιεί την ίδια υποδομή.",
+        "reason_en": "The operator cannot treat a strike by its own staff as third-party conduct. That exception also excludes acts or omissions by the infrastructure or station manager or another operator using the same infrastructure.",
+        "next_el": "Ζητήστε γραπτή εξήγηση και βεβαίωση με τις ώρες άφιξης. Αν διαφωνείτε, υποβάλετε παράπονο και επισυνάψτε την απάντηση.",
+        "next_en": "Ask for a written explanation and confirmation of arrival times. If you disagree, file a complaint and attach the reply.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_cause",
+        "answer": "exception",
+        "requires": [],
+        "headline_el": "Ποια εξαίρεση επικαλείται η εταιρεία;",
+        "headline_en": "Which exception is the operator relying on?",
+        "reason_el": "Η εταιρεία πρέπει να αποδείξει τη σύνδεση με δικό σας σφάλμα, με έκτακτο εξωτερικό γεγονός ή με συμπεριφορά τρίτου. Στις δύο τελευταίες περιπτώσεις πρέπει να εξηγήσει γιατί, με την απαιτούμενη επιμέλεια, δεν μπορούσε να αποφύγει το συμβάν ούτε να αποτρέψει τις συνέπειες.",
+        "reason_en": "The operator must prove a direct or inherent link to your fault, an extraordinary external event or third-party conduct. For the latter two, it must show that even with due care it could neither avoid the event nor prevent its consequences.",
+        "next_el": "Ζητήστε γραπτή εξήγηση και βεβαίωση με τις ώρες άφιξης. Αν διαφωνείτε, υποβάλετε παράπονο και επισυνάψτε την απάντηση.",
+        "next_en": "Ask for a written explanation and confirmation of arrival times. If you disagree, file a complaint and attach the reply.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_cause",
+        "answer": "other",
+        "requires": [],
+        "headline_el": "Η αιτία της καθυστέρησης μένει να διευκρινιστεί",
+        "headline_en": "The cause of the delay still needs checking",
+        "reason_el": "Η διάρκεια από μόνη της δεν αρκεί για να κριθεί αν ισχύει εξαίρεση του άρθρου 19 παρ. 10.",
+        "reason_en": "The length of the delay alone cannot establish an exception under Article 19(10).",
+        "next_el": "Ζητήστε γραπτή εξήγηση και βεβαίωση με τις ώρες άφιξης. Αν διαφωνείτε, υποβάλετε παράπονο και επισυνάψτε την απάντηση.",
+        "next_en": "Ask for a written explanation and confirmation of arrival times. If you disagree, file a complaint and attach the reply.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_terms"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "travel"
+        }
+      },
+      {
+        "fact_key": "rail_still",
+        "answer": "limit",
+        "requires": [],
+        "headline_el": "Η καθυστέρηση δεν ξεπέρασε τα 180 λεπτά",
+        "headline_en": "The delay did not exceed 180 minutes",
+        "reason_el": "Για να ισχύσει το 100% λόγω ακινητοποίησης από βλάβη, η ενότητα 10.1.3 απαιτεί πάνω από 180 λεπτά στην άφιξη. Ακριβώς στις 3 ώρες δεν πληρούται αυτός ο όρος.",
+        "reason_en": "Section 10.1.3 requires more than 180 minutes’ delay on arrival for the 100% rate after a breakdown stops the train. Exactly 3 hours does not meet that condition.",
+        "next_el": "Ελέγξτε την αποζημίωση για καθυστέρηση από 120 λεπτά και τη διάρκεια τυχόν εκκένωσης.",
+        "next_en": "Check the rate for delays of 120 minutes or more and how long any evacuation took.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "travel",
+          "rail_late": "two",
+          "rail_cause": "technical"
+        }
+      },
+      {
+        "fact_key": "rail_still",
+        "answer": "over",
+        "requires": [],
+        "headline_el": "Η βλάβη ακινητοποίησε το τρένο και φτάσατε πάνω από 3 ώρες αργότερα",
+        "headline_en": "A breakdown stopped the train and you arrived over 3 hours late",
+        "reason_el": "Για ακινητοποίηση από βλάβη του ίδιου του τρένου και καθυστέρηση πάνω από 180 λεπτά στην άφιξη, η Hellenic Train προβλέπει αποζημίωση 100% της ονομαστικής αξίας του εισιτηρίου.",
+        "reason_en": "If a fault on the train itself brought it to a standstill and you arrived more than 180 minutes late, Hellenic Train’s terms provide for 100% of the ticket’s face value.",
+        "next_el": "Στη φόρμα της Hellenic Train επιλέξτε επιστροφή χρημάτων ή αποζημίωση ανάλογα με το αίτημά σας. Συμπληρώστε τα στοιχεία του εισιτηρίου και του δρομολογίου και επισυνάψτε αποδείξεις αν ζητάτε έξοδα. Μπορείτε να απευθυνθείτε και σε ανοιχτό εκδοτήριο.",
+        "next_en": "On Hellenic Train’s form choose refund or compensation to match your claim. Give ticket and service details and attach receipts for any expenses you claim. You can also use an open ticket office.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_rail_payment"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "travel",
+          "rail_late": "two",
+          "rail_cause": "technical"
+        }
+      },
+      {
+        "fact_key": "rail_still",
+        "answer": "more",
+        "requires": [],
+        "headline_el": "Ζητήστε ανάλυση της προσαύξησης από τα 240 λεπτά",
+        "headline_en": "Ask for the extra amount to be itemised from 240 minutes",
+        "reason_el": "Για καθυστέρηση πάνω από 180 λεπτά από βλάβη που ακινητοποίησε το τρένο, η Hellenic Train προβλέπει 100% της ονομαστικής αξίας. Από τα 240 λεπτά αναφέρει προσαύξηση ίση με την αξία του εισιτηρίου για κάθε επιπλέον ώρα.",
+        "reason_en": "For delays over 180 minutes after a fault stops the train, Hellenic Train specifies 100% of the face value. From 240 minutes it lists an increase of one ticket value for each additional hour.",
+        "next_el": "Συμπληρώστε το έντυπο στον σταθμό ή την ηλεκτρονική φόρμα. Ζητήστε τον υπολογισμό για την ακριβή ώρα άφιξής σας.",
+        "next_en": "Use the station or online form. Ask for the calculation using your exact arrival time.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_rail_payment"
+        ],
+        "given": {
+          "rail_issue": "delay",
+          "rail_progress": "travel",
+          "rail_late": "two",
+          "rail_cause": "technical"
+        }
+      }
+    ],
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Αν αναμένεται να φτάσετε στον τελικό προορισμό τουλάχιστον 60 λεπτά αργότερα, επιλέξτε επιστροφή χρημάτων ή συνέχιση με ανάλογους όρους χωρίς επιβάρυνση, το συντομότερο ή σε μεταγενέστερη ημερομηνία που σας εξυπηρετεί. Αν δεν σας πουν ποιες εναλλακτικές έχετε μέσα σε 100 λεπτά, ελέγξτε την παρ. 3 πριν κλείσετε άλλο τρένο, πούλμαν ή λεωφορείο.",
+          "text_en": "If you can reasonably expect to reach your final destination at least 60 minutes late, choose a refund or travel under comparable conditions at no extra cost, at the earliest opportunity or on a later date that suits you. If no alternatives are communicated within 100 minutes, check paragraph 3 before booking another train, coach or bus.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "18"
+        },
+        {
+          "text_el": "Αν δεν συνεχίσετε, ζητήστε πίσω το αντίτιμο για ό,τι δεν ταξιδέψατε. Αν το ταξίδι δεν εξυπηρετεί πια τον σκοπό του, ζητήστε και τα χρήματα για τη διαδρομή που κάνατε, μαζί με επιστροφή στην αφετηρία το συντομότερο, όταν χρειάζεται. Η επιστροφή χρημάτων γίνεται μέσα σε 30 ημέρες από την παραλαβή του αιτήματος. Για κουπόνι χρειάζεται η συμφωνία σας.",
+          "text_en": "If you stop, ask for a refund for the unused part. If the trip no longer serves its purpose, include the part you travelled and, where needed, a return to your starting point as soon as possible. The refund is due within 30 days of receipt of your request. A voucher needs your agreement.",
+          "source_ids": [
+            "src_eu_rail"
+          ]
+        },
+        {
+          "text_el": "Μετρήστε τα 100 λεπτά από την προγραμματισμένη αναχώρηση του τρένου που καθυστέρησε ή ακυρώθηκε ή από τη χαμένη ανταπόκριση. Αν δεν σας ενημέρωσαν για εναλλακτικές, μπορείτε να κλείσετε άλλο δημόσιο μέσο, δηλαδή τρένο, πούλμαν ή λεωφορείο. Κρατήστε τις αποδείξεις για τα αναγκαία, κατάλληλα και εύλογα έξοδα.",
+          "text_en": "Count 100 minutes from the scheduled departure of the delayed or cancelled service or the missed connection. If no alternatives were communicated, you can book another public train, coach or bus service. Save receipts to claim necessary, appropriate and reasonable costs.",
+          "source_ids": [
+            "src_eu_rail"
+          ]
+        },
+        {
+          "text_el": "Σε ακύρωση ή καθυστέρηση τουλάχιστον 60 λεπτών στην αναχώρηση ή την άφιξη, ζητήστε δωρεάν φαγητό και αναψυκτικά ανάλογα με την αναμονή, εφόσον μπορούν εύλογα να διατεθούν. Αν χρειάζεται διανυκτέρευση και είναι εφικτή, ζητήστε κατάλυμα και μεταφορά. Στις περιπτώσεις του άρθρου 19 παρ. 10 η εταιρεία μπορεί να περιορίσει τη διαμονή σε 3 νύχτες.",
+          "text_en": "If the train is cancelled or at least 60 minutes late departing or arriving, ask for free food and refreshments appropriate to the wait, if reasonably available. If an overnight stay is needed and feasible, ask for accommodation and transfers. In the circumstances in Article 19(10) the operator may cap accommodation at 3 nights.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "20"
+        },
+        {
+          "text_el": "Αν δεν σας επιστράφηκε το αντίτιμο βάσει του άρθρου 18, μετρήστε την καθυστέρηση στην άφιξη. Από 60 έως 119 λεπτά η ελάχιστη αποζημίωση είναι 25% της τιμής, από 120 λεπτά και πάνω 50%. Δεν ισχύει αν ξέρατε την καθυστέρηση πριν αγοράσετε ή αν με άλλη διαδρομή φτάσατε με καθυστέρηση κάτω από 60 λεπτά. Ελέγξτε και την παρ. 10.",
+          "text_en": "If the fare was not refunded under Article 18, check the arrival delay. Minimum compensation is 25% of the fare for 60 to 119 minutes and 50% from 120 minutes. It does not apply if you knew of the delay before purchase or arrived less than 60 minutes late after rerouting. Check paragraph 10 as well.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "19"
+        },
+        {
+          "text_el": "Υπολογίστε την αποζημίωση στην τιμή που πληρώσατε. Σε εισιτήριο με επιστροφή δείτε την τιμή του σκέλους που καθυστέρησε. Αν δεν αναγράφεται, πάρτε τη μισή συνολική τιμή. Ζητήστε πληρωμή σε χρήμα μέσα σε 1 μήνα από την υποβολή. Η εταιρεία μπορεί να ορίσει ελάχιστο ποσό πληρωμής έως 4 € ανά εισιτήριο.",
+          "text_en": "Use the fare you paid. On a return ticket use the price shown for the delayed leg, or half the total if no separate fare is shown. Ask for payment in money within 1 month of filing. The operator may set a minimum payout of up to €4 per ticket.",
+          "source_ids": [
+            "src_eu_rail"
+          ]
+        },
+        {
+          "text_el": "Για τη Hellenic Train δείτε την ενότητα 10.1.3. Για καθυστέρηση στην άφιξη δέχεται αιτήματα από 24 ώρες έως και 3 μήνες μετά το περιστατικό. Προβλέπει πληρωμή μέσα σε 30 ημέρες από την αίτηση και δεν καταβάλλει ποσά κάτω από 4 €. Αν το τρένο ακινητοποιήθηκε λόγω βλάβης, ζητήστε τον ειδικό υπολογισμό.",
+          "text_en": "For Hellenic Train, see section 10.1.3. It accepts arrival delay claims from 24 hours to 3 months after the incident. Its terms specify payment within 30 days of the claim and no payout below €4. If a breakdown brought the train to a standstill, ask for the special calculation.",
+          "source_ids": [
+            "src_rail_terms",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_terms"
+        },
+        {
+          "text_el": "Στη φόρμα της Hellenic Train επιλέξτε επιστροφή χρημάτων ή αποζημίωση ανάλογα με το αίτημά σας. Συμπληρώστε τα στοιχεία του εισιτηρίου και του δρομολογίου και επισυνάψτε αποδείξεις αν ζητάτε έξοδα. Μπορείτε να απευθυνθείτε και σε ανοιχτό εκδοτήριο.",
+          "text_en": "On Hellenic Train’s form choose refund or compensation to match your claim. Give ticket and service details and attach receipts for any expenses you claim. You can also use an open ticket office.",
+          "source_ids": [
+            "src_rail_payment",
+            "src_rail_terms"
+          ],
+          "link_id": "src_rail_payment"
+        },
+        {
+          "text_el": "Αν προτιμάτε το κοινό έντυπο της ΕΕ, κατεβάστε το και στείλτε το στη σιδηροδρομική εταιρεία, σε χαρτί ή ηλεκτρονικά. Η εταιρεία δεν μπορεί να απορρίψει αίτημα των άρθρων 18 ή 19 μόνο επειδή δεν χρησιμοποιήσατε αυτό το έντυπο.",
+          "text_en": "If you prefer the EU form, download it and send it to the train operator on paper or electronically. The operator cannot reject an Article 18 or 19 claim solely because you did not use this form.",
+          "source_ids": [
+            "src_rail_common",
+            "src_rail_request_form",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_common"
+        },
+        {
+          "text_el": "Για παράπονο προς τη Hellenic Train χρησιμοποιήστε τη χωριστή φόρμα παραπόνων. Περιγράψτε τι έγινε, τι ζητήσατε και τι απάντηση πήρατε. Κρατήστε αντίγραφο και αποδεικτικό υποβολής.",
+          "text_en": "For a complaint to Hellenic Train, use its separate complaints form. Describe what happened, what you asked for and any reply. Keep a copy and proof of filing.",
+          "source_ids": [
+            "src_rail_complaint",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_complaint"
+        },
+        {
+          "text_el": "Για καταγγελία στη ΡΑΣ επισυνάψτε το πρώτο παράπονο, το αποδεικτικό υποβολής και την απάντηση, αν υπάρχει. Αν η ηλεκτρονική φόρμα απαιτεί απάντηση που δεν λάβατε, κατεβάστε το έντυπο και στείλτε το στη διεύθυνση που δημοσιεύει η ΡΑΣ. Αναφέρετε ότι δεν σας απάντησαν.",
+          "text_en": "For a complaint to the Greek rail regulator (RAS), attach your first complaint, proof of filing and any reply. If the online form requires a reply you never received, download the paper form and send it to the address RAS lists. Explain that you had no reply.",
+          "source_ids": [
+            "src_railgr",
+            "src_rail_review",
+            "src_eu_rail"
+          ],
+          "link_id": "src_railgr"
+        }
+      ]
+    },
+    "next_step_el": "Ζητήστε βεβαίωση για την ακύρωση ή την καθυστέρηση. Στο αίτημα γράψτε ποιο τρένο θα παίρνατε, αν συνεχίσατε το ταξίδι και ποιες ώρες αναχώρησης και άφιξης επιβεβαιώνει η εταιρεία.",
+    "next_step_en": "Ask for written confirmation of the cancellation or delay. Name the train you booked, say whether you continued your trip and give the departure and arrival times confirmed by the operator."
   },
   {
     "id": "proc_rail_connection",
@@ -8147,8 +9052,8 @@
     "category": "rail",
     "remedy_type": "information",
     "territorial_scope": "GR",
-    "title_el": "Απώλεια σιδηροδρομικής ανταπόκρισης",
-    "title_en": "Missed train connection",
+    "title_el": "Χάσατε το επόμενο τρένο",
+    "title_en": "When you miss a connecting train",
     "summary_el": "Δείτε αν έχετε ενιαίο εισιτήριο για όλη τη διαδρομή. Σημειώστε ποιες ανταποκρίσεις χάσατε και ρωτήστε τη σιδηροδρομική εταιρεία πώς μπορείτε να συνεχίσετε το ταξίδι σας.",
     "summary_en": "Check whether one through-ticket covers your whole journey. Note which connections you missed and ask the train operator how you can continue your trip.",
     "keywords": [
@@ -8176,10 +9081,10 @@
       }
     ],
     "exclusions_el": [
-      "Ελέγξτε τι ισχύει για το εισιτήριό σας και αν το συγκεκριμένο δρομολόγιο εξαιρείται."
+      "Η ίδια ημερομηνία ή η ίδια εφαρμογή κρατήσεων δεν αρκούν για να συνδεθούν δύο χωριστές αγορές. Ελέγξτε την απόδειξη και τι σας είπαν πριν πληρώσετε."
     ],
     "exclusions_en": [
-      "Check your ticket type and whether any exceptions apply to this rail service."
+      "The same travel date or booking app does not turn separate purchases into a through ticket. Check the receipt and what you were told before paying."
     ],
     "warnings_el": [],
     "warnings_en": [],
@@ -8197,36 +9102,223 @@
       "unit": "calendar_months",
       "is_verified": false,
       "suspends_other_deadlines": false,
+      "note_el": "Για παράπονο βάσει του άρθρου 28 έχετε 3 μήνες από το περιστατικό. Αν απορριφθεί, το τρίμηνο για την αρμόδια αρχή αρχίζει όταν μάθετε για την απόρριψη. Χωρίς απάντηση, απευθυνθείτε στην αρχή αφού περάσουν 3 μήνες από την υποβολή.",
+      "note_en": "For complaints under Article 28, you have 3 months from the incident. If your complaint is rejected, the 3 months to contact the authority start when you are told of the rejection. If there is no reply, contact the authority once 3 months have passed since filing.",
       "source_ids": [
-        "src_rail"
-      ],
-      "note_el": "Αν ισχύουν οι ευρωπαϊκοί κανόνες, υποβάλετε πρώτα το παράπονο στη σιδηροδρομική εταιρεία μέσα σε 3 μήνες από το περιστατικό. Αν δεν απαντήσει ή διαφωνείτε με την απάντηση, δείτε πώς θα απευθυνθείτε στη ΡΑΣ.",
-      "note_en": "Where EU rules apply, complain first to the rail operator within 3 months of the incident. If you get no reply or disagree with it, check how to contact the Greek rail regulator."
+        "src_railgr",
+        "src_eu_rail",
+        "src_rail_review"
+      ]
     },
     "channel": {
       "channel_type": "information_only",
-      "official_url": "https://ras-el.gr/epivates/",
+      "official_url": "https://ras-el.gr/epivates/#kataggelia",
       "official_email": null,
       "phone": null,
       "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-26"
+      "verified_at": "2026-12-30"
     },
     "lawyer_recommended": false,
     "template_id": "tpl_rail_connection",
     "source_ids": [
       "src_rail",
       "src_railgr",
-      "src_eu_rail"
+      "src_eu_rail",
+      "src_rail_review",
+      "src_rail_payment",
+      "src_rail_terms",
+      "src_rail_complaint",
+      "src_rail_request_form",
+      "src_rail_common"
     ],
-    "version": "1.1.0",
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "reading_source_id": "src_railgr",
-    "next_step_el": "Στο γραπτό παράπονο αναφέρετε τον αριθμό του τρένου, τη διαδρομή και το αίτημά σας. Κρατήστε το εισιτήριο, το αποδεικτικό υποβολής και τυχόν απάντηση για την περίπτωση που χρειαστεί να απευθυνθείτε στη Ρυθμιστική Αρχή Σιδηροδρόμων.",
-    "next_step_en": "Include the train number, journey and requested outcome in your written complaint. Keep the ticket, proof of filing and any reply in case you need to contact the Greek railway regulator."
+    "reading_source_id": "src_rail_payment",
+    "advice": [
+      {
+        "fact_key": "rail_contract",
+        "answer": "carrier",
+        "requires": [],
+        "headline_el": "Ζητήστε από την εταιρεία να καλύψει όλο το ταξίδι",
+        "headline_en": "Ask the operator to cover the whole journey",
+        "reason_el": "Αν αγοράσατε τα εισιτήρια μαζί από τη σιδηροδρομική εταιρεία και δεν σας ενημέρωσε για χωριστές συμβάσεις όπως ορίζει το άρθρο 12, ευθύνεται για τη χαμένη ανταπόκριση βάσει των άρθρων 18 έως 20.",
+        "reason_en": "If you bought the tickets together from the train operator and it did not disclose separate contracts as Article 12 requires, it is responsible for the missed connection under Articles 18 to 20.",
+        "next_el": "Αν αναμένεται να φτάσετε στον τελικό προορισμό τουλάχιστον 60 λεπτά αργότερα, επιλέξτε επιστροφή χρημάτων ή συνέχιση με ανάλογους όρους χωρίς επιβάρυνση, το συντομότερο ή σε μεταγενέστερη ημερομηνία που σας εξυπηρετεί. Αν δεν σας πουν ποιες εναλλακτικές έχετε μέσα σε 100 λεπτά, ελέγξτε την παρ. 3 πριν κλείσετε άλλο τρένο, πούλμαν ή λεωφορείο.",
+        "next_en": "If you can reasonably expect to reach your final destination at least 60 minutes late, choose a refund or travel under comparable conditions at no extra cost, at the earliest opportunity or on a later date that suits you. If no alternatives are communicated within 100 minutes, check paragraph 3 before booking another train, coach or bus.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "connection"
+        }
+      },
+      {
+        "fact_key": "rail_contract",
+        "answer": "seller",
+        "requires": [],
+        "headline_el": "Απευθυνθείτε στον πωλητή που συνδύασε τα εισιτήρια",
+        "headline_en": "Contact the seller who put the tickets together",
+        "reason_el": "Αν ο πωλητής ή το πρακτορείο τα συνδύασε με δική του πρωτοβουλία σε μία συναλλαγή και δεν σας ενημέρωσε όπως απαιτεί η παρ. 5, η παρ. 4 του άρθρου 12 προβλέπει επιστροφή όλου του ποσού και επιπλέον αποζημίωση 75%.",
+        "reason_en": "If the seller or agent combined the tickets on its own initiative in one sale without the notice required by paragraph 5, Article 12(4) provides for a full refund plus 75% compensation.",
+        "next_el": "Στείλτε στον πωλητή την επιβεβαίωση αγοράς και τη βεβαίωση της χαμένης ανταπόκρισης. Η προθεσμία πληρωμής είναι 30 ημέρες από τότε που παρέλαβε το αίτημα.",
+        "next_en": "Send the seller your booking confirmation and proof of the missed connection. Payment is due within 30 days of the seller receiving the claim.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "connection"
+        }
+      },
+      {
+        "fact_key": "rail_contract",
+        "answer": "notice",
+        "requires": [],
+        "headline_el": "Ελέγξτε πώς σας ενημέρωσαν για τις χωριστές συμβάσεις",
+        "headline_en": "Check how the separate contracts were disclosed",
+        "reason_el": "Αν η ενημέρωση έγινε πριν αγοράσετε και αποτυπώθηκε σε μορφή που μπορείτε να κρατήσετε, δεν ισχύουν για τη χαμένη ανταπόκριση οι ειδικές υποχρεώσεις του άρθρου 12 παρ. 3 και 4. Η απόδειξη της ενημέρωσης βαρύνει τον πωλητή.",
+        "reason_en": "If you were told before purchase and the notice was recorded in a form you can keep, the special duties in Article 12(3) and (4) do not apply to the missed connection. The seller must prove the notice was given.",
+        "next_el": "Ελέγξτε την καθυστέρηση κάθε τρένου με βάση τον προορισμό που γράφει το αντίστοιχο εισιτήριο.",
+        "next_en": "Check each train’s delay against the destination on its own ticket.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "connection"
+        }
+      },
+      {
+        "fact_key": "rail_contract",
+        "answer": "separate",
+        "requires": [],
+        "headline_el": "Ελέγξτε τα εισιτήρια χωριστά",
+        "headline_en": "Check the tickets separately",
+        "reason_el": "Η ίδια ημερομηνία ή η ίδια εφαρμογή κρατήσεων δεν αρκούν για να συνδεθούν δύο χωριστές αγορές. Ελέγξτε την απόδειξη και τι σας είπαν πριν πληρώσετε.",
+        "reason_en": "The same travel date or booking app does not turn separate purchases into a through ticket. Check the receipt and what you were told before paying.",
+        "next_el": "Ζητήστε βεβαίωση για το πρώτο τρένο και ρωτήστε τον δεύτερο μεταφορέα αν δέχεται αλλαγή με τους όρους του δικού του εισιτηρίου.",
+        "next_en": "Get proof of the first train’s delay. Ask the second operator if its ticket conditions allow a change.",
+        "source_ids": [
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "connection"
+        }
+      }
+    ],
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Σε μία αγορά με ανταπόκριση, δείτε ποιος πούλησε τα εισιτήρια. Αν τα αγοράσατε μαζί από τη σιδηροδρομική εταιρεία, κατά κανόνα αποτελούν ενιαίο εισιτήριο. Ελέγξτε αν πριν αγοράσετε σας ενημέρωσαν για χωριστές συμβάσεις και αν αυτό φαίνεται στα εισιτήρια ή σε πληροφορίες που μπορείτε να κρατήσετε. Ο πωλητής πρέπει να αποδείξει ότι σας ενημέρωσε.",
+          "text_en": "For a single purchase involving a connection, check the seller. Tickets bought together from the train operator normally form a through-ticket. Check whether you were told before purchase about separate contracts and whether this is recorded on the tickets or in information you can keep. The seller must prove you were informed.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "12"
+        },
+        {
+          "text_el": "Αν ο πωλητής ή το πρακτορείο συνδύασε με δική του πρωτοβουλία τα εισιτήρια σε μία αγορά και χάσατε ανταπόκριση, ελέγξτε την ενημέρωση για χωριστές συμβάσεις. Αν δεν πληρούνται οι όροι της παρ. 5, ζητήστε από τον πωλητή όλο το ποσό και επιπλέον 75% μέσα σε 30 ημέρες από την παραλαβή του αιτήματος. Τα επόμενα βήματα αφορούν τη σιδηροδρομική εταιρεία.",
+          "text_en": "If a vendor or travel agent bundled the tickets on its own initiative in one sale and you missed a connection, check the separate contract notice. If paragraph 5 is not satisfied, claim the full amount plus 75% from the seller, payable within 30 days of receipt of your claim. The following steps concern the train operator.",
+          "source_ids": [
+            "src_eu_rail"
+          ]
+        },
+        {
+          "text_el": "Αν αναμένεται να φτάσετε στον τελικό προορισμό τουλάχιστον 60 λεπτά αργότερα, επιλέξτε επιστροφή χρημάτων ή συνέχιση με ανάλογους όρους χωρίς επιβάρυνση, το συντομότερο ή σε μεταγενέστερη ημερομηνία που σας εξυπηρετεί. Αν δεν σας πουν ποιες εναλλακτικές έχετε μέσα σε 100 λεπτά, ελέγξτε την παρ. 3 πριν κλείσετε άλλο τρένο, πούλμαν ή λεωφορείο.",
+          "text_en": "If you can reasonably expect to reach your final destination at least 60 minutes late, choose a refund or travel under comparable conditions at no extra cost, at the earliest opportunity or on a later date that suits you. If no alternatives are communicated within 100 minutes, check paragraph 3 before booking another train, coach or bus.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "18"
+        },
+        {
+          "text_el": "Αν δεν συνεχίσετε, ζητήστε πίσω το αντίτιμο για ό,τι δεν ταξιδέψατε. Αν το ταξίδι δεν εξυπηρετεί πια τον σκοπό του, ζητήστε και τα χρήματα για τη διαδρομή που κάνατε, μαζί με επιστροφή στην αφετηρία το συντομότερο, όταν χρειάζεται. Η επιστροφή χρημάτων γίνεται μέσα σε 30 ημέρες από την παραλαβή του αιτήματος. Για κουπόνι χρειάζεται η συμφωνία σας.",
+          "text_en": "If you stop, ask for a refund for the unused part. If the trip no longer serves its purpose, include the part you travelled and, where needed, a return to your starting point as soon as possible. The refund is due within 30 days of receipt of your request. A voucher needs your agreement.",
+          "source_ids": [
+            "src_eu_rail"
+          ]
+        },
+        {
+          "text_el": "Μετρήστε τα 100 λεπτά από την προγραμματισμένη αναχώρηση του τρένου που καθυστέρησε ή ακυρώθηκε ή από τη χαμένη ανταπόκριση. Αν δεν σας ενημέρωσαν για εναλλακτικές, μπορείτε να κλείσετε άλλο δημόσιο μέσο, δηλαδή τρένο, πούλμαν ή λεωφορείο. Κρατήστε τις αποδείξεις για τα αναγκαία, κατάλληλα και εύλογα έξοδα.",
+          "text_en": "Count 100 minutes from the scheduled departure of the delayed or cancelled service or the missed connection. If no alternatives were communicated, you can book another public train, coach or bus service. Save receipts to claim necessary, appropriate and reasonable costs.",
+          "source_ids": [
+            "src_eu_rail"
+          ]
+        },
+        {
+          "text_el": "Σε ακύρωση ή καθυστέρηση τουλάχιστον 60 λεπτών στην αναχώρηση ή την άφιξη, ζητήστε δωρεάν φαγητό και αναψυκτικά ανάλογα με την αναμονή, εφόσον μπορούν εύλογα να διατεθούν. Αν χρειάζεται διανυκτέρευση και είναι εφικτή, ζητήστε κατάλυμα και μεταφορά. Στις περιπτώσεις του άρθρου 19 παρ. 10 η εταιρεία μπορεί να περιορίσει τη διαμονή σε 3 νύχτες.",
+          "text_en": "If the train is cancelled or at least 60 minutes late departing or arriving, ask for free food and refreshments appropriate to the wait, if reasonably available. If an overnight stay is needed and feasible, ask for accommodation and transfers. In the circumstances in Article 19(10) the operator may cap accommodation at 3 nights.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "20"
+        },
+        {
+          "text_el": "Αν δεν σας επιστράφηκε το αντίτιμο βάσει του άρθρου 18, μετρήστε την καθυστέρηση στην άφιξη. Από 60 έως 119 λεπτά η ελάχιστη αποζημίωση είναι 25% της τιμής, από 120 λεπτά και πάνω 50%. Δεν ισχύει αν ξέρατε την καθυστέρηση πριν αγοράσετε ή αν με άλλη διαδρομή φτάσατε με καθυστέρηση κάτω από 60 λεπτά. Ελέγξτε και την παρ. 10.",
+          "text_en": "If the fare was not refunded under Article 18, check the arrival delay. Minimum compensation is 25% of the fare for 60 to 119 minutes and 50% from 120 minutes. It does not apply if you knew of the delay before purchase or arrived less than 60 minutes late after rerouting. Check paragraph 10 as well.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "19"
+        },
+        {
+          "text_el": "Για τη Hellenic Train δείτε την ενότητα 10.1.3. Για καθυστέρηση στην άφιξη δέχεται αιτήματα από 24 ώρες έως και 3 μήνες μετά το περιστατικό. Προβλέπει πληρωμή μέσα σε 30 ημέρες από την αίτηση και δεν καταβάλλει ποσά κάτω από 4 €. Αν το τρένο ακινητοποιήθηκε λόγω βλάβης, ζητήστε τον ειδικό υπολογισμό.",
+          "text_en": "For Hellenic Train, see section 10.1.3. It accepts arrival delay claims from 24 hours to 3 months after the incident. Its terms specify payment within 30 days of the claim and no payout below €4. If a breakdown brought the train to a standstill, ask for the special calculation.",
+          "source_ids": [
+            "src_rail_terms",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_terms"
+        },
+        {
+          "text_el": "Στη φόρμα της Hellenic Train επιλέξτε επιστροφή χρημάτων ή αποζημίωση ανάλογα με το αίτημά σας. Συμπληρώστε τα στοιχεία του εισιτηρίου και του δρομολογίου και επισυνάψτε αποδείξεις αν ζητάτε έξοδα. Μπορείτε να απευθυνθείτε και σε ανοιχτό εκδοτήριο.",
+          "text_en": "On Hellenic Train’s form choose refund or compensation to match your claim. Give ticket and service details and attach receipts for any expenses you claim. You can also use an open ticket office.",
+          "source_ids": [
+            "src_rail_payment",
+            "src_rail_terms"
+          ],
+          "link_id": "src_rail_payment"
+        },
+        {
+          "text_el": "Αν προτιμάτε το κοινό έντυπο της ΕΕ, κατεβάστε το και στείλτε το στη σιδηροδρομική εταιρεία, σε χαρτί ή ηλεκτρονικά. Η εταιρεία δεν μπορεί να απορρίψει αίτημα των άρθρων 18 ή 19 μόνο επειδή δεν χρησιμοποιήσατε αυτό το έντυπο.",
+          "text_en": "If you prefer the EU form, download it and send it to the train operator on paper or electronically. The operator cannot reject an Article 18 or 19 claim solely because you did not use this form.",
+          "source_ids": [
+            "src_rail_common",
+            "src_rail_request_form",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_common"
+        },
+        {
+          "text_el": "Για παράπονο προς τη Hellenic Train χρησιμοποιήστε τη χωριστή φόρμα παραπόνων. Περιγράψτε τι έγινε, τι ζητήσατε και τι απάντηση πήρατε. Κρατήστε αντίγραφο και αποδεικτικό υποβολής.",
+          "text_en": "For a complaint to Hellenic Train, use its separate complaints form. Describe what happened, what you asked for and any reply. Keep a copy and proof of filing.",
+          "source_ids": [
+            "src_rail_complaint",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_complaint"
+        },
+        {
+          "text_el": "Για καταγγελία στη ΡΑΣ επισυνάψτε το πρώτο παράπονο, το αποδεικτικό υποβολής και την απάντηση, αν υπάρχει. Αν η ηλεκτρονική φόρμα απαιτεί απάντηση που δεν λάβατε, κατεβάστε το έντυπο και στείλτε το στη διεύθυνση που δημοσιεύει η ΡΑΣ. Αναφέρετε ότι δεν σας απάντησαν.",
+          "text_en": "For a complaint to the Greek rail regulator (RAS), attach your first complaint, proof of filing and any reply. If the online form requires a reply you never received, download the paper form and send it to the address RAS lists. Explain that you had no reply.",
+          "source_ids": [
+            "src_railgr",
+            "src_rail_review",
+            "src_eu_rail"
+          ],
+          "link_id": "src_railgr"
+        }
+      ]
+    },
+    "next_step_el": "Ζητήστε βεβαίωση για τη χαμένη ανταπόκριση. Κρατήστε και την επιβεβαίωση της αγοράς. Θα τη χρειαστείτε για να δείξετε ποιος συνδύασε τα εισιτήρια και τι πληρώσατε συνολικά.",
+    "next_step_en": "Ask for confirmation of the missed connection. Keep the booking confirmation too. It helps show who combined the tickets and how much you paid in total."
   },
   {
     "id": "proc_bus_cancel",
@@ -15530,6 +16622,1766 @@
             "src_ombudsman_limit"
           ],
           "link_id": "src_synigoros_katanaloti"
+        }
+      ]
+    }
+  },
+  {
+    "id": "proc_rail_change",
+    "authority_id": "guide_railgr",
+    "category": "rail",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Αλλαγή ή ακύρωση εισιτηρίου της Hellenic Train",
+    "title_en": "Change or cancel a Hellenic Train ticket",
+    "summary_el": "Αν αλλάξατε σχέδια, δείτε πόσος χρόνος μένει μέχρι την αναχώρηση από τον σταθμό σας. Από αυτό εξαρτάται πόσα χρήματα θα πάρετε πίσω για ένα απλό εισιτήριο.",
+    "summary_en": "If your plans changed, check how long you have until departure from your boarding station. This affects the refund on a standard ticket.",
+    "keywords": [
+      "ακύρωση εισιτηρίου",
+      "αλλαγή τρένου",
+      "Hellenic Train",
+      "cancel my train ticket",
+      "ticket change",
+      "allagi eisitiriou"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "rail",
+        "critical": true
+      },
+      {
+        "fact_key": "rail_issue",
+        "op": "equals",
+        "value": "change",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Αν το τρένο ακυρώθηκε από την εταιρεία, δείτε τον οδηγό για ακύρωση δρομολογίου. Εκεί ισχύουν διαφορετικοί όροι επιστροφής χρημάτων."
+    ],
+    "exclusions_en": [
+      "If the operator cancelled your train, see the cancelled service guide. Different refund terms apply."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Αρχικό εισιτήριο και τυχόν αλλαγές",
+      "Ώρα αιτήματος και ποσό που εμφανίστηκε πριν από την επιβεβαίωση"
+    ],
+    "evidence_checklist_en": [
+      "Original ticket and any changes",
+      "Time of the request and amount shown before confirmation"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://ras-el.gr/epivates/#kataggelia",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-30"
+    },
+    "lawyer_recommended": false,
+    "template_id": null,
+    "source_ids": [
+      "src_rail_terms",
+      "src_railgr",
+      "src_rail",
+      "src_eu_rail",
+      "src_rail_changes",
+      "src_rail_complaint"
+    ],
+    "version": "1.3.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24",
+    "next_step_el": "Δείτε στην ενότητα 7 των όρων αν ακυρώνεται το εισιτήριό σας. Πριν επιβεβαιώσετε, ελέγξτε ποια σκέλη ακυρώνονται και πόσα χρήματα επιστρέφονται.",
+    "next_step_en": "Check section 7 of the terms. Before confirming, check which parts of the journey will be cancelled and the amount you’ll get back.",
+    "reading_source_id": "src_rail_changes",
+    "advice": [
+      {
+        "fact_key": "rail_change",
+        "answer": "restricted",
+        "requires": [],
+        "headline_el": "Η εταιρεία εξαιρεί αυτά τα εισιτήρια από την ακύρωση",
+        "headline_en": "These tickets are excluded from voluntary cancellation",
+        "reason_el": "Η ενότητα 7 δεν επιτρέπει ακύρωση από τον επιβάτη αν το εισιτήριο έχει ήδη αλλάξει, έχει εκδοθεί επί πιστώσει ή είναι διαλειτουργικό εισιτήριο του ΟΑΣΑ. Επίσης, το ενιαίο εισιτήριο ακυρώνεται ολόκληρο, όχι ανά σκέλος.",
+        "reason_en": "Section 7 rules out voluntary cancellation of tickets already changed, tickets issued on credit and interoperable OASA tickets. A through ticket can only be cancelled as a whole.",
+        "next_el": "Αν ακύρωσε η εταιρεία το δρομολόγιο, αλλάξτε την πρώτη απάντηση. Για δική της ακύρωση ισχύουν άλλοι κανόνες.",
+        "next_en": "If the operator cancelled the train, change your first answer. Different rules apply to a cancellation by the operator.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_rail_changes"
+        ],
+        "given": {
+          "rail_issue": "change"
+        }
+      },
+      {
+        "fact_key": "rail_change",
+        "answer": "discount",
+        "requires": [],
+        "headline_el": "Δείτε την έκπτωση που είχατε στην αγορά",
+        "headline_en": "Check the discount applied when you booked",
+        "reason_el": "Για εισιτήριο με έκπτωση επανόδου, η εταιρεία παρακρατεί την έκπτωση στην αρχική τιμή αντί να υπολογίσει κράτηση με βάση την ώρα ακύρωσης. Μπορείτε να ακυρώσετε χωριστά και την επιστροφή που δεν χρησιμοποιήσατε.",
+        "reason_en": "For a discounted return, the operator takes back the return discount on the original price instead of making a time-based deduction. You can cancel an unused return leg separately.",
+        "next_el": "Αν άλλαξαν τα δικά σας σχέδια, ζητήστε ακύρωση ή αλλαγή όσο απομένουν τουλάχιστον 10 λεπτά μέχρι την αναχώρηση από τον σταθμό σας. Δώστε τον αριθμό εισιτηρίου στο εκδοτήριο ή, αν έχετε λογαριασμό, ανοίξτε «Τα ταξίδια μου».",
+        "next_en": "If your plans changed, ask to cancel or change your ticket at least 10 minutes before departure from your boarding station. Give your ticket number at the ticket office or open “Τα ταξίδια μου” (My trips) if you have an account.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_rail_changes"
+        ],
+        "given": {
+          "rail_issue": "change"
+        }
+      },
+      {
+        "fact_key": "rail_change",
+        "answer": "ordinary",
+        "requires": [],
+        "headline_el": "Μετρά η ώρα που ζητάτε την ακύρωση",
+        "headline_en": "The time of your request matters",
+        "reason_el": "Αφαιρέστε την ώρα του αιτήματος από την προγραμματισμένη αναχώρηση στον σταθμό όπου θα ανεβαίνατε.",
+        "reason_en": "Work out the time from your request to the scheduled departure at your boarding station.",
+        "next_el": "Αν άλλαξαν τα δικά σας σχέδια, ζητήστε ακύρωση ή αλλαγή όσο απομένουν τουλάχιστον 10 λεπτά μέχρι την αναχώρηση από τον σταθμό σας. Δώστε τον αριθμό εισιτηρίου στο εκδοτήριο ή, αν έχετε λογαριασμό, ανοίξτε «Τα ταξίδια μου».",
+        "next_en": "If your plans changed, ask to cancel or change your ticket at least 10 minutes before departure from your boarding station. Give your ticket number at the ticket office or open “Τα ταξίδια μου” (My trips) if you have an account.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_rail_changes"
+        ],
+        "given": {
+          "rail_issue": "change"
+        }
+      },
+      {
+        "fact_key": "rail_change",
+        "answer": "move",
+        "requires": [],
+        "headline_el": "Αλλάζει μόνο η ώρα ή και η τιμή;",
+        "headline_en": "Just a new time, or a different fare too?",
+        "reason_el": "Για άλλη ώρα ή ημερομηνία η ενότητα 8 επιτρέπει μία δωρεάν μεταβολή για τους ίδιους επιβάτες, διαδρομή, κατηγορία και υπηρεσίες χωρίς διαφορά τιμής. Αν έχετε έκπτωση προαγοράς, ελέγξτε ότι μεσολαβεί ακόμη το απαιτούμενο διάστημα μέχρι το νέο ταξίδι. Στο ενιαίο εισιτήριο αλλάζουν όλα τα σκέλη.",
+        "reason_en": "For a new date or time, section 8 allows one free change for the same passengers, route, service and class at the same price. For an advance fare, check that you still meet the advance booking period for the new journey. All legs of a through ticket change together.",
+        "next_el": "Αν αλλάζει η διαδρομή ή η τιμή, δείτε την ενότητα 9. Η αλλαγή γίνεται μία φορά με ακύρωση των αρχικών εισιτηρίων και έκδοση νέων. Ρωτήστε ποια κράτηση θα γίνει και τι διαφορά θα πληρώσετε ή θα πάρετε πίσω. Δεν μπορείτε να μετατρέψετε εισιτήριο απλής μετάβασης σε μετ’ επιστροφής με έκπτωση ή αντίστροφα.",
+        "next_en": "For another route or price, see section 9. You can make one change by cancelling the original tickets and getting new ones. Ask about any deduction and the difference to pay or receive. A single cannot be converted to a discounted return or vice versa.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_rail_changes"
+        ],
+        "given": {
+          "rail_issue": "change"
+        }
+      },
+      {
+        "fact_key": "rail_return",
+        "answer": "early",
+        "requires": [],
+        "headline_el": "Πάνω από 48 ώρες πριν από την αναχώρηση",
+        "headline_en": "More than 48 hours before departure",
+        "reason_el": "Για το συνηθισμένο εισιτήριο η εταιρεία προβλέπει επιστροφή του 100% της αρχικής ονομαστικής αξίας.",
+        "reason_en": "For a standard ticket the operator lists a refund of 100% of the original face value.",
+        "next_el": "Ζητήστε το ποσό πριν επιβεβαιώσετε την ακύρωση. Κρατήστε την επιβεβαίωση με την ώρα του αιτήματος.",
+        "next_en": "Check the amount before confirming cancellation. Save the confirmation showing the time of your request.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_rail_changes"
+        ],
+        "given": {
+          "rail_issue": "change",
+          "rail_change": "ordinary"
+        }
+      },
+      {
+        "fact_key": "rail_return",
+        "answer": "exact",
+        "requires": [],
+        "headline_el": "Στις 48 ώρες οι δύο όροι επικαλύπτονται",
+        "headline_en": "The two time bands overlap at 48 hours",
+        "reason_el": "Η Hellenic Train αναφέρει τις 48 ώρες τόσο στον όρο για επιστροφή 100% όσο και στον όρο για 80%. Από το κείμενο μόνο δεν προκύπτει ασφαλές ποσό για την ακριβή ώρα.",
+        "reason_en": "Hellenic Train mentions 48 hours in both the 100% and the 80% conditions. The wording alone does not settle the refund at that exact time.",
+        "next_el": "Ζητήστε το ποσό πριν επιβεβαιώσετε την ακύρωση. Κρατήστε την επιβεβαίωση με την ώρα του αιτήματος.",
+        "next_en": "Check the amount before confirming cancellation. Save the confirmation showing the time of your request.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_rail_changes"
+        ],
+        "given": {
+          "rail_issue": "change",
+          "rail_change": "ordinary"
+        }
+      },
+      {
+        "fact_key": "rail_return",
+        "answer": "regular",
+        "requires": [],
+        "headline_el": "Απομένουν τουλάχιστον 2 ώρες αλλά λιγότερες από 48",
+        "headline_en": "At least 2 hours but less than 48 remain",
+        "reason_el": "Η επιστροφή είναι 80% της αρχικής ονομαστικής αξίας για απλή ακύρωση. Στις 2 ώρες ακριβώς ισχύει ακόμη το 80%.",
+        "reason_en": "The standard cancellation refund is 80% of the original face value. Exactly 2 hours still falls in the 80% band.",
+        "next_el": "Ζητήστε το ποσό πριν επιβεβαιώσετε την ακύρωση. Κρατήστε την επιβεβαίωση με την ώρα του αιτήματος.",
+        "next_en": "Check the amount before confirming cancellation. Save the confirmation showing the time of your request.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_rail_changes"
+        ],
+        "given": {
+          "rail_issue": "change",
+          "rail_change": "ordinary"
+        }
+      },
+      {
+        "fact_key": "rail_return",
+        "answer": "near",
+        "requires": [],
+        "headline_el": "Απομένουν από 10 λεπτά έως λιγότερο από 2 ώρες",
+        "headline_en": "At least 10 minutes but less than 2 hours remain",
+        "reason_el": "Η απλή ακύρωση σε αυτό το διάστημα προβλέπει επιστροφή 50% της αρχικής ονομαστικής αξίας. Μόλις απομένουν λιγότερα από 10 λεπτά, η προθεσμία έχει περάσει.",
+        "reason_en": "The standard refund in this window is 50% of the original face value. Once less than 10 minutes remain, the cancellation window has closed.",
+        "next_el": "Ζητήστε το ποσό πριν επιβεβαιώσετε την ακύρωση. Κρατήστε την επιβεβαίωση με την ώρα του αιτήματος.",
+        "next_en": "Check the amount before confirming cancellation. Save the confirmation showing the time of your request.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_rail_changes"
+        ],
+        "given": {
+          "rail_issue": "change",
+          "rail_change": "ordinary"
+        }
+      },
+      {
+        "fact_key": "rail_return",
+        "answer": "late",
+        "requires": [],
+        "headline_el": "Πέρασε το όριο για ακύρωση από τον επιβάτη",
+        "headline_en": "The voluntary cancellation window has closed",
+        "reason_el": "Το αίτημα έπρεπε να γίνει τουλάχιστον 10 λεπτά πριν από την αναχώρηση. Η ενότητα 7 δεν προβλέπει την επιστροφή 50% μετά το όριο αυτό.",
+        "reason_en": "You needed to ask at least 10 minutes before departure. Section 7 does not provide the 50% refund after that point.",
+        "next_el": "Αν το ζητήσατε εγκαίρως αλλά η ακύρωση δεν ολοκληρώθηκε, στείλτε στην εταιρεία το αποδεικτικό με την ώρα που προσπαθήσατε.",
+        "next_en": "If you asked in time but the cancellation failed, send the operator a record showing when you tried.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_rail_changes"
+        ],
+        "given": {
+          "rail_issue": "change",
+          "rail_change": "ordinary"
+        }
+      }
+    ],
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Αν άλλαξαν τα δικά σας σχέδια, ζητήστε ακύρωση ή αλλαγή όσο απομένουν τουλάχιστον 10 λεπτά μέχρι την αναχώρηση από τον σταθμό σας. Δώστε τον αριθμό εισιτηρίου στο εκδοτήριο ή, αν έχετε λογαριασμό, ανοίξτε «Τα ταξίδια μου».",
+          "text_en": "If your plans changed, ask to cancel or change your ticket at least 10 minutes before departure from your boarding station. Give your ticket number at the ticket office or open “Τα ταξίδια μου” (My trips) if you have an account.",
+          "source_ids": [
+            "src_rail_changes",
+            "src_rail_terms"
+          ],
+          "link_id": "src_rail_changes"
+        },
+        {
+          "text_el": "Η ενότητα 7 δεν επιτρέπει ακύρωση από τον επιβάτη αν το εισιτήριο έχει ήδη αλλάξει, έχει εκδοθεί επί πιστώσει ή είναι διαλειτουργικό εισιτήριο του ΟΑΣΑ. Επίσης, το ενιαίο εισιτήριο ακυρώνεται ολόκληρο, όχι ανά σκέλος.",
+          "text_en": "Section 7 rules out voluntary cancellation of tickets already changed, tickets issued on credit and interoperable OASA tickets. A through ticket can only be cancelled as a whole.",
+          "source_ids": [
+            "src_rail_terms",
+            "src_rail_changes"
+          ],
+          "link_id": "src_rail_terms"
+        },
+        {
+          "text_el": "Για απλή ακύρωση ελέγξτε την επιστροφή στην αρχική ονομαστική αξία. Πάνω από 48 ώρες πριν, 100%. Από 2 ώρες έως λιγότερες από 48, 80%. Από 10 λεπτά μέχρι λιγότερο από 2 ώρες, 50%. Ακριβώς στις 48 ώρες οι όροι επικαλύπτονται. Ζητήστε το ποσό πριν επιβεβαιώσετε.",
+          "text_en": "For a standard cancellation, check the refund against the original face value. More than 48 hours before departure, 100%. From 2 to under 48 hours, 80%. From 10 minutes to under 2 hours, 50%. The terms overlap at exactly 48 hours. Check the amount before confirming.",
+          "source_ids": [
+            "src_rail_terms",
+            "src_rail_changes"
+          ]
+        },
+        {
+          "text_el": "Για εισιτήριο με έκπτωση επανόδου, η εταιρεία παρακρατεί την έκπτωση στην αρχική τιμή αντί να υπολογίσει κράτηση με βάση την ώρα ακύρωσης. Μπορείτε να ακυρώσετε χωριστά και την επιστροφή που δεν χρησιμοποιήσατε.",
+          "text_en": "For a discounted return, the operator takes back the return discount on the original price instead of making a time-based deduction. You can cancel an unused return leg separately.",
+          "source_ids": [
+            "src_rail_terms",
+            "src_rail_changes"
+          ]
+        },
+        {
+          "text_el": "Για άλλη ώρα ή ημερομηνία η ενότητα 8 επιτρέπει μία δωρεάν μεταβολή για τους ίδιους επιβάτες, διαδρομή, κατηγορία και υπηρεσίες χωρίς διαφορά τιμής. Αν έχετε έκπτωση προαγοράς, ελέγξτε ότι μεσολαβεί ακόμη το απαιτούμενο διάστημα μέχρι το νέο ταξίδι. Στο ενιαίο εισιτήριο αλλάζουν όλα τα σκέλη.",
+          "text_en": "For a new date or time, section 8 allows one free change for the same passengers, route, service and class at the same price. For an advance fare, check that you still meet the advance booking period for the new journey. All legs of a through ticket change together.",
+          "source_ids": [
+            "src_rail_terms",
+            "src_rail_changes"
+          ]
+        },
+        {
+          "text_el": "Αν αλλάζει η διαδρομή ή η τιμή, δείτε την ενότητα 9. Η αλλαγή γίνεται μία φορά με ακύρωση των αρχικών εισιτηρίων και έκδοση νέων. Ρωτήστε ποια κράτηση θα γίνει και τι διαφορά θα πληρώσετε ή θα πάρετε πίσω. Δεν μπορείτε να μετατρέψετε εισιτήριο απλής μετάβασης σε μετ’ επιστροφής με έκπτωση ή αντίστροφα.",
+          "text_en": "For another route or price, see section 9. You can make one change by cancelling the original tickets and getting new ones. Ask about any deduction and the difference to pay or receive. A single cannot be converted to a discounted return or vice versa.",
+          "source_ids": [
+            "src_rail_terms",
+            "src_rail_changes"
+          ]
+        },
+        {
+          "text_el": "Για παράπονο προς τη Hellenic Train χρησιμοποιήστε τη χωριστή φόρμα παραπόνων. Περιγράψτε τι έγινε, τι ζητήσατε και τι απάντηση πήρατε. Κρατήστε αντίγραφο και αποδεικτικό υποβολής.",
+          "text_en": "For a complaint to Hellenic Train, use its separate complaints form. Describe what happened, what you asked for and any reply. Keep a copy and proof of filing.",
+          "source_ids": [
+            "src_rail_complaint",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_complaint"
+        }
+      ]
+    }
+  },
+  {
+    "id": "proc_rail_pass",
+    "authority_id": "guide_railgr",
+    "category": "rail",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Συχνές καθυστερήσεις με κάρτα της Hellenic Train",
+    "title_en": "Repeated delays with a Hellenic Train pass",
+    "summary_el": "Αναζητήστε τη γραμμή σας στον κατάλογο του μήνα που ταξιδέψατε. Για την κάρτα μετρούν οι επαναλαμβανόμενες καθυστερήσεις και οι καταργήσεις δρομολογίων.",
+    "summary_en": "Find your line in the list for the month you travelled. The pass scheme considers repeated delays and cancelled services.",
+    "keywords": [
+      "κάρτα πολλαπλών διαδρομών",
+      "προαστιακός",
+      "επαναλαμβανόμενες καθυστερήσεις",
+      "season ticket",
+      "travel pass",
+      "monthly pass"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "rail",
+        "critical": true
+      },
+      {
+        "fact_key": "rail_issue",
+        "op": "equals",
+        "value": "pass",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Οι όροι αυτοί αφορούν κάρτες πολλαπλών διαδρομών της Hellenic Train. Για κάρτα του ΟΑΣΑ επιλέξτε τον αντίστοιχο οδηγό."
+    ],
+    "exclusions_en": [
+      "These terms cover Hellenic Train passes. For an OASA card, choose the OASA guide."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Κάρτα, διαδρομή και διάστημα ισχύος",
+      "Ανακοίνωση για τον μήνα και τη γραμμή σας"
+    ],
+    "evidence_checklist_en": [
+      "Pass, route and dates of validity",
+      "Monthly notice for your line"
+    ],
+    "deadline_rule": {
+      "trigger_event": "pass_expiry_and_publication",
+      "amount": null,
+      "unit": "calendar_months",
+      "is_verified": false,
+      "suspends_other_deadlines": false,
+      "note_el": "Η Hellenic Train αναφέρει προθεσμία 3 μηνών μετά τη λήξη της κάρτας και την ανάρτηση του καταλόγου. Αν οι ημερομηνίες διαφέρουν, ζητήστε γραπτή επιβεβαίωση για την προθεσμία. Υποβάλετε το αίτημα όσο πιο νωρίς μπορείτε.",
+      "note_en": "Hellenic Train gives a 3-month limit after the pass expires and the list is posted. If those dates differ, ask it to confirm the deadline in writing. Apply as early as you can.",
+      "source_ids": [
+        "src_rail_pass"
+      ]
+    },
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://ras-el.gr/epivates/#kataggelia",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-30"
+    },
+    "lawyer_recommended": false,
+    "template_id": null,
+    "source_ids": [
+      "src_rail_pass",
+      "src_railgr",
+      "src_rail",
+      "src_eu_rail",
+      "src_rail_payment",
+      "src_rail_complaint",
+      "src_rail_review"
+    ],
+    "version": "1.3.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24",
+    "next_step_el": "Σημειώστε πότε έληξε η κάρτα και πότε αναρτήθηκε η ανακοίνωση. Ζητήστε να σας εξηγήσουν τον υπολογισμό για τη διαδρομή σας.",
+    "next_step_en": "Note when the pass expired and when the list appeared. Ask how compensation was calculated for your route.",
+    "reading_source_id": "src_rail_pass",
+    "advice": [
+      {
+        "fact_key": "rail_pass",
+        "answer": "short",
+        "requires": [],
+        "headline_el": "Οι κάρτες 6 και 15 ημερών εξαιρούνται",
+        "headline_en": "6-day and 15-day passes are excluded",
+        "reason_el": "Η εταιρεία δεν τις περιλαμβάνει στο πρόγραμμα αποζημίωσης για επαναλαμβανόμενες καθυστερήσεις, ακόμη κι αν η γραμμή είναι στον κατάλογο του μήνα.",
+        "reason_en": "The operator leaves these passes out of its repeated delay scheme even when the line appears on the monthly list.",
+        "next_el": "Ζητήστε από την εταιρεία να διακρίνει την εξαίρεση της κάρτας από τυχόν αξίωση για συγκεκριμένο δρομολόγιο βάσει του άρθρου 19.",
+        "next_en": "Ask the operator to distinguish the pass exclusion from any claim for an individual service under Article 19.",
+        "source_ids": [
+          "src_rail_pass",
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "pass"
+        }
+      },
+      {
+        "fact_key": "rail_pass",
+        "answer": "urban",
+        "requires": [],
+        "headline_el": "Ελέγξτε τα όρια της αστικής ζώνης",
+        "headline_en": "Check the urban zone boundaries",
+        "reason_el": "Η εταιρεία εξαιρεί τις μηνιαίες κάρτες για διαδρομές μέσα στην αστική ζώνη του Προαστιακού της Αθήνας. Αν η διαδρομή σας ξεπερνά τα όρια της ζώνης, δώστε και τους δύο σταθμούς για έλεγχο.",
+        "reason_en": "The operator excludes monthly passes for trips within the Athens suburban railway’s urban zone. If you travel beyond it, give both stations for a check.",
+        "next_el": "Ζητήστε από την εταιρεία να διακρίνει την εξαίρεση της κάρτας από τυχόν αξίωση για συγκεκριμένο δρομολόγιο βάσει του άρθρου 19.",
+        "next_en": "Ask the operator to distinguish the pass exclusion from any claim for an individual service under Article 19.",
+        "source_ids": [
+          "src_rail_pass",
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "pass"
+        }
+      },
+      {
+        "fact_key": "rail_pass",
+        "answer": "regular",
+        "requires": [],
+        "headline_el": "Βρείτε τον μήνα και τη γραμμή σας",
+        "headline_en": "Find the month and line you used",
+        "reason_el": "Βρείτε τη γραμμή σας στον κατάλογο του μήνα. Χρειάζεται τουλάχιστον το 15% των προγραμματισμένων δρομολογίων της γραμμής να έχει καθυστέρηση 15 λεπτών και πάνω στον τερματικό σταθμό ή να έχει καταργηθεί εν μέρει ή ολόκληρο. Η εταιρεία δεν προσμετρά συμβάντα που αποδίδει σε υπαιτιότητα τρίτων.",
+        "reason_en": "Look up your line in the monthly list. At least 15% of its scheduled services that month must have arrived 15 minutes or more late at the terminus or been partly or fully cancelled. The operator excludes disruptions it attributes to third parties.",
+        "next_el": "Αν αλλάζετε γραμμή, ελέγξτε κάθε γραμμή χωριστά. Αρκεί μία από τις γραμμές της διαδρομής που καλύπτει η κάρτα να πληροί τους όρους. Αν λείπει η ανακοίνωση του μήνα, ζητήστε την από την εταιρεία και κρατήστε την ημερομηνία του αιτήματος.",
+        "next_en": "If you change lines, check each one separately. One qualifying line on the route covered by your pass is enough. If the monthly list is missing, ask the operator for it and keep the date of your request.",
+        "source_ids": [
+          "src_rail_pass"
+        ],
+        "given": {
+          "rail_issue": "pass"
+        }
+      },
+      {
+        "fact_key": "rail_list",
+        "answer": "included",
+        "requires": [],
+        "headline_el": "Η γραμμή σας περιλαμβάνεται στον κατάλογο",
+        "headline_en": "Your line is on the list",
+        "reason_el": "Η εταιρεία ορίζει ανώτατο ποσό το 10% της αξίας της κάρτας και δεν πληρώνει ποσά κάτω από 4 €. Για τρίμηνη κάρτα ή μηνιαία που δεν άρχισε την πρώτη του μήνα, ζητήστε τον υπολογισμό ανάλογα με τις ημέρες ισχύος σε κάθε μήνα.",
+        "reason_en": "The operator caps compensation at 10% of the pass price and pays nothing below €4. For a 3-month pass or a monthly pass that did not start on the first of the month, ask for a breakdown based on days of validity in each calendar month.",
+        "next_el": "Υποβάλετε τη φόρμα αποζημίωσης της Hellenic Train με τα στοιχεία της κάρτας, τη γραμμή και τον μήνα. Κρατήστε το αποδεικτικό. Η εταιρεία αναφέρει πίστωση e-value μέσα σε 30 ημέρες από την αίτηση.",
+        "next_en": "Submit Hellenic Train’s compensation form with your pass details, line and month. Keep proof of filing. The operator says it issues e-value credit within 30 days of the claim.",
+        "source_ids": [
+          "src_rail_pass",
+          "src_rail_payment"
+        ],
+        "given": {
+          "rail_issue": "pass",
+          "rail_pass": "regular"
+        }
+      },
+      {
+        "fact_key": "rail_list",
+        "answer": "absent",
+        "requires": [],
+        "headline_el": "Η γραμμή δεν αναφέρεται στην ανακοίνωση",
+        "headline_en": "Your line is missing from the notice",
+        "reason_el": "Η απουσία από τον κατάλογο δεν εξηγεί αν η γραμμή έμεινε κάτω από το 15% ή αν η εταιρεία αφαίρεσε δρομολόγια από τον υπολογισμό.",
+        "reason_en": "The listing alone cannot tell you whether the line fell short of 15% or the operator excluded some services from its figures.",
+        "next_el": "Ζητήστε γραπτώς το σύνολο των προγραμματισμένων δρομολογίων και πόσα προσμετρήθηκαν ως καθυστερημένα ή καταργημένα. Δώστε τον μήνα και τις γραμμές της κάρτας.",
+        "next_en": "Ask in writing how many services were scheduled and how many counted as delayed or cancelled. Specify the month and the lines on your pass.",
+        "source_ids": [
+          "src_rail_pass",
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "pass",
+          "rail_pass": "regular"
+        }
+      },
+      {
+        "fact_key": "rail_list",
+        "answer": "unpublished",
+        "requires": [],
+        "headline_el": "Λείπει η ανακοίνωση του μήνα",
+        "headline_en": "The monthly notice is missing",
+        "reason_el": "Η εταιρεία ανακοινώνει τις γραμμές για τον προηγούμενο μήνα. Χωρίς τη σχετική ανακοίνωση δεν επιβεβαιώνεται αν η γραμμή πληροί τα κριτήρια.",
+        "reason_en": "The operator lists qualifying lines for the preceding month. Without that notice, it is unclear whether your line qualifies.",
+        "next_el": "Η Hellenic Train αναφέρει προθεσμία 3 μηνών μετά τη λήξη της κάρτας και την ανάρτηση του καταλόγου. Αν οι ημερομηνίες διαφέρουν, ζητήστε γραπτή επιβεβαίωση για την προθεσμία. Υποβάλετε το αίτημα όσο πιο νωρίς μπορείτε.",
+        "next_en": "Hellenic Train gives a 3-month limit after the pass expires and the list is posted. If those dates differ, ask it to confirm the deadline in writing. Apply as early as you can.",
+        "source_ids": [
+          "src_rail_pass",
+          "src_rail_complaint"
+        ],
+        "given": {
+          "rail_issue": "pass",
+          "rail_pass": "regular"
+        }
+      }
+    ],
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Η Hellenic Train εξαιρεί από το συγκεκριμένο πρόγραμμα τις κάρτες 6 ή 15 ημερών και τις μηνιαίες για μετακινήσεις μέσα στην αστική ζώνη του Προαστιακού της Αθήνας. Ελέγξτε τους σταθμούς που γράφει η κάρτα και τα όρια της ζώνης στην ανακοίνωση.",
+          "text_en": "Hellenic Train excludes 6-day and 15-day passes and monthly passes for trips within the Athens suburban railway’s urban zone from this scheme. Compare the stations on your pass with the zone limits in the notice.",
+          "source_ids": [
+            "src_rail_pass"
+          ],
+          "link_id": "src_rail_pass"
+        },
+        {
+          "text_el": "Βρείτε τη γραμμή σας στον κατάλογο του μήνα. Χρειάζεται τουλάχιστον το 15% των προγραμματισμένων δρομολογίων της γραμμής να έχει καθυστέρηση 15 λεπτών και πάνω στον τερματικό σταθμό ή να έχει καταργηθεί εν μέρει ή ολόκληρο. Η εταιρεία δεν προσμετρά συμβάντα που αποδίδει σε υπαιτιότητα τρίτων.",
+          "text_en": "Look up your line in the monthly list. At least 15% of its scheduled services that month must have arrived 15 minutes or more late at the terminus or been partly or fully cancelled. The operator excludes disruptions it attributes to third parties.",
+          "source_ids": [
+            "src_rail_pass"
+          ]
+        },
+        {
+          "text_el": "Αν αλλάζετε γραμμή, ελέγξτε κάθε γραμμή χωριστά. Αρκεί μία από τις γραμμές της διαδρομής που καλύπτει η κάρτα να πληροί τους όρους. Αν λείπει η ανακοίνωση του μήνα, ζητήστε την από την εταιρεία και κρατήστε την ημερομηνία του αιτήματος.",
+          "text_en": "If you change lines, check each one separately. One qualifying line on the route covered by your pass is enough. If the monthly list is missing, ask the operator for it and keep the date of your request.",
+          "source_ids": [
+            "src_rail_pass"
+          ]
+        },
+        {
+          "text_el": "Η εταιρεία ορίζει ανώτατο ποσό το 10% της αξίας της κάρτας και δεν πληρώνει ποσά κάτω από 4 €. Για τρίμηνη κάρτα ή μηνιαία που δεν άρχισε την πρώτη του μήνα, ζητήστε τον υπολογισμό ανάλογα με τις ημέρες ισχύος σε κάθε μήνα.",
+          "text_en": "The operator caps compensation at 10% of the pass price and pays nothing below €4. For a 3-month pass or a monthly pass that did not start on the first of the month, ask for a breakdown based on days of validity in each calendar month.",
+          "source_ids": [
+            "src_rail_pass"
+          ]
+        },
+        {
+          "text_el": "Η Hellenic Train αναφέρει προθεσμία 3 μηνών μετά τη λήξη της κάρτας και την ανάρτηση του καταλόγου. Αν οι ημερομηνίες διαφέρουν, ζητήστε γραπτή επιβεβαίωση για την προθεσμία. Υποβάλετε το αίτημα όσο πιο νωρίς μπορείτε.",
+          "text_en": "Hellenic Train gives a 3-month limit after the pass expires and the list is posted. If those dates differ, ask it to confirm the deadline in writing. Apply as early as you can.",
+          "source_ids": [
+            "src_rail_pass"
+          ]
+        },
+        {
+          "text_el": "Υποβάλετε τη φόρμα αποζημίωσης της Hellenic Train με τα στοιχεία της κάρτας, τη γραμμή και τον μήνα. Κρατήστε το αποδεικτικό. Η εταιρεία αναφέρει πίστωση e-value μέσα σε 30 ημέρες από την αίτηση.",
+          "text_en": "Submit Hellenic Train’s compensation form with your pass details, line and month. Keep proof of filing. The operator says it issues e-value credit within 30 days of the claim.",
+          "source_ids": [
+            "src_rail_payment",
+            "src_rail_pass"
+          ],
+          "link_id": "src_rail_payment"
+        },
+        {
+          "text_el": "Στο άρθρο 19 παρ. 2 δείτε τι ισχύει για τις επαναλαμβανόμενες καθυστερήσεις, ακόμη και κάτω από 60 λεπτά. Αν θέλετε χρήματα αντί για πίστωση, ζητήστε τα γραπτώς με αναφορά στην παρ. 7. Αν η εταιρεία επικαλείται τρίτο, ζητήστε να τεκμηριώσει την εξαίρεση της παρ. 10.",
+          "text_en": "See Article 19(2) for repeated delays, even those under 60 minutes. For money instead of credit, ask in writing under paragraph 7. If the operator blames a third party, ask for evidence that paragraph 10 applies.",
+          "source_ids": [
+            "src_eu_rail",
+            "src_rail_pass"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "19"
+        },
+        {
+          "text_el": "Για παράπονο προς τη Hellenic Train χρησιμοποιήστε τη χωριστή φόρμα παραπόνων. Περιγράψτε τι έγινε, τι ζητήσατε και τι απάντηση πήρατε. Κρατήστε αντίγραφο και αποδεικτικό υποβολής.",
+          "text_en": "For a complaint to Hellenic Train, use its separate complaints form. Describe what happened, what you asked for and any reply. Keep a copy and proof of filing.",
+          "source_ids": [
+            "src_rail_complaint",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_complaint"
+        },
+        {
+          "text_el": "Στείλτε το παράπονο στην εταιρεία ή στον υπεύθυνο του σταθμού μέσα σε 3 μήνες από το περιστατικό, ανάλογα με το ποιος έχει την ευθύνη. Από την παραλαβή έχουν 1 μήνα για να σας απαντήσουν αιτιολογημένα ή, αν συντρέχει λόγος, να σας ενημερώσουν ότι θα απαντήσουν το αργότερο σε 3 μήνες από την παραλαβή.",
+          "text_en": "Complain to the operator or the station manager, depending on who is responsible, within 3 months of the incident. Within 1 month of receipt they must give a reasoned reply or, in justified cases, tell you they will reply no later than 3 months from receipt.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "28"
+        },
+        {
+          "text_el": "Αν απορρίφθηκε το πρώτο παράπονο, έχετε 3 μήνες από τότε που ενημερωθήκατε για να απευθυνθείτε στην αρμόδια εθνική αρχή. Αν δεν λάβατε απάντηση, μπορείτε να απευθυνθείτε στην αρχή μόλις περάσουν 3 μήνες από την υποβολή του παραπόνου.",
+          "text_en": "If your first complaint was rejected, you have 3 months from when you were told to complain to the national authority. If you have no reply, you can contact the authority once 3 months have passed since you filed the complaint.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "33"
+        },
+        {
+          "text_el": "Για καταγγελία στη ΡΑΣ επισυνάψτε το πρώτο παράπονο, το αποδεικτικό υποβολής και την απάντηση, αν υπάρχει. Αν η ηλεκτρονική φόρμα απαιτεί απάντηση που δεν λάβατε, κατεβάστε το έντυπο και στείλτε το στη διεύθυνση που δημοσιεύει η ΡΑΣ. Αναφέρετε ότι δεν σας απάντησαν.",
+          "text_en": "For a complaint to the Greek rail regulator (RAS), attach your first complaint, proof of filing and any reply. If the online form requires a reply you never received, download the paper form and send it to the address RAS lists. Explain that you had no reply.",
+          "source_ids": [
+            "src_railgr",
+            "src_rail_review",
+            "src_eu_rail"
+          ],
+          "link_id": "src_railgr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "proc_rail_access",
+    "authority_id": "guide_railgr",
+    "category": "rail",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Βοήθεια στον σταθμό και στο τρένο",
+    "title_en": "Assistance at the station and on the train",
+    "summary_el": "Πείτε στην εταιρεία σε ποιους σταθμούς χρειάζεστε βοήθεια για να επιβιβαστείτε, να αλλάξετε τρένο ή να κατεβείτε. Συμπεριλάβετε και τις ανταποκρίσεις.",
+    "summary_en": "Tell the operator where you need help boarding, changing trains or getting off. Include each connection.",
+    "keywords": [
+      "βοήθεια επιβίβασης",
+      "αμαξίδιο",
+      "προσβάσιμο τρένο",
+      "συνοδός",
+      "ράμπα",
+      "rail assistance",
+      "wheelchair",
+      "amea"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "rail",
+        "critical": true
+      },
+      {
+        "fact_key": "rail_issue",
+        "op": "equals",
+        "value": "access",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Για τη βοήθεια που χρειάζεστε απευθυνθείτε στην εταιρεία ή στον σταθμό. Δεν χρειάζεται να καταχωρίσετε εδώ πληροφορίες για την υγεία σας."
+    ],
+    "exclusions_en": [
+      "Arrange assistance with the operator or station. You don’t need to enter any health details here."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Δρομολόγιο, σταθμοί και ώρα που χρειάζεστε βοήθεια",
+      "Επιβεβαίωση του αιτήματος ή γραπτή άρνηση"
+    ],
+    "evidence_checklist_en": [
+      "Service, stations and time you need help",
+      "Confirmation of assistance or written refusal"
+    ],
+    "deadline_rule": {
+      "trigger_event": "incident_date",
+      "amount": null,
+      "unit": "calendar_months",
+      "is_verified": false,
+      "suspends_other_deadlines": false,
+      "note_el": "Για παράπονο βάσει του άρθρου 28 έχετε 3 μήνες από το περιστατικό. Αν απορριφθεί, το τρίμηνο για την αρμόδια αρχή αρχίζει όταν μάθετε για την απόρριψη. Χωρίς απάντηση, απευθυνθείτε στην αρχή αφού περάσουν 3 μήνες από την υποβολή.",
+      "note_en": "For complaints under Article 28, you have 3 months from the incident. If your complaint is rejected, the 3 months to contact the authority start when you are told of the rejection. If there is no reply, contact the authority once 3 months have passed since filing.",
+      "source_ids": [
+        "src_railgr",
+        "src_eu_rail",
+        "src_rail_review"
+      ]
+    },
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://ras-el.gr/epivates/#kataggelia",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-30"
+    },
+    "lawyer_recommended": false,
+    "template_id": null,
+    "source_ids": [
+      "src_rail_assistance",
+      "src_railgr",
+      "src_rail",
+      "src_eu_rail",
+      "src_rail_review",
+      "src_rail_contact",
+      "src_rail_complaint",
+      "src_rail_station"
+    ],
+    "version": "1.3.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24",
+    "next_step_el": "Ζητήστε δωρεάν βοήθεια τουλάχιστον 24 ώρες πριν τη χρειαστείτε. Αν απομένει λιγότερος χρόνος, επικοινωνήστε τώρα με τον σταθμό και ζητήστε σημείο συνάντησης.",
+    "next_step_en": "Request free assistance at least 24 hours before you need it. If there’s less time, contact the station now and ask where to meet.",
+    "reading_source_id": "src_rail_assistance",
+    "advice": [
+      {
+        "fact_key": "rail_access",
+        "answer": "ahead",
+        "requires": [],
+        "headline_el": "Μία ειδοποίηση καλύπτει και τις ανταποκρίσεις",
+        "headline_en": "One request covers the connections too",
+        "reason_el": "Για δωρεάν βοήθεια, ειδοποιήστε τουλάχιστον 24 ώρες πριν τη χρειαστείτε. Μία ειδοποίηση για όλο το ταξίδι αρκεί. Ακόμη κι αν δεν προλάβατε, ζητήστε βοήθεια. Η εταιρεία και ο υπεύθυνος του σταθμού οφείλουν να κάνουν κάθε εύλογη προσπάθεια για να ταξιδέψετε.",
+        "reason_en": "For free assistance, give at least 24 hours’ notice before you need it. One request covers the journey. Even if you missed that window, ask for help. The operator and the station manager must still make every reasonable effort to help you travel.",
+        "next_el": "Στη φόρμα της Hellenic Train συμπληρώστε σταθμούς, δρομολόγιο, ημερομηνία και ώρα. Στις παρατηρήσεις εξηγήστε πού και πότε χρειάζεστε βοήθεια. Ζητήστε επιβεβαίωση για όλες τις ανταποκρίσεις.",
+        "next_en": "On Hellenic Train’s form give the stations, service, date and time. Use the comments box to explain where and when you need help. Ask for confirmation covering all your connections.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_assistance"
+        ],
+        "given": {
+          "rail_issue": "access"
+        }
+      },
+      {
+        "fact_key": "rail_access",
+        "answer": "soon",
+        "requires": [],
+        "headline_el": "Ζητήστε βοήθεια ακόμη κι αν απομένουν λίγες ώρες",
+        "headline_en": "Ask for help even at short notice",
+        "reason_el": "Η προθεσμία για έγκαιρη ειδοποίηση πέρασε. Το άρθρο 24 στοιχείο γ απαιτεί ακόμη κάθε εύλογη προσπάθεια από την εταιρεία και τον σταθμό, χωρίς να εξασφαλίζει ότι η βοήθεια θα είναι έτοιμη τη στιγμή που τη χρειάζεστε.",
+        "reason_en": "The advance notice period has passed. Article 24(c) still requires every reasonable effort from the operator and station manager. They may need time to arrange the assistance.",
+        "next_el": "Αν δεν προλαβαίνετε ή δεν μπορείτε να συμπληρώσετε τη φόρμα, καλέστε την εξυπηρέτηση επιβατών ή ζητήστε βοήθεια στον σταθμό. Πείτε σε ποια είσοδο βρίσκεστε και για ποιο τρένο πρόκειται.",
+        "next_en": "If time is short or the form is inaccessible, call passenger services or ask for help at the station. Say which entrance you are at and which train you are taking.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_contact"
+        ],
+        "given": {
+          "rail_issue": "access"
+        }
+      },
+      {
+        "fact_key": "rail_access",
+        "answer": "denied",
+        "requires": [],
+        "headline_el": "Ζητήστε τον κανόνα πρόσβασης στον οποίο βασίστηκαν",
+        "headline_en": "Ask which access rule they relied on",
+        "reason_el": "Αν έχετε αναπηρία ή μειωμένη κινητικότητα, δεν επιβαρύνεστε επιπλέον για κράτηση ή έκδοση εισιτηρίου. Άρνηση ή απαίτηση να έχετε συνοδό επιτρέπεται μόνο αν είναι απολύτως αναγκαία για να τηρηθούν οι κανόνες πρόσβασης.",
+        "reason_en": "If you have a disability or reduced mobility, there is no extra charge to book or buy a ticket. A booking or ticket may be refused, or a companion required, only if strictly necessary to meet the access rules.",
+        "next_el": "Αν σας αρνήθηκαν κράτηση ή εισιτήριο ή σας ζήτησαν υποχρεωτικά συνοδό, ζητήστε αμέσως γραπτή εξήγηση. Η προθεσμία των 5 εργάσιμων ημερών μετρά από την άρνηση ή την επιβολή του όρου. Ζητήστε και άλλη λύση που να καλύπτει τις ανάγκες σας.",
+        "next_en": "If you were refused a booking or ticket or told you must have a companion, ask for the reasons in writing straight away. The 5 working days run from the refusal or the date the condition was imposed. Ask for an alternative that meets your access needs.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_assistance",
+          "src_rail_complaint"
+        ],
+        "given": {
+          "rail_issue": "access"
+        }
+      },
+      {
+        "fact_key": "rail_access",
+        "answer": "aid",
+        "requires": [],
+        "headline_el": "Ζητήστε να καταγραφεί αμέσως η απώλεια ή η ζημιά",
+        "headline_en": "Ask for an immediate record of the loss or damage",
+        "reason_el": "Αν η εταιρεία ή ο υπεύθυνος του σταθμού προκάλεσε ζημιά ή απώλεια αμαξιδίου ή άλλου βοηθήματος, ζητήστε κάλυψη της επισκευής ή αντικατάστασης. Αν χρειάζεστε άμεσα προσωρινό βοήθημα, ζητήστε το. Αν δεν σας το δώσουν, κρατήστε αποδείξεις για το εύλογο κόστος. Το άρθρο καλύπτει και απώλεια ή τραυματισμό σκύλου οδηγού.",
+        "reason_en": "If the operator or station manager caused the loss of or damage to a wheelchair or other aid, claim repair or replacement costs. Ask for a temporary aid if you need one straight away. If none is provided, keep receipts for reasonable costs. The article also covers loss of or injury to a guide dog.",
+        "next_el": "Απευθυνθείτε στην εταιρεία ή στον υπεύθυνο σταθμού, ανάλογα με το ποιος προκάλεσε το περιστατικό. Για σκύλο οδηγό κρατήστε και τα παραστατικά της κτηνιατρικής φροντίδας.",
+        "next_en": "Contact the operator or station manager, depending on who caused the incident. For a guide dog, keep any veterinary bills too.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_rail_station",
+          "src_rail_complaint"
+        ],
+        "given": {
+          "rail_issue": "access"
+        }
+      }
+    ],
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Για δωρεάν βοήθεια, ειδοποιήστε τουλάχιστον 24 ώρες πριν τη χρειαστείτε. Μία ειδοποίηση για όλο το ταξίδι αρκεί. Ακόμη κι αν δεν προλάβατε, ζητήστε βοήθεια. Η εταιρεία και ο υπεύθυνος του σταθμού οφείλουν να κάνουν κάθε εύλογη προσπάθεια για να ταξιδέψετε.",
+          "text_en": "For free assistance, give at least 24 hours’ notice before you need it. One request covers the journey. Even if you missed that window, ask for help. The operator and the station manager must still make every reasonable effort to help you travel.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "24"
+        },
+        {
+          "text_el": "Στη φόρμα της Hellenic Train συμπληρώστε σταθμούς, δρομολόγιο, ημερομηνία και ώρα. Στις παρατηρήσεις εξηγήστε πού και πότε χρειάζεστε βοήθεια. Ζητήστε επιβεβαίωση για όλες τις ανταποκρίσεις.",
+          "text_en": "On Hellenic Train’s form give the stations, service, date and time. Use the comments box to explain where and when you need help. Ask for confirmation covering all your connections.",
+          "source_ids": [
+            "src_rail_assistance",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_assistance"
+        },
+        {
+          "text_el": "Αν δεν προλαβαίνετε ή δεν μπορείτε να συμπληρώσετε τη φόρμα, καλέστε την εξυπηρέτηση επιβατών ή ζητήστε βοήθεια στον σταθμό. Πείτε σε ποια είσοδο βρίσκεστε και για ποιο τρένο πρόκειται.",
+          "text_en": "If time is short or the form is inaccessible, call passenger services or ask for help at the station. Say which entrance you are at and which train you are taking.",
+          "source_ids": [
+            "src_rail_contact",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_contact"
+        },
+        {
+          "text_el": "Ρωτήστε πού θα συναντήσετε το προσωπικό. Η ώρα που σας ορίζουν δεν μπορεί να είναι πάνω από 60 λεπτά πριν από την αναχώρηση ή την ώρα υποχρεωτικής επιβίβασης. Αν δεν ορίστηκε ώρα, πηγαίνετε τουλάχιστον 30 λεπτά πριν από την αναχώρηση ή την ώρα ελέγχου εισιτηρίων.",
+          "text_en": "Ask where to meet staff. They cannot require you to arrive more than 60 minutes before the published departure or mandatory boarding time. If no meeting time is set, arrive at least 30 minutes before departure or the required ticket check.",
+          "source_ids": [
+            "src_eu_rail"
+          ]
+        },
+        {
+          "text_el": "Αν έχετε αναπηρία ή μειωμένη κινητικότητα, δεν επιβαρύνεστε επιπλέον για κράτηση ή έκδοση εισιτηρίου. Άρνηση ή απαίτηση να έχετε συνοδό επιτρέπεται μόνο αν είναι απολύτως αναγκαία για να τηρηθούν οι κανόνες πρόσβασης.",
+          "text_en": "If you have a disability or reduced mobility, there is no extra charge to book or buy a ticket. A booking or ticket may be refused, or a companion required, only if strictly necessary to meet the access rules.",
+          "source_ids": [
+            "src_eu_rail"
+          ]
+        },
+        {
+          "text_el": "Αν σας αρνήθηκαν κράτηση ή εισιτήριο ή σας ζήτησαν υποχρεωτικά συνοδό, ζητήστε αμέσως γραπτή εξήγηση. Η προθεσμία των 5 εργάσιμων ημερών μετρά από την άρνηση ή την επιβολή του όρου. Ζητήστε και άλλη λύση που να καλύπτει τις ανάγκες σας.",
+          "text_en": "If you were refused a booking or ticket or told you must have a companion, ask for the reasons in writing straight away. The 5 working days run from the refusal or the date the condition was imposed. Ask for an alternative that meets your access needs.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "22"
+        },
+        {
+          "text_el": "Αν η ίδια η σιδηροδρομική εταιρεία απαιτεί να ταξιδέψετε με συνοδό, ο συνοδός ταξιδεύει δωρεάν και, όπου είναι εφικτό, κάθεται δίπλα σας.",
+          "text_en": "If the train operator requires a companion, they travel free and sit next to you where practicable.",
+          "source_ids": [
+            "src_eu_rail"
+          ]
+        },
+        {
+          "text_el": "Αν η εταιρεία ή ο υπεύθυνος του σταθμού προκάλεσε ζημιά ή απώλεια αμαξιδίου ή άλλου βοηθήματος, ζητήστε κάλυψη της επισκευής ή αντικατάστασης. Αν χρειάζεστε άμεσα προσωρινό βοήθημα, ζητήστε το. Αν δεν σας το δώσουν, κρατήστε αποδείξεις για το εύλογο κόστος. Το άρθρο καλύπτει και απώλεια ή τραυματισμό σκύλου οδηγού.",
+          "text_en": "If the operator or station manager caused the loss of or damage to a wheelchair or other aid, claim repair or replacement costs. Ask for a temporary aid if you need one straight away. If none is provided, keep receipts for reasonable costs. The article also covers loss of or injury to a guide dog.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "25"
+        },
+        {
+          "text_el": "Για παράπονο προς τη Hellenic Train χρησιμοποιήστε τη χωριστή φόρμα παραπόνων. Περιγράψτε τι έγινε, τι ζητήσατε και τι απάντηση πήρατε. Κρατήστε αντίγραφο και αποδεικτικό υποβολής.",
+          "text_en": "For a complaint to Hellenic Train, use its separate complaints form. Describe what happened, what you asked for and any reply. Keep a copy and proof of filing.",
+          "source_ids": [
+            "src_rail_complaint",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_complaint"
+        },
+        {
+          "text_el": "Στη φόρμα των Σιδηροδρόμων Ελλάδος επιλέξτε το θέμα που αφορά τον σταθμό ή την πρόσβαση. Αναφέρετε είσοδο ή αποβάθρα, ημέρα και ώρα. Ζητήστε γραπτή απάντηση και κρατήστε την επιβεβαίωση που θα λάβετε.",
+          "text_en": "On the Hellenic Railways form choose the station or accessibility issue. Give the entrance or platform, date and time. Ask for a written response and keep the confirmation.",
+          "source_ids": [
+            "src_rail_station",
+            "src_railgr"
+          ],
+          "link_id": "src_rail_station"
+        },
+        {
+          "text_el": "Αν απορρίφθηκε το πρώτο παράπονο, έχετε 3 μήνες από τότε που ενημερωθήκατε για να απευθυνθείτε στην αρμόδια εθνική αρχή. Αν δεν λάβατε απάντηση, μπορείτε να απευθυνθείτε στην αρχή μόλις περάσουν 3 μήνες από την υποβολή του παραπόνου.",
+          "text_en": "If your first complaint was rejected, you have 3 months from when you were told to complain to the national authority. If you have no reply, you can contact the authority once 3 months have passed since you filed the complaint.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "33"
+        },
+        {
+          "text_el": "Για καταγγελία στη ΡΑΣ επισυνάψτε το πρώτο παράπονο, το αποδεικτικό υποβολής και την απάντηση, αν υπάρχει. Αν η ηλεκτρονική φόρμα απαιτεί απάντηση που δεν λάβατε, κατεβάστε το έντυπο και στείλτε το στη διεύθυνση που δημοσιεύει η ΡΑΣ. Αναφέρετε ότι δεν σας απάντησαν.",
+          "text_en": "For a complaint to the Greek rail regulator (RAS), attach your first complaint, proof of filing and any reply. If the online form requires a reply you never received, download the paper form and send it to the address RAS lists. Explain that you had no reply.",
+          "source_ids": [
+            "src_railgr",
+            "src_rail_review",
+            "src_eu_rail"
+          ],
+          "link_id": "src_railgr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "proc_rail_station",
+    "authority_id": "guide_railgr",
+    "category": "rail",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Πρόβλημα σε σιδηροδρομικό σταθμό",
+    "title_en": "Problem at a railway station",
+    "summary_el": "Για αποβάθρες, εγκαταστάσεις και πρόσβαση σε σταθμό του σιδηροδρομικού δικτύου, απευθυνθείτε στους Σιδηροδρόμους Ελλάδος.",
+    "summary_en": "For platforms, facilities and access at a mainline station in Greece, contact Hellenic Railways.",
+    "keywords": [
+      "σταθμός",
+      "αποβάθρα",
+      "Σιδηρόδρομοι Ελλάδος",
+      "ΟΣΕ",
+      "ανελκυστήρας",
+      "station access",
+      "railway station"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "rail",
+        "critical": true
+      },
+      {
+        "fact_key": "rail_issue",
+        "op": "equals",
+        "value": "station",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Για το εισιτήριο ή το δρομολόγιο απευθυνθείτε στην εταιρεία του τρένου. Για σταθμό του μετρό της Αθήνας επιλέξτε τη ΣΤΑΣΥ."
+    ],
+    "exclusions_en": [
+      "Take ticket and train service issues to the operator. For an Athens metro station, contact STASY."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Σταθμός, αποβάθρα ή είσοδος και ώρα του περιστατικού",
+      "Αντίγραφο του παραπόνου και επιβεβαίωση παραλαβής"
+    ],
+    "evidence_checklist_en": [
+      "Station, platform or entrance and time of the incident",
+      "Copy of the complaint and confirmation of receipt"
+    ],
+    "deadline_rule": {
+      "trigger_event": "incident_date",
+      "amount": null,
+      "unit": "calendar_months",
+      "is_verified": false,
+      "suspends_other_deadlines": false,
+      "note_el": "Για παράπονο βάσει του άρθρου 28 έχετε 3 μήνες από το περιστατικό. Αν απορριφθεί, το τρίμηνο για την αρμόδια αρχή αρχίζει όταν μάθετε για την απόρριψη. Χωρίς απάντηση, απευθυνθείτε στην αρχή αφού περάσουν 3 μήνες από την υποβολή.",
+      "note_en": "For complaints under Article 28, you have 3 months from the incident. If your complaint is rejected, the 3 months to contact the authority start when you are told of the rejection. If there is no reply, contact the authority once 3 months have passed since filing.",
+      "source_ids": [
+        "src_railgr",
+        "src_eu_rail",
+        "src_rail_review"
+      ]
+    },
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://ras-el.gr/epivates/#kataggelia",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-30"
+    },
+    "lawyer_recommended": false,
+    "template_id": null,
+    "source_ids": [
+      "src_rail_station",
+      "src_railgr",
+      "src_rail",
+      "src_eu_rail",
+      "src_rail_review",
+      "src_rail_stasy",
+      "src_rail_complaint",
+      "src_rail_authorities"
+    ],
+    "version": "1.3.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24",
+    "next_step_el": "Επιλέξτε το θέμα στη φόρμα των Σιδηροδρόμων Ελλάδος. Δώστε ακριβή θέση, εξηγήστε πώς επηρεάστηκε η μετακίνησή σας και ζητήστε συγκεκριμένη ενέργεια.",
+    "next_step_en": "Choose the subject on the Hellenic Railways form. Give the exact location, explain how your journey was affected and say what you want done.",
+    "reading_source_id": "src_rail_station",
+    "advice": [
+      {
+        "fact_key": "rail_reply",
+        "answer": "initial",
+        "requires": [],
+        "headline_el": "Στείλτε το πρώτο παράπονο και κρατήστε την απόδειξη",
+        "headline_en": "File the first complaint and keep proof",
+        "reason_el": "Στείλτε το παράπονο στην εταιρεία ή στον υπεύθυνο του σταθμού μέσα σε 3 μήνες από το περιστατικό, ανάλογα με το ποιος έχει την ευθύνη. Από την παραλαβή έχουν 1 μήνα για να σας απαντήσουν αιτιολογημένα ή, αν συντρέχει λόγος, να σας ενημερώσουν ότι θα απαντήσουν το αργότερο σε 3 μήνες από την παραλαβή.",
+        "reason_en": "Complain to the operator or the station manager, depending on who is responsible, within 3 months of the incident. Within 1 month of receipt they must give a reasoned reply or, in justified cases, tell you they will reply no later than 3 months from receipt.",
+        "next_el": "Στη φόρμα των Σιδηροδρόμων Ελλάδος επιλέξτε το θέμα που αφορά τον σταθμό ή την πρόσβαση. Αναφέρετε είσοδο ή αποβάθρα, ημέρα και ώρα. Ζητήστε γραπτή απάντηση και κρατήστε την επιβεβαίωση που θα λάβετε.",
+        "next_en": "On the Hellenic Railways form choose the station or accessibility issue. Give the entrance or platform, date and time. Ask for a written response and keep the confirmation.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_railgr",
+          "src_rail_station",
+          "src_rail_complaint"
+        ],
+        "given": {
+          "rail_issue": "station"
+        }
+      },
+      {
+        "fact_key": "rail_reply",
+        "answer": "expired",
+        "requires": [],
+        "headline_el": "Πέρασε το τρίμηνο για το πρώτο παράπονο",
+        "headline_en": "The 3 months for the first complaint have passed",
+        "reason_el": "Για το άρθρο 28 ο χρόνος αρχίζει από το περιστατικό. Με την απάντησή σας το πρώτο παράπονο θα είναι εκπρόθεσμο σε αυτή τη διαδικασία. Η εφαρμογή δεν μπορεί να συμπεράνει από αυτό ότι χάθηκε κάθε άλλη αξίωση.",
+        "reason_en": "Article 28 counts from the incident. Based on your answer, your first complaint would be late under this procedure. That alone does not establish that all other claims have expired.",
+        "next_el": "Ελέγξτε την ημερομηνία στο αποδεικτικό και εξηγήστε γραπτώς την καθυστέρηση. Ζητήστε να σας πουν αν μπορούν να εξετάσουν το αίτημα και ποια άλλη διαδικασία μένει διαθέσιμη.",
+        "next_en": "Check the date on your record and explain the delay in writing. Ask whether they can still consider the request and which other procedure remains available.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_railgr",
+          "src_rail_review"
+        ],
+        "given": {
+          "rail_issue": "station"
+        }
+      },
+      {
+        "fact_key": "rail_reply",
+        "answer": "open",
+        "requires": [],
+        "headline_el": "Ξεχωρίστε την υποβολή από την παραλαβή",
+        "headline_en": "Check both filing and receipt dates",
+        "reason_el": "Αν απλώς περιμένετε, δεν έχει συμπληρωθεί το τρίμηνο από την υποβολή που απαιτεί το άρθρο 33 για έλλειψη απάντησης. Αν λάβετε απόρριψη νωρίτερα, το τρίμηνο για την αρχή αρχίζει με την ενημέρωσή σας.",
+        "reason_en": "While you are waiting, the 3 months from filing required by Article 33 for a missing reply have not yet passed. If you get an earlier rejection, the 3 months to contact the authority start when you are told.",
+        "next_el": "Αν πέρασε μήνας από την παραλαβή, ζητήστε την αιτιολογημένη απάντηση ή την ενημέρωση για παράταση. Η παράταση φτάνει το πολύ τους 3 μήνες συνολικά από την παραλαβή.",
+        "next_en": "After a month from receipt, ask for a reasoned reply or notice of an extension. Even with an extension the total is at most 3 months from receipt.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_railgr"
+        ],
+        "given": {
+          "rail_issue": "station"
+        }
+      },
+      {
+        "fact_key": "rail_reply",
+        "answer": "silent",
+        "requires": [],
+        "headline_el": "Μπορείτε να προχωρήσετε και χωρίς απάντηση",
+        "headline_en": "You can take the complaint further without a reply",
+        "reason_el": "Πέρασαν 3 μήνες από την υποβολή. Το άρθρο 33 επιτρέπει να απευθυνθείτε στην αρμόδια αρχή για την έλλειψη απάντησης. Δεν χρειάζεται να περιμένετε γραπτή απόρριψη.",
+        "reason_en": "3 months have passed since filing. Under Article 33 you can now contact the relevant authority because no reply arrived. You do not need to wait for a written rejection.",
+        "next_el": "Για καταγγελία στη ΡΑΣ επισυνάψτε το πρώτο παράπονο, το αποδεικτικό υποβολής και την απάντηση, αν υπάρχει. Αν η ηλεκτρονική φόρμα απαιτεί απάντηση που δεν λάβατε, κατεβάστε το έντυπο και στείλτε το στη διεύθυνση που δημοσιεύει η ΡΑΣ. Αναφέρετε ότι δεν σας απάντησαν.",
+        "next_en": "For a complaint to the Greek rail regulator (RAS), attach your first complaint, proof of filing and any reply. If the online form requires a reply you never received, download the paper form and send it to the address RAS lists. Explain that you had no reply.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_railgr",
+          "src_rail_review"
+        ],
+        "given": {
+          "rail_issue": "station"
+        }
+      },
+      {
+        "fact_key": "rail_reply",
+        "answer": "denied",
+        "requires": [],
+        "headline_el": "Το τρίμηνο μετρά από την ενημέρωση για την απόρριψη",
+        "headline_en": "Count 3 months from the rejection notice",
+        "reason_el": "Μπορείτε να απευθυνθείτε στην αρμόδια αρχή μόλις πληροφορηθείτε την απόρριψη. Κρατήστε και την ημερομηνία που λάβατε την απάντηση, ακόμη κι αν το έγγραφο έχει παλαιότερη ημερομηνία.",
+        "reason_en": "You can contact the authority as soon as you learn of the rejection. Keep the date you received the reply, even if the letter carries an earlier date.",
+        "next_el": "Για καταγγελία στη ΡΑΣ επισυνάψτε το πρώτο παράπονο, το αποδεικτικό υποβολής και την απάντηση, αν υπάρχει. Αν η ηλεκτρονική φόρμα απαιτεί απάντηση που δεν λάβατε, κατεβάστε το έντυπο και στείλτε το στη διεύθυνση που δημοσιεύει η ΡΑΣ. Αναφέρετε ότι δεν σας απάντησαν.",
+        "next_en": "For a complaint to the Greek rail regulator (RAS), attach your first complaint, proof of filing and any reply. If the online form requires a reply you never received, download the paper form and send it to the address RAS lists. Explain that you had no reply.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_railgr",
+          "src_rail_review"
+        ],
+        "given": {
+          "rail_issue": "station"
+        }
+      },
+      {
+        "fact_key": "rail_reply",
+        "answer": "late",
+        "requires": [],
+        "headline_el": "Πέρασαν 3 μήνες από την ενημέρωση για την απόρριψη",
+        "headline_en": "More than 3 months since you were told of the rejection",
+        "reason_el": "Με βάση την απάντησή σας έχει περάσει η προθεσμία του άρθρου 33 για καταγγελία μετά από απόρριψη. Η δυνατότητα προσφυγής λόγω σιωπής αφορά όσους δεν έλαβαν απάντηση.",
+        "reason_en": "Based on your answer, the Article 33 deadline following rejection has passed. The route for a missing reply applies to people who received no answer.",
+        "next_el": "Ελέγξτε την ημερομηνία στο αποδεικτικό και εξηγήστε γραπτώς την καθυστέρηση. Ζητήστε να σας πουν αν μπορούν να εξετάσουν το αίτημα και ποια άλλη διαδικασία μένει διαθέσιμη.",
+        "next_en": "Check the date on your record and explain the delay in writing. Ask whether they can still consider the request and which other procedure remains available.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_railgr",
+          "src_rail_review"
+        ],
+        "given": {
+          "rail_issue": "station"
+        }
+      }
+    ],
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Στη φόρμα των Σιδηροδρόμων Ελλάδος επιλέξτε το θέμα που αφορά τον σταθμό ή την πρόσβαση. Αναφέρετε είσοδο ή αποβάθρα, ημέρα και ώρα. Ζητήστε γραπτή απάντηση και κρατήστε την επιβεβαίωση που θα λάβετε.",
+          "text_en": "On the Hellenic Railways form choose the station or accessibility issue. Give the entrance or platform, date and time. Ask for a written response and keep the confirmation.",
+          "source_ids": [
+            "src_rail_station",
+            "src_railgr"
+          ],
+          "link_id": "src_rail_station"
+        },
+        {
+          "text_el": "Ο ειδικός μηχανισμός του άρθρου 28 είναι υποχρεωτικός για τις σιδηροδρομικές εταιρείες και τους υπεύθυνους σταθμών με πάνω από 10.000 επιβάτες την ημέρα κατά μέσο όρο στο έτος. Αν δεν ξέρετε την κίνηση του σταθμού, στείλτε το παράπονο και ζητήστε να σας πουν ποιος το χειρίζεται.",
+          "text_en": "Article 28 requires a complaints procedure for train operators and managers of stations averaging over 10,000 passengers a day over the year. If you don’t know how busy the station is, send the complaint and ask who handles it.",
+          "source_ids": [
+            "src_eu_rail",
+            "src_rail_station"
+          ]
+        },
+        {
+          "text_el": "Αν η εταιρεία ή ο υπεύθυνος του σταθμού προκάλεσε ζημιά ή απώλεια αμαξιδίου ή άλλου βοηθήματος, ζητήστε κάλυψη της επισκευής ή αντικατάστασης. Αν χρειάζεστε άμεσα προσωρινό βοήθημα, ζητήστε το. Αν δεν σας το δώσουν, κρατήστε αποδείξεις για το εύλογο κόστος. Το άρθρο καλύπτει και απώλεια ή τραυματισμό σκύλου οδηγού.",
+          "text_en": "If the operator or station manager caused the loss of or damage to a wheelchair or other aid, claim repair or replacement costs. Ask for a temporary aid if you need one straight away. If none is provided, keep receipts for reasonable costs. The article also covers loss of or injury to a guide dog.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "25"
+        },
+        {
+          "text_el": "Στη φόρμα της ΣΤΑΣΥ επιλέξτε το θέμα και γράψτε σε ποια γραμμή, κατεύθυνση και ώρα ταξιδεύατε. Αν αφορά το αεροδρόμιο, διευκρινίστε σε ποιο τμήμα του μετρό έγινε το περιστατικό.",
+          "text_en": "On the STASY form choose a topic and give the line, direction and time of travel. For the airport service, specify the section of the metro where the incident happened.",
+          "source_ids": [
+            "src_rail_stasy",
+            "src_railgr"
+          ],
+          "link_id": "src_rail_stasy"
+        },
+        {
+          "text_el": "Για παράπονο προς τη Hellenic Train χρησιμοποιήστε τη χωριστή φόρμα παραπόνων. Περιγράψτε τι έγινε, τι ζητήσατε και τι απάντηση πήρατε. Κρατήστε αντίγραφο και αποδεικτικό υποβολής.",
+          "text_en": "For a complaint to Hellenic Train, use its separate complaints form. Describe what happened, what you asked for and any reply. Keep a copy and proof of filing.",
+          "source_ids": [
+            "src_rail_complaint",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_complaint"
+        },
+        {
+          "text_el": "Στείλτε το παράπονο στην εταιρεία ή στον υπεύθυνο του σταθμού μέσα σε 3 μήνες από το περιστατικό, ανάλογα με το ποιος έχει την ευθύνη. Από την παραλαβή έχουν 1 μήνα για να σας απαντήσουν αιτιολογημένα ή, αν συντρέχει λόγος, να σας ενημερώσουν ότι θα απαντήσουν το αργότερο σε 3 μήνες από την παραλαβή.",
+          "text_en": "Complain to the operator or the station manager, depending on who is responsible, within 3 months of the incident. Within 1 month of receipt they must give a reasoned reply or, in justified cases, tell you they will reply no later than 3 months from receipt.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "28"
+        },
+        {
+          "text_el": "Αν απορρίφθηκε το πρώτο παράπονο, έχετε 3 μήνες από τότε που ενημερωθήκατε για να απευθυνθείτε στην αρμόδια εθνική αρχή. Αν δεν λάβατε απάντηση, μπορείτε να απευθυνθείτε στην αρχή μόλις περάσουν 3 μήνες από την υποβολή του παραπόνου.",
+          "text_en": "If your first complaint was rejected, you have 3 months from when you were told to complain to the national authority. If you have no reply, you can contact the authority once 3 months have passed since you filed the complaint.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "33"
+        },
+        {
+          "text_el": "Για καταγγελία στη ΡΑΣ επισυνάψτε το πρώτο παράπονο, το αποδεικτικό υποβολής και την απάντηση, αν υπάρχει. Αν η ηλεκτρονική φόρμα απαιτεί απάντηση που δεν λάβατε, κατεβάστε το έντυπο και στείλτε το στη διεύθυνση που δημοσιεύει η ΡΑΣ. Αναφέρετε ότι δεν σας απάντησαν.",
+          "text_en": "For a complaint to the Greek rail regulator (RAS), attach your first complaint, proof of filing and any reply. If the online form requires a reply you never received, download the paper form and send it to the address RAS lists. Explain that you had no reply.",
+          "source_ids": [
+            "src_railgr",
+            "src_rail_review",
+            "src_eu_rail"
+          ],
+          "link_id": "src_railgr"
+        },
+        {
+          "text_el": "Αν απευθυνθείτε κατευθείαν στη ΡΑΣ, μπορεί να διαβιβάσει το παράπονο στην εταιρεία για να σας απαντήσει. Για να ζητήσετε έλεγχο από την ίδια τη ΡΑΣ, ξεχωρίστε το αρχικό αίτημα από την καταγγελία και αναφέρετε τι έμεινε αναπάντητο ή γιατί διαφωνείτε.",
+          "text_en": "If you go straight to RAS, it can forward your complaint to the operator for a reply. To ask RAS to investigate, distinguish your original request from your complaint to the regulator and explain what remains unanswered or why you disagree.",
+          "source_ids": [
+            "src_rail_review",
+            "src_railgr",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_review"
+        },
+        {
+          "text_el": "Για δρομολόγιο άλλης χώρας αναζητήστε την αρμόδια αρχή στον ευρωπαϊκό κατάλογο. Για την εταιρεία μετρά συνήθως η χώρα που της έδωσε άδεια. Για σταθμό ή υποδομή μετρά η χώρα του περιστατικού. Οι αρχές μπορούν να συνεργαστούν προς όφελός σας.",
+          "text_en": "For a service abroad, check the EU authority list. For a train operator, usually look up the country that licensed it. For a station or infrastructure issue, look up the country of the incident. The authorities can cooperate in your interest.",
+          "source_ids": [
+            "src_rail_authorities",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_authorities"
+        }
+      ]
+    }
+  },
+  {
+    "id": "proc_rail_complaint",
+    "authority_id": "guide_railgr",
+    "category": "rail",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Παράπονο για τρένο και καταγγελία στη ΡΑΣ",
+    "title_en": "Complain about rail travel and take the matter to RAS",
+    "summary_el": "Η Ρυθμιστική Αρχή Σιδηροδρόμων εξετάζει την υπόθεση αφού απευθυνθείτε στην εταιρεία ή στον υπεύθυνο του σταθμού. Κρατήστε το αρχικό παράπονο και την ημερομηνία υποβολής.",
+    "summary_en": "The Greek rail regulator, RAS, considers the matter after you complain to the operator or station manager. Keep your original complaint and filing date.",
+    "keywords": [
+      "ΡΑΣ",
+      "ρυθμιστική αρχή σιδηροδρόμων",
+      "απόρριψη παραπόνου",
+      "καταγγελία για τρένο",
+      "rail regulator",
+      "train complaint"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "rail",
+        "critical": true
+      },
+      {
+        "fact_key": "rail_issue",
+        "op": "equals",
+        "value": "complaint",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Για αίτημα πληρωμής προς τη Hellenic Train υπάρχει χωριστή φόρμα. Η υποβολή καταγγελίας στη ΡΑΣ δεν εξασφαλίζει αποζημίωση."
+    ],
+    "exclusions_en": [
+      "Hellenic Train has a separate form for payment claims. A complaint to RAS does not guarantee compensation."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Εισιτήριο, σταθμοί και προγραμματισμένες και πραγματικές ώρες",
+      "Αρχικό παράπονο, απόδειξη υποβολής και τυχόν απάντηση με την ημερομηνία παραλαβής"
+    ],
+    "evidence_checklist_en": [
+      "Ticket, stations and scheduled and actual times",
+      "Original complaint, proof of filing and any reply with the date you received it"
+    ],
+    "deadline_rule": {
+      "trigger_event": "incident_date",
+      "amount": null,
+      "unit": "calendar_months",
+      "is_verified": false,
+      "suspends_other_deadlines": false,
+      "note_el": "Για παράπονο βάσει του άρθρου 28 έχετε 3 μήνες από το περιστατικό. Αν απορριφθεί, το τρίμηνο για την αρμόδια αρχή αρχίζει όταν μάθετε για την απόρριψη. Χωρίς απάντηση, απευθυνθείτε στην αρχή αφού περάσουν 3 μήνες από την υποβολή.",
+      "note_en": "For complaints under Article 28, you have 3 months from the incident. If your complaint is rejected, the 3 months to contact the authority start when you are told of the rejection. If there is no reply, contact the authority once 3 months have passed since filing.",
+      "source_ids": [
+        "src_railgr",
+        "src_eu_rail",
+        "src_rail_review"
+      ]
+    },
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://ras-el.gr/epivates/#kataggelia",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-30"
+    },
+    "lawyer_recommended": false,
+    "template_id": null,
+    "source_ids": [
+      "src_railgr",
+      "src_rail",
+      "src_eu_rail",
+      "src_rail_review",
+      "src_rail_complaint",
+      "src_rail_station",
+      "src_rail_stasy",
+      "src_rail_authorities",
+      "src_rail_payment",
+      "src_rail_terms"
+    ],
+    "version": "1.3.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24",
+    "next_step_el": "Σημειώστε πότε έγινε το περιστατικό, πότε στείλατε το πρώτο παράπονο και πότε μάθατε για τυχόν απόρριψη. Από αυτές τις ημερομηνίες εξαρτάται το επόμενο βήμα.",
+    "next_step_en": "Note the date of the incident, when you first complained and when you were told of any rejection. These dates determine your next step.",
+    "reading_source_id": "src_railgr",
+    "advice": [
+      {
+        "fact_key": "rail_reply",
+        "answer": "initial",
+        "requires": [],
+        "headline_el": "Στείλτε το πρώτο παράπονο και κρατήστε την απόδειξη",
+        "headline_en": "File the first complaint and keep proof",
+        "reason_el": "Στείλτε το παράπονο στην εταιρεία ή στον υπεύθυνο του σταθμού μέσα σε 3 μήνες από το περιστατικό, ανάλογα με το ποιος έχει την ευθύνη. Από την παραλαβή έχουν 1 μήνα για να σας απαντήσουν αιτιολογημένα ή, αν συντρέχει λόγος, να σας ενημερώσουν ότι θα απαντήσουν το αργότερο σε 3 μήνες από την παραλαβή.",
+        "reason_en": "Complain to the operator or the station manager, depending on who is responsible, within 3 months of the incident. Within 1 month of receipt they must give a reasoned reply or, in justified cases, tell you they will reply no later than 3 months from receipt.",
+        "next_el": "Για πρόβλημα με το τρένο απευθυνθείτε στην εταιρεία που εκτέλεσε το δρομολόγιο. Για πρόβλημα με εγκατάσταση του σταθμού στείλτε το παράπονο στον υπεύθυνο του σταθμού.",
+        "next_en": "For the train service, contact the operator that ran it. For station facilities, send the complaint to the station manager.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_railgr",
+          "src_rail_station",
+          "src_rail_complaint"
+        ],
+        "given": {
+          "rail_issue": "complaint"
+        }
+      },
+      {
+        "fact_key": "rail_reply",
+        "answer": "expired",
+        "requires": [],
+        "headline_el": "Πέρασε το τρίμηνο για το πρώτο παράπονο",
+        "headline_en": "The 3 months for the first complaint have passed",
+        "reason_el": "Για το άρθρο 28 ο χρόνος αρχίζει από το περιστατικό. Με την απάντησή σας το πρώτο παράπονο θα είναι εκπρόθεσμο σε αυτή τη διαδικασία. Η εφαρμογή δεν μπορεί να συμπεράνει από αυτό ότι χάθηκε κάθε άλλη αξίωση.",
+        "reason_en": "Article 28 counts from the incident. Based on your answer, your first complaint would be late under this procedure. That alone does not establish that all other claims have expired.",
+        "next_el": "Ελέγξτε την ημερομηνία στο αποδεικτικό και εξηγήστε γραπτώς την καθυστέρηση. Ζητήστε να σας πουν αν μπορούν να εξετάσουν το αίτημα και ποια άλλη διαδικασία μένει διαθέσιμη.",
+        "next_en": "Check the date on your record and explain the delay in writing. Ask whether they can still consider the request and which other procedure remains available.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_railgr",
+          "src_rail_review"
+        ],
+        "given": {
+          "rail_issue": "complaint"
+        }
+      },
+      {
+        "fact_key": "rail_reply",
+        "answer": "open",
+        "requires": [],
+        "headline_el": "Ξεχωρίστε την υποβολή από την παραλαβή",
+        "headline_en": "Check both filing and receipt dates",
+        "reason_el": "Αν απλώς περιμένετε, δεν έχει συμπληρωθεί το τρίμηνο από την υποβολή που απαιτεί το άρθρο 33 για έλλειψη απάντησης. Αν λάβετε απόρριψη νωρίτερα, το τρίμηνο για την αρχή αρχίζει με την ενημέρωσή σας.",
+        "reason_en": "While you are waiting, the 3 months from filing required by Article 33 for a missing reply have not yet passed. If you get an earlier rejection, the 3 months to contact the authority start when you are told.",
+        "next_el": "Αν πέρασε μήνας από την παραλαβή, ζητήστε την αιτιολογημένη απάντηση ή την ενημέρωση για παράταση. Η παράταση φτάνει το πολύ τους 3 μήνες συνολικά από την παραλαβή.",
+        "next_en": "After a month from receipt, ask for a reasoned reply or notice of an extension. Even with an extension the total is at most 3 months from receipt.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_railgr"
+        ],
+        "given": {
+          "rail_issue": "complaint"
+        }
+      },
+      {
+        "fact_key": "rail_reply",
+        "answer": "silent",
+        "requires": [],
+        "headline_el": "Μπορείτε να προχωρήσετε και χωρίς απάντηση",
+        "headline_en": "You can take the complaint further without a reply",
+        "reason_el": "Πέρασαν 3 μήνες από την υποβολή. Το άρθρο 33 επιτρέπει να απευθυνθείτε στην αρμόδια αρχή για την έλλειψη απάντησης. Δεν χρειάζεται να περιμένετε γραπτή απόρριψη.",
+        "reason_en": "3 months have passed since filing. Under Article 33 you can now contact the relevant authority because no reply arrived. You do not need to wait for a written rejection.",
+        "next_el": "Για καταγγελία στη ΡΑΣ επισυνάψτε το πρώτο παράπονο, το αποδεικτικό υποβολής και την απάντηση, αν υπάρχει. Αν η ηλεκτρονική φόρμα απαιτεί απάντηση που δεν λάβατε, κατεβάστε το έντυπο και στείλτε το στη διεύθυνση που δημοσιεύει η ΡΑΣ. Αναφέρετε ότι δεν σας απάντησαν.",
+        "next_en": "For a complaint to the Greek rail regulator (RAS), attach your first complaint, proof of filing and any reply. If the online form requires a reply you never received, download the paper form and send it to the address RAS lists. Explain that you had no reply.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_railgr",
+          "src_rail_review"
+        ],
+        "given": {
+          "rail_issue": "complaint"
+        }
+      },
+      {
+        "fact_key": "rail_reply",
+        "answer": "denied",
+        "requires": [],
+        "headline_el": "Το τρίμηνο μετρά από την ενημέρωση για την απόρριψη",
+        "headline_en": "Count 3 months from the rejection notice",
+        "reason_el": "Μπορείτε να απευθυνθείτε στην αρμόδια αρχή μόλις πληροφορηθείτε την απόρριψη. Κρατήστε και την ημερομηνία που λάβατε την απάντηση, ακόμη κι αν το έγγραφο έχει παλαιότερη ημερομηνία.",
+        "reason_en": "You can contact the authority as soon as you learn of the rejection. Keep the date you received the reply, even if the letter carries an earlier date.",
+        "next_el": "Για καταγγελία στη ΡΑΣ επισυνάψτε το πρώτο παράπονο, το αποδεικτικό υποβολής και την απάντηση, αν υπάρχει. Αν η ηλεκτρονική φόρμα απαιτεί απάντηση που δεν λάβατε, κατεβάστε το έντυπο και στείλτε το στη διεύθυνση που δημοσιεύει η ΡΑΣ. Αναφέρετε ότι δεν σας απάντησαν.",
+        "next_en": "For a complaint to the Greek rail regulator (RAS), attach your first complaint, proof of filing and any reply. If the online form requires a reply you never received, download the paper form and send it to the address RAS lists. Explain that you had no reply.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_railgr",
+          "src_rail_review"
+        ],
+        "given": {
+          "rail_issue": "complaint"
+        }
+      },
+      {
+        "fact_key": "rail_reply",
+        "answer": "late",
+        "requires": [],
+        "headline_el": "Πέρασαν 3 μήνες από την ενημέρωση για την απόρριψη",
+        "headline_en": "More than 3 months since you were told of the rejection",
+        "reason_el": "Με βάση την απάντησή σας έχει περάσει η προθεσμία του άρθρου 33 για καταγγελία μετά από απόρριψη. Η δυνατότητα προσφυγής λόγω σιωπής αφορά όσους δεν έλαβαν απάντηση.",
+        "reason_en": "Based on your answer, the Article 33 deadline following rejection has passed. The route for a missing reply applies to people who received no answer.",
+        "next_el": "Ελέγξτε την ημερομηνία στο αποδεικτικό και εξηγήστε γραπτώς την καθυστέρηση. Ζητήστε να σας πουν αν μπορούν να εξετάσουν το αίτημα και ποια άλλη διαδικασία μένει διαθέσιμη.",
+        "next_en": "Check the date on your record and explain the delay in writing. Ask whether they can still consider the request and which other procedure remains available.",
+        "source_ids": [
+          "src_eu_rail",
+          "src_railgr",
+          "src_rail_review"
+        ],
+        "given": {
+          "rail_issue": "complaint"
+        }
+      }
+    ],
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Αν ζητάτε αποζημίωση για τραυματισμό ή αποσκευές, αναφέρετε αμέσως το περιστατικό και ζητήστε γραπτή καταγραφή από την εταιρεία. Ο μηχανισμός του άρθρου 28 δεν καλύπτει τις αξιώσεις του κεφαλαίου III. Μην περιμένετε να περάσει τρίμηνο για να ελέγξετε τις δικές τους προθεσμίες.",
+          "text_en": "For an injury or luggage claim, report the incident immediately and ask the operator for a written record. The Article 28 procedure does not cover Chapter III claims. Check their specific deadlines now. Don’t wait 3 months.",
+          "source_ids": [
+            "src_eu_rail",
+            "src_railgr"
+          ]
+        },
+        {
+          "text_el": "Για παράπονο προς τη Hellenic Train χρησιμοποιήστε τη χωριστή φόρμα παραπόνων. Περιγράψτε τι έγινε, τι ζητήσατε και τι απάντηση πήρατε. Κρατήστε αντίγραφο και αποδεικτικό υποβολής.",
+          "text_en": "For a complaint to Hellenic Train, use its separate complaints form. Describe what happened, what you asked for and any reply. Keep a copy and proof of filing.",
+          "source_ids": [
+            "src_rail_complaint",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_complaint"
+        },
+        {
+          "text_el": "Στη φόρμα των Σιδηροδρόμων Ελλάδος επιλέξτε το θέμα που αφορά τον σταθμό ή την πρόσβαση. Αναφέρετε είσοδο ή αποβάθρα, ημέρα και ώρα. Ζητήστε γραπτή απάντηση και κρατήστε την επιβεβαίωση που θα λάβετε.",
+          "text_en": "On the Hellenic Railways form choose the station or accessibility issue. Give the entrance or platform, date and time. Ask for a written response and keep the confirmation.",
+          "source_ids": [
+            "src_rail_station",
+            "src_railgr"
+          ],
+          "link_id": "src_rail_station"
+        },
+        {
+          "text_el": "Στη φόρμα της ΣΤΑΣΥ επιλέξτε το θέμα και γράψτε σε ποια γραμμή, κατεύθυνση και ώρα ταξιδεύατε. Αν αφορά το αεροδρόμιο, διευκρινίστε σε ποιο τμήμα του μετρό έγινε το περιστατικό.",
+          "text_en": "On the STASY form choose a topic and give the line, direction and time of travel. For the airport service, specify the section of the metro where the incident happened.",
+          "source_ids": [
+            "src_rail_stasy",
+            "src_railgr"
+          ],
+          "link_id": "src_rail_stasy"
+        },
+        {
+          "text_el": "Ο ειδικός μηχανισμός του άρθρου 28 είναι υποχρεωτικός για τις σιδηροδρομικές εταιρείες και τους υπεύθυνους σταθμών με πάνω από 10.000 επιβάτες την ημέρα κατά μέσο όρο στο έτος. Αν δεν ξέρετε την κίνηση του σταθμού, στείλτε το παράπονο και ζητήστε να σας πουν ποιος το χειρίζεται.",
+          "text_en": "Article 28 requires a complaints procedure for train operators and managers of stations averaging over 10,000 passengers a day over the year. If you don’t know how busy the station is, send the complaint and ask who handles it.",
+          "source_ids": [
+            "src_eu_rail",
+            "src_rail_station"
+          ]
+        },
+        {
+          "text_el": "Στείλτε το παράπονο στην εταιρεία ή στον υπεύθυνο του σταθμού μέσα σε 3 μήνες από το περιστατικό, ανάλογα με το ποιος έχει την ευθύνη. Από την παραλαβή έχουν 1 μήνα για να σας απαντήσουν αιτιολογημένα ή, αν συντρέχει λόγος, να σας ενημερώσουν ότι θα απαντήσουν το αργότερο σε 3 μήνες από την παραλαβή.",
+          "text_en": "Complain to the operator or the station manager, depending on who is responsible, within 3 months of the incident. Within 1 month of receipt they must give a reasoned reply or, in justified cases, tell you they will reply no later than 3 months from receipt.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "28"
+        },
+        {
+          "text_el": "Αν απορρίφθηκε το πρώτο παράπονο, έχετε 3 μήνες από τότε που ενημερωθήκατε για να απευθυνθείτε στην αρμόδια εθνική αρχή. Αν δεν λάβατε απάντηση, μπορείτε να απευθυνθείτε στην αρχή μόλις περάσουν 3 μήνες από την υποβολή του παραπόνου.",
+          "text_en": "If your first complaint was rejected, you have 3 months from when you were told to complain to the national authority. If you have no reply, you can contact the authority once 3 months have passed since you filed the complaint.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "33"
+        },
+        {
+          "text_el": "Για καταγγελία στη ΡΑΣ επισυνάψτε το πρώτο παράπονο, το αποδεικτικό υποβολής και την απάντηση, αν υπάρχει. Αν η ηλεκτρονική φόρμα απαιτεί απάντηση που δεν λάβατε, κατεβάστε το έντυπο και στείλτε το στη διεύθυνση που δημοσιεύει η ΡΑΣ. Αναφέρετε ότι δεν σας απάντησαν.",
+          "text_en": "For a complaint to the Greek rail regulator (RAS), attach your first complaint, proof of filing and any reply. If the online form requires a reply you never received, download the paper form and send it to the address RAS lists. Explain that you had no reply.",
+          "source_ids": [
+            "src_railgr",
+            "src_rail_review",
+            "src_eu_rail"
+          ],
+          "link_id": "src_railgr"
+        },
+        {
+          "text_el": "Αν απευθυνθείτε κατευθείαν στη ΡΑΣ, μπορεί να διαβιβάσει το παράπονο στην εταιρεία για να σας απαντήσει. Για να ζητήσετε έλεγχο από την ίδια τη ΡΑΣ, ξεχωρίστε το αρχικό αίτημα από την καταγγελία και αναφέρετε τι έμεινε αναπάντητο ή γιατί διαφωνείτε.",
+          "text_en": "If you go straight to RAS, it can forward your complaint to the operator for a reply. To ask RAS to investigate, distinguish your original request from your complaint to the regulator and explain what remains unanswered or why you disagree.",
+          "source_ids": [
+            "src_rail_review",
+            "src_railgr",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_review"
+        },
+        {
+          "text_el": "Ζητήστε τον αριθμό της καταγγελίας. Η αρμόδια αρχή επιβεβαιώνει την παραλαβή μέσα σε 2 εβδομάδες. Η εξέταση διαρκεί έως 3 μήνες από την κατάρτιση του φακέλου. Σε σύνθετη υπόθεση μπορεί να φτάσει τους 6 μήνες με ενημέρωση. Για μεγαλύτερη διάρκεια απαιτείται δικαστική διαδικασία.",
+          "text_en": "Ask for your reference number. The authority acknowledges receipt within 2 weeks. Review takes up to 3 months from compilation of the file, or up to 6 months with notice in complex cases. Only cases involving court proceedings can take longer.",
+          "source_ids": [
+            "src_eu_rail",
+            "src_rail_review"
+          ]
+        },
+        {
+          "text_el": "Για δρομολόγιο άλλης χώρας αναζητήστε την αρμόδια αρχή στον ευρωπαϊκό κατάλογο. Για την εταιρεία μετρά συνήθως η χώρα που της έδωσε άδεια. Για σταθμό ή υποδομή μετρά η χώρα του περιστατικού. Οι αρχές μπορούν να συνεργαστούν προς όφελός σας.",
+          "text_en": "For a service abroad, check the EU authority list. For a train operator, usually look up the country that licensed it. For a station or infrastructure issue, look up the country of the incident. The authorities can cooperate in your interest.",
+          "source_ids": [
+            "src_rail_authorities",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_authorities"
+        },
+        {
+          "text_el": "Στη φόρμα της Hellenic Train επιλέξτε επιστροφή χρημάτων ή αποζημίωση ανάλογα με το αίτημά σας. Συμπληρώστε τα στοιχεία του εισιτηρίου και του δρομολογίου και επισυνάψτε αποδείξεις αν ζητάτε έξοδα. Μπορείτε να απευθυνθείτε και σε ανοιχτό εκδοτήριο.",
+          "text_en": "On Hellenic Train’s form choose refund or compensation to match your claim. Give ticket and service details and attach receipts for any expenses you claim. You can also use an open ticket office.",
+          "source_ids": [
+            "src_rail_payment",
+            "src_rail_terms"
+          ],
+          "link_id": "src_rail_payment"
+        }
+      ]
+    }
+  },
+  {
+    "id": "proc_rail_urban",
+    "authority_id": "guide_railgr",
+    "category": "rail",
+    "remedy_type": "information",
+    "territorial_scope": "GR",
+    "title_el": "Εισιτήριο ΟΑΣΑ στον Προαστιακό και μετρό αεροδρομίου",
+    "title_en": "OASA tickets on suburban trains and the airport metro",
+    "summary_el": "Στην ίδια διαδρομή μπορεί να χρησιμοποιήσατε διαφορετικό εισιτήριο ή διαφορετική εταιρεία. Κοιτάξτε ποιος εξέδωσε το εισιτήριο και ποιος εκτέλεσε το δρομολόγιο.",
+    "summary_en": "The same route can involve different tickets and operators. Check who issued the ticket and who ran the service.",
+    "keywords": [
+      "εισιτήριο ΟΑΣΑ",
+      "ΣΤΑΣΥ",
+      "μετρό αεροδρομίου",
+      "προαστιακός",
+      "airport metro",
+      "OASA",
+      "STASY"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "rail",
+        "critical": true
+      },
+      {
+        "fact_key": "rail_issue",
+        "op": "equals",
+        "value": "urban",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Για τη ΣΤΑΣΥ, η φόρμα επιβατών της ΡΑΣ αναφέρει ειδικά το τμήμα Δουκίσσης Πλακεντίας – Αεροδρόμιο. Για άλλο τμήμα χρησιμοποιήστε τα κανάλια των αστικών συγκοινωνιών."
+    ],
+    "exclusions_en": [
+      "For STASY, the RAS form specifically lists the Doukissis Plakentias–Airport section. Use urban transport channels for other sections."
+    ],
+    "warnings_el": [],
+    "warnings_en": [],
+    "evidence_checklist_el": [
+      "Είδος εισιτηρίου ή κάρτας και απόδειξη αγοράς",
+      "Γραμμή, κατεύθυνση, σταθμοί και ώρα επικύρωσης"
+    ],
+    "evidence_checklist_en": [
+      "Ticket or card type and proof of purchase",
+      "Line, direction, stations and validation time"
+    ],
+    "deadline_rule": {
+      "trigger_event": "incident_date",
+      "amount": null,
+      "unit": "calendar_months",
+      "is_verified": false,
+      "suspends_other_deadlines": false,
+      "note_el": "Για παράπονο βάσει του άρθρου 28 έχετε 3 μήνες από το περιστατικό. Αν απορριφθεί, το τρίμηνο για την αρμόδια αρχή αρχίζει όταν μάθετε για την απόρριψη. Χωρίς απάντηση, απευθυνθείτε στην αρχή αφού περάσουν 3 μήνες από την υποβολή.",
+      "note_en": "For complaints under Article 28, you have 3 months from the incident. If your complaint is rejected, the 3 months to contact the authority start when you are told of the rejection. If there is no reply, contact the authority once 3 months have passed since filing.",
+      "source_ids": [
+        "src_railgr",
+        "src_eu_rail",
+        "src_rail_review"
+      ]
+    },
+    "channel": {
+      "channel_type": "information_only",
+      "official_url": "https://ras-el.gr/epivates/#kataggelia",
+      "official_email": null,
+      "phone": null,
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-30"
+    },
+    "lawyer_recommended": false,
+    "template_id": null,
+    "source_ids": [
+      "src_rail_stasy",
+      "src_railgr",
+      "src_rail",
+      "src_eu_rail",
+      "src_rail_review",
+      "src_oasa_report",
+      "src_rail_terms",
+      "src_rail_complaint",
+      "src_stasy_lifts"
+    ],
+    "version": "1.3.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24",
+    "next_step_el": "Για χρέωση εισιτηρίου ΟΑΣΑ ξεκινήστε από τον ΟΑΣΑ. Για πρόβλημα με το δρομολόγιο του μετρό επιλέξτε το αντίστοιχο θέμα στη φόρμα της ΣΤΑΣΥ.",
+    "next_step_en": "For a charge on an OASA ticket start with OASA. For a metro service problem choose the relevant topic on the STASY form.",
+    "reading_source_id": "src_rail_stasy",
+    "advice": [
+      {
+        "fact_key": "rail_urban",
+        "answer": "oasa",
+        "requires": [],
+        "headline_el": "Χωρίστε τη χρέωση του ΟΑΣΑ από την καθυστέρηση του τρένου",
+        "headline_en": "Separate the OASA charge from the train delay",
+        "reason_el": "Η Hellenic Train εξαιρεί τα διαλειτουργικά εισιτήρια του ΟΑΣΑ από τη δική της αποζημίωση καθυστέρησης. Για καθυστέρηση στον Προαστιακό ζητήστε να σας εξηγήσει γραπτώς ποιοι κανόνες ισχύουν για το εισιτήριό σας και πώς εφαρμόζεται το άρθρο 19.",
+        "reason_en": "Hellenic Train excludes interoperable OASA tickets from its own delay scheme. For a suburban train delay, ask it to explain in writing which rules apply to your ticket and how Article 19 applies.",
+        "next_el": "Για χρέωση σε εισιτήριο ή κάρτα του ΟΑΣΑ επιλέξτε «Ξεκινήστε εδώ». Δώστε τον σταθμό, την ώρα επικύρωσης και τι χρεωθήκατε. Ζητήστε έλεγχο της συναλλαγής και γραπτή απάντηση.",
+        "next_en": "For a charge on an OASA ticket or card, select “Ξεκινήστε εδώ” (Start here). Give the station, validation time and amount charged. Ask for the transaction to be checked and request a written reply.",
+        "source_ids": [
+          "src_rail_terms",
+          "src_oasa_report",
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "urban"
+        }
+      },
+      {
+        "fact_key": "rail_urban",
+        "answer": "airport",
+        "requires": [],
+        "headline_el": "Για το τμήμα του αεροδρομίου απευθυνθείτε πρώτα στη ΣΤΑΣΥ",
+        "headline_en": "For the airport section, contact STASY first",
+        "reason_el": "Η φόρμα της ΡΑΣ περιλαμβάνει το συγκεκριμένο τμήμα του μετρό ανάμεσα στη Δουκίσσης Πλακεντίας και το Αεροδρόμιο. Κρατήστε την απάντηση της ΣΤΑΣΥ για την περίπτωση που χρειαστεί να τη διαβιβάσετε.",
+        "reason_en": "The RAS form covers this section of the metro between Doukissis Plakentias and the airport. Keep STASY’s reply in case you need to forward it.",
+        "next_el": "Στη φόρμα της ΣΤΑΣΥ επιλέξτε το θέμα και γράψτε σε ποια γραμμή, κατεύθυνση και ώρα ταξιδεύατε. Αν αφορά το αεροδρόμιο, διευκρινίστε σε ποιο τμήμα του μετρό έγινε το περιστατικό.",
+        "next_en": "On the STASY form choose a topic and give the line, direction and time of travel. For the airport service, specify the section of the metro where the incident happened.",
+        "source_ids": [
+          "src_railgr",
+          "src_rail_stasy",
+          "src_eu_rail"
+        ],
+        "given": {
+          "rail_issue": "urban"
+        }
+      },
+      {
+        "fact_key": "rail_urban",
+        "answer": "city",
+        "requires": [],
+        "headline_el": "Για τις υπόλοιπες γραμμές χρησιμοποιήστε τη φόρμα της ΣΤΑΣΥ",
+        "headline_en": "For the rest of the metro use the STASY form",
+        "reason_el": "Η φόρμα επιβατών της ΡΑΣ δεν αναφέρει αυτό το τμήμα. Για το δρομολόγιο ή τον σταθμό απευθυνθείτε στη ΣΤΑΣΥ και για την κάρτα του ΟΑΣΑ στον ΟΑΣΑ.",
+        "reason_en": "The RAS passenger form does not list this section. Contact STASY about the service or station and OASA about an OASA card.",
+        "next_el": "Στη φόρμα της ΣΤΑΣΥ επιλέξτε το θέμα και γράψτε σε ποια γραμμή, κατεύθυνση και ώρα ταξιδεύατε. Αν αφορά το αεροδρόμιο, διευκρινίστε σε ποιο τμήμα του μετρό έγινε το περιστατικό.",
+        "next_en": "On the STASY form choose a topic and give the line, direction and time of travel. For the airport service, specify the section of the metro where the incident happened.",
+        "source_ids": [
+          "src_railgr",
+          "src_rail_stasy",
+          "src_oasa_report"
+        ],
+        "given": {
+          "rail_issue": "urban"
+        }
+      }
+    ],
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Για χρέωση σε εισιτήριο ή κάρτα του ΟΑΣΑ επιλέξτε «Ξεκινήστε εδώ». Δώστε τον σταθμό, την ώρα επικύρωσης και τι χρεωθήκατε. Ζητήστε έλεγχο της συναλλαγής και γραπτή απάντηση.",
+          "text_en": "For a charge on an OASA ticket or card, select “Ξεκινήστε εδώ” (Start here). Give the station, validation time and amount charged. Ask for the transaction to be checked and request a written reply.",
+          "source_ids": [
+            "src_oasa_report",
+            "src_rail_terms"
+          ],
+          "link_id": "src_oasa_report"
+        },
+        {
+          "text_el": "Η Hellenic Train εξαιρεί τα διαλειτουργικά εισιτήρια του ΟΑΣΑ από τη δική της αποζημίωση καθυστέρησης. Για καθυστέρηση στον Προαστιακό ζητήστε να σας εξηγήσει γραπτώς ποιοι κανόνες ισχύουν για το εισιτήριό σας και πώς εφαρμόζεται το άρθρο 19.",
+          "text_en": "Hellenic Train excludes interoperable OASA tickets from its own delay scheme. For a suburban train delay, ask it to explain in writing which rules apply to your ticket and how Article 19 applies.",
+          "source_ids": [
+            "src_rail_terms",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_terms"
+        },
+        {
+          "text_el": "Για παράπονο προς τη Hellenic Train χρησιμοποιήστε τη χωριστή φόρμα παραπόνων. Περιγράψτε τι έγινε, τι ζητήσατε και τι απάντηση πήρατε. Κρατήστε αντίγραφο και αποδεικτικό υποβολής.",
+          "text_en": "For a complaint to Hellenic Train, use its separate complaints form. Describe what happened, what you asked for and any reply. Keep a copy and proof of filing.",
+          "source_ids": [
+            "src_rail_complaint",
+            "src_eu_rail"
+          ],
+          "link_id": "src_rail_complaint"
+        },
+        {
+          "text_el": "Στη φόρμα της ΣΤΑΣΥ επιλέξτε το θέμα και γράψτε σε ποια γραμμή, κατεύθυνση και ώρα ταξιδεύατε. Αν αφορά το αεροδρόμιο, διευκρινίστε σε ποιο τμήμα του μετρό έγινε το περιστατικό.",
+          "text_en": "On the STASY form choose a topic and give the line, direction and time of travel. For the airport service, specify the section of the metro where the incident happened.",
+          "source_ids": [
+            "src_rail_stasy",
+            "src_railgr"
+          ],
+          "link_id": "src_rail_stasy"
+        },
+        {
+          "text_el": "Αν χρειάζεστε ανελκυστήρα, ελέγξτε τους σταθμούς πριν φύγετε. Κίτρινο σημαίνει ότι υπάρχει βλάβη αλλά ο σταθμός παραμένει προσβάσιμος. Κόκκινο σημαίνει ότι δεν είναι προσβάσιμος σε επιβάτες με κινητικές δυσκολίες. Αν λείπουν στοιχεία, ρωτήστε τον σταθμό.",
+          "text_en": "If you need a lift, check the stations before leaving. Yellow means a lift is out of service but the station is still accessible. Red means it is inaccessible to passengers with reduced mobility. If the status is missing, ask station staff.",
+          "source_ids": [
+            "src_stasy_lifts"
+          ],
+          "link_id": "src_stasy_lifts"
+        },
+        {
+          "text_el": "Στη φόρμα της ΡΑΣ η ΣΤΑΣΥ αναφέρεται για το τμήμα Δουκίσσης Πλακεντίας – Αεροδρόμιο. Για άλλο τμήμα του μετρό της Αθήνας μείνετε στη διαδικασία της ΣΤΑΣΥ ή του ΟΑΣΑ. Τα επόμενα βήματα αφορούν διαδρομές που καλύπτει ο κανονισμός για τα τρένα.",
+          "text_en": "The RAS form lists STASY for the Doukissis Plakentias–Airport section. For the rest of the Athens metro use the STASY or OASA procedure. The next steps apply to services covered by the rail regulation.",
+          "source_ids": [
+            "src_railgr",
+            "src_rail_stasy"
+          ]
+        },
+        {
+          "text_el": "Αν δεν σας επιστράφηκε το αντίτιμο βάσει του άρθρου 18, μετρήστε την καθυστέρηση στην άφιξη. Από 60 έως 119 λεπτά η ελάχιστη αποζημίωση είναι 25% της τιμής, από 120 λεπτά και πάνω 50%. Δεν ισχύει αν ξέρατε την καθυστέρηση πριν αγοράσετε ή αν με άλλη διαδρομή φτάσατε με καθυστέρηση κάτω από 60 λεπτά. Ελέγξτε και την παρ. 10.",
+          "text_en": "If the fare was not refunded under Article 18, check the arrival delay. Minimum compensation is 25% of the fare for 60 to 119 minutes and 50% from 120 minutes. It does not apply if you knew of the delay before purchase or arrived less than 60 minutes late after rerouting. Check paragraph 10 as well.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "19"
+        },
+        {
+          "text_el": "Στείλτε το παράπονο στην εταιρεία ή στον υπεύθυνο του σταθμού μέσα σε 3 μήνες από το περιστατικό, ανάλογα με το ποιος έχει την ευθύνη. Από την παραλαβή έχουν 1 μήνα για να σας απαντήσουν αιτιολογημένα ή, αν συντρέχει λόγος, να σας ενημερώσουν ότι θα απαντήσουν το αργότερο σε 3 μήνες από την παραλαβή.",
+          "text_en": "Complain to the operator or the station manager, depending on who is responsible, within 3 months of the incident. Within 1 month of receipt they must give a reasoned reply or, in justified cases, tell you they will reply no later than 3 months from receipt.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "28"
+        },
+        {
+          "text_el": "Αν απορρίφθηκε το πρώτο παράπονο, έχετε 3 μήνες από τότε που ενημερωθήκατε για να απευθυνθείτε στην αρμόδια εθνική αρχή. Αν δεν λάβατε απάντηση, μπορείτε να απευθυνθείτε στην αρχή μόλις περάσουν 3 μήνες από την υποβολή του παραπόνου.",
+          "text_en": "If your first complaint was rejected, you have 3 months from when you were told to complain to the national authority. If you have no reply, you can contact the authority once 3 months have passed since you filed the complaint.",
+          "source_ids": [
+            "src_eu_rail"
+          ],
+          "link_id": "src_eu_rail",
+          "link_article": "33"
+        },
+        {
+          "text_el": "Για καταγγελία στη ΡΑΣ επισυνάψτε το πρώτο παράπονο, το αποδεικτικό υποβολής και την απάντηση, αν υπάρχει. Αν η ηλεκτρονική φόρμα απαιτεί απάντηση που δεν λάβατε, κατεβάστε το έντυπο και στείλτε το στη διεύθυνση που δημοσιεύει η ΡΑΣ. Αναφέρετε ότι δεν σας απάντησαν.",
+          "text_en": "For a complaint to the Greek rail regulator (RAS), attach your first complaint, proof of filing and any reply. If the online form requires a reply you never received, download the paper form and send it to the address RAS lists. Explain that you had no reply.",
+          "source_ids": [
+            "src_railgr",
+            "src_rail_review",
+            "src_eu_rail"
+          ],
+          "link_id": "src_railgr"
         }
       ]
     }

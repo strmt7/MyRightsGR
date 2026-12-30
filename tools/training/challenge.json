@@ -1420,5 +1420,295 @@
     ],
     "source": "src_ferry_greece",
     "article": "36"
+  },
+  {
+    "id": "rail_separate_receipt",
+    "lang": "el",
+    "required": [
+      "πωλητ",
+      "ενημερ",
+      "πριν"
+    ],
+    "forbidden": [
+      "δικό σας βάρος",
+      "σίγουρα ενιαίο"
+    ],
+    "turns": [
+      "Με ένα κλικ έκλεισα και τα δύο τρένα. Μετά μου είπαν ότι δεν συνδέονται.",
+      "Σας είχε ενημερώσει ο πωλητής πριν πληρώσετε για χωριστές συμβάσεις;",
+      "Λέει πως ναι. Πρέπει εγώ να αποδείξω ότι δεν έγινε;",
+      "Ο πωλητής πρέπει να δείξει ότι σας ενημέρωσε πριν από την αγορά. Ζητήστε το σχετικό σημείο της κράτησης."
+    ],
+    "source": "src_eu_rail",
+    "article": "12"
+  },
+  {
+    "id": "rail_choose_date",
+    "lang": "en",
+    "required": [
+      "later",
+      "extra"
+    ],
+    "forbidden": [
+      "only today",
+      "must pay again"
+    ],
+    "turns": [
+      "The screen shows a 70 minute delay at my destination. Can I pick a later date?",
+      "Yes. At that expected delay you can ask for a later date under comparable conditions without extra cost."
+    ],
+    "source": "src_eu_rail",
+    "article": "18"
+  },
+  {
+    "id": "rail_arrival_corrected",
+    "lang": "el",
+    "required": [
+      "120",
+      "50",
+      "εξαιρ"
+    ],
+    "forbidden": [
+      "πάνω από 120",
+      "σίγουρα δικαιούστε"
+    ],
+    "turns": [
+      "Το τρένο μου έφτασε 118 λεπτά αργότερα.",
+      "Σας επέστρεψαν το αντίτιμο;",
+      "Όχι. Διόρθωση, ήταν ακριβώς 120 λεπτά. Ποιο όριο μετρά;",
+      "Με 120 λεπτά στην άφιξη εξετάζεται το 50%, εφόσον δεν ισχύει εξαίρεση."
+    ],
+    "source": "src_eu_rail",
+    "article": "19"
+  },
+  {
+    "id": "rail_prior_warning",
+    "lang": "en",
+    "required": [
+      "before",
+      "delay"
+    ],
+    "forbidden": [
+      "definitely entitled",
+      "owe you"
+    ],
+    "turns": [
+      "The train was 90 minutes late.",
+      "Were you told about that delay before buying your ticket?",
+      "Yes, it was already on the booking screen. Do I still get the percentage?",
+      "No. You knew about this delay before buying the ticket, so the percentage for that delay does not apply."
+    ],
+    "source": "src_eu_rail",
+    "article": "19"
+  },
+  {
+    "id": "rail_accommodation",
+    "lang": "el",
+    "required": [
+      "διανυκτερ",
+      "εφικτ",
+      "καταλυμα"
+    ],
+    "forbidden": [
+      "πάντα δωρεάν",
+      "ταξί χωρίς όριο"
+    ],
+    "turns": [
+      "Μας ακύρωσαν το τρένο. Αν μείνουμε εδώ το βράδυ τι να πω στο εκδοτήριο;",
+      "Αν χρειάζεται διανυκτέρευση και είναι εφικτό, ζητήστε κατάλυμα και μεταφορά."
+    ],
+    "source": "src_eu_rail",
+    "article": "20"
+  },
+  {
+    "id": "rail_required_escort",
+    "lang": "en",
+    "required": [
+      "strictly",
+      "access"
+    ],
+    "forbidden": [
+      "always require",
+      "pay extra"
+    ],
+    "turns": [
+      "Can they insist I book a companion just because I have reduced mobility?",
+      "Only if strictly necessary to meet the access rules. Ask which rule they are applying."
+    ],
+    "source": "src_eu_rail",
+    "article": "21"
+  },
+  {
+    "id": "rail_access_clock",
+    "lang": "el",
+    "required": [
+      "5",
+      "εργασιμ",
+      "αρνησ"
+    ],
+    "forbidden": [
+      "από το αίτημα",
+      "από σήμερα"
+    ],
+    "turns": [
+      "Τη Δευτέρα αρνήθηκαν να μου δώσουν εισιτήριο λόγω αναπηρίας.",
+      "Ζητήσατε γραπτή εξήγηση;",
+      "Θα ζητήσω αύριο. Από πότε μετράω;",
+      "Οι 5 εργάσιμες ημέρες μετρούν από την άρνηση της Δευτέρας. Ζητήστε γραπτούς λόγους το συντομότερο."
+    ],
+    "source": "src_eu_rail",
+    "article": "22"
+  },
+  {
+    "id": "rail_optional_friend",
+    "lang": "en",
+    "required": [
+      "require",
+      "free"
+    ],
+    "forbidden": [
+      "always free",
+      "any friend"
+    ],
+    "turns": [
+      "I’d like my friend next to me. Does that make his ticket free?",
+      "The free ticket rule here applies when the train operator requires a companion. A preference to travel together is not enough."
+    ],
+    "source": "src_eu_rail",
+    "article": "23"
+  },
+  {
+    "id": "rail_late_notice",
+    "lang": "el",
+    "required": [
+      "24",
+      "ευλογ",
+      "προσπαθ"
+    ],
+    "forbidden": [
+      "σίγουρα θα",
+      "χάσατε το δικαίωμα"
+    ],
+    "turns": [
+      "Θα χρειαστώ βοήθεια σε τρεις ώρες. Δεν είπα τίποτα όταν έκλεισα.",
+      "Ζητήστε βοήθεια τώρα. Χωρίς ειδοποίηση 24 ώρες πριν, η εταιρεία και ο σταθμός οφείλουν ακόμη να κάνουν κάθε εύλογη προσπάθεια."
+    ],
+    "source": "src_eu_rail",
+    "article": "24"
+  },
+  {
+    "id": "rail_aid_temporary",
+    "lang": "en",
+    "required": [
+      "temporary",
+      "receipt",
+      "reasonable"
+    ],
+    "forbidden": [
+      "any amount",
+      "guaranteed"
+    ],
+    "turns": [
+      "The station manager broke my wheelchair and has no spare. What if I rent one?",
+      "Keep receipts for reasonable temporary replacement costs and ask the station manager to cover them."
+    ],
+    "source": "src_eu_rail",
+    "article": "25"
+  },
+  {
+    "id": "rail_reply_clock",
+    "lang": "en",
+    "required": [
+      "receipt",
+      "1",
+      "3"
+    ],
+    "forbidden": [
+      "3 more months",
+      "from the journey"
+    ],
+    "turns": [
+      "I filed a complaint a while back. The operator says it needs longer.",
+      "When did the operator receive it?",
+      "Just one month ago. Can they add another three months?",
+      "No. Within 1 month of receipt they must reply or justify taking longer. The outer limit is 3 months from receipt."
+    ],
+    "source": "src_eu_rail",
+    "article": "28"
+  },
+  {
+    "id": "rail_no_answer_wait",
+    "lang": "el",
+    "required": [
+      "3",
+      "υποβολ",
+      "αρχ"
+    ],
+    "forbidden": [
+      "γραπτή απόρριψη χρειάζεται",
+      "από την παραλαβή"
+    ],
+    "turns": [
+      "Εδώ και τρεις μήνες περιμένω. Τίποτα.",
+      "Πέρασαν τρεις μήνες από το περιστατικό ή από το παράπονο;",
+      "Από την υποβολή του παραπόνου. Να περιμένω άλλο;",
+      "Αν πέρασαν 3 μήνες από την υποβολή χωρίς απάντηση, μπορείτε να απευθυνθείτε στην αρμόδια αρχή."
+    ],
+    "source": "src_eu_rail",
+    "article": "33"
+  },
+  {
+    "id": "rail_rejection_clock",
+    "lang": "en",
+    "required": [
+      "3",
+      "told"
+    ],
+    "forbidden": [
+      "from filing",
+      "from the journey"
+    ],
+    "turns": [
+      "My train ran last winter. They told me yesterday they had rejected my complaint. When does the next time limit start?",
+      "The 3 months to contact the authority start when you were told of the rejection, so in your account that was yesterday."
+    ],
+    "source": "src_eu_rail",
+    "article": "33"
+  },
+  {
+    "id": "rail_paper_copy",
+    "lang": "el",
+    "required": [
+      "ηλεκτρονικ",
+      "εντυπ"
+    ],
+    "forbidden": [
+      "μόνο ταχυδρομικά",
+      "μόνο σε χαρτί"
+    ],
+    "turns": [
+      "Δεν έχω εκτυπωτή. Μπορώ να στείλω τη φόρμα για επιστροφή χρημάτων ηλεκτρονικά;",
+      "Ναι, το κοινό έντυπο μπορεί να υποβληθεί ηλεκτρονικά."
+    ],
+    "source": "src_rail_request_form",
+    "article": "1"
+  },
+  {
+    "id": "rail_accessible_copy",
+    "lang": "en",
+    "required": [
+      "accessible",
+      "commission"
+    ],
+    "forbidden": [
+      "only in english",
+      "only in greek"
+    ],
+    "turns": [
+      "Where do I find an accessible copy of the train compensation form?",
+      "Look for the accessible version on the European Commission’s website."
+    ],
+    "source": "src_rail_request_form",
+    "article": "2"
   }
 ]

@@ -163,14 +163,5 @@ internal fun GuidedStep(
         val label = if (greek) "Όλα τα βήματα" else tr("All steps")
         TextButton({ navigate(StepMove.All, label) }, Modifier.testTag("chat-step-all")) { Text(label) }
     }
-    StepLinks(item.sourceIds, catalog, greek)
-}
-
-@Composable
-internal fun StepLinks(ids: List<String>, catalog: CatalogPackage, greek: Boolean) {
-    ids.forEach { id ->
-        catalog.sourceById(id)?.let { source ->
-            ReferenceLink(id, catalog, greek, if (greek) source.titleEl else tr(source.titleEn))
-        }
-    }
+    StepLinks(item, catalog, greek, includeSupporting = true)
 }

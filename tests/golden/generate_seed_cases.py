@@ -419,6 +419,12 @@ def build_cases() -> list[dict]:
         ('rail', 'cancel', 'proc_rail_cancel', 'Ακύρωση τρένου', 'Train cancellation'),
         ('rail', 'delay', 'proc_rail_delay', 'Καθυστέρηση τρένου', 'Train delay'),
         ('rail', 'connection', 'proc_rail_connection', 'Χαμένη ανταπόκριση', 'Missed train connection'),
+        ('rail', 'change', 'proc_rail_change', 'Θέλω άλλη ώρα αναχώρησης', 'Changing a train ticket'),
+        ('rail', 'pass', 'proc_rail_pass', 'Κάρτα και συχνές καθυστερήσεις', 'Repeated delays with a rail pass'),
+        ('rail', 'access', 'proc_rail_access', 'Χρειάζομαι βοήθεια για να επιβιβαστώ', 'Boarding assistance'),
+        ('rail', 'station', 'proc_rail_station', 'Δεν μπορώ να φτάσω στην αποβάθρα', 'Inaccessible train platform'),
+        ('rail', 'complaint', 'proc_rail_complaint', 'Δεν απάντησαν στο παράπονο για το τρένο', 'Rail regulator complaint'),
+        ('rail', 'urban', 'proc_rail_urban', 'Μετρό για το αεροδρόμιο', 'Athens airport metro'),
         ('bus', 'cancel', 'proc_bus_cancel', 'Ματαίωση λεωφορείου', 'Cancelled coach'),
         ('bus', 'delay', 'proc_bus_delay', 'Αναμονή στον σταθμό', 'Delay at the terminal'),
         ('bus', 'early', 'proc_bus_early', 'Πρόωρη αναχώρηση', 'Early departure'),
@@ -797,6 +803,43 @@ def build_cases() -> list[dict]:
     sailing_case("arrival", {}, ferry_late_long="under", ferry_change="return")
     sailing_case("change", dict(ferry_change="changed"), ferry_return="full")
     sailing_case("cancel", {}, ferry_wait="ban", ferry_late_reason="known")
+
+    def rail_case(issue: str, selected: dict, **obsolete):
+        route = "proc_rail_" + issue
+        data = dict(sector="rail", rail_issue=issue, **selected, **obsolete)
+        add("rail", "el", "Ποια διαδικασία ισχύει για τη δική μου διαδρομή με το τρένο;", data,
+            [route], cats=["rail"], tags=["rail", "exact"])
+        cases[-1]["expected_advice"] = [f"{route}/{key}/{answer}" for key, answer in selected.items()]
+
+    for issue in ("cancel", "delay"):
+        rail_case(issue, dict(rail_progress="brief"), rail_cause="known", rail_late="two")
+        rail_case(issue, dict(rail_progress="refund"), rail_wait="after", rail_late="one")
+        for wait in ("before", "after", "offered"):
+            rail_case(issue, dict(rail_progress="waiting", rail_wait=wait))
+        for band, cause in [("under", "known"), ("one", "strike"), ("two", "exception"),
+                            ("one", "other"), ("one", "technical")]:
+            rail_case(issue, dict(rail_progress="travel", rail_late=band, rail_cause=cause), rail_still="more")
+        for extra in ("limit", "over", "more"):
+            rail_case(issue, dict(rail_progress="travel", rail_late="two", rail_cause="technical", rail_still=extra))
+        rail_case(issue, {}, rail_wait="before", rail_cause="other", rail_still="over")
+    for issue, question, answers in [
+        ("connection", "rail_contract", ["carrier", "seller", "notice", "separate"]),
+        ("access", "rail_access", ["ahead", "soon", "denied", "aid"]),
+        ("urban", "rail_urban", ["oasa", "airport", "city"]),
+        ("station", "rail_reply", ["initial", "expired", "open", "silent", "denied", "late"]),
+        ("complaint", "rail_reply", ["initial", "expired", "open", "silent", "denied", "late"]),
+    ]:
+        for answer in answers:
+            rail_case(issue, {question: answer})
+    for change in ("restricted", "discount", "move"):
+        rail_case("change", dict(rail_change=change), rail_return="early")
+    for lead in ("early", "exact", "regular", "near", "late"):
+        rail_case("change", dict(rail_change="ordinary", rail_return=lead))
+    for duration in ("short", "urban"):
+        rail_case("pass", dict(rail_pass=duration), rail_list="included")
+    for status in ("included", "absent", "unpublished"):
+        rail_case("pass", dict(rail_pass="regular", rail_list=status))
+
     # A missing answer never chooses a disclosure or a remedy.
     for facts in ({}, {"wants_anonymous": False}, {"labour_goal": "dispute"},
                   {"labour_goal": "inspection", "labour_dismissal": True}):

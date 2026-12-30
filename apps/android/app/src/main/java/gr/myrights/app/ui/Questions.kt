@@ -162,9 +162,91 @@ internal val questions = listOf(
         Choice("escalated", "Απευθύνθηκα και στη Λιμενική Αρχή ή στο Υπουργείο, χωρίς αποτέλεσμα", "I’ve also tried the port authority or Ministry without success")
     )),
     Question("rail_issue", "Τι συνέβη με το τρένο;", "What happened on your train journey?", listOf(
-        Choice("cancel", "Το δρομολόγιο ακυρώθηκε", "My train was cancelled"),
+        Choice("cancel", "Η εταιρεία ακύρωσε το δρομολόγιο του τρένου", "The operator cancelled my train"),
         Choice("delay", "Το τρένο καθυστέρησε", "My train was delayed"),
-        Choice("connection", "Έχασα την ανταπόκριση", "I missed my connection")
+        Choice("connection", "Έχασα την ανταπόκριση με άλλο τρένο", "I missed my connecting train"),
+        Choice("change", "Θέλω να αλλάξω ή να ακυρώσω εισιτήριο της Hellenic Train", "I want to change or cancel a Hellenic Train ticket"),
+        Choice("pass", "Έχω κάρτα της Hellenic Train και τα δρομολόγια καθυστερούν ή ακυρώνονται συχνά", "I have a Hellenic Train pass and services are often late or cancelled"),
+        Choice("access", "Βοήθεια για το ταξίδι ή πρόβλημα με βοήθημα ή σκύλο οδηγό", "Travel assistance or a problem with a mobility aid or guide dog"),
+        Choice("station", "Υπάρχει πρόβλημα στον σταθμό ή με την πρόσβαση στην αποβάθρα", "There’s a problem at the station or with access to the platform"),
+        Choice("urban", "Έχω εισιτήριο ΟΑΣΑ ή ταξίδεψα με το μετρό προς ή από το αεροδρόμιο", "I used an OASA ticket or took the metro to or from the airport"),
+        Choice("complaint", "Θέλω να κάνω παράπονο ή να απευθυνθώ στη ΡΑΣ", "I want to make a complaint or contact the rail regulator")
+    )),
+    Question("rail_progress", "Τι έγινε τελικά με το ταξίδι;", "What happened next on your journey?", listOf(
+        Choice("waiting", "Περιμένω ακόμη και μάλλον θα φτάσω τουλάχιστον 60 λεπτά αργότερα", "I’m still waiting and expect to arrive at least 60 minutes late"),
+        Choice("brief", "Περιμένω ακόμη και η προβλεπόμενη καθυστέρηση στην άφιξη είναι κάτω από 60 λεπτά", "I’m waiting and expect to arrive less than 60 minutes late"),
+        Choice("refund", "Πήρα πίσω τα χρήματα για τη διαδρομή που καθυστέρησε ή ακυρώθηκε", "The fare for the delayed or cancelled journey was refunded"),
+        Choice("travel", "Έφτασα στον προορισμό μου χωρίς επιστροφή χρημάτων για τη διαδρομή", "I reached my destination without a fare refund")
+    )),
+    Question("rail_wait", "Σας πρότειναν άλλον τρόπο να φτάσετε;", "Were you offered another way to reach your destination?", listOf(
+        Choice("before", "Όχι ακόμη, δεν έχουν περάσει 100 λεπτά από την προγραμματισμένη αναχώρηση", "Not yet, it’s been less than 100 minutes since scheduled departure"),
+        Choice("after", "Δεν μου πρότειναν άλλη διαδρομή μέσα σε 100 λεπτά από την προγραμματισμένη αναχώρηση", "No alternative was offered within 100 minutes of scheduled departure"),
+        Choice("offered", "Ναι, μου πρότειναν άλλη διαδρομή μέσα σε 100 λεπτά", "Yes, I was offered an alternative within 100 minutes")
+    )),
+    Question("rail_late", "Με πόση καθυστέρηση φτάσατε στον τελικό προορισμό που γράφει το εισιτήριο;", "How late did you arrive at the final destination on your train ticket?", listOf(
+        Choice("under", "Λιγότερο από 60 λεπτά", "Less than 60 minutes"),
+        Choice("one", "Από 60 έως 119 λεπτά", "60 to 119 minutes"),
+        Choice("two", "120 λεπτά ή περισσότερο", "120 minutes or more")
+    )),
+    Question("rail_cause", "Τι γνωρίζετε για την αιτία ή την ενημέρωση που λάβατε;", "What do you know about the cause or any advance notice?", listOf(
+        Choice("known", "Με είχαν ενημερώσει για την καθυστέρηση πριν αγοράσω το εισιτήριο", "I was told about this delay before I bought my ticket"),
+        Choice("technical", "Το τρένο της Hellenic Train ακινητοποιήθηκε λόγω βλάβης", "A Hellenic Train service stopped because of a breakdown"),
+        Choice("strike", "Απεργούσε το προσωπικό της σιδηροδρομικής εταιρείας", "The rail operator’s own staff were on strike"),
+        Choice("exception", "Η εταιρεία επικαλείται έκτακτο συμβάν, ευθύνη τρίτου ή δικό μου λάθος", "The operator blames an exceptional event, someone else or me"),
+        Choice("other", "Κάτι άλλο ή δεν ξέρω ακόμη την αιτία", "Another reason or I don’t know yet")
+    )),
+    Question("rail_still", "Πόσο αργότερα φτάσατε μετά τη βλάβη του τρένου;", "How late did you reach your destination after the breakdown?", listOf(
+        Choice("limit", "Από 120 έως και 180 λεπτά", "120 to 180 minutes inclusive"),
+        Choice("over", "Πάνω από 180 αλλά κάτω από 240 λεπτά", "Over 180 but under 240 minutes"),
+        Choice("more", "Τουλάχιστον 240 λεπτά", "At least 240 minutes")
+    )),
+    Question("rail_contract", "Πώς αγοράσατε τα εισιτήρια για την ανταπόκριση;", "How did you buy the tickets for the connection?", listOf(
+        Choice("carrier", "Μαζί από σιδηροδρομική εταιρεία, χωρίς να μου πουν ότι είναι χωριστές συμβάσεις", "Together from a rail operator, with no warning of separate contracts"),
+        Choice("seller", "Τα συνδύασε ο πωλητής ή το πρακτορείο σε μία αγορά, χωρίς τέτοια ενημέρωση", "An agent or seller put them together in one sale, with no such warning"),
+        Choice("notice", "Πριν πληρώσω με ενημέρωσαν για τις χωριστές συμβάσεις και αυτό αναγράφεται στην κράτηση", "I was told before purchase and the booking states the contracts are separate"),
+        Choice("separate", "Έκανα χωριστές αγορές για κάθε τρένο", "I bought each train ticket separately")
+    )),
+    Question("rail_change", "Ποια περίπτωση αφορά το εισιτήριό σας στη Hellenic Train;", "Which applies to your Hellenic Train ticket?", listOf(
+        Choice("restricted", "Θέλω ακύρωση αλλά το εισιτήριο έχει ήδη αλλάξει ή εκδόθηκε επί πιστώσει ή μέσω ΟΑΣΑ", "I want to cancel a ticket already changed or issued on credit or through OASA"),
+        Choice("discount", "Θέλω ακύρωση εισιτηρίου με έκπτωση επανόδου", "I want to cancel a ticket with a return discount"),
+        Choice("ordinary", "Θέλω ακύρωση που δεν ανήκει στις παραπάνω περιπτώσεις", "I want to cancel a different type of ticket"),
+        Choice("move", "Θέλω να αλλάξω την κράτησή μου αντί να την ακυρώσω", "I would prefer to change my booking")
+    )),
+    Question("rail_return", "Πόσος χρόνος μένει μέχρι την αναχώρηση από τον σταθμό σας;", "How long until the train is due to leave your station?", listOf(
+        Choice("early", "Πάνω από 48 ώρες", "More than 48 hours"),
+        Choice("exact", "Ακριβώς 48 ώρες", "Exactly 48 hours"),
+        Choice("regular", "Από 2 ώρες έως λιγότερες από 48 ώρες", "At least 2 hours but less than 48 hours"),
+        Choice("near", "Από 10 λεπτά έως λιγότερες από 2 ώρες", "At least 10 minutes but less than 2 hours"),
+        Choice("late", "Λιγότερα από 10 λεπτά ή το τρένο έχει ήδη φύγει", "Less than 10 minutes or the train has left")
+    )),
+    Question("rail_pass", "Τι κάρτα της Hellenic Train έχετε;", "Which Hellenic Train pass do you have?", listOf(
+        Choice("short", "6 ή 15 ημερών", "6-day or 15-day pass"),
+        Choice("urban", "Μηνιαία για την αστική ζώνη του Προαστιακού της Αθήνας", "Monthly pass within the Athens suburban railway’s urban zone"),
+        Choice("regular", "Άλλη μηνιαία ή τρίμηνη κάρτα", "Another monthly pass or a 3-month pass")
+    )),
+    Question("rail_list", "Βρήκατε τη γραμμή σας στην ανακοίνωση του μήνα που ταξιδέψατε;", "Is your line listed for the month you travelled?", listOf(
+        Choice("included", "Ναι, για τουλάχιστον μία γραμμή της διαδρομής μου", "Yes, at least one of the lines I used is listed"),
+        Choice("absent", "Η ανακοίνωση υπάρχει, αλλά λείπει η γραμμή μου", "The list is out but my line isn’t on it"),
+        Choice("unpublished", "Δεν βρίσκω ανακοίνωση για τον συγκεκριμένο μήνα", "I can’t find a list for that month")
+    )),
+    Question("rail_access", "Τι χρειάζεστε για να ταξιδέψετε ή τι πρόβλημα προέκυψε;", "What help do you need, or what went wrong?", listOf(
+        Choice("ahead", "Μπορώ να ειδοποιήσω τουλάχιστον 24 ώρες πριν χρειαστώ βοήθεια", "I can give at least 24 hours’ notice before I need help"),
+        Choice("soon", "Χρειάζομαι βοήθεια σε λιγότερες από 24 ώρες και δεν έχω ειδοποιήσει", "I need help in less than 24 hours and haven’t given notice"),
+        Choice("denied", "Δεν δέχτηκαν κράτηση, δεν μου έδωσαν εισιτήριο ή απαίτησαν συνοδό", "They refused a reservation or ticket, or required a companion"),
+        Choice("aid", "Χάθηκε ή έπαθε ζημιά το βοήθημά μου ή τραυματίστηκε ή χάθηκε ο σκύλος οδηγός μου", "My mobility aid or guide dog was lost or harmed")
+    )),
+    Question("rail_urban", "Με ποιο εισιτήριο ή ποια γραμμή είχατε πρόβλημα;", "Which ticket or line was involved?", listOf(
+        Choice("oasa", "Εισιτήριο ή κάρτα του ΟΑΣΑ στον Προαστιακό", "An OASA ticket or card on the suburban railway"),
+        Choice("airport", "Μετρό στο τμήμα Δουκίσσης Πλακεντίας – Αεροδρόμιο", "Metro between Doukissis Plakentias and the airport"),
+        Choice("city", "Άλλο τμήμα του μετρό της Αθήνας", "Another part of the Athens metro")
+    )),
+    Question("rail_reply", "Σε ποιο στάδιο βρίσκεται το παράπονό σας για το τρένο ή τον σταθμό;", "Have you complained about the train or station, and have you had a reply?", listOf(
+        Choice("initial", "Δεν το έχω υποβάλει και είμαι μέσα στο τρίμηνο από το περιστατικό", "I haven’t complained yet and it’s within 3 months of the incident"),
+        Choice("expired", "Δεν το έχω υποβάλει και πέρασαν πάνω από 3 μήνες από το περιστατικό", "I haven’t complained and the incident was over 3 months ago"),
+        Choice("open", "Περιμένω απάντηση και δεν συμπληρώθηκαν ακόμη 3 μήνες από την υποβολή", "I’m waiting for a reply and it’s been less than 3 months since I complained"),
+        Choice("silent", "Έχουν συμπληρωθεί 3 μήνες από την υποβολή χωρίς απάντηση", "It’s been at least 3 months since I complained and there’s no reply"),
+        Choice("denied", "Έλαβα απόρριψη και είμαι μέσα στο τρίμηνο από την ενημέρωση", "I received a rejection and it’s within 3 months of being told"),
+        Choice("late", "Έμαθα για την απόρριψη πριν από περισσότερους από 3 μήνες", "I was told of the rejection over 3 months ago")
     )),
     Question("bus_issue", "Τι συνέβη με το λεωφορείο;", "What happened on your bus or coach journey?", listOf(
         Choice("cancel", "Το δρομολόγιο ακυρώθηκε", "The service was cancelled"),
