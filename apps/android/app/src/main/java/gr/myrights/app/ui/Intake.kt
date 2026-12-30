@@ -201,6 +201,12 @@ internal class Intake {
                     choices["prior_company_contact"] == "true"
                 else -> true
             }
+            "labour" -> return when (key) {
+                "labour_goal" -> choices["wants_anonymous"] == "false"
+                "labour_dismissal" -> choices["wants_anonymous"] == "true" ||
+                    choices["wants_anonymous"] == "false" && choices["labour_goal"] in setOf("dispute", "inspection")
+                else -> true
+            }
             "digital_services" -> return key != "digital_in_greece" || choices["digital_issue"] == "complaint"
             "energy" -> return key != "energy_on_portal" || choices["prior_company_contact"] == "true"
             "telecom", "courier" -> {

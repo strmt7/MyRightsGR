@@ -270,13 +270,13 @@ def build_cases() -> list[dict]:
             cats=["travel_transport"],
         )
 
-    # 8. Labour (16 cases)
+    # 8. Labour
     for i in range(8):
         add(
             "labour_named",
             "el" if i % 2 == 0 else "en",
             f"Απλήρωτες υπερωρίες και μισθοί #{i}" if i % 2 == 0 else f"Unpaid overtime and salary dispute #{i}",
-            {"sector": "labour", "wants_anonymous": False},
+            {"sector": "labour", "wants_anonymous": False, "labour_goal": "dispute"},
             ["proc_hli_named_dispute"],
             cats=["labour"],
         )
@@ -722,6 +722,32 @@ def build_cases() -> list[dict]:
         add("flight_rights", "en", "I corrected my earlier answer",
             dict(stale, prior_company_contact=False), ["proc_" + air], tags=["exact"])
         cases[-1]["expected_advice"] = []
+    # A missing answer never chooses a disclosure or a remedy.
+    for facts in ({}, {"wants_anonymous": False}, {"labour_goal": "dispute"},
+                  {"labour_goal": "inspection", "labour_dismissal": True}):
+        add("labour_unknown", "el", "Δεν έχω αποφασίσει πώς να προχωρήσω.",
+            dict(facts, sector="labour"), [], abstain=True)
+        cases[-1]["expected_advice"] = []
+    for name, facts, prompt in [
+        ("named_dispute", {"wants_anonymous": False, "labour_goal": "dispute"},
+         "Θέλω να συζητήσω τη διαφορά μου με τον εργοδότη και τον επιθεωρητή."),
+        ("named_report", {"wants_anonymous": False, "labour_goal": "inspection"},
+         "Θέλω να γίνει έλεγχος στην επιχείρηση. Θα δώσω το όνομά μου."),
+        ("anonymous_report", {"wants_anonymous": True},
+         "Δεν θέλω να δώσω το όνομά μου για τον έλεγχο."),
+        ("anonymous_report", {"wants_anonymous": True, "labour_goal": "dispute"},
+         "Άλλαξα γνώμη, θέλω να μείνω ανώνυμος."),
+    ]:
+        for dismissal in ({}, {"labour_dismissal": False}, {"labour_dismissal": True}):
+            procedure = "proc_hli_" + name
+            add("labour_check", "el", prompt, dict(facts, sector="labour", **dismissal),
+                [procedure], cats=["labour"], tags=["exact"])
+            cases[-1]["expected_advice"] = (
+                [procedure + "/labour_dismissal/true"] if dismissal.get("labour_dismissal") else []
+            )
+            cases[-1]["expected_explanations"] = (
+                ["proc_hli_named_dispute/wants_anonymous/true"] if facts["wants_anonymous"] else []
+            )
     return cases
 
 

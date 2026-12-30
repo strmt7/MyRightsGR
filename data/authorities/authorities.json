@@ -106,12 +106,12 @@
     "jurisdiction": "GR",
     "sector": "labour",
     "official_domain": "hli.gov.gr",
-    "official_url": "https://www.hli.gov.gr/",
-    "official_email": "helpdesk@hli.gov.gr",
+    "official_url": "https://www.hli.gov.gr/epikoinonia/diadrastikos-chartis/",
+    "official_email": null,
     "hotline": "1555",
     "requires_taxisnet": false,
     "allows_anonymous": true,
-    "verified_at": "2026-12-24"
+    "verified_at": "2026-12-30"
   },
   {
     "id": "synigoros_politi",

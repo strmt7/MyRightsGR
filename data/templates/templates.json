@@ -84,10 +84,10 @@
     "id": "tpl_labour_dispute_summary",
     "title_el": "Σύνοψη εργατικής διαφοράς",
     "title_en": "Summary of an employment dispute",
-    "required_facts": ["sender_name", "recipient_name", "event_date", "summary"],
-    "body_el": "Στοιχεία για την Επιθεώρηση Εργασίας ή για δικηγόρο\n\nΕργοδότης: {{recipient_name}}\nΗμερομηνία περιστατικού: {{event_date}}\n\nΤι συνέβη\n{{summary}}\n\nΤι ζητώ\n{{desired_remedy}}\n\nΘα ήθελα να μάθω πώς μπορώ να προχωρήσω και ποια έγγραφα χρειάζονται για την εξέταση της υπόθεσης.\n\nΑν το θέμα αφορά απόλυση ή οφειλόμενες αποδοχές, χρειάζομαι άμεσα τη γνώμη δικηγόρου για τις προθεσμίες προσφυγής στο δικαστήριο.\n\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
-    "body_en": "Summary for the Labour Inspectorate or a lawyer\n\nEmployer: {{recipient_name}}\nDate of incident: {{event_date}}\n\nWhat happened\n{{summary}}\n\nThe outcome I am seeking\n{{desired_remedy}}\n\nPlease advise me on the next steps and which documents I should provide.\n\nIf this involves dismissal or unpaid wages, I also need prompt advice from a Greek employment lawyer about court filing deadlines.\n\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
-    "source_ids": ["src_hli"]
+    "required_facts": ["sender_name", "event_date", "summary"],
+    "body_el": "Σημειώσεις για τη συνάντηση στην Επιθεώρηση Εργασίας\n\nΗμερομηνία περιστατικού: {{event_date}}\n\nΕργοδότης, τόπος εργασίας και περιστατικά\n{{summary}}\n\nΤι ζητώ και για ποια περίοδο\n{{desired_remedy}}\n\n{{sender_name}}\nΗμερομηνία: {{today}}\nΕπικοινωνία: {{sender_contact}}",
+    "body_en": "Notes for the meeting at the Labour Inspectorate\n\nDate of incident: {{event_date}}\n\nEmployer, workplace and what happened\n{{summary}}\n\nWhat I’m asking for and the period it covers\n{{desired_remedy}}\n\n{{sender_name}}\nDate: {{today}}\nContact: {{sender_contact}}",
+    "source_ids": ["src_hli_dispute", "src_hli_dispute_form"]
   },
   {
     "id": "tpl_public_authority_petition",

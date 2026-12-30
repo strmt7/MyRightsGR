@@ -152,6 +152,12 @@ internal fun MissingAnswers(
 
 @Composable
 internal fun QuestionHelp(field: Question, catalog: CatalogPackage, greek: Boolean) {
+    if (field.key == "wants_anonymous") {
+        Text(if (greek) "Μπορείτε να ζητήσετε έλεγχο ανώνυμα. Για να συζητηθεί η διαφορά σας με τον εργοδότη, χρειάζεται αίτηση με τα στοιχεία σας."
+            else tr("You can ask for an inspection anonymously. To have your dispute heard with your employer, you’ll need to give your details on the application."), style = fonts.bodySmall)
+        ReferenceLink("src_hli_dispute", catalog, greek, tagPrefix = "question")
+        ReferenceLink("src_hli_anonymous", catalog, greek, tagPrefix = "question")
+    }
     if (field.key == "flight_route") {
         Text(if (greek) "Για δύο ξεχωριστές κρατήσεις, δείτε κάθε πτήση χωριστά. Στην επιστροφή μετρά το αεροδρόμιο απ’ όπου επιστρέφετε. Δείτε στο εισιτήριο ποια εταιρεία εκτελεί την πτήση."
             else tr("Check separate bookings one at a time. For a return flight, use the airport you’re flying back from. Look for “operated by” on your ticket."), style = fonts.bodySmall)

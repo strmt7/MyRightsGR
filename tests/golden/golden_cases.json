@@ -4770,7 +4770,8 @@
     "input_text": "Απλήρωτες υπερωρίες και μισθοί #0",
     "confirmed_facts": {
       "sector": "labour",
-      "wants_anonymous": false
+      "wants_anonymous": false,
+      "labour_goal": "dispute"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4795,7 +4796,8 @@
     "input_text": "Unpaid overtime and salary dispute #1",
     "confirmed_facts": {
       "sector": "labour",
-      "wants_anonymous": false
+      "wants_anonymous": false,
+      "labour_goal": "dispute"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4820,7 +4822,8 @@
     "input_text": "Απλήρωτες υπερωρίες και μισθοί #2",
     "confirmed_facts": {
       "sector": "labour",
-      "wants_anonymous": false
+      "wants_anonymous": false,
+      "labour_goal": "dispute"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4845,7 +4848,8 @@
     "input_text": "Unpaid overtime and salary dispute #3",
     "confirmed_facts": {
       "sector": "labour",
-      "wants_anonymous": false
+      "wants_anonymous": false,
+      "labour_goal": "dispute"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4870,7 +4874,8 @@
     "input_text": "Απλήρωτες υπερωρίες και μισθοί #4",
     "confirmed_facts": {
       "sector": "labour",
-      "wants_anonymous": false
+      "wants_anonymous": false,
+      "labour_goal": "dispute"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4895,7 +4900,8 @@
     "input_text": "Unpaid overtime and salary dispute #5",
     "confirmed_facts": {
       "sector": "labour",
-      "wants_anonymous": false
+      "wants_anonymous": false,
+      "labour_goal": "dispute"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4920,7 +4926,8 @@
     "input_text": "Απλήρωτες υπερωρίες και μισθοί #6",
     "confirmed_facts": {
       "sector": "labour",
-      "wants_anonymous": false
+      "wants_anonymous": false,
+      "labour_goal": "dispute"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -4945,7 +4952,8 @@
     "input_text": "Unpaid overtime and salary dispute #7",
     "confirmed_facts": {
       "sector": "labour",
-      "wants_anonymous": false
+      "wants_anonymous": false,
+      "labour_goal": "dispute"
     },
     "expected_emergency": false,
     "expected_categories": [
@@ -11771,5 +11779,442 @@
     ],
     "review_status": "synthetic_seed",
     "expected_advice": []
+  },
+  {
+    "id": "GC-0440",
+    "family": "labour_unknown",
+    "language": "el",
+    "input_text": "Δεν έχω αποφασίσει πώς να προχωρήσω.",
+    "confirmed_facts": {
+      "sector": "labour"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "labour_unknown",
+      "el"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0441",
+    "family": "labour_unknown",
+    "language": "el",
+    "input_text": "Δεν έχω αποφασίσει πώς να προχωρήσω.",
+    "confirmed_facts": {
+      "wants_anonymous": false,
+      "sector": "labour"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "labour_unknown",
+      "el"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0442",
+    "family": "labour_unknown",
+    "language": "el",
+    "input_text": "Δεν έχω αποφασίσει πώς να προχωρήσω.",
+    "confirmed_facts": {
+      "labour_goal": "dispute",
+      "sector": "labour"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "labour_unknown",
+      "el"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0443",
+    "family": "labour_unknown",
+    "language": "el",
+    "input_text": "Δεν έχω αποφασίσει πώς να προχωρήσω.",
+    "confirmed_facts": {
+      "labour_goal": "inspection",
+      "labour_dismissal": true,
+      "sector": "labour"
+    },
+    "expected_emergency": false,
+    "expected_categories": [],
+    "expected_procedure_ids": [],
+    "expected_missing_facts": [],
+    "expected_abstain": true,
+    "notes": "",
+    "tags": [
+      "labour_unknown",
+      "el"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": []
+  },
+  {
+    "id": "GC-0444",
+    "family": "labour_check",
+    "language": "el",
+    "input_text": "Θέλω να συζητήσω τη διαφορά μου με τον εργοδότη και τον επιθεωρητή.",
+    "confirmed_facts": {
+      "wants_anonymous": false,
+      "labour_goal": "dispute",
+      "sector": "labour"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [],
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0445",
+    "family": "labour_check",
+    "language": "el",
+    "input_text": "Θέλω να συζητήσω τη διαφορά μου με τον εργοδότη και τον επιθεωρητή.",
+    "confirmed_facts": {
+      "wants_anonymous": false,
+      "labour_goal": "dispute",
+      "sector": "labour",
+      "labour_dismissal": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [],
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0446",
+    "family": "labour_check",
+    "language": "el",
+    "input_text": "Θέλω να συζητήσω τη διαφορά μου με τον εργοδότη και τον επιθεωρητή.",
+    "confirmed_facts": {
+      "wants_anonymous": false,
+      "labour_goal": "dispute",
+      "sector": "labour",
+      "labour_dismissal": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_dispute"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_hli_named_dispute/labour_dismissal/true"
+    ],
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0447",
+    "family": "labour_check",
+    "language": "el",
+    "input_text": "Θέλω να γίνει έλεγχος στην επιχείρηση. Θα δώσω το όνομά μου.",
+    "confirmed_facts": {
+      "wants_anonymous": false,
+      "labour_goal": "inspection",
+      "sector": "labour"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [],
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0448",
+    "family": "labour_check",
+    "language": "el",
+    "input_text": "Θέλω να γίνει έλεγχος στην επιχείρηση. Θα δώσω το όνομά μου.",
+    "confirmed_facts": {
+      "wants_anonymous": false,
+      "labour_goal": "inspection",
+      "sector": "labour",
+      "labour_dismissal": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [],
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0449",
+    "family": "labour_check",
+    "language": "el",
+    "input_text": "Θέλω να γίνει έλεγχος στην επιχείρηση. Θα δώσω το όνομά μου.",
+    "confirmed_facts": {
+      "wants_anonymous": false,
+      "labour_goal": "inspection",
+      "sector": "labour",
+      "labour_dismissal": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_named_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_hli_named_report/labour_dismissal/true"
+    ],
+    "expected_explanations": []
+  },
+  {
+    "id": "GC-0450",
+    "family": "labour_check",
+    "language": "el",
+    "input_text": "Δεν θέλω να δώσω το όνομά μου για τον έλεγχο.",
+    "confirmed_facts": {
+      "wants_anonymous": true,
+      "sector": "labour"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [],
+    "expected_explanations": [
+      "proc_hli_named_dispute/wants_anonymous/true"
+    ]
+  },
+  {
+    "id": "GC-0451",
+    "family": "labour_check",
+    "language": "el",
+    "input_text": "Δεν θέλω να δώσω το όνομά μου για τον έλεγχο.",
+    "confirmed_facts": {
+      "wants_anonymous": true,
+      "sector": "labour",
+      "labour_dismissal": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [],
+    "expected_explanations": [
+      "proc_hli_named_dispute/wants_anonymous/true"
+    ]
+  },
+  {
+    "id": "GC-0452",
+    "family": "labour_check",
+    "language": "el",
+    "input_text": "Δεν θέλω να δώσω το όνομά μου για τον έλεγχο.",
+    "confirmed_facts": {
+      "wants_anonymous": true,
+      "sector": "labour",
+      "labour_dismissal": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_hli_anonymous_report/labour_dismissal/true"
+    ],
+    "expected_explanations": [
+      "proc_hli_named_dispute/wants_anonymous/true"
+    ]
+  },
+  {
+    "id": "GC-0453",
+    "family": "labour_check",
+    "language": "el",
+    "input_text": "Άλλαξα γνώμη, θέλω να μείνω ανώνυμος.",
+    "confirmed_facts": {
+      "wants_anonymous": true,
+      "labour_goal": "dispute",
+      "sector": "labour"
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [],
+    "expected_explanations": [
+      "proc_hli_named_dispute/wants_anonymous/true"
+    ]
+  },
+  {
+    "id": "GC-0454",
+    "family": "labour_check",
+    "language": "el",
+    "input_text": "Άλλαξα γνώμη, θέλω να μείνω ανώνυμος.",
+    "confirmed_facts": {
+      "wants_anonymous": true,
+      "labour_goal": "dispute",
+      "sector": "labour",
+      "labour_dismissal": false
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [],
+    "expected_explanations": [
+      "proc_hli_named_dispute/wants_anonymous/true"
+    ]
+  },
+  {
+    "id": "GC-0455",
+    "family": "labour_check",
+    "language": "el",
+    "input_text": "Άλλαξα γνώμη, θέλω να μείνω ανώνυμος.",
+    "confirmed_facts": {
+      "wants_anonymous": true,
+      "labour_goal": "dispute",
+      "sector": "labour",
+      "labour_dismissal": true
+    },
+    "expected_emergency": false,
+    "expected_categories": [
+      "labour"
+    ],
+    "expected_procedure_ids": [
+      "proc_hli_anonymous_report"
+    ],
+    "expected_missing_facts": [],
+    "expected_abstain": false,
+    "notes": "",
+    "tags": [
+      "exact"
+    ],
+    "review_status": "synthetic_seed",
+    "expected_advice": [
+      "proc_hli_anonymous_report/labour_dismissal/true"
+    ],
+    "expected_explanations": [
+      "proc_hli_named_dispute/wants_anonymous/true"
+    ]
   }
 ]

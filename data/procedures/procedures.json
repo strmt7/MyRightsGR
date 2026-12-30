@@ -3704,14 +3704,30 @@
     "category": "labour",
     "remedy_type": "mediation_adr",
     "territorial_scope": "GR",
-    "title_el": "Εργατική διαφορά ή επώνυμη καταγγελία",
-    "title_en": "Raise a workplace dispute with the Labour Inspectorate",
-    "summary_el": "Για απλήρωτους μισθούς ή υπερωρίες, δώρα, άδειες ή απόλυση, απευθυνθείτε στην Επιθεώρηση Εργασίας. Στο hli.gov.gr ή στο 1555 θα βρείτε πληροφορίες για την αίτηση εργατικής διαφοράς και την επώνυμη καταγγελία.",
-    "summary_en": "For unpaid wages, overtime, bonuses, leave or dismissal, visit hli.gov.gr or call 1555. Ask how to start a labour dispute procedure or file a complaint in your name.",
+    "title_el": "Αίτηση για εργατική διαφορά",
+    "title_en": "Ask the Labour Inspectorate to hear a dispute",
+    "summary_el": "Αν σας οφείλουν μισθούς, υπερωρίες ή δώρα, ή αν διαφωνείτε για την άδεια ή την απόλυσή σας, μπορείτε να ζητήσετε συνάντηση με τον εργοδότη και τον επιθεωρητή εργασίας.",
+    "summary_en": "If you’re owed wages, overtime or bonuses, or you disagree over leave or dismissal, you can ask for a meeting with your employer and a labour inspector.",
     "keywords": ["εργασια", "μισθος", "απληρωτος", "υπερωριες", "απολυση", "δωρο", "αδεια", "σεπε", "επιθεωρηση εργασιας", "labour", "salary", "unpaid wages", "overtime", "fired", "ergasia", "misthos", "apolysh"],
     "predicates": [
-      { "fact_key": "sector", "op": "equals", "value": "labour", "critical": true },
-      { "fact_key": "wants_anonymous", "op": "equals", "value": false, "critical": true }
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "labour",
+        "critical": true
+      },
+      {
+        "fact_key": "wants_anonymous",
+        "op": "equals",
+        "value": false,
+        "critical": true
+      },
+      {
+        "fact_key": "labour_goal",
+        "op": "equals",
+        "value": "dispute",
+        "critical": true
+      }
     ],
     "exclusions_el": ["Η διαδικασία στην Επιθεώρηση δεν υποκαθιστά την αγωγή. Οι δικαστικές προθεσμίες για την απόλυση ή τη διεκδίκηση μισθών μπορεί να είναι σύντομες."],
     "exclusions_en": ["This process doesn’t replace a court claim. Deadlines for dismissal or wage claims can be short."],
@@ -3722,24 +3738,165 @@
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://www.hli.gov.gr/ergasiakes-scheseis/ergazomenoi-ergasiakes-scheseis/ergatiki-diafora/ergatiki-diafora-2/",
-      "official_email": "helpdesk@hli.gov.gr",
+      "official_url": "https://www.hli.gov.gr/wp-content/uploads/2023/07/%CE%91%CE%AF%CF%84%CE%B7%CF%83%CE%B7-%CE%B3%CE%B9%CE%B1-%CE%94%CE%B9%CE%B5%CE%BD%CE%AD%CF%81%CE%B3%CE%B5%CE%B9%CE%B1-%CE%95%CF%81%CE%B3%CE%B1%CF%84%CE%B9%CE%BA%CE%AE%CF%82-%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%AC%CF%82.pdf",
+      "official_email": null,
       "phone": "1555",
-      "requires_taxisnet": true,
+      "requires_taxisnet": false,
       "allows_anonymous": false,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-27"
+      "verified_at": "2026-12-30"
     },
     "lawyer_recommended": true,
     "template_id": "tpl_labour_dispute_summary",
-    "source_ids": ["src_hli", "src_hli_dispute", "src_gr_labour", "src_gr_disputes"],
-    "version": "1.1.0",
+    "source_ids": ["src_hli", "src_hli_dispute", "src_gr_labour", "src_gr_disputes", "src_labour_dismissal", "src_labour_dispute", "src_hli_offices", "src_hli_video_requests", "src_labour_attendance", "src_hli_dispute_form", "src_hli_process", "src_hli_portal", "src_hli_video_hearing", "src_hli_anonymous"],
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "next_step_el": "Για την τριμερή συνάντηση στην Επιθεώρηση Εργασίας, βάλτε σε σειρά τις ημερομηνίες, τις ώρες εργασίας και τα ποσά που διεκδικείτε.",
-    "next_step_en": "For the meeting with your employer and the labour inspector, list the dates, hours worked and amounts you’re claiming.",
-    "reading_source_id": "src_hli_dispute"
+    "next_step_el": "Σημειώστε τι ζητάτε και για ποια περίοδο. Για κάθε ποσό γράψτε δίπλα τι πληρωθήκατε και τι απομένει.",
+    "next_step_en": "List each claim and the period it covers. For each amount, show what you received and what is still owed.",
+    "reading_source_id": "src_hli_dispute",
+    "advice": [
+      {
+        "fact_key": "labour_dismissal",
+        "answer": "true",
+        "requires": [],
+        "headline_el": "Απόλυση και αποζημίωση έχουν διαφορετικές προθεσμίες",
+        "headline_en": "Dismissal and severance claims have different time limits",
+        "reason_el": "Για αξιώσεις από άκυρη απόλυση μισθωτού, η αγωγή πρέπει να κοινοποιηθεί εντός 3 μηνών από τη λύση της σχέσης εργασίας. Για αποζημίωση απόλυσης ή για τη διαφορά που τυχόν σας οφείλουν, εντός 6 μηνών από τότε που η αποζημίωση έγινε απαιτητή. Η αίτηση στην Επιθεώρηση δεν είναι κοινοποίηση αγωγής.",
+        "reason_en": "For claims arising from invalid dismissal of an employee, a lawsuit must be served within 3 months of the employment ending. To claim severance pay or a shortfall, the limit is 6 months from when payment fell due. Applying to the Inspectorate does not serve a lawsuit.",
+        "next_el": "Δείξτε αμέσως σε δικηγόρο το έγγραφο της απόλυσης και τις πληρωμές. Αν η αγωγή δεν κοινοποιηθεί εμπρόθεσμα, η αντίστοιχη αξίωση είναι απαράδεκτη. Η είσπραξη της αποζημίωσης δεν σημαίνει από μόνη της ότι παραιτηθήκατε από τυχόν διαφορά.",
+        "next_en": "Show a lawyer your dismissal notice and payment records now. Late service makes the corresponding claim inadmissible. Accepting a severance payment does not by itself mean you gave up a claim for a shortfall.",
+        "source_ids": [
+          "src_labour_dismissal"
+        ],
+        "given": {
+          "wants_anonymous": "false",
+          "labour_goal": "dispute"
+        }
+      }
+    ],
+    "explanations": [
+      {
+        "fact_key": "wants_anonymous",
+        "answer": "true",
+        "requires": [],
+        "headline_el": "Για την εργατική διαφορά χρειάζεται το όνομά σας",
+        "headline_en": "A labour dispute application needs your name",
+        "reason_el": "Επιλέξατε να μείνετε ανώνυμοι. Η Επιθεώρηση μπορεί να ελέγξει την επιχείρηση, αλλά για να καλέσει εσάς και τον εργοδότη σε συνάντηση χρειάζεται τα στοιχεία και των δύο πλευρών.",
+        "reason_en": "You chose to stay anonymous. The Inspectorate can check the workplace, but it needs both parties’ details to invite you and your employer to a meeting.",
+        "next_el": "Για έλεγχο, συνεχίστε με την ανώνυμη καταγγελία. Αν θέλετε συνάντηση και συμφωνείτε να δώσετε τα στοιχεία σας, αλλάξτε την απάντηση για την ανωνυμία.",
+        "next_en": "For an inspection, continue with the anonymous report. If you want a meeting and are willing to give your details, change your answer about anonymity.",
+        "source_ids": [
+          "src_hli_dispute",
+          "src_hli_dispute_form",
+          "src_hli_anonymous"
+        ]
+      }
+    ],
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Αν σας απέλυσαν, μιλήστε αμέσως με δικηγόρο. Για αξιώσεις από άκυρη απόλυση μισθωτού, η αγωγή πρέπει να κοινοποιηθεί εντός 3 μηνών από τη λύση της σχέσης εργασίας. Για καταβολή ή συμπλήρωση αποζημίωσης απόλυσης, εντός 6 μηνών από τότε που έγινε απαιτητή. Μην περιμένετε τη συνάντηση.",
+          "text_en": "If you were dismissed, speak to a lawyer now. For claims arising from invalid dismissal of an employee, the lawsuit must be served within 3 months of the employment ending. To claim severance pay or a shortfall, it must be served within 6 months of the payment falling due. Don’t wait for the meeting.",
+          "source_ids": [
+            "src_labour_dismissal"
+          ],
+          "link_id": "src_labour_dismissal"
+        },
+        {
+          "text_el": "Καταγράψτε χωριστά κάθε ζήτημα. Για παράδειγμα, αν διεκδικείτε υπερωρίες, σημειώστε ημέρες και ώρες και αντιπαραβάλετε το πρόγραμμα με τα εκκαθαριστικά και τις πληρωμές σας.",
+          "text_en": "List each issue separately. For unpaid overtime, for example, write down the days and hours and compare your schedule with payslips and payments received.",
+          "source_ids": [
+            "src_hli_dispute",
+            "src_labour_dispute"
+          ],
+          "link_id": "src_hli_dispute"
+        },
+        {
+          "text_el": "Βρείτε το Τμήμα Επιθεώρησης Εργασιακών Σχέσεων που καλύπτει τη διεύθυνση όπου εργάζεστε ή εργαζόσασταν. Αν η έδρα της εταιρείας είναι αλλού, διευκρινίστε σε ποιο κατάστημα ή υποκατάστημα δουλέψατε.",
+          "text_en": "Find the labour relations office for the address where you work or worked. If the head office is elsewhere, specify the shop or branch where you actually worked.",
+          "source_ids": [
+            "src_hli_offices",
+            "src_hli_dispute"
+          ],
+          "link_id": "src_hli_offices"
+        },
+        {
+          "text_el": "Για τηλεδιάσκεψη, ελέγξτε την απόσταση από το αρμόδιο τμήμα. Τα όρια είναι 40 χλμ. εντός του αστικού ιστού της έδρας του και 20 χλμ. εκτός. Αναφέρετε αν δεν υπάρχει τακτική συγκοινωνία. Σε νησί χωρίς τμήμα η διαδικασία γίνεται αυτόματα εξ αποστάσεως. Αν η μετακίνηση είναι αδύνατη ή επικίνδυνη για ειδικό λόγο, ζητήστε τηλεδιάσκεψη με αποδεικτικό, ακόμη και για μικρότερη απόσταση.",
+          "text_en": "For a video hearing, check the distance to the office. The thresholds are 40 km within its urban area and 20 km outside. Mention any lack of regular transport. On an island without an office, hearings are automatically remote. Even at shorter distances, you can apply with evidence if special circumstances make travel impossible or unsafe.",
+          "source_ids": [
+            "src_hli_video_requests",
+            "src_labour_attendance"
+          ],
+          "link_id": "src_hli_video_requests"
+        },
+        {
+          "text_el": "Συμπληρώστε την αίτηση με τα στοιχεία σας, την επωνυμία και τη σωστή διεύθυνση του εργοδότη. Σημειώστε τα θέματα που θέλετε να συζητηθούν, υπογράψτε και καταθέστε την αίτηση στο αρμόδιο τμήμα. Για ηλεκτρονική υποβολή δείτε το επόμενο βήμα.",
+          "text_en": "On the form, give your details, your employer’s name and current address. Mark the issues to discuss, sign and file it with the local office. If you prefer to apply online, go to the next step.",
+          "source_ids": [
+            "src_hli_dispute_form",
+            "src_hli_dispute",
+            "src_hli_process"
+          ],
+          "link_id": "src_hli_dispute_form"
+        },
+        {
+          "text_el": "Αν προτιμάτε να υποβάλετε την αίτηση ηλεκτρονικά, συνδεθείτε ως εργαζόμενος ή δημιουργήστε λογαριασμό στην Επιθεώρηση. Επιλέξτε την αίτηση για εργατική διαφορά. Αν την έχετε ήδη καταθέσει στο τμήμα, κρατήστε το αποδεικτικό χωρίς να κάνετε δεύτερη υποβολή.",
+          "text_en": "To apply online instead, sign in as an employee or create an account with the Inspectorate. Choose the labour dispute application. If you already filed at the office, keep your receipt and skip the online submission.",
+          "source_ids": [
+            "src_hli_portal",
+            "src_hli_dispute"
+          ],
+          "link_id": "src_hli_portal"
+        },
+        {
+          "text_el": "Κρατήστε το αποδεικτικό της αίτησης και επιβεβαιώστε την ημέρα και την ώρα με το τμήμα. Αν η πρόσκληση επιστραφεί λόγω λανθασμένης διεύθυνσης του εργοδότη, η συζήτηση μπορεί να αναβληθεί ή να ματαιωθεί. Δώστε τη διορθωμένη διεύθυνση μόλις τη βρείτε.",
+          "text_en": "Keep proof of filing and confirm the date and time with the office. If the invitation comes back because the employer’s address is wrong, the meeting may be postponed or cancelled. Give the office the correct address as soon as you have it.",
+          "source_ids": [
+            "src_hli_process",
+            "src_hli_dispute"
+          ],
+          "link_id": "src_hli_process"
+        },
+        {
+          "text_el": "Αν η συζήτηση γίνει με τηλεδιάσκεψη, δοκιμάστε την κάμερα και το μικρόφωνο. Μην προωθήσετε τον προσωπικό σας σύνδεσμο. Αν θα σας βοηθήσει στη διερμηνεία πρόσωπο που εμπιστεύεστε, ενημερώστε νωρίτερα το τμήμα για να του σταλεί δική του πρόσκληση.",
+          "text_en": "For a video hearing, test your camera and microphone. Keep your link private. If someone you trust will interpret for you, tell the office in advance so they get their own invitation.",
+          "source_ids": [
+            "src_hli_video_hearing"
+          ],
+          "link_id": "src_hli_video_hearing"
+        },
+        {
+          "text_el": "Παραστείτε στη συζήτηση ή φροντίστε να σας εκπροσωπήσει νόμιμος ή εξουσιοδοτημένος εκπρόσωπος. Το υπόμνημα δεν αρκεί από μόνο του. Ελέγξτε τι καταγράφηκε στο πρακτικό. Αν χρειάζεστε προσβάσιμη μορφή, ζητήστε τη.",
+          "text_en": "Attend the meeting or arrange for a legal or authorised representative to attend for you. Written observations alone aren’t enough. Check the minutes and request an accessible format if you need one.",
+          "source_ids": [
+            "src_labour_attendance",
+            "src_hli_video_hearing",
+            "src_hli_dispute"
+          ],
+          "link_id": "src_labour_attendance"
+        },
+        {
+          "text_el": "Ζητήστε αντίγραφο του πορίσματος και των συνημμένων του. Ο επιθεωρητής έχει 1 εβδομάδα από τη συζήτηση για το πόρισμα. Αν δώσει έως 1 εβδομάδα για συμμόρφωση, η υπόθεση κλείνει με νέο πρακτικό εφόσον υπάρξει συμμόρφωση. Αλλιώς ακολουθεί πόρισμα εντός 1 εβδομάδας.",
+          "text_en": "Ask for the inspector’s findings and attachments. Findings are due within 1 week of the meeting. If the inspector allows up to 1 week for compliance and the employer complies, the case closes with a new record. Otherwise the inspector issues findings within 1 week.",
+          "source_ids": [
+            "src_labour_dispute",
+            "src_labour_attendance",
+            "src_hli_dispute"
+          ],
+          "link_id": "src_labour_dispute"
+        },
+        {
+          "text_el": "Αν εξακολουθούν να σας οφείλουν χρήματα, ελέγξτε αν το πόρισμα αναφέρει τα ποσά ανά περίοδο. Δείξτε το μαζί με τα αποδεικτικά σε δικηγόρο. Ρωτήστε αν πληρούνται οι προϋποθέσεις για διαταγή πληρωμής ή αν χρειάζεται αγωγή.",
+          "text_en": "If you are still owed money, check that the findings give amounts for each period. Show the findings and supporting records to a lawyer. Ask whether you meet the conditions for a payment order or need to bring a court claim.",
+          "source_ids": [
+            "src_labour_dispute"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "proc_hli_anonymous_report",
@@ -3749,8 +3906,8 @@
     "territorial_scope": "GR",
     "title_el": "Ανώνυμη καταγγελία στην Επιθεώρηση Εργασίας",
     "title_en": "Report a workplace issue anonymously",
-    "summary_el": "Μπορείτε να αναφέρετε αδήλωτη εργασία ή κινδύνους για την υγεία και την ασφάλεια στη δουλειά χωρίς να δώσετε το όνομά σας. Σκοπός είναι να γίνει επιτόπιος έλεγχος. Για πληροφορίες καλέστε το 1555.",
-    "summary_en": "You can report undeclared work or workplace health and safety risks without giving your name. The purpose is to prompt an on-site inspection. For information, call 1555.",
+    "summary_el": "Αν διαπιστώσατε αδήλωτη εργασία, παραβιάσεις του ωραρίου ή κινδύνους στον χώρο εργασίας, μπορείτε να ζητήσετε έλεγχο χωρίς να δώσετε το όνομά σας.",
+    "summary_en": "You can report undeclared work, breaches of working hours or unsafe conditions without giving your name.",
     "keywords": ["ανωνυμη καταγγελια εργασιας", "μαυρη εργασια", "ασφαλεια εργασιας", "αδηλωτη", "anonymous labour", "undeclared work", "workplace safety", "1555"],
     "predicates": [
       { "fact_key": "sector", "op": "equals", "value": "labour", "critical": true },
@@ -3760,29 +3917,119 @@
     "exclusions_en": ["An anonymous report won’t start a conciliation process for your own dispute or recover unpaid wages for you."],
     "warnings_el": ["Πριν υποβάλετε την καταγγελία, αφαιρέστε ό,τι μπορεί να αποκαλύψει την ταυτότητά σας."],
     "warnings_en": ["Before submitting the report, remove details that could give away your identity."],
-    "evidence_checklist_el": ["Επωνυμία και διεύθυνση της επιχείρησης", "Ώρες ή βάρδιες κατά τις οποίες παρατηρείται η παράβαση", "Περιγραφή του κινδύνου για την υγεία ή την ασφάλεια"],
-    "evidence_checklist_en": ["Employer’s business name and address", "Times or shifts when the problem occurs", "Description of the health or safety risk"],
+    "evidence_checklist_el": ["Επωνυμία και ΑΦΜ εργοδότη, πλήρης διεύθυνση του χώρου εργασίας", "Ώρες ή βάρδιες κατά τις οποίες παρατηρείται η παράβαση", "Τι ακριβώς συμβαίνει και σε ποιο σημείο του χώρου εργασίας"],
+    "evidence_checklist_en": ["Employer’s name and tax number, plus the full workplace address", "Times or shifts when the problem occurs", "What is happening and where on the premises"],
     "deadline_rule": null,
     "channel": {
       "channel_type": "web_handoff",
-      "official_url": "https://www.hli.gov.gr/odigies-ilektronikon-ypiresion/asfaleia-kai-ygeia-ilektronikes-ypiresies/anonymi-katangelia-3/",
+      "official_url": "https://e-services.hli.gov.gr/portal/anonymous",
       "official_email": null,
       "phone": "1555",
       "requires_taxisnet": false,
       "allows_anonymous": true,
       "auto_submit_supported": false,
-      "verified_at": "2026-12-27"
+      "verified_at": "2026-12-30"
     },
     "lawyer_recommended": false,
     "template_id": null,
-    "source_ids": ["src_hli", "src_hli_anonymous", "src_gr_labour"],
-    "version": "1.1.0",
+    "source_ids": ["src_hli", "src_hli_anonymous", "src_gr_labour", "src_labour_inspection", "src_hli_offices", "src_hli_public_form", "src_hli_dispute", "src_labour_dispute", "src_labour_dismissal"],
+    "version": "1.3.0",
     "status": "candidate",
     "review_status": "draft_needs_legal_review",
     "next_review": "2027-01-24",
-    "next_step_el": "Περιγράψτε πού και ποιες ώρες μπορεί να διαπιστωθεί η παράβαση. Ελέγξτε αν το κείμενο ή τα συνημμένα αποκαλύπτουν ποιος κάνει την καταγγελία.",
-    "next_step_en": "Say where and at what times an inspector could observe the problem. Check that the text and attachments don’t identify you.",
-    "reading_source_id": "src_hli_anonymous"
+    "next_step_el": "Βρείτε την επωνυμία και το ΑΦΜ του εργοδότη. Σημειώστε τον χώρο και τις ώρες που μπορεί να διαπιστωθεί η παράβαση.",
+    "next_step_en": "Find the employer’s name and tax number. Note where and when an inspector could see the problem.",
+    "reading_source_id": "src_hli_anonymous",
+    "advice": [
+      {
+        "fact_key": "labour_dismissal",
+        "answer": "true",
+        "requires": [],
+        "headline_el": "Απόλυση και αποζημίωση έχουν διαφορετικές προθεσμίες",
+        "headline_en": "Dismissal and severance claims have different time limits",
+        "reason_el": "Για αξιώσεις από άκυρη απόλυση μισθωτού, η αγωγή πρέπει να κοινοποιηθεί εντός 3 μηνών από τη λύση της σχέσης εργασίας. Για αποζημίωση απόλυσης ή για τη διαφορά που τυχόν σας οφείλουν, εντός 6 μηνών από τότε που η αποζημίωση έγινε απαιτητή. Η αίτηση στην Επιθεώρηση δεν είναι κοινοποίηση αγωγής.",
+        "reason_en": "For claims arising from invalid dismissal of an employee, a lawsuit must be served within 3 months of the employment ending. To claim severance pay or a shortfall, the limit is 6 months from when payment fell due. Applying to the Inspectorate does not serve a lawsuit.",
+        "next_el": "Δείξτε αμέσως σε δικηγόρο το έγγραφο της απόλυσης και τις πληρωμές. Αν η αγωγή δεν κοινοποιηθεί εμπρόθεσμα, η αντίστοιχη αξίωση είναι απαράδεκτη. Η είσπραξη της αποζημίωσης δεν σημαίνει από μόνη της ότι παραιτηθήκατε από τυχόν διαφορά.",
+        "next_en": "Show a lawyer your dismissal notice and payment records now. Late service makes the corresponding claim inadmissible. Accepting a severance payment does not by itself mean you gave up a claim for a shortfall.",
+        "source_ids": [
+          "src_labour_dismissal"
+        ],
+        "given": {
+          "wants_anonymous": "true"
+        }
+      }
+    ],
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Συγκεντρώστε την επωνυμία και το ΑΦΜ του εργοδότη, τη διεύθυνση του χώρου εργασίας και μια σύντομη περιγραφή της παράβασης. Αν λείπει κάποιο στοιχείο, ρωτήστε στο 1555 τις εργάσιμες ημέρες, 09:00–15:00, πώς θα το βρείτε.",
+          "text_en": "Have the employer’s name and tax number, the workplace address and a short description of the problem ready. If anything is missing, call 1555 on working days from 09:00 to 15:00 and ask how to find it.",
+          "source_ids": [
+            "src_hli",
+            "src_labour_inspection"
+          ],
+          "link_id": "src_hli"
+        },
+        {
+          "text_el": "Αν δεν μπορείτε να χρησιμοποιήσετε τη φόρμα, βρείτε στον χάρτη το τμήμα του τόπου εργασίας. Μπορείτε να κάνετε την καταγγελία τηλεφωνικά ή από κοντά. Διευκρινίστε από την αρχή αν θέλετε να μείνετε ανώνυμοι.",
+          "text_en": "If you can’t use the form, find the office covering your workplace on the map. You can report by phone or in person. Say at the start if you want to remain anonymous.",
+          "source_ids": [
+            "src_hli_offices",
+            "src_hli"
+          ],
+          "link_id": "src_hli_offices"
+        },
+        {
+          "text_el": "Ανοίξτε τη φόρμα χωρίς σύνδεση. Στα «Στοιχεία Καταγγέλλοντος» επιλέξτε ανώνυμη καταγγελία. Η ίδια φόρμα δέχεται και επώνυμες αναφορές, γι’ αυτό ελέγξτε την επιλογή σας.",
+          "text_en": "Open the form without signing in. Under the reporter’s details (Στοιχεία Καταγγέλλοντος), choose the anonymous option. Check your selection because the same form also accepts reports in your name.",
+          "source_ids": [
+            "src_hli_public_form",
+            "src_hli_anonymous"
+          ],
+          "link_id": "src_hli_public_form"
+        },
+        {
+          "text_el": "Γράψτε το ΑΦΜ και την επωνυμία του εργοδότη. Δηλώστε αν υπάρχει σωματείο. Στον «Τόπο Ελέγχου» συμπληρώστε ολόκληρη τη διεύθυνση όπου γίνεται η εργασία, ακόμη κι αν διαφέρει από την έδρα.",
+          "text_en": "Enter your employer’s tax number and name. Indicate whether there is a union. Under inspection site (Τόπος Ελέγχου), enter the full address where the work takes place, even if the head office is elsewhere.",
+          "source_ids": [
+            "src_hli_anonymous"
+          ],
+          "link_id": "src_hli_anonymous"
+        },
+        {
+          "text_el": "Για αδήλωτη εργασία, ωράριο ή αποδοχές επιλέξτε «Εργασιακές Σχέσεις». Για κίνδυνο ατυχήματος ή έκθεση σε βλαβερές ουσίες επιλέξτε «Ασφάλεια και Υγεία στην Εργασία». Διαλέξτε τον τύπο καταγγελίας που ταιριάζει στην περίπτωση.",
+          "text_en": "For undeclared work, working hours or pay, select labour relations (Εργασιακές Σχέσεις). For an accident risk or exposure to harmful substances, select workplace health and safety (Ασφάλεια και Υγεία στην Εργασία). Choose the type of report that fits.",
+          "source_ids": [
+            "src_hli_anonymous"
+          ]
+        },
+        {
+          "text_el": "Γράψτε τι συμβαίνει και σε ποιο σημείο. Αν η παράβαση διαπιστώνεται μόνο σε συγκεκριμένη βάρδια ή ώρα, αναφέρετέ τη στο αντίστοιχο πεδίο.",
+          "text_en": "Describe what happens and exactly where. If an inspector could see it only on a particular shift or at a certain time, note that in the field provided.",
+          "source_ids": [
+            "src_hli_anonymous"
+          ]
+        },
+        {
+          "text_el": "Αφαιρέστε από την περιγραφή ό,τι μπορεί να σας ταυτοποιήσει. Ελέγξτε ξανά ότι η καταγγελία είναι ανώνυμη. Πατήστε «Υποβολή», κρατήστε τον αριθμό πρωτοκόλλου και εκτυπώστε αντίγραφο πριν κλείσετε τη σελίδα.",
+          "text_en": "Remove details that could identify you. Check again that the report is anonymous. Select Submit (Υποβολή), save the reference number and print a copy before closing the page.",
+          "source_ids": [
+            "src_hli_anonymous",
+            "src_hli_public_form"
+          ]
+        },
+        {
+          "text_el": "Αν σας οφείλουν δεδουλευμένα, ο έλεγχος δεν εξασφαλίζει την πληρωμή τους. Μπορείτε να ζητήσετε χωριστά συζήτηση εργατικής διαφοράς με τον εργοδότη. Στην αίτηση αυτή θα χρειαστεί να δώσετε τα στοιχεία σας.",
+          "text_en": "An inspection doesn’t guarantee you’ll get the wages you’re owed. You can apply separately for a labour dispute meeting with your employer. That application requires your details.",
+          "source_ids": [
+            "src_hli_dispute",
+            "src_labour_dispute"
+          ],
+          "link_id": "src_hli_dispute"
+        }
+      ]
+    }
   },
   {
     "id": "proc_synigoros_politi",
@@ -9495,6 +9742,214 @@
             "src_servicer_breakdown"
           ],
           "link_id": "src_servicer_complaints"
+        }
+      ]
+    }
+  },
+  {
+    "id": "proc_hli_named_report",
+    "authority_id": "hli",
+    "category": "labour",
+    "remedy_type": "supervisory_complaint",
+    "territorial_scope": "GR",
+    "title_el": "Επώνυμη καταγγελία στην Επιθεώρηση Εργασίας",
+    "title_en": "Report a workplace violation in your name",
+    "summary_el": "Μπορείτε να ζητήσετε έλεγχο για παραβάσεις όπως η αδήλωτη εργασία, η μη τήρηση του ωραρίου ή η έλλειψη μέτρων ασφαλείας. Η Επιθεώρηση θα γνωρίζει ποιος έκανε την καταγγελία.",
+    "summary_en": "You can ask for an inspection over undeclared work, working hours or missing safety measures. The Labour Inspectorate will know who made the report.",
+    "keywords": [
+      "επωνυμη καταγγελια",
+      "επιθεωρηση εργασιας",
+      "ελεγχος ωραριου",
+      "επικινδυνες συνθηκες",
+      "αδηλωτη εργασια",
+      "εργοδοτης",
+      "named workplace complaint",
+      "labour inspection",
+      "workplace hazard",
+      "eponymi kataggelia",
+      "epitheorisi ergasias"
+    ],
+    "predicates": [
+      {
+        "fact_key": "sector",
+        "op": "equals",
+        "value": "labour",
+        "critical": true
+      },
+      {
+        "fact_key": "wants_anonymous",
+        "op": "equals",
+        "value": false,
+        "critical": true
+      },
+      {
+        "fact_key": "labour_goal",
+        "op": "equals",
+        "value": "inspection",
+        "critical": true
+      }
+    ],
+    "exclusions_el": [
+      "Η καταγγελία δεν κινεί τη διαδικασία εργατικής διαφοράς. Αν θέλετε να συζητηθεί η απαίτησή σας με τον εργοδότη, χρειάζεται ξεχωριστή αίτηση."
+    ],
+    "exclusions_en": [
+      "A report does not start a labour dispute hearing. To discuss your claim with your employer and an inspector, apply separately."
+    ],
+    "warnings_el": [
+      "Η Επιθεώρηση κρατά εμπιστευτική την πηγή της καταγγελίας. Αν όμως περιγράψετε κάτι που συνέβη μόνο σε εσάς, ο εργοδότης μπορεί να καταλάβει ποιος έκανε την αναφορά."
+    ],
+    "warnings_en": [
+      "The Inspectorate keeps the source of a report confidential. Your employer may still recognise you from an incident that happened only to you."
+    ],
+    "evidence_checklist_el": [
+      "Επωνυμία και ΑΦΜ εργοδότη, πλήρης διεύθυνση του χώρου εργασίας",
+      "Ώρες ή βάρδιες κατά τις οποίες παρατηρείται η παράβαση",
+      "Τι ακριβώς συμβαίνει και σε ποιο σημείο του χώρου εργασίας"
+    ],
+    "evidence_checklist_en": [
+      "Employer’s name and tax number, plus the full workplace address",
+      "Times or shifts when the problem occurs",
+      "What is happening and where on the premises"
+    ],
+    "deadline_rule": null,
+    "channel": {
+      "channel_type": "web_handoff",
+      "official_url": "https://e-services.hli.gov.gr/portal/login",
+      "official_email": null,
+      "phone": "1555",
+      "requires_taxisnet": false,
+      "allows_anonymous": false,
+      "auto_submit_supported": false,
+      "verified_at": "2026-12-30"
+    },
+    "lawyer_recommended": false,
+    "template_id": null,
+    "source_ids": [
+      "src_hli_named",
+      "src_hli",
+      "src_labour_inspection",
+      "src_hli_offices",
+      "src_hli_public_form",
+      "src_hli_anonymous",
+      "src_hli_portal",
+      "src_hli_dispute",
+      "src_labour_dispute",
+      "src_labour_dismissal"
+    ],
+    "version": "1.3.0",
+    "status": "candidate",
+    "review_status": "draft_needs_legal_review",
+    "next_review": "2027-01-24",
+    "next_step_el": "Βρείτε την επωνυμία και το ΑΦΜ του εργοδότη. Σημειώστε τον χώρο και τις ώρες που μπορεί να διαπιστωθεί η παράβαση.",
+    "next_step_en": "Find the employer’s name and tax number. Note where and when an inspector could see the problem.",
+    "reading_source_id": "src_hli_named",
+    "advice": [
+      {
+        "fact_key": "labour_dismissal",
+        "answer": "true",
+        "requires": [],
+        "headline_el": "Απόλυση και αποζημίωση έχουν διαφορετικές προθεσμίες",
+        "headline_en": "Dismissal and severance claims have different time limits",
+        "reason_el": "Για αξιώσεις από άκυρη απόλυση μισθωτού, η αγωγή πρέπει να κοινοποιηθεί εντός 3 μηνών από τη λύση της σχέσης εργασίας. Για αποζημίωση απόλυσης ή για τη διαφορά που τυχόν σας οφείλουν, εντός 6 μηνών από τότε που η αποζημίωση έγινε απαιτητή. Η αίτηση στην Επιθεώρηση δεν είναι κοινοποίηση αγωγής.",
+        "reason_en": "For claims arising from invalid dismissal of an employee, a lawsuit must be served within 3 months of the employment ending. To claim severance pay or a shortfall, the limit is 6 months from when payment fell due. Applying to the Inspectorate does not serve a lawsuit.",
+        "next_el": "Δείξτε αμέσως σε δικηγόρο το έγγραφο της απόλυσης και τις πληρωμές. Αν η αγωγή δεν κοινοποιηθεί εμπρόθεσμα, η αντίστοιχη αξίωση είναι απαράδεκτη. Η είσπραξη της αποζημίωσης δεν σημαίνει από μόνη της ότι παραιτηθήκατε από τυχόν διαφορά.",
+        "next_en": "Show a lawyer your dismissal notice and payment records now. Late service makes the corresponding claim inadmissible. Accepting a severance payment does not by itself mean you gave up a claim for a shortfall.",
+        "source_ids": [
+          "src_labour_dismissal"
+        ],
+        "given": {
+          "wants_anonymous": "false",
+          "labour_goal": "inspection"
+        }
+      }
+    ],
+    "walkthrough": {
+      "alternatives": false,
+      "items": [
+        {
+          "text_el": "Συγκεντρώστε την επωνυμία και το ΑΦΜ του εργοδότη, τη διεύθυνση του χώρου εργασίας και μια σύντομη περιγραφή της παράβασης. Αν λείπει κάποιο στοιχείο, ρωτήστε στο 1555 τις εργάσιμες ημέρες, 09:00–15:00, πώς θα το βρείτε.",
+          "text_en": "Have the employer’s name and tax number, the workplace address and a short description of the problem ready. If anything is missing, call 1555 on working days from 09:00 to 15:00 and ask how to find it.",
+          "source_ids": [
+            "src_hli",
+            "src_labour_inspection"
+          ],
+          "link_id": "src_hli"
+        },
+        {
+          "text_el": "Αν δεν μπορείτε να χρησιμοποιήσετε τη φόρμα, βρείτε στον χάρτη το τμήμα του τόπου εργασίας. Μπορείτε να κάνετε την καταγγελία τηλεφωνικά ή από κοντά. Διευκρινίστε από την αρχή αν θέλετε να μείνετε ανώνυμοι.",
+          "text_en": "If you can’t use the form, find the office covering your workplace on the map. You can report by phone or in person. Say at the start if you want to remain anonymous.",
+          "source_ids": [
+            "src_hli_offices",
+            "src_hli"
+          ],
+          "link_id": "src_hli_offices"
+        },
+        {
+          "text_el": "Αν δεν έχετε λογαριασμό, ανοίξτε τη φόρμα χωρίς σύνδεση. Στα «Στοιχεία Καταγγέλλοντος» επιλέξτε επώνυμη καταγγελία και συμπληρώστε τα στοιχεία σας. Γράψτε επωνυμία, ΑΦΜ εργοδότη και πλήρη διεύθυνση του χώρου εργασίας. Συνεχίστε στην ίδια φόρμα χωρίς να συνδεθείτε.",
+          "text_en": "If you don’t have an account, open the form without signing in. Under reporter’s details (Στοιχεία Καταγγέλλοντος), choose to give your name. Enter your details, the employer’s name and tax number and the full workplace address. Stay on that form without signing in.",
+          "source_ids": [
+            "src_hli_public_form",
+            "src_hli_anonymous"
+          ],
+          "link_id": "src_hli_public_form"
+        },
+        {
+          "text_el": "Αν έχετε λογαριασμό και θέλετε να τον χρησιμοποιήσετε, συνδεθείτε ως εργαζόμενος. Από τις «Καταγγελίες» επιλέξτε «Νέα Καταγγελία». Ελέγξτε το όνομα που εμφανίζεται αυτόματα.",
+          "text_en": "If you prefer to use your account, sign in as an employee. Open Complaints (Καταγγελίες) and choose New complaint (Νέα Καταγγελία). Check the name filled in for you.",
+          "source_ids": [
+            "src_hli_portal",
+            "src_hli_named"
+          ],
+          "link_id": "src_hli_portal"
+        },
+        {
+          "text_el": "Στη φόρμα του λογαριασμού σας γράψτε το ΑΦΜ του εργοδότη και επιλέξτε παράρτημα. Ελέγξτε τη διεύθυνση, προσδιορίστε σε ποιο σημείο της επιχείρησης χρειάζεται έλεγχος και δηλώστε αν υπάρχει σωματείο.",
+          "text_en": "In your account, enter the employer’s tax number and select the branch. Check the address, specify the exact area to inspect and say whether there’s a union.",
+          "source_ids": [
+            "src_hli_named"
+          ],
+          "link_id": "src_hli_named"
+        },
+        {
+          "text_el": "Για αδήλωτη εργασία, ωράριο ή αποδοχές επιλέξτε «Εργασιακές Σχέσεις». Για κίνδυνο ατυχήματος ή έκθεση σε βλαβερές ουσίες επιλέξτε «Ασφάλεια και Υγεία στην Εργασία». Διαλέξτε τον τύπο καταγγελίας που ταιριάζει στην περίπτωση.",
+          "text_en": "For undeclared work, working hours or pay, select labour relations (Εργασιακές Σχέσεις). For an accident risk or exposure to harmful substances, select workplace health and safety (Ασφάλεια και Υγεία στην Εργασία). Choose the type of report that fits.",
+          "source_ids": [
+            "src_hli_anonymous",
+            "src_hli_named"
+          ]
+        },
+        {
+          "text_el": "Αν η καταγγελία στον λογαριασμό σας αφορά και τις δύο κατηγορίες, υποβάλετε δύο χωριστές καταγγελίες. Για παράδειγμα, περιγράψτε τις απλήρωτες υπερωρίες στη μία και την έλλειψη προστατευτικού εξοπλισμού στην άλλη.",
+          "text_en": "If you’re signed in and need to report both types of problem, file two separate reports. For example, put unpaid overtime in one and missing protective equipment in the other.",
+          "source_ids": [
+            "src_hli_named"
+          ]
+        },
+        {
+          "text_el": "Γράψτε τι συμβαίνει και σε ποιο σημείο. Αν η παράβαση διαπιστώνεται μόνο σε συγκεκριμένη βάρδια ή ώρα, αναφέρετέ τη στο αντίστοιχο πεδίο.",
+          "text_en": "Describe what happens and exactly where. If an inspector could see it only on a particular shift or at a certain time, note that in the field provided.",
+          "source_ids": [
+            "src_hli_anonymous",
+            "src_hli_named"
+          ]
+        },
+        {
+          "text_el": "Αν συμφωνείτε με τους όρους, πατήστε «Υποβολή» και κρατήστε τον αριθμό πρωτοκόλλου. Η προσωρινή αποθήκευση δεν αρκεί. Χωρίς σύνδεση, εκτυπώστε αμέσως αντίγραφο. Αν συνδεθήκατε, ανοίξτε την καταγγελία από τη λίστα και πατήστε «Προβολή».",
+          "text_en": "If you agree to the terms, select Submit (Υποβολή) and keep the reference number. Saving a draft doesn’t submit it. Without an account, print a copy straight away. If signed in, find the report in your list and select View (Προβολή).",
+          "source_ids": [
+            "src_hli_named",
+            "src_hli_anonymous",
+            "src_hli"
+          ]
+        },
+        {
+          "text_el": "Αν σας οφείλουν δεδουλευμένα, ο έλεγχος δεν εξασφαλίζει την πληρωμή τους. Μπορείτε να ζητήσετε χωριστά συζήτηση εργατικής διαφοράς με τον εργοδότη. Στην αίτηση αυτή θα χρειαστεί να δώσετε τα στοιχεία σας.",
+          "text_en": "An inspection doesn’t guarantee you’ll get the wages you’re owed. You can apply separately for a labour dispute meeting with your employer. That application requires your details.",
+          "source_ids": [
+            "src_hli_dispute",
+            "src_labour_dispute"
+          ],
+          "link_id": "src_hli_dispute"
         }
       ]
     }

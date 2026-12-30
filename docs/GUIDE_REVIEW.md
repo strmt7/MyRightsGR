@@ -1,6 +1,6 @@
 # Review of the offline guides
 
-29 December 2026 · Catalogue 2026.12.29.13 · Engineering and editorial review. Independent legal and language decisions remain open.
+30 December 2026 · Catalogue 2026.12.30.1 · Engineering and editorial review. Independent legal and language decisions remain open.
 
 ## Faulty goods and later discovery
 
@@ -8,11 +8,20 @@ The guide distinguishes the choice of remedy from the time limit. Compare [Law 4
 
 For consumer sales, check [Law 5317/2026, Articles 100 and 102](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=91) alongside [Article 143(3)](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=122). The relevant dates for agreeing the sale, delivery, discovery and repair can differ. The guide keeps them separate. It does not certify an individual expiry date or automatically exclude an older purchase.
 
-The current archive comparison covers 93 publication references, 73 distinct PDFs and one provisional text. The 48 Gazette A statute references in the phone index scope point to 33 laws. Secondary legislation and other references stay in the source library. In the private register, a separate numbered title on the same page needs independent evidence of its position. The compact phone format still rejects two selected titles at the same location. Revisit that format if the guides ever cite such a pair.
+The current archive comparison covers 97 publication references, 75 distinct PDFs and one provisional text. The 49 Gazette A statute references in the phone index scope point to 34 laws. Secondary legislation and other references stay in the source library. In the private register, a separate numbered title on the same page needs independent evidence of its position. The compact phone format still rejects two selected titles at the same location. Revisit that format if the guides ever cite such a pair.
+
+## Work, inspection and dispute resolution
+
+* First choose whether to give a name. An [anonymous report](https://www.hli.gov.gr/odigies-ilektronikon-ypiresion/ergasiakes-scheseis-ilektronikes-ypiresies/anonymi-katangelia/) can prompt an inspection. The [public form](https://e-services.hli.gov.gr/portal/anonymous) also accepts named reports. Check the identity option, employer tax details, actual work address, type of violation and time. Keep the protocol number. Compare [the available channels](https://www.hli.gov.gr/ergasiakes-scheseis/ergazomenoi-ergasiakes-scheseis/katangelia2/katangelia-2/) with [the Inspectorate’s remit](https://api.et.gr/apiFEK/1/2025/121/pdf#page=205).
+* For a [named report](https://www.hli.gov.gr/odigies-ilektronikon-ypiresion/ergasiakes-scheseis-ilektronikes-ypiresies/eponymi-katangelia/), check the branch, specific work area, union question, separate reports for the two inspection categories, temporary save and receipt in the account. Switch to anonymous. The previously selected named remedy must disappear. No generic helpdesk address should be offered as a filing destination.
+* For a [dispute](https://www.hli.gov.gr/ergasiakes-scheseis/ergazomenoi-ergasiakes-scheseis/ergatiki-diafora/ergatiki-diafora-2/), check the official application, delivery of the employer invitation, attendance or representation, minutes, evidence, possible time for compliance and findings. Review [Article 569](https://api.et.gr/apiFEK/1/2025/121/pdf#page=207) with the [2026 amendment](https://api.et.gr/apiLAW/1/2026/5316/pdf#page=24) and [video hearing instructions](https://www.hli.gov.gr/ergasiakes-scheseis/ergazomenoi-ergasiakes-scheseis/ergatiki-diafora/odigies-gia-ergodotes-kai-ergazomenous-ex-apostaseos-syzitisi-ergatikon-diaforon/). A preparation note is separate from the application. An unpaid amount in the findings does not automatically produce a payment order.
+* On each path, check the optional dismissal answer against [Article 351](https://api.et.gr/apiFEK/1/2025/121/pdf#page=119). Service of a court claim, the end of employment and the date severance falls due are distinct. The guide must not presume a service date, suspension, forfeiture or waiver.
+
+The review covered the public instructions and files. No credentials were used, live reports sent or meetings requested. Recheck the protected steps with authorised testers. Special procedures for harassment, equal pay and public employees require their own review.
 
 ## What readers can do
 
-In the directory, open Sources. The guide view lists all 76 procedures without asking for case details. The time limit view lists 27 procedures with timing notes, including repeat guidance for later steps in the same dispute. Search accepts a subject, guide title or law number. These notes describe who must act, the relevant event and exceptions. They cannot establish an individual date. A missing note does not mean there is no deadline.
+In the directory, open Sources. The guide view lists all 77 procedures without asking for case details. The time limit view lists 27 procedures with timing notes, including repeat guidance for later steps in the same dispute. Search accepts a subject, guide title or law number. These notes describe who must act, the relevant event and exceptions. They cannot establish an individual date. A missing note does not mean there is no deadline.
 
 For each guide, compare its title, initial action, exceptions, evidence, next step or time limit, precise reading link and any template. Open the source in its own browser before acting. A source may be an explanatory document. The filing method, recipient, form, authentication and evidence must be verified separately. A guide remaining readable after expiry does not authorise a deadline or a submission. The app suppresses additional timing advice and follow-up instructions when the underlying review date passes.
 
@@ -36,7 +45,7 @@ In chat, test a sequence with “Και μετά;”, “previous step”, “vi
 
 Type a short answer while a question is visible, inspect the proposed choice and change it before confirming. Try “ne”, a sentence that includes a negation, a date that cannot exist and a message about immediate danger. A location cannot be inferred. Free text and generated replies must never be treated as confirmation.
 
-Forty-seven expanded guides contain 276 instructions. The tax and e-EFKA guides show the order of the steps. The neighbourhood and online crime guides show alternatives. Open the guide from the topic list, a matching result, a saved case for this catalogue or the assistant’s next-step control. Check that the service button sits under its instruction and that the full references are still available. A button opens only a fixed reading address. No answer or attachment goes with it.
+The 52 expanded guides contain 318 instructions. The tax and e-EFKA guides show the order of the steps. The neighbourhood and online crime guides show alternatives. Open the guide from the topic list, a matching result, a saved case for this catalogue or the assistant’s next-step control. Check that the service button sits under its instruction and that the full references are still available. A button opens only a fixed reading address. No answer or attachment goes with it.
 
 * For [tax appeals](https://www.aade.gr/endikofaneis-prosfyges), compare [A.1165/2022](https://www.aade.gr/egkyklioi-kai-apofaseis/1165-22-11-2022) with the current Code and check the document certification requirements and filing receipt.
 * For [e-EFKA administrative appeals](https://mitos.gov.gr/index.php/ΔΔ:Άσκηση_ενδικοφανούς_προσφυγής_κατά_Διοικητικής_Πράξης_του_e-ΕΦΚΑ), distinguish the issuing office from the local office lookup. Check the separate pension and lump-sum procedure and the decision itself. No form or time limit applies to every type of decision.

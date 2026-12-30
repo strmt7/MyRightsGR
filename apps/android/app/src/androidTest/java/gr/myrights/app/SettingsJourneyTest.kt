@@ -1414,6 +1414,53 @@ class SettingsJourneyTest {
         assertTrue(app.vaultStore.loadCases().isEmpty())
     }
 
+    @Test fun anonymityHidesTheNamedProcedureAndExplainsWhyAMeetingNeedsDetails() = fixture { scenario ->
+        openTopic("Εργασία")
+        val page = compose.onNodeWithTag("guide-page")
+        answerGuide("wants_anonymous", "Όχι")
+        answerGuide("labour_goal", "Να καλέσει τον εργοδότη για να συζητήσουμε τη διαφορά μας")
+        answerGuide("wants_anonymous", "Ναι")
+        answerGuide("labour_dismissal", "Ναι")
+        scenario.onActivity {
+            val state = ViewModelProvider(it)[Session::class.java].intake
+            assertFalse("labour_goal" in state.facts())
+        }
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        tapSetting("Συνέχεια")
+        val dispute = "reason-proc_hli_named_dispute-"
+        val report = "reason-proc_hli_anonymous_report-"
+        page.performScrollToNode(hasTestTag(dispute + "wants_anonymous"))
+        compose.onNodeWithTag(dispute + "wants_anonymous").performScrollTo()
+            .assertTextContains("τα στοιχεία και των δύο πλευρών", substring = true)
+        page.performScrollToNode(hasTestTag(report + "labour_dismissal"))
+        compose.onNodeWithTag(report + "labour_dismissal").performScrollTo()
+            .assertTextContains("εντός 3 μηνών", substring = true)
+            .assertTextContains("εντός 6 μηνών", substring = true)
+        page.performScrollToNode(hasTestTag(report + "src_labour_dismissal"))
+        compose.onNodeWithTag(report + "src_labour_dismissal").performScrollTo().assertHasClickAction()
+        val title = "Ανώνυμη καταγγελία στην Επιθεώρηση Εργασίας"
+        page.performScrollToNode(hasTextExactly(title))
+        compose.onNodeWithText(title).performScrollTo().assertIsDisplayed()
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
+    @Test fun namedInspectionOpensReportingInstructionsInsteadOfADisputeForm() = fixture {
+        openTopic("Εργασία")
+        val page = compose.onNodeWithTag("guide-page")
+        answerGuide("wants_anonymous", "Όχι")
+        answerGuide("labour_goal", "Να ελέγξει αν η επιχείρηση τηρεί την εργατική νομοθεσία")
+        answerGuide("labour_dismissal", "Όχι")
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        tapSetting("Συνέχεια")
+        val title = "Επώνυμη καταγγελία στην Επιθεώρηση Εργασίας"
+        page.performScrollToNode(hasTextExactly(title))
+        compose.onNodeWithText(title).performScrollTo().assertIsDisplayed()
+        val tag = "source-src_hli_named"
+        page.performScrollToNode(hasTestTag(tag))
+        compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
     @Test fun changingPostalAnswersRemovesIrrelevantFollowUps() = fixture { scenario ->
         openTopic("Αποστολές δεμάτων")
         val page = compose.onNodeWithTag("guide-page")

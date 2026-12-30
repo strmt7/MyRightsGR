@@ -228,7 +228,13 @@ internal val questions = listOf(
         Choice("other", "Κάτι άλλο, π.χ. να διορθώσει μια λανθασμένη χρέωση", "Something else, such as correcting a billing error")
     )),
     Question("pending_in_court", "Εκκρεμεί η υπόθεση σε δικαστήριο;", "Is the case currently before a court?"),
-    Question("wants_anonymous", "Θέλετε να κάνετε την καταγγελία ανώνυμα;", "Do you want to report anonymously?"),
+    Question("wants_anonymous", "Θέλετε να αναφέρετε το πρόβλημα χωρίς να δώσετε το όνομά σας;",
+        "Would you like to report the problem without giving your name?"),
+    Question("labour_goal", "Τι θα θέλατε να κάνει η Επιθεώρηση Εργασίας;", "What would you like the Labour Inspectorate to do?", listOf(
+        Choice("dispute", "Να καλέσει τον εργοδότη για να συζητήσουμε τη διαφορά μας", "Invite my employer to a meeting to resolve our dispute"),
+        Choice("inspection", "Να ελέγξει αν η επιχείρηση τηρεί την εργατική νομοθεσία", "Check whether the business is following labour law")
+    )),
+    Question("labour_dismissal", "Η υπόθεση αφορά απόλυση ή αποζημίωση απόλυσης;", "Is this about your dismissal or severance pay?"),
     Question("desired_outcome", "Ποιο αποτέλεσμα επιδιώκετε;", "What would you like to happen?", listOf(
         Choice("individual_redress", "Να επιλυθεί η διαφορά μου", "I’d like my own problem resolved"),
         Choice("supervisory_report", "Να ελέγξει ο αρμόδιος φορέας την πρακτική αυτή", "I’d like a regulator to look into this practice")

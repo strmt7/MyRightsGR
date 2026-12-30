@@ -622,5 +622,18 @@
       "I only discovered the problem later. Which provision deals with discovery?",
       "Article 53 of Law 4967/2022 gives the wording of Article 555 of the Civil Code on this point."
     ]
+  },
+  {
+    "source": "src_labour_attendance",
+    "law": "5316/2026",
+    "page": 24,
+    "el": [
+      "Μένω σε νησί χωρίς Επιθεώρηση. Πού γράφει ότι μπορεί να γίνει η συνάντηση από απόσταση;",
+      "Δείτε το άρθρο 34 του ν. 5316/2026. Αλλάζει την παράγραφο 6 του άρθρου 569 του Κώδικα Εργατικού Δικαίου. Για τη συμμετοχή από νησί, δείτε και τις οδηγίες της Επιθεώρησης για την τηλεδιάσκεψη."
+    ],
+    "en": [
+      "I work somewhere with no local office. Which amendment covers attending a labour dispute hearing remotely?",
+      "Article 34 of Law 5316/2026 amends Article 569(6) of the Labour Code. The Inspectorate’s video hearing instructions explain how to take part."
+    ]
   }
 ]

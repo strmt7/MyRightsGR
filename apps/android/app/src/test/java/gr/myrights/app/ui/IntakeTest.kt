@@ -200,6 +200,50 @@ class IntakeTest {
         assertFalse(later.copy(channel = later.channel.copy(officialUrl = "")).hasAuthorityDestination)
     }
 
+    @Test fun workplaceChecksAndDisputesRequireDifferentAnswersAndDestinations() {
+        val state = Intake().apply { choose(sectors.first { it.key == "labour" }) }
+        fun route() = engine.route(state.facts())
+        fun only() = route().eligible.single().procedure
+        assertTrue(route().abstained)
+        assertEquals(listOf("wants_anonymous"), route().openQuestions(state).map { it.key })
+        state.answer("wants_anonymous", "false")
+        assertTrue(route().abstained)
+        assertEquals(listOf("labour_goal"), route().openQuestions(state).map { it.key })
+        for ((goal, id, source) in listOf(
+            Triple("dispute", "proc_hli_named_dispute", "src_hli_dispute_form"),
+            Triple("inspection", "proc_hli_named_report", "src_hli_portal")
+        )) {
+            state.answer("labour_goal", goal)
+            assertEquals(id, only().id)
+            assertEquals(catalog.sourceById(source)!!.url, only().channel.officialUrl)
+            assertNull(only().channel.officialEmail)
+            assertFalse(only().channel.requiresTaxisnet)
+            assertFalse(only().channel.allowsAnonymous)
+            assertEquals(goal == "dispute", only().templateId != null)
+            assertTrue(route().notes.isEmpty())
+            assertEquals(listOf("labour_dismissal"), route().openQuestions(state).map { it.key })
+            state.answer("labour_dismissal", "true")
+            assertEquals(id, route().advice.single().procedure.id)
+            assertEquals(listOf("src_labour_dismissal"), route().advice.single().note.sourceIds)
+            assertNull(only().deadlineRule)
+            state.answer("labour_dismissal", null)
+        }
+        state.answer("wants_anonymous", "true")
+        assertNull(state.facts()["labour_goal"])
+        assertEquals("proc_hli_anonymous_report", only().id)
+        assertTrue(only().channel.allowsAnonymous)
+        assertEquals("https://e-services.hli.gov.gr/portal/anonymous", only().channel.officialUrl)
+        assertNull(only().templateId)
+        assertNull(catalog.authorityById("hli")!!.officialEmail)
+        assertEquals("proc_hli_named_dispute", route().explanations.single().procedure.id)
+        state.answer("labour_dismissal", "true")
+        assertEquals(only().id, route().advice.single().procedure.id)
+        state.answer("wants_anonymous", "false")
+        assertTrue(route().abstained)
+        assertNull(state.facts()["labour_dismissal"])
+        assertTrue(route().notes.isEmpty())
+    }
+
     @Test fun everyPredicateHasAVisibleQuestion() {
         val keys = sectors.map { it.key }
         assertEquals(keys.distinct(), keys)
