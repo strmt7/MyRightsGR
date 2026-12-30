@@ -1706,6 +1706,46 @@ class SettingsJourneyTest {
         }
     }
 
+    @Test fun packagePriceChangeExplainsExactThresholdAndLateNoticeAfterCorrection() = fixture { scenario ->
+        openUnpinnedTopic("Οργανωμένα ταξίδια")
+        val page = compose.onNodeWithTag("guide-page")
+        answerGuide("tour_issue", "Επιλέξτε απάντηση")
+        tapSetting("Άλλαξε η τιμή ή το πρόγραμμα")
+        answerGuide("tour_kind", "Επιλέξτε απάντηση")
+        tapSetting("Αυξήθηκε η τιμή")
+        answerGuide("tour_notice", "Τουλάχιστον 20 ημέρες πριν αρχίσει το ταξίδι")
+        answerGuide("tour_clause", "Ναι, τα αναφέρει όλα")
+        answerGuide("tour_percent", "Έως και 8%")
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        tapSetting("Συνέχεια")
+        val reason = "reason-proc_tour_change-"
+        page.performScrollToNode(hasTestTag(reason + "tour_percent"))
+        compose.onNodeWithTag(reason + "tour_percent").performScrollTo().assertIsDisplayed()
+            .assertTextContains("Ακόμη και στο 8% ακριβώς", substring = true)
+        page.performScrollToNode(hasTestTag("correct-tour_notice"))
+        compose.onNodeWithTag("correct-tour_notice").performScrollTo().performClick()
+        compose.onNode(hasTextExactly("Λιγότερες από 20 ημέρες πριν αρχίσει το ταξίδι") and
+            hasAnyAncestor(hasTestTag("edit-tour_notice"))).performScrollTo().performClick()
+        compose.waitForIdle()
+        page.performScrollToNode(hasTestTag(reason + "tour_notice"))
+        compose.onNodeWithTag(reason + "tour_notice").performScrollTo().assertIsDisplayed()
+            .assertTextContains("η χρέωση δεν πληροί αυτή την προϋπόθεση", substring = true)
+        for (key in listOf("tour_clause", "tour_percent")) {
+            compose.onNodeWithTag(reason + key).assertDoesNotExist()
+        }
+        for (id in listOf("step-src_tour_decree-9", "step-src_tour_decree-10", "source-src_tour_complaints")) {
+            page.performScrollToNode(hasTestTag(id))
+            compose.onNodeWithTag(id).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        }
+        scenario.onActivity {
+            val facts = ViewModelProvider(it)[Session::class.java].intake.facts()
+            assertFalse("tour_clause" in facts || "tour_percent" in facts)
+            assertEquals("late", facts["tour_notice"])
+            assertEquals("price", facts["tour_kind"])
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
     @Test fun coachDelayCorrectionKeepsTheWaitButDropsTheTerminalOnlyClaims() = fixture { scenario ->
         openUnpinnedTopic("Λεωφορεία")
         val page = compose.onNodeWithTag("guide-page")

@@ -31,9 +31,9 @@ try:
 finally:
     sys.path.pop(0)
 
-# First build with coach follow-ups for service type, ticket, timing and complaints.
+# First build with package travel questions and cancellation notice bands.
 # Raise this when an older app could not present a new catalogue correctly.
-MIN_APP_VERSION = 7
+MIN_APP_VERSION = 8
 DATA_DIR = ROOT / "data"
 ANDROID_ASSETS = ROOT / "apps" / "android" / "app" / "src" / "main" / "assets"
 SCHEMA_PATH = DATA_DIR / "schemas" / "catalog.schema.json"

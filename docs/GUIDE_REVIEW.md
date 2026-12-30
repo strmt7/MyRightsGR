@@ -1,6 +1,13 @@
 # Review of the offline guides
 
-30 December 2026 · Catalogue 2026.12.30.8 · Engineering and editorial review. Independent legal and language decisions remain open.
+30 December 2026 · Catalogue 2026.12.30.9 · Engineering and editorial review. Independent legal and language decisions remain open.
+
+## Package holidays
+
+* Check the [Greek rules for packages](https://api.et.gr/apiFEK/1/2018/12/pdf#page=1) against a single service, two separate purchases, a linked arrangement, and a combined booking. Change one detail at a time. Include the same trip with and without an overnight stay. Review Article 18(3) separately where required protection or information was missing. Keep the [later EU changes](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=oj%3AL_202601024) out of current advice. Article 3 provides for application of the implementing measures from 29 March 2029.
+* Compare a price increase of exactly 8% with a larger one. Repeat for notice 19 and 20 days before departure. Check the calculation, the contract clause and the underlying costs under [Articles 9 and 10](https://api.et.gr/apiFEK/1/2018/12/pdf#page=5). After changing the notice date to a late one, the app must remove the old price result and explain why the notice was late. Repeat for an agreed special requirement the organiser cannot meet.
+* Distinguish cancellation by the traveller from cancellation by the organiser. Check the location and effects of a disruption at the time of cancellation. Ask for the basis of any fee. Test a doorstep sale and an online sale separately. For low enrolment, check both the contract and the [statutory notice periods](https://api.et.gr/apiFEK/1/2018/12/pdf#page=6) for trips of less than two days, two to six days inclusive and more than six days. Change the length after answering. Keep the response about a voucher and discard the old notice answer.
+* Compare the wording on transfer in Article 8 of the Greek decree with [Article 9 of the directive](https://publications.europa.eu/resource/cellar/d9dbbde8-9fd7-11e5-8781-01aa75ed71a1.0005.01/DOC_1#page=15). Check who made a booking error, who received a complaint, assistance during the trip, insolvency protection, and the distinction between reduced service value and further loss. For Article 13(6), confirm the scheduled date of return. Do not assign the same time limit to a [Ministry complaint](https://mintour.gov.gr/parapona/) or mediation. Verify every language in the resulting step list and source links.
 
 ## Travelling by bus or coach
 
@@ -93,7 +100,7 @@ The review covered the public instructions and files. No credentials were used, 
 
 ## What readers can do
 
-In the directory, open Sources. The guide view lists all 98 procedures without asking for case details. The time limit view lists 44 procedures with timing notes, including repeat guidance for later steps in the same dispute. Search accepts a subject, guide title or law number. These notes describe who must act, the relevant event and exceptions. They cannot establish an individual date. A missing note does not mean there is no deadline.
+In the directory, open Sources. The guide view lists all 106 procedures without asking for case details. The time limit view lists 51 procedures with timing notes, including repeat guidance for later steps in the same dispute. Search accepts a subject, guide title or law number. These notes describe who must act, the relevant event and exceptions. They cannot establish an individual date. A missing note does not mean there is no deadline.
 
 For each guide, compare its title, initial action, exceptions, evidence, next step or time limit, precise reading link and any template. Open the source in its own browser before acting. A source may be an explanatory document. The filing method, recipient, form, authentication and evidence must be verified separately. A guide remaining readable after expiry does not authorise a deadline or a submission. The app suppresses additional timing advice and follow-up instructions when the underlying review date passes.
 

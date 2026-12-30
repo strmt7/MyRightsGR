@@ -385,6 +385,41 @@ def check_languages() -> list[str]:
     }
     procedures = {p["id"]: p for p in catalog["procedures"]}
     locales = ("el", "en", *languages)
+    # GuideExcerpt renders the instructions, notices and references on one
+    # expanded card. Check the translated text, including source descriptions.
+    guide_sources = {source["id"]: source for source in catalog["sources"]}
+    for proc in procedures.values():
+        steps = (proc.get("walkthrough") or {}).get("items", [])
+        if not steps:
+            continue
+        for lang in locales:
+            suffix = "_el" if lang == "el" else "_en"
+            lines = [proc["title" + suffix], proc["summary" + suffix]]
+            lines.extend(step["text" + suffix] for step in steps)
+            visible = []
+            for name in ("warnings", "exclusions", "evidence_checklist"):
+                visible.extend(proc.get(name + suffix, []))
+            for source_id in proc["source_ids"]:
+                source = guide_sources.get(source_id, {})
+                visible.extend((source.get("title" + suffix),
+                                source.get("legal_reference" if lang == "el" else "legal_reference_en")))
+            # GuideAdvice intentionally reuses a step as the timing note and
+            # hides the second copy. Repeated statutory notices across sources
+            # are valid, but they must not duplicate a step or its summary.
+            seen = set()
+            for line in visible:
+                rendered = copies[lang].get(line, "") if lang in copies else line
+                if isinstance(rendered, str) and rendered.strip():
+                    seen.add(" ".join(rendered.casefold().split()))
+            for line in lines:
+                rendered = copies[lang].get(line, "") if lang in copies else line
+                if not isinstance(rendered, str) or not rendered.strip():
+                    continue  # Missing translations are checked separately.
+                key = " ".join(rendered.casefold().split())
+                if key in seen:
+                    issues.append(f"{lang}/{proc['id']}: repeated text in guide")
+                    break
+                seen.add(key)
     insurance_labels = tuple(
         android_copy(main / "res" / f"values-{lang}" / "navigation.xml").get("topic_insurance")
         for lang in locales

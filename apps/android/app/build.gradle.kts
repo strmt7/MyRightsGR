@@ -54,8 +54,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 26
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.0.0-alpha.7"
+        versionCode = 8
+        versionName = "1.0.0-alpha.8"
     }
 
     // All supported languages must be switchable offline after a Play install.

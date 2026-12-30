@@ -334,6 +334,39 @@ internal class Intake {
                     else -> true
                 }
             }
+            "tour" -> {
+                val issue = choices["tour_issue"]
+                val checkingScope = issue == "scope" && choices["tour_use"] == "regular"
+                val priceRise = issue == "change" && choices["tour_kind"] == "price"
+                val timely = priceRise && choices["tour_notice"] == "ahead"
+                return when (key) {
+                    "tour_use" -> issue == "scope"
+                    "tour_mix" -> checkingScope
+                    "tour_link" -> checkingScope && choices["tour_mix"] == "sites"
+                    "tour_info" -> issue == "info"
+                    "tour_kind" -> issue == "change"
+                    "tour_notice" -> priceRise
+                    "tour_clause" -> timely
+                    "tour_percent" -> timely && choices["tour_clause"] == "yes"
+                    "tour_solution" -> issue == "service"
+                    "tour_cancel" -> issue == "cancel"
+                    "tour_risk" -> issue == "cancel" && choices["tour_cancel"] == "risk"
+                    "tour_door" -> issue == "cancel" && choices["tour_cancel"] == "door"
+                    "tour_reason", "tour_voucher" -> issue == "organiser"
+                    "tour_span" -> issue == "organiser" && choices["tour_reason"] == "few"
+                    "tour_short_notice", "tour_week_notice", "tour_long_notice" ->
+                        issue == "organiser" && choices["tour_reason"] == "few" &&
+                            key == "tour_" + choices["tour_span"] + "_notice"
+                    "tour_transfer" -> issue == "transfer"
+                    "tour_insurance" -> issue == "insolvency"
+                    "tour_help" -> issue == "help"
+                    "tour_booking" -> issue == "booking"
+                    "tour_action" -> issue == "claim"
+                    "tour_clock" -> (issue == "claim" && choices["tour_action"] == "claim") ||
+                        (issue == "service" && choices["tour_solution"] == "back")
+                    else -> true
+                }
+            }
             "public_admin" -> Unit
             else -> return true
         }

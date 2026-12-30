@@ -437,6 +437,14 @@ def build_cases() -> list[dict]:
         ('tour', 'info', 'proc_tour_info', 'Ασαφής προσφορά πακέτου', 'Unclear package offer'),
         ('tour', 'change', 'proc_tour_change', 'Αλλαγή τιμής ή όρων πακέτου', 'Package price or terms changed'),
         ('tour', 'service', 'proc_tour_service', 'Παροχή που έλειπε στο ταξίδι', 'Missing package service'),
+        ('tour', 'scope', 'proc_tour_scope', 'Έκλεισα πτήση και ξενοδοχείο χωριστά', 'Is my trip a package?'),
+        ('tour', 'cancel', 'proc_tour_cancel', 'Θέλω να ακυρώσω το ταξίδι μου', 'Cancelling a package holiday'),
+        ('tour', 'organiser', 'proc_tour_organiser', 'Το γραφείο ακύρωσε την εκδρομή', 'The organiser cancelled'),
+        ('tour', 'transfer', 'proc_tour_transfer', 'Μπορεί να ταξιδέψει κάποιος άλλος;', 'Changing the traveller'),
+        ('tour', 'insolvency', 'proc_tour_insolvency', 'Το πρακτορείο δεν μπορεί να πληρώσει', 'Insolvent organiser'),
+        ('tour', 'help', 'proc_tour_help', 'Δεν μπορώ να επιστρέψω από τις διακοπές', 'Stranded on holiday'),
+        ('tour', 'booking', 'proc_tour_booking', 'Έγινε λάθος στα στοιχεία μου', 'Booking error'),
+        ('tour', 'claim', 'proc_tour_claim', 'Πού να απευθυνθώ για το πρακτορείο;', 'Travel agency complaint'),
         ('lease', 'defect', 'proc_lease_defect', 'Ελάττωμα στο μίσθιο', 'Defect in rented property'),
         ('lease', 'return', 'proc_lease_return', 'Παράδοση μισθίου', 'Returning the property'),
         ('lease', 'deposit', 'proc_lease_deposit', 'Επιστροφή εγγύησης', 'Return of rental deposit'),
@@ -887,6 +895,62 @@ def build_cases() -> list[dict]:
         coach_case("access", dict(bus_help=help_type))
     for kind in ("checked", "accident", "equipment", "other"):
         coach_case("bags", dict(bus_bag=kind))
+
+
+    def holiday_case(issue: str, selected: dict, **obsolete):
+        route = "proc_tour_" + issue
+        data = dict(sector="tour", tour_issue=issue, **selected, **obsolete)
+        add("tour", "el", "Ποια βήματα μπορώ να κάνω για το ταξίδι μου;", data,
+            [route], cats=["tour"], tags=["tour", "exact"])
+        cases[-1]["expected_advice"] = [f"{route}/{key}/{answer}" for key, answer in selected.items()]
+
+    for use in ("day", "group", "business"):
+        holiday_case("scope", dict(tour_use=use), tour_mix="sites", tour_link="full")
+    for mix in ("single", "combo", "extra", "separate"):
+        holiday_case("scope", dict(tour_use="regular", tour_mix=mix), tour_link="full")
+    for link in ("full", "part", "late"):
+        holiday_case("scope", dict(tour_use="regular", tour_mix="sites", tour_link=link))
+    for kind in ("before", "fee", "copy"):
+        holiday_case("info", dict(tour_info=kind))
+    for kind in ("drop", "major", "minor"):
+        holiday_case("change", dict(tour_kind=kind), tour_notice="ahead", tour_clause="yes", tour_percent="high")
+    for notice in ("late", "missing"):
+        holiday_case("change", dict(tour_kind="price", tour_notice=notice), tour_clause="yes", tour_percent="low")
+    timely = dict(tour_kind="price", tour_notice="ahead")
+    for clause in ("no", "unsure"):
+        holiday_case("change", dict(timely, tour_clause=clause), tour_percent="high")
+    for band in ("high", "low", "unsure"):
+        holiday_case("change", dict(timely, tour_clause="yes", tour_percent=band))
+    for solution in ("new", "urgent", "expired", "offer"):
+        holiday_case("service", dict(tour_solution=solution), tour_clock="older")
+    for age in ("recent", "older", "missing"):
+        holiday_case("service", dict(tour_solution="back", tour_clock=age))
+        holiday_case("claim", dict(tour_action="claim", tour_clock=age))
+    for ground in ("personal", "online", "started"):
+        holiday_case("cancel", dict(tour_cancel=ground), tour_door="in_time", tour_risk="serious")
+    for risk in ("serious", "known", "unknown"):
+        holiday_case("cancel", dict(tour_cancel="risk", tour_risk=risk), tour_door="past")
+    for window in ("in_time", "past"):
+        holiday_case("cancel", dict(tour_cancel="door", tour_door=window), tour_risk="known")
+    for cause in ("risk", "other"):
+        holiday_case("organiser", dict(tour_reason=cause), tour_span="long", tour_long_notice="timely")
+    for span in ("short", "week", "long"):
+        key = f"tour_{span}_notice"
+        others = {f"tour_{old}_notice": "late" for old in ("short", "week", "long") if old != span}
+        for window in ("late", "timely"):
+            holiday_case("organiser", dict(tour_reason="few", tour_span=span) | {key: window}, **others)
+    for offer in ("voucher", "money", "paid"):
+        holiday_case("organiser", dict(tour_voucher=offer), tour_span="long")
+    for band in ("early", "late"):
+        holiday_case("transfer", dict(tour_transfer=band))
+    for policy in ("policy", "before", "abroad", "linked"):
+        holiday_case("insolvency", dict(tour_insurance=policy))
+    for need in ("local", "nights", "charge"):
+        holiday_case("help", dict(tour_help=need))
+    for entry in ("agent", "site", "mine"):
+        holiday_case("booking", dict(tour_booking=entry))
+    for action in ("domestic", "abroad", "check"):
+        holiday_case("claim", dict(tour_action=action), tour_clock="older")
 
     # A missing answer never chooses a disclosure or a remedy.
     for facts in ({}, {"wants_anonymous": False}, {"labour_goal": "dispute"},

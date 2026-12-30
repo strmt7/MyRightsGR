@@ -323,10 +323,143 @@ internal val questions = listOf(
         Choice("past", "Διαφωνώ με την απόφαση και πέρασε πάνω από μήνας από την κοινοποίησή της", "I disagree but it’s been over a month since I was notified"),
         Choice("authority", "Ζήτησα επανεξέταση και περιμένω την απόφαση", "I’ve asked for a review and I’m waiting for a decision")
     )),
-    Question("tour_issue", "Τι πρόβλημα αντιμετωπίσατε στο οργανωμένο ταξίδι;", "What went wrong with your package holiday?", listOf(
-        Choice("info", "Δεν ήταν σαφές τι περιλάμβανε η τιμή", "It wasn’t clear what the price included"),
-        Choice("change", "Υπήρξε αλλαγή στην τιμή ή στους όρους του ταξιδιού", "The price or terms changed"),
-        Choice("service", "Δεν έλαβα υπηρεσία που είχα πληρώσει", "I didn’t get a service I paid for")
+    Question("tour_issue", "Τι θέλετε να μάθετε για το ταξίδι σας;", "What do you need help with on your trip?", listOf(
+        Choice("scope", "Δεν ξέρω αν η κράτησή μου θεωρείται πακέτο", "I’m not sure whether my booking counts as a package"),
+        Choice("info", "Θέλω να δω τι περιλαμβάνει η τιμή", "I want to check what the price covers"),
+        Choice("change", "Άλλαξε η τιμή ή το πρόγραμμα", "The price or itinerary changed"),
+        Choice("cancel", "Θέλω να ακυρώσω την κράτηση", "I want to cancel my booking"),
+        Choice("organiser", "Ο διοργανωτής ακύρωσε το ταξίδι", "The organiser cancelled my trip"),
+        Choice("transfer", "Θέλω να ταξιδέψει άλλος στη θέση μου", "I want someone else to take my place"),
+        Choice("booking", "Υπάρχει λάθος στην κράτηση", "There’s a mistake in my booking"),
+        Choice("service", "Κάτι που πλήρωσα έλειπε ή ήταν διαφορετικό", "Something I paid for was missing or different"),
+        Choice("help", "Χρειάζομαι βοήθεια στο ταξίδι ή για να επιστρέψω", "I need help while away or getting back"),
+        Choice("insolvency", "Το ταξιδιωτικό γραφείο έκλεισε και έχω ήδη πληρώσει", "The travel business closed after I paid"),
+        Choice("claim", "Θέλω να κάνω καταγγελία ή να ζητήσω αποζημίωση", "I want to complain or claim compensation")
+    )),
+    Question("tour_use", "Ποια περίπτωση ταιριάζει στο ταξίδι σας;", "Which best describes the trip?", listOf(
+        Choice("day", "Λιγότερες από 24 ώρες, χωρίς διανυκτέρευση", "Under 24 hours with no overnight stay"),
+        Choice("group", "Περιστασιακή εκδρομή χωρίς κέρδος μόνο για συγκεκριμένη ομάδα", "An occasional trip offered without profit to a limited group only"),
+        Choice("business", "Επαγγελματικό ταξίδι στο πλαίσιο γενικής συμφωνίας για μετακινήσεις", "Business travel booked under a general travel agreement"),
+        Choice("regular", "Καμία από αυτές", "None of these applies")
+    )),
+    Question("tour_mix", "Πώς συνδυάσατε τις υπηρεσίες;", "How did you book the services?", listOf(
+        Choice("single", "Έκλεισα μόνο ένα είδος υπηρεσίας, π.χ. μόνο ξενοδοχείο", "I only booked one type of service, such as a hotel"),
+        Choice("combo", "Μεταφορά και διαμονή μαζί ή σε συνολική τιμή", "Transport and accommodation together or for one total price"),
+        Choice("sites", "Με παρέπεμψαν από έναν ιστότοπο σε άλλον", "One site sent me to another"),
+        Choice("extra", "Διαμονή και μία δραστηριότητα, π.χ. ξενάγηση", "Accommodation and an activity, such as a tour"),
+        Choice("separate", "Έκανα τις επιλογές και τις πληρωμές χωριστά στην ίδια επίσκεψη", "I chose and paid separately in a single visit")
+    )),
+    Question("tour_link", "Πότε έγινε η δεύτερη κράτηση και τι διαβίβασε η πρώτη επιχείρηση;", "When did you book again and what did the first business pass on?", listOf(
+        Choice("full", "Μέσα σε 24 ώρες από την πρώτη επιβεβαίωση. Διαβιβάστηκαν όνομα, στοιχεία πληρωμής και email", "Within 24 hours of the first confirmation. My name, payment details and email were passed on"),
+        Choice("part", "Μέσα σε 24 ώρες, αλλά δεν διαβιβάστηκαν όλα αυτά ή δεν ξέρω", "Within 24 hours but some details weren’t shared or I’m unsure"),
+        Choice("late", "Πάνω από 24 ώρες μετά την πρώτη επιβεβαίωση", "More than 24 hours after the first confirmation")
+    )),
+    Question("tour_info", "Τι θέλετε να ελέγξετε στην προσφορά;", "What do you want to check in the offer?", listOf(
+        Choice("before", "Τι πρέπει να ξέρω πριν πληρώσω", "What I need to know before paying"),
+        Choice("fee", "Μου ζητούν επιπλέον χρήματα για κάτι που δεν ανέφεραν", "I’ve been charged extra for something they didn’t mention"),
+        Choice("copy", "Δεν έχω αντίγραφο της σύμβασης", "I don’t have a copy of the contract")
+    )),
+    Question("tour_kind", "Τι άλλαξε πριν από το ταξίδι;", "What changed before the trip?", listOf(
+        Choice("price", "Αυξήθηκε η τιμή", "The price went up"),
+        Choice("drop", "Μειώθηκε το κόστος, αλλά η τιμή έμεινε ίδια", "The costs fell but the price stayed the same"),
+        Choice("major", "Άλλαξε σημαντικά το πρόγραμμα ή δεν τηρείται ειδικός όρος που δέχτηκαν", "The itinerary changed significantly or they can’t meet an agreed special request"),
+        Choice("minor", "Άλλαξε κάτι μικρό ή δεν ξέρω πόσο σημαντική είναι η αλλαγή", "It’s a minor change or I’m unsure how important it is")
+    )),
+    Question("tour_notice", "Πότε σας ειδοποίησαν για την αύξηση;", "When did you hear about the increase?", listOf(
+        Choice("ahead", "Τουλάχιστον 20 ημέρες πριν αρχίσει το ταξίδι", "At least 20 days before the trip"),
+        Choice("late", "Λιγότερες από 20 ημέρες πριν αρχίσει το ταξίδι", "Less than 20 days before the trip"),
+        Choice("missing", "Δεν έχω γραπτή ειδοποίηση ή δεν θυμάμαι πότε έγινε", "I have no written notice or can’t recall the date")
+    )),
+    Question("tour_clause", "Η σύμβαση προβλέπει και αύξηση και μείωση και εξηγεί τον υπολογισμό;", "Does the contract allow both increases and reductions and explain the calculation?", listOf(
+        Choice("yes", "Ναι, τα αναφέρει όλα", "Yes, it covers all three"),
+        Choice("no", "Λείπει τουλάχιστον ένα από αυτά", "At least one is missing"),
+        Choice("unsure", "Δεν βρίσκω τον σχετικό όρο", "I can’t find that clause")
+    )),
+    Question("tour_percent", "Πόσο αυξήθηκε η συνολική τιμή του πακέτου;", "How much did the total package price increase?", listOf(
+        Choice("high", "Πάνω από 8%", "More than 8%"),
+        Choice("low", "Έως και 8%", "Up to and including 8%"),
+        Choice("unsure", "Δεν γνωρίζω το ποσοστό", "I don’t know the percentage")
+    )),
+    Question("tour_solution", "Τι έγινε με το πρόβλημα στο ταξίδι;", "What happened when you reported the problem?", listOf(
+        Choice("new", "Δεν το έχω αναφέρει ακόμη", "I haven’t reported it yet"),
+        Choice("urgent", "Δεν μπορούσα να περιμένω ή αρνήθηκαν να το διορθώσουν", "I couldn’t wait or they refused to fix it"),
+        Choice("expired", "Πέρασε ο εύλογος χρόνος που τους έδωσα", "The reasonable time I gave them has passed"),
+        Choice("offer", "Μου πρότειναν άλλη λύση", "They offered an alternative"),
+        Choice("back", "Έχω επιστρέψει και θέλω να διεκδικήσω χρήματα", "I’m back and want to make a claim")
+    )),
+    Question("tour_cancel", "Τι ισχύει στην περίπτωσή σας;", "Why are you thinking of cancelling?", listOf(
+        Choice("personal", "Άλλαξαν τα σχέδιά μου", "My plans have changed"),
+        Choice("risk", "Συνέβη κάτι σοβαρό στον προορισμό ή πολύ κοντά", "Something serious happened at or very near my destination"),
+        Choice("door", "Υπέγραψα εκτός καταστήματος με τον εκπρόσωπο παρόντα και το μετάνιωσα", "I signed away from the business premises with the representative present and changed my mind"),
+        Choice("online", "Έκλεισα το ταξίδι ηλεκτρονικά και άλλαξα γνώμη", "I booked online and changed my mind"),
+        Choice("started", "Το ταξίδι έχει ήδη αρχίσει", "The trip has already started")
+    )),
+    Question("tour_risk", "Τι γνωρίζατε όταν ακυρώσατε ή τι ισχύει τώρα αν δεν έχετε ακυρώσει ακόμη;", "What was known when you cancelled, or now if you haven’t cancelled yet?", listOf(
+        Choice("serious", "Επηρεάζεται σοβαρά το ταξίδι ή η μεταφορά στον προορισμό", "The trip or getting there is seriously affected"),
+        Choice("known", "Ο κίνδυνος ήταν ήδη γνωστός όταν έκλεισα το ταξίδι", "I knew about the risk when I booked"),
+        Choice("unknown", "Δεν ξέρω ακόμη πώς επηρεάζεται το ταξίδι", "I’m not sure how it affects the trip")
+    )),
+    Question("tour_door", "Πόσος χρόνος πέρασε από την υπογραφή;", "How long has it been since you signed?", listOf(
+        Choice("in_time", "Έως και 14 ημέρες", "14 days or less"),
+        Choice("past", "Πάνω από 14 ημέρες", "More than 14 days")
+    )),
+    Question("tour_reason", "Τι λόγο ανέφερε ο διοργανωτής;", "What reason did the organiser give?", listOf(
+        Choice("few", "Δεν συμπληρώθηκαν οι ελάχιστες συμμετοχές", "Too few people signed up"),
+        Choice("risk", "Επικαλέστηκε έκτακτες περιστάσεις", "It cited extraordinary circumstances"),
+        Choice("other", "Άλλος λόγος ή δεν μου εξήγησαν", "Another reason or no explanation")
+    )),
+    Question("tour_span", "Πόσο θα διαρκούσε το ταξίδι;", "How long was the trip meant to last?", listOf(
+        Choice("short", "Λιγότερο από 2 ημέρες", "Less than 2 days"),
+        Choice("week", "Από 2 έως και 6 ημέρες", "2 to 6 days inclusive"),
+        Choice("long", "Πάνω από 6 ημέρες", "More than 6 days")
+    )),
+    Question("tour_short_notice", "Σας ειδοποίησαν τουλάχιστον 48 ώρες πριν αρχίσει το ταξίδι;", "Did you get at least 48 hours’ notice before the trip?", listOf(
+        Choice("timely", "Ναι, με ειδοποίησαν εγκαίρως", "Yes, they notified me in time"),
+        Choice("late", "Όχι, με ειδοποίησαν αργότερα", "No, they notified me later")
+    )),
+    Question("tour_week_notice", "Σας ειδοποίησαν τουλάχιστον 7 ημέρες πριν αρχίσει το ταξίδι;", "Did you get at least 7 days’ notice before the trip?", listOf(
+        Choice("timely", "Ναι, με ειδοποίησαν εγκαίρως", "Yes, they notified me in time"),
+        Choice("late", "Όχι, με ειδοποίησαν αργότερα", "No, they notified me later")
+    )),
+    Question("tour_long_notice", "Σας ειδοποίησαν τουλάχιστον 20 ημέρες πριν αρχίσει το ταξίδι;", "Did you get at least 20 days’ notice before the trip?", listOf(
+        Choice("timely", "Ναι, με ειδοποίησαν εγκαίρως", "Yes, they notified me in time"),
+        Choice("late", "Όχι, με ειδοποίησαν αργότερα", "No, they notified me later")
+    )),
+    Question("tour_voucher", "Τι σας πρότειναν για τα χρήματα που πληρώσατε;", "What did they offer for the money you paid?", listOf(
+        Choice("voucher", "Μόνο κουπόνι για άλλο ταξίδι", "Only a voucher for another trip"),
+        Choice("money", "Περιμένω ακόμη να μου επιστρέψουν τα χρήματα", "I’m still waiting for the refund"),
+        Choice("paid", "Πήρα τα χρήματα και με ενδιαφέρει η αποζημίωση", "I’ve been refunded and want to ask about compensation")
+    )),
+    Question("tour_transfer", "Πόσες ημέρες πριν από το ταξίδι θα ενημερώσετε τον διοργανωτή;", "When will you notify the organiser of the change of traveller?", listOf(
+        Choice("early", "Τουλάχιστον 7 ημέρες πριν αρχίσει το ταξίδι", "At least 7 days before the trip"),
+        Choice("late", "Λιγότερες από 7 ημέρες πριν από το ταξίδι", "Less than 7 days before the trip")
+    )),
+    Question("tour_insurance", "Τι θέλετε να μάθετε για την ασφαλιστική κάλυψη;", "What’s the issue with the cover?", listOf(
+        Choice("policy", "Δεν ξέρω ποια ασφαλιστική καλύπτει το ταξίδι", "I don’t know which insurer covers the trip"),
+        Choice("before", "Είχα ακυρώσει για έκτακτο λόγο και ακόμη περίμενα την επιστροφή χρημάτων", "I’d cancelled because of extraordinary circumstances and was still owed a refund"),
+        Choice("abroad", "Είμαι ήδη στο ταξίδι και δεν έχω πώς να επιστρέψω", "I’m away and have no way back"),
+        Choice("linked", "Έχω συνδεδεμένες κρατήσεις με χωριστές συμβάσεις", "I have linked bookings with separate contracts")
+    )),
+    Question("tour_help", "Τι βοήθεια χρειάζεστε τώρα;", "What help do you need right now?", listOf(
+        Choice("local", "Να επικοινωνήσω με υπηρεσία ή να βρω άλλη μεταφορά", "I need to reach a service or find alternative transport"),
+        Choice("nights", "Δεν γίνεται η συμφωνημένη επιστροφή και χρειάζομαι διαμονή", "I can’t return as agreed and need a place to stay"),
+        Choice("charge", "Μου ζητούν να πληρώσω για τη βοήθεια", "I’m being charged for assistance")
+    )),
+    Question("tour_booking", "Πού έγινε το λάθος;", "Where did the error occur?", listOf(
+        Choice("agent", "Στην κράτηση που ανέλαβε το γραφείο", "The agency made the booking"),
+        Choice("site", "Στο σύστημα κρατήσεων", "In the booking system"),
+        Choice("mine", "Έδωσα λάθος στοιχείο", "I supplied an incorrect detail")
+    )),
+    Question("tour_action", "Τι θέλετε να ζητήσετε;", "What would you like to achieve?", listOf(
+        Choice("claim", "Μείωση τιμής ή αποζημίωση για υπηρεσία του πακέτου", "A price reduction or damages over a package service"),
+        Choice("domestic", "Διαμεσολάβηση με επιχείρηση στην Ελλάδα", "Mediation with a business in Greece"),
+        Choice("abroad", "Βοήθεια για διαφορά με επιχείρηση στο εξωτερικό", "Help with a dispute with a business abroad"),
+        Choice("check", "Έλεγχο του ταξιδιωτικού γραφείου", "An investigation into the agency")
+    )),
+    Question("tour_clock", "Πόσος χρόνος πέρασε από την ημερομηνία επιστροφής που γράφει η σύμβαση;", "How long has it been since the return date in the contract?", listOf(
+        Choice("recent", "Λιγότερο από 2 χρόνια", "Less than 2 years"),
+        Choice("older", "2 χρόνια ή περισσότερο", "2 years or more"),
+        Choice("missing", "Δεν ξέρω ποια ημερομηνία γράφει η σύμβαση", "I don’t know which date the contract gives")
     )),
     Question("lease_issue", "Τι πρόβλημα αντιμετωπίζετε με το ακίνητο που νοικιάζετε;", "What’s the issue with the place you rent?", listOf(
         Choice("defect", "Υπάρχει πρόβλημα στο ακίνητο", "There’s a problem with the property"),

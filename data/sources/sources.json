@@ -684,7 +684,7 @@
     "title_en": "Package travel",
     "url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_el.htm",
     "legal_reference": "Οδηγία (ΕΕ) 2015/2302",
-    "retrieved_at": "2026-12-27",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
@@ -1930,11 +1930,11 @@
   },
   {
     "id": "src_eu_tour",
-    "title_el": "Οδηγία 2015/2302 · Άρθρα 5, 10–11, 13–14",
-    "title_en": "Directive 2015/2302 · Articles 5, 10–11, 13–14",
+    "title_el": "Οδηγία 2015/2302 · Οργανωμένα ταξίδια",
+    "title_en": "Directive 2015/2302 · Package travel",
     "url": "https://publications.europa.eu/resource/cellar/d9dbbde8-9fd7-11e5-8781-01aa75ed71a1.0005.01/DOC_1",
     "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
-    "retrieved_at": "2026-12-29",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
@@ -1942,7 +1942,21 @@
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:37b694b602fe42c21cfaf1a009604e3d6c5469849a981c8b4094432a6b2264be",
     "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
-    "celex": "32015L2302"
+    "celex": "32015L2302",
+    "provisions": [
+      {
+        "article": "9",
+        "page": 15,
+        "text_el": "Η οδηγία της ΕΕ θεωρεί πάντοτε έγκαιρη την ειδοποίηση τουλάχιστον 7 ημέρες πριν από το ταξίδι. Αν μένει λιγότερος χρόνος, ζητήστε αμέσως γραπτή απάντηση. Το ελληνικό άρθρο 8 διατυπώνει διαφορετικά την προθεσμία.",
+        "text_en": "Under the EU directive, notice at least 7 days before the trip is always reasonable. With less time, request an immediate written reply. Article 8 of the Greek decree words the deadline differently.",
+        "guide_ids": [
+          "proc_tour_transfer"
+        ],
+        "read_with": [
+          "src_tour_decree"
+        ]
+      }
+    ]
   },
   {
     "id": "src_eu_terms",
@@ -5602,5 +5616,426 @@
     "review_status": "draft_needs_legal_review",
     "content_hash": "ref_only_oseth_forwarding",
     "legal_reference_en": "The portal forwards your report to the operator responsible for the service, depending on how you travelled."
+  },
+  {
+    "id": "src_tour_decree",
+    "title_el": "Π.Δ. 7/2018 · Οργανωμένα ταξίδια",
+    "title_en": "Presidential Decree 7/2018 · Package travel",
+    "url": "https://api.et.gr/apiFEK/1/2018/12/pdf#page=1",
+    "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:3337a5b0af3acf3bf83360330021294f9423baa9cc4f55c6ea8a0db74349e73e",
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "2",
+        "page": 1,
+        "text_el": "Για εκδρομή που διαρκεί λιγότερο από 24 ώρες χωρίς διανυκτέρευση δεν ισχύει το διάταγμα. Εξαιρούνται επίσης οι περιστασιακές, μη κερδοσκοπικές προσφορές σε περιορισμένη ομάδα και τα επαγγελματικά ταξίδια που αγοράζονται βάσει γενικής συμφωνίας για τέτοια ταξίδια.",
+        "text_en": "The decree excludes trips under 24 hours with no overnight stay. It also excludes occasional trips offered without profit to a limited group and business travel bought under a general business travel agreement.",
+        "guide_ids": [
+          "proc_tour_scope"
+        ]
+      },
+      {
+        "article": "3",
+        "page": 1,
+        "text_el": "Για να υπάρχει πακέτο χρειάζονται τουλάχιστον 2 διαφορετικά είδη υπηρεσιών για το ίδιο ταξίδι. Για παράδειγμα, πτήση και ξενοδοχείο με ενιαία σύμβαση, σε συνολική τιμή ή επιλεγμένα στο ίδιο σημείο πώλησης πριν συμφωνήσετε να πληρώσετε.",
+        "text_en": "A package needs at least 2 different types of travel service for the same trip. One example is a flight and hotel under a single contract, sold for a total price or selected at one point of sale before you agreed to pay.",
+        "guide_ids": [
+          "proc_tour_info",
+          "proc_tour_scope"
+        ]
+      },
+      {
+        "article": "4",
+        "page": 3,
+        "text_el": "Πριν κλείσετε το ταξίδι, ζητήστε το πρόγραμμα, τα στοιχεία του διοργανωτή, τη συνολική τιμή με φόρους, την προκαταβολή, τους όρους ακύρωσης και τον ελάχιστο αριθμό συμμετοχών. Αν κάποια έξοδα δεν μπορούν ακόμη να υπολογιστούν, ζητήστε εκτίμηση.",
+        "text_en": "Before booking, ask for the itinerary, the organiser’s details, the total price including taxes, the deposit, cancellation terms and minimum group size. Ask for an estimate of expenses that can’t yet be calculated.",
+        "guide_ids": [
+          "proc_tour_info",
+          "proc_tour_organiser"
+        ]
+      },
+      {
+        "article": "5",
+        "page": 4,
+        "text_el": "Αν πριν κλείσετε δεν σας ενημέρωσαν όπως έπρεπε για πρόσθετη χρέωση, δεν την οφείλετε. Τα βασικά στοιχεία της προσφοράς, όπως η τιμή και οι παροχές, δεσμεύουν τα μέρη εκτός αν συμφωνήσατε ρητά κάτι διαφορετικό.",
+        "text_en": "You don’t owe an extra charge if you weren’t properly told about it before booking. Key details of the offer, such as the price and services, are binding unless you expressly agreed otherwise.",
+        "guide_ids": [
+          "proc_tour_info"
+        ]
+      },
+      {
+        "article": "6",
+        "page": 4,
+        "text_el": "Ζητήστε αντίγραφο ή επιβεβαίωση της σύμβασης σε μορφή που μπορείτε να κρατήσετε. Αναζητήστε τις ειδικές απαιτήσεις που δέχτηκε ο διοργανωτής, τα στοιχεία της ασφαλιστικής και τον τρόπο άμεσης επικοινωνίας αν χρειαστείτε βοήθεια.",
+        "text_en": "Ask for a copy or confirmation of the contract in a form you can keep. Look for special requests the organiser accepted, the insurer’s details and a direct contact for help.",
+        "guide_ids": [
+          "proc_tour_info",
+          "proc_tour_change",
+          "proc_tour_insolvency",
+          "proc_tour_help",
+          "proc_tour_booking"
+        ]
+      },
+      {
+        "article": "7",
+        "page": 5,
+        "text_el": "Η επιχείρηση πρέπει να μπορεί να αποδείξει ότι σας έδωσε τις υποχρεωτικές πληροφορίες. Αν διαφωνείτε, ζητήστε να σας δείξει πότε και πώς σας ενημέρωσε.",
+        "text_en": "The business must be able to show it gave you the required information. If you disagree, ask when and how it told you.",
+        "guide_ids": [
+          "proc_tour_info"
+        ]
+      },
+      {
+        "article": "8",
+        "page": 5,
+        "text_el": "Για να ταξιδέψει άλλος στη θέση σας, πρέπει να πληροί όλους τους όρους της σύμβασης. Το ελληνικό διάταγμα ζητά να ειδοποιήσετε έγκαιρα τον διοργανωτή με τρόπο που να αποδεικνύεται και να διατηρείται, το αργότερο 7 ημέρες πριν αρχίσει το πακέτο.",
+        "text_en": "The person taking your place must meet all the booking conditions. Under the Greek decree, give the organiser timely notice in a form you can keep, no later than 7 days before the package starts.",
+        "guide_ids": [
+          "proc_tour_transfer"
+        ]
+      },
+      {
+        "article": "9",
+        "page": 5,
+        "text_el": "Για να αυξηθεί η τιμή, η σύμβαση πρέπει να προβλέπει ρητά αύξηση, δικαίωμα αντίστοιχης μείωσης και τρόπο υπολογισμού. Η αύξηση πρέπει να οφείλεται άμεσα σε αλλαγή του κόστους καυσίμων ή ενέργειας για τη μεταφορά, φόρων ή τελών τρίτων ή συναλλαγματικών ισοτιμιών.",
+        "text_en": "The contract must expressly allow price increases, give you a corresponding right to a reduction and explain the calculation. An increase must result directly from a change in transport fuel or energy costs, third-party taxes or fees, or exchange rates.",
+        "guide_ids": [
+          "proc_tour_change"
+        ]
+      },
+      {
+        "article": "10",
+        "page": 6,
+        "text_el": "Αν αλλάζει σημαντικά βασικό στοιχείο του ταξιδιού, δεν μπορεί να τηρηθεί ειδικός όρος που δέχτηκε ο διοργανωτής ή η αύξηση ξεπερνά το 8% της συνολικής τιμής, μπορείτε να δεχτείτε την αλλαγή ή να ακυρώσετε χωρίς χρέωση. Απαντήστε μέσα στην εύλογη προθεσμία που σας έδωσαν.",
+        "text_en": "If a main feature changes significantly, the organiser can’t meet an agreed special request, or the increase exceeds 8% of the total price, you can accept the change or cancel without a fee. Reply within the reasonable time the organiser gives you.",
+        "guide_ids": [
+          "proc_tour_change"
+        ]
+      },
+      {
+        "article": "11",
+        "page": 6,
+        "text_el": "Πριν αρχίσει το πακέτο, μπορείτε να ακυρώσετε. Ο διοργανωτής μπορεί να ζητήσει εύλογα και δικαιολογημένα ακυρωτικά. Αν ζητήσετε εξηγήσεις, πρέπει να αιτιολογήσει το ποσό. Η επιστροφή που σας οφείλει γίνεται χωρίς αδικαιολόγητη καθυστέρηση και το αργότερο μέσα σε 14 ημέρες από την ακύρωση.",
+        "text_en": "You can cancel before the package starts. The organiser can charge a reasonable, justifiable fee and must explain the amount if you ask. Any refund due must be paid without undue delay and within 14 days of cancellation.",
+        "guide_ids": [
+          "proc_tour_cancel"
+        ]
+      },
+      {
+        "article": "12",
+        "page": 7,
+        "text_el": "Ο διοργανωτής ευθύνεται για τις υπηρεσίες του πακέτου, ακόμη κι αν τις παρέχει άλλη επιχείρηση. Ενημερώστε τον μόλις διαπιστώσετε το πρόβλημα και ζητήστε να το διορθώσει μέσα σε εύλογο χρόνο. Μπορεί να αρνηθεί τη διόρθωση αν είναι αδύνατη ή το κόστος της είναι δυσανάλογο.",
+        "text_en": "The organiser is responsible for the services in the package even if another business provides them. Report the problem as soon as you notice it and give the organiser a reasonable time to put it right. It can refuse a fix if it’s impossible or disproportionately costly.",
+        "guide_ids": [
+          "proc_tour_service",
+          "proc_tour_help",
+          "proc_tour_claim"
+        ]
+      },
+      {
+        "article": "13",
+        "page": 8,
+        "text_el": "Ζητήστε μείωση της τιμής για το διάστημα που οι υπηρεσίες δεν ήταν όπως συμφωνήσατε. Αν ο διοργανωτής αποδείξει ότι ευθύνεστε εσείς, δεν δικαιούστε αυτή τη μείωση. Για πρόσθετη ζημιά εξηγήστε χωριστά τι χάσατε και πώς συνδέεται με το πρόβλημα.",
+        "text_en": "Ask for a price reduction for the time the services fell short of what you agreed. If the organiser proves you were responsible, you aren’t entitled to that reduction. For any further loss, say separately what you lost and how the problem caused it.",
+        "guide_ids": [
+          "proc_tour_change",
+          "proc_tour_service",
+          "proc_tour_claim"
+        ]
+      },
+      {
+        "article": "14",
+        "page": 8,
+        "text_el": "Για πρόβλημα στην εκτέλεση του πακέτου μπορείτε να γράψετε και στο γραφείο που σας το πούλησε. Πρέπει να διαβιβάσει το μήνυμα στον διοργανωτή χωρίς αδικαιολόγητη καθυστέρηση. Κρατήστε την ημερομηνία που το παρέλαβε το γραφείο. Μετρά και για τον διοργανωτή.",
+        "text_en": "If something went wrong with the services, you can also write to the agency that sold you the package. It must forward your message to the organiser without undue delay. Keep proof of when the agency received it. That date counts for the organiser too.",
+        "guide_ids": [
+          "proc_tour_service",
+          "proc_tour_claim"
+        ]
+      },
+      {
+        "article": "15",
+        "page": 8,
+        "text_el": "Ζητήστε αμέσως βοήθεια από τον διοργανωτή. Μπορεί να σας βοηθήσει να βρείτε άλλη μεταφορά, να επικοινωνήσετε με δικούς σας ανθρώπους ή να βρείτε υπηρεσίες υγείας, τοπικές αρχές και προξενική συνδρομή.",
+        "text_en": "Ask the organiser for help straight away. It can help you find alternative travel, contact someone back home or reach health services, local authorities and consular assistance.",
+        "guide_ids": [
+          "proc_tour_help"
+        ]
+      },
+      {
+        "article": "16",
+        "page": 8,
+        "text_el": "Αν ο διοργανωτής με έδρα στην Ελλάδα αδυνατεί να πληρώσει και γι’ αυτό δεν παρέχονται οι υπηρεσίες, ζητήστε από την ασφαλιστική να σας επιστρέψει όσα πληρώσατε γι’ αυτές. Αν το πακέτο περιλαμβάνει μεταφορά, η εγγύηση καλύπτει και την επιστροφή σας και, αν χρειαστεί, τη διαμονή μέχρι τότε.",
+        "text_en": "If your organiser is based in Greece and its insolvency prevents it from providing services, ask the insurer to refund what you paid for them. If transport is part of the package, the guarantee also covers getting you back and accommodation until then if needed.",
+        "guide_ids": [
+          "proc_tour_insolvency",
+          "proc_tour_help"
+        ]
+      },
+      {
+        "article": "18",
+        "page": 9,
+        "text_el": "Στον συνδεδεμένο ταξιδιωτικό διακανονισμό κάθε πάροχος κατά κανόνα ευθύνεται για τη δική του υπηρεσία. Αν έλειπε η υποχρεωτική ενημέρωση ή η προστασία από αφερεγγυότητα, ελέγξτε την παρ. 3. Τότε μπορεί να ισχύουν και δικαιώματα για μεταβίβαση, ακύρωση και εκτέλεση του ταξιδιού.",
+        "text_en": "With a linked travel arrangement each provider is generally responsible for its own service. If required information or insolvency protection was missing, check paragraph 3. Rights concerning transfer, cancellation and performance can also apply.",
+        "guide_ids": [
+          "proc_tour_scope",
+          "proc_tour_insolvency"
+        ]
+      },
+      {
+        "article": "19",
+        "page": 10,
+        "text_el": "Αν ο διοργανωτής εδρεύει εκτός Ευρωπαϊκού Οικονομικού Χώρου, γράψτε και στον πωλητή στην Ελλάδα. Για την εκτέλεση του πακέτου και την προστασία από αφερεγγυότητα ο πωλητής υπέχει τις υποχρεώσεις του διοργανωτή, εκτός αν αποδείξει ότι ο τελευταίος τις τηρεί. Ελέγξτε και το άρθρο 12.",
+        "text_en": "If the organiser is outside the European Economic Area, write to the seller in Greece too. The seller has the organiser’s duties for performance and insolvency protection unless it shows the organiser complies. Check Article 12 as well.",
+        "guide_ids": [
+          "proc_tour_insolvency"
+        ]
+      },
+      {
+        "article": "20",
+        "page": 10,
+        "text_el": "Η επιχείρηση ευθύνεται για τεχνικά σφάλματα του συστήματος που οφείλονται στην ίδια και για λάθη σε κράτηση που ανέλαβε να κάνει. Εξαιρούνται τα λάθη που οφείλονται σε εσάς ή σε αναπόφευκτες και έκτακτες περιστάσεις.",
+        "text_en": "The business is liable for technical faults in its booking system attributable to it and for mistakes in a booking it agreed to make. This excludes errors caused by you or by unavoidable and extraordinary circumstances.",
+        "guide_ids": [
+          "proc_tour_booking"
+        ]
+      },
+      {
+        "article": "22",
+        "page": 10,
+        "text_el": "Το ότι η επιχείρηση δηλώνει «απλός μεσάζων» δεν αρκεί για να απαλλαγεί από τις υποχρεώσεις της. Μετρά τι έκανε στην πράξη για να συνδυάσετε τις υπηρεσίες.",
+        "text_en": "Calling itself “just an intermediary” doesn’t release a business from its duties. Check what it actually did to help you combine the services.",
+        "guide_ids": [
+          "proc_tour_scope"
+        ]
+      },
+      {
+        "article": "23",
+        "page": 10,
+        "text_el": "Στην καταγγελία εξηγήστε τι δεν σας έδωσαν, για παράδειγμα την επιβεβαίωση της σύμβασης ή την αιτιολόγηση για τα ακυρωτικά που ζητήσατε. Οι υπηρεσίες τουρισμού μπορούν να επιβάλουν πρόστιμα για συγκεκριμένες παραβάσεις.",
+        "text_en": "In your complaint say what was missing, such as a contract confirmation or the explanation of cancellation fees you asked for. Tourism authorities can fine the business for specific breaches.",
+        "guide_ids": [
+          "proc_tour_cancel",
+          "proc_tour_claim"
+        ]
+      },
+      {
+        "article": "27",
+        "page": 16,
+        "text_el": "Ελέγξτε πότε κλείσατε το ταξίδι. Το διάταγμα αναφέρει ότι εφαρμόζεται σε συμβάσεις που συνάφθηκαν μετά την 1η Ιουλίου 2018.",
+        "text_en": "Check when you booked. The decree says it applies to contracts concluded after 1 July 2018.",
+        "guide_ids": [
+          "proc_tour_scope"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "src_tour_reform",
+    "title_el": "Οδηγία 2026/1024 · Πότε αλλάζουν οι κανόνες",
+    "title_en": "Directive 2026/1024 · When the rules change",
+    "url": "https://publications.europa.eu/resource/cellar/6c7b92cb-4a76-11f1-8095-01aa75ed71a1.0005.01/DOC_1#page=16",
+    "legal_reference": "Άρθρο 3 · Πότε τα κράτη μέλη οφείλουν να ενσωματώσουν και να εφαρμόσουν την οδηγία",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "public_domain_statute_reference",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:d0e0087d3335dcf2a7ab31d152dae2f709f62bc7df7aef2a6e48494577cbd7cb",
+    "legal_reference_en": "Article 3 · Dates for EU countries to transpose and apply the directive",
+    "celex": "32026L1024"
+  },
+  {
+    "id": "src_tour_complaints",
+    "title_el": "Υπουργείο Τουρισμού · Υποβολή παραπόνου",
+    "title_en": "Ministry of Tourism · How to complain",
+    "url": "https://mintour.gov.gr/parapona/",
+    "legal_reference": "Στη σελίδα «Παράπονα» θα βρείτε πώς να στείλετε την καταγγελία με τα δικαιολογητικά σας ή να την καταθέσετε από κοντά.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "ref_only_tour_complaints",
+    "legal_reference_en": "The page headed “Παράπονα” tells you how to send a complaint with supporting documents or deliver it in person."
+  },
+  {
+    "id": "src_tour_value",
+    "title_el": "ΔΕΕ C-396/21 · Μείωση τιμής για υπηρεσίες που έλειψαν",
+    "title_en": "CJEU C-396/21 · Price reduction for missing services",
+    "url": "https://publications.europa.eu/resource/cellar/6104b442-925f-11ed-b508-01aa75ed71a1.0005.04/DOC_1#page=12",
+    "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:b4ebc94677b98004b43fbd010ea3e0a54096655c46b925a57e672c9187571d9c",
+    "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+    "celex": "62021CJ0396",
+    "decision_date": "2023-01-12"
+  },
+  {
+    "id": "src_tour_cash",
+    "title_el": "ΔΕΕ C-407/21 · Επιστροφή χρημάτων ή κουπόνι",
+    "title_en": "CJEU C-407/21 · Refund or voucher",
+    "url": "https://publications.europa.eu/resource/cellar/197fe1a1-05d8-11ee-b12e-01aa75ed71a1.0005.04/DOC_1#page=19",
+    "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:dd9768ba9cce9646c0b1a235c37c010b65f238ccaba20a48a7a0715eebdf8a06",
+    "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+    "celex": "62021CJ0407",
+    "decision_date": "2023-06-08"
+  },
+  {
+    "id": "src_tour_warning",
+    "title_el": "ΔΕΕ C-83/22 · Ενημέρωση για ακύρωση χωρίς χρέωση",
+    "title_en": "CJEU C-83/22 · Information about free cancellation",
+    "url": "https://publications.europa.eu/resource/cellar/10932c4a-52db-11ee-9220-01aa75ed71a1.0006.04/DOC_1#page=15",
+    "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:e12da47aacb8162f86039f68c253ce29665327facf98961ed7377a62f01878e6",
+    "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+    "celex": "62022CJ0083",
+    "decision_date": "2023-09-14"
+  },
+  {
+    "id": "src_tour_risk",
+    "title_el": "ΔΕΕ C-299/22 · Κίνδυνος στον προορισμό",
+    "title_en": "CJEU C-299/22 · Risk at the destination",
+    "url": "https://publications.europa.eu/resource/cellar/39b5498a-d6e9-11ee-b9d9-01aa75ed71a1.0010.04/DOC_1#page=21",
+    "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:1633a9677097214d65d805904da425aa9b0fc9f7640bdf3332b908181cb90621",
+    "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+    "celex": "62022CJ0299",
+    "decision_date": "2024-02-29"
+  },
+  {
+    "id": "src_tour_notice",
+    "title_el": "ΔΕΕ C-546/22 · Πώς λαμβάνεται υπόψη μια ταξιδιωτική οδηγία",
+    "title_en": "CJEU C-546/22 · How travel advice affects cancellation",
+    "url": "https://publications.europa.eu/resource/cellar/99941450-8239-11ef-a67d-01aa75ed71a1.0009.04/DOC_1#page=12",
+    "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:7a091f20dfe4d657afaa49ad6c61b544ee4735fdd94cf9d7cdb00badd80f6af7",
+    "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+    "celex": "62022CJ0546",
+    "decision_date": "2024-10-04"
+  },
+  {
+    "id": "src_tour_assessment",
+    "title_el": "ΔΕΕ C-584/22 · Συνθήκες κατά την ακύρωση",
+    "title_en": "CJEU C-584/22 · Conditions at the time of cancellation",
+    "url": "https://publications.europa.eu/resource/cellar/3ae90e9b-d6e9-11ee-b9d9-01aa75ed71a1.0004.04/DOC_1#page=12",
+    "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:d3763d2963e144ff8bc51dd86e84fddd680c8e9806f1d9bfe0edfd9197994dd2",
+    "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+    "celex": "62022CJ0584",
+    "decision_date": "2024-02-29"
+  },
+  {
+    "id": "src_tour_guarantee",
+    "title_el": "ΔΕΕ C-771/22 · Αφερεγγυότητα μετά την ακύρωση",
+    "title_en": "CJEU C-771/22 · Insolvency after cancellation",
+    "url": "https://publications.europa.eu/resource/cellar/16a34bfa-4d8e-11ef-acbc-01aa75ed71a1.0010.04/DOC_1#page=24",
+    "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:d358749fdb3065ab524db89cfdee3372b4728a2ad0fd4aa193960911b4fd1b4d",
+    "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+    "celex": "62022CJ0771",
+    "decision_date": "2024-07-29"
+  },
+  {
+    "id": "src_tour_airline",
+    "title_el": "ΔΕΕ C-650/23 · Λάθος ενημέρωση για ακύρωση πτήσης",
+    "title_en": "CJEU C-650/23 · Incorrect flight cancellation notice",
+    "url": "https://publications.europa.eu/resource/cellar/16a92aab-8c67-11ef-a130-01aa75ed71a1.0009.04/DOC_1#page=13",
+    "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:73a659efdece376352f101d82992d8e6c0675783ef5795cb215bd0482f30d3bd",
+    "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+    "celex": "62023CJ0650",
+    "decision_date": "2024-10-17"
+  },
+  {
+    "id": "src_tour_association",
+    "title_el": "ΔΕΕ C-445/24 · Κράτηση από σύλλογο για τα μέλη του",
+    "title_en": "CJEU C-445/24 · Association booking for its members",
+    "url": "https://publications.europa.eu/resource/cellar/142566f3-c074-11f0-a612-01aa75ed71a1.0010.04/DOC_1#page=14",
+    "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:9afb584168d2229c59f9a08aa97a79c9736509aadcad948ca63e590bd02043aa",
+    "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+    "celex": "62024CJ0445",
+    "decision_date": "2025-11-13"
+  },
+  {
+    "id": "src_tour_loss",
+    "title_el": "ΔΕΕ C-469/24 · Πότε δικαιολογείται πλήρης επιστροφή",
+    "title_en": "CJEU C-469/24 · When a full refund is justified",
+    "url": "https://publications.europa.eu/resource/cellar/6d2b3d2e-afef-11f0-b37f-01aa75ed71a1.0005.04/DOC_1#page=18",
+    "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+    "retrieved_at": "2026-12-30",
+    "effective_from": null,
+    "effective_to": null,
+    "next_review": "2027-01-24",
+    "reuse_status": "original_summary_link_only",
+    "review_status": "draft_needs_legal_review",
+    "content_hash": "sha256:697c7563ef1ade5cc552e33ebfbea773bc6483ba3da63cd54632e0474cbe0df9",
+    "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+    "celex": "62024CJ0469",
+    "decision_date": "2025-10-23"
   }
 ]

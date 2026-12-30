@@ -1,5 +1,7 @@
 package gr.myrights.app.ui
 
+import gr.myrights.app.data.CatalogVerifier
+import java.io.File
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -53,6 +55,23 @@ class GuideAnswerTest {
             assertNull(requireNotNull(question.suggestAnswer("ναι", facts)).value)
             assertEquals("", question.suggestAnswer("Δεν γνωρίζω", facts)?.value)
             assertNull(requireNotNull(question.suggestAnswer("same", facts) { "same" }).value)
+        }
+    }
+
+    @Test fun translatedChoiceLabelsWorkAsAnswersButQuestionsNeverDo() {
+        for (language in Translations.languages) {
+            val pack = CatalogVerifier.json.decodeFromString<Map<String, String>>(
+                File("src/main/assets/languages/$language.json").readText()
+            )
+            for (question in questions) {
+                for (option in question.options) {
+                    val label = pack.getValue(option.en)
+                    val answer = question.suggestAnswer(label, facts, pack::getValue)
+                    assertEquals("$language ${question.key} $label", option.id, answer?.value)
+                    assertNull(question.suggestAnswer("$label?", facts, pack::getValue))
+                    assertNull(question.suggestAnswer("$label;", facts, pack::getValue))
+                }
+            }
         }
     }
 

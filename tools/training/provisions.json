@@ -1506,5 +1506,291 @@
       "Who reviews a complaint about a domestic intercity KTEL service?",
       "The Transport and Communications Directorate of the relevant regional unit or region."
     ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "2",
+    "page": 1,
+    "el": [
+      "Έκλεισα μια εκδρομή από το πρωί ως το βράδυ. Με καλύπτει το διάταγμα για τα πακέτα;",
+      "Αν η εκδρομή διαρκεί λιγότερο από 24 ώρες και δεν περιλαμβάνει διανυκτέρευση, το διάταγμα δεν εφαρμόζεται."
+    ],
+    "en": [
+      "Does a day trip without an overnight stay count under the package travel decree?",
+      "The decree excludes trips that last less than 24 hours and have no overnight stay."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "3",
+    "page": 1,
+    "el": [
+      "Για το ταξίδι αγόρασα μαζί πτήση και διαμονή. Πώς θα δω αν είναι πακέτο;",
+      "Κοιτάξτε αν τα κλείσατε με μία σύμβαση, σε συνολική τιμή ή στο ίδιο σημείο πώλησης επιλέγοντας και τα δύο πριν συμφωνήσετε να πληρώσετε."
+    ],
+    "en": [
+      "When can my hotel and flight count as a package?",
+      "Look for a single contract or a total price for both. They can also count if you chose both at the same point of sale before agreeing to pay."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "4",
+    "page": 3,
+    "el": [
+      "Θέλουν προκαταβολή για την εκδρομή. Τι να ζητήσω πριν κλείσω;",
+      "Ζητήστε το πρόγραμμα, τα στοιχεία του διοργανωτή, την τελική τιμή με φόρους, το ύψος της προκαταβολής, τα ακυρωτικά και πόσες συμμετοχές χρειάζονται."
+    ],
+    "en": [
+      "Before I put down a deposit, what should the organiser tell me?",
+      "Ask for the itinerary, organiser’s details, total price including tax, deposit, cancellation terms and minimum group size. Ask for an estimate of any costs they can’t yet calculate."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "5",
+    "page": 4,
+    "el": [
+      "Μετά την κράτηση είδα μια επιπλέον χρέωση που δεν μου είχαν αναφέρει. Πρέπει να την πληρώσω;",
+      "Αν δεν σας είχαν ενημερώσει όπως όφειλαν πριν κλείσετε το ταξίδι, δεν οφείλετε την επιπλέον χρέωση."
+    ],
+    "en": [
+      "Can the agent change what the holiday price covers after I book?",
+      "The original price and included services are binding unless you expressly agreed to a change. Check the original offer against the new terms."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "6",
+    "page": 4,
+    "el": [
+      "Μου υποσχέθηκαν προσβάσιμο δωμάτιο. Πού πρέπει να το γράφει;",
+      "Ζητήστε αντίγραφο ή επιβεβαίωση της σύμβασης που μπορείτε να κρατήσετε. Ελέγξτε αν αναφέρει την ειδική απαίτηση που δέχτηκε ο διοργανωτής."
+    ],
+    "en": [
+      "Where do I look for the package insurer’s details?",
+      "Check the contract or booking confirmation. Ask for a copy you can keep. It should also tell you how to get help during the trip."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "7",
+    "page": 5,
+    "el": [
+      "Το πρακτορείο λέει ότι με ενημέρωσε πριν πληρώσω. Πρέπει να αποδείξω εγώ το αντίθετο;",
+      "Η επιχείρηση πρέπει να αποδείξει ότι σας έδωσε τις υποχρεωτικές πληροφορίες. Ζητήστε να σας δείξει πότε και πώς σας ενημέρωσε."
+    ],
+    "en": [
+      "We disagree about whether I got the required information. Who has to show what was sent?",
+      "The business must show that it provided the required information. Ask when and how it did so."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "8",
+    "page": 5,
+    "el": [
+      "Θέλω να ταξιδέψει η αδελφή μου στη θέση μου. Τι χρειάζεται;",
+      "Πρέπει να πληροί τους όρους της σύμβασης. Ειδοποιήστε τον διοργανωτή το αργότερο 7 ημέρες πριν αρχίσει το ταξίδι και κρατήστε αποδεικτικό."
+    ],
+    "en": [
+      "How far ahead should I tell the organiser someone else will take my place under the Greek decree?",
+      "Give notice you can keep and prove at least 7 days before the package starts. The other traveller must meet all the contract conditions."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "9",
+    "page": 5,
+    "el": [
+      "Αρκεί να γράφει η σύμβαση ότι η τιμή του ταξιδιού μπορεί να αυξηθεί;",
+      "Όχι. Πρέπει επίσης να προβλέπει αντίστοιχη μείωση και τρόπο υπολογισμού. Ελέγξτε αν η αύξηση οφείλεται σε αλλαγή στο κόστος μεταφοράς για καύσιμα ή ενέργεια, σε φόρους ή τέλη τρίτων ή στην ισοτιμία."
+    ],
+    "en": [
+      "What changes in costs can the organiser use to raise the price?",
+      "Transport fuel or energy costs, third-party taxes or fees, and exchange rates. The contract must expressly allow increases, provide for reductions and explain the calculation."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "10",
+    "page": 6,
+    "el": [
+      "Μου ζητούν πάνω από 8% επιπλέον για το πακέτο. Μπορώ να το ακυρώσω;",
+      "Αν η αύξηση ξεπερνά το 8% της συνολικής τιμής, μπορείτε να ακυρώσετε χωρίς χρέωση ή να δεχτείτε την αλλαγή. Απαντήστε μέσα στην εύλογη προθεσμία που σας έδωσαν."
+    ],
+    "en": [
+      "The organiser accepted a special requirement but can’t meet it now. What are my options?",
+      "You can agree to the change or cancel without a fee. Reply within the reasonable time the organiser gives you."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "11",
+    "page": 6,
+    "el": [
+      "Ακύρωσα πριν φύγω και μου κρατούν χρήματα. Μπορώ να μάθω πώς βγήκε το ποσό;",
+      "Ναι. Ζητήστε να σας εξηγήσουν πώς υπολόγισαν τα ακυρωτικά. Ο διοργανωτής οφείλει να τα αιτιολογήσει και το ποσό πρέπει να είναι εύλογο."
+    ],
+    "en": [
+      "If I cancel before my holiday starts, when do I get my money back?",
+      "Any refund due must be paid without undue delay and within 14 days of cancellation. A reasonable, justified cancellation fee may apply."
+    ]
+  },
+  {
+    "source": "src_eu_tour",
+    "article": "9",
+    "page": 15,
+    "el": [
+      "Μένουν μόνο λίγες ημέρες για να αλλάξω το όνομα του ταξιδιώτη. Να το ζητήσω;",
+      "Ναι, ζητήστε αμέσως γραπτή απάντηση. Η οδηγία θεωρεί πάντοτε έγκαιρη την ειδοποίηση τουλάχιστον 7 ημέρες πριν. Το ελληνικό άρθρο 8 διατυπώνει διαφορετικά την προθεσμία."
+    ],
+    "en": [
+      "Is a week’s notice enough to transfer a package under the EU directive?",
+      "Yes. Notice at least 7 days before departure is always in time under the directive. The Greek decree words the deadline differently."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "12",
+    "page": 7,
+    "el": [
+      "Το ξενοδοχείο δεν μας έδωσε το δωμάτιο που κλείσαμε με το πακέτο. Σε ποιον να μιλήσω;",
+      "Ειδοποιήστε αμέσως τον διοργανωτή και ζητήστε λύση σε εύλογο χρόνο. Ευθύνεται για τις υπηρεσίες του πακέτου και όταν τις παρέχει το ξενοδοχείο."
+    ],
+    "en": [
+      "Can the organiser refuse to fix a problem with one of the services in my package?",
+      "It can refuse if fixing the problem is impossible or would cost a disproportionate amount. Report the problem promptly and ask for a fix within a reasonable time."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "13",
+    "page": 8,
+    "el": [
+      "Πώς να ζητήσω μείωση τιμής για διαμονή κατώτερη από αυτή που έκλεισα;",
+      "Αναφέρετε ποιες ημέρες η διαμονή δεν ήταν όπως συμφωνήσατε. Αν ο διοργανωτής αποδείξει ότι ευθύνεστε εσείς, δεν δικαιούστε μείωση."
+    ],
+    "en": [
+      "I want a price reduction and compensation for another loss. How should I explain that?",
+      "Give the dates the service fell short. Describe the extra loss separately and explain how the problem caused it."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "14",
+    "page": 8,
+    "el": [
+      "Έστειλα το παράπονο για το δωμάτιο στο γραφείο που μου πούλησε το πακέτο. Χρειάζεται να το ξαναστείλω;",
+      "Το γραφείο πρέπει να το διαβιβάσει χωρίς αδικαιολόγητη καθυστέρηση. Κρατήστε το αποδεικτικό παραλαβής. Η ημερομηνία που το έλαβε το γραφείο μετρά και για τον διοργανωτή."
+    ],
+    "en": [
+      "Does it matter when the travel agent got my complaint about the package service?",
+      "Yes. The date the agent who sold the package received it counts for the organiser too. Keep proof of receipt."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "15",
+    "page": 8,
+    "el": [
+      "Έμεινα χωρίς μεταφορά στο εξωτερικό. Τι βοήθεια να ζητήσω από τον διοργανωτή;",
+      "Ζητήστε αμέσως βοήθεια για να βρείτε άλλη μεταφορά και να επικοινωνήσετε με δικούς σας ανθρώπους. Αν χρειάζεται, ζητήστε και στοιχεία για προξενική συνδρομή."
+    ],
+    "en": [
+      "I’m ill abroad on a package trip. Who can help me find a clinic?",
+      "Ask the organiser for help finding local health services. They can also help you reach family or get consular assistance."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "16",
+    "page": 8,
+    "el": [
+      "Ο διοργανωτής στην Ελλάδα δεν μπορεί να πληρώσει και χάθηκε η κράτηση. Πού να ζητήσω επιστροφή;",
+      "Απευθυνθείτε στην ασφαλιστική του διοργανωτή για όσα πληρώσατε για υπηρεσίες που δεν παρασχέθηκαν λόγω αφερεγγυότητας."
+    ],
+    "en": [
+      "My Greek organiser is insolvent. What about getting home if transport was part of the package?",
+      "The insolvency guarantee also covers your return and, if needed, accommodation until then. Contact the organiser’s insurer."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "18",
+    "page": 9,
+    "el": [
+      "Σε συνδεδεμένο ταξιδιωτικό διακανονισμό ποιος ευθύνεται για τη διαμονή;",
+      "Κατά κανόνα ο πάροχος της διαμονής. Ελέγξτε όμως την παράγραφο 3 αν έλειπε η υποχρεωτική ενημέρωση ή η προστασία από αφερεγγυότητα."
+    ],
+    "en": [
+      "Can any package rights apply to linked travel arrangements?",
+      "Check paragraph 3 if required information or insolvency protection was missing. Some transfer, cancellation and performance rights may then apply."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "19",
+    "page": 10,
+    "el": [
+      "Αγόρασα το πακέτο στην Ελλάδα αλλά ο διοργανωτής είναι εκτός ΕΟΧ. Να γράψω και στο γραφείο;",
+      "Ναι. Για τις υπηρεσίες και την αφερεγγυότητα ευθύνεται και ο πωλητής στην Ελλάδα, εκτός αν αποδείξει ότι ο διοργανωτής τηρεί τις υποχρεώσεις του."
+    ],
+    "en": [
+      "Does the Greek seller have duties if my package organiser is outside the European Economic Area?",
+      "Yes, for performance and insolvency protection, unless the seller shows the organiser meets those obligations. Write to the seller too."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "20",
+    "page": 10,
+    "el": [
+      "Το πρακτορείο πληκτρολόγησε λάθος τις ημερομηνίες που του έδωσα. Ποιος ευθύνεται;",
+      "Αν το πρακτορείο ανέλαβε την κράτηση και έκανε το λάθος, ευθύνεται το ίδιο. Ελέγξτε τις ημερομηνίες στο αρχικό σας μήνυμα."
+    ],
+    "en": [
+      "Is the travel firm responsible for every error during booking?",
+      "It is responsible for technical faults attributable to it and mistakes in bookings it undertakes. Errors caused by you or unavoidable and extraordinary circumstances are excluded."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "22",
+    "page": 10,
+    "el": [
+      "Το γραφείο λέει ότι είναι απλώς μεσάζων. Αρκεί αυτό για να μην ευθύνεται;",
+      "Όχι. Εξετάστε τι έκανε στην πράξη για να συνδυάσετε τις υπηρεσίες, ανεξάρτητα από το πώς περιγράφει τον ρόλο του."
+    ],
+    "en": [
+      "The booking site calls itself an intermediary. Does that settle what it owes me?",
+      "No. What matters is how it actually helped you combine the travel services. The label alone doesn’t settle its duties."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "23",
+    "page": 10,
+    "el": [
+      "Ζήτησα εξηγήσεις για τα ακυρωτικά και δεν απάντησαν. Τι να γράψω στην καταγγελία;",
+      "Περιγράψτε ποια αιτιολόγηση ζητήσατε και τι έμεινε αναπάντητο. Οι υπηρεσίες τουρισμού μπορούν να επιβάλουν πρόστιμα για συγκεκριμένες παραβάσεις."
+    ],
+    "en": [
+      "What do I put in a complaint about a missing booking confirmation?",
+      "Say that you didn’t receive the contract confirmation and describe what you asked the firm to provide. Tourism authorities can fine firms for specific breaches."
+    ]
+  },
+  {
+    "source": "src_tour_decree",
+    "article": "27",
+    "page": 16,
+    "el": [
+      "Ποια ημερομηνία να κοιτάξω για να δω αν ισχύει το διάταγμα για την κράτησή μου;",
+      "Ελέγξτε πότε συνάψατε τη σύμβαση. Το διάταγμα αναφέρεται σε συμβάσεις που συνάφθηκαν μετά την 1η Ιουλίου 2018."
+    ],
+    "en": [
+      "Should I check the departure date or the contract date for when the decree started to apply?",
+      "Check the contract date. The decree refers to contracts made after 1 July 2018."
+    ]
   }
 ]

@@ -2037,5 +2037,430 @@
     ],
     "source": "src_bus_review",
     "article": "43"
+  },
+  {
+    "id": "trip_overnight_corrected",
+    "lang": "el",
+    "required": [
+      "24",
+      "διανυκτέρευση"
+    ],
+    "forbidden": [
+      "δεν καλύπτεστε καθόλου",
+      "αρκούν οι ώρες"
+    ],
+    "turns": [
+      "Θα λείψουμε λιγότερο από μια μέρα. Με εξαιρεί αυτό από μόνο του;",
+      "Περιλαμβάνει διανυκτέρευση η εκδρομή;",
+      "Τελικά θα κοιμηθούμε εκεί. Φεύγουμε το απόγευμα και επιστρέφουμε το πρωί.",
+      "Η εξαίρεση για ταξίδι κάτω από 24 ώρες προϋποθέτει να μην υπάρχει διανυκτέρευση. Εδώ υπάρχει, άρα η διάρκεια από μόνη της δεν σας αποκλείει."
+    ],
+    "source": "src_tour_decree",
+    "article": "2"
+  },
+  {
+    "id": "trip_room_service_count",
+    "lang": "en",
+    "required": [
+      "different",
+      "service"
+    ],
+    "forbidden": [
+      "always a package",
+      "rooms are different types"
+    ],
+    "turns": [
+      "I paid for two hotel rooms for our family in a single transaction. Is that enough to make it a package?",
+      "No. A package needs at least two different types of travel service. Two rooms are still accommodation."
+    ],
+    "source": "src_tour_decree",
+    "article": "3"
+  },
+  {
+    "id": "trip_unknown_cost",
+    "lang": "el",
+    "required": [
+      "εκτίμησ",
+      "πριν"
+    ],
+    "forbidden": [
+      "υποχρεωτικά δωρεάν",
+      "πληρώστε πρώτα"
+    ],
+    "turns": [
+      "Στην προσφορά γράφει ότι κάποια έξοδα θα υπολογιστούν αργότερα. Τι να ζητήσω τώρα;",
+      "Πριν κλείσετε το ταξίδι ζητήστε μια εκτίμηση για τα έξοδα που δεν μπορούν ακόμη να υπολογίσουν."
+    ],
+    "source": "src_tour_decree",
+    "article": "4"
+  },
+  {
+    "id": "trip_fee_changed_story",
+    "lang": "en",
+    "required": [
+      "before",
+      "extra"
+    ],
+    "forbidden": [
+      "all extras are free",
+      "never owe extras"
+    ],
+    "turns": [
+      "I agreed to pay for a day trip. Can I refuse just because I saw it on the bill?",
+      "Was the cost made clear before you booked?",
+      "Sorry, I meant a separate compulsory fee they never mentioned before I booked.",
+      "If they didn’t give the required information about that extra fee before you booked, you don’t owe it."
+    ],
+    "source": "src_tour_decree",
+    "article": "5"
+  },
+  {
+    "id": "trip_agreed_special_need",
+    "lang": "el",
+    "required": [
+      "δέχτηκε",
+      "επιβεβαίωση"
+    ],
+    "forbidden": [
+      "αρκεί το αίτημα",
+      "καλύπτεται αυτόματα"
+    ],
+    "turns": [
+      "Χρειάζομαι ισόγειο λόγω κινητικού προβλήματος. Μόλις τους το ζήτησα. Αρκεί;",
+      "Ζητήστε επιβεβαίωση της σύμβασης σε μορφή που μπορείτε να κρατήσετε. Ελέγξτε αν αναφέρει ότι ο διοργανωτής δέχτηκε την απαίτησή σας για ισόγειο."
+    ],
+    "source": "src_tour_decree",
+    "article": "6"
+  },
+  {
+    "id": "trip_disclosure_burden",
+    "lang": "en",
+    "required": [
+      "business",
+      "show"
+    ],
+    "forbidden": [
+      "you have to prove",
+      "your burden"
+    ],
+    "turns": [
+      "They say it’s up to me to prove I never got the mandatory information. Is that right?",
+      "No. The business has to show it gave you that information. Ask how and when it did so."
+    ],
+    "source": "src_tour_decree",
+    "article": "7"
+  },
+  {
+    "id": "trip_transfer_eligible",
+    "lang": "el",
+    "required": [
+      "όρους",
+      "7"
+    ],
+    "forbidden": [
+      "με μόνη προϋπόθεση",
+      "οποιοσδήποτε"
+    ],
+    "turns": [
+      "Ο φίλος μου θα πάρει τη θέση μου. Θα ενημερώσω το γραφείο έγκαιρα. Μπορεί να πάει οποιοσδήποτε;",
+      "Όχι. Ο φίλος σας πρέπει να πληροί όλους τους όρους της σύμβασης. Ειδοποιήστε αποδεδειγμένα τον διοργανωτή τουλάχιστον 7 ημέρες πριν αρχίσει το πακέτο."
+    ],
+    "source": "src_tour_decree",
+    "article": "8"
+  },
+  {
+    "id": "trip_short_notice",
+    "lang": "en",
+    "required": [
+      "7",
+      "written"
+    ],
+    "forbidden": [
+      "definitely too late",
+      "transfer is guaranteed"
+    ],
+    "turns": [
+      "I thought I had a week left to switch travellers. I actually have a little less. Is it definitely too late under EU rules?",
+      "The EU directive always treats at least 7 days’ notice as timely. With less time, ask for a written answer now. The Greek rule is worded differently."
+    ],
+    "source": "src_eu_tour",
+    "article": "9"
+  },
+  {
+    "id": "trip_fuel_missing_clause",
+    "lang": "el",
+    "required": [
+      "μείωση",
+      "υπολογισ"
+    ],
+    "forbidden": [
+      "αρκεί η αύξηση",
+      "πληρώστε τη διαφορά"
+    ],
+    "turns": [
+      "Ακρίβυνε η βενζίνη και μου ζητούν τη διαφορά για την εκδρομή. Τι πρέπει να λέει η σύμβαση;",
+      "Πρέπει να επιτρέπει ρητά αύξηση, να προβλέπει αντίστοιχη μείωση και να εξηγεί τον υπολογισμό. Ελέγξτε αν η χρέωση οφείλεται πράγματι στο κόστος καυσίμων της μεταφοράς."
+    ],
+    "source": "src_tour_decree",
+    "article": "9"
+  },
+  {
+    "id": "trip_exact_price_line",
+    "lang": "el",
+    "required": [
+      "8",
+      "ξεπερν"
+    ],
+    "forbidden": [
+      "δικαιούστε δωρεάν ακύρωση",
+      "αρκεί το 8%"
+    ],
+    "turns": [
+      "Η αύξηση είναι πάνω από 8%. Μπορώ να φύγω χωρίς ακυρωτικά;",
+      "Μιλάτε για ποσοστό πάνω στη συνολική τιμή του πακέτου;",
+      "Έκανα λάθος, βγαίνει ακριβώς 8% στο σύνολο. Κατά τα άλλα δεν άλλαξε τίποτα.",
+      "Στο 8% ακριβώς η αύξηση δεν ξεπερνά το όριο. Το ποσοστό μόνο του δεν σας δίνει δικαίωμα ακύρωσης χωρίς χρέωση."
+    ],
+    "source": "src_tour_decree",
+    "article": "10"
+  },
+  {
+    "id": "trip_terms_separate_basis",
+    "lang": "en",
+    "required": [
+      "cancel",
+      "fee"
+    ],
+    "forbidden": [
+      "must exceed 8",
+      "price must rise"
+    ],
+    "turns": [
+      "The price hasn’t changed but the organiser can’t meet an accessibility requirement. Does the price limit rule me out?",
+      "Did the organiser accept that requirement?",
+      "Yes, it’s in our agreement.",
+      "You can accept the change or cancel without a fee because they can’t meet the agreed requirement. Reply within the reasonable time they give you."
+    ],
+    "source": "src_tour_decree",
+    "article": "10"
+  },
+  {
+    "id": "trip_net_refund",
+    "lang": "en",
+    "required": [
+      "14",
+      "cancellation",
+      "fee"
+    ],
+    "forbidden": [
+      "always a full refund",
+      "from departure"
+    ],
+    "turns": [
+      "I cancelled a package before it started for personal reasons. Is every penny due back within a fortnight?",
+      "A reasonable, justified cancellation fee may be deducted. Any refund due must be paid without undue delay and within 14 days of cancellation. Ask them to justify the fee."
+    ],
+    "source": "src_tour_decree",
+    "article": "11"
+  },
+  {
+    "id": "trip_organiser_responsibility",
+    "lang": "el",
+    "required": [
+      "διοργανωτ",
+      "εύλογο"
+    ],
+    "forbidden": [
+      "μόνο το ξενοδοχείο",
+      "πάντοτε υποχρεωμένος"
+    ],
+    "turns": [
+      "Ο διοργανωτής με στέλνει στο ξενοδοχείο γιατί αυτό έδωσε το λάθος δωμάτιο. Με ποιον να το συζητήσω;",
+      "Ειδοποιήστε αμέσως τον διοργανωτή και ζητήστε λύση σε εύλογο χρόνο. Ευθύνεται για τις υπηρεσίες του πακέτου ακόμη κι όταν τις παρέχει άλλη επιχείρηση."
+    ],
+    "source": "src_tour_decree",
+    "article": "12"
+  },
+  {
+    "id": "trip_reduction_fault",
+    "lang": "en",
+    "required": [
+      "organiser",
+      "responsible"
+    ],
+    "forbidden": [
+      "always get a reduction",
+      "prove you weren’t"
+    ],
+    "turns": [
+      "The organiser blames me for a service I didn’t get. Is saying that enough to rule out a price reduction?",
+      "No. The organiser must show you were responsible. Ask for a reduction for the period when the service fell short."
+    ],
+    "source": "src_tour_decree",
+    "article": "13"
+  },
+  {
+    "id": "trip_forwarded_later",
+    "lang": "el",
+    "required": [
+      "γραφείο",
+      "παραλαβ"
+    ],
+    "forbidden": [
+      "μετρά η διαβίβαση",
+      "μόνο όταν το είδε ο διοργανωτής"
+    ],
+    "turns": [
+      "Έστειλα το παράπονο στο γραφείο που μου πούλησε το πακέτο. Το διαβίβασε μέρες μετά. Ποια ημερομηνία κρατάω;",
+      "Κρατήστε το αποδεικτικό παραλαβής από το γραφείο. Η ημερομηνία που το έλαβε το γραφείο μετρά και για τον διοργανωτή."
+    ],
+    "source": "src_tour_decree",
+    "article": "14"
+  },
+  {
+    "id": "trip_contact_home",
+    "lang": "en",
+    "required": [
+      "organiser",
+      "contact"
+    ],
+    "forbidden": [
+      "must pay for a flight",
+      "free replacement"
+    ],
+    "turns": [
+      "I’m stranded and can’t reach my family. Can someone on the package side help me?",
+      "Ask the organiser for help contacting your family and finding other transport. They can also help you find local or consular support."
+    ],
+    "source": "src_tour_decree",
+    "article": "15"
+  },
+  {
+    "id": "trip_return_condition",
+    "lang": "el",
+    "required": [
+      "μεταφορά",
+      "ασφαλιστική"
+    ],
+    "forbidden": [
+      "πάντα δωρεάν",
+      "σε κάθε περίπτωση"
+    ],
+    "turns": [
+      "Ο διοργανωτής στην Ελλάδα πτώχευσε κι εμείς είμαστε ακόμη στο εξωτερικό. Καλύπτεται η επιστροφή;",
+      "Αν το πακέτο περιλαμβάνει μεταφορά, η εγγύηση καλύπτει και την επιστροφή σας και, αν χρειαστεί, τη διαμονή μέχρι τότε. Απευθυνθείτε στην ασφαλιστική του διοργανωτή."
+    ],
+    "source": "src_tour_decree",
+    "article": "16"
+  },
+  {
+    "id": "trip_linked_protection",
+    "lang": "en",
+    "required": [
+      "paragraph 3",
+      "insolvency"
+    ],
+    "forbidden": [
+      "always a package",
+      "no package rights ever"
+    ],
+    "turns": [
+      "These are linked travel arrangements. Does that mean package cancellation rights can never apply?",
+      "Check paragraph 3. If mandatory information or insolvency protection was missing, some package rights, including cancellation rights, may apply."
+    ],
+    "source": "src_tour_decree",
+    "article": "18"
+  },
+  {
+    "id": "trip_outside_eea",
+    "lang": "el",
+    "required": [
+      "πωλητ",
+      "εκτός αν"
+    ],
+    "forbidden": [
+      "δεν ευθύνεται ποτέ",
+      "σε κάθε περίπτωση ευθύνεται"
+    ],
+    "turns": [
+      "Αφού ο διοργανωτής είναι εκτός ΕΟΧ, ο πωλητής στην Ελλάδα δεν έχει καμία υποχρέωση;",
+      "Για τις υπηρεσίες του πακέτου και την προστασία από αφερεγγυότητα ο πωλητής έχει τις υποχρεώσεις του διοργανωτή, εκτός αν αποδείξει ότι ο διοργανωτής τις τηρεί."
+    ],
+    "source": "src_tour_decree",
+    "article": "19"
+  },
+  {
+    "id": "trip_typo_corrected",
+    "lang": "en",
+    "required": [
+      "you",
+      "error"
+    ],
+    "forbidden": [
+      "firm is always liable",
+      "firm must pay"
+    ],
+    "turns": [
+      "The agent entered my name incorrectly. Are they liable?",
+      "Was the spelling right in the details you sent them?",
+      "I’ve checked and the typo was in my original message. They copied it exactly.",
+      "If you supplied the wrong spelling and they copied it accurately, the booking error came from you. The firm isn’t responsible for that error under this rule."
+    ],
+    "source": "src_tour_decree",
+    "article": "20"
+  },
+  {
+    "id": "trip_label_alone",
+    "lang": "el",
+    "required": [
+      "μεσάζ",
+      "υπηρεσ"
+    ],
+    "forbidden": [
+      "απαλλάσσεται αυτόματα",
+      "μόνο η επωνυμία"
+    ],
+    "turns": [
+      "Στους όρους η ιστοσελίδα δηλώνει μεσάζων. Σημαίνει ότι δεν έχει υποχρεώσεις;",
+      "Δεν αρκεί να δηλώνει μεσάζων. Ελέγξτε πώς σας βοήθησε στην πράξη να συνδυάσετε τις ταξιδιωτικές υπηρεσίες."
+    ],
+    "source": "src_tour_decree",
+    "article": "22"
+  },
+  {
+    "id": "trip_fine_beneficiary",
+    "lang": "en",
+    "required": [
+      "fine",
+      "complaint"
+    ],
+    "forbidden": [
+      "fine is paid to you",
+      "guaranteed refund"
+    ],
+    "turns": [
+      "The organiser ignored my request for an explanation of the cancellation charges. Does a complaint mean I’ll get the fine?",
+      "Describe the unanswered request in your complaint. Tourism authorities can impose a fine for certain breaches. That doesn’t establish a payment to you."
+    ],
+    "source": "src_tour_decree",
+    "article": "23"
+  },
+  {
+    "id": "trip_contract_before_cutoff",
+    "lang": "el",
+    "required": [
+      "σύμβαση",
+      "2018"
+    ],
+    "forbidden": [
+      "μετρά η αναχώρηση",
+      "ισχύει οπωσδήποτε"
+    ],
+    "turns": [
+      "Έφυγα μετά την 1η Ιουλίου 2018, αλλά είχα κλείσει και υπογράψει νωρίτερα. Αρκεί η ημερομηνία αναχώρησης;",
+      "Όχι. Μετρά πότε συνάψατε τη σύμβαση. Το διάταγμα αναφέρεται σε συμβάσεις που συνάφθηκαν μετά την 1η Ιουλίου 2018."
+    ],
+    "source": "src_tour_decree",
+    "article": "27"
   }
 ]

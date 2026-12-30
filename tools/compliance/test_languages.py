@@ -34,6 +34,29 @@ class LanguageGateTest(unittest.TestCase):
         for guide in ("emergency_112", "hli_named_dispute", "bank_complaint_step1"):
             self.assertTrue(any(f"sr/proc_{guide}:" in issue for issue in issues), issues)
 
+    def test_translated_step_cannot_repeat_the_summary(self):
+        pack = check_all.ROOT / "apps/android/app/src/main/assets"
+        catalog = json.loads((pack / "catalog.json").read_text(encoding="utf-8"))
+        guide = next(p for p in catalog["procedures"] if p["id"] == "proc_tour_service")
+        translated = json.loads((pack / "languages/ro.json").read_text(encoding="utf-8"))
+        repeated = translated[guide["summary_en"]].replace(" ", "  ").upper()
+        step = guide["walkthrough"]["items"][0]["text_en"]
+        issues = self.altered_copy("ro", {step: repeated})
+        self.assertIn("ro/proc_tour_service: repeated text in guide", issues)
+        self.assertFalse(any("el/proc_tour_service:" in issue for issue in issues))
+
+    def test_translated_step_cannot_repeat_a_reference_or_notice(self):
+        pack = check_all.ROOT / "apps/android/app/src/main/assets"
+        catalog = json.loads((pack / "catalog.json").read_text(encoding="utf-8"))
+        guide = next(p for p in catalog["procedures"] if p["id"] == "proc_tour_help")
+        source = next(s for s in catalog["sources"] if s["id"] == "src_emergency_112")
+        translated = json.loads((pack / "languages/tr.json").read_text(encoding="utf-8"))
+        step = guide["walkthrough"]["items"][0]["text_en"]
+        for origin in [source["legal_reference_en"], guide["exclusions_en"][0]]:
+            with self.subTest(origin=origin):
+                issues = self.altered_copy("tr", {step: translated[origin]})
+                self.assertIn("tr/proc_tour_help: repeated text in guide", issues)
+
     def test_accidental_script_switch_in_word(self):
         issues = self.altered_copy("bg", {"No file picker is available.": "Изб\u006fр на файл."})
         self.assertTrue(any("bg: mixed Latin and Cyrillic" in issue for issue in issues), issues)

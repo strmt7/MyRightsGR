@@ -242,6 +242,68 @@ class GuideCoverageTest {
         println("Checked $leaves terminal answer combinations and ${seen.size} distinct explanations")
     }
 
+    @Test fun packageChangeUsesTheNoticeDateBeforeCheckingThePrice() {
+        val form = Intake().apply {
+            choose(sectors.single { it.key == "tour" })
+            answer("tour_issue", "change")
+            answer("tour_kind", "price")
+            answer("tour_notice", "ahead")
+            answer("tour_clause", "yes")
+            answer("tour_percent", "low")
+        }
+        fun result() = engine.route(form.facts())
+        fun advice() = result().advice.associate { it.note.factKey to it.note.answer }
+        val original = form.facts()
+        assertEquals("low", advice()["tour_percent"])
+        for (replacement in listOf(
+            "tour_issue" to "organiser", "tour_kind" to "minor", "tour_notice" to "late",
+            "tour_notice" to "unrecognised", "tour_clause" to "no", "tour_clause" to "unsure"
+        )) {
+            val forged = engine.route(original + replacement)
+            assertFalse(forged.advice.any { it.note.factKey == "tour_percent" })
+        }
+        form.answer("tour_percent", "high")
+        assertEquals("high", advice()["tour_percent"])
+        form.answer("tour_notice", "late")
+        assertTrue(listOf("tour_clause", "tour_percent").none { it in form.answers || it in advice() })
+        assertEquals(mapOf("tour_kind" to "price", "tour_notice" to "late"), advice())
+        assertTrue(result().optionalQuestions.isEmpty())
+        form.answer("tour_notice", "ahead")
+        assertEquals(listOf("tour_clause"), result().optionalQuestions)
+        form.answer("tour_clause", "yes")
+        assertEquals(listOf("tour_percent"), result().optionalQuestions)
+        form.answer("tour_kind", "drop")
+        assertEquals(mapOf("tour_kind" to "drop"), advice())
+        assertFalse("tour_notice" in form.answers || "tour_clause" in form.answers)
+    }
+
+    @Test fun packageCancellationTracksTripLengthAndKeepsTheVoucherAnswer() {
+        val form = Intake().apply {
+            choose(sectors.single { it.key == "tour" })
+            answer("tour_issue", "organiser")
+            answer("tour_reason", "few")
+            answer("tour_span", "long")
+            answer("tour_long_notice", "late")
+            answer("tour_voucher", "voucher")
+        }
+        fun result() = engine.route(form.facts())
+        fun advice() = result().advice.associate { it.note.factKey to it.note.answer }
+        assertEquals("late", advice()["tour_long_notice"])
+        for (span in listOf("week", "short", "long")) {
+            form.answer("tour_span", span)
+            val notice = "tour_" + span + "_notice"
+            assertEquals(listOf(notice), result().optionalQuestions)
+            assertTrue(form.answers.keys.none { it.endsWith("_notice") })
+            assertEquals("voucher", advice()["tour_voucher"])
+            form.answer(notice, "timely")
+            assertEquals("timely", advice()[notice])
+            assertTrue(result().optionalQuestions.isEmpty())
+        }
+        form.answer("tour_reason", "risk")
+        assertEquals(mapOf("tour_reason" to "risk", "tour_voucher" to "voucher"), advice())
+        assertFalse("tour_span" in form.answers || "tour_long_notice" in form.answers)
+    }
+
     @Test fun changingTheBoardingPointKeepsOnlyTheApplicableCoachRights() {
         val form = Intake().apply {
             choose(sectors.single { it.key == "bus" })
