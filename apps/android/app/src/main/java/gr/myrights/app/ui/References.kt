@@ -112,6 +112,7 @@ internal fun References(
         Text(description, style = fonts.bodySmall, color = colors.onSurfaceVariant)
         Text((if (greek) "Τελευταία πρόσβαση στις " else tr("Accessed on ")) + displayDate(source.retrievedAt, greek),
             style = fonts.labelSmall, color = colors.onSurfaceVariant)
+        ArticleList(source, greek, catalog)
         if (id !in visibleLinks) ReferenceLink(id, catalog, greek)
     }
     TextButton(onClick = { showIds = !showIds }) {
@@ -164,7 +165,7 @@ internal fun GazetteLink(law: GazetteLaw, greek: Boolean) {
 }
 
 @Composable
-private fun ReadingButton(
+internal fun ReadingButton(
     url: java.net.URI, id: String, greek: Boolean, label: String?, tagPrefix: String = "source"
 ) {
     val context = LocalContext.current

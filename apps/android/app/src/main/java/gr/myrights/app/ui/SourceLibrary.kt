@@ -161,7 +161,13 @@ internal fun Publication(
     source.celex?.let { code -> Text("CELEX $code", style = fonts.bodySmall) }
     Text((if (greek) "Τελευταία πρόσβαση στις " else tr("Accessed on ")) +
         displayDate(source.retrievedAt, greek), style = fonts.bodySmall)
+    ArticleList(source, greek, catalog)
     ReferenceLink(source.id, catalog, greek)
+    RelatedGuides(guides, catalog, greek)
+}
+
+@Composable
+internal fun RelatedGuides(guides: List<ProcedureRecord>, catalog: CatalogPackage, greek: Boolean) {
     if (guides.isNotEmpty()) {
         Text(if (greek) "Σχετικοί οδηγοί" else tr("Related guides"), style = fonts.titleSmall)
         guides.forEach { GuideExcerpt(it, catalog, greek) }

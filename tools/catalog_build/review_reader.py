@@ -122,7 +122,23 @@ def render(revision):
                 out.append(links(item["source_ids"]))
             if group == "sources" and item["url"].startswith("https://"):
                 out.append(f'<a href="{escape(item["url"])}" rel="noreferrer">Ανάγνωση στην επίσημη σελίδα</a>')
-            lines = english_fields(item)
+                for note in item.get("provisions", []):
+                    page = note["page"]
+                    url = item["url"].partition("#")[0] + f"#page={page}"
+                    ident = f'{key}-article-{note["article"]}'
+                    out.append(f'<section id="{escape(ident)}"><h4>Άρθρο {escape(note["article"])}</h4>'
+                               f'<p>{escape(note["text_el"])}</p>'
+                               f'<a href="{escape(url)}" rel="noreferrer">Πρωτότυπο · Σελίδα {page}</a>')
+                    if note.get("read_with"):
+                        out.append(links(note["read_with"]))
+                    for code, label in {"en": "English", **LANGUAGES}.items():
+                        line = note["text_en"]
+                        rendered = line if code == "en" else packs[code][line]
+                        out.append(panel(label, f'<p lang="{code}">{escape(rendered)}</p>'))
+                    out.append("</section>")
+            # Article translations are paired with the specific Greek text and
+            # PDF page above. The review digest still covers every line.
+            lines = english_fields(item | {"provisions": []})
             if lines:
                 for code, label in {"en": "English", **LANGUAGES}.items():
                     translated = lines if code == "en" else [

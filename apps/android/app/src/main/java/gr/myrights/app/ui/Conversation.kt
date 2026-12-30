@@ -4,6 +4,7 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -227,13 +228,18 @@ private data class Submitted(
 
 internal class ConversationState {
     val turns = mutableStateListOf<Turn>()
-    var composer by mutableStateOf(TextFieldState())
-        private set
+    // Keep the same state while the IME is connected. Replacing it on
+    // Send can leave Android delivering the next keystrokes to the old field.
+    val composer = TextFieldState()
     var draft: String
         get() = composer.text.toString()
         set(value) {
-            if (value.isEmpty()) composer = TextFieldState()
-            else composer.setTextAndPlaceCursorAtEnd(value)
+            if (value.isEmpty()) {
+                composer.clearText()
+                // Neither a submitted draft nor a rejected credential may
+                // reappear via undo, including after clearing the conversation.
+                composer.undoState.clearHistory()
+            } else composer.setTextAndPlaceCursorAtEnd(value)
         }
     // A warning lives outside the transcript. A rejected edit must not erase a
     // valid exchange or become the draft restored by Undo or interruption.
@@ -484,7 +490,7 @@ internal fun ConversationPage(
         val selected = pack
         val withModel = runtime != null && selected != null && useModel
         val intent = requestFor(message)
-        val lookup = if (intent == Request.Urgent) null else citations.lookup(message)
+        val lookup = if (intent == Request.Urgent) null else citations.forConversation(message, priorTurns.lastOrNull()?.lookup)
         val boundary = if (intent == Request.Urgent) null else contactBoundary(message, priorTurns)
         val action = boundary != null
         val move = if (!fresh && ready && choice != null && !action && lookup == null &&
@@ -528,7 +534,7 @@ internal fun ConversationPage(
             return
         }
         if (lookup != null) {
-            chat.add(if (greek) "Πηγές" else tr("Sources"), lookup = lookup)
+            chat.add(lookup.reply(greek), lookup = lookup)
             return
         }
         if (count != null) {

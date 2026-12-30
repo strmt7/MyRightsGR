@@ -71,19 +71,12 @@ internal fun MessageBubble(
                     if (turn.isDraft) Text(if (greek) "Προσχέδιο · Δεν έχει σταλεί" else tr("Draft · Not sent"),
                         style = fonts.labelMedium, color = colors.onSurfaceVariant)
                 }
+                val reading = turn.lookup?.focus is ArticleFocus.Found && !turn.standalone
                 Text(turn.text, Modifier.semantics {
                     if (last && !turn.mine) liveRegion = LiveRegionMode.Polite
-                })
-                turn.lookup?.let { result ->
-                    GazetteCitations(result, greek)
-                    result.ids.forEach { id ->
-                        catalog.sourceById(id)?.let { source ->
-                            HorizontalDivider(Modifier.padding(vertical = 6.dp))
-                            val guides = remember(catalog, id) { catalog.procedures.filter { id in it.sourceIds } }
-                            Publication(source, guides, catalog, greek)
-                        }
-                    }
-                }
+                }, style = if (reading) fonts.labelMedium else LocalTextStyle.current,
+                    color = if (reading) colors.onSurfaceVariant else LocalContentColor.current)
+                turn.lookup?.let { CitationDetails(it, catalog, greek) }
                 turn.procedureId?.let { id -> catalog.procedureById(id)?.let { guide ->
                     val step = turn.stepIndex?.let { currentWalkthrough(guide, catalog)?.items?.getOrNull(it) }
                     // Preserve each citation, without repeating a whole source

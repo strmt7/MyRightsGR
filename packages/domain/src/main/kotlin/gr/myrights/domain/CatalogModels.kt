@@ -22,8 +22,35 @@ data class SourceRecord(
     @SerialName("legal_reference_en") val legalReferenceEn: String? = null,
     val celex: String? = null,
     @SerialName("decision_date") val decisionDate: String? = null,
-    @SerialName("media_type") val mediaType: String? = null
+    @SerialName("media_type") val mediaType: String? = null,
+    val provisions: List<ProvisionNote> = emptyList()
 )
+
+// Each note describes one article in this exact publication, not the
+// consolidated law or an entitlement. The page is the one-based PDF page.
+@Serializable
+data class ProvisionNote(
+    val article: String,
+    val page: Int,
+    @SerialName("text_el") val textEl: String,
+    @SerialName("text_en") val textEn: String,
+    @SerialName("read_with") val readWith: List<String> = emptyList()
+)
+
+private val articleNumber = Regex("[1-9][0-9]{0,3}(?:[Α-ΡΣ-Ω]{1,3}|[A-Z]{1,3})?")
+private val pdfPin = Regex("sha256:[0-9a-f]{64}")
+
+fun SourceRecord.validProvisions(): Boolean = provisions.isEmpty() || (
+    reuseStatus == "public_domain_statute_reference" && pdfPin.matches(contentHash) &&
+        (mediaType == null || mediaType == "application/pdf") &&
+        provisions.size <= 64 && provisions.distinctBy { it.article }.size == provisions.size &&
+        provisions.all { note ->
+            articleNumber.matches(note.article) && note.page in 1..99999 &&
+                note.readWith.size <= 4 && note.readWith.distinct().size == note.readWith.size &&
+                note.readWith.none { it.isBlank() || it == id } &&
+                listOf(note.textEl, note.textEn).all { it.isNotBlank() && it.length <= 960 && it == it.trim() }
+        }
+    )
 
 @Serializable
 data class AuthorityRecord(
@@ -192,6 +219,23 @@ data class CatalogPackage(
     val edges: List<GraphEdge>,
     val templates: List<LetterTemplate>
 ) {
+    fun hasValidProvisions(): Boolean {
+        val records = sources.associateBy { it.id }
+        if (records.size != sources.size) return false
+        val cited = procedures.map { it.sourceIds.toSet() }
+        val editions = mutableSetOf<Pair<String, String>>()
+        return sources.all { source ->
+            source.validProvisions() && source.provisions.all { note ->
+                editions.add(source.contentHash to note.article) &&
+                    cited.any { source.id in it && it.containsAll(note.readWith) } &&
+                    note.readWith.all { id ->
+                        val related = records[id]
+                        related?.reuseStatus == "public_domain_statute_reference" && pdfPin.matches(related.contentHash)
+                    }
+            }
+        }
+    }
+
     fun authorityById(id: String): AuthorityRecord? = authorities.firstOrNull { it.id == id }
     fun sourceById(id: String): SourceRecord? = sources.firstOrNull { it.id == id }
     fun procedureById(id: String): ProcedureRecord? = procedures.firstOrNull { it.id == id }

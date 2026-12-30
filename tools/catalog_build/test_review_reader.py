@@ -1,5 +1,8 @@
 """Verify the offline reader covers exact committed records, including translations."""
+from html import escape
 from html.parser import HTMLParser
+from pathlib import Path
+from unittest.mock import patch
 import json
 import unittest
 
@@ -42,6 +45,32 @@ class Contents(HTMLParser):
 
 
 class ReviewReaderTest(unittest.TestCase):
+    def test_candidate_articles_include_the_right_page_and_every_language(self):
+        def read_assets(rev, filename):
+            return (Path(reader.ROOT) / "apps/android/app/src/main/assets" / filename).read_bytes()
+
+        with patch.object(reader, "read", side_effect=read_assets):
+            rendered = reader.render("working")
+        sources = json.loads(read_assets("", "catalog.json"))["sources"]
+        packs = {code: json.loads(read_assets("", f"languages/{code}.json")) for code in reader.LANGUAGES}
+        count = 0
+        for source in sources:
+            for note in source.get("provisions", []):
+                count += 1
+                marker = f'<section id="{source["id"]}-article-{note["article"]}">'
+                self.assertEqual(rendered.count(marker), 1)
+                block = rendered.partition(marker)[2].partition("</section>")[0]
+                self.assertIn(escape(source["url"].split("#")[0] + "#page=" + str(note["page"])), block)
+                for other in note.get("read_with", []):
+                    self.assertIn(f'href="#{other}"', block)
+                for line in (note["text_el"], note["text_en"], *(p[note["text_en"]] for p in packs.values())):
+                    self.assertIn(escape(line), block)
+        self.assertGreater(count, 0)
+        contents = Contents()
+        contents.feed(rendered)
+        contents.close()
+        self.assertFalse(contents.references - contents.ids)
+
     def test_links_and_exact_records(self):
         rev = reader.git("rev-parse", "HEAD").decode().strip()
         catalog = json.loads(reader.read(rev, "catalog.json"))

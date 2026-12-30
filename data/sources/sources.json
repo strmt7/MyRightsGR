@@ -729,13 +729,42 @@
     "url": "https://api.et.gr/apiLAW/1/2026/5317/pdf#page=91",
     "legal_reference": "Το άρθρο 100 αφορά την ενημέρωση από τον πωλητή και το άρθρο 102 την παραγραφή όταν επιλέγετε επισκευή.",
     "legal_reference_en": "Article 100 covers what the seller must explain. Article 102 deals with the time limit for claims if you choose a repair.",
-    "retrieved_at": "2026-12-29",
+    "retrieved_at": "2026-12-30",
     "effective_from": "2026-07-31",
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
-    "content_hash": "sha256:a123a89df6adaf7573d6f6bce6ec2e9c759bb11d1b1745f6205ea1919d331014"
+    "content_hash": "sha256:a123a89df6adaf7573d6f6bce6ec2e9c759bb11d1b1745f6205ea1919d331014",
+    "provisions": [
+      {
+        "article": "100",
+        "page": 91,
+        "text_el": "Πριν προχωρήσει σε επισκευή ή αντικατάσταση, ο πωλητής οφείλει να σας εξηγήσει ότι έχετε δικαίωμα επιλογής και να σας ενημερώσει για την παράταση της παραγραφής. Η διάταξη αφορά συμβάσεις πώλησης από τις 31 Ιουλίου 2026 και μετά.",
+        "text_en": "Before going ahead with a repair or replacement, the seller must explain your right to choose and tell you about the extended limitation period. This provision covers sales contracts made on or after 31 July 2026.",
+        "read_with": [
+          "src_repair_start"
+        ]
+      },
+      {
+        "article": "101",
+        "page": 91,
+        "text_el": "Όσο διαρκεί η επισκευή, ο πωλητής μπορεί να σας δώσει δωρεάν άλλο προϊόν για προσωρινή χρήση, ακόμη και ανακατασκευασμένο. Δεν είναι υποχρεωτικό σε κάθε περίπτωση. Για οριστική αντικατάσταση με ανακατασκευασμένο προϊόν χρειάζεται ρητό αίτημά σας. Η διάταξη αφορά συμβάσεις πώλησης από τις 31 Ιουλίου 2026.",
+        "text_en": "During a repair, the seller may lend you another item for free, including a refurbished one. A loan item isn’t guaranteed. To replace your purchase permanently with a refurbished item, the seller needs your express request. This provision covers sales contracts made on or after 31 July 2026.",
+        "read_with": [
+          "src_repair_start"
+        ]
+      },
+      {
+        "article": "102",
+        "page": 91,
+        "text_el": "Αν επιλέξετε επισκευή, το άρθρο προβλέπει παραγραφή 3 ετών για κινητά πράγματα. Αφορά συμβάσεις πώλησης που συνάφθηκαν από τις 31 Ιουλίου 2026. Τα 3 έτη δεν είναι ο χρόνος που έχει ο πωλητής για να ολοκληρώσει την επισκευή.",
+        "text_en": "If you choose repair, this article sets a 3-year limitation period for movable goods. It covers sales contracts made on or after 31 July 2026. The 3 years refer to your claim, not the time the seller has to finish the repair.",
+        "read_with": [
+          "src_repair_start"
+        ]
+      }
+    ]
   },
   {
     "id": "src_law_5104_2024",
@@ -744,13 +773,21 @@
     "url": "https://api.et.gr/apiLAW/1/2024/5104/pdf#page=44",
     "legal_reference": "Κώδικας Φορολογικής Διαδικασίας, άρθρο 72 παρ. 1. Ελέγξτε την αρμόδια υπηρεσία, τις προθεσμίες και τις εξαιρέσεις.",
     "legal_reference_en": "Article 72(1) of the Tax Procedure Code sets out where to file, the time limits and the exceptions.",
-    "retrieved_at": "2026-12-27",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
-    "content_hash": "sha256:a6752bd17f20d04f53d87cc0421638d4f94c3ad14f23ec0b72d33e1c07f5e45f"
+    "content_hash": "sha256:a6752bd17f20d04f53d87cc0421638d4f94c3ad14f23ec0b72d33e1c07f5e45f",
+    "provisions": [
+      {
+        "article": "72",
+        "page": 44,
+        "text_el": "Για την ενδικοφανή προσφυγή, το άρθρο προβλέπει 30 ημέρες από την κοινοποίηση της πράξης ή τη συντέλεση της παράλειψης και 60 για κατοίκους εξωτερικού. Η προθεσμία αναστέλλεται από 1 έως 31 Αυγούστου. Ελέγξτε πρώτα αν η διαφορά σας υπάγεται σε αυτή τη διαδικασία.",
+        "text_en": "For an administrative tax appeal, this article allows 30 days from notification of the decision or from the date the authority’s failure to act takes legal effect. Residents abroad have 60 days. The clock stops from 1 to 31 August. First check whether this procedure covers your dispute."
+      }
+    ]
   },
   {
     "id": "src_insurer_complaints",
@@ -1699,14 +1736,22 @@
     "title_en": "Greek Law 4967/2022 · Article 8",
     "url": "https://api.et.gr/apiLAW/1/2022/4967/pdf#page=5",
     "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
-    "retrieved_at": "2026-12-29",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:024c7d66109a39985df0c1dcdeb49b61e5c713bed75bb40ba5165044ab51ec39",
-    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "8",
+        "page": 5,
+        "text_el": "Αν δεν σας παρέδωσαν το ψηφιακό περιεχόμενο ή την υπηρεσία, ζητήστε πρώτα να σας τα διαθέσουν. Αν ο προμηθευτής καθυστερήσει αδικαιολόγητα ή περάσει και η πρόσθετη προθεσμία που συμφωνήσατε ρητά, μπορείτε να λύσετε τη σύμβαση. Δεν χρειάζεται να περιμένετε αν είναι σαφές ότι δεν θα τα παραδώσει ή αν η παράδοση είχε νόημα μόνο σε συγκεκριμένο χρόνο.",
+        "text_en": "If the digital content or service never arrived, first ask the supplier to provide it. You can end the contract if the supplier delays without good reason or misses an extra deadline you expressly agreed on. You needn’t wait if it’s clear the supplier won’t deliver or if delivery at a specific time was essential."
+      }
+    ]
   },
   {
     "id": "src_digital_remedy",
@@ -1714,14 +1759,22 @@
     "title_en": "Greek Law 4967/2022 · Article 19",
     "url": "https://api.et.gr/apiLAW/1/2022/4967/pdf#page=7",
     "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
-    "retrieved_at": "2026-12-29",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:024c7d66109a39985df0c1dcdeb49b61e5c713bed75bb40ba5165044ab51ec39",
-    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "19",
+        "page": 7,
+        "text_el": "Αν το ψηφιακό περιεχόμενο ή η υπηρεσία δεν ανταποκρίνεται στη σύμβαση, μπορείτε να ζητήσετε διόρθωση χωρίς χρέωση, σε εύλογο χρόνο και χωρίς σημαντική ταλαιπωρία. Εξαιρούνται οι περιπτώσεις όπου η διόρθωση είναι αδύνατη ή έχει δυσανάλογο κόστος για τον προμηθευτή.",
+        "text_en": "If the digital content or service doesn’t meet the contract terms, you can ask for it to be put right free of charge, within a reasonable time and without major inconvenience. This doesn’t apply if the fix is impossible or would cost the supplier a disproportionate amount."
+      }
+    ]
   },
   {
     "id": "src_goods_remedy",
@@ -1729,14 +1782,40 @@
     "title_en": "Greek Law 4967/2022 · Articles 44–47",
     "url": "https://api.et.gr/apiLAW/1/2022/4967/pdf#page=13",
     "legal_reference": "Αστικός Κώδικας, άρθρα 542–545. Για επισκευή ή αντικατάσταση δείτε τα άρθρα 543 και 544. Για μείωση τιμής ή υπαναχώρηση δείτε το άρθρο 545.",
-    "retrieved_at": "2026-12-29",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:024c7d66109a39985df0c1dcdeb49b61e5c713bed75bb40ba5165044ab51ec39",
-    "legal_reference_en": "Civil Code, Articles 542–545. See Articles 543 and 544 for repair or replacement and Article 545 for a price reduction or withdrawal."
+    "legal_reference_en": "Civil Code, Articles 542–545. See Articles 543 and 544 for repair or replacement and Article 545 for a price reduction or withdrawal.",
+    "provisions": [
+      {
+        "article": "44",
+        "page": 13,
+        "text_el": "Αν ο πωλητής ευθύνεται επειδή το προϊόν δεν ανταποκρίνεται στη σύμβαση, έχετε διάφορες επιλογές. Μπορείτε να ζητήσετε να διορθωθεί το πρόβλημα, να μειωθεί η τιμή, να υπαναχωρήσετε ή να ζητήσετε αποζημίωση. Για κάθε επιλογή ισχύουν διαφορετικές προϋποθέσεις, που εξηγούνται στα επόμενα άρθρα.",
+        "text_en": "If the seller is responsible for a product that doesn’t meet the contract terms, you may be able to have it put right, reduce the price, withdraw from the contract or claim damages. The following articles set out different conditions for each option."
+      },
+      {
+        "article": "45",
+        "page": 13,
+        "text_el": "Εσείς επιλέγετε ανάμεσα σε επισκευή και αντικατάσταση. Ο πωλητής μπορεί να αρνηθεί τη λύση που ζητάτε αν είναι αδύνατη ή αν κοστίζει δυσανάλογα σε σχέση με την άλλη. Συνεκτιμώνται η αξία του προϊόντος, η σοβαρότητα του προβλήματος και η ταλαιπωρία που θα υποστείτε.",
+        "text_en": "You choose between repair and replacement. The seller may refuse your choice if it’s impossible or disproportionately expensive compared with the alternative. The value of the item, the seriousness of the problem and the inconvenience to you all matter."
+      },
+      {
+        "article": "46",
+        "page": 13,
+        "text_el": "Ο πωλητής οφείλει να επισκευάσει ή να αντικαταστήσει το προϊόν χωρίς να σας χρεώσει, μέσα σε εύλογο χρόνο και χωρίς σημαντική ταλαιπωρία. Το άρθρο δεν ορίζει συγκεκριμένο αριθμό ημερών.",
+        "text_en": "The seller must repair or replace the item at no cost to you, within a reasonable time and without causing you significant inconvenience. This article doesn’t set a fixed number of days."
+      },
+      {
+        "article": "47",
+        "page": 13,
+        "text_el": "Αν το πρόβλημα φάνηκε μέσα σε 30 ημέρες από την παράδοση και ειδοποιήσατε τον πωλητή χωρίς υπαίτια καθυστέρηση, μπορείτε να ζητήσετε μείωση τιμής. Αν το πρόβλημα είναι ουσιώδες, μπορείτε και να υπαναχωρήσετε. Πέρασαν οι 30 ημέρες; Ελέγξτε αν υπάρχει άλλος λόγος, για παράδειγμα αν η επισκευή απέτυχε.",
+        "text_en": "A price reduction requires one of the conditions listed in this article. To withdraw, the problem must also be substantial. One ground is a problem that appears within 30 days of delivery if you notify the seller without delay on your part. Even after 30 days, other grounds may apply, such as a failed repair."
+      }
+    ]
   },
   {
     "id": "src_goods_return",
@@ -3219,14 +3298,22 @@
     "title_en": "Greek Law 5317/2026 · Article 143(3)",
     "url": "https://api.et.gr/apiLAW/1/2026/5317/pdf#page=122",
     "legal_reference": "Η παράγραφος 3 διευκρινίζει ποιες συμβάσεις πώλησης καλύπτουν οι νέες διατάξεις για την επισκευή.",
-    "retrieved_at": "2026-12-29",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:a123a89df6adaf7573d6f6bce6ec2e9c759bb11d1b1745f6205ea1919d331014",
-    "legal_reference_en": "Paragraph 3 sets out which sales contracts the new repair provisions cover."
+    "legal_reference_en": "Paragraph 3 sets out which sales contracts the new repair provisions cover.",
+    "provisions": [
+      {
+        "article": "143",
+        "page": 122,
+        "text_el": "Για τις νέες ρυθμίσεις των άρθρων 99 έως 102 μετράει η ημερομηνία που συνάψατε τη σύμβαση πώλησης. Αν έγινε πριν από τις 31 Ιουλίου 2026, οι ρυθμίσεις αυτές δεν εφαρμόζονται, ακόμη κι αν το πρόβλημα εμφανίστηκε αργότερα.",
+        "text_en": "For the new rules in Articles 99 to 102, what matters is when you entered into the sales contract. If it was before 31 July 2026, those rules don’t apply, even if the problem appeared later."
+      }
+    ]
   },
   {
     "id": "src_sale_limit",
@@ -3234,14 +3321,44 @@
     "title_en": "Greek Law 4967/2022 · Articles 52–55",
     "url": "https://api.et.gr/apiLAW/1/2022/4967/pdf#page=14",
     "legal_reference": "Αστικός Κώδικας, άρθρα 554–557. Ελέγξτε πότε παραγράφεται η αξίωση, ιδίως αν το πρόβλημα φάνηκε αργότερα ή ο πωλητής το απέκρυψε με δόλο.",
-    "retrieved_at": "2026-12-29",
+    "retrieved_at": "2026-12-30",
     "effective_from": null,
     "effective_to": null,
     "next_review": "2027-01-24",
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:024c7d66109a39985df0c1dcdeb49b61e5c713bed75bb40ba5165044ab51ec39",
-    "legal_reference_en": "Civil Code, Articles 554–557. Check the time limit, especially if you found the fault later or the seller deliberately concealed it."
+    "legal_reference_en": "Civil Code, Articles 554–557. Check the time limit, especially if you found the fault later or the seller deliberately concealed it.",
+    "provisions": [
+      {
+        "article": "52",
+        "page": 14,
+        "text_el": "Για προϊόν που δεν ανταποκρίνεται στη σύμβαση, ο γενικός χρόνος παραγραφής είναι 2 έτη για τα κινητά πράγματα και 5 για τα ακίνητα. Ισχύουν ειδικοί κανόνες για ψηφιακά στοιχεία, ενημερώσεις και ορισμένες περιπτώσεις επισκευής. Ελέγξτε τους πριν υπολογίσετε πότε παραγράφεται η αξίωσή σας.",
+        "text_en": "For goods that don’t meet the contract terms, the general limitation period is 2 years for movable property and 5 for real estate. Special rules apply to digital elements, updates and some repairs. Check those rules before working out when your claim might expire.",
+        "read_with": [
+          "src_repair_5317_2026",
+          "src_repair_start"
+        ]
+      },
+      {
+        "article": "53",
+        "page": 14,
+        "text_el": "Η παραγραφή αρχίζει με την παράδοση, ακόμη κι αν διαπιστώσατε το πρόβλημα αργότερα. Δεν μπορεί όμως να συμπληρωθεί πριν περάσουν 2 μήνες από τότε που το διαπιστώσατε. Αυτό δεν σημαίνει ότι ολόκληρη η προθεσμία ξεκινά ξανά.",
+        "text_en": "The limitation period starts on delivery, even if you discover the problem later. It cannot end until at least 2 months after you discovered the problem. That doesn’t restart the entire period."
+      },
+      {
+        "article": "54",
+        "page": 14,
+        "text_el": "Αν συμφωνήσατε συγκεκριμένο διάστημα ευθύνης του πωλητή και το πρόβλημα εμφανίστηκε μέσα σε αυτό, ελέγξτε τι ακριβώς γράφει η συμφωνία. Σε περίπτωση αμφιβολίας, η παραγραφή αρχίζει όταν εμφανίστηκε το πρόβλημα.",
+        "text_en": "If you agreed on a period of seller liability and the problem appeared during that period, check the exact terms. Where the agreement is unclear, the limitation period starts when the problem appeared."
+      },
+      {
+        "article": "55",
+        "page": 14,
+        "text_el": "Αν ο πωλητής έκρυψε ή αποσιώπησε με δόλο το πρόβλημα, δεν μπορεί να επικαλεστεί την παραγραφή που προβλέπουν τα προηγούμενα άρθρα. Η καθυστερημένη διαπίστωση του προβλήματος από μόνη της δεν αποδεικνύει δόλο.",
+        "text_en": "A seller who deliberately concealed the problem or kept it from you cannot rely on the limitation periods in the preceding articles. Discovering the problem late doesn’t by itself prove deliberate concealment."
+      }
+    ]
   },
   {
     "id": "src_hli_public_form",
@@ -3376,7 +3493,15 @@
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:c1468c507d5bb7720782984af44597e4db7fed9a50f55b978739b7ea1a4ac9dd",
-    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "351",
+        "page": 119,
+        "text_el": "Αν αμφισβητείτε το κύρος της απόλυσής σας από θέση εξαρτημένης εργασίας, η αγωγή πρέπει να κοινοποιηθεί μέσα σε 3 μήνες από τη λύση της σχέσης εργασίας. Για καταβολή ή συμπλήρωση αποζημίωσης απόλυσης, η αγωγή πρέπει να κοινοποιηθεί μέσα σε 6 μήνες από τότε που η αποζημίωση έγινε απαιτητή. Η καταγγελία στην Επιθεώρηση δεν υποκαθιστά την κοινοποίηση της αγωγής.",
+        "text_en": "For claims arising from invalid dismissal in an employment relationship, the lawsuit must be served within 3 months of the end of employment. For unpaid severance or a shortfall, the period is 6 months from when payment fell due. These limits concern service of the lawsuit. A complaint to the Labour Inspectorate cannot replace it."
+      }
+    ]
   },
   {
     "id": "src_labour_inspection",
@@ -3391,7 +3516,18 @@
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:c1468c507d5bb7720782984af44597e4db7fed9a50f55b978739b7ea1a4ac9dd",
-    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "563",
+        "page": 205,
+        "text_el": "Η Επιθεώρηση Εργασίας εξετάζει καταγγελίες και αιτήματα και παρεμβαίνει στους χώρους εργασίας. Αν θέλετε να συζητηθεί συγκεκριμένη διαφωνία σας με τον εργοδότη, δείτε χωριστά τη διαδικασία εργατικής διαφοράς.",
+        "text_en": "The Labour Inspectorate examines complaints and requests and can intervene at the workplace. If you want to discuss a specific disagreement with your employer, see the separate labour dispute procedure.",
+        "read_with": [
+          "src_labour_dispute"
+        ]
+      }
+    ]
   },
   {
     "id": "src_labour_dispute",
@@ -3406,7 +3542,15 @@
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:c1468c507d5bb7720782984af44597e4db7fed9a50f55b978739b7ea1a4ac9dd",
-    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "569",
+        "page": 207,
+        "text_el": "Αν διαφωνείτε με τον εργοδότη για την εφαρμογή της εργατικής νομοθεσίας, μπορείτε να ζητήσετε την παρέμβαση επιθεωρητή εργασιακών σχέσεων. Το αίτημα μπορούν να υποβάλουν και περισσότεροι εργαζόμενοι με κοινό συμφέρον, ο εργοδότης ή οι αρμόδιες συνδικαλιστικές οργανώσεις.",
+        "text_en": "If you and your employer disagree about how labour law applies, you can ask a labour relations inspector to intervene. Employees with a common interest can apply together. The employer or the relevant unions can also apply."
+      }
+    ]
   },
   {
     "id": "src_labour_attendance",
@@ -3421,6 +3565,14 @@
     "reuse_status": "public_domain_statute_reference",
     "review_status": "draft_needs_legal_review",
     "content_hash": "sha256:8c7dd43519230c4f9df126a241a79658c806d8fb4a4ec53ec14c4d86047f3308",
-    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
+    "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+    "provisions": [
+      {
+        "article": "34",
+        "page": 24,
+        "text_el": "Η συζήτηση εργατικής διαφοράς μπορεί να γίνει εξ αποστάσεως αν στον τόπο όπου εργάζεστε ή κατοικείτε δεν εδρεύει αρμόδια υπηρεσία της Επιθεώρησης Εργασίας. Ρωτήστε το τμήμα που χειρίζεται την υπόθεσή σας πώς θα ζητήσετε να συμμετάσχετε από απόσταση.",
+        "text_en": "A labour dispute can be heard remotely if the Labour Inspectorate has no competent office where you work or live. Ask the office handling your case how to request remote attendance."
+      }
+    ]
   }
 ]

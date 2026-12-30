@@ -47,6 +47,15 @@ class ArchiveTest(unittest.TestCase):
         self.file.unlink()
         self.assertTrue(check_archive(self.root, [self.record]))
 
+    def test_each_article_needs_a_recorded_page_in_the_pinned_pdf(self):
+        source = dict(self.record, provisions=[{"article": "7", "page": 2}])
+        self.assertEqual([], check_archive(self.root, [source]))
+        for page in (True, 1, 0, 3):
+            missing = dict(source, provisions=source["provisions"] + [{"article": "8", "page": page}])
+            self.assertTrue(check_archive(self.root, [missing]))
+        other = dict(source, url="https://example.org/book")
+        self.assertTrue(check_archive(self.root, [self.record, other]))
+
     def test_unknown_date_or_mismatched_printed_issue_cannot_pass(self):
         for sql in ("UPDATE timeline SET status='unknown'", "UPDATE headings SET printed=81"):
             with closing(sqlite3.connect(self.db)) as db:

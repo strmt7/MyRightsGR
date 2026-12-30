@@ -220,6 +220,30 @@ def valid_explanations(proc: dict[str, Any]) -> bool:
     return True
 
 
+def valid_provisions(source: dict) -> bool:
+    if "provisions" not in source:
+        return True
+    notes = source["provisions"]
+    if (source.get("reuse_status") != "public_domain_statute_reference"
+            or source.get("media_type", "application/pdf") != "application/pdf"
+            or not re.fullmatch("sha256:[0-9a-f]{64}", str(source.get("content_hash")))
+            or not isinstance(notes, list) or not 1 <= len(notes) <= 64):
+        return False
+    seen = set()
+    for note in notes:
+        if (not isinstance(note, dict) or set(note) - {"read_with"} != {"article", "page", "text_el", "text_en"}
+                or type(note["page"]) is not int or not 1 <= note["page"] <= 99999
+                or not isinstance(note["article"], str)
+                or not re.fullmatch("[1-9][0-9]{0,3}(?:[Α-ΡΣ-Ω]{1,3}|[A-Z]{1,3})?", note["article"])
+                or note["article"] in seen):
+            return False
+        for line in (note["text_el"], note["text_en"]):
+            if not isinstance(line, str) or not 1 <= len(line) <= 960 or line != line.strip():
+                return False
+        seen.add(note["article"])
+    return True
+
+
 def validate_catalog(catalog: dict[str, Any]) -> list[str]:
     errors: list[str] = []
 
@@ -257,7 +281,21 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
             seen.add(iid)
 
     # Cross-reference checks
+    cited_groups = [set(p.get("source_ids", [])) for p in catalog["procedures"]]
+    pinned = {s["id"] for s in catalog["sources"] if s["id"] in statute_ids
+              and re.fullmatch("sha256:[0-9a-f]{64}", str(s.get("content_hash")))}
+    editions: set[tuple[str, str]] = set()
     for src in catalog["sources"]:
+        if not valid_provisions(src):
+            errors.append(f"Source {src['id']} has invalid article notes")
+        else:
+            for note in src.get("provisions", []):
+                key = (src["content_hash"], note["article"])
+                others = set(note.get("read_with", []))
+                if (key in editions or src["id"] in others or not others <= pinned
+                        or not any({src["id"]} | others <= cited for cited in cited_groups)):
+                    errors.append(f"Source {src['id']} has duplicate or unrelated article notes")
+                editions.add(key)
         if not all(str(src.get(field) or "").strip() for field in ("title_el", "title_en", "legal_reference", "legal_reference_en")):
             errors.append(f"Missing Greek or English reference text in {src['id']}")
         url = src.get("url", "")

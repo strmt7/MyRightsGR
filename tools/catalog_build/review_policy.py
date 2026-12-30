@@ -32,6 +32,7 @@ def english_fields(item: dict) -> list[str]:
         fields.extend((note["headline_en"], note["reason_en"], note["next_en"]))
     for step in (item.get("walkthrough") or {}).get("items", []):
         fields.append(step["text_en"])
+    fields.extend(note["text_en"] for note in item.get("provisions", []))
     return fields
 
 

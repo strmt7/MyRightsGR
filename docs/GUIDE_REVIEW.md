@@ -1,6 +1,15 @@
 # Review of the offline guides
 
-30 December 2026 · Catalogue 2026.12.30.1 · Engineering and editorial review. Independent legal and language decisions remain open.
+30 December 2026 · Catalogue 2026.12.30.2 · Engineering and editorial review. Independent legal and language decisions remain open.
+
+## Reading individual articles
+
+Read each short account alongside the cited PDF, including any linked commencement or amendment provision. These are selected points in the published texts. Establish the version in force on the event date before applying them. The digest for legal review includes the article, PDF page, links and each displayed translation. A file check establishes the identity of the PDF and the existence of the page. A reviewer still needs to check the substance and any exceptions.
+
+* Compare [digital content that was never provided](https://api.et.gr/apiLAW/1/2022/4967/pdf#page=5) with [content or a service that failed to conform](https://api.et.gr/apiLAW/1/2022/4967/pdf#page=7). Check when an extra opportunity to supply is unnecessary. Distinguish an impossible or disproportionate fix from a delayed one.
+* Check the sales provisions below. Ask for Article 47, then 46, then an article without a summary. Expect a specific page for the first two, then an explanation of the gap and a link to the document. An agreement made before the cutoff is a useful check on [the transition rule](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=122).
+* For [Article 72 of the Tax Procedure Code](https://api.et.gr/apiLAW/1/2024/5104/pdf#page=44), check the type of dispute, service or omission, residence and suspension in August. Distinguish the administrative appeal from a court filing. Check subsequent amendments and exceptions.
+* Compare the three provisions of Presidential Decree 62/2025 below with the later amendment. Ask about the decree and a law with the same number in separate messages. Look for an explicit correction when the reader names a new act. A reference must never fill in case details or decide an entitlement.
 
 ## Faulty goods and later discovery
 

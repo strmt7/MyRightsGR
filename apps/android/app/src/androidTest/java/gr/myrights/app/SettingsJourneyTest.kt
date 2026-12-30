@@ -859,6 +859,70 @@ class SettingsJourneyTest {
         compose.onNodeWithText("0000", substring = true).assertDoesNotExist()
     }
 
+    @Test fun consecutiveMessagesAcceptAndroidKeyEventsAfterSendAndAfterAPrivacyWarning() = fixture { scenario ->
+        val keyboard = InstrumentationRegistry.getInstrumentation()
+        lateinit var chat: gr.myrights.app.ui.ConversationState
+        scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }
+        compose.onNodeWithText("Βοηθός").performClick()
+
+        fun typeAndSend(message: String) {
+            // Accessibility text replacement can pass even when the IME is
+            // still editing a detached buffer. Use Android's real input path.
+            compose.onNodeWithText("Μήνυμα").performClick()
+            compose.waitForIdle()
+            keyboard.sendStringSync(message)
+            compose.waitForIdle()
+            compose.runOnIdle { assertEquals(message, chat.draft) }
+            compose.onNodeWithContentDescription("Αποστολή").performClick()
+            compose.waitForIdle()
+            compose.runOnIdle {
+                assertEquals("", chat.draft)
+                assertFalse(chat.composer.undoState.canUndo)
+                assertFalse(chat.composer.undoState.canRedo)
+            }
+        }
+        typeAndSend("law 4967/2022")
+        typeAndSend("article 45")
+        compose.onNodeWithTag("article-src_goods_remedy-45").performScrollTo().assertHasClickAction()
+        typeAndSend("pin 0000")
+        compose.onNodeWithTag("chat-privacy").performScrollTo().assertIsDisplayed()
+        typeAndSend("article 46")
+        compose.runOnIdle {
+            assertFalse(chat.turns.any { it.text.contains("0000") })
+            assertTrue(chat.intake.facts().isEmpty())
+            assertEquals("article 46", chat.turns.last { it.mine }.text)
+        }
+    }
+
+    @Test fun exactArticlesStayInTheCurrentChatAndNeverSelectAnIntake() = fixture { scenario ->
+        lateinit var chat: gr.myrights.app.ui.ConversationState
+        scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }
+        compose.onNodeWithText("Βοηθός").performClick()
+        fun send(text: String) {
+            compose.onNodeWithText("Μήνυμα").performTextInput(text)
+            compose.onNodeWithContentDescription("Αποστολή").performClick()
+            compose.waitForIdle()
+            assertTrue(chat.intake.facts().isEmpty())
+            assertNull(chat.turns.last().generatedBy)
+        }
+        send("Τι λέει το άρθρο 45;")
+        compose.onNodeWithText("Ποιο κείμενο εννοείτε;", substring = true).performScrollTo().assertIsDisplayed()
+        send("Ν. 4967/2022")
+        compose.onNodeWithText("Εσείς επιλέγετε ανάμεσα", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("article-src_goods_remedy-45").performScrollTo().assertHasClickAction()
+        send("Και το άρθρο 46;")
+        compose.onNodeWithTag("article-src_goods_remedy-46").performScrollTo().assertHasClickAction()
+        compose.onNodeWithText("συγκεκριμένο αριθμό ημερών", substring = true).performScrollTo().assertIsDisplayed()
+        send("Και το άρθρο 460;")
+        compose.onNodeWithText("Δεν έχω σύνοψη", substring = true).performScrollTo().assertIsDisplayed()
+        assertTrue(chat.turns.last().lookup?.focus is gr.myrights.app.ui.ArticleFocus.NotCovered)
+        send("Π.Δ. 62/2025 άρθρο 351")
+        compose.onNodeWithTag("article-src_labour_dismissal-351").performScrollTo().assertHasClickAction()
+        compose.onNodeWithText("Η καταγγελία στην Επιθεώρηση", substring = true).performScrollTo().assertIsDisplayed()
+        send("κινδυνεύω τώρα άρθρο 45 ν. 4967/2022")
+        assertTrue(chat.urgent && chat.turns.last().mine)
+    }
+
     @Test fun publicationsAreAvailableInsideChatWithoutAModel() = fixture { scenario ->
         lateinit var chat: gr.myrights.app.ui.ConversationState
         scenario.onActivity { chat = ViewModelProvider(it)[Session::class.java].intake.chat }

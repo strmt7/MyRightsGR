@@ -7,7 +7,7 @@ import gr.myrights.retrieval.GreekTextNormalizer
 // Search only what the library can show. A match is not a conclusion about eligibility.
 private val citationPattern = Regex("""(?<!\d)(\d{1,6})\s*/\s*(\d{1,6})(?!\d)""")
 internal val lawPrefix = Regex(
-    """(?<![\p{L}\d])(?:ν|νόμος|νομος|νόμου|νομου|n|nomos|nomou|law|ligji|legea|закон|kanun)\.?\s*(?:(?:nr|бр|no)\.?\s*|№\s*)?(?=\d)""", RegexOption.IGNORE_CASE
+    """(?<![\p{L}\d])(?:ν|νόμος|νομος|νόμου|νομου|n|nomos|nomou|law|ligji[t]?|legea|legii|закон[а]?|kanun)\.?\s*(?:(?:nr|бр|no)\.?\s*|№\s*)?(?=\d)""", RegexOption.IGNORE_CASE
 )
 
 private fun citationKeys(text: String): Set<String> =
@@ -65,9 +65,15 @@ internal class LibraryIndex(catalog: CatalogPackage) {
     ).distinct()
 
     private val references = catalog.sources.associate { it.id to references(it) }
+    private val articleTerms = catalog.sources.associate { source ->
+        source.id to source.provisions.flatMap { note -> listOf(
+            "Άρθρο " + note.article, "Article " + note.article, tr("Article") + " " + note.article,
+            note.textEl, note.textEn, tr(note.textEn)
+        ) }
+    }
     val sources = catalog.sources.associateWith { s ->
         val titles = related[s.id].orEmpty().flatMap { p -> listOf(p.titleEl, p.titleEn, tr(p.titleEn)) }
-        LibraryEntry(titles + s.id, references.getValue(s.id))
+        LibraryEntry(titles + s.id + articleTerms.getValue(s.id), references.getValue(s.id))
     }
     val guides = catalog.procedures.associateWith { p ->
         val authority = catalog.authorityById(p.authorityId)
@@ -85,17 +91,19 @@ internal class LibraryIndex(catalog: CatalogPackage) {
         val en = p.evidenceChecklistEn + p.warningsEn + p.exclusionsEn + steps.map { it.textEn } +
             notes.flatMap { listOf(it.headlineEn, it.reasonEn, it.nextEn) }
         val refs = p.sourceIds.flatMap { references[it].orEmpty() }
-        LibraryEntry(p.keywords + titles + el + en + en.map { tr(it) }, refs)
+        LibraryEntry(p.keywords + titles + el + en + en.map { tr(it) } + p.sourceIds.flatMap { articleTerms[it].orEmpty() }, refs)
     }
 }
 
 // A chat lookup identifies publications, not entitlements. Only index titles here.
 // A reference mentioned in a summary may be a different law entirely.
 internal data class CitationResult(
-    val ids: List<String>, val missing: List<String>, val laws: List<String> = emptyList()
+    val ids: List<String>, val missing: List<String>, val laws: List<String> = emptyList(),
+    val publications: Int = 0, val focus: ArticleFocus? = null
 )
 
 internal class CitationIndex(sources: List<SourceRecord>) {
+    internal val byId = sources.associateBy { it.id }
     private val byNumber = sources.flatMap { source ->
         citationKeys(euReference.replace(source.titleEl, " ")).map { it to source }
     }.groupBy({ it.first }, { it.second })
@@ -146,7 +154,9 @@ internal class CitationIndex(sources: List<SourceRecord>) {
             for (source in known) {
                 val domestic = lawPrefix.containsMatchIn(source.titleEl)
                 if (statute && !domestic || different && domestic) continue
-                if (cue?.groups?.get(1) != null) continue // No decrees or issue numbers in the title index.
+                val decree = presidential.containsMatchIn(source.titleEl)
+                if (cue?.groups?.get(1) != null && (!decree || !presidential.matches(cue.value))) continue
+                if (decree && different && cue?.groups?.get(1) == null) continue
                 if (cue?.groups?.get(2) != null && !source.titleEl.contains("Οδηγία", ignoreCase = true)) continue
                 if (cue?.groups?.get(3) != null && !source.titleEl.contains("Κανονισμός", ignoreCase = true)) continue
                 ids.add(source.id)
@@ -156,15 +166,19 @@ internal class CitationIndex(sources: List<SourceRecord>) {
             }
         }
         if (matched.isEmpty()) return null
-        return CitationResult(matched.values.flatten().distinct(), matched.filterValues { it.isEmpty() }.keys.toList(), laws.toList())
+        return CitationResult(matched.values.flatten().distinct(), matched.filterValues { it.isEmpty() }.keys.toList(), laws.toList(), matched.size)
     }
 
     private companion object {
         val turkishLaw = Regex("""^sayılı\s+kanun\b""", RegexOption.IGNORE_CASE)
         val euSuffix = Regex("""^/\s*(?:ΕΕ|EU|ΕΚ|EC)\b""", RegexOption.IGNORE_CASE)
         // A numbered instrument may also have an EU marker before its number.
+        val presidential = Regex(
+            """^(?:π\.?\s*δ\.?|p\.?\s*d\.?|προεδρικ[όο] (?:δι[άα]ταγμα)|προεδρικ[οό]υ διατ[αά]γματος|presidential decree)""",
+            RegexOption.IGNORE_CASE
+        )
         val instrument = Regex(
-            """(?<!\p{L})(?:(?:(π\.?\s*δ\.?|ν\.?\s*δ\.?|κ\.?υ\.?α\.?|φεκ(?:\s+\p{L}[΄'’]?)?|decree)|""" +
+            """(?<!\p{L})(?:(?:(π\.?\s*δ\.?|p\.?\s*d\.?|προεδρικ[όο] δι[άα]ταγμα|προεδρικ[οό]υ διατ[αά]γματος|presidential decree|ν\.?\s*δ\.?|κ\.?υ\.?α\.?|φεκ(?:\s+\p{L}[΄'’]?)?|decree)|""" +
                 """(οδηγ[ίι]α|directive)|(κανονισμ[οό]ς|regulation))(?:\s+[(]?(?:εε|eu|εκ|ec)[)]?)?|[(]?(?:εε|eu|εκ|ec)[)]?)$""",
             RegexOption.IGNORE_CASE
         )

@@ -6,6 +6,8 @@ import gr.myrights.app.BuildConfig
 import gr.myrights.app.security.VaultStore
 import gr.myrights.domain.CatalogManifest
 import gr.myrights.domain.SourceRecord
+import gr.myrights.domain.ProvisionNote
+import gr.myrights.domain.validProvisions
 import gr.myrights.domain.validExplanations
 import java.net.URI
 import gr.myrights.domain.CatalogPackage
@@ -35,6 +37,15 @@ internal object CatalogVerifier {
         return runCatching { URI(source.url) }.getOrNull()?.takeIf {
             it.scheme == "https" && !it.host.isNullOrBlank() && it.userInfo == null && it.port == -1
         }
+    }
+
+    // A replacement may not redirect a page button, even within a document.
+    fun provisionLink(source: SourceRecord, note: ProvisionNote, bundled: CatalogPackage): URI? {
+        val installed = bundled.sourceById(source.id) ?: return null
+        if (note !in source.provisions || note !in installed.provisions ||
+            source.contentHash != installed.contentHash || !source.validProvisions()) return null
+        val link = readingLink(source, bundled) ?: return null
+        return URI(link.toASCIIString().substringBefore('#') + "#page=" + note.page)
     }
 
     fun newer(candidate: String, current: String): Boolean {
@@ -74,6 +85,7 @@ internal object CatalogVerifier {
         require(catalog.catalogVersion == manifest.catalogVersion && catalog.schemaVersion == manifest.schemaVersion)
         require(catalog.createdAt == manifest.createdAt && catalog.expiresAt == manifest.expiresAt)
         require(!Instant.parse(catalog.createdAt).isAfter(now) && CatalogFreshnessGuard.isFresh(catalog, now))
+        require(catalog.hasValidProvisions())
         require(catalog.procedures.isNotEmpty() && catalog.procedures.map { it.id }.distinct().size == catalog.procedures.size)
         val routingKeys = catalog.procedures.flatMap { it.predicates }.mapTo(hashSetOf()) { it.factKey }
         require(catalog.procedures.all { p ->
@@ -143,6 +155,9 @@ class CatalogRepository(private val context: Context) {
             }
         }.getOrElse { bundled }
     }
+
+    internal fun provisionLink(source: SourceRecord, note: ProvisionNote) =
+        CatalogVerifier.provisionLink(source, note, bundled.first)
 
     internal fun readingLink(source: SourceRecord) = CatalogVerifier.readingLink(source, bundled.first)
 

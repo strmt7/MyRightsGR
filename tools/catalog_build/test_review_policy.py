@@ -49,6 +49,26 @@ class ReviewInputTest(unittest.TestCase):
         digest = review_digest(data, self.packs if packs is None else packs)
         return release_input(data, self.record if record is None else record, digest, self.now.date(), self.now)
 
+    def test_article_notes_need_pinned_sources_pages_and_reviewed_translations(self):
+        source = self.cat["sources"][0]
+        note = dict(article="12Α", page=2, text_el="Δοκιμή.", text_en="Sample provision.")
+        source["provisions"] = [note]
+        self.assertTrue(builder.validate_catalog(self.cat))
+        source["content_hash"] = "sha256:" + "0" * 64
+        self.assertEqual([], builder.validate_catalog(self.cat))
+        with self.assertRaises(ValueError):
+            review_digest(self.cat, self.packs)
+        for language, pack in self.packs.items():
+            pack[note["text_en"]] = language + " example."
+        before = review_digest(self.cat, self.packs)
+        self.packs["tr"][note["text_en"]] = "Changed."
+        self.assertNotEqual(before, review_digest(self.cat, self.packs))
+        for bad in ([note, note], [dict(note, page=True)], [dict(note, page=0)], [dict(note, text_el=" ")],
+                    [dict(note, article="12-14")], [dict(note, url="https://example.org")],
+                    [dict(note, read_with=["s"])], [dict(note, read_with=["other"])]):
+            source["provisions"] = bad
+            self.assertTrue(builder.validate_catalog(self.cat))
+
     def test_external_service_requires_the_same_link_in_guide_and_authority(self):
         p = self.cat["procedures"][0]
         address = "https://portal.example.net/apply"

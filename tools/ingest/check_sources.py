@@ -124,6 +124,8 @@ def check_archive(root: Path, sources: list[dict]) -> list[str]:
             url = record["url"]
             eu = url.startswith(EU_ROOT) or "celex" in record
             if not eu and not url.startswith("https://api.et.gr/"):
+                if record.get("provisions"):
+                    problems.append(f"{record['id']}: unsupported article document")
                 continue
             pin = record.get("content_hash") or ""
             digest = pin.removeprefix("sha256:")
@@ -132,6 +134,12 @@ def check_archive(root: Path, sources: list[dict]) -> list[str]:
             if not (office if eu else ref) or not re.fullmatch(r"sha256:[a-f0-9]{64}", pin):
                 problems.append(f"{record['id']}: missing or malformed official publication pin")
                 continue
+            for note in record.get("provisions", []):
+                page = note.get("page")
+                if (type(page) is not int or page < 1 or record.get("media_type", "application/pdf") != "application/pdf"
+                        or db.execute("""SELECT 1 FROM pages p JOIN documents d USING(sha)
+                            WHERE p.sha=? AND p.page=? AND p.page<=d.pages""", (digest, page)).fetchone() is None):
+                    problems.append(f"{record['id']}: missing article page")
             if office and record["celex"].startswith("6"):
                 is_html = record.get("media_type") == "text/html"
                 if db.execute("""SELECT 1 FROM eu_court_files WHERE celex=? AND language='ELL'

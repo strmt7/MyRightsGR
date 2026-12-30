@@ -62,6 +62,14 @@ Catalogue `2026.12.30.1` separates [workplace inspections and disputes](GUIDE_RE
 
 Numbered laws from 1871/1990 through 5371/2026 map to 3,392 separate issues in the private register. That accounts for 3,501 statute numbers. A 1990 issue with two titles starting on page 5 illustrates why page number alone cannot identify an act. Continue checking earlier originals, missing issues and corrections. The private phone index contains 34 laws cited by the guides. The new reference for the 2026 amendment to the Labour Code is in the training inputs. It did not take part in the earlier adapter experiment.
 
+### Reading a provision in conversation
+
+Catalogue `2026.12.30.2` adds [19 short article summaries](GUIDE_REVIEW.md#reading-individual-articles) under 11 source records. The same text is available through the library, the guide references and a precise citation in chat. Ask for an article, identify the act in the next message and try a correction. With multiple plausible texts, ask the reader to separate the references. For a known document with no summary, provide the original and make the gap explicit. Expand coverage only after checking the relevant pages, changes and localised wording. The generator must never fill in missing law from memory.
+
+The second message in chat exposed a fault when using Android key events. A semantic text replacement had passed. Keep the same input state connected to the keyboard, clear undo and redo with the field, and retest after sending, declining sensitive input and clearing the conversation. Include physical keyboards and more than one soft keyboard in device testing.
+
+Another 43 numbered laws in 39 Gazette issues extend the local register to 1828/1989. There are now 3,544 consecutive numbers through 5371/2026 across 3,431 files. The app selection is unchanged. Register continuity cannot establish coverage of circulars, republications or other series.
+
 ### Optional downloads through Google Play
 
 The [delivery evaluation](PLAY_DELIVERY.md) keeps the seven languages, core guides and manual controls in the base app. It separates executable code into an on-demand feature and private data into asset packs. The CI path carries only the engine. A separate local build exercises the index and a registered E4B model split into three parts. The offline release excludes all three. Check the [size limits](https://support.google.com/googleplay/android-developer/answer/9859372?hl=en) for each final pack and for the complete app.

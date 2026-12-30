@@ -78,8 +78,12 @@ class ChatSafetyTest {
         state.add("Τι σας απάντησαν;", generatedBy = ModelPack.Gemma)
         val old = state.turns.toList()
         val editable = checkNotNull(state.editable)
+        val field = state.composer
         state.draft = "Νέα υπόθεση. Κωδικός σύνδεσης 000000"
         assertTrue(state.interceptCredential(state.draft, "el"))
+        assertSame(field, state.composer)
+        assertFalse(field.undoState.canUndo)
+        assertFalse(field.undoState.canRedo)
         assertEquals("el", state.privacyLanguage)
         assertEquals("", state.draft)
         assertEquals("", state.topicText)
