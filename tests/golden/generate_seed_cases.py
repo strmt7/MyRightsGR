@@ -411,6 +411,11 @@ def build_cases() -> list[dict]:
         ('ferry', 'cancel', 'proc_ferry_cancel', 'Ματαίωση δρομολογίου', 'Cancelled sailing'),
         ('ferry', 'departure', 'proc_ferry_departure', 'Καθυστέρηση αναχώρησης', 'Departure delay'),
         ('ferry', 'arrival', 'proc_ferry_arrival', 'Καθυστερημένη άφιξη', 'Late ferry arrival'),
+        ('ferry', 'connection', 'proc_ferry_connection', 'Έχασα το επόμενο πλοίο', 'Missed the connecting ferry'),
+        ('ferry', 'change', 'proc_ferry_change', 'Θέλω να αλλάξω το ακτοπλοϊκό μου', 'Changing my ferry ticket'),
+        ('ferry', 'interrupted', 'proc_ferry_interrupted', 'Μείναμε στο ενδιάμεσο λιμάνι', 'Stranded at an intermediate port'),
+        ('ferry', 'boarding', 'proc_ferry_boarding', 'Δεν με άφησαν να επιβιβαστώ', 'Refused boarding at the port'),
+        ('ferry', 'complaint', 'proc_ferry_complaint', 'Πού να στείλω το παράπονο για το πλοίο;', 'Ferry complaint form'),
         ('rail', 'cancel', 'proc_rail_cancel', 'Ακύρωση τρένου', 'Train cancellation'),
         ('rail', 'delay', 'proc_rail_delay', 'Καθυστέρηση τρένου', 'Train delay'),
         ('rail', 'connection', 'proc_rail_connection', 'Χαμένη ανταπόκριση', 'Missed train connection'),
@@ -439,9 +444,29 @@ def build_cases() -> list[dict]:
         ('bank_supervision', 'mediation', 'proc_bank_mediation', 'Ατομική τραπεζική διαφορά', 'Individual banking dispute'),
     ]
     for family, choice, expected, el, en in guides:
+        facts = {"sector": family, family + "_issue": choice}
+        if family == "ferry":
+            facts.update(ferry_service="line", ferry_route="gr")
         for language, text in (("el", el), ("en", en)):
-            add(family, language, text, {"sector": family, family + "_issue": choice},
-                [expected], cats=[family], tags=[family, language, "exact"])
+            add(family, language, text, facts.copy(), [expected], cats=[family], tags=[family, language, "exact"])
+        if family == "ferry":
+            domestic_only = choice in {"change", "interrupted"}
+            add(family, "en", en + " on an international route from Greece", dict(facts, ferry_route="cross"),
+                [] if domestic_only else [expected], abstain=domestic_only,
+                cats=[] if domestic_only else [family], tags=[family, "cross", "exact"])
+
+    for facts, text in [
+        ({"ferry_service": "open"}, "Open ticket without a sailing time"),
+        ({"ferry_service": "cruise"}, "Cruise out of a Greek port"),
+        ({"ferry_service": "tour"}, "Harbour sightseeing excursion"),
+        ({"ferry_service": "line", "ferry_route": "other_eu"}, "Departure in another EU country"),
+        ({"ferry_service": "line", "ferry_route": "elsewhere"}, "Both ports outside the EU"),
+    ]:
+        add("ferry", "en", text, dict(facts, sector="ferry", ferry_issue="arrival"), [], missing=[],
+            abstain=True, tags=["ferry", "scope", "exact"])
+    add("ferry", "el", "Άργησε να φτάσει το πλοίο της γραμμής.",
+        dict(sector="ferry", ferry_issue="arrival", ferry_service="line"),
+        [], missing=["ferry_route"], abstain=True, tags=["ferry", "unknown", "exact"])
 
     for family, text in [
         ('ferry', 'Πλοία'),
@@ -455,7 +480,10 @@ def build_cases() -> list[dict]:
         ('debt', 'Οχλήσεις'),
         ('bank_supervision', 'Εποπτεία τραπεζών'),
     ]:
-        add(family, "el", text, {"sector": family}, [], missing=[family + "_issue"],
+        missing = [family + "_issue"]
+        if family == "ferry":
+            missing = ["ferry_service", "ferry_route", "ferry_issue"]
+        add(family, "el", text, {"sector": family}, [], missing=missing,
             abstain=True, tags=[family, "unknown", "exact"])
 
     # Jurisdiction, court history and unknown facts are separate concerns.
@@ -731,6 +759,44 @@ def build_cases() -> list[dict]:
         add("flight_rights", "en", "I corrected my earlier answer",
             dict(stale, prior_company_contact=False), ["proc_" + air], tags=["exact"])
         cases[-1]["expected_advice"] = []
+    sailing = dict(sector="ferry", ferry_service="line", ferry_route="gr")
+    for option in ("open", "cruise", "tour"):
+        check_reasons("Do these sailing rules apply to my ticket?",
+                      dict(sector="ferry", ferry_service=option), "ferry_complaint", ["ferry_service"])
+    for departure in ("other_eu", "elsewhere"):
+        check_reasons("Can I use the Greek form?", dict(sailing, ferry_route=departure),
+                      "ferry_complaint", ["ferry_route"])
+    for issue in ("change", "interrupted"):
+        check_reasons("The service is international", dict(sailing, ferry_route="cross", ferry_issue=issue),
+                      "ferry_" + issue, ["ferry_route"])
+
+    def sailing_case(issue: str, selected: dict, **obsolete):
+        route = "proc_ferry_" + issue
+        data = dict(sailing, ferry_issue=issue, **selected, **obsolete)
+        add("ferry", "el", "Ποια επιλογή έχω μετά την αλλαγή στο ταξίδι μου;", data,
+            [route], cats=["ferry"], tags=["ferry", "exact"])
+        cases[-1]["expected_advice"] = [f"{route}/{key}/{answer}" for key, answer in selected.items()]
+
+    for issue, question, answers in [
+        ("cancel", "ferry_choice", ["pending", "refund", "rerouted"]),
+        ("departure", "ferry_wait", ["within", "over", "ban"]),
+        ("arrival", "ferry_late_reason", ["weather", "extra", "known", "other"]),
+        ("boarding", "ferry_boarding", ["volunteer", "capacity", "access", "other"]),
+        ("complaint", "ferry_complaint", ["soon", "late", "waiting", "unresolved", "escalated"]),
+        ("change", "ferry_change", ["changed", "force", "return", "move"]),
+    ]:
+        for answer in answers:
+            sailing_case(issue, {question: answer})
+    for band in ("short", "medium", "long", "extended"):
+        for late in ("under", "standard", "double"):
+            sailing_case("arrival", {"sailing_length": band, "ferry_late_" + band: late})
+    for price in ("full", "week", "half", "less"):
+        sailing_case("change", dict(ferry_change="return", ferry_return=price))
+    sailing_case("arrival", dict(sailing_length="medium", ferry_late_medium="standard",
+                                 ferry_late_reason="weather"), ferry_late_short="double")
+    sailing_case("arrival", {}, ferry_late_long="under", ferry_change="return")
+    sailing_case("change", dict(ferry_change="changed"), ferry_return="full")
+    sailing_case("cancel", {}, ferry_wait="ban", ferry_late_reason="known")
     # A missing answer never chooses a disclosure or a remedy.
     for facts in ({}, {"wants_anonymous": False}, {"labour_goal": "dispute"},
                   {"labour_goal": "inspection", "labour_dismissal": True}):

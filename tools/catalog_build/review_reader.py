@@ -102,7 +102,12 @@ def render(revision):
                         prefix = "•" if walk["alternatives"] else f"{pos}."
                         out.append(f'<p>{prefix} {escape(entry["text_el"])}</p>' + links(entry["source_ids"]))
                         if "link_id" in entry:
-                            out.append("<small>Σύνδεσμος στο βήμα · " + link(entry["link_id"]) + "</small>")
+                            key = entry["link_id"]
+                            target = link(key)
+                            if article := entry.get("link_article"):
+                                note = next(n for n in items[key]["provisions"] if n["article"] == article)
+                                target += f' · Άρθρο {escape(article)} · Σελίδα {int(note["page"])}'
+                            out.append("<small>Σύνδεσμος στο βήμα · " + target + "</small>")
                 for note in item.get("explanations", []) + item.get("advice", []):
                     description = "Διευκρίνιση" if "given" in note else "Λόγος αποκλεισμού"
                     values = [f"{k} = {v}" for k, v in note.get("given", {}).items()]

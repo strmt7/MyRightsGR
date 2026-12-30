@@ -72,10 +72,94 @@ internal val questions = listOf(
         Choice("missed", "Άργησα στον έλεγχο εισιτηρίων ή στην πύλη", "I was late for check-in or boarding")
     )),
     Question("lower_class", "Ταξιδέψατε σε κατώτερη κατηγορία από αυτήν που πληρώσατε;", "Did you travel in a lower cabin class than the one you paid for?"),
+    Question("ferry_service", "Τι εισιτήριο έχετε;", "What kind of ticket do you have?", listOf(
+        Choice("line", "Τακτικό δρομολόγιο με συγκεκριμένη ώρα ή κάρτα πολλαπλών διαδρομών", "Scheduled sailing with a set time, or a travel pass"),
+        Choice("open", "Ανοιχτό εισιτήριο, χωρίς ώρα αναχώρησης", "Open ticket with no departure time"),
+        Choice("cruise", "Κρουαζιέρα", "Cruise"),
+        Choice("tour", "Εκδρομή ή περιήγηση με σκάφος", "Boat excursion or sightseeing tour")
+    )),
+    Question("ferry_route", "Ποια διαδρομή αφορά το πρόβλημα;", "Which part of the trip went wrong?", listOf(
+        Choice("gr", "Μεταξύ ελληνικών λιμανιών", "Between two Greek ports"),
+        Choice("cross", "Από Ελλάδα προς άλλη χώρα ή από χώρα εκτός ΕΕ προς Ελλάδα", "From Greece to another country, or from outside the EU to Greece"),
+        Choice("other_eu", "Αναχώρηση από άλλη χώρα της ΕΕ", "Departure from another EU country"),
+        Choice("elsewhere", "Άλλη αναχώρηση από χώρα εκτός ΕΕ", "Another departure from outside the EU")
+    )),
     Question("ferry_issue", "Τι συνέβη με το πλοίο;", "What happened on your ferry trip?", listOf(
-        Choice("cancel", "Το δρομολόγιο ακυρώθηκε", "The sailing was cancelled"),
-        Choice("departure", "Το πλοίο έφυγε με καθυστέρηση", "The ferry left late"),
-        Choice("arrival", "Φτάσαμε με καθυστέρηση", "We arrived late")
+        Choice("cancel", "Η εταιρεία ακύρωσε το δρομολόγιο", "The ferry company cancelled the sailing"),
+        Choice("departure", "Το πλοίο καθυστέρησε ή περιμένω ακόμη να φύγει", "The ferry left late or I’m still waiting"),
+        Choice("arrival", "Το πλοίο έφτασε αργότερα από το πρόγραμμα", "The ferry arrived later than scheduled"),
+        Choice("connection", "Έχασα το επόμενο πλοίο", "I missed my connecting ferry"),
+        Choice("change", "Θέλω να αλλάξω ή να ακυρώσω το εισιτήριό μου", "I want to change or cancel my ferry ticket"),
+        Choice("interrupted", "Το ταξίδι διακόπηκε σε ενδιάμεσο λιμάνι", "The sailing was cut short at an intermediate port"),
+        Choice("boarding", "Είχα εισιτήριο αλλά δεν επιβιβάστηκα", "I had a ticket but didn’t board the ferry"),
+        Choice("complaint", "Θέλω να κάνω παράπονο ή να δω πού μπορώ να απευθυνθώ μετά", "I want to complain or take a complaint further")
+    )),
+    Question("ferry_choice", "Μετά την ακύρωση τι επιλέξατε;", "What did you choose after the sailing was cancelled?", listOf(
+        Choice("pending", "Δεν έχω αποφασίσει ακόμη", "I haven’t decided yet"),
+        Choice("rerouted", "Άλλο δρομολόγιο για τον ίδιο προορισμό", "Another route to the same destination"),
+        Choice("refund", "Επιστροφή χρημάτων αντί για ταξίδι", "A refund instead of travelling")
+    )),
+    Question("ferry_wait", "Πόσο αργότερα έφυγε ή αναμένεται να φύγει το πλοίο;", "How late did the ferry leave, or how late is it expected to leave?", listOf(
+        Choice("within", "Έως και 90 λεπτά", "90 minutes or less"),
+        Choice("over", "Πάνω από 90 λεπτά", "More than 90 minutes"),
+        Choice("ban", "Υπάρχει απαγορευτικό λόγω καιρού", "Sailings are suspended because of the weather")
+    )),
+    Question("sailing_length", "Πόσο θα διαρκούσε το ταξίδι σύμφωνα με το πρόγραμμα;", "How long was the crossing scheduled to take?", listOf(
+        Choice("short", "Έως και 4 ώρες", "Up to 4 hours"),
+        Choice("medium", "Πάνω από 4 έως και 8 ώρες", "More than 4 hours, up to 8 hours"),
+        Choice("long", "Πάνω από 8 έως και 24 ώρες", "More than 8 hours, up to 24 hours"),
+        Choice("extended", "Πάνω από 24 ώρες", "More than 24 hours")
+    )),
+    Question("ferry_late_short", "Πόσο αργότερα φτάσατε στον τελικό προορισμό που γράφει το εισιτήριο;", "How late did you reach the final destination on your ticket?", listOf(
+        Choice("under", "Λιγότερο από 1 ώρα", "Less than 1 hour"),
+        Choice("standard", "Από 1 έως και 2 ώρες", "1 to 2 hours inclusive"),
+        Choice("double", "Πάνω από 2 ώρες", "More than 2 hours")
+    )),
+    Question("ferry_late_medium", "Πόσο αργότερα φτάσατε στον τελικό προορισμό που γράφει το εισιτήριο;", "How late did you reach the final destination on your ticket?", listOf(
+        Choice("under", "Λιγότερο από 2 ώρες", "Less than 2 hours"),
+        Choice("standard", "Από 2 έως και 4 ώρες", "2 to 4 hours inclusive"),
+        Choice("double", "Πάνω από 4 ώρες", "More than 4 hours")
+    )),
+    Question("ferry_late_long", "Πόσο αργότερα φτάσατε στον τελικό προορισμό που γράφει το εισιτήριο;", "How late did you reach the final destination on your ticket?", listOf(
+        Choice("under", "Λιγότερο από 3 ώρες", "Less than 3 hours"),
+        Choice("standard", "Από 3 έως και 6 ώρες", "3 to 6 hours inclusive"),
+        Choice("double", "Πάνω από 6 ώρες", "More than 6 hours")
+    )),
+    Question("ferry_late_extended", "Πόσο αργότερα φτάσατε στον τελικό προορισμό που γράφει το εισιτήριο;", "How late did you reach the final destination on your ticket?", listOf(
+        Choice("under", "Λιγότερο από 6 ώρες", "Less than 6 hours"),
+        Choice("standard", "Από 6 έως και 12 ώρες", "6 to 12 hours inclusive"),
+        Choice("double", "Πάνω από 12 ώρες", "More than 12 hours")
+    )),
+    Question("ferry_late_reason", "Τι γνωρίζετε για την καθυστέρηση;", "What do you know about the delay?", listOf(
+        Choice("weather", "Η εταιρεία επικαλείται κακοκαιρία", "The operator blames the weather"),
+        Choice("extra", "Η εταιρεία επικαλείται έκτακτο γεγονός", "The operator says there were extraordinary circumstances"),
+        Choice("known", "Είχα ενημερωθεί πριν αγοράσω το εισιτήριο", "I was told about the delay before buying my ticket"),
+        Choice("other", "Άλλος λόγος ή δεν δόθηκε εξήγηση", "A different cause, or none was given")
+    )),
+    Question("ferry_change", "Τι ισχύει για το εισιτήριό σας;", "Which situation applies to your ferry ticket?", listOf(
+        Choice("changed", "Το είχα ήδη αλλάξει μέσα στις 14 ημέρες πριν από το αρχικό ταξίδι", "I changed it in the 14 days before the original sailing"),
+        Choice("force", "Δεν το είχα αλλάξει τότε και δεν μπορώ να ταξιδέψω για σοβαρό λόγο, π.χ. υγείας", "No such change. A serious event such as illness prevents me from travelling"),
+        Choice("return", "Δεν το είχα αλλάξει τότε και θέλω να το επιστρέψω για άλλο λόγο", "No such change. I want to return the ticket for another reason"),
+        Choice("move", "Θέλω μόνο αλλαγή δρομολογίου ή ημερομηνίας", "I just want to switch to a different sailing or date")
+    )),
+    Question("ferry_return", "Πόσο πριν από την αναχώρηση επιστρέφετε το εισιτήριο;", "How far ahead of departure are you returning the ticket?", listOf(
+        Choice("full", "Τουλάχιστον 14 ημέρες πριν", "At least 14 days before sailing"),
+        Choice("week", "Τουλάχιστον 7 αλλά λιγότερες από 14 ημέρες πριν", "At least 7 but less than 14 days before sailing"),
+        Choice("half", "Τουλάχιστον 12 ώρες αλλά λιγότερες από 7 ημέρες πριν", "At least 12 hours but less than 7 days before sailing"),
+        Choice("less", "Λιγότερες από 12 ώρες πριν ή μετά την αναχώρηση", "Less than 12 hours before sailing, or after departure")
+    )),
+    Question("ferry_boarding", "Για ποιον λόγο δεν επιβιβαστήκατε;", "Why didn’t you get on the ferry?", listOf(
+        Choice("volunteer", "Παραχώρησα οικειοθελώς τη θέση μου", "I agreed to give up my place"),
+        Choice("capacity", "Είχα έγκυρο εισιτήριο αλλά δεν υπήρχε χώρος για όλους", "I had a valid ticket but there wasn’t room for everyone"),
+        Choice("access", "Μου ανέφεραν αναπηρία ή δυσκολία στη μετακίνηση", "The operator cited a disability or reduced mobility"),
+        Choice("other", "Άλλος λόγος ή δεν μου εξήγησαν", "Another reason, or no explanation")
+    )),
+    Question("ferry_complaint", "Έχετε ήδη στείλει το έντυπο παραπόνων;", "Have you sent the passenger complaint form yet?", listOf(
+        Choice("soon", "Όχι, είμαι ακόμη μέσα στην προθεσμία των 2 μηνών", "No, it’s still within 2 months of the trip"),
+        Choice("late", "Όχι, έχουν περάσει πάνω από 2 μήνες από το δρομολόγιο", "No, the sailing was more than 2 months ago"),
+        Choice("waiting", "Ναι, αλλά δεν έχουν συμπληρωθεί 2 μήνες από την παραλαβή", "Yes, the operator received it less than 2 months ago"),
+        Choice("unresolved", "Ναι, πέρασαν 2 μήνες από την παραλαβή και το ζήτημα παραμένει", "Yes, 2 months have passed since receipt and the problem remains"),
+        Choice("escalated", "Απευθύνθηκα και στη Λιμενική Αρχή ή στο Υπουργείο, χωρίς αποτέλεσμα", "I’ve also tried the port authority or Ministry without success")
     )),
     Question("rail_issue", "Τι συνέβη με το τρένο;", "What happened on your train journey?", listOf(
         Choice("cancel", "Το δρομολόγιο ακυρώθηκε", "My train was cancelled"),

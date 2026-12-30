@@ -131,13 +131,14 @@ data class Walkthrough(
 ) {
     fun isBoundTo(citations: List<String>, readingSource: String?): Boolean {
         if (items.size !in 2..12 || readingSource == null) return false
-        val links = items.mapNotNull { it.linkId }
-        return readingSource in links && links.distinct().size == links.size &&
+        val links = items.mapNotNull { step -> step.linkId?.let { it to step.linkArticle } }
+        return (readingSource to null) in links && links.distinct().size == links.size &&
             items.map { it.textEl }.distinct().size == items.size &&
             items.map { it.textEn }.distinct().size == items.size &&
             items.all { step ->
                 step.sourceIds.isNotEmpty() && step.sourceIds.distinct().size == step.sourceIds.size &&
                     citations.containsAll(step.sourceIds) && (step.linkId == null || step.linkId in step.sourceIds) &&
+                    (step.linkArticle == null || step.linkId != null && step.linkArticle.isNotBlank()) &&
                     listOf(step.textEl, step.textEn).all { line ->
                         line.isNotBlank() && line == line.trim() && line.length <= 640 &&
                             line.none { it.isISOControl() } && "://" !in line
@@ -151,7 +152,8 @@ data class GuideStep(
     @SerialName("text_el") val textEl: String,
     @SerialName("text_en") val textEn: String,
     @SerialName("source_ids") val sourceIds: List<String>,
-    @SerialName("link_id") val linkId: String? = null
+    @SerialName("link_id") val linkId: String? = null,
+    @SerialName("link_article") val linkArticle: String? = null
 )
 
 @Serializable
@@ -263,6 +265,22 @@ data class CatalogPackage(
     fun authorityById(id: String): AuthorityRecord? = authorities.firstOrNull { it.id == id }
     fun sourceById(id: String): SourceRecord? = sources.firstOrNull { it.id == id }
     fun procedureById(id: String): ProcedureRecord? = procedures.firstOrNull { it.id == id }
+    /** Resolve an article against the same edition and the exact guide it was assigned to.
+     * The step cannot specify a URL, a PDF page, or a destination for submission. */
+    fun hasValidWalkthrough(p: ProcedureRecord): Boolean {
+        val walk = p.walkthrough ?: return true
+        if (!walk.isBoundTo(p.sourceIds, p.readingSourceId)) return false
+        val destinations = mutableSetOf<Pair<String, Int>>()
+        for (step in walk.items) {
+            val article = step.linkArticle ?: continue
+            val source = sourceById(step.linkId ?: return false) ?: return false
+            val note = source.provisions.singleOrNull { it.article == article } ?: return false
+            if (p.id !in note.guideIds || !p.sourceIds.containsAll(note.readWith) ||
+                !destinations.add(source.contentHash to note.page)) return false
+        }
+        return true
+    }
+
     /** Additional service endpoints must also appear as a cited action in this procedure. */
     fun hasValidWebDestination(p: ProcedureRecord): Boolean {
         if (p.channel.channelType !in setOf("web_handoff", "manual_fallback")) return true
@@ -281,8 +299,8 @@ data class CatalogPackage(
 
     private fun linksToChannel(p: ProcedureRecord): Boolean {
         val walk = p.walkthrough ?: return false
-        if (!walk.isBoundTo(p.sourceIds, p.readingSourceId)) return false
-        return walk.items.mapNotNull { it.linkId }.any { id ->
+        if (!hasValidWalkthrough(p)) return false
+        return walk.items.filter { it.linkArticle == null }.mapNotNull { it.linkId }.any { id ->
             sources.singleOrNull { it.id == id }?.url == p.channel.officialUrl
         }
     }

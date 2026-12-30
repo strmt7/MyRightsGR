@@ -30,6 +30,7 @@ import org.junit.Rule
 import androidx.core.content.ContextCompat
 import androidx.activity.compose.setContent
 import android.content.res.Configuration
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
@@ -49,6 +50,8 @@ import gr.myrights.app.ui.ReadingSize
 import gr.myrights.app.ui.SettingsSection
 import gr.myrights.app.ui.GuideSteps
 import gr.myrights.app.ui.CitationDetails
+import gr.myrights.app.ui.sourceButtonLabel
+import gr.myrights.app.ui.stepArticleTitle
 import gr.myrights.app.ui.CitationIndex
 import gr.myrights.app.ui.ArticleFocus
 import gr.myrights.app.ui.forConversation
@@ -1697,6 +1700,53 @@ class SettingsJourneyTest {
         }
     }
 
+    @Test fun ferryArrivalCorrectionReplacesTheThresholdAndKeepsTheCause() = fixture { scenario ->
+        openUnpinnedTopic("Πλοία")
+        val page = compose.onNodeWithTag("guide-page")
+        fun choose(field: String, option: String) {
+            answerGuide(field, "Επιλέξτε απάντηση")
+            tapSetting(option)
+        }
+        choose("ferry_service", "Τακτικό δρομολόγιο με συγκεκριμένη ώρα ή κάρτα πολλαπλών διαδρομών")
+        choose("ferry_route", "Μεταξύ ελληνικών λιμανιών")
+        choose("ferry_issue", "Το πλοίο έφτασε αργότερα από το πρόγραμμα")
+        choose("sailing_length", "Έως και 4 ώρες")
+        answerGuide("ferry_late_short", "Από 1 έως και 2 ώρες")
+        choose("ferry_late_reason", "Η εταιρεία επικαλείται κακοκαιρία")
+        page.performScrollToNode(hasTextExactly("Συνέχεια"))
+        tapSetting("Συνέχεια")
+        val reason = "reason-proc_ferry_arrival-"
+        page.performScrollToNode(hasTestTag(reason + "ferry_late_short"))
+        compose.onNodeWithTag(reason + "ferry_late_short").performScrollTo().assertIsDisplayed()
+            .assertTextContains("δεν αρκεί για το 50%", substring = true)
+        page.performScrollToNode(hasTestTag("correct-sailing_length"))
+        compose.onNodeWithTag("correct-sailing_length").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNode(hasTextExactly("Έως και 4 ώρες") and hasAnyAncestor(hasTestTag("edit-sailing_length")))
+            .performScrollTo().performClick()
+        tapSetting("Πάνω από 8 έως και 24 ώρες")
+        val newDelay = hasTestTag("missing-ferry_late_long")
+        page.performScrollToNode(newDelay)
+        compose.onNode(hasTextExactly("Λιγότερο από 3 ώρες") and hasAnyAncestor(newDelay))
+            .performScrollTo().performClick()
+        compose.waitForIdle()
+        page.performScrollToNode(hasTestTag(reason + "ferry_late_long"))
+        compose.onNodeWithTag(reason + "ferry_late_long").performScrollTo().assertIsDisplayed()
+            .assertTextContains("δεν φτάνει το όριο", substring = true)
+        compose.onNodeWithTag(reason + "ferry_late_short").assertDoesNotExist()
+        for (tag in listOf("step-src_eu_ferry-19", "step-src_eu_ferry-20", "step-src_ferry_greece-36")) {
+            page.performScrollToNode(hasTestTag(tag))
+            compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        }
+        scenario.onActivity {
+            val facts = ViewModelProvider(it)[Session::class.java].intake.facts()
+            assertFalse("ferry_late_short" in facts)
+            assertEquals("weather", facts["ferry_late_reason"])
+            assertEquals("under", facts["ferry_late_long"])
+        }
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
     @Test fun flightCorrectionSwitchesCompensationCheckWithoutSendingAnything() = fixture { scenario ->
         openUnpinnedTopic("Πτήσεις")
         val page = compose.onNodeWithTag("guide-page")
@@ -2382,9 +2432,10 @@ class SettingsJourneyTest {
                 for ((state, condition) in conditions) {
                     val item = condition.note
                     val label = "$code ${condition.procedure.id}/${item.factKey}/${item.answer}"
-                    fun fits(el: String, en: String) {
+                    fun fits(el: String, en: String, link: Boolean = false) {
                         val layout = mutableListOf<TextLayoutResult>()
-                        val text = if (code == "el") el else gr.myrights.app.ui.tr(en)
+                        val raw = if (code == "el") el else gr.myrights.app.ui.tr(en)
+                        val text = if (link) sourceButtonLabel(raw) else raw
                         compose.onNodeWithText(text, useUnmergedTree = true)
                             .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(label, it(layout)) }
                         val result = layout.single()
@@ -2417,7 +2468,7 @@ class SettingsJourneyTest {
                     compose.onNodeWithTag("correct-" + item.factKey).assertHasClickAction()
                     for (id in item.sourceIds) {
                         val source = requireNotNull(catalog.sourceById(id))
-                        fits(source.titleEl, source.titleEn)
+                        fits(source.titleEl, source.titleEn, link = true)
                         compose.onNodeWithTag("reason-" + condition.procedure.id + "-" + id)
                             .performScrollTo().assertIsDisplayed().assertHasClickAction()
                     }
@@ -2428,6 +2479,36 @@ class SettingsJourneyTest {
             Translations.load(app, "el")
         }
         assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
+    @Test fun aNarrowSourceButtonKeepsThePointNumberWithItsText() = fixture { scenario ->
+        val catalog = app.catalogRepository.loadActiveCatalog()
+        val amendment = requireNotNull(catalog.sourceById("src_rights_online"))
+        val label = sourceButtonLabel(amendment.titleEl)
+        assertEquals(amendment.titleEl, label.replace('\u00a0', ' '))
+        // A 360 dp phone, less the screen and chat bubble margins on each side.
+        scenario.onActivity { activity ->
+            activity.setContent {
+                CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 1f)) {
+                    MyRightsTheme {
+                        Column(Modifier.requiredWidth(296.dp)) {
+                            gr.myrights.app.ui.ReferenceLink(amendment.id, catalog, true, amendment.titleEl)
+                        }
+                    }
+                }
+            }
+        }
+        val layouts = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithText(label, useUnmergedTree = true)
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
+        val layout = layouts.single()
+        assertFalse("size=${layout.size} limits=${layout.layoutInput.constraints} " +
+            "width=${layout.multiParagraph.width} height=${layout.multiParagraph.height} " +
+            "lines=${layout.lineCount} bottom=${layout.getLineBottom(layout.lineCount - 1)}", layout.hasVisualOverflow)
+        val lastLine = label.substring(layout.getLineStart(layout.lineCount - 1)).trim()
+        assertFalse(lastLine, lastLine.startsWith("·"))
+        assertTrue(lastLine, lastLine.any { it.isLetter() })
+        assertEquals(label.length, layout.getLineEnd(layout.lineCount - 1))
     }
 
     @Test fun originalConsolidationAndAmendmentAreReadableAndDistinctInEveryLanguage() = fixture { scenario ->
@@ -2485,6 +2566,51 @@ class SettingsJourneyTest {
         }
     }
 
+    @Test fun articleLinksOpenOnlyTheCitedPageWithoutCaseData() = fixture { scenario ->
+        val catalog = app.catalogRepository.loadActiveCatalog()
+        val requests = mutableListOf<android.content.Intent>()
+        for (guide in catalog.procedures) {
+            val walk = guide.walkthrough ?: continue
+            val linked = walk.items.filter { it.linkArticle != null }
+            if (linked.isEmpty()) continue
+            scenario.onActivity { activity ->
+                // Keep every ACTION_VIEW inside this test even if a browser is installed.
+                val recorder = object : android.content.ContextWrapper(activity) {
+                    override fun startActivity(intent: android.content.Intent) {
+                        requests.add(intent)
+                    }
+                }
+                activity.setContent {
+                    CompositionLocalProvider(androidx.compose.ui.platform.LocalContext provides recorder) {
+                        MyRightsTheme {
+                            Column(Modifier.verticalScroll(rememberScrollState())) {
+                                GuideSteps(walk, catalog, true)
+                            }
+                        }
+                    }
+                }
+            }
+            compose.waitForIdle()
+            for (step in linked) {
+                val id = requireNotNull(step.linkId)
+                val src = requireNotNull(catalog.sourceById(id))
+                val article = src.provisions.single { it.article == step.linkArticle }
+                val before = requests.size
+                compose.onNodeWithTag("step-$id-" + article.article).performScrollTo().performClick()
+                compose.runOnIdle {
+                    assertEquals(before + 1, requests.size)
+                    val request = requests.last()
+                    assertEquals(android.content.Intent.ACTION_VIEW, request.action)
+                    assertEquals(src.url.substringBefore('#') + "#page=" + article.page, request.dataString)
+                    assertNull(request.extras)
+                    assertNull(request.clipData)
+                }
+            }
+        }
+        assertTrue(requests.size > 1)
+        assertTrue(app.vaultStore.loadCases().isEmpty())
+    }
+
     @Test fun everyWalkthroughHasReadableStepsAndNamedLinksInAllLanguages() = fixture { scenario ->
         val catalog = app.catalogRepository.loadActiveCatalog()
         val guides = catalog.procedures.filter { it.walkthrough != null }
@@ -2523,9 +2649,12 @@ class SettingsJourneyTest {
                         fits(localized(step.textEl, step.textEn), "$code ${p.id}")
                         step.linkId?.let { id ->
                             val source = requireNotNull(catalog.sourceById(id))
-                            val title = localized(source.titleEl, source.titleEn)
+                            val article = step.linkArticle?.let { value -> source.provisions.single { it.article == value } }
+                            val title = sourceButtonLabel(if (article == null) localized(source.titleEl, source.titleEn)
+                                else stepArticleTitle(source, article, code == "el"))
+                            val tag = if (article == null) "source-$id" else "step-$id-" + article.article
                             fits(title, "$code $id")
-                            compose.onNode(hasTestTag("source-" + id) and androidx.compose.ui.test.hasText(title))
+                            compose.onNode(hasTestTag(tag) and androidx.compose.ui.test.hasText(title))
                                 .performScrollTo().assertIsDisplayed().assertHasClickAction()
                         }
                     }

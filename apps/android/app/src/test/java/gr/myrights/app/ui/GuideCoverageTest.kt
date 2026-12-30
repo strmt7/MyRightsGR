@@ -242,6 +242,47 @@ class GuideCoverageTest {
         println("Checked $leaves terminal answer combinations and ${seen.size} distinct explanations")
     }
 
+    @Test fun changingTheCrossingDropsAmountsThatNoLongerApply() {
+        val form = Intake().apply {
+            choose(sectors.single { it.key == "ferry" })
+            answer("ferry_service", "line")
+            answer("ferry_route", "gr")
+            answer("ferry_issue", "arrival")
+            answer("sailing_length", "short")
+            answer("ferry_late_short", "double")
+            answer("ferry_late_reason", "weather")
+        }
+        fun route() = engine.route(form.facts())
+        fun answers() = route().advice.associate { it.note.factKey to it.note.answer }
+        assertEquals("double", answers()["ferry_late_short"])
+        form.answer("sailing_length", "long")
+        assertFalse("ferry_late_short" in form.answers)
+        assertEquals("weather", answers()["ferry_late_reason"])
+        assertEquals(listOf("ferry_late_long"), route().optionalQuestions)
+        form.answer("ferry_late_long", "under")
+        assertEquals("under", answers()["ferry_late_long"])
+        form.answer("ferry_issue", "change")
+        assertTrue(form.answers.keys.none { it.startsWith("ferry_late_") || it == "sailing_length" })
+        form.answer("ferry_change", "return")
+        form.answer("ferry_return", "full")
+        assertEquals("full", answers()["ferry_return"])
+        form.answer("ferry_change", "changed")
+        assertEquals(mapOf("ferry_change" to "changed"), answers())
+        assertFalse("ferry_return" in form.facts())
+        form.answer("ferry_route", "cross")
+        assertTrue(route().abstained)
+        assertEquals("cross", route().explanations.single().note.answer)
+        assertTrue(answers().isEmpty())
+        form.answer("ferry_route", "gr")
+        assertEquals(listOf("ferry_change"), route().optionalQuestions)
+        form.answer("ferry_service", "cruise")
+        assertEquals(setOf("sector", "ferry_service"), form.facts().keys)
+        assertEquals("cruise", route().explanations.single().note.answer)
+        form.answer("ferry_service", "")
+        assertTrue(route().notes.isEmpty())
+        assertTrue("ferry_service" in route().missingCriticalFacts)
+    }
+
     @Test fun flightQuestionsDiscardOldAnswersAndNeverTreatSilenceAsRefusal() {
         val state = Intake().apply {
             choose(sectors.single { it.key == "flight" })

@@ -41,11 +41,14 @@ class CatalogVerifierTest {
         assertNull(CatalogVerifier.importKey(pin, signed.copy(sha256 = "0".repeat(64))))
         val unrelated = Base64.getEncoder().encodeToString(Ed25519Sign.KeyPair.newKeyPair().publicKey)
         assertNull(CatalogVerifier.importKey(unrelated, signed))
-        fun check(m: CatalogManifest, data: ByteArray = bytes, floor: String = "2026.12.24.0") =
-            CatalogVerifier.verify(data, m, keys.publicKey, floor, 2, Instant.parse(manifest.createdAt).plusSeconds(60))
+        fun check(m: CatalogManifest, data: ByteArray = bytes, floor: String = "2026.12.24.0",
+                  appVersion: Int = gr.myrights.app.BuildConfig.VERSION_CODE) =
+            CatalogVerifier.verify(data, m, keys.publicKey, floor, appVersion, Instant.parse(manifest.createdAt).plusSeconds(60))
+        assertTrue(manifest.minAppVersion >= 5)
+        assertThrows(IllegalArgumentException::class.java) { check(signed, appVersion = manifest.minAppVersion - 1) }
         assertEquals(manifest.catalogVersion, check(signed).catalogVersion)
         assertThrows(Exception::class.java) { check(signed, floor = signed.catalogVersion) }
-        assertThrows(Exception::class.java) { check(signed.copy(minAppVersion = 2)) }
+        assertThrows(Exception::class.java) { check(signed.copy(minAppVersion = manifest.minAppVersion - 1)) }
         assertThrows(Exception::class.java) { check(signed.copy(signature = "AAAA")) }
         assertThrows(Exception::class.java) { check(signed, bytes.clone().also { it[1] = 0 }) }
         assertThrows(Exception::class.java) { check(sign(manifest.copy(catalogVersion = "2026.12.24.2"))) }
@@ -53,6 +56,27 @@ class CatalogVerifierTest {
 
     private val catalog by lazy {
         CatalogVerifier.json.decodeFromString<CatalogPackage>(File("src/main/assets/catalog.json").readText())
+    }
+
+    @Test fun guidePagesAreBoundToTheBundledEditionAndCannotReplaceWebForms() {
+        val p = requireNotNull(catalog.procedureById("proc_ferry_cancel"))
+        val walk = requireNotNull(p.walkthrough)
+        val link = walk.items.single { it.linkArticle == "18" }
+        val source = requireNotNull(catalog.sourceById(requireNotNull(link.linkId)))
+        val note = source.provisions.single { it.article == link.linkArticle }
+        fun withItem(other: gr.myrights.domain.GuideStep) =
+            p.copy(walkthrough = walk.copy(items = walk.items.map { if (it == link) other else it }))
+        assertTrue(catalog.hasValidWalkthrough(p))
+        assertFalse(catalog.hasValidWalkthrough(withItem(link.copy(linkId = null))))
+        assertFalse(catalog.hasValidWalkthrough(withItem(link.copy(linkArticle = "35"))))
+        assertFalse(catalog.hasValidWalkthrough(withItem(link.copy(linkArticle = "8"))))
+        val samePage = link.copy(textEl = "Άφιξη", textEn = "Arrival", linkArticle = "19")
+        assertFalse(catalog.hasValidWalkthrough(p.copy(walkthrough = walk.copy(items = walk.items + samePage))))
+        val changed = note.copy(page = note.page + 1)
+        assertNull(CatalogVerifier.provisionLink(source.copy(provisions = listOf(changed)), changed, catalog))
+        val action = p.copy(channel = p.channel.copy(channelType = "web_handoff", officialUrl = source.url,
+            summaryLimit = 200))
+        assertFalse(catalog.hasValidFormLimit(action))
     }
 
     @Test fun everyGuideHasFollowUpReadingAndConsistentEvidence() {
@@ -69,6 +93,14 @@ class CatalogVerifierTest {
             assertTrue(p.id, !p.nextStepEn.isNullOrBlank() && p.nextStepEn != p.summaryEn)
             p.walkthrough?.let { walk ->
                 assertTrue(p.id, walk.isBoundTo(p.sourceIds, p.readingSourceId))
+                assertTrue(p.id, catalog.hasValidWalkthrough(p))
+                walk.items.filter { it.linkArticle != null }.forEach { step ->
+                    val source = requireNotNull(catalog.sourceById(requireNotNull(step.linkId)))
+                    val note = source.provisions.single { it.article == step.linkArticle }
+                    val url = requireNotNull(CatalogVerifier.provisionLink(source, note, catalog))
+                    assertEquals("page=" + note.page, url.fragment)
+                    assertTrue(p.id, p.id in note.guideIds)
+                }
                 walk.items.mapNotNull { it.linkId }.forEach { id ->
                     val source = requireNotNull(catalog.sourceById(id))
                     assertNotNull(id, CatalogVerifier.readingLink(source, catalog))

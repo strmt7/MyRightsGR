@@ -15,7 +15,7 @@ import gr.myrights.domain.CatalogPackage
 import gr.myrights.domain.ProvisionNote
 import gr.myrights.domain.SourceRecord
 
-private fun articleLabel(article: String, greek: Boolean) =
+internal fun articleLabel(article: String, greek: Boolean) =
     (if (greek) "Άρθρο" else tr("Article")) + " " + article
 
 internal fun CitationResult.reply(greek: Boolean): String = when (val target = focus) {

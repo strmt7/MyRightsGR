@@ -271,6 +271,26 @@ internal class Intake {
                     else -> true
                 }
             }
+            "ferry" -> {
+                val scheduled = choices["ferry_service"] == "line"
+                val route = choices["ferry_route"].takeIf { scheduled }
+                val issue = choices["ferry_issue"].takeIf { route == "gr" || route == "cross" }
+                return when (key) {
+                    "ferry_service" -> true
+                    "ferry_route" -> scheduled
+                    "ferry_issue" -> route == "gr" || route == "cross"
+                    "ferry_choice" -> issue == "cancel"
+                    "ferry_wait" -> issue == "departure"
+                    "sailing_length", "ferry_late_reason" -> issue == "arrival"
+                    "ferry_late_short", "ferry_late_medium", "ferry_late_long", "ferry_late_extended" ->
+                        issue == "arrival" && choices["sailing_length"] == key.removePrefix("ferry_late_")
+                    "ferry_change" -> issue == "change" && route == "gr"
+                    "ferry_return" -> issue == "change" && route == "gr" && choices["ferry_change"] == "return"
+                    "ferry_boarding" -> issue == "boarding"
+                    "ferry_complaint" -> issue == "complaint"
+                    else -> true
+                }
+            }
             "public_admin" -> Unit
             else -> return true
         }

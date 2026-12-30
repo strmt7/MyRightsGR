@@ -35,7 +35,9 @@ class SigningTest(unittest.TestCase):
                 verify(root / "catalog.json", target, public, write_pin=True)
             (root / "catalog_public.b64").write_bytes(b"wrong")
             self.assertFalse(verify(root / "catalog.json", target, public, require_pin=True))
-            target.write_text(json.dumps({**manifest, "min_app_version": 2}), encoding="utf-8")
+            self.assertGreaterEqual(manifest["min_app_version"], 5)
+            target.write_text(json.dumps({**manifest, "min_app_version": manifest["min_app_version"] - 1}),
+                              encoding="utf-8")
             with self.assertRaises(InvalidSignature):
                 verify(root / "catalog.json", target, public)
 

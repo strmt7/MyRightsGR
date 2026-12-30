@@ -10,7 +10,7 @@ Greek is the default. Tap the flag to choose Ελληνικά, English, Shqip, R
 
 Under Services, open Sources to browse all guides or search by topic, law or time limit. Reading is available without starting a case. See the [guide review](docs/GUIDE_REVIEW.md).
 
-The offline catalog contains 81 draft procedures, 250 sources, 43 directory entries under 31 headings, 29 relationships and 53 templates. There are step-by-step guides for 60 procedures. Some entries point to official reading material only. This catalog covers selected situations. It does not contain every Greek law, circular or authority. See the [release checklist](docs/RELEASE_CHECKLIST.md) and [deployment decision and plan](docs/FUTURE_IMPLEMENTATION_PLAN.md).
+The offline catalog contains 86 draft procedures, 255 sources, 43 directory entries under 31 headings, 29 relationships and 53 templates. There are step-by-step guides for 68 procedures. Some entries point to official reading material only. This catalog covers selected situations. It does not contain every Greek law, circular or authority. See the [release checklist](docs/RELEASE_CHECKLIST.md) and [deployment decision and plan](docs/FUTURE_IMPLEMENTATION_PLAN.md).
 
 ## Privacy and capabilities
 

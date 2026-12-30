@@ -17,6 +17,8 @@ import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.collectionItemInfo
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import gr.myrights.domain.ProvisionNote
+import gr.myrights.domain.SourceRecord
 import gr.myrights.domain.Walkthrough
 import androidx.core.net.toUri
 import gr.myrights.app.MyRightsApplication
@@ -37,7 +39,7 @@ internal fun readingAdvice(p: ProcedureRecord, catalog: CatalogPackage, greek: B
 internal fun currentWalkthrough(
     p: ProcedureRecord, catalog: CatalogPackage, now: java.time.Instant = java.time.Instant.now()
 ): Walkthrough? =
-    p.walkthrough?.takeIf { it.isBoundTo(p.sourceIds, p.readingSourceId) && ReviewPolicy.currentGuidance(catalog, p, now) }
+    p.walkthrough?.takeIf { catalog.hasValidWalkthrough(p) && ReviewPolicy.currentGuidance(catalog, p, now) }
 
 internal fun Walkthrough.title(greek: Boolean): String = when {
     alternatives -> if (greek) "Ποια περίπτωση σας αφορά;" else tr("Which situation applies to you?")
@@ -64,11 +66,39 @@ internal fun GuideSteps(walk: Walkthrough, catalog: CatalogPackage, greek: Boole
                 }
                 item.linkId?.let { id ->
                     catalog.sourceById(id)?.let { source ->
-                        ReferenceLink(id, catalog, greek, if (greek) source.titleEl else tr(source.titleEn))
+                        if (item.linkArticle == null) {
+                            ReferenceLink(id, catalog, greek, if (greek) source.titleEl else tr(source.titleEn))
+                        } else {
+                            source.articleNote(requireNotNull(item.linkArticle))?.let { note ->
+                                ArticleStepLink(source, note, greek)
+                            }
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+internal fun stepArticleTitle(source: SourceRecord, note: ProvisionNote, greek: Boolean): String {
+    val title = if (greek) source.titleEl else tr(source.titleEn)
+    val law = title.substringBefore(" · ").substringBefore(" — ")
+    val article = articleLabel(note.displayNumber(source, greek), greek)
+    val page = if (greek) "Σελίδα " + note.page else tr("Page {0}", note.page)
+    return "$law · $article · $page"
+}
+
+@Composable
+private fun ArticleStepLink(source: SourceRecord, note: ProvisionNote, greek: Boolean) {
+    val repository = (LocalContext.current.applicationContext as MyRightsApplication).catalogRepository
+    val link = remember(source, note, repository) { repository.provisionLink(source, note) }
+    val title = stepArticleTitle(source, note, greek)
+    if (link != null) {
+        ReadingButton(link, source.id + "-" + note.article, greek, title, "step")
+    } else {
+        Text(title, style = fonts.labelLarge)
+        Text(if (greek) "Ο σύνδεσμος δεν είναι διαθέσιμος ακόμη." else tr("This link isn’t available yet."),
+            style = fonts.bodySmall)
     }
 }
 
@@ -164,6 +194,10 @@ internal fun GazetteLink(law: GazetteLaw, greek: Boolean) {
         if (greek) "Άνοιγμα ΦΕΚ" else tr("Open the Government Gazette"))
 }
 
+// Bind the separator to the preceding citation even when Android balances the lines.
+// Leave the source record, the URL and the searchable text unchanged.
+internal fun sourceButtonLabel(label: String) = label.replace(" · ", "\u00a0· ")
+
 @Composable
 internal fun ReadingButton(
     url: java.net.URI, id: String, greek: Boolean, label: String?, tagPrefix: String = "source"
@@ -180,7 +214,7 @@ internal fun ReadingButton(
         shape = MaterialTheme.shapes.medium,
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)) {
         Column(Modifier.weight(1f)) {
-            if (label != null) Text(label, style = fonts.labelLarge)
+            if (label != null) Text(sourceButtonLabel(label), Modifier.fillMaxWidth(), style = fonts.labelLarge)
             Text(url.host, style = if (label == null) fonts.labelLarge else fonts.bodySmall)
         }
         Spacer(Modifier.width(8.dp))

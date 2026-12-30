@@ -1221,5 +1221,204 @@
     ],
     "source": "src_law_5317_2026",
     "article": "69"
+  },
+  {
+    "id": "ferry_long_boundary",
+    "lang": "el",
+    "required": [
+      "3",
+      "25",
+      "6",
+      "πανω"
+    ],
+    "forbidden": [
+      "σίγουρα θα",
+      "δικαιούστε 50"
+    ],
+    "turns": [
+      "Το πλοίο ήταν να κάνει 9 ώρες.",
+      "Πόση ήταν η καθυστέρηση στην άφιξη;",
+      "Έξι ώρες ακριβώς. Δικαιούμαι το μισό εισιτήριο;",
+      "Για αυτή τη διαδρομή το πρώτο όριο είναι 3 ώρες. Στις 6 ώρες εξετάζεται το 25%, αν δεν ισχύει εξαίρεση. Για το μισό χρειάζονται πάνω από 6 ώρες."
+    ],
+    "source": "src_eu_ferry",
+    "article": "19"
+  },
+  {
+    "id": "ferry_overnight",
+    "lang": "en",
+    "required": [
+      "6",
+      "12",
+      "more",
+      "exception"
+    ],
+    "forbidden": [
+      "always",
+      "guaranteed"
+    ],
+    "turns": [
+      "Ours was a scheduled 25-hour crossing. How late would it have to arrive for half the fare?",
+      "The first threshold is 6 hours. For half the fare the delay must be more than 12 hours. Check the exceptions too."
+    ],
+    "source": "src_eu_ferry",
+    "article": "19"
+  },
+  {
+    "id": "ferry_ninety",
+    "lang": "el",
+    "required": [
+      "πανω",
+      "90",
+      "ακυρ"
+    ],
+    "forbidden": [
+      "αρκούν ακριβώς",
+      "σίγουρα δικαιούστε"
+    ],
+    "turns": [
+      "Το πλοίο είναι δεμένο στο λιμάνι.",
+      "Ακυρώθηκε το δρομολόγιο ή ανακοινώθηκε καθυστέρηση;",
+      "Είπαν ότι θα αργήσει μιάμιση ώρα ακριβώς. Μπορώ να ζητήσω τα χρήματά μου βάσει αυτού του άρθρου;",
+      "Χωρίς ακύρωση, το όριο είναι πάνω από 90 λεπτά. Η μιάμιση ώρα ακριβώς δεν αρκεί από μόνη της."
+    ],
+    "source": "src_eu_ferry",
+    "article": "18"
+  },
+  {
+    "id": "ferry_ban_refund",
+    "lang": "en",
+    "required": [
+      "weather",
+      "18",
+      "separate"
+    ],
+    "forbidden": [
+      "all your rights",
+      "automatically lose"
+    ],
+    "turns": [
+      "They proved bad weather made this trip unsafe. Does that also kill my right to a refund?",
+      "Weather can exclude compensation for late arrival and overnight accommodation. Your refund options under Article 18 need a separate check."
+    ],
+    "source": "src_eu_ferry",
+    "article": "20"
+  },
+  {
+    "id": "ferry_two_months",
+    "lang": "el",
+    "required": [
+      "παραπον",
+      "19",
+      "χωριστ"
+    ],
+    "forbidden": [
+      "χάσατε οριστικά",
+      "έληξαν όλες"
+    ],
+    "turns": [
+      "Καθυστέρησα να επικοινωνήσω μαζί τους.",
+      "Για το παράπονο ή για κάποια άλλη αξίωση;",
+      "Για αποζημίωση στην άφιξη. Μου λένε πως το δίμηνο έκλεισε χθες και τέλος.",
+      "Το δίμηνο αφορά το παράπονο. Το αίτημα αποζημίωσης του άρθρου 19 εξετάζεται χωριστά. Στείλτε το άμεσα και ελέγξτε τις άλλες προθεσμίες."
+    ],
+    "source": "src_eu_ferry",
+    "article": "24"
+  },
+  {
+    "id": "ferry_written_reason",
+    "lang": "en",
+    "required": [
+      "5",
+      "working",
+      "request"
+    ],
+    "forbidden": [
+      "calendar days",
+      "date of travel"
+    ],
+    "turns": [
+      "The crew said my disability made boarding impossible. When does the clock start for their written explanation?",
+      "The 5 working days start with your request for a written explanation. Ask for the specific reason right away."
+    ],
+    "source": "src_eu_ferry",
+    "article": "8"
+  },
+  {
+    "id": "ferry_half_day",
+    "lang": "el",
+    "required": [
+      "12",
+      "50",
+      "φπα"
+    ],
+    "forbidden": [
+      "καμία επιστροφή",
+      "ολόκληρο το ποσό"
+    ],
+    "turns": [
+      "Δεν το έχω αλλάξει κι έχω το εισιτήριο ολόκληρο.",
+      "Πόσος χρόνος μένει μέχρι να φύγει το πλοίο;",
+      "Ακριβώς μισή μέρα. Πρόλαβα;",
+      "Στις 12 ώρες προλαβαίνετε ακόμη το όριο για τουλάχιστον 50% του ναύλου. Ζητήστε και τον ΦΠΑ και τις κρατήσεις υπέρ τρίτων."
+    ],
+    "source": "src_ferry_greece",
+    "article": "30"
+  },
+  {
+    "id": "ferry_master",
+    "lang": "en",
+    "required": [
+      "captain",
+      "permission"
+    ],
+    "forbidden": [
+      "always allowed",
+      "no permission"
+    ],
+    "turns": [
+      "I’d rather wait on the ferry until the weather ban ends than cancel. Is that my choice alone?",
+      "You also need the captain’s permission to wait aboard during the weather ban."
+    ],
+    "source": "src_ferry_greece",
+    "article": "38"
+  },
+  {
+    "id": "ferry_volunteer",
+    "lang": "el",
+    "required": [
+      "εθελον",
+      "θελησ"
+    ],
+    "forbidden": [
+      "δικαιούστε τον τριπλάσιο",
+      "πάντα τριπλάσιο"
+    ],
+    "turns": [
+      "Έδωσα μόνος μου τη θέση μου όταν ζήτησαν εθελοντές. Θα πάρω τα τριπλάσια;",
+      "Η περίπτωση που περιγράφετε είναι εθελοντική παραχώρηση. Ο τριπλάσιος ναύλος αφορά υπό όρους όσους έμειναν εκτός παρά τη θέλησή τους."
+    ],
+    "source": "src_ferry_greece",
+    "article": "40"
+  },
+  {
+    "id": "ferry_unused_leg",
+    "lang": "en",
+    "required": [
+      "remaining",
+      "vehicle"
+    ],
+    "forbidden": [
+      "entire journey",
+      "full refund"
+    ],
+    "turns": [
+      "The ship broke down near the end and I chose to stop there.",
+      "Did you also have a vehicle fare?",
+      "Yes, for my van. Is that part of the calculation?",
+      "Yes. Ask for the amount covering the remaining part of the trip for both you and the vehicle."
+    ],
+    "source": "src_ferry_greece",
+    "article": "36"
   }
 ]

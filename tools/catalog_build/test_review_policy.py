@@ -73,6 +73,39 @@ class ReviewInputTest(unittest.TestCase):
             source["provisions"] = bad
             self.assertTrue(builder.validate_catalog(self.cat))
 
+    def test_article_link_requires_the_cited_edition_current_guide_and_distinct_page(self):
+        p = self.cat["procedures"][0]
+        note = dict(article="18", page=9, text_el="Ελέγξτε την επιστροφή.", text_en="Look up refunds.",
+                    guide_ids=[p["id"]])
+        self.cat["sources"].append(dict(self.cat["sources"][0], id="law", url="https://example.org/law",
+                                        content_hash="sha256:" + "1" * 64, provisions=[note, dict(note, article="19")]))
+        p["source_ids"].append("law")
+        linked = dict(text_el="Επιλέξτε διαδρομή.", text_en="Choose a route.", source_ids=["law"],
+                      link_id="law", link_article="18")
+        p["walkthrough"] = dict(alternatives=False, items=[
+            dict(text_el="Διαβάστε τη φόρμα.", text_en="Read the form.", source_ids=["s"], link_id="s"),
+            linked,
+        ])
+        self.assertEqual([], builder.validate_catalog(self.cat))
+        for change in (dict(link_id="s", source_ids=["s"]), dict(link_article="21"),
+                       dict(link_article="018"), dict(page=9), dict(link_article="")):
+            trial = deepcopy(self.cat)
+            trial["procedures"][0]["walkthrough"]["items"][1].update(change)
+            self.assertTrue(builder.validate_catalog(trial), change)
+        trial = deepcopy(self.cat)
+        del trial["procedures"][0]["walkthrough"]["items"][1]["link_id"]
+        self.assertTrue(builder.validate_catalog(trial))
+        other = deepcopy(p)
+        other["id"] = "other"
+        del other["walkthrough"]
+        self.cat["procedures"].append(other)
+        note["guide_ids"] = ["other"]
+        self.assertTrue(any("matching article" in e for e in builder.validate_catalog(self.cat)))
+        note["guide_ids"] = [p["id"]]
+        p["walkthrough"]["items"].append(dict(linked, link_article="19", text_el="Δείτε και την άφιξη.",
+                                              text_en="Check arrival as well."))
+        self.assertTrue(any("repeats the same article page" in e for e in builder.validate_catalog(self.cat)))
+
     def test_external_service_requires_the_same_link_in_guide_and_authority(self):
         p = self.cat["procedures"][0]
         address = "https://portal.example.net/apply"

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "catalog_version": "2026.12.30.5",
+  "catalog_version": "2026.12.30.6",
   "created_at": "2026-12-30T00:00:00Z",
   "expires_at": "2027-03-30T00:00:00Z",
   "status": "draft",
@@ -615,7 +615,7 @@
       "title_en": "Ship passenger rights",
       "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/ship/index_el.htm",
       "legal_reference": "Κανονισμός (ΕΕ) 1177/2010",
-      "retrieved_at": "2026-12-27",
+      "retrieved_at": "2026-12-30",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -630,7 +630,7 @@
       "title_en": "Ferry complaints in Greece",
       "url": "https://passengersynanp.yna.gov.gr/parapona/",
       "legal_reference": "Υπουργείο Ναυτιλίας και Νησιωτικής Πολιτικής · Κανονισμός (ΕΕ) 1177/2010",
-      "retrieved_at": "2026-12-26",
+      "retrieved_at": "2026-12-30",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -1504,11 +1504,11 @@
     },
     {
       "id": "src_eu_ferry",
-      "title_el": "Κανονισμός 1177/2010 · Άρθρα 16–19, 24–25",
-      "title_en": "Regulation 1177/2010 · Articles 16–19, 24–25",
-      "url": "https://publications.europa.eu/resource/cellar/24f6da28-e162-430d-9997-953b47ab71d3.0018.01/DOC_1",
+      "title_el": "Κανονισμός 1177/2010 · Δικαιώματα επιβατών πλοίων",
+      "title_en": "Regulation 1177/2010 · Ship passenger rights",
+      "url": "https://publications.europa.eu/resource/cellar/24f6da28-e162-430d-9997-953b47ab71d3.0018.01/DOC_1#page=9",
       "legal_reference": "EUR-Lex · Αρχικό κείμενο. Ελέγξτε ποια έκδοση ίσχυε κατά τον χρόνο του περιστατικού.",
-      "retrieved_at": "2026-12-29",
+      "retrieved_at": "2026-12-30",
       "effective_from": null,
       "effective_to": null,
       "next_review": "2027-01-24",
@@ -1516,7 +1516,118 @@
       "review_status": "draft_needs_legal_review",
       "content_hash": "sha256:6bf511e5ee22d736736ccbae9f31a1e494b36d1415cd8e659c6f66ca81db22a7",
       "legal_reference_en": "EUR-Lex · Original text. Check the version applicable on the relevant date.",
-      "celex": "32010R1177"
+      "celex": "32010R1177",
+      "provisions": [
+        {
+          "article": "2",
+          "page": 4,
+          "text_el": "Για τακτικό δρομολόγιο από λιμάνι της ΕΕ ελέγξτε τις εξαιρέσεις της παρ. 2. Για άφιξη στην ΕΕ από τρίτη χώρα χρειάζεται και μεταφορέας της Ένωσης. Σε κρουαζιέρα από την ΕΕ δεν ισχύουν τα άρθρα 18 και 19 για αλλαγή διαδρομής, επιστροφή χρημάτων και αποζημίωση λόγω καθυστέρησης.",
+          "text_en": "For a scheduled sailing from an EU port, check the exclusions in paragraph 2. Arrivals from outside the EU also require a Union carrier. For cruises from the EU, Articles 18 and 19 on rerouting, refunds and delay compensation do not apply.",
+          "guide_ids": [
+            "proc_ferry_cancel",
+            "proc_ferry_departure",
+            "proc_ferry_arrival",
+            "proc_ferry_connection",
+            "proc_ferry_boarding",
+            "proc_ferry_complaint"
+          ]
+        },
+        {
+          "article": "3",
+          "page": 5,
+          "text_el": "Μεταφορέας της Ένωσης είναι και η εταιρεία που προσφέρει μεταφορά επιβατών από ή προς κράτος μέλος, ακόμη κι αν έχει έδρα αλλού. Ελέγξτε ποια εταιρεία αναγράφεται στο εισιτήριο, όχι μόνο τη σημαία του πλοίου.",
+          "text_en": "An operator offering passenger services to or from a Member State can be a Union carrier even if based elsewhere. Check the carrier on your ticket. The ship’s flag alone won’t tell you.",
+          "guide_ids": [
+            "proc_ferry_cancel",
+            "proc_ferry_departure",
+            "proc_ferry_arrival",
+            "proc_ferry_connection",
+            "proc_ferry_boarding",
+            "proc_ferry_complaint"
+          ]
+        },
+        {
+          "article": "8",
+          "page": 6,
+          "text_el": "Η αναπηρία από μόνη της δεν δικαιολογεί άρνηση επιβίβασης. Ζητήστε αμέσως τον συγκεκριμένο κανόνα ασφαλείας ή το εμπόδιο στο πλοίο ή στο λιμάνι που αποκλείει την ασφαλή ή εφικτή μεταφορά. Αν ζητήσετε γραπτή εξήγηση, πρέπει να σας δοθεί μέσα σε 5 εργάσιμες ημέρες από το αίτημα.",
+          "text_en": "Disability alone does not justify refusing boarding. Ask immediately which safety rule or feature of the ship or port prevents safe or feasible transport. If you request the reasons in writing, they must be provided within 5 working days of your request.",
+          "guide_ids": [
+            "proc_ferry_boarding"
+          ]
+        },
+        {
+          "article": "16",
+          "page": 9,
+          "text_el": "Αν η αναχώρηση καθυστερεί ή το δρομολόγιο ακυρωθεί, ζητήστε ενημέρωση στο λιμάνι. Πρέπει να έχετε νέα το συντομότερο και το αργότερο 30 λεπτά μετά την προγραμματισμένη ώρα αναχώρησης. Οι εκτιμώμενες ώρες απόπλου και άφιξης ανακοινώνονται μόλις γίνουν γνωστές.",
+          "text_en": "If departure is delayed or cancelled, ask for an update at the port. You should hear as soon as possible and no later than 30 minutes after scheduled departure. Expect new departure and arrival estimates as soon as they are available.",
+          "guide_ids": [
+            "proc_ferry_cancel",
+            "proc_ferry_departure",
+            "proc_ferry_connection"
+          ]
+        },
+        {
+          "article": "17",
+          "page": 9,
+          "text_el": "Σε ακύρωση ή αναμενόμενη καθυστέρηση αναχώρησης πάνω από 90 λεπτά, ζητήστε δωρεάν φαγητό ή αναψυκτικά στον τερματικό σταθμό, ανάλογα με την αναμονή και τη διαθεσιμότητα. Αν χρειαστεί διανυκτέρευση και είναι εφικτή, ζητήστε κατάλυμα και μεταφορά. Η κάλυψη στη στεριά μπορεί να περιοριστεί σε 80 ευρώ τη νύχτα για 3 νύχτες, χωρίς τα μεταφορικά. Ελέγξτε το άρθρο 20 για εξαιρέσεις.",
+          "text_en": "If the sailing is cancelled or departure is expected to be over 90 minutes late, ask at the terminal for free food or refreshments appropriate to the wait, if reasonably available. If an overnight stay is needed and feasible, ask for accommodation and transfers. Lodging ashore may be capped at €80 per night for 3 nights, excluding transfers. Check Article 20 for exceptions.",
+          "guide_ids": [
+            "proc_ferry_cancel",
+            "proc_ferry_departure"
+          ]
+        },
+        {
+          "article": "18",
+          "page": 9,
+          "text_el": "Αν το δρομολόγιο ακυρωθεί ή η αναχώρηση καθυστερήσει πάνω από 90 λεπτά, επιλέγετε άλλη διαδρομή με ανάλογους όρους, το συντομότερο και χωρίς επιβάρυνση, ή επιστροφή χρημάτων μέσα σε 7 ημέρες. Αν δεν εξυπηρετείται πια ο σκοπός του ταξιδιού, ζητήστε και το ποσό για τα σκέλη που κάνατε ήδη. Όπου χρειάζεται, ζητήστε δωρεάν επιστροφή στην αφετηρία. Κουπόνι δέχεστε μόνο αν συμφωνείτε.",
+          "text_en": "If the sailing is cancelled or leaves more than 90 minutes late, choose the earliest comparable route at no extra cost or a refund within 7 days. If the trip has lost its purpose, include the legs you already travelled. Ask for a free trip back to the starting point where needed. A voucher requires your agreement.",
+          "guide_ids": [
+            "proc_ferry_cancel",
+            "proc_ferry_departure"
+          ]
+        },
+        {
+          "article": "19",
+          "page": 9,
+          "text_el": "Δείτε τη διάρκεια στο εισιτήριο. Για ταξίδι έως 4 ώρες, η καθυστέρηση στην άφιξη πρέπει να φτάνει τουλάχιστον τη μία ώρα. Πάνω από 4 έως και 8 ώρες, το όριο είναι 2 ώρες. Πάνω από 8 έως και 24 ώρες, είναι 3 ώρες. Για μεγαλύτερο ταξίδι είναι 6 ώρες. Η αποζημίωση ξεκινά από 25% της τιμής. Για το 50% η καθυστέρηση πρέπει να ξεπερνά το διπλάσιο του ορίου, δηλαδή τις 2, 4, 6 ή 12 ώρες αντίστοιχα. Δείτε τις εξαιρέσεις του άρθρου 20.",
+          "text_en": "Check the scheduled crossing time. Up to 4 hours, the minimum arrival delay is 1 hour. Over 4 and up to 8 hours, it’s 2 hours. Over 8 and up to 24 hours, it’s 3 hours. For longer trips it’s 6 hours. Compensation starts at 25% of the fare. The 50% rate requires a delay of more than twice the threshold, so over 2, 4, 6 or 12 hours respectively. Check Article 20 for exceptions.",
+          "guide_ids": [
+            "proc_ferry_cancel",
+            "proc_ferry_departure",
+            "proc_ferry_arrival"
+          ]
+        },
+        {
+          "article": "20",
+          "page": 10,
+          "text_el": "Αν η εταιρεία αποδείξει ότι ο καιρός έθετε σε κίνδυνο τον ασφαλή πλου, εξαιρούνται η διαμονή του άρθρου 17 παρ. 2 και η αποζημίωση του άρθρου 19. Οι αναπόφευκτες έκτακτες περιστάσεις που εμπόδισαν το δρομολόγιο αφορούν την αποζημίωση. Εξετάστε χωριστά τις επιλογές του άρθρου 18.",
+          "text_en": "If the operator proves that the weather made sailing unsafe, the accommodation in Article 17(2) and the compensation in Article 19 are excluded. Unavoidable extraordinary circumstances that prevented the service affect compensation. Check the choices in Article 18 separately.",
+          "guide_ids": [
+            "proc_ferry_cancel",
+            "proc_ferry_departure",
+            "proc_ferry_arrival"
+          ]
+        },
+        {
+          "article": "24",
+          "page": 11,
+          "text_el": "Για παράπονο προς τον μεταφορέα ή τον φορέα του τερματικού σταθμού έχετε 2 μήνες από την πραγματική ή προγραμματισμένη παροχή της υπηρεσίας. Το δίμηνο του άρθρου 24 δεν ισχύει αυτομάτως ως προθεσμία για το χωριστό αίτημα αποζημίωσης του άρθρου 19. Δείτε την απόφαση C-570/19, σημείο 6.",
+          "text_en": "Complain to the carrier or terminal operator within 2 months of the actual or scheduled service. The period in Article 24 does not automatically set a deadline for a separate Article 19 compensation claim. See point 6 of judgment C-570/19.",
+          "guide_ids": [
+            "proc_ferry_cancel",
+            "proc_ferry_departure",
+            "proc_ferry_arrival",
+            "proc_ferry_connection",
+            "proc_ferry_change",
+            "proc_ferry_interrupted",
+            "proc_ferry_boarding",
+            "proc_ferry_complaint"
+          ],
+          "read_with": [
+            "src_ferry_procedure"
+          ]
+        }
+      ]
     },
     {
       "id": "src_eu_rail",
@@ -4507,6 +4618,224 @@
           ]
         }
       ]
+    },
+    {
+      "id": "src_ferry_greece",
+      "title_el": "Ν. 4948/2022 · Ταξίδια μεταξύ ελληνικών λιμανιών",
+      "title_en": "Greek Law 4948/2022 · Journeys between Greek ports",
+      "url": "https://api.et.gr/apiLAW/1/2022/4948/pdf#page=17",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-30",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:286264d91b2d02281d96d432b2fd639aff083495f59da738f178046d3062a1ee",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text.",
+      "provisions": [
+        {
+          "article": "27",
+          "page": 15,
+          "text_el": "Οι κανόνες αυτού του μέρους αφορούν τακτικά επιβατικά δρομολόγια μεταξύ ελληνικών λιμανιών, είτε στην ηπειρωτική Ελλάδα είτε σε νησιά. Για διεθνές δρομολόγιο ελέγξτε πρώτα το λιμάνι αναχώρησης και τον μεταφορέα με βάση τα άρθρα 2 και 3 του κανονισμού 1177/2010.",
+          "text_en": "This part covers scheduled passenger crossings between Greek ports on the mainland or islands. On international routes, check the departure port and carrier under Articles 2 and 3 of Regulation 1177/2010.",
+          "guide_ids": [
+            "proc_ferry_cancel",
+            "proc_ferry_departure",
+            "proc_ferry_arrival",
+            "proc_ferry_connection",
+            "proc_ferry_change",
+            "proc_ferry_interrupted",
+            "proc_ferry_boarding",
+            "proc_ferry_complaint"
+          ],
+          "read_with": [
+            "src_eu_ferry"
+          ]
+        },
+        {
+          "article": "30",
+          "page": 15,
+          "text_el": "Για επιστροφή ακέραιου εισιτηρίου τουλάχιστον 14 ημέρες πριν από το ταξίδι προβλέπεται ολόκληρος ο ναύλος. Τουλάχιστον 7 ημέρες πριν, παίρνετε τουλάχιστον 75% και τουλάχιστον 12 ώρες πριν, τουλάχιστον 50%. Προστίθενται ο ΦΠΑ και οι κρατήσεις υπέρ τρίτων. Ελέγξτε χωριστά τυχόν προηγούμενη αλλαγή και ανωτέρα βία.",
+          "text_en": "Return the intact ticket at least 14 days before sailing for the full fare. At least 7 days ahead, the minimum is 75%. At least 12 hours ahead, it’s 50%. VAT and third-party charges are added. Check separately for any earlier change or force majeure.",
+          "guide_ids": [
+            "proc_ferry_change"
+          ]
+        },
+        {
+          "article": "35",
+          "page": 17,
+          "text_el": "Σε γραμμή εσωτερικού, αν λόγω βλάβης, ζημιάς ή υπαιτιότητας της εταιρείας αναμένεται καθυστέρηση πάνω από 90 λεπτά στην αναχώρηση, μπορείτε να μην ταξιδέψετε και να ζητήσετε πίσω το αντίτιμο για εσάς και το όχημα. Αν συνεχίσετε, ζητήστε την πρώτη διαθέσιμη μεταφορά χωρίς επιβάρυνση και βοήθεια όσο περιμένετε.",
+          "text_en": "On a domestic route, if a breakdown, damage or the operator’s fault is expected to delay departure by more than 90 minutes, you may abandon the trip and claim back both passenger and vehicle fares. If you continue, ask for the earliest transport at no extra cost and help while you wait.",
+          "guide_ids": [
+            "proc_ferry_departure",
+            "proc_ferry_arrival"
+          ]
+        },
+        {
+          "article": "36",
+          "page": 17,
+          "text_el": "Αν το ταξίδι καθυστερήσει εν πλω λόγω βλάβης, ζημιάς ή υπαιτιότητας της εταιρείας, ζητήστε το ειδικό έντυπο, σημειώστε αν θα συνεχίσετε και υπογράψτε. Αν διακόψετε το ταξίδι, ζητήστε το μέρος της τιμής που αντιστοιχεί στην υπόλοιπη διαδρομή για εσάς και το όχημα.",
+          "text_en": "If a breakdown, damage or the operator’s fault delays you at sea, ask for the operator’s form, mark whether you’ll continue and sign it. If you end the trip, claim the passenger and vehicle fares for the remaining distance.",
+          "guide_ids": [
+            "proc_ferry_arrival",
+            "proc_ferry_interrupted"
+          ]
+        },
+        {
+          "article": "37",
+          "page": 18,
+          "text_el": "Σε δρομολόγιο εσωτερικού, δείξτε το εισιτήριο της ανταπόκρισης. Αν χάσατε το επόμενο πλοίο λόγω καθυστέρησης ή ακύρωσης που οφείλεται σε βλάβη, ζημιά ή υπαιτιότητα της εταιρείας, ζητήστε να σας μεταφέρει στον τελικό προορισμό με δικά της έξοδα.",
+          "text_en": "On a domestic route, show your connecting ticket. If you missed the next ferry because a breakdown, damage or the operator’s fault delayed or cancelled the first sailing, ask the operator to get you to your destination at its expense.",
+          "guide_ids": [
+            "proc_ferry_connection"
+          ]
+        },
+        {
+          "article": "38",
+          "page": 18,
+          "text_el": "Σε απαγορευτικό απόπλου λόγω καιρού σε γραμμή εσωτερικού μπορείτε να αλλάξετε ημερομηνία ή να ακυρώσετε και να ζητήσετε τον ναύλο που σας αναλογεί. Αν θέλετε να συνεχίσετε, μπορείτε να μείνετε στο πλοίο όσο ισχύει η απαγόρευση, εφόσον το επιτρέψει ο πλοίαρχος.",
+          "text_en": "If a weather ban stops a domestic sailing, you can change the date or cancel and claim the relevant fare back. To continue the journey, you can stay on board during the ban if the captain allows it.",
+          "guide_ids": [
+            "proc_ferry_cancel",
+            "proc_ferry_departure"
+          ]
+        },
+        {
+          "article": "39",
+          "page": 18,
+          "text_el": "Αν η εταιρεία ευθύνεται για ακύρωση σε γραμμή εσωτερικού, καταγράψτε τη ζημιά και κρατήστε αποδείξεις. Η παρ. 1 προβλέπει εξαιρέσεις όταν ειδοποιηθήκατε μία εβδομάδα πριν και πήρατε πίσω τα χρήματά σας ή όταν ειδοποιηθήκατε τουλάχιστον 12 ώρες πριν και σας μετέφεραν στον προορισμό σας με άλλο μέσο εντός 12 ωρών από την προγραμματισμένη αναχώρηση.",
+          "text_en": "If the operator was at fault for a domestic cancellation, document your loss. Paragraph 1 makes exceptions for a week’s notice with a refund, or at least 12 hours’ notice with alternative transport to your destination within 12 hours of scheduled departure.",
+          "guide_ids": [
+            "proc_ferry_cancel"
+          ]
+        },
+        {
+          "article": "40",
+          "page": 19,
+          "text_el": "Σε γραμμή εσωτερικού, αν δεν χωρούν όλοι οι επιβάτες με έγκυρο εισιτήριο, η εταιρεία ζητά πρώτα εθελοντές. Αν αυτοί δεν αρκούν για να ταξιδέψει το πλοίο με ασφάλεια και σας αφήσουν εκτός παρά τη θέλησή σας, ζητήστε να επιλέξετε ανάμεσα στον τριπλάσιο ναύλο επιβάτη και στη μεταφορά με τους όρους της παρ. 2.",
+          "text_en": "On domestic routes, if not everyone with a valid ticket can board, the operator must first ask for volunteers. If too few volunteer for the ship to sail safely and you are denied boarding against your will, ask to choose between three times the passenger fare and transport on the terms in paragraph 2.",
+          "guide_ids": [
+            "proc_ferry_boarding"
+          ]
+        },
+        {
+          "article": "41",
+          "page": 19,
+          "text_el": "Πάνω στο πλοίο, ζητήστε τον αξιωματικό που δέχεται παράπονα. Μετά το ταξίδι μπορείτε να απευθυνθείτε στην εταιρεία, στον εκδότη του εισιτηρίου ή στις Λιμενικές Αρχές. Για την ηλεκτρονική φόρμα του Υπουργείου προηγείται το αρχικό παράπονο στον πάροχο της υπηρεσίας.",
+          "text_en": "On board, ask for the officer handling complaints. Afterwards you may contact the carrier, ticket issuer or port authorities. Before using the Ministry’s online form, complain to the service provider first.",
+          "guide_ids": [
+            "proc_ferry_complaint"
+          ],
+          "read_with": [
+            "src_ferry_procedure"
+          ]
+        },
+        {
+          "article": "42",
+          "page": 19,
+          "text_el": "Για αλλαγή ή επιστροφή εισιτηρίου απευθυνθείτε στον εκδότη ή στον εξουσιοδοτημένο πράκτορα της εταιρείας στο λιμάνι. Πριν παραδώσετε το εισιτήριο ή το απόκομμα, κρατήστε αντίγραφο. Ζητήστε γραπτή απόδειξη για το ποσό που σας καταβλήθηκε.",
+          "text_en": "Return or change the ticket with the issuer or the operator’s authorised port agent. Make a copy before handing over the ticket or stub. Ask for a written receipt for any payment you receive.",
+          "guide_ids": [
+            "proc_ferry_cancel",
+            "proc_ferry_departure",
+            "proc_ferry_arrival",
+            "proc_ferry_change",
+            "proc_ferry_interrupted"
+          ]
+        },
+        {
+          "article": "45",
+          "page": 21,
+          "text_el": "Οι εθνικοί κανόνες δεν περιορίζουν τα δικαιώματα του κανονισμού 1177/2010. Απαγόρευση για λόγους ασφαλείας ή εντολή αρχής μπορεί να αποκλείει άλλες αξιώσεις, αλλά οι ρητές παροχές, όπως οι επιλογές σε απαγορευτικό απόπλου, εξετάζονται χωριστά.",
+          "text_en": "National rules preserve the rights in Regulation 1177/2010. A safety restriction or an order from an authority can bar other claims. Check express entitlements, such as the options during a weather ban, separately.",
+          "guide_ids": [
+            "proc_ferry_cancel",
+            "proc_ferry_departure",
+            "proc_ferry_arrival",
+            "proc_ferry_connection",
+            "proc_ferry_interrupted",
+            "proc_ferry_boarding"
+          ],
+          "read_with": [
+            "src_eu_ferry"
+          ]
+        },
+        {
+          "article": "46",
+          "page": 22,
+          "text_el": "Αν παραμένει η διαφορά με την εταιρεία ή τον εκδότη του εισιτηρίου, μπορείτε να ζητήσετε εξωδικαστική επίλυση από τον Συνήγορο του Καταναλωτή. Ελέγξτε την προθεσμία και τους όρους υποβολής πριν στείλετε αναφορά.",
+          "text_en": "If a dispute with the carrier or ticket issuer continues, you can seek out-of-court settlement through the Consumer Ombudsman. Check the filing deadline and conditions first.",
+          "guide_ids": [
+            "proc_ferry_complaint"
+          ],
+          "read_with": [
+            "src_ombudsman_limit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "src_irish_ferries",
+      "title_el": "ΔΕΕ C-570/19 · Σημεία 2–7",
+      "title_en": "CJEU C-570/19 · Points 2–7",
+      "url": "https://publications.europa.eu/resource/cellar/f71a63c8-0be9-11ec-adb1-01aa75ed71a1.0005.04/DOC_1#page=37",
+      "legal_reference": "Απόφαση του Δικαστηρίου της Ευρωπαϊκής Ένωσης. Ο σύνδεσμος ανοίγει το ελληνικό κείμενο.",
+      "retrieved_at": "2026-12-30",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:7d0e2ef3a1695fe315da07f153dcc5032310aa42ec0936ba977dd3e1faf6c14f",
+      "legal_reference_en": "Judgment of the Court of Justice of the European Union. The link opens the Greek text.",
+      "celex": "62019CJ0570",
+      "decision_date": "2021-09-02"
+    },
+    {
+      "id": "src_ferry_form",
+      "title_el": "Έντυπο παραπόνων επιβάτη",
+      "title_en": "Passenger complaint form",
+      "url": "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/07/%CE%A6%CF%8C%CF%81%CE%BC%CE%B1_%CE%A5%CF%80%CE%BF%CE%B2%CE%BF%CE%BB%CE%AE%CF%82_%CE%A0%CE%B1%CF%81%CE%B1%CF%80%CF%8C%CE%BD%CF%89%CE%BD_COMPAINT_REPORT_FORT.pdf",
+      "legal_reference": "Έντυπο του Υπουργείου Ναυτιλίας στα ελληνικά και τα αγγλικά. Οι οδηγίες είναι στη δεύτερη σελίδα.",
+      "retrieved_at": "2026-12-30",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_ferry_form",
+      "legal_reference_en": "The Ministry’s form is in Greek and English. See the second page for instructions."
+    },
+    {
+      "id": "src_ferry_bodies",
+      "title_el": "Καταγγελίες επιβατών πλοίων ανά χώρα",
+      "title_en": "Where to complain about a sailing, by country",
+      "url": "https://transport.ec.europa.eu/document/download/0ae26167-3fd5-4125-8092-32e8987fb125_en",
+      "legal_reference": "Ευρωπαϊκή Επιτροπή · Αρμόδιες αρχές για τον κανονισμό 1177/2010. Η τελευταία στήλη δείχνει αν πρέπει να απευθυνθείτε πρώτα στην εταιρεία.",
+      "retrieved_at": "2026-12-30",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "original_summary_link_only",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "ref_only_ferry_bodies",
+      "legal_reference_en": "European Commission list for Regulation 1177/2010. The last column says whether you must complain to the operator first."
+    },
+    {
+      "id": "src_ferry_procedure",
+      "title_el": "ΥΑ 3332.12/05/13 · Πού υποβάλλεται το παράπονο",
+      "title_en": "Ministerial Decision 3332.12/05/13 · Who handles complaints",
+      "url": "https://api.et.gr/apiFEK/2/2013/1453/pdf#page=3",
+      "legal_reference": "Αρχικό κείμενο του ΦΕΚ. Ελέγξτε αν η διάταξη έχει τροποποιηθεί.",
+      "retrieved_at": "2026-12-30",
+      "effective_from": null,
+      "effective_to": null,
+      "next_review": "2027-01-24",
+      "reuse_status": "public_domain_statute_reference",
+      "review_status": "draft_needs_legal_review",
+      "content_hash": "sha256:fe5efa2830997fc9ef16e9fa72df22953992814964a1fbe9f179f04f1d19ee01",
+      "legal_reference_en": "Original publication. Check subsequent amendments before relying on this text."
     }
   ],
   "authorities": [
@@ -11900,8 +12229,8 @@
       "territorial_scope": "GR",
       "title_el": "Ματαίωση ακτοπλοϊκού δρομολογίου",
       "title_en": "When your ferry is cancelled",
-      "summary_el": "Ζητήστε από την ακτοπλοϊκή εταιρεία να σας εξηγήσει γραπτώς αν μπορείτε να πάρετε τα χρήματά σας πίσω ή να ταξιδέψετε με άλλο δρομολόγιο.",
-      "summary_en": "Ask the ferry operator to confirm in writing whether you can get a refund or travel on another sailing.",
+      "summary_el": "Αν θέλετε ακόμη να ταξιδέψετε, ζητήστε την πρώτη διαθέσιμη λύση χωρίς επιπλέον χρέωση. Αν το ταξίδι δεν σας εξυπηρετεί πια, δείτε ποιο μέρος του εισιτηρίου επιστρέφεται.",
+      "summary_en": "If you still want to go, ask for the earliest alternative at no extra cost. If the trip no longer serves its purpose, check how much of the ticket you can get back.",
       "keywords": [
         "πλοίο",
         "ακτοπλοϊκά",
@@ -11920,6 +12249,21 @@
           "critical": true
         },
         {
+          "fact_key": "ferry_service",
+          "op": "equals",
+          "value": "line",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_route",
+          "op": "in",
+          "value": [
+            "gr",
+            "cross"
+          ],
+          "critical": true
+        },
+        {
           "fact_key": "ferry_issue",
           "op": "equals",
           "value": "cancel",
@@ -11927,10 +12271,10 @@
         }
       ],
       "exclusions_el": [
-        "Ελέγξτε αν υπάρχουν εξαιρέσεις για το είδος του πλοίου, την υπηρεσία που επιλέξατε και τα λιμάνια αναχώρησης και άφιξης."
+        "Τα άρθρα 17–19 έχουν εξαιρέσεις. Στο άρθρο 2 ελέγξτε ιδίως τα μικρά σκάφη με άδεια για έως 12 επιβάτες, πλήρωμα πλεύσης έως 3 άτομα ή διαδρομή μικρότερη από 500 μέτρα ανά κατεύθυνση."
       ],
       "exclusions_en": [
-        "Check for exceptions based on the type of vessel, the service and the ports you’re travelling between."
+        "Check Article 2 before relying on Articles 17–19. The exclusions include vessels certified for up to 12 passengers, operating crews of up to 3 and routes shorter than 500 metres one way."
       ],
       "warnings_el": [],
       "warnings_en": [],
@@ -11948,11 +12292,13 @@
         "unit": "calendar_months",
         "is_verified": false,
         "suspends_other_deadlines": false,
+        "note_el": "Στείλτε το παράπονο μέσα σε 2 μήνες από την ημέρα που έγινε ή θα γινόταν το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.",
+        "note_en": "Send your complaint within 2 months of the actual or scheduled service. Keep proof of receipt.",
         "source_ids": [
-          "src_ferrygr"
-        ],
-        "note_el": "Για παράπονο σχετικά με το δρομολόγιο, στείλτε πρώτα το ειδικό έντυπο στην εταιρεία ή στον εκδότη του εισιτηρίου μέσα σε 2 μήνες από τότε που έγινε ή έπρεπε να γίνει το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.",
-        "note_en": "For a sailing complaint, first send the official form to the ferry company or ticket issuer within 2 months of the actual or scheduled service. Keep proof of receipt."
+          "src_ferrygr",
+          "src_eu_ferry",
+          "src_ferry_procedure"
+        ]
       },
       "channel": {
         "channel_type": "information_only",
@@ -11962,22 +12308,195 @@
         "requires_taxisnet": false,
         "allows_anonymous": false,
         "auto_submit_supported": false,
-        "verified_at": "2026-12-26"
+        "verified_at": "2026-12-30"
       },
       "lawyer_recommended": false,
       "template_id": "tpl_ferry_cancel",
       "source_ids": [
         "src_ferry",
         "src_ferrygr",
-        "src_eu_ferry"
+        "src_eu_ferry",
+        "src_ferry_form",
+        "src_ferry_greece",
+        "src_ferry_procedure",
+        "src_irish_ferries",
+        "src_synigoros_katanaloti",
+        "src_ombudsman_limit"
       ],
-      "version": "1.1.0",
+      "version": "1.3.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "reading_source_id": "src_ferrygr",
-      "next_step_el": "Συμπληρώστε το έντυπο παραπόνων με το δρομολόγιο, το περιστατικό και το αίτημά σας. Αν το ζήτημα δεν επιλυθεί, δείτε στη σελίδα του Υπουργείου Ναυτιλίας πώς να προωθήσετε το παράπονο και την αρχική αλληλογραφία.",
-      "next_step_en": "Fill in the complaint form with the sailing details, what happened and what you are asking for. If the matter remains unresolved, see the Ministry of Maritime Affairs page for how to forward the complaint and your correspondence."
+      "reading_source_id": "src_ferry_form",
+      "advice": [
+        {
+          "fact_key": "ferry_choice",
+          "answer": "pending",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Ζητήστε τις διαθέσιμες λύσεις πριν αποφασίσετε",
+          "headline_en": "See the alternatives before you decide",
+          "reason_el": "Αν επιλέξετε να ταξιδέψετε, το άρθρο 18 προβλέπει την ταχύτερη δυνατή διαδρομή με συγκρίσιμους όρους χωρίς επιπλέον χρέωση.",
+          "reason_en": "If you choose to travel, Article 18 provides for the earliest possible comparable route at no extra cost.",
+          "next_el": "Αν σας προτείνουν μόνο κουπόνι, ζητήστε να σας εξηγήσουν και πώς θα πάρετε τα χρήματά σας πίσω. Δεν χρειάζεται να δεχτείτε το κουπόνι.",
+          "next_en": "If you’re offered only a voucher, ask how to get your money back. You don’t have to accept a voucher.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_irish_ferries"
+          ],
+          "given": {
+            "ferry_issue": "cancel"
+          }
+        },
+        {
+          "fact_key": "ferry_choice",
+          "answer": "refund",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Επιστροφή για ταξίδι που δεν έγινε",
+          "headline_en": "Refund for a trip you didn’t take",
+          "reason_el": "Αν δεν ταξιδέψατε επειδή επιλέξατε επιστροφή χρημάτων, δεν υπάρχει καθυστερημένη άφιξη για να ζητήσετε αποζημίωση βάσει του άρθρου 19.",
+          "reason_en": "If you chose a refund and did not travel, there’s no late arrival to compensate under Article 19.",
+          "next_el": "Το άρθρο 18 δίνει στην εταιρεία 7 ημέρες για να επιστρέψει τα χρήματα. Σε γραμμή εσωτερικού ελέγξτε χωριστά και τη ζημιά από την ίδια την ακύρωση.",
+          "next_en": "Under Article 18, the operator has 7 days to refund you. On a domestic route, check separately for loss caused by the cancellation itself.",
+          "source_ids": [
+            "src_irish_ferries",
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "cancel"
+          }
+        },
+        {
+          "fact_key": "ferry_choice",
+          "answer": "rerouted",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Ποια ώρα άφιξης μετράει",
+          "headline_en": "Which arrival time counts",
+          "reason_el": "Η αλλαγή δρομολογίου δεν αποκλείει από μόνη της την αποζημίωση. Συγκρίνετε την πραγματική άφιξη με την ώρα που έγραφε το αρχικό εισιτήριο.",
+          "reason_en": "Rerouting alone doesn’t rule out compensation. Compare when you actually arrived with the time on the original ticket.",
+          "next_el": "Κρατήστε και τα δύο εισιτήρια. Για να δείτε τα χρονικά όρια, επιλέξτε το πρόβλημα της καθυστερημένης άφιξης.",
+          "next_en": "Keep both tickets. Choose late arrival to check the time thresholds.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_irish_ferries"
+          ],
+          "given": {
+            "ferry_issue": "cancel"
+          }
+        }
+      ],
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Αν η αναχώρηση καθυστερεί ή το δρομολόγιο ακυρωθεί, ζητήστε ενημέρωση στο λιμάνι. Πρέπει να έχετε νέα το συντομότερο και το αργότερο 30 λεπτά μετά την προγραμματισμένη ώρα αναχώρησης. Οι εκτιμώμενες ώρες απόπλου και άφιξης ανακοινώνονται μόλις γίνουν γνωστές.",
+            "text_en": "If departure is delayed or cancelled, ask for an update at the port. You should hear as soon as possible and no later than 30 minutes after scheduled departure. Expect new departure and arrival estimates as soon as they are available.",
+            "source_ids": [
+              "src_eu_ferry"
+            ]
+          },
+          {
+            "text_el": "Αν το δρομολόγιο ακυρωθεί ή η αναχώρηση καθυστερήσει πάνω από 90 λεπτά, επιλέγετε άλλη διαδρομή με ανάλογους όρους, το συντομότερο και χωρίς επιβάρυνση, ή επιστροφή χρημάτων μέσα σε 7 ημέρες. Αν δεν εξυπηρετείται πια ο σκοπός του ταξιδιού, ζητήστε και το ποσό για τα σκέλη που κάνατε ήδη. Όπου χρειάζεται, ζητήστε δωρεάν επιστροφή στην αφετηρία. Κουπόνι δέχεστε μόνο αν συμφωνείτε.",
+            "text_en": "If the sailing is cancelled or leaves more than 90 minutes late, choose the earliest comparable route at no extra cost or a refund within 7 days. If the trip has lost its purpose, include the legs you already travelled. Ask for a free trip back to the starting point where needed. A voucher requires your agreement.",
+            "source_ids": [
+              "src_eu_ferry"
+            ],
+            "link_id": "src_eu_ferry",
+            "link_article": "18"
+          },
+          {
+            "text_el": "Αν δεν γίνεται το ίδιο δρομολόγιο, ζητήστε να εξεταστεί άλλη διαδρομή ή συνδυασμός μέσων. Αν τελικά ταξιδέψετε και φτάσετε αργά, ελέγξτε την αποζημίωση για καθυστερημένη άφιξη. Αν προτιμήσατε επιστροφή αντί να ταξιδέψετε, δεν έχετε τέτοια καθυστέρηση για το άρθρο 19.",
+            "text_en": "If there’s no replacement on that route, ask about another route or a combination of transport options. If you travel and arrive late, check arrival compensation. If you chose a refund and didn’t travel, there’s no late arrival to claim for under Article 19.",
+            "source_ids": [
+              "src_irish_ferries",
+              "src_eu_ferry"
+            ],
+            "link_id": "src_irish_ferries"
+          },
+          {
+            "text_el": "Σε ακύρωση ή αναμενόμενη καθυστέρηση αναχώρησης πάνω από 90 λεπτά, ζητήστε δωρεάν φαγητό ή αναψυκτικά στον τερματικό σταθμό, ανάλογα με την αναμονή και τη διαθεσιμότητα. Αν χρειαστεί διανυκτέρευση και είναι εφικτή, ζητήστε κατάλυμα και μεταφορά. Η κάλυψη στη στεριά μπορεί να περιοριστεί σε 80 ευρώ τη νύχτα για 3 νύχτες, χωρίς τα μεταφορικά. Ελέγξτε το άρθρο 20 για εξαιρέσεις.",
+            "text_en": "If the sailing is cancelled or departure is expected to be over 90 minutes late, ask at the terminal for free food or refreshments appropriate to the wait, if reasonably available. If an overnight stay is needed and feasible, ask for accommodation and transfers. Lodging ashore may be capped at €80 per night for 3 nights, excluding transfers. Check Article 20 for exceptions.",
+            "source_ids": [
+              "src_eu_ferry"
+            ]
+          },
+          {
+            "text_el": "Αν η εταιρεία σας είχε ενημερώσει πριν αγοράσετε το εισιτήριο ή αν η ακύρωση ή η καθυστέρηση οφείλεται σε εσάς, δεν ισχύουν η βοήθεια του άρθρου 17 και η αποζημίωση του άρθρου 19. Για κακοκαιρία, ζητήστε στοιχεία ότι ο πλους ήταν επικίνδυνος. Η επιστροφή χρημάτων εξετάζεται χωριστά.",
+            "text_en": "If you were told before buying the ticket or caused the cancellation or delay, Article 17 assistance and Article 19 compensation don’t apply. For bad weather, ask for evidence that sailing was unsafe. Check refunds separately.",
+            "source_ids": [
+              "src_eu_ferry"
+            ],
+            "link_id": "src_eu_ferry",
+            "link_article": "20"
+          },
+          {
+            "text_el": "Αν η εταιρεία ευθύνεται για ακύρωση σε γραμμή εσωτερικού, καταγράψτε τη ζημιά και κρατήστε αποδείξεις. Η παρ. 1 προβλέπει εξαιρέσεις όταν ειδοποιηθήκατε μία εβδομάδα πριν και πήρατε πίσω τα χρήματά σας ή όταν ειδοποιηθήκατε τουλάχιστον 12 ώρες πριν και σας μετέφεραν στον προορισμό σας με άλλο μέσο εντός 12 ωρών από την προγραμματισμένη αναχώρηση.",
+            "text_en": "If the operator was at fault for a domestic cancellation, document your loss. Paragraph 1 makes exceptions for a week’s notice with a refund, or at least 12 hours’ notice with alternative transport to your destination within 12 hours of scheduled departure.",
+            "source_ids": [
+              "src_ferry_greece"
+            ],
+            "link_id": "src_ferry_greece",
+            "link_article": "39"
+          },
+          {
+            "text_el": "Για βλάβη σε γραμμή εσωτερικού, ζητήστε την πρόταση της εταιρείας για μεταφορά μέσα σε 24 ώρες με δική της δαπάνη, αν συμφωνείτε. Αν δεν σας μεταφέρει μέσα στο διάστημα αυτό με δική της υπαιτιότητα, ελέγξτε τον διπλάσιο ναύλο επιβάτη του άρθρου 39 παρ. 3. Αν δεν μπόρεσαν να σας μεταφέρουν, επιστρέψτε και το εισιτήριο επιστροφής και ζητήστε την αξία του.",
+            "text_en": "For a breakdown on a domestic route, ask about onward travel within 24 hours at the operator’s expense, subject to your agreement. If it’s the operator’s fault you aren’t taken to your destination in time, check the double passenger fare in Article 39(3). If onward travel was impossible, return your unused return ticket for a refund too.",
+            "source_ids": [
+              "src_ferry_greece",
+              "src_eu_ferry"
+            ]
+          },
+          {
+            "text_el": "Για παράπονο, συμπληρώστε το έντυπο, υπογράψτε το και στείλτε το μέσα σε 2 μήνες από το δρομολόγιο, ακόμη κι αν δεν έγινε. Παραλήπτης είναι η εταιρεία, ο εκδότης του εισιτηρίου ή ο πράκτορας της εταιρείας στο λιμάνι. Για τον τερματικό σταθμό, απευθυνθείτε στον φορέα που τον λειτουργεί.",
+            "text_en": "To complain, sign and send this form within 2 months of the actual or scheduled service. Address it to the ferry company, ticket issuer or the company’s port agent. For a terminal issue, send it to the terminal operator.",
+            "source_ids": [
+              "src_ferry_form",
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferry_form"
+          },
+          {
+            "text_el": "Κρατήστε αντίγραφο και αποδεικτικό παραλαβής. Από την παραλαβή του παραπόνου, ο αποδέκτης έχει 1 μήνα για να σας ενημερώσει αν το δέχεται, το απορρίπτει ή το εξετάζει ακόμη και συνολικά 2 μήνες για την τελική απάντηση.",
+            "text_en": "Keep a copy and proof of receipt. Within 1 month of receipt, you should be told whether the complaint was upheld, rejected or is under review. The final reply is due within 2 months of the same date.",
+            "source_ids": [
+              "src_ferry_procedure",
+              "src_eu_ferry",
+              "src_ferrygr"
+            ]
+          },
+          {
+            "text_el": "Αν περάσει η προθεσμία και δεν έχετε επαρκή απάντηση, συμπληρώστε την ηλεκτρονική φόρμα του Υπουργείου ή καταθέστε ξανά το έντυπο στη Λιμενική Αρχή επιβίβασης ή αποβίβασης. Επισυνάψτε το αρχικό παράπονο και τυχόν απάντηση.",
+            "text_en": "If the time is up and you still have no adequate reply, use the Ministry’s online form or file the form again with the port authority where you boarded or got off. Attach your first complaint and any reply.",
+            "source_ids": [
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferrygr"
+          },
+          {
+            "text_el": "Αν η διαφορά παραμένει, ζητήστε διαμεσολάβηση από τον Συνήγορο του Καταναλωτή μέσα σε 1 έτος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε η επιχείρηση σε βάρος σας. Χρειάζεται αγορά ως καταναλωτής, νόμιμο παραστατικό και να μην έχει αρχίσει δικαστική διαδικασία.",
+            "text_en": "If the dispute continues, seek mediation by the Consumer Ombudsman within 1 year of learning the full facts about what the business did or failed to do that harmed you. You must have acted as a consumer, a valid receipt must have been issued and court proceedings must not have started.",
+            "source_ids": [
+              "src_synigoros_katanaloti",
+              "src_ferrygr",
+              "src_ombudsman_limit"
+            ],
+            "link_id": "src_synigoros_katanaloti"
+          }
+        ]
+      },
+      "next_step_el": "Ζητήστε γραπτώς εναλλακτικό δρομολόγιο και ώρα άφιξης, πριν αποφασίσετε αν θα δεχτείτε επιστροφή χρημάτων.",
+      "next_step_en": "Ask for the alternative route and arrival time in writing before deciding whether to take a refund."
     },
     {
       "id": "proc_ferry_departure",
@@ -11987,8 +12506,8 @@
       "territorial_scope": "GR",
       "title_el": "Καθυστέρηση αναχώρησης πλοίου",
       "title_en": "Departure delay",
-      "summary_el": "Σημειώστε πόση ώρα περιμένατε στο λιμάνι. Ρωτήστε την ακτοπλοϊκή εταιρεία τι βοήθεια μπορεί να σας προσφέρει και με ποιο άλλο δρομολόγιο μπορείτε να ταξιδέψετε.",
-      "summary_en": "Note how long you waited at the port. Ask the ferry operator what help is available and whether there’s another way to reach your destination.",
+      "summary_el": "Ζητήστε τη νέα ώρα απόπλου. Αν η αναχώρηση αναμένεται να καθυστερήσει πάνω από 90 λεπτά, μπορείτε να ζητήσετε άλλη διαδρομή ή επιστροφή χρημάτων πριν φύγει το πλοίο.",
+      "summary_en": "Ask for the new departure time. If the expected delay exceeds 90 minutes, you can ask for another route or a refund before the ferry leaves.",
       "keywords": [
         "πλοίο",
         "ακτοπλοϊκά",
@@ -12007,6 +12526,21 @@
           "critical": true
         },
         {
+          "fact_key": "ferry_service",
+          "op": "equals",
+          "value": "line",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_route",
+          "op": "in",
+          "value": [
+            "gr",
+            "cross"
+          ],
+          "critical": true
+        },
+        {
           "fact_key": "ferry_issue",
           "op": "equals",
           "value": "departure",
@@ -12014,18 +12548,20 @@
         }
       ],
       "exclusions_el": [
-        "Ελέγξτε αν υπάρχουν εξαιρέσεις για το είδος του πλοίου, την υπηρεσία που επιλέξατε και τα λιμάνια αναχώρησης και άφιξης."
+        "Τα άρθρα 17–19 έχουν εξαιρέσεις. Στο άρθρο 2 ελέγξτε ιδίως τα μικρά σκάφη με άδεια για έως 12 επιβάτες, πλήρωμα πλεύσης έως 3 άτομα ή διαδρομή μικρότερη από 500 μέτρα ανά κατεύθυνση."
       ],
       "exclusions_en": [
-        "Check for exceptions based on the type of vessel, the service and the ports you’re travelling between."
+        "Check Article 2 before relying on Articles 17–19. The exclusions include vessels certified for up to 12 passengers, operating crews of up to 3 and routes shorter than 500 metres one way."
       ],
       "warnings_el": [],
       "warnings_en": [],
       "evidence_checklist_el": [
+        "Εισιτήριο και απόδειξη πληρωμής",
         "Προγραμματισμένη ώρα αναχώρησης του πλοίου",
         "Αποδείξεις για τα έξοδα που κάνατε όσο περιμένατε"
       ],
       "evidence_checklist_en": [
+        "Ticket and proof of payment",
         "Scheduled sailing time",
         "Receipts for expenses while waiting"
       ],
@@ -12035,11 +12571,13 @@
         "unit": "calendar_months",
         "is_verified": false,
         "suspends_other_deadlines": false,
+        "note_el": "Στείλτε το παράπονο μέσα σε 2 μήνες από την ημέρα που έγινε ή θα γινόταν το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.",
+        "note_en": "Send your complaint within 2 months of the actual or scheduled service. Keep proof of receipt.",
         "source_ids": [
-          "src_ferrygr"
-        ],
-        "note_el": "Για παράπονο σχετικά με το δρομολόγιο, στείλτε πρώτα το ειδικό έντυπο στην εταιρεία ή στον εκδότη του εισιτηρίου μέσα σε 2 μήνες από τότε που έγινε ή έπρεπε να γίνει το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.",
-        "note_en": "For a sailing complaint, first send the official form to the ferry company or ticket issuer within 2 months of the actual or scheduled service. Keep proof of receipt."
+          "src_ferrygr",
+          "src_eu_ferry",
+          "src_ferry_procedure"
+        ]
       },
       "channel": {
         "channel_type": "information_only",
@@ -12049,22 +12587,193 @@
         "requires_taxisnet": false,
         "allows_anonymous": false,
         "auto_submit_supported": false,
-        "verified_at": "2026-12-26"
+        "verified_at": "2026-12-30"
       },
       "lawyer_recommended": false,
       "template_id": "tpl_ferry_departure",
       "source_ids": [
         "src_ferry",
         "src_ferrygr",
-        "src_eu_ferry"
+        "src_eu_ferry",
+        "src_ferry_form",
+        "src_ferry_greece",
+        "src_ferry_procedure",
+        "src_irish_ferries",
+        "src_synigoros_katanaloti",
+        "src_ombudsman_limit"
       ],
-      "version": "1.1.0",
+      "version": "1.3.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "reading_source_id": "src_ferrygr",
-      "next_step_el": "Συμπληρώστε το έντυπο παραπόνων με το δρομολόγιο, το περιστατικό και το αίτημά σας. Αν το ζήτημα δεν επιλυθεί, δείτε στη σελίδα του Υπουργείου Ναυτιλίας πώς να προωθήσετε το παράπονο και την αρχική αλληλογραφία.",
-      "next_step_en": "Fill in the complaint form with the sailing details, what happened and what you are asking for. If the matter remains unresolved, see the Ministry of Maritime Affairs page for how to forward the complaint and your correspondence."
+      "reading_source_id": "src_ferry_form",
+      "advice": [
+        {
+          "fact_key": "ferry_wait",
+          "answer": "within",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Τα 90 λεπτά δεν αρκούν από μόνα τους",
+          "headline_en": "A 90-minute delay alone isn’t enough",
+          "reason_el": "Τα άρθρα 17 και 18 απαιτούν καθυστέρηση αναχώρησης πάνω από 90 λεπτά ή ακύρωση. Ο χρόνος μετρά από την προγραμματισμένη αναχώρηση.",
+          "reason_en": "Articles 17 and 18 require cancellation or a departure delay of more than 90 minutes. Count from the scheduled departure time.",
+          "next_el": "Ζητήστε ενημέρωση και κρατήστε την ώρα που φτάσατε. Για την αποζημίωση στην άφιξη το όριο μπορεί να είναι μικρότερο.",
+          "next_en": "Ask for an update and note when you arrive. The threshold for arrival compensation can be lower.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "departure"
+          }
+        },
+        {
+          "fact_key": "ferry_wait",
+          "answer": "over",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Πότε μπορείτε να ζητήσετε άλλη διαδρομή",
+          "headline_en": "When to ask for a different route",
+          "reason_el": "Αν στον τερματικό σταθμό η εταιρεία εύλογα αναμένει καθυστέρηση πάνω από 90 λεπτά, οφείλει να σας δώσει αμέσως επιλογή άλλης μεταφοράς ή επιστροφής χρημάτων.",
+          "reason_en": "At a terminal, if the operator reasonably expects a delay of over 90 minutes, it must offer you an immediate choice of rerouting or a refund.",
+          "next_el": "Δεν χρειάζεται να περάσουν πρώτα τα 90 λεπτά. Αν ταξιδέψατε ήδη, εξετάστε και την καθυστέρηση στην άφιξη.",
+          "next_en": "You needn’t wait for 90 minutes to pass. If you already travelled, check the arrival delay too.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "departure"
+          }
+        },
+        {
+          "fact_key": "ferry_wait",
+          "answer": "ban",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Τι αλλάζει με το απαγορευτικό",
+          "headline_en": "When a weather ban stops sailings",
+          "reason_el": "Αν αποδειχθεί κίνδυνος για την ασφαλή λειτουργία του πλοίου, εξαιρούνται η διαμονή του άρθρου 17 παρ. 2 και η αποζημίωση του άρθρου 19. Η κακοκαιρία δεν ακυρώνει τις επιλογές του άρθρου 18.",
+          "reason_en": "If unsafe weather is proved, Article 17(2) accommodation and Article 19 compensation are excluded. Bad weather does not cancel the choices in Article 18.",
+          "next_el": "Σε γραμμή εσωτερικού ζητήστε αλλαγή ημερομηνίας ή επιστροφή του αντίστοιχου ναύλου. Για παραμονή στο πλοίο χρειάζεται άδεια του πλοιάρχου.",
+          "next_en": "On a domestic route ask for a date change or a refund of the relevant fare. Staying aboard needs the captain’s permission.",
+          "source_ids": [
+            "src_ferry_greece",
+            "src_eu_ferry"
+          ],
+          "given": {
+            "ferry_issue": "departure"
+          }
+        }
+      ],
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Αν η αναχώρηση καθυστερεί ή το δρομολόγιο ακυρωθεί, ζητήστε ενημέρωση στο λιμάνι. Πρέπει να έχετε νέα το συντομότερο και το αργότερο 30 λεπτά μετά την προγραμματισμένη ώρα αναχώρησης. Οι εκτιμώμενες ώρες απόπλου και άφιξης ανακοινώνονται μόλις γίνουν γνωστές.",
+            "text_en": "If departure is delayed or cancelled, ask for an update at the port. You should hear as soon as possible and no later than 30 minutes after scheduled departure. Expect new departure and arrival estimates as soon as they are available.",
+            "source_ids": [
+              "src_eu_ferry"
+            ]
+          },
+          {
+            "text_el": "Αν το δρομολόγιο ακυρωθεί ή η αναχώρηση καθυστερήσει πάνω από 90 λεπτά, επιλέγετε άλλη διαδρομή με ανάλογους όρους, το συντομότερο και χωρίς επιβάρυνση, ή επιστροφή χρημάτων μέσα σε 7 ημέρες. Αν δεν εξυπηρετείται πια ο σκοπός του ταξιδιού, ζητήστε και το ποσό για τα σκέλη που κάνατε ήδη. Όπου χρειάζεται, ζητήστε δωρεάν επιστροφή στην αφετηρία. Κουπόνι δέχεστε μόνο αν συμφωνείτε.",
+            "text_en": "If the sailing is cancelled or leaves more than 90 minutes late, choose the earliest comparable route at no extra cost or a refund within 7 days. If the trip has lost its purpose, include the legs you already travelled. Ask for a free trip back to the starting point where needed. A voucher requires your agreement.",
+            "source_ids": [
+              "src_eu_ferry"
+            ],
+            "link_id": "src_eu_ferry",
+            "link_article": "18"
+          },
+          {
+            "text_el": "Σε ακύρωση ή αναμενόμενη καθυστέρηση αναχώρησης πάνω από 90 λεπτά, ζητήστε δωρεάν φαγητό ή αναψυκτικά στον τερματικό σταθμό, ανάλογα με την αναμονή και τη διαθεσιμότητα. Αν χρειαστεί διανυκτέρευση και είναι εφικτή, ζητήστε κατάλυμα και μεταφορά. Η κάλυψη στη στεριά μπορεί να περιοριστεί σε 80 ευρώ τη νύχτα για 3 νύχτες, χωρίς τα μεταφορικά. Ελέγξτε το άρθρο 20 για εξαιρέσεις.",
+            "text_en": "If the sailing is cancelled or departure is expected to be over 90 minutes late, ask at the terminal for free food or refreshments appropriate to the wait, if reasonably available. If an overnight stay is needed and feasible, ask for accommodation and transfers. Lodging ashore may be capped at €80 per night for 3 nights, excluding transfers. Check Article 20 for exceptions.",
+            "source_ids": [
+              "src_eu_ferry"
+            ]
+          },
+          {
+            "text_el": "Αν η εταιρεία σας είχε ενημερώσει πριν αγοράσετε το εισιτήριο ή αν η ακύρωση ή η καθυστέρηση οφείλεται σε εσάς, δεν ισχύουν η βοήθεια του άρθρου 17 και η αποζημίωση του άρθρου 19. Για κακοκαιρία, ζητήστε στοιχεία ότι ο πλους ήταν επικίνδυνος. Η επιστροφή χρημάτων εξετάζεται χωριστά.",
+            "text_en": "If you were told before buying the ticket or caused the cancellation or delay, Article 17 assistance and Article 19 compensation don’t apply. For bad weather, ask for evidence that sailing was unsafe. Check refunds separately.",
+            "source_ids": [
+              "src_eu_ferry"
+            ],
+            "link_id": "src_eu_ferry",
+            "link_article": "20"
+          },
+          {
+            "text_el": "Σε γραμμή εσωτερικού, αν λόγω βλάβης, ζημιάς ή υπαιτιότητας της εταιρείας αναμένεται καθυστέρηση πάνω από 90 λεπτά στην αναχώρηση, μπορείτε να μην ταξιδέψετε και να ζητήσετε πίσω το αντίτιμο για εσάς και το όχημα. Αν συνεχίσετε, ζητήστε την πρώτη διαθέσιμη μεταφορά χωρίς επιβάρυνση και βοήθεια όσο περιμένετε.",
+            "text_en": "On a domestic route, if a breakdown, damage or the operator’s fault is expected to delay departure by more than 90 minutes, you may abandon the trip and claim back both passenger and vehicle fares. If you continue, ask for the earliest transport at no extra cost and help while you wait.",
+            "source_ids": [
+              "src_ferry_greece"
+            ],
+            "link_id": "src_ferry_greece",
+            "link_article": "35"
+          },
+          {
+            "text_el": "Στο εσωτερικό, αν περιμένετε λόγω βλάβης ή υπαιτιότητας της εταιρείας, ζητήστε φαγητό όταν ξεπεράσετε τις 4 ώρες. Αν δεν σας μεταφέρουν με υπαιτιότητα της εταιρείας σε εύλογο χρόνο, το πολύ 24 ώρες από την προγραμματισμένη ώρα απόπλου, ελέγξτε το άρθρο 35 παρ. 2 για διπλάσιο ναύλο επιβάτη και επιστροφή του ναύλου οχήματος.",
+            "text_en": "On domestic routes, for a breakdown or the operator’s fault, ask for a meal after more than 4 hours. If through its own fault the company fails to take you onward within a reasonable time, at most 24 hours from scheduled departure, check Article 35(2) for twice the passenger fare and a refund of the vehicle fare.",
+            "source_ids": [
+              "src_ferry_greece"
+            ]
+          },
+          {
+            "text_el": "Σε απαγορευτικό απόπλου λόγω καιρού σε γραμμή εσωτερικού μπορείτε να αλλάξετε ημερομηνία ή να ακυρώσετε και να ζητήσετε τον ναύλο που σας αναλογεί. Αν θέλετε να συνεχίσετε, μπορείτε να μείνετε στο πλοίο όσο ισχύει η απαγόρευση, εφόσον το επιτρέψει ο πλοίαρχος.",
+            "text_en": "If a weather ban stops a domestic sailing, you can change the date or cancel and claim the relevant fare back. To continue the journey, you can stay on board during the ban if the captain allows it.",
+            "source_ids": [
+              "src_ferry_greece"
+            ],
+            "link_id": "src_ferry_greece",
+            "link_article": "38"
+          },
+          {
+            "text_el": "Για παράπονο, συμπληρώστε το έντυπο, υπογράψτε το και στείλτε το μέσα σε 2 μήνες από το δρομολόγιο, ακόμη κι αν δεν έγινε. Παραλήπτης είναι η εταιρεία, ο εκδότης του εισιτηρίου ή ο πράκτορας της εταιρείας στο λιμάνι. Για τον τερματικό σταθμό, απευθυνθείτε στον φορέα που τον λειτουργεί.",
+            "text_en": "To complain, sign and send this form within 2 months of the actual or scheduled service. Address it to the ferry company, ticket issuer or the company’s port agent. For a terminal issue, send it to the terminal operator.",
+            "source_ids": [
+              "src_ferry_form",
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferry_form"
+          },
+          {
+            "text_el": "Κρατήστε αντίγραφο και αποδεικτικό παραλαβής. Από την παραλαβή του παραπόνου, ο αποδέκτης έχει 1 μήνα για να σας ενημερώσει αν το δέχεται, το απορρίπτει ή το εξετάζει ακόμη και συνολικά 2 μήνες για την τελική απάντηση.",
+            "text_en": "Keep a copy and proof of receipt. Within 1 month of receipt, you should be told whether the complaint was upheld, rejected or is under review. The final reply is due within 2 months of the same date.",
+            "source_ids": [
+              "src_ferry_procedure",
+              "src_eu_ferry",
+              "src_ferrygr"
+            ]
+          },
+          {
+            "text_el": "Αν περάσει η προθεσμία και δεν έχετε επαρκή απάντηση, συμπληρώστε την ηλεκτρονική φόρμα του Υπουργείου ή καταθέστε ξανά το έντυπο στη Λιμενική Αρχή επιβίβασης ή αποβίβασης. Επισυνάψτε το αρχικό παράπονο και τυχόν απάντηση.",
+            "text_en": "If the time is up and you still have no adequate reply, use the Ministry’s online form or file the form again with the port authority where you boarded or got off. Attach your first complaint and any reply.",
+            "source_ids": [
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferrygr"
+          },
+          {
+            "text_el": "Αν η διαφορά παραμένει, ζητήστε διαμεσολάβηση από τον Συνήγορο του Καταναλωτή μέσα σε 1 έτος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε η επιχείρηση σε βάρος σας. Χρειάζεται αγορά ως καταναλωτής, νόμιμο παραστατικό και να μην έχει αρχίσει δικαστική διαδικασία.",
+            "text_en": "If the dispute continues, seek mediation by the Consumer Ombudsman within 1 year of learning the full facts about what the business did or failed to do that harmed you. You must have acted as a consumer, a valid receipt must have been issued and court proceedings must not have started.",
+            "source_ids": [
+              "src_synigoros_katanaloti",
+              "src_ferrygr",
+              "src_ombudsman_limit"
+            ],
+            "link_id": "src_synigoros_katanaloti"
+          }
+        ]
+      },
+      "next_step_el": "Φυλάξτε την ανακοίνωση με την εκτιμώμενη ώρα αναχώρησης. Αν περιμένετε ακόμη, ρωτήστε στο λιμάνι τι καλύπτει η εταιρεία πριν πληρώσετε για φαγητό ή διαμονή.",
+      "next_step_en": "Keep the notice with the estimated departure time. If you’re still waiting, ask at the port what the company covers before paying for meals or a room."
     },
     {
       "id": "proc_ferry_arrival",
@@ -12074,8 +12783,8 @@
       "territorial_scope": "GR",
       "title_el": "Καθυστέρηση άφιξης πλοίου",
       "title_en": "When your ferry arrives late",
-      "summary_el": "Συγκρίνετε την πραγματική ώρα άφιξης με την προγραμματισμένη. Ρωτήστε την ακτοπλοϊκή εταιρεία αν πληροίτε τις προϋποθέσεις για αποζημίωση.",
-      "summary_en": "Compare the scheduled arrival time with the time your ferry actually arrived. Ask the operator to check whether you qualify for compensation.",
+      "summary_el": "Μετρήστε την καθυστέρηση στον τελικό προορισμό του εισιτηρίου. Το όριο για αποζημίωση εξαρτάται από την προγραμματισμένη διάρκεια του ταξιδιού.",
+      "summary_en": "Measure the delay at the final destination on your ticket. The compensation threshold depends on the scheduled length of your trip.",
       "keywords": [
         "πλοίο",
         "ακτοπλοϊκά",
@@ -12094,6 +12803,21 @@
           "critical": true
         },
         {
+          "fact_key": "ferry_service",
+          "op": "equals",
+          "value": "line",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_route",
+          "op": "in",
+          "value": [
+            "gr",
+            "cross"
+          ],
+          "critical": true
+        },
+        {
           "fact_key": "ferry_issue",
           "op": "equals",
           "value": "arrival",
@@ -12101,18 +12825,20 @@
         }
       ],
       "exclusions_el": [
-        "Ελέγξτε αν υπάρχουν εξαιρέσεις για το είδος του πλοίου, την υπηρεσία που επιλέξατε και τα λιμάνια αναχώρησης και άφιξης."
+        "Τα άρθρα 17–19 έχουν εξαιρέσεις. Στο άρθρο 2 ελέγξτε ιδίως τα μικρά σκάφη με άδεια για έως 12 επιβάτες, πλήρωμα πλεύσης έως 3 άτομα ή διαδρομή μικρότερη από 500 μέτρα ανά κατεύθυνση."
       ],
       "exclusions_en": [
-        "Check for exceptions based on the type of vessel, the service and the ports you’re travelling between."
+        "Check Article 2 before relying on Articles 17–19. The exclusions include vessels certified for up to 12 passengers, operating crews of up to 3 and routes shorter than 500 metres one way."
       ],
       "warnings_el": [],
       "warnings_en": [],
       "evidence_checklist_el": [
+        "Εισιτήριο και απόδειξη πληρωμής",
         "Προγραμματισμένη διάρκεια του ταξιδιού",
         "Ώρα άφιξης και εξήγηση της εταιρείας για την καθυστέρηση"
       ],
       "evidence_checklist_en": [
+        "Ticket and proof of payment",
         "Scheduled journey time",
         "Actual arrival time and the operator’s explanation for the delay"
       ],
@@ -12122,11 +12848,13 @@
         "unit": "calendar_months",
         "is_verified": false,
         "suspends_other_deadlines": false,
+        "note_el": "Στείλτε το παράπονο μέσα σε 2 μήνες από την ημέρα που έγινε ή θα γινόταν το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.",
+        "note_en": "Send your complaint within 2 months of the actual or scheduled service. Keep proof of receipt.",
         "source_ids": [
-          "src_ferrygr"
-        ],
-        "note_el": "Για παράπονο σχετικά με το δρομολόγιο, στείλτε πρώτα το ειδικό έντυπο στην εταιρεία ή στον εκδότη του εισιτηρίου μέσα σε 2 μήνες από τότε που έγινε ή έπρεπε να γίνει το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.",
-        "note_en": "For a sailing complaint, first send the official form to the ferry company or ticket issuer within 2 months of the actual or scheduled service. Keep proof of receipt."
+          "src_ferrygr",
+          "src_eu_ferry",
+          "src_ferry_procedure"
+        ]
       },
       "channel": {
         "channel_type": "information_only",
@@ -12136,22 +12864,558 @@
         "requires_taxisnet": false,
         "allows_anonymous": false,
         "auto_submit_supported": false,
-        "verified_at": "2026-12-26"
+        "verified_at": "2026-12-30"
       },
       "lawyer_recommended": false,
       "template_id": "tpl_ferry_arrival",
       "source_ids": [
         "src_ferry",
         "src_ferrygr",
-        "src_eu_ferry"
+        "src_eu_ferry",
+        "src_ferry_form",
+        "src_ferry_greece",
+        "src_ferry_procedure",
+        "src_irish_ferries",
+        "src_synigoros_katanaloti",
+        "src_ombudsman_limit"
       ],
-      "version": "1.1.0",
+      "version": "1.3.0",
       "status": "candidate",
       "review_status": "draft_needs_legal_review",
       "next_review": "2027-01-24",
-      "reading_source_id": "src_ferrygr",
-      "next_step_el": "Συμπληρώστε το έντυπο παραπόνων με το δρομολόγιο, το περιστατικό και το αίτημά σας. Αν το ζήτημα δεν επιλυθεί, δείτε στη σελίδα του Υπουργείου Ναυτιλίας πώς να προωθήσετε το παράπονο και την αρχική αλληλογραφία.",
-      "next_step_en": "Fill in the complaint form with the sailing details, what happened and what you are asking for. If the matter remains unresolved, see the Ministry of Maritime Affairs page for how to forward the complaint and your correspondence."
+      "reading_source_id": "src_ferry_form",
+      "advice": [
+        {
+          "fact_key": "sailing_length",
+          "answer": "short",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Έως και 4 ώρες",
+          "headline_en": "Up to 4 hours",
+          "reason_el": "Για ταξίδι αυτής της διάρκειας, το άρθρο 19 προβλέπει τουλάχιστον 25% της τιμής αν φτάσατε με καθυστέρηση τουλάχιστον 1 ώρα. Το 50% ισχύει μόνο αν η καθυστέρηση ξεπέρασε τις 2 ώρες.",
+          "reason_en": "For a sailing of this length, Article 19 sets a minimum of 25% of the fare for an arrival delay of at least 1 hour. The 50% rate only applies to delays of more than 2 hours.",
+          "next_el": "Συγκρίνετε την πραγματική ώρα άφιξης με εκείνη που έγραφε το εισιτήριο. Ελέγξτε και τις εξαιρέσεις του άρθρου 20.",
+          "next_en": "Compare the actual arrival time with the time on your ticket. Check the exceptions in Article 20 as well.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival"
+          }
+        },
+        {
+          "fact_key": "ferry_late_short",
+          "answer": "under",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Η καθυστέρηση ήταν μικρότερη από το όριο",
+          "headline_en": "The delay was below the threshold",
+          "reason_el": "Με τις ώρες που δηλώσατε, η καθυστέρηση στην άφιξη δεν φτάνει το όριο του άρθρου 19. Η αναμονή πριν από την αναχώρηση εξετάζεται χωριστά.",
+          "reason_en": "The arrival delay you selected falls short of the minimum in Article 19. The wait before departure is a separate matter.",
+          "next_el": "Αν το πλοίο άργησε να φύγει, επιλέξτε την καθυστέρηση αναχώρησης. Για βλάβη σε γραμμή εσωτερικού δείτε και τα άρθρα 35 και 36 του ν. 4948/2022.",
+          "next_en": "If the ferry left late, select a departure delay. For a breakdown on a domestic Greek route, see also Articles 35 and 36 of Law 4948/2022.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival",
+            "sailing_length": "short"
+          }
+        },
+        {
+          "fact_key": "ferry_late_short",
+          "answer": "standard",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Πότε ισχύει το 25%",
+          "headline_en": "When the 25% rate applies",
+          "reason_el": "Η καθυστέρηση φτάνει το πρώτο όριο του άρθρου 19. Ακόμη κι αν είναι ακριβώς διπλάσια από το όριο, δεν αρκεί για το 50%.",
+          "reason_en": "Your delay meets the first threshold in Article 19. Even a delay of exactly twice that length falls short of the 50% rate.",
+          "next_el": "Αν δεν ισχύει εξαίρεση, ζητήστε τουλάχιστον 25% της τιμής για τη διαδρομή που καθυστέρησε. Για εισιτήριο με επιστροφή δείτε τον υπολογισμό παρακάτω.",
+          "next_en": "If no exception applies, claim at least 25% of the price for the delayed journey. For a return ticket, see the calculation below.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival",
+            "sailing_length": "short"
+          }
+        },
+        {
+          "fact_key": "ferry_late_short",
+          "answer": "double",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Η καθυστέρηση ξεπέρασε το διπλάσιο του ορίου",
+          "headline_en": "Your delay exceeded twice the threshold",
+          "reason_el": "Η καθυστέρηση που δηλώσατε καλύπτει το χρονικό όριο για το 50%. Ο λόγος της καθυστέρησης εξακολουθεί να έχει σημασία.",
+          "reason_en": "Your arrival delay meets the time requirement for 50%. The reason for the delay still matters.",
+          "next_el": "Ελέγξτε τις εξαιρέσεις του άρθρου 20. Αν δεν ισχύει κάποια, ζητήστε το 50% για τη διαδρομή που καθυστέρησε, μαζί με αναλυτικό υπολογισμό.",
+          "next_en": "Check the exceptions in Article 20. If none applies, claim 50% for the delayed journey and ask for a breakdown.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival",
+            "sailing_length": "short"
+          }
+        },
+        {
+          "fact_key": "sailing_length",
+          "answer": "medium",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Πάνω από 4 έως και 8 ώρες",
+          "headline_en": "More than 4 hours, up to 8 hours",
+          "reason_el": "Για ταξίδι αυτής της διάρκειας, το άρθρο 19 προβλέπει τουλάχιστον 25% της τιμής αν φτάσατε με καθυστέρηση τουλάχιστον 2 ώρες. Το 50% ισχύει μόνο αν η καθυστέρηση ξεπέρασε τις 4 ώρες.",
+          "reason_en": "For a sailing of this length, Article 19 sets a minimum of 25% of the fare for an arrival delay of at least 2 hours. The 50% rate only applies to delays of more than 4 hours.",
+          "next_el": "Συγκρίνετε την πραγματική ώρα άφιξης με εκείνη που έγραφε το εισιτήριο. Ελέγξτε και τις εξαιρέσεις του άρθρου 20.",
+          "next_en": "Compare the actual arrival time with the time on your ticket. Check the exceptions in Article 20 as well.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival"
+          }
+        },
+        {
+          "fact_key": "ferry_late_medium",
+          "answer": "under",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Η καθυστέρηση ήταν μικρότερη από το όριο",
+          "headline_en": "The delay was below the threshold",
+          "reason_el": "Με τις ώρες που δηλώσατε, η καθυστέρηση στην άφιξη δεν φτάνει το όριο του άρθρου 19. Η αναμονή πριν από την αναχώρηση εξετάζεται χωριστά.",
+          "reason_en": "The arrival delay you selected falls short of the minimum in Article 19. The wait before departure is a separate matter.",
+          "next_el": "Αν το πλοίο άργησε να φύγει, επιλέξτε την καθυστέρηση αναχώρησης. Για βλάβη σε γραμμή εσωτερικού δείτε και τα άρθρα 35 και 36 του ν. 4948/2022.",
+          "next_en": "If the ferry left late, select a departure delay. For a breakdown on a domestic Greek route, see also Articles 35 and 36 of Law 4948/2022.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival",
+            "sailing_length": "medium"
+          }
+        },
+        {
+          "fact_key": "ferry_late_medium",
+          "answer": "standard",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Πότε ισχύει το 25%",
+          "headline_en": "When the 25% rate applies",
+          "reason_el": "Η καθυστέρηση φτάνει το πρώτο όριο του άρθρου 19. Ακόμη κι αν είναι ακριβώς διπλάσια από το όριο, δεν αρκεί για το 50%.",
+          "reason_en": "Your delay meets the first threshold in Article 19. Even a delay of exactly twice that length falls short of the 50% rate.",
+          "next_el": "Αν δεν ισχύει εξαίρεση, ζητήστε τουλάχιστον 25% της τιμής για τη διαδρομή που καθυστέρησε. Για εισιτήριο με επιστροφή δείτε τον υπολογισμό παρακάτω.",
+          "next_en": "If no exception applies, claim at least 25% of the price for the delayed journey. For a return ticket, see the calculation below.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival",
+            "sailing_length": "medium"
+          }
+        },
+        {
+          "fact_key": "ferry_late_medium",
+          "answer": "double",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Η καθυστέρηση ξεπέρασε το διπλάσιο του ορίου",
+          "headline_en": "Your delay exceeded twice the threshold",
+          "reason_el": "Η καθυστέρηση που δηλώσατε καλύπτει το χρονικό όριο για το 50%. Ο λόγος της καθυστέρησης εξακολουθεί να έχει σημασία.",
+          "reason_en": "Your arrival delay meets the time requirement for 50%. The reason for the delay still matters.",
+          "next_el": "Ελέγξτε τις εξαιρέσεις του άρθρου 20. Αν δεν ισχύει κάποια, ζητήστε το 50% για τη διαδρομή που καθυστέρησε, μαζί με αναλυτικό υπολογισμό.",
+          "next_en": "Check the exceptions in Article 20. If none applies, claim 50% for the delayed journey and ask for a breakdown.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival",
+            "sailing_length": "medium"
+          }
+        },
+        {
+          "fact_key": "sailing_length",
+          "answer": "long",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Πάνω από 8 έως και 24 ώρες",
+          "headline_en": "More than 8 hours, up to 24 hours",
+          "reason_el": "Για ταξίδι αυτής της διάρκειας, το άρθρο 19 προβλέπει τουλάχιστον 25% της τιμής αν φτάσατε με καθυστέρηση τουλάχιστον 3 ώρες. Το 50% ισχύει μόνο αν η καθυστέρηση ξεπέρασε τις 6 ώρες.",
+          "reason_en": "For a sailing of this length, Article 19 sets a minimum of 25% of the fare for an arrival delay of at least 3 hours. The 50% rate only applies to delays of more than 6 hours.",
+          "next_el": "Συγκρίνετε την πραγματική ώρα άφιξης με εκείνη που έγραφε το εισιτήριο. Ελέγξτε και τις εξαιρέσεις του άρθρου 20.",
+          "next_en": "Compare the actual arrival time with the time on your ticket. Check the exceptions in Article 20 as well.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival"
+          }
+        },
+        {
+          "fact_key": "ferry_late_long",
+          "answer": "under",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Η καθυστέρηση ήταν μικρότερη από το όριο",
+          "headline_en": "The delay was below the threshold",
+          "reason_el": "Με τις ώρες που δηλώσατε, η καθυστέρηση στην άφιξη δεν φτάνει το όριο του άρθρου 19. Η αναμονή πριν από την αναχώρηση εξετάζεται χωριστά.",
+          "reason_en": "The arrival delay you selected falls short of the minimum in Article 19. The wait before departure is a separate matter.",
+          "next_el": "Αν το πλοίο άργησε να φύγει, επιλέξτε την καθυστέρηση αναχώρησης. Για βλάβη σε γραμμή εσωτερικού δείτε και τα άρθρα 35 και 36 του ν. 4948/2022.",
+          "next_en": "If the ferry left late, select a departure delay. For a breakdown on a domestic Greek route, see also Articles 35 and 36 of Law 4948/2022.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival",
+            "sailing_length": "long"
+          }
+        },
+        {
+          "fact_key": "ferry_late_long",
+          "answer": "standard",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Πότε ισχύει το 25%",
+          "headline_en": "When the 25% rate applies",
+          "reason_el": "Η καθυστέρηση φτάνει το πρώτο όριο του άρθρου 19. Ακόμη κι αν είναι ακριβώς διπλάσια από το όριο, δεν αρκεί για το 50%.",
+          "reason_en": "Your delay meets the first threshold in Article 19. Even a delay of exactly twice that length falls short of the 50% rate.",
+          "next_el": "Αν δεν ισχύει εξαίρεση, ζητήστε τουλάχιστον 25% της τιμής για τη διαδρομή που καθυστέρησε. Για εισιτήριο με επιστροφή δείτε τον υπολογισμό παρακάτω.",
+          "next_en": "If no exception applies, claim at least 25% of the price for the delayed journey. For a return ticket, see the calculation below.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival",
+            "sailing_length": "long"
+          }
+        },
+        {
+          "fact_key": "ferry_late_long",
+          "answer": "double",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Η καθυστέρηση ξεπέρασε το διπλάσιο του ορίου",
+          "headline_en": "Your delay exceeded twice the threshold",
+          "reason_el": "Η καθυστέρηση που δηλώσατε καλύπτει το χρονικό όριο για το 50%. Ο λόγος της καθυστέρησης εξακολουθεί να έχει σημασία.",
+          "reason_en": "Your arrival delay meets the time requirement for 50%. The reason for the delay still matters.",
+          "next_el": "Ελέγξτε τις εξαιρέσεις του άρθρου 20. Αν δεν ισχύει κάποια, ζητήστε το 50% για τη διαδρομή που καθυστέρησε, μαζί με αναλυτικό υπολογισμό.",
+          "next_en": "Check the exceptions in Article 20. If none applies, claim 50% for the delayed journey and ask for a breakdown.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival",
+            "sailing_length": "long"
+          }
+        },
+        {
+          "fact_key": "sailing_length",
+          "answer": "extended",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Πάνω από 24 ώρες",
+          "headline_en": "More than 24 hours",
+          "reason_el": "Για ταξίδι αυτής της διάρκειας, το άρθρο 19 προβλέπει τουλάχιστον 25% της τιμής αν φτάσατε με καθυστέρηση τουλάχιστον 6 ώρες. Το 50% ισχύει μόνο αν η καθυστέρηση ξεπέρασε τις 12 ώρες.",
+          "reason_en": "For a sailing of this length, Article 19 sets a minimum of 25% of the fare for an arrival delay of at least 6 hours. The 50% rate only applies to delays of more than 12 hours.",
+          "next_el": "Συγκρίνετε την πραγματική ώρα άφιξης με εκείνη που έγραφε το εισιτήριο. Ελέγξτε και τις εξαιρέσεις του άρθρου 20.",
+          "next_en": "Compare the actual arrival time with the time on your ticket. Check the exceptions in Article 20 as well.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival"
+          }
+        },
+        {
+          "fact_key": "ferry_late_extended",
+          "answer": "under",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Η καθυστέρηση ήταν μικρότερη από το όριο",
+          "headline_en": "The delay was below the threshold",
+          "reason_el": "Με τις ώρες που δηλώσατε, η καθυστέρηση στην άφιξη δεν φτάνει το όριο του άρθρου 19. Η αναμονή πριν από την αναχώρηση εξετάζεται χωριστά.",
+          "reason_en": "The arrival delay you selected falls short of the minimum in Article 19. The wait before departure is a separate matter.",
+          "next_el": "Αν το πλοίο άργησε να φύγει, επιλέξτε την καθυστέρηση αναχώρησης. Για βλάβη σε γραμμή εσωτερικού δείτε και τα άρθρα 35 και 36 του ν. 4948/2022.",
+          "next_en": "If the ferry left late, select a departure delay. For a breakdown on a domestic Greek route, see also Articles 35 and 36 of Law 4948/2022.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival",
+            "sailing_length": "extended"
+          }
+        },
+        {
+          "fact_key": "ferry_late_extended",
+          "answer": "standard",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Πότε ισχύει το 25%",
+          "headline_en": "When the 25% rate applies",
+          "reason_el": "Η καθυστέρηση φτάνει το πρώτο όριο του άρθρου 19. Ακόμη κι αν είναι ακριβώς διπλάσια από το όριο, δεν αρκεί για το 50%.",
+          "reason_en": "Your delay meets the first threshold in Article 19. Even a delay of exactly twice that length falls short of the 50% rate.",
+          "next_el": "Αν δεν ισχύει εξαίρεση, ζητήστε τουλάχιστον 25% της τιμής για τη διαδρομή που καθυστέρησε. Για εισιτήριο με επιστροφή δείτε τον υπολογισμό παρακάτω.",
+          "next_en": "If no exception applies, claim at least 25% of the price for the delayed journey. For a return ticket, see the calculation below.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival",
+            "sailing_length": "extended"
+          }
+        },
+        {
+          "fact_key": "ferry_late_extended",
+          "answer": "double",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Η καθυστέρηση ξεπέρασε το διπλάσιο του ορίου",
+          "headline_en": "Your delay exceeded twice the threshold",
+          "reason_el": "Η καθυστέρηση που δηλώσατε καλύπτει το χρονικό όριο για το 50%. Ο λόγος της καθυστέρησης εξακολουθεί να έχει σημασία.",
+          "reason_en": "Your arrival delay meets the time requirement for 50%. The reason for the delay still matters.",
+          "next_el": "Ελέγξτε τις εξαιρέσεις του άρθρου 20. Αν δεν ισχύει κάποια, ζητήστε το 50% για τη διαδρομή που καθυστέρησε, μαζί με αναλυτικό υπολογισμό.",
+          "next_en": "Check the exceptions in Article 20. If none applies, claim 50% for the delayed journey and ask for a breakdown.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival",
+            "sailing_length": "extended"
+          }
+        },
+        {
+          "fact_key": "ferry_late_reason",
+          "answer": "weather",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Πότε αποκλείει ο καιρός την αποζημίωση;",
+          "headline_en": "When does the weather rule out compensation?",
+          "reason_el": "Η αναφορά σε κακοκαιρία δεν αρκεί. Η εταιρεία πρέπει να αποδείξει ότι η καθυστέρηση οφειλόταν σε καιρικές συνθήκες που έθεταν σε κίνδυνο την ασφαλή εκτέλεση του συγκεκριμένου δρομολογίου.",
+          "reason_en": "A reference to bad weather is not enough. The carrier must prove that conditions endangering the safe operation of this particular sailing caused the delay.",
+          "next_el": "Ζητήστε γραπτή εξήγηση και τη σχετική ανακοίνωση του λιμανιού, αν υπάρχει. Αν αποδειχθεί αυτός ο λόγος, δεν προβλέπεται αποζημίωση του άρθρου 19.",
+          "next_en": "Ask for a written explanation and any port notice. If the carrier proves this, Article 19 compensation is excluded.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "arrival"
+          }
+        },
+        {
+          "fact_key": "ferry_late_reason",
+          "answer": "extra",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Τι θα μπορούσε να είχε κάνει η εταιρεία;",
+          "headline_en": "What could the carrier have done?",
+          "reason_el": "Το άρθρο 20 εξαιρεί την αποζημίωση αν η εταιρεία αποδείξει ότι έκτακτες περιστάσεις εμπόδισαν το δρομολόγιο και δεν μπορούσαν να αποφευχθούν ακόμη κι αν έπαιρνε όλα τα εύλογα μέτρα.",
+          "reason_en": "Article 20 excludes compensation if the carrier proves that extraordinary circumstances prevented the sailing and could not have been avoided even with all reasonable measures.",
+          "next_el": "Ζητήστε να σας πουν γραπτώς τι ακριβώς συνέβη και ποια μέτρα πήραν. Κρατήστε και τυχόν διαφορετικές εξηγήσεις που δόθηκαν στο λιμάνι.",
+          "next_en": "Ask what happened and which measures the carrier took, in writing. Keep any different explanations given at the port.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_irish_ferries"
+          ],
+          "given": {
+            "ferry_issue": "arrival"
+          }
+        },
+        {
+          "fact_key": "ferry_late_reason",
+          "answer": "known",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Γνωρίζατε την καθυστέρηση πριν αγοράσετε το εισιτήριο",
+          "headline_en": "You knew about the delay before buying your ticket",
+          "reason_el": "Αν σας είχαν ενημερώσει για τη συγκεκριμένη καθυστέρηση πριν από την αγορά, το άρθρο 20 παρ. 2 αποκλείει την αποζημίωση του άρθρου 19 και τη φροντίδα του άρθρου 17.",
+          "reason_en": "If you were told about this delay before buying your ticket, Article 20(2) rules out both compensation under Article 19 and assistance under Article 17.",
+          "next_el": "Συγκρίνετε το μήνυμα με την ώρα αγοράς. Αν η καθυστέρηση μεγάλωσε αργότερα, κρατήστε και τη νέα ανακοίνωση και ζητήστε να εξεταστεί χωριστά.",
+          "next_en": "Compare the notice with the purchase time. If the delay got longer afterwards, keep the later notice and ask for the extra delay to be considered separately.",
+          "source_ids": [
+            "src_eu_ferry"
+          ],
+          "given": {
+            "ferry_issue": "arrival"
+          }
+        },
+        {
+          "fact_key": "ferry_late_reason",
+          "answer": "other",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Ζητήστε τον λόγο της καθυστέρησης",
+          "headline_en": "Ask why the ferry was late",
+          "reason_el": "Από τη διάρκεια της καθυστέρησης και μόνο δεν προκύπτει αν οφείλεται αποζημίωση. Για παράδειγμα, το άρθρο 20 εξαιρεί και την καθυστέρηση που οφείλεται στον ίδιο τον επιβάτη.",
+          "reason_en": "The length of the delay alone doesn’t settle whether compensation is due. Article 20 also excludes delays caused by the passenger, for example.",
+          "next_el": "Ζητήστε γραπτώς την αιτία, τις ώρες αναχώρησης και άφιξης και τη διάταξη στην οποία στηρίζεται τυχόν άρνηση πληρωμής.",
+          "next_en": "Ask for the cause, departure and arrival times and the legal basis for any refusal to pay, in writing.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferrygr"
+          ],
+          "given": {
+            "ferry_issue": "arrival"
+          }
+        }
+      ],
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Δείτε τη διάρκεια στο εισιτήριο. Για ταξίδι έως 4 ώρες, η καθυστέρηση στην άφιξη πρέπει να φτάνει τουλάχιστον τη μία ώρα. Πάνω από 4 έως και 8 ώρες, το όριο είναι 2 ώρες. Πάνω από 8 έως και 24 ώρες, είναι 3 ώρες. Για μεγαλύτερο ταξίδι είναι 6 ώρες. Η αποζημίωση ξεκινά από 25% της τιμής. Για το 50% η καθυστέρηση πρέπει να ξεπερνά το διπλάσιο του ορίου, δηλαδή τις 2, 4, 6 ή 12 ώρες αντίστοιχα. Δείτε τις εξαιρέσεις του άρθρου 20.",
+            "text_en": "Check the scheduled crossing time. Up to 4 hours, the minimum arrival delay is 1 hour. Over 4 and up to 8 hours, it’s 2 hours. Over 8 and up to 24 hours, it’s 3 hours. For longer trips it’s 6 hours. Compensation starts at 25% of the fare. The 50% rate requires a delay of more than twice the threshold, so over 2, 4, 6 or 12 hours respectively. Check Article 20 for exceptions.",
+            "source_ids": [
+              "src_eu_ferry"
+            ],
+            "link_id": "src_eu_ferry",
+            "link_article": "19"
+          },
+          {
+            "text_el": "Χρησιμοποιήστε την τιμή που πληρώσατε, μαζί με πρόσθετες επιλογές όπως η καμπίνα. Για εισιτήριο με επιστροφή υπολογίστε το ποσοστό στο μισό της συνολικής τιμής για κάθε κατεύθυνση που καθυστέρησε. Για επανειλημμένες καθυστερήσεις με κάρτα διαδρομών ζητήστε τους όρους αποζημίωσης της εταιρείας.",
+            "text_en": "Use the price you paid, including extras such as a cabin. On a return ticket, apply the percentage to half the total price for each delayed direction. For repeated delays with a travel pass, ask for the operator’s compensation terms.",
+            "source_ids": [
+              "src_eu_ferry",
+              "src_irish_ferries"
+            ]
+          },
+          {
+            "text_el": "Αν η εταιρεία αποδείξει ότι ο καιρός έθετε σε κίνδυνο τον ασφαλή πλου, εξαιρούνται η διαμονή του άρθρου 17 παρ. 2 και η αποζημίωση του άρθρου 19. Οι αναπόφευκτες έκτακτες περιστάσεις που εμπόδισαν το δρομολόγιο αφορούν την αποζημίωση. Εξετάστε χωριστά τις επιλογές του άρθρου 18.",
+            "text_en": "If the operator proves that the weather made sailing unsafe, the accommodation in Article 17(2) and the compensation in Article 19 are excluded. Unavoidable extraordinary circumstances that prevented the service affect compensation. Check the choices in Article 18 separately.",
+            "source_ids": [
+              "src_eu_ferry"
+            ],
+            "link_id": "src_eu_ferry",
+            "link_article": "20"
+          },
+          {
+            "text_el": "Για ταξίδι εσωτερικού, αν καθυστερήσατε λόγω βλάβης ή υπαιτιότητας της εταιρείας, ελέγξτε και τα άρθρα 35 και 36. Αν το πρόβλημα άρχισε εν πλω, ζητήστε το έντυπο για την επιλογή σας, υπογράψτε το και κρατήστε αντίγραφο.",
+            "text_en": "On a domestic route, check Articles 35 and 36 too if a breakdown or the operator’s fault caused the delay. If the problem started at sea, ask for the form to record your choice, sign it and keep a copy.",
+            "source_ids": [
+              "src_ferry_greece",
+              "src_eu_ferry"
+            ],
+            "link_id": "src_ferry_greece",
+            "link_article": "36"
+          },
+          {
+            "text_el": "Ζητήστε ρητά πληρωμή σε χρήμα. Το άρθρο 19 προβλέπει καταβολή μέσα σε 1 μήνα από το αίτημα αποζημίωσης, χωρίς έξοδα συναλλαγής. Η εταιρεία μπορεί να ορίσει ελάχιστο ποσό, κάτω από το οποίο δεν πληρώνει. Το όριο δεν μπορεί να ξεπερνά τα 6 ευρώ.",
+            "text_en": "Specify that you want a monetary payment. Article 19 provides for payment within 1 month of the claim, without transaction fees. The operator may set a minimum amount below which it won’t pay. That threshold can’t exceed €6.",
+            "source_ids": [
+              "src_eu_ferry",
+              "src_ferry_greece"
+            ]
+          },
+          {
+            "text_el": "Αν ζητάτε αποζημίωση για καθυστερημένη άφιξη, υποβάλετε γραπτό αίτημα το συντομότερο. Το άρθρο 24 αφορά παράπονα. Αν πέρασαν 2 μήνες, αυτό από μόνο του δεν αποκλείει το χωριστό αίτημα του άρθρου 19. Ελέγξτε άμεσα τις άλλες προθεσμίες που μπορεί να ισχύουν.",
+            "text_en": "For a late arrival, claim compensation in writing as soon as possible. Article 24 deals with complaints. The passage of 2 months alone does not rule out a separate Article 19 claim. Check other applicable time limits promptly.",
+            "source_ids": [
+              "src_irish_ferries",
+              "src_eu_ferry",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_irish_ferries"
+          },
+          {
+            "text_el": "Για παράπονο, συμπληρώστε το έντυπο, υπογράψτε το και στείλτε το μέσα σε 2 μήνες από το δρομολόγιο, ακόμη κι αν δεν έγινε. Παραλήπτης είναι η εταιρεία, ο εκδότης του εισιτηρίου ή ο πράκτορας της εταιρείας στο λιμάνι. Για τον τερματικό σταθμό, απευθυνθείτε στον φορέα που τον λειτουργεί.",
+            "text_en": "To complain, sign and send this form within 2 months of the actual or scheduled service. Address it to the ferry company, ticket issuer or the company’s port agent. For a terminal issue, send it to the terminal operator.",
+            "source_ids": [
+              "src_ferry_form",
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferry_form"
+          },
+          {
+            "text_el": "Κρατήστε αντίγραφο και αποδεικτικό παραλαβής. Από την παραλαβή του παραπόνου, ο αποδέκτης έχει 1 μήνα για να σας ενημερώσει αν το δέχεται, το απορρίπτει ή το εξετάζει ακόμη και συνολικά 2 μήνες για την τελική απάντηση.",
+            "text_en": "Keep a copy and proof of receipt. Within 1 month of receipt, you should be told whether the complaint was upheld, rejected or is under review. The final reply is due within 2 months of the same date.",
+            "source_ids": [
+              "src_ferry_procedure",
+              "src_eu_ferry",
+              "src_ferrygr"
+            ]
+          },
+          {
+            "text_el": "Αν περάσει η προθεσμία και δεν έχετε επαρκή απάντηση, συμπληρώστε την ηλεκτρονική φόρμα του Υπουργείου ή καταθέστε ξανά το έντυπο στη Λιμενική Αρχή επιβίβασης ή αποβίβασης. Επισυνάψτε το αρχικό παράπονο και τυχόν απάντηση.",
+            "text_en": "If the time is up and you still have no adequate reply, use the Ministry’s online form or file the form again with the port authority where you boarded or got off. Attach your first complaint and any reply.",
+            "source_ids": [
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferrygr"
+          },
+          {
+            "text_el": "Αν η διαφορά παραμένει, ζητήστε διαμεσολάβηση από τον Συνήγορο του Καταναλωτή μέσα σε 1 έτος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε η επιχείρηση σε βάρος σας. Χρειάζεται αγορά ως καταναλωτής, νόμιμο παραστατικό και να μην έχει αρχίσει δικαστική διαδικασία.",
+            "text_en": "If the dispute continues, seek mediation by the Consumer Ombudsman within 1 year of learning the full facts about what the business did or failed to do that harmed you. You must have acted as a consumer, a valid receipt must have been issued and court proceedings must not have started.",
+            "source_ids": [
+              "src_synigoros_katanaloti",
+              "src_ferrygr",
+              "src_ombudsman_limit"
+            ],
+            "link_id": "src_synigoros_katanaloti"
+          }
+        ]
+      },
+      "next_step_el": "Ζητήστε από την εταιρεία βεβαίωση με την πραγματική ώρα άφιξης και την αιτία της καθυστέρησης. Στείλτε μαζί με το αίτημα αποζημίωσης το εισιτήριο και τη βεβαίωση, εφόσον την έχετε.",
+      "next_step_en": "Ask the operator to confirm when the ferry arrived and why it was late. Send your ticket and any confirmation with your compensation claim."
     },
     {
       "id": "proc_rail_cancel",
@@ -18312,6 +19576,1410 @@
               "src_nta_work_review"
             ],
             "link_id": "src_nta_work_check"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_ferry_connection",
+      "authority_id": "guide_ferrygr",
+      "category": "ferry",
+      "remedy_type": "information",
+      "territorial_scope": "GR",
+      "title_el": "Χαμένη ανταπόκριση με άλλο πλοίο",
+      "title_en": "Missed ferry connection",
+      "summary_el": "Δείξτε στην εταιρεία του πρώτου πλοίου το εισιτήριο για το επόμενο. Ζητήστε να σας πει πώς θα φτάσετε στον τελικό προορισμό και ποιος καλύπτει τα έξοδα.",
+      "summary_en": "Show the first operator your ticket for the next ferry. Ask how you’ll get to your destination and who will cover the cost.",
+      "keywords": [
+        "ανταπόκριση πλοίου",
+        "χαμένο καράβι",
+        "connecting ferry",
+        "missed ferry connection",
+        "antapokrisi"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "ferry",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_service",
+          "op": "equals",
+          "value": "line",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_route",
+          "op": "in",
+          "value": [
+            "gr",
+            "cross"
+          ],
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_issue",
+          "op": "equals",
+          "value": "connection",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Το άρθρο 37 αφορά ανταπόκριση με άλλο πλοίο σε ταξίδι εσωτερικού. Δεν καλύπτει από μόνο του χαμένη πτήση ή λεωφορείο."
+      ],
+      "exclusions_en": [
+        "Article 37 covers onward travel by sea on domestic Greek routes. It does not by itself cover a missed flight or bus."
+      ],
+      "warnings_el": [],
+      "warnings_en": [],
+      "evidence_checklist_el": [
+        "Εισιτήρια και ώρες για τα δύο πλοία",
+        "Ανακοίνωση της εταιρείας με την ώρα και την αιτία"
+      ],
+      "evidence_checklist_en": [
+        "Tickets and times for both ferries",
+        "The operator’s notice showing the time and reason"
+      ],
+      "deadline_rule": {
+        "trigger_event": "sailing_date",
+        "amount": null,
+        "unit": "calendar_months",
+        "is_verified": false,
+        "suspends_other_deadlines": false,
+        "note_el": "Στείλτε το παράπονο μέσα σε 2 μήνες από την ημέρα που έγινε ή θα γινόταν το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.",
+        "note_en": "Send your complaint within 2 months of the actual or scheduled service. Keep proof of receipt.",
+        "source_ids": [
+          "src_ferrygr",
+          "src_eu_ferry",
+          "src_ferry_procedure"
+        ]
+      },
+      "channel": {
+        "channel_type": "information_only",
+        "official_url": "https://passengersynanp.yna.gov.gr/parapona/",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": false,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-30"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_ferry_form",
+        "src_ferrygr",
+        "src_eu_ferry",
+        "src_ferry_greece",
+        "src_ferry_procedure",
+        "src_irish_ferries",
+        "src_synigoros_katanaloti",
+        "src_ombudsman_limit"
+      ],
+      "version": "1.3.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Ενημερώστε αμέσως την εταιρεία. Αν είστε εν πλω, απευθυνθείτε στον αξιωματικό που δέχεται τα παράπονα των επιβατών.",
+      "next_step_en": "Notify the operator straight away. On board, ask for the officer handling passenger complaints.",
+      "reading_source_id": "src_ferry_form",
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Ειδοποιήστε την εταιρεία όσο πιο νωρίς μπορείτε. Ακόμη κι αν δεν καλύπτεται το κόστος του επόμενου ταξιδιού, ζητήστε από την εταιρεία ή τον σταθμό να αναζητήσει άλλες συνδέσεις και να σας δώσει τις πληροφορίες σε προσβάσιμη μορφή αν χρειάζεται.",
+            "text_en": "Tell the operator as early as you can. Even if onward costs are not covered, ask the carrier or terminal to look for other connections and provide the information in an accessible format if needed.",
+            "source_ids": [
+              "src_eu_ferry",
+              "src_ferry_greece"
+            ],
+            "link_id": "src_eu_ferry",
+            "link_article": "16"
+          },
+          {
+            "text_el": "Σε δρομολόγιο εσωτερικού, δείξτε το εισιτήριο της ανταπόκρισης. Αν χάσατε το επόμενο πλοίο λόγω καθυστέρησης ή ακύρωσης που οφείλεται σε βλάβη, ζημιά ή υπαιτιότητα της εταιρείας, ζητήστε να σας μεταφέρει στον τελικό προορισμό με δικά της έξοδα.",
+            "text_en": "On a domestic route, show your connecting ticket. If you missed the next ferry because a breakdown, damage or the operator’s fault delayed or cancelled the first sailing, ask the operator to get you to your destination at its expense.",
+            "source_ids": [
+              "src_ferry_greece"
+            ],
+            "link_id": "src_ferry_greece",
+            "link_article": "37"
+          },
+          {
+            "text_el": "Στην περίπτωση αυτή, αν πρέπει να φύγετε την επόμενη μέρα, να διανυκτερεύσετε ή να μείνετε περισσότερο από όσο είχατε σχεδιάσει, ζητήστε φαγητό και κατάλυμα στο λιμάνι της ανταπόκρισης. Για τη διαμονή η εταιρεία μπορεί να θέσει όριο 80 ευρώ ανά επιβάτη τη νύχτα για έως 3 νύχτες.",
+            "text_en": "In that case, if you have to leave the next day, stay overnight or stay longer than planned, ask for food and accommodation at the connecting port. The operator may limit lodging to €80 per person per night for up to 3 nights.",
+            "source_ids": [
+              "src_ferry_greece"
+            ]
+          },
+          {
+            "text_el": "Για παράπονο, συμπληρώστε το έντυπο, υπογράψτε το και στείλτε το μέσα σε 2 μήνες από το δρομολόγιο, ακόμη κι αν δεν έγινε. Παραλήπτης είναι η εταιρεία, ο εκδότης του εισιτηρίου ή ο πράκτορας της εταιρείας στο λιμάνι. Για τον τερματικό σταθμό, απευθυνθείτε στον φορέα που τον λειτουργεί.",
+            "text_en": "To complain, sign and send this form within 2 months of the actual or scheduled service. Address it to the ferry company, ticket issuer or the company’s port agent. For a terminal issue, send it to the terminal operator.",
+            "source_ids": [
+              "src_ferry_form",
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferry_form"
+          },
+          {
+            "text_el": "Κρατήστε αντίγραφο και αποδεικτικό παραλαβής. Από την παραλαβή του παραπόνου, ο αποδέκτης έχει 1 μήνα για να σας ενημερώσει αν το δέχεται, το απορρίπτει ή το εξετάζει ακόμη και συνολικά 2 μήνες για την τελική απάντηση.",
+            "text_en": "Keep a copy and proof of receipt. Within 1 month of receipt, you should be told whether the complaint was upheld, rejected or is under review. The final reply is due within 2 months of the same date.",
+            "source_ids": [
+              "src_ferry_procedure",
+              "src_eu_ferry",
+              "src_ferrygr"
+            ]
+          },
+          {
+            "text_el": "Αν περάσει η προθεσμία και δεν έχετε επαρκή απάντηση, συμπληρώστε την ηλεκτρονική φόρμα του Υπουργείου ή καταθέστε ξανά το έντυπο στη Λιμενική Αρχή επιβίβασης ή αποβίβασης. Επισυνάψτε το αρχικό παράπονο και τυχόν απάντηση.",
+            "text_en": "If the time is up and you still have no adequate reply, use the Ministry’s online form or file the form again with the port authority where you boarded or got off. Attach your first complaint and any reply.",
+            "source_ids": [
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferrygr"
+          },
+          {
+            "text_el": "Αν η διαφορά παραμένει, ζητήστε διαμεσολάβηση από τον Συνήγορο του Καταναλωτή μέσα σε 1 έτος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε η επιχείρηση σε βάρος σας. Χρειάζεται αγορά ως καταναλωτής, νόμιμο παραστατικό και να μην έχει αρχίσει δικαστική διαδικασία.",
+            "text_en": "If the dispute continues, seek mediation by the Consumer Ombudsman within 1 year of learning the full facts about what the business did or failed to do that harmed you. You must have acted as a consumer, a valid receipt must have been issued and court proceedings must not have started.",
+            "source_ids": [
+              "src_synigoros_katanaloti",
+              "src_ferrygr",
+              "src_ombudsman_limit"
+            ],
+            "link_id": "src_synigoros_katanaloti"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_ferry_change",
+      "authority_id": "guide_ferrygr",
+      "category": "ferry",
+      "remedy_type": "information",
+      "territorial_scope": "GR",
+      "title_el": "Αλλαγή ή επιστροφή ακτοπλοϊκού εισιτηρίου",
+      "title_en": "Changing or returning a ferry ticket",
+      "summary_el": "Αν το δρομολόγιο θα γίνει κανονικά, μετράει πότε επιστρέφετε το εισιτήριο στον εκδότη ή στον πράκτορα της εταιρείας στο λιμάνι.",
+      "summary_en": "If the sailing is going ahead, what matters is when you return your ticket to the issuer or the operator’s port agent.",
+      "keywords": [
+        "αλλαγή ακτοπλοϊκού εισιτηρίου",
+        "ακύρωση εισιτηρίου πλοίου",
+        "change ferry ticket",
+        "cancel ferry booking"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "ferry",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_service",
+          "op": "equals",
+          "value": "line",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_route",
+          "op": "equals",
+          "value": "gr",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_issue",
+          "op": "equals",
+          "value": "change",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Αν ακύρωσε η εταιρεία, επιλέξτε «Η εταιρεία ακύρωσε το δρομολόγιο». Ισχύουν άλλοι όροι."
+      ],
+      "exclusions_en": [
+        "If the operator cancelled, choose “The ferry company cancelled the sailing”. Different rules apply."
+      ],
+      "warnings_el": [],
+      "warnings_en": [],
+      "evidence_checklist_el": [
+        "Εισιτήριο και απόδειξη πληρωμής",
+        "Ημερομηνία της αρχικής κράτησης, τυχόν αλλαγής και επιστροφής του εισιτηρίου"
+      ],
+      "evidence_checklist_en": [
+        "Ticket and proof of payment",
+        "Dates of the booking, any changes and the ticket return"
+      ],
+      "deadline_rule": {
+        "trigger_event": "sailing_date",
+        "amount": null,
+        "unit": "calendar_months",
+        "is_verified": false,
+        "suspends_other_deadlines": false,
+        "note_el": "Στείλτε το παράπονο μέσα σε 2 μήνες από την ημέρα που έγινε ή θα γινόταν το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.",
+        "note_en": "Send your complaint within 2 months of the actual or scheduled service. Keep proof of receipt.",
+        "source_ids": [
+          "src_ferrygr",
+          "src_eu_ferry",
+          "src_ferry_procedure"
+        ]
+      },
+      "channel": {
+        "channel_type": "information_only",
+        "official_url": "https://passengersynanp.yna.gov.gr/parapona/",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": false,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-30"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_ferry_form",
+        "src_ferrygr",
+        "src_eu_ferry",
+        "src_ferry_greece",
+        "src_ferry_procedure",
+        "src_irish_ferries",
+        "src_synigoros_katanaloti",
+        "src_ombudsman_limit"
+      ],
+      "version": "1.3.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Για τα ελληνικά δρομολόγια, κρατήστε αντίγραφο πριν παραδώσετε το εισιτήριο ή το απόκομμα και ζητήστε απόδειξη για ό,τι σας επιστραφεί.",
+      "next_step_en": "On a domestic Greek route, copy the ticket or stub before handing it in. Get a receipt for any refund.",
+      "reading_source_id": "src_ferry_form",
+      "advice": [
+        {
+          "fact_key": "ferry_change",
+          "answer": "changed",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Η αλλαγή που μπορεί να αποκλείσει την επιστροφή",
+          "headline_en": "When a ticket change can rule out a refund",
+          "reason_el": "Αν αλλάξατε το εισιτήριο με βάση το άρθρο 30 παρ. 1 γ μέσα στις 14 ημέρες πριν από το αρχικό ταξίδι, δεν ισχύουν οι επιστροφές της περ. β. Μετρά η αρχική ημερομηνία.",
+          "reason_en": "Changing your ticket under Article 30(1)(γ) in the 14 days before the original sailing excludes the refunds in point (β). Use the original travel date.",
+          "next_el": "Δείξτε το αρχικό και το νέο εισιτήριο στον εκδότη. Ρωτήστε αν η εταιρεία προσφέρει ευνοϊκότερους όρους.",
+          "next_en": "Show the issuer both tickets. Ask if the carrier offers more favourable terms.",
+          "source_ids": [
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "change"
+          }
+        },
+        {
+          "fact_key": "ferry_change",
+          "answer": "force",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Αδυναμία ταξιδιού λόγω ανωτέρας βίας",
+          "headline_en": "If force majeure prevents travel",
+          "reason_el": "Ο σοβαρός λόγος πρέπει να συνιστά ανωτέρα βία και να σας εμποδίζει να ταξιδέψετε τη συγκεκριμένη ημέρα και ώρα. Τότε προβλέπεται πλήρης επιστροφή ανεξάρτητα από το πότε ειδοποιήσατε.",
+          "reason_en": "The reason must amount to force majeure and prevent you from travelling at the booked date and time. A full refund can then apply regardless of when you gave notice.",
+          "next_el": "Για λόγους υγείας χρειάζεται έγγραφη απόδειξη. Ρωτήστε τον εκδότη πώς να τη δώσετε με ασφάλεια. Μην γράψετε εδώ ιατρικά στοιχεία.",
+          "next_en": "Health reasons need written proof. Ask the issuer how to provide it securely. Keep medical details out of this app.",
+          "source_ids": [
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "change"
+          }
+        },
+        {
+          "fact_key": "ferry_change",
+          "answer": "return",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Πότε επιστρέφετε το εισιτήριο;",
+          "headline_en": "When are you returning the ticket?",
+          "reason_el": "Το ποσοστό εξαρτάται από το πότε επιστρέφετε ακέραιο το εισιτήριο. Υπολογίστε πόσος χρόνος μένει μέχρι την προγραμματισμένη αναχώρηση.",
+          "reason_en": "The refund rate depends on when you return the intact ticket. Count back from the scheduled departure.",
+          "next_el": "Κρατήστε αντίγραφο και ζητήστε από τον εκδότη απόδειξη επιστροφής με ημερομηνία και ώρα.",
+          "next_en": "Keep a copy and ask the ticket issuer for a receipt showing the date and time of return.",
+          "source_ids": [
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "change"
+          }
+        },
+        {
+          "fact_key": "ferry_change",
+          "answer": "move",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Αλλαγή με διαθέσιμη θέση",
+          "headline_en": "Changing to an available sailing",
+          "reason_el": "Για αλλαγή, ζητήστε διαθέσιμη θέση τουλάχιστον 48 ώρες πριν από τον απόπλου. Αν το νέο εισιτήριο είναι φθηνότερο, το άρθρο 30 δεν προβλέπει επιστροφή της διαφοράς.",
+          "reason_en": "To change your booking, ask for an available seat at least 48 hours before departure. Article 30 doesn’t entitle you to the difference if the new ticket is cheaper.",
+          "next_el": "Ζητήστε επιβεβαίωση με τη νέα ώρα και το συνολικό κόστος πριν συμφωνήσετε. Αν απομένουν λιγότερες από 48 ώρες, ρωτήστε αν η εταιρεία δέχεται ακόμη αλλαγές.",
+          "next_en": "Ask for the new time and total cost before agreeing. If fewer than 48 hours remain, ask whether the carrier still accepts changes.",
+          "source_ids": [
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "change"
+          }
+        },
+        {
+          "fact_key": "ferry_return",
+          "answer": "full",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Επιστροφή ολόκληρου του ναύλου",
+          "headline_en": "Full fare refund",
+          "reason_el": "Απομένουν τουλάχιστον 14 ημέρες. Για ακέραιο εισιτήριο, το άρθρο 30 προβλέπει επιστροφή όλου του ναύλου, μαζί με τον ΦΠΑ και τις κρατήσεις υπέρ τρίτων.",
+          "reason_en": "At least 14 days remain. For an intact ticket, Article 30 provides a full refund of the fare plus VAT and third-party charges.",
+          "next_el": "Ζητήστε χωριστά τον ναύλο, τον ΦΠΑ και τις κρατήσεις υπέρ τρίτων στον υπολογισμό της επιστροφής.",
+          "next_en": "Ask for a refund breakdown showing the fare, VAT and third-party charges separately.",
+          "source_ids": [
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "change",
+            "ferry_change": "return"
+          }
+        },
+        {
+          "fact_key": "ferry_return",
+          "answer": "week",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Τουλάχιστον 75% του ναύλου",
+          "headline_en": "At least 75% of the fare",
+          "reason_el": "Απομένουν τουλάχιστον 7 ημέρες αλλά λιγότερες από 14. Για ακέραιο εισιτήριο, στο 75% του ναύλου προστίθενται ο ΦΠΑ και οι κρατήσεις υπέρ τρίτων.",
+          "reason_en": "At least 7 days but fewer than 14 remain. For an intact ticket, VAT and third-party charges are added to the 75% fare refund.",
+          "next_el": "Ζητήστε χωριστά τον ναύλο, τον ΦΠΑ και τις κρατήσεις υπέρ τρίτων στον υπολογισμό της επιστροφής.",
+          "next_en": "Ask for a refund breakdown showing the fare, VAT and third-party charges separately.",
+          "source_ids": [
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "change",
+            "ferry_change": "return"
+          }
+        },
+        {
+          "fact_key": "ferry_return",
+          "answer": "half",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Τουλάχιστον 50% του ναύλου",
+          "headline_en": "At least 50% of the fare",
+          "reason_el": "Απομένουν τουλάχιστον 12 ώρες αλλά λιγότερες από 7 ημέρες. Για ακέραιο εισιτήριο, στο 50% του ναύλου προστίθενται ο ΦΠΑ και οι κρατήσεις υπέρ τρίτων.",
+          "reason_en": "At least 12 hours but fewer than 7 days remain. For an intact ticket, VAT and third-party charges are added to the 50% fare refund.",
+          "next_el": "Ζητήστε χωριστά τον ναύλο, τον ΦΠΑ και τις κρατήσεις υπέρ τρίτων στον υπολογισμό της επιστροφής.",
+          "next_en": "Ask for a refund breakdown showing the fare, VAT and third-party charges separately.",
+          "source_ids": [
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "change",
+            "ferry_change": "return"
+          }
+        },
+        {
+          "fact_key": "ferry_return",
+          "answer": "less",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Πέρασε το όριο των 12 ωρών",
+          "headline_en": "The 12-hour cut-off has passed",
+          "reason_el": "Για απλή ακύρωση από τον επιβάτη, το άρθρο 30 απαιτεί να επιστρέψετε το εισιτήριο τουλάχιστον 12 ώρες πριν από την αναχώρηση. Αργότερα δεν εξασφαλίζει ούτε το 50%.",
+          "reason_en": "If you simply decide not to travel, Article 30 requires the ticket back at least 12 hours before departure. After that it does not guarantee even 50%.",
+          "next_el": "Ζητήστε τους όρους της εταιρείας. Αν σας εμπόδισε να ταξιδέψετε περιστατικό ανωτέρας βίας, γυρίστε στην προηγούμενη ερώτηση και επιλέξτε τον σοβαρό λόγο.",
+          "next_en": "Ask for the carrier’s terms. If force majeure prevented travel, go back and choose the option for a serious reason.",
+          "source_ids": [
+            "src_ferry_greece"
+          ],
+          "given": {
+            "ferry_issue": "change",
+            "ferry_change": "return"
+          }
+        }
+      ],
+      "explanations": [
+        {
+          "fact_key": "ferry_route",
+          "answer": "cross",
+          "requires": [
+            "ferry_service",
+            "ferry_issue"
+          ],
+          "headline_el": "Αλλαγή εισιτηρίου σε διεθνή γραμμή",
+          "headline_en": "Changing a ticket on an international route",
+          "reason_el": "Τα ποσοστά του άρθρου 30 του ν. 4948/2022 αφορούν γραμμές εσωτερικού. Το άρθρο 18 του κανονισμού αφορά ακύρωση ή καθυστέρηση δρομολογίου από την εταιρεία.",
+          "reason_en": "Article 30 of Greek Law 4948/2022 sets refund levels for domestic routes. Article 18 of the Regulation addresses cancellations or delays to the service itself.",
+          "next_el": "Πριν ακυρώσετε, στείλτε στον εκδότη τον κωδικό κράτησης. Ζητήστε τον όρο που ισχύει για τον ναύλο σας, το ποσό που θα παρακρατηθεί και την τελευταία ώρα αλλαγής.",
+          "next_en": "Before cancelling, send the issuer your booking reference. Ask for the condition that applies to your fare, the amount they’ll retain and the last time you can make a change.",
+          "source_ids": [
+            "src_ferry_greece",
+            "src_eu_ferry",
+            "src_ferry_form",
+            "src_ferrygr"
+          ]
+        }
+      ],
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Για αλλαγή ή επιστροφή εισιτηρίου απευθυνθείτε στον εκδότη ή στον εξουσιοδοτημένο πράκτορα της εταιρείας στο λιμάνι. Πριν παραδώσετε το εισιτήριο ή το απόκομμα, κρατήστε αντίγραφο. Ζητήστε γραπτή απόδειξη για το ποσό που σας καταβλήθηκε.",
+            "text_en": "Return or change the ticket with the issuer or the operator’s authorised port agent. Make a copy before handing over the ticket or stub. Ask for a written receipt for any payment you receive.",
+            "source_ids": [
+              "src_ferry_greece"
+            ],
+            "link_id": "src_ferry_greece",
+            "link_article": "42"
+          },
+          {
+            "text_el": "Αγοράσατε το εισιτήριο από απόσταση; Ενημερώστε γραπτώς τον εκδότη ή χρησιμοποιήστε άλλον τρόπο που δέχεται. Κρατήστε την επιβεβαίωση με ημερομηνία και ώρα. Για ηλεκτρονικό εισιτήριο, ζητήστε οδηγίες για την ακύρωσή του.",
+            "text_en": "Booked remotely? Notify the issuer in writing or by another method it accepts. Keep the dated and timed confirmation. For an e-ticket, ask how to cancel it.",
+            "source_ids": [
+              "src_ferry_greece"
+            ]
+          },
+          {
+            "text_el": "Για επιστροφή ακέραιου εισιτηρίου τουλάχιστον 14 ημέρες πριν από το ταξίδι προβλέπεται ολόκληρος ο ναύλος. Τουλάχιστον 7 ημέρες πριν, παίρνετε τουλάχιστον 75% και τουλάχιστον 12 ώρες πριν, τουλάχιστον 50%. Προστίθενται ο ΦΠΑ και οι κρατήσεις υπέρ τρίτων. Ελέγξτε χωριστά τυχόν προηγούμενη αλλαγή και ανωτέρα βία.",
+            "text_en": "Return the intact ticket at least 14 days before sailing for the full fare. At least 7 days ahead, the minimum is 75%. At least 12 hours ahead, it’s 50%. VAT and third-party charges are added. Check separately for any earlier change or force majeure.",
+            "source_ids": [
+              "src_ferry_greece"
+            ],
+            "link_id": "src_ferry_greece",
+            "link_article": "30"
+          },
+          {
+            "text_el": "Αν είχατε ήδη αλλάξει το εισιτήριο μέσα στις 14 ημέρες πριν από το αρχικό ταξίδι σύμφωνα με το άρθρο 30 παρ. 1 γ, δεν ισχύουν οι επιστροφές της περ. β. Διαφορετικά, αν ανωτέρα βία σάς εμποδίζει να ταξιδέψετε, ζητήστε πλήρη επιστροφή ανεξάρτητα από το πότε ειδοποιήσατε. Για λόγους υγείας χρειάζεται έγγραφη απόδειξη.",
+            "text_en": "The refunds in Article 30(1)(b) don’t apply if the ticket was already changed under point (c) in the 14 days before the original sailing. Otherwise, if force majeure prevents travel, ask for the full amount regardless of notice. A health reason needs written evidence.",
+            "source_ids": [
+              "src_ferry_greece"
+            ]
+          },
+          {
+            "text_el": "Για αλλαγή, ζητήστε διαθέσιμη θέση τουλάχιστον 48 ώρες πριν από τον απόπλου. Αν το νέο εισιτήριο είναι φθηνότερο, το άρθρο 30 δεν προβλέπει επιστροφή της διαφοράς.",
+            "text_en": "To change your booking, ask for an available seat at least 48 hours before departure. Article 30 doesn’t entitle you to the difference if the new ticket is cheaper.",
+            "source_ids": [
+              "src_ferry_greece"
+            ]
+          },
+          {
+            "text_el": "Για παράπονο, συμπληρώστε το έντυπο, υπογράψτε το και στείλτε το μέσα σε 2 μήνες από το δρομολόγιο, ακόμη κι αν δεν έγινε. Παραλήπτης είναι η εταιρεία, ο εκδότης του εισιτηρίου ή ο πράκτορας της εταιρείας στο λιμάνι. Για τον τερματικό σταθμό, απευθυνθείτε στον φορέα που τον λειτουργεί.",
+            "text_en": "To complain, sign and send this form within 2 months of the actual or scheduled service. Address it to the ferry company, ticket issuer or the company’s port agent. For a terminal issue, send it to the terminal operator.",
+            "source_ids": [
+              "src_ferry_form",
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferry_form"
+          },
+          {
+            "text_el": "Κρατήστε αντίγραφο και αποδεικτικό παραλαβής. Από την παραλαβή του παραπόνου, ο αποδέκτης έχει 1 μήνα για να σας ενημερώσει αν το δέχεται, το απορρίπτει ή το εξετάζει ακόμη και συνολικά 2 μήνες για την τελική απάντηση.",
+            "text_en": "Keep a copy and proof of receipt. Within 1 month of receipt, you should be told whether the complaint was upheld, rejected or is under review. The final reply is due within 2 months of the same date.",
+            "source_ids": [
+              "src_ferry_procedure",
+              "src_eu_ferry",
+              "src_ferrygr"
+            ]
+          },
+          {
+            "text_el": "Αν περάσει η προθεσμία και δεν έχετε επαρκή απάντηση, συμπληρώστε την ηλεκτρονική φόρμα του Υπουργείου ή καταθέστε ξανά το έντυπο στη Λιμενική Αρχή επιβίβασης ή αποβίβασης. Επισυνάψτε το αρχικό παράπονο και τυχόν απάντηση.",
+            "text_en": "If the time is up and you still have no adequate reply, use the Ministry’s online form or file the form again with the port authority where you boarded or got off. Attach your first complaint and any reply.",
+            "source_ids": [
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferrygr"
+          },
+          {
+            "text_el": "Αν η διαφορά παραμένει, ζητήστε διαμεσολάβηση από τον Συνήγορο του Καταναλωτή μέσα σε 1 έτος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε η επιχείρηση σε βάρος σας. Χρειάζεται αγορά ως καταναλωτής, νόμιμο παραστατικό και να μην έχει αρχίσει δικαστική διαδικασία.",
+            "text_en": "If the dispute continues, seek mediation by the Consumer Ombudsman within 1 year of learning the full facts about what the business did or failed to do that harmed you. You must have acted as a consumer, a valid receipt must have been issued and court proceedings must not have started.",
+            "source_ids": [
+              "src_synigoros_katanaloti",
+              "src_ferrygr",
+              "src_ombudsman_limit"
+            ],
+            "link_id": "src_synigoros_katanaloti"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_ferry_interrupted",
+      "authority_id": "guide_ferrygr",
+      "category": "ferry",
+      "remedy_type": "information",
+      "territorial_scope": "GR",
+      "title_el": "Διακοπή ταξιδιού σε ενδιάμεσο λιμάνι",
+      "title_en": "Stranded at an intermediate port",
+      "summary_el": "Πριν αποφασίσετε αν θα συνεχίσετε, ζητήστε το έντυπο της εταιρείας για τη διακοπή του ταξιδιού. Εκεί δηλώνετε ποια λύση επιλέγετε.",
+      "summary_en": "Ask the operator for its interrupted journey form before deciding whether to continue. Use it to record your choice.",
+      "keywords": [
+        "διακοπή πλου",
+        "βλάβη εν πλω",
+        "ενδιάμεσο λιμάνι",
+        "ferry broke down",
+        "journey interrupted"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "ferry",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_service",
+          "op": "equals",
+          "value": "line",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_route",
+          "op": "equals",
+          "value": "gr",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_issue",
+          "op": "equals",
+          "value": "interrupted",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Οι ειδικές παροχές του άρθρου 36 παρ. 3 αφορούν βλάβη ή ζημιά του πλοίου. Για στάση με εντολή αρχής ζητήστε αντίγραφο της ανακοίνωσης και ελέγξτε το άρθρο 45 παρ. 5."
+      ],
+      "exclusions_en": [
+        "The assistance in Article 36(3) concerns breakdown or damage to the ship. For a stop ordered by the authorities, get a copy of the notice and check Article 45(5)."
+      ],
+      "warnings_el": [],
+      "warnings_en": [],
+      "evidence_checklist_el": [
+        "Ανακοίνωση της εταιρείας με την ώρα και την αιτία",
+        "Αντίγραφο της υπογεγραμμένης δήλωσης και αποδείξεις διαμονής ή μεταφοράς"
+      ],
+      "evidence_checklist_en": [
+        "The operator’s notice showing the time and reason",
+        "Copy of your signed choice and receipts for transport or accommodation"
+      ],
+      "deadline_rule": {
+        "trigger_event": "sailing_date",
+        "amount": null,
+        "unit": "calendar_months",
+        "is_verified": false,
+        "suspends_other_deadlines": false,
+        "note_el": "Στείλτε το παράπονο μέσα σε 2 μήνες από την ημέρα που έγινε ή θα γινόταν το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.",
+        "note_en": "Send your complaint within 2 months of the actual or scheduled service. Keep proof of receipt.",
+        "source_ids": [
+          "src_ferrygr",
+          "src_eu_ferry",
+          "src_ferry_procedure"
+        ]
+      },
+      "channel": {
+        "channel_type": "information_only",
+        "official_url": "https://passengersynanp.yna.gov.gr/parapona/",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": false,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-30"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_ferry_form",
+        "src_ferrygr",
+        "src_eu_ferry",
+        "src_ferry_greece",
+        "src_ferry_procedure",
+        "src_irish_ferries",
+        "src_synigoros_katanaloti",
+        "src_ombudsman_limit"
+      ],
+      "version": "1.3.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Ζητήστε από τον αρμόδιο αξιωματικό να σημειώσει το λιμάνι, την ώρα και την αιτία της διακοπής.",
+      "next_step_en": "Ask the officer on board to record the port, time and reason the journey stopped.",
+      "reading_source_id": "src_ferry_form",
+      "explanations": [
+        {
+          "fact_key": "ferry_route",
+          "answer": "cross",
+          "requires": [
+            "ferry_service",
+            "ferry_issue"
+          ],
+          "headline_el": "Διακοπή διεθνούς δρομολογίου",
+          "headline_en": "Interrupted international sailing",
+          "reason_el": "Το άρθρο 36 του ν. 4948/2022 για διακοπή σε ενδιάμεσο λιμάνι αφορά γραμμές εσωτερικού. Δεν αρκεί για να ζητήσετε διπλάσιο ναύλο σε διεθνή γραμμή.",
+          "reason_en": "Article 36 of Greek Law 4948/2022 covers interruptions at intermediate ports on domestic routes. It cannot establish a right to twice the fare on an international route.",
+          "next_el": "Ζητήστε να καταγραφούν η αιτία, η λύση για τη συνέχεια και τα έξοδα που καλύπτει η εταιρεία. Αν φτάσατε αργά, επιλέξτε την καθυστερημένη άφιξη και ελέγξτε το άρθρο 19.",
+          "next_en": "Ask the operator to record the cause, onward arrangements and costs it will cover. If you arrived late, choose late arrival and check Article 19.",
+          "source_ids": [
+            "src_ferry_greece",
+            "src_eu_ferry",
+            "src_ferry_form",
+            "src_ferrygr"
+          ]
+        }
+      ],
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Αν το ταξίδι καθυστερήσει εν πλω λόγω βλάβης, ζημιάς ή υπαιτιότητας της εταιρείας, ζητήστε το ειδικό έντυπο, σημειώστε αν θα συνεχίσετε και υπογράψτε. Αν διακόψετε το ταξίδι, ζητήστε το μέρος της τιμής που αντιστοιχεί στην υπόλοιπη διαδρομή για εσάς και το όχημα.",
+            "text_en": "If a breakdown, damage or the operator’s fault delays you at sea, ask for the operator’s form, mark whether you’ll continue and sign it. If you end the trip, claim the passenger and vehicle fares for the remaining distance.",
+            "source_ids": [
+              "src_ferry_greece"
+            ],
+            "link_id": "src_ferry_greece",
+            "link_article": "36"
+          },
+          {
+            "text_el": "Αν η βλάβη σάς άφησε σε ενδιάμεσο λιμάνι, δεν επιλέξατε υπαναχώρηση και η εταιρεία δεν σας μεταφέρει με άλλο πλοίο με δικά της έξοδα, ζητήστε φαγητό όσο περιμένετε. Αν χρειάζεται και είναι εφικτό, ζητήστε κατάλυμα και μεταφορά. Η κάλυψη διαμονής μπορεί να περιοριστεί σε 80 ευρώ τη νύχτα για 3 νύχτες.",
+            "text_en": "If a breakdown strands you at an intermediate port, you haven’t ended the contract and the operator hasn’t provided another ferry at its expense, ask for food while you wait. Request lodging and transfers if needed and feasible. Lodging may be capped at €80 a night for 3 nights.",
+            "source_ids": [
+              "src_ferry_greece"
+            ]
+          },
+          {
+            "text_el": "Στην ίδια περίπτωση το άρθρο 36 παρ. 3 προβλέπει και αποζημίωση ίση με τον διπλάσιο ναύλο επιβάτη ή άλλη παροχή αν συμφωνήσετε. Αν φτάσατε με άλλο πλοίο, συγκρίνετε την ώρα άφιξης με το αρχικό εισιτήριο.",
+            "text_en": "In the same circumstances, Article 36(3) also provides for twice the passenger fare or another benefit by agreement. If you got there on another ferry, compare your arrival time with the original ticket.",
+            "source_ids": [
+              "src_ferry_greece"
+            ]
+          },
+          {
+            "text_el": "Για αλλαγή ή επιστροφή εισιτηρίου απευθυνθείτε στον εκδότη ή στον εξουσιοδοτημένο πράκτορα της εταιρείας στο λιμάνι. Πριν παραδώσετε το εισιτήριο ή το απόκομμα, κρατήστε αντίγραφο. Ζητήστε γραπτή απόδειξη για το ποσό που σας καταβλήθηκε.",
+            "text_en": "Return or change the ticket with the issuer or the operator’s authorised port agent. Make a copy before handing over the ticket or stub. Ask for a written receipt for any payment you receive.",
+            "source_ids": [
+              "src_ferry_greece"
+            ],
+            "link_id": "src_ferry_greece",
+            "link_article": "42"
+          },
+          {
+            "text_el": "Για παράπονο, συμπληρώστε το έντυπο, υπογράψτε το και στείλτε το μέσα σε 2 μήνες από το δρομολόγιο, ακόμη κι αν δεν έγινε. Παραλήπτης είναι η εταιρεία, ο εκδότης του εισιτηρίου ή ο πράκτορας της εταιρείας στο λιμάνι. Για τον τερματικό σταθμό, απευθυνθείτε στον φορέα που τον λειτουργεί.",
+            "text_en": "To complain, sign and send this form within 2 months of the actual or scheduled service. Address it to the ferry company, ticket issuer or the company’s port agent. For a terminal issue, send it to the terminal operator.",
+            "source_ids": [
+              "src_ferry_form",
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferry_form"
+          },
+          {
+            "text_el": "Κρατήστε αντίγραφο και αποδεικτικό παραλαβής. Από την παραλαβή του παραπόνου, ο αποδέκτης έχει 1 μήνα για να σας ενημερώσει αν το δέχεται, το απορρίπτει ή το εξετάζει ακόμη και συνολικά 2 μήνες για την τελική απάντηση.",
+            "text_en": "Keep a copy and proof of receipt. Within 1 month of receipt, you should be told whether the complaint was upheld, rejected or is under review. The final reply is due within 2 months of the same date.",
+            "source_ids": [
+              "src_ferry_procedure",
+              "src_eu_ferry",
+              "src_ferrygr"
+            ]
+          },
+          {
+            "text_el": "Αν περάσει η προθεσμία και δεν έχετε επαρκή απάντηση, συμπληρώστε την ηλεκτρονική φόρμα του Υπουργείου ή καταθέστε ξανά το έντυπο στη Λιμενική Αρχή επιβίβασης ή αποβίβασης. Επισυνάψτε το αρχικό παράπονο και τυχόν απάντηση.",
+            "text_en": "If the time is up and you still have no adequate reply, use the Ministry’s online form or file the form again with the port authority where you boarded or got off. Attach your first complaint and any reply.",
+            "source_ids": [
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferrygr"
+          },
+          {
+            "text_el": "Αν η διαφορά παραμένει, ζητήστε διαμεσολάβηση από τον Συνήγορο του Καταναλωτή μέσα σε 1 έτος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε η επιχείρηση σε βάρος σας. Χρειάζεται αγορά ως καταναλωτής, νόμιμο παραστατικό και να μην έχει αρχίσει δικαστική διαδικασία.",
+            "text_en": "If the dispute continues, seek mediation by the Consumer Ombudsman within 1 year of learning the full facts about what the business did or failed to do that harmed you. You must have acted as a consumer, a valid receipt must have been issued and court proceedings must not have started.",
+            "source_ids": [
+              "src_synigoros_katanaloti",
+              "src_ferrygr",
+              "src_ombudsman_limit"
+            ],
+            "link_id": "src_synigoros_katanaloti"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_ferry_boarding",
+      "authority_id": "guide_ferrygr",
+      "category": "ferry",
+      "remedy_type": "information",
+      "territorial_scope": "GR",
+      "title_el": "Άρνηση επιβίβασης στο πλοίο",
+      "title_en": "Refused boarding on a ferry",
+      "summary_el": "Ρωτήστε γιατί δεν σας άφησαν να μπείτε. Έχει σημασία αν παραχωρήσατε τη θέση σας, αν δεν υπήρχε χώρος ή αν τέθηκε ζήτημα πρόσβασης.",
+      "summary_en": "Ask why you couldn’t board. The options differ if you gave up your place, the ship was full or access was the problem.",
+      "keywords": [
+        "άρνηση επιβίβασης πλοίο",
+        "δεν με άφησαν να μπω στο πλοίο",
+        "ferry boarding refused",
+        "ferry overbooking"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "ferry",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_service",
+          "op": "equals",
+          "value": "line",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_route",
+          "op": "in",
+          "value": [
+            "gr",
+            "cross"
+          ],
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_issue",
+          "op": "equals",
+          "value": "boarding",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Το άρθρο 40 του ν. 4948/2022 αφορά επιβάτες με έγκυρο εισιτήριο σε γραμμές εσωτερικού. Δεν προβλέπει την ίδια αποζημίωση για κάθε άρνηση."
+      ],
+      "exclusions_en": [
+        "Article 40 of Greek Law 4948/2022 concerns valid tickets on domestic routes. Its compensation rules do not cover every refusal."
+      ],
+      "warnings_el": [],
+      "warnings_en": [],
+      "evidence_checklist_el": [
+        "Εισιτήριο και απόδειξη πληρωμής",
+        "Ώρα προσέλευσης και λόγος άρνησης"
+      ],
+      "evidence_checklist_en": [
+        "Ticket and proof of payment",
+        "When you arrived to board and why you were refused"
+      ],
+      "deadline_rule": {
+        "trigger_event": "sailing_date",
+        "amount": null,
+        "unit": "calendar_months",
+        "is_verified": false,
+        "suspends_other_deadlines": false,
+        "note_el": "Στείλτε το παράπονο μέσα σε 2 μήνες από την ημέρα που έγινε ή θα γινόταν το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.",
+        "note_en": "Send your complaint within 2 months of the actual or scheduled service. Keep proof of receipt.",
+        "source_ids": [
+          "src_ferrygr",
+          "src_eu_ferry",
+          "src_ferry_procedure"
+        ]
+      },
+      "channel": {
+        "channel_type": "information_only",
+        "official_url": "https://passengersynanp.yna.gov.gr/parapona/",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": false,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-30"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_ferry_form",
+        "src_ferrygr",
+        "src_eu_ferry",
+        "src_ferry_greece",
+        "src_ferry_procedure",
+        "src_irish_ferries",
+        "src_synigoros_katanaloti",
+        "src_ombudsman_limit"
+      ],
+      "version": "1.3.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Ζητήστε από την εταιρεία να καταγράψει το περιστατικό και την εναλλακτική που σας πρότεινε.",
+      "next_step_en": "Ask the operator to record the refusal and the alternative it offered.",
+      "reading_source_id": "src_ferry_form",
+      "advice": [
+        {
+          "fact_key": "ferry_boarding",
+          "answer": "volunteer",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Τι συμφωνήσατε για τη θέση σας;",
+          "headline_en": "What did you agree in exchange for your place?",
+          "reason_el": "Η οικειοθελής παραχώρηση θέσης σε γραμμή εσωτερικού διαφέρει από την άρνηση επιβίβασης. Το άρθρο 40 παρ. 1 συνδέει την παροχή με τη συμφωνία σας με την εταιρεία.",
+          "reason_en": "Giving up a place voluntarily on a Greek domestic route is different from being denied boarding. Under Article 40(1) the benefit depends on your agreement with the carrier.",
+          "next_el": "Ζητήστε γραπτή επιβεβαίωση για όσα συμφωνήσατε, το επόμενο δρομολόγιο και ποιος θα πληρώσει. Για διεθνή γραμμή ελέγξτε τους όρους της εταιρείας.",
+          "next_en": "Get written confirmation of the agreement, your next sailing and who pays. For international sailings, check the carrier’s terms.",
+          "source_ids": [
+            "src_ferry_greece",
+            "src_eu_ferry",
+            "src_ferrygr"
+          ],
+          "given": {
+            "ferry_issue": "boarding"
+          }
+        },
+        {
+          "fact_key": "ferry_boarding",
+          "answer": "capacity",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Χώρος στο πλοίο και έγκυρο εισιτήριο",
+          "headline_en": "A valid ticket but no room on board",
+          "reason_el": "Σε γραμμή εσωτερικού, αν δεν χωρούν όλοι οι επιβάτες με έγκυρο εισιτήριο, η εταιρεία ζητά πρώτα εθελοντές. Αν αυτοί δεν αρκούν για να ταξιδέψει το πλοίο με ασφάλεια και σας αφήσουν εκτός παρά τη θέλησή σας, ζητήστε να επιλέξετε ανάμεσα στον τριπλάσιο ναύλο επιβάτη και στη μεταφορά με τους όρους της παρ. 2.",
+          "reason_en": "On domestic routes, if not everyone with a valid ticket can board, the operator must first ask for volunteers. If too few volunteer for the ship to sail safely and you are denied boarding against your will, ask to choose between three times the passenger fare and transport on the terms in paragraph 2.",
+          "next_el": "Σε γραμμή εσωτερικού ζητήστε να καταγραφεί ότι δεν παραχωρήσατε τη θέση σας. Σε διεθνή γραμμή ζητήστε τον όρο που εφαρμόστηκε και εναλλακτικό δρομολόγιο με γραπτή προσφορά.",
+          "next_en": "On a Greek domestic route ask for confirmation that you did not volunteer. On an international route ask which term was applied and request a written offer of another sailing.",
+          "source_ids": [
+            "src_ferry_greece",
+            "src_eu_ferry",
+            "src_ferrygr"
+          ],
+          "given": {
+            "ferry_issue": "boarding"
+          }
+        },
+        {
+          "fact_key": "ferry_boarding",
+          "answer": "access",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Δικαίωμα επιβίβασης και προσβασιμότητα",
+          "headline_en": "Boarding rights and accessibility",
+          "reason_el": "Η αναπηρία από μόνη της δεν δικαιολογεί άρνηση επιβίβασης. Ζητήστε αμέσως τον συγκεκριμένο κανόνα ασφαλείας ή το εμπόδιο στο πλοίο ή στο λιμάνι που αποκλείει την ασφαλή ή εφικτή μεταφορά. Αν ζητήσετε γραπτή εξήγηση, πρέπει να σας δοθεί μέσα σε 5 εργάσιμες ημέρες από το αίτημα.",
+          "reason_en": "Disability alone does not justify refusing boarding. Ask immediately which safety rule or feature of the ship or port prevents safe or feasible transport. If you request the reasons in writing, they must be provided within 5 working days of your request.",
+          "next_el": "Αν είχατε κράτηση ή εισιτήριο και είχατε δηλώσει τις ανάγκες σας όπως προβλέπει το άρθρο 11 παρ. 2, ζητήστε για εσάς και τον τυχόν υποχρεωτικό συνοδό σας να επιλέξετε επιστροφή χρημάτων ή άλλο δρομολόγιο, εφόσον πληρούνται οι όροι ασφαλείας.",
+          "next_en": "If you had a booking or ticket and met the notification requirements in Article 11(2), ask for the choice of a refund or rerouting for yourself and any required companion, subject to safety requirements.",
+          "source_ids": [
+            "src_ferry_greece",
+            "src_eu_ferry",
+            "src_ferrygr"
+          ],
+          "given": {
+            "ferry_issue": "boarding"
+          }
+        },
+        {
+          "fact_key": "ferry_boarding",
+          "answer": "other",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Γιατί δεν σας άφησαν να επιβιβαστείτε;",
+          "headline_en": "Why were you unable to board?",
+          "reason_el": "Χωρίς συγκεκριμένη αιτία δεν ξέρουμε αν εφαρμόζεται το άρθρο 40 για έλλειψη χώρου ή το άρθρο 8 για την πρόσβαση. Το εισιτήριο από μόνο του δεν αρκεί για τριπλάσιο ναύλο.",
+          "reason_en": "Until you know the reason, it is unclear whether Article 40 on capacity or Article 8 on access applies. A ticket alone does not establish a right to three times the fare.",
+          "next_el": "Ζητήστε γραπτή εξήγηση. Φυλάξτε την κράτηση και την κάρτα επιβίβασης. Σημειώστε πότε φτάσατε στον έλεγχο. Σε διεθνές δρομολόγιο, το άρθρο 40 για τις ελληνικές γραμμές εσωτερικού δεν αρκεί για αξίωση λόγω υπεράριθμων επιβατών. Ζητήστε τους όρους της εταιρείας και ελέγξτε αν τίθεται και θέμα πρόσβασης.",
+          "next_en": "Ask for written reasons. Keep your booking, boarding pass and the time you reached the gate. On international routes, Article 40 for domestic Greek services cannot establish an overbooking claim. Get the operator’s terms and check for any access issue as well.",
+          "source_ids": [
+            "src_ferry_greece",
+            "src_eu_ferry",
+            "src_ferrygr"
+          ],
+          "given": {
+            "ferry_issue": "boarding"
+          }
+        }
+      ],
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Ζητήστε γραπτή εξήγηση. Φυλάξτε την κράτηση και την κάρτα επιβίβασης. Σημειώστε πότε φτάσατε στον έλεγχο. Σε διεθνές δρομολόγιο, το άρθρο 40 για τις ελληνικές γραμμές εσωτερικού δεν αρκεί για αξίωση λόγω υπεράριθμων επιβατών. Ζητήστε τους όρους της εταιρείας και ελέγξτε αν τίθεται και θέμα πρόσβασης.",
+            "text_en": "Ask for written reasons. Keep your booking, boarding pass and the time you reached the gate. On international routes, Article 40 for domestic Greek services cannot establish an overbooking claim. Get the operator’s terms and check for any access issue as well.",
+            "source_ids": [
+              "src_ferry_greece",
+              "src_eu_ferry"
+            ],
+            "link_id": "src_ferry_greece",
+            "link_article": "40"
+          },
+          {
+            "text_el": "Σε γραμμή εσωτερικού, αν δεχτήκατε να παραχωρήσετε τη θέση σας, ζητήστε τη συμφωνημένη παροχή και την ταχύτερη μεταφορά με έξοδα της εταιρείας. Αν σας αρνήθηκαν την επιβίβαση, ρωτήστε αν ο λόγος ήταν ότι δεν βρέθηκαν αρκετοί εθελοντές. Ζητήστε γραπτή επιβεβαίωση.",
+            "text_en": "On a domestic route, if you volunteered to give up your place, ask for the agreed benefit and the earliest transport at the operator’s expense. If you were refused boarding, ask whether it was because too few people volunteered. Get that in writing.",
+            "source_ids": [
+              "src_ferry_greece"
+            ]
+          },
+          {
+            "text_el": "Σε γραμμή εσωτερικού, αν δεν χωρούν όλοι οι επιβάτες με έγκυρο εισιτήριο, η εταιρεία ζητά πρώτα εθελοντές. Αν αυτοί δεν αρκούν για να ταξιδέψει το πλοίο με ασφάλεια και σας αφήσουν εκτός παρά τη θέλησή σας, ζητήστε να επιλέξετε ανάμεσα στον τριπλάσιο ναύλο επιβάτη και στη μεταφορά με τους όρους της παρ. 2.",
+            "text_en": "On domestic routes, if not everyone with a valid ticket can board, the operator must first ask for volunteers. If too few volunteer for the ship to sail safely and you are denied boarding against your will, ask to choose between three times the passenger fare and transport on the terms in paragraph 2.",
+            "source_ids": [
+              "src_ferry_greece"
+            ]
+          },
+          {
+            "text_el": "Η αναπηρία από μόνη της δεν δικαιολογεί άρνηση επιβίβασης. Ζητήστε αμέσως τον συγκεκριμένο κανόνα ασφαλείας ή το εμπόδιο στο πλοίο ή στο λιμάνι που αποκλείει την ασφαλή ή εφικτή μεταφορά. Αν ζητήσετε γραπτή εξήγηση, πρέπει να σας δοθεί μέσα σε 5 εργάσιμες ημέρες από το αίτημα.",
+            "text_en": "Disability alone does not justify refusing boarding. Ask immediately which safety rule or feature of the ship or port prevents safe or feasible transport. If you request the reasons in writing, they must be provided within 5 working days of your request.",
+            "source_ids": [
+              "src_eu_ferry"
+            ],
+            "link_id": "src_eu_ferry",
+            "link_article": "8"
+          },
+          {
+            "text_el": "Αν είχατε κράτηση ή εισιτήριο και είχατε δηλώσει τις ανάγκες σας όπως προβλέπει το άρθρο 11 παρ. 2, ζητήστε για εσάς και τον τυχόν υποχρεωτικό συνοδό σας να επιλέξετε επιστροφή χρημάτων ή άλλο δρομολόγιο, εφόσον πληρούνται οι όροι ασφαλείας.",
+            "text_en": "If you had a booking or ticket and met the notification requirements in Article 11(2), ask for the choice of a refund or rerouting for yourself and any required companion, subject to safety requirements.",
+            "source_ids": [
+              "src_eu_ferry"
+            ]
+          },
+          {
+            "text_el": "Για παράπονο, συμπληρώστε το έντυπο, υπογράψτε το και στείλτε το μέσα σε 2 μήνες από το δρομολόγιο, ακόμη κι αν δεν έγινε. Παραλήπτης είναι η εταιρεία, ο εκδότης του εισιτηρίου ή ο πράκτορας της εταιρείας στο λιμάνι. Για τον τερματικό σταθμό, απευθυνθείτε στον φορέα που τον λειτουργεί.",
+            "text_en": "To complain, sign and send this form within 2 months of the actual or scheduled service. Address it to the ferry company, ticket issuer or the company’s port agent. For a terminal issue, send it to the terminal operator.",
+            "source_ids": [
+              "src_ferry_form",
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferry_form"
+          },
+          {
+            "text_el": "Κρατήστε αντίγραφο και αποδεικτικό παραλαβής. Από την παραλαβή του παραπόνου, ο αποδέκτης έχει 1 μήνα για να σας ενημερώσει αν το δέχεται, το απορρίπτει ή το εξετάζει ακόμη και συνολικά 2 μήνες για την τελική απάντηση.",
+            "text_en": "Keep a copy and proof of receipt. Within 1 month of receipt, you should be told whether the complaint was upheld, rejected or is under review. The final reply is due within 2 months of the same date.",
+            "source_ids": [
+              "src_ferry_procedure",
+              "src_eu_ferry",
+              "src_ferrygr"
+            ]
+          },
+          {
+            "text_el": "Αν περάσει η προθεσμία και δεν έχετε επαρκή απάντηση, συμπληρώστε την ηλεκτρονική φόρμα του Υπουργείου ή καταθέστε ξανά το έντυπο στη Λιμενική Αρχή επιβίβασης ή αποβίβασης. Επισυνάψτε το αρχικό παράπονο και τυχόν απάντηση.",
+            "text_en": "If the time is up and you still have no adequate reply, use the Ministry’s online form or file the form again with the port authority where you boarded or got off. Attach your first complaint and any reply.",
+            "source_ids": [
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferrygr"
+          },
+          {
+            "text_el": "Αν η διαφορά παραμένει, ζητήστε διαμεσολάβηση από τον Συνήγορο του Καταναλωτή μέσα σε 1 έτος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε η επιχείρηση σε βάρος σας. Χρειάζεται αγορά ως καταναλωτής, νόμιμο παραστατικό και να μην έχει αρχίσει δικαστική διαδικασία.",
+            "text_en": "If the dispute continues, seek mediation by the Consumer Ombudsman within 1 year of learning the full facts about what the business did or failed to do that harmed you. You must have acted as a consumer, a valid receipt must have been issued and court proceedings must not have started.",
+            "source_ids": [
+              "src_synigoros_katanaloti",
+              "src_ferrygr",
+              "src_ombudsman_limit"
+            ],
+            "link_id": "src_synigoros_katanaloti"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proc_ferry_complaint",
+      "authority_id": "guide_ferrygr",
+      "category": "ferry",
+      "remedy_type": "information",
+      "territorial_scope": "GR",
+      "title_el": "Παράπονα για ταξίδι με πλοίο",
+      "title_en": "Complaints about a ferry journey",
+      "summary_el": "Στείλτε πρώτα το έντυπο σε εκείνον που ευθύνεται για την υπηρεσία. Θα χρειαστείτε αντίγραφο και αποδεικτικό παραλαβής αν απευθυνθείτε μετά στο Υπουργείο Ναυτιλίας.",
+      "summary_en": "First send the form to the business responsible for the service. Keep a copy and proof of receipt in case you need to involve the Ministry later.",
+      "keywords": [
+        "παράπονο ακτοπλοϊκή",
+        "καταγγελία λιμενικό",
+        "ferry complaint",
+        "port complaint"
+      ],
+      "predicates": [
+        {
+          "fact_key": "sector",
+          "op": "equals",
+          "value": "ferry",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_service",
+          "op": "equals",
+          "value": "line",
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_route",
+          "op": "in",
+          "value": [
+            "gr",
+            "cross"
+          ],
+          "critical": true
+        },
+        {
+          "fact_key": "ferry_issue",
+          "op": "equals",
+          "value": "complaint",
+          "critical": true
+        }
+      ],
+      "exclusions_el": [
+        "Το Υπουργείο ελέγχει αν έγινε παράβαση και μπορεί να επιβάλει κυρώσεις. Για αποζημίωση απευθυνθείτε και στην εταιρεία με ξεχωριστό αίτημα."
+      ],
+      "exclusions_en": [
+        "The Ministry can investigate breaches and impose penalties. For compensation, make a separate claim to the operator as well."
+      ],
+      "warnings_el": [],
+      "warnings_en": [],
+      "evidence_checklist_el": [
+        "Εισιτήριο και απόδειξη πληρωμής",
+        "Αντίγραφο του εντύπου, αποδεικτικό παραλαβής και τυχόν απάντηση"
+      ],
+      "evidence_checklist_en": [
+        "Ticket and proof of payment",
+        "Copy of the form, proof of receipt and any reply"
+      ],
+      "deadline_rule": {
+        "trigger_event": "sailing_date",
+        "amount": null,
+        "unit": "calendar_months",
+        "is_verified": false,
+        "suspends_other_deadlines": false,
+        "note_el": "Στείλτε το παράπονο μέσα σε 2 μήνες από την ημέρα που έγινε ή θα γινόταν το ταξίδι. Κρατήστε το αποδεικτικό παραλαβής.",
+        "note_en": "Send your complaint within 2 months of the actual or scheduled service. Keep proof of receipt.",
+        "source_ids": [
+          "src_ferrygr",
+          "src_eu_ferry",
+          "src_ferry_procedure"
+        ]
+      },
+      "channel": {
+        "channel_type": "information_only",
+        "official_url": "https://passengersynanp.yna.gov.gr/parapona/",
+        "official_email": null,
+        "phone": null,
+        "requires_taxisnet": false,
+        "allows_anonymous": false,
+        "auto_submit_supported": false,
+        "verified_at": "2026-12-30"
+      },
+      "lawyer_recommended": false,
+      "template_id": null,
+      "source_ids": [
+        "src_ferry_form",
+        "src_ferrygr",
+        "src_eu_ferry",
+        "src_ferry_greece",
+        "src_ferry_procedure",
+        "src_irish_ferries",
+        "src_synigoros_katanaloti",
+        "src_ombudsman_limit",
+        "src_ferry",
+        "src_ferry_bodies"
+      ],
+      "version": "1.3.0",
+      "status": "candidate",
+      "review_status": "draft_needs_legal_review",
+      "next_review": "2027-01-24",
+      "next_step_el": "Σημειώστε πότε έγινε ή θα γινόταν το ταξίδι και πότε παρέλαβε ο αποδέκτης το έντυπο. Από κάθε ημερομηνία αρχίζει διαφορετική προθεσμία.",
+      "next_step_en": "Note the actual or scheduled service date and the date the recipient got your form. They start different time limits.",
+      "reading_source_id": "src_ferry_form",
+      "advice": [
+        {
+          "fact_key": "ferry_complaint",
+          "answer": "soon",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Πρώτα το παράπονο στην εταιρεία ή στον σταθμό",
+          "headline_en": "Complain to the carrier or terminal first",
+          "reason_el": "Για παράπονο, συμπληρώστε το έντυπο, υπογράψτε το και στείλτε το μέσα σε 2 μήνες από το δρομολόγιο, ακόμη κι αν δεν έγινε. Παραλήπτης είναι η εταιρεία, ο εκδότης του εισιτηρίου ή ο πράκτορας της εταιρείας στο λιμάνι. Για τον τερματικό σταθμό, απευθυνθείτε στον φορέα που τον λειτουργεί.",
+          "reason_en": "To complain, sign and send this form within 2 months of the actual or scheduled service. Address it to the ferry company, ticket issuer or the company’s port agent. For a terminal issue, send it to the terminal operator.",
+          "next_el": "Κατεβάστε το έντυπο του πρώτου βήματος. Η ηλεκτρονική φόρμα του Υπουργείου αφορά το επόμενο στάδιο.",
+          "next_en": "Download the first complaint form. The Ministry’s online form is for the next stage.",
+          "source_ids": [
+            "src_ferrygr",
+            "src_eu_ferry",
+            "src_ferry_form",
+            "src_ferry_procedure"
+          ],
+          "given": {
+            "ferry_issue": "complaint"
+          }
+        },
+        {
+          "fact_key": "ferry_complaint",
+          "answer": "late",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Πέρασε το δίμηνο για το παράπονο",
+          "headline_en": "The two-month complaint period has passed",
+          "reason_el": "Το δίμηνο του άρθρου 24 αρχίζει από την ημέρα που έγινε ή θα γινόταν το ταξίδι. Αν πέρασε, το παράπονο είναι εκπρόθεσμο. Αυτό δεν σημαίνει ότι χάθηκε και κάθε άλλη αξίωση.",
+          "reason_en": "Article 24 counts two months from the actual or scheduled service. Your complaint is late if that period has passed. This does not mean every other claim has expired.",
+          "next_el": "Αν ζητάτε αποζημίωση για καθυστερημένη άφιξη, υποβάλετε γραπτό αίτημα το συντομότερο. Το άρθρο 24 αφορά παράπονα. Αν πέρασαν 2 μήνες, αυτό από μόνο του δεν αποκλείει το χωριστό αίτημα του άρθρου 19. Ελέγξτε άμεσα τις άλλες προθεσμίες που μπορεί να ισχύουν.",
+          "next_en": "For a late arrival, claim compensation in writing as soon as possible. Article 24 deals with complaints. The passage of 2 months alone does not rule out a separate Article 19 claim. Check other applicable time limits promptly.",
+          "source_ids": [
+            "src_ferrygr",
+            "src_eu_ferry",
+            "src_irish_ferries",
+            "src_ferry_procedure"
+          ],
+          "given": {
+            "ferry_issue": "complaint"
+          }
+        },
+        {
+          "fact_key": "ferry_complaint",
+          "answer": "waiting",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Ο χρόνος που έχει η εταιρεία για να απαντήσει",
+          "headline_en": "How long the provider has to reply",
+          "reason_el": "Κρατήστε αντίγραφο και αποδεικτικό παραλαβής. Από την παραλαβή του παραπόνου, ο αποδέκτης έχει 1 μήνα για να σας ενημερώσει αν το δέχεται, το απορρίπτει ή το εξετάζει ακόμη και συνολικά 2 μήνες για την τελική απάντηση.",
+          "reason_en": "Keep a copy and proof of receipt. Within 1 month of receipt, you should be told whether the complaint was upheld, rejected or is under review. The final reply is due within 2 months of the same date.",
+          "next_el": "Αν πέρασε ο πρώτος μήνας χωρίς ενημέρωση, ζητήστε την πορεία του παραπόνου σας με το αποδεικτικό παραλαβής. Ελέγξτε χωριστά τυχόν προθεσμία αποζημίωσης.",
+          "next_en": "If a month has passed with no update, send your proof of receipt and ask for progress. Check any separate compensation deadline.",
+          "source_ids": [
+            "src_ferrygr",
+            "src_eu_ferry",
+            "src_ferry_procedure"
+          ],
+          "given": {
+            "ferry_issue": "complaint"
+          }
+        },
+        {
+          "fact_key": "ferry_complaint",
+          "answer": "unresolved",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Αναφορά στη Λιμενική Αρχή ή στο Υπουργείο",
+          "headline_en": "Report the case to the port authority or the Ministry",
+          "reason_el": "Η προθεσμία για τελική απάντηση μετρά από την παραλαβή του παραπόνου. Αν συμπληρώθηκαν 2 μήνες, μπορείτε να ζητήσετε έλεγχο της παράβασης. Ο έλεγχος δεν επιλύει την οικονομική διαφορά.",
+          "reason_en": "The final reply is due within two months of receipt. After that, you can ask for an investigation. This does not settle a dispute over payment.",
+          "next_el": "Αν περάσει η προθεσμία και δεν έχετε επαρκή απάντηση, συμπληρώστε την ηλεκτρονική φόρμα του Υπουργείου ή καταθέστε ξανά το έντυπο στη Λιμενική Αρχή επιβίβασης ή αποβίβασης. Επισυνάψτε το αρχικό παράπονο και τυχόν απάντηση.",
+          "next_en": "If the time is up and you still have no adequate reply, use the Ministry’s online form or file the form again with the port authority where you boarded or got off. Attach your first complaint and any reply.",
+          "source_ids": [
+            "src_ferrygr",
+            "src_eu_ferry",
+            "src_ferry_procedure"
+          ],
+          "given": {
+            "ferry_issue": "complaint"
+          }
+        },
+        {
+          "fact_key": "ferry_complaint",
+          "answer": "escalated",
+          "requires": [
+            "ferry_service",
+            "ferry_route"
+          ],
+          "headline_el": "Διαμεσολάβηση για την οικονομική διαφορά",
+          "headline_en": "Mediation over a payment dispute",
+          "reason_el": "Αν παραμένει η διαφορά με την εταιρεία ή τον εκδότη του εισιτηρίου, μπορείτε να ζητήσετε εξωδικαστική επίλυση από τον Συνήγορο του Καταναλωτή. Ελέγξτε την προθεσμία και τους όρους υποβολής πριν στείλετε αναφορά.",
+          "reason_en": "If a dispute with the carrier or ticket issuer continues, you can seek out-of-court settlement through the Consumer Ombudsman. Check the filing deadline and conditions first.",
+          "next_el": "Αν η διαφορά παραμένει, ζητήστε διαμεσολάβηση από τον Συνήγορο του Καταναλωτή μέσα σε 1 έτος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε η επιχείρηση σε βάρος σας. Χρειάζεται αγορά ως καταναλωτής, νόμιμο παραστατικό και να μην έχει αρχίσει δικαστική διαδικασία.",
+          "next_en": "If the dispute continues, seek mediation by the Consumer Ombudsman within 1 year of learning the full facts about what the business did or failed to do that harmed you. You must have acted as a consumer, a valid receipt must have been issued and court proceedings must not have started.",
+          "source_ids": [
+            "src_ferrygr",
+            "src_ferry_greece",
+            "src_ombudsman_limit",
+            "src_synigoros_katanaloti"
+          ],
+          "given": {
+            "ferry_issue": "complaint"
+          }
+        }
+      ],
+      "explanations": [
+        {
+          "fact_key": "ferry_service",
+          "answer": "open",
+          "requires": [],
+          "headline_el": "Ανοιχτό εισιτήριο χωρίς ώρα αναχώρησης",
+          "headline_en": "No departure time on the open ticket",
+          "reason_el": "Το άρθρο 20 εξαιρεί αυτό το εισιτήριο από τη βοήθεια, την αλλαγή διαδρομής, την επιστροφή και την αποζημίωση των άρθρων 17–19. Η εξαίρεση δεν αφορά κάρτες και εισιτήρια πολλαπλών διαδρομών.",
+          "reason_en": "Article 20 excludes this ticket from the assistance, rerouting, refund and compensation provisions in Articles 17–19. Travel passes and multi-journey tickets are different.",
+          "next_el": "Αν στο μεταξύ ορίσατε συγκεκριμένο δρομολόγιο, βρείτε την επιβεβαίωση με την ώρα και αλλάξτε την απάντηση. Αλλιώς ζητήστε τους όρους αλλαγής από τον εκδότη.",
+          "next_en": "If you later booked a specific sailing, find the confirmation with the time and update your answer. Otherwise ask the issuer about changes.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferrygr"
+          ]
+        },
+        {
+          "fact_key": "ferry_service",
+          "answer": "cruise",
+          "requires": [],
+          "headline_el": "Η κρουαζιέρα έχει διαφορετικούς όρους",
+          "headline_en": "Different rules for cruises",
+          "reason_el": "Για κρουαζιέρα με αναχώρηση από την ΕΕ, το άρθρο 2 εξαιρεί τις επιλογές του άρθρου 18 και την αποζημίωση καθυστερημένης άφιξης του άρθρου 19.",
+          "reason_en": "For cruises departing from the EU, Article 2 excludes the choices in Article 18 and late arrival compensation under Article 19.",
+          "next_el": "Για ακύρωση ή μεγάλη καθυστέρηση στην αναχώρηση ελέγξτε τη βοήθεια του άρθρου 17. Αν έχετε σύμβαση οργανωμένου ταξιδιού, ανοίξτε και τον οδηγό για τα ταξιδιωτικά πακέτα.",
+          "next_en": "For a cancellation or long departure delay, check assistance under Article 17. If you have a package travel contract, see the package travel guide too.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry",
+            "src_ferry_bodies"
+          ]
+        },
+        {
+          "fact_key": "ferry_service",
+          "answer": "tour",
+          "requires": [],
+          "headline_el": "Εκδρομή με σκάφος",
+          "headline_en": "Boat trips and sightseeing",
+          "reason_el": "Το άρθρο 2 εξαιρεί τις εκδρομές και τις περιηγήσεις με σκάφος, εκτός αν πρόκειται για κρουαζιέρα με την έννοια του κανονισμού. Τα ποσοστά αποζημίωσης τακτικής γραμμής δεν εφαρμόζονται αυτόματα.",
+          "reason_en": "Article 2 excludes excursions and sightseeing tours unless they qualify as cruises under the Regulation. Scheduled ferry compensation rates don’t apply automatically.",
+          "next_el": "Στείλτε στον διοργανωτή την κράτηση και την περιγραφή της εκδρομής. Εξηγήστε ποια υπηρεσία δεν σας παρείχε και ζητήστε γραπτή απάντηση για την επιστροφή χρημάτων.",
+          "next_en": "Send the organiser the booking and tour description. Say what wasn’t provided and ask for a written response to your refund request.",
+          "source_ids": [
+            "src_eu_ferry",
+            "src_ferry",
+            "src_synigoros_katanaloti"
+          ]
+        },
+        {
+          "fact_key": "ferry_route",
+          "answer": "other_eu",
+          "requires": [
+            "ferry_service"
+          ],
+          "headline_el": "Αναχώρηση από άλλο κράτος της ΕΕ",
+          "headline_en": "Departure from another Member State",
+          "reason_el": "Για καταγγελία μετρά συνήθως η χώρα αναχώρησης, ακόμη κι αν φτάσατε στην Ελλάδα. Εξαίρεση μπορεί να υπάρχει αν ακυρώθηκαν και τα δύο σκέλη ταξιδιού με επιστροφή που ξεκινούσε από την Ελλάδα.",
+          "reason_en": "The country of departure normally handles enforcement, even if you arrived in Greece. If both legs of a return journey starting in Greece were cancelled, the Greek authority may also be competent.",
+          "next_el": "Στείλτε πρώτα το παράπονο στην εταιρεία μέσα σε 2 μήνες από την ημέρα του δρομολογίου. Στον κατάλογο της Επιτροπής βρείτε τη χώρα αναχώρησης και δείτε την τελευταία στήλη για τη διαδικασία.",
+          "next_en": "First complain to the operator within 2 months of the actual or scheduled service. Find the departure country in the Commission list and check the last column for the local process.",
+          "source_ids": [
+            "src_ferry_bodies",
+            "src_eu_ferry",
+            "src_irish_ferries"
+          ]
+        },
+        {
+          "fact_key": "ferry_route",
+          "answer": "elsewhere",
+          "requires": [
+            "ferry_service"
+          ],
+          "headline_el": "Η συγκεκριμένη διαδρομή δεν καταλήγει στην Ελλάδα",
+          "headline_en": "A sailing from outside the EU to a destination other than Greece",
+          "reason_el": "Η ελληνική διαδικασία δεν προκύπτει από αυτά τα λιμάνια. Αν το πλοίο έφτασε σε άλλη χώρα της ΕΕ, ελέγξτε αν η εταιρεία είναι μεταφορέας της Ένωσης κατά το άρθρο 3.",
+          "reason_en": "These ports don’t point to the Greek complaints process. If you sailed to another EU country, check whether the operator is a Union carrier under Article 3.",
+          "next_el": "Αν ισχύει ο κανονισμός, αναζητήστε την αρχή της χώρας άφιξης στον κατάλογο. Αν και τα δύο λιμάνια είναι εκτός ΕΕ, ζητήστε από την εταιρεία τη διαδικασία παραπόνων και την αρμόδια τοπική αρχή.",
+          "next_en": "If the Regulation applies, look up the authority for the arrival country. If both ports are outside the EU, ask the carrier for its complaint process and the local authority’s details.",
+          "source_ids": [
+            "src_ferry_bodies",
+            "src_eu_ferry",
+            "src_ferry"
+          ]
+        }
+      ],
+      "walkthrough": {
+        "alternatives": false,
+        "items": [
+          {
+            "text_el": "Πάνω στο πλοίο, ζητήστε τον αξιωματικό που δέχεται παράπονα. Μετά το ταξίδι μπορείτε να απευθυνθείτε στην εταιρεία, στον εκδότη του εισιτηρίου ή στις Λιμενικές Αρχές. Για την ηλεκτρονική φόρμα του Υπουργείου προηγείται το αρχικό παράπονο στον πάροχο της υπηρεσίας.",
+            "text_en": "On board, ask for the officer handling complaints. Afterwards you may contact the carrier, ticket issuer or port authorities. Before using the Ministry’s online form, complain to the service provider first.",
+            "source_ids": [
+              "src_ferry_greece",
+              "src_ferrygr"
+            ],
+            "link_id": "src_ferry_greece",
+            "link_article": "41"
+          },
+          {
+            "text_el": "Στο έντυπο γράψτε σε ποιον απευθύνεστε, το πλοίο, τη διαδρομή, την ημερομηνία, τι έγινε και τι ζητάτε. Συμπληρώστε τα στοιχεία επικοινωνίας στο επίσημο έντυπο. Κρατήστε το δικό σας αντίγραφο.",
+            "text_en": "On the official form, give the recipient, ship, route, date, what happened and what you want done. Fill in your contact details there and keep your copy.",
+            "source_ids": [
+              "src_ferry_procedure",
+              "src_ferry_form"
+            ],
+            "link_id": "src_ferry_procedure"
+          },
+          {
+            "text_el": "Αν ζητάτε αποζημίωση για καθυστερημένη άφιξη, υποβάλετε γραπτό αίτημα το συντομότερο. Το άρθρο 24 αφορά παράπονα. Αν πέρασαν 2 μήνες, αυτό από μόνο του δεν αποκλείει το χωριστό αίτημα του άρθρου 19. Ελέγξτε άμεσα τις άλλες προθεσμίες που μπορεί να ισχύουν.",
+            "text_en": "For a late arrival, claim compensation in writing as soon as possible. Article 24 deals with complaints. The passage of 2 months alone does not rule out a separate Article 19 claim. Check other applicable time limits promptly.",
+            "source_ids": [
+              "src_irish_ferries",
+              "src_eu_ferry",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_irish_ferries"
+          },
+          {
+            "text_el": "Για παράπονο, συμπληρώστε το έντυπο, υπογράψτε το και στείλτε το μέσα σε 2 μήνες από το δρομολόγιο, ακόμη κι αν δεν έγινε. Παραλήπτης είναι η εταιρεία, ο εκδότης του εισιτηρίου ή ο πράκτορας της εταιρείας στο λιμάνι. Για τον τερματικό σταθμό, απευθυνθείτε στον φορέα που τον λειτουργεί.",
+            "text_en": "To complain, sign and send this form within 2 months of the actual or scheduled service. Address it to the ferry company, ticket issuer or the company’s port agent. For a terminal issue, send it to the terminal operator.",
+            "source_ids": [
+              "src_ferry_form",
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferry_form"
+          },
+          {
+            "text_el": "Κρατήστε αντίγραφο και αποδεικτικό παραλαβής. Από την παραλαβή του παραπόνου, ο αποδέκτης έχει 1 μήνα για να σας ενημερώσει αν το δέχεται, το απορρίπτει ή το εξετάζει ακόμη και συνολικά 2 μήνες για την τελική απάντηση.",
+            "text_en": "Keep a copy and proof of receipt. Within 1 month of receipt, you should be told whether the complaint was upheld, rejected or is under review. The final reply is due within 2 months of the same date.",
+            "source_ids": [
+              "src_ferry_procedure",
+              "src_eu_ferry",
+              "src_ferrygr"
+            ]
+          },
+          {
+            "text_el": "Αν περάσει η προθεσμία και δεν έχετε επαρκή απάντηση, συμπληρώστε την ηλεκτρονική φόρμα του Υπουργείου ή καταθέστε ξανά το έντυπο στη Λιμενική Αρχή επιβίβασης ή αποβίβασης. Επισυνάψτε το αρχικό παράπονο και τυχόν απάντηση.",
+            "text_en": "If the time is up and you still have no adequate reply, use the Ministry’s online form or file the form again with the port authority where you boarded or got off. Attach your first complaint and any reply.",
+            "source_ids": [
+              "src_ferrygr",
+              "src_ferry_procedure"
+            ],
+            "link_id": "src_ferrygr"
+          },
+          {
+            "text_el": "Αν η διαφορά παραμένει, ζητήστε διαμεσολάβηση από τον Συνήγορο του Καταναλωτή μέσα σε 1 έτος από τότε που μάθατε πλήρως τι έκανε ή παρέλειψε η επιχείρηση σε βάρος σας. Χρειάζεται αγορά ως καταναλωτής, νόμιμο παραστατικό και να μην έχει αρχίσει δικαστική διαδικασία.",
+            "text_en": "If the dispute continues, seek mediation by the Consumer Ombudsman within 1 year of learning the full facts about what the business did or failed to do that harmed you. You must have acted as a consumer, a valid receipt must have been issued and court proceedings must not have started.",
+            "source_ids": [
+              "src_synigoros_katanaloti",
+              "src_ferrygr",
+              "src_ombudsman_limit"
+            ],
+            "link_id": "src_synigoros_katanaloti"
           }
         ]
       }

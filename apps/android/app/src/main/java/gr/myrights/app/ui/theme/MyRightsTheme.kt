@@ -53,7 +53,7 @@ private val Dark = darkColorScheme(
 private fun type(size: Int, line: Int, weight: FontWeight, tracking: Double = 0.0) =
     TextStyle(fontSize = size.sp, lineHeight = line.sp, fontWeight = weight, letterSpacing = tracking.sp)
 
-// Balance short headings. Editable text keeps Android's fast simple break strategy.
+// Balance headings and button labels. Editable text keeps Android's fast simple break strategy.
 private fun heading(size: Int, line: Int, weight: FontWeight, tracking: Double = 0.0) =
     type(size, line, weight, tracking).copy(lineBreak = LineBreak.Heading)
 
@@ -69,7 +69,7 @@ private val StandardType = Typography(
     bodyLarge = type(15, 22, FontWeight.Normal),
     bodyMedium = type(14, 20, FontWeight.Normal),
     bodySmall = type(13, 18, FontWeight.Normal),
-    labelLarge = type(14, 20, FontWeight.Medium),
+    labelLarge = heading(14, 20, FontWeight.Medium),
     labelMedium = type(13, 18, FontWeight.Medium),
     labelSmall = type(12, 16, FontWeight.Medium)
 )
@@ -86,7 +86,7 @@ private val CompactType = StandardType.copy(
     bodyLarge = type(14, 20, FontWeight.Normal),
     bodyMedium = type(13, 19, FontWeight.Normal),
     bodySmall = type(12, 17, FontWeight.Normal),
-    labelLarge = type(13, 18, FontWeight.Medium),
+    labelLarge = heading(13, 18, FontWeight.Medium),
     labelMedium = type(12, 16, FontWeight.Medium)
 )
 
@@ -100,7 +100,7 @@ private val LargeType = StandardType.copy(
     bodyLarge = type(18, 26, FontWeight.Normal),
     bodyMedium = type(16, 24, FontWeight.Normal),
     bodySmall = type(15, 22, FontWeight.Normal),
-    labelLarge = type(16, 22, FontWeight.Medium),
+    labelLarge = heading(16, 22, FontWeight.Medium),
     labelMedium = type(15, 20, FontWeight.Medium),
     labelSmall = type(14, 20, FontWeight.Medium)
 )

@@ -93,7 +93,7 @@ internal object CatalogVerifier {
             catalog.authorityById(p.authorityId) != null && p.sourceIds.isNotEmpty() &&
                 p.sourceIds.all { catalog.sourceById(it) != null } &&
                 p.readingSourceId in p.sourceIds && catalog.hasValidFormLimit(p) && catalog.hasValidWebDestination(p) &&
-                p.validExplanations() && p.walkthrough?.isBoundTo(p.sourceIds, p.readingSourceId) != false &&
+                p.validExplanations() && catalog.hasValidWalkthrough(p) &&
                 (p.nextStepEl.isNullOrBlank() == p.nextStepEn.isNullOrBlank()) &&
                 (!p.nextStepEn.isNullOrBlank() || p.deadlineRule != null) &&
                 (p.deadlineRule?.let { it.sourceIds.isNotEmpty() && p.sourceIds.containsAll(it.sourceIds) } ?: true) &&

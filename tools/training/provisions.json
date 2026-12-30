@@ -791,5 +791,278 @@
       "I confirmed withdrawal on the website. What should I get now?",
       "Look for a receipt from the seller showing what you submitted and the submission date and time. Keep a copy."
     ]
+  },
+  {
+    "source": "src_eu_ferry",
+    "article": "2",
+    "page": 4,
+    "el": [
+      "Έχω κλείσει κρουαζιέρα από ελληνικό λιμάνι. Παίρνω την ίδια αποζημίωση για καθυστέρηση με το πλοίο της γραμμής;",
+      "Στην κρουαζιέρα που ξεκινά από λιμάνι της ΕΕ δεν εφαρμόζεται η αποζημίωση του άρθρου 19. Ελέγξτε τι προβλέπει η σύμβασή σας."
+    ],
+    "en": [
+      "My cruise leaves from a Greek port. Does the usual ferry compensation for arriving late apply?",
+      "Article 19 compensation does not cover cruises departing from an EU port. Check the terms of your cruise."
+    ]
+  },
+  {
+    "source": "src_eu_ferry",
+    "article": "3",
+    "page": 5,
+    "el": [
+      "Το πλοίο έχει ξένη σημαία. Αυτό σημαίνει ότι ο μεταφορέας δεν είναι της Ένωσης;",
+      "Η σημαία δεν αρκεί για να το κρίνετε. Δείτε στο εισιτήριο ποια εταιρεία εκτελεί τη μεταφορά και αν προσφέρει υπηρεσίες από ή προς κράτος μέλος."
+    ],
+    "en": [
+      "Can I tell from the flag whether this is an EU carrier?",
+      "The flag alone won’t tell you. Look up the carrier on the ticket and see if it offers passenger services to or from a Member State."
+    ]
+  },
+  {
+    "source": "src_eu_ferry",
+    "article": "8",
+    "page": 6,
+    "el": [
+      "Μου είπαν ότι δεν μπορώ να μπω με το αμαξίδιο. Μπορώ να ζητήσω τον λόγο γραπτώς;",
+      "Ναι. Ζητήστε αμέσως τον συγκεκριμένο λόγο ασφάλειας ή το εμπόδιο στο πλοίο ή στο λιμάνι. Η γραπτή εξήγηση πρέπει να δοθεί μέσα σε 5 εργάσιμες ημέρες από το αίτημα."
+    ],
+    "en": [
+      "They refused to let me board in my wheelchair. Can I ask them to put the reason in writing?",
+      "Yes. Ask now which safety rule or obstacle on the ship or at the port prevents boarding. A written explanation is due within 5 working days of your request."
+    ]
+  },
+  {
+    "source": "src_eu_ferry",
+    "article": "16",
+    "page": 9,
+    "el": [
+      "Η ώρα αναχώρησης πέρασε και δεν λένε τίποτα. Πότε οφείλουν να μας ενημερώσουν;",
+      "Ζητήστε ενημέρωση στο λιμάνι τώρα. Πρέπει να σας ειδοποιήσουν το συντομότερο, το αργότερο 30 λεπτά μετά την προγραμματισμένη αναχώρηση. Οι νέες εκτιμήσεις μπορεί να έρθουν αργότερα, μόλις γίνουν γνωστές."
+    ],
+    "en": [
+      "Our ferry should already have left. How long can they leave us without an update?",
+      "Ask at the port now. They should update you as soon as possible and no later than 30 minutes after scheduled departure. New time estimates follow as soon as they are available."
+    ]
+  },
+  {
+    "source": "src_eu_ferry",
+    "article": "17",
+    "page": 9,
+    "el": [
+      "Το πλοίο ακυρώθηκε. Μας είπαν ότι ίσως χρειαστεί να μείνουμε στο λιμάνι απόψε. Τι να ζητήσω;",
+      "Αν χρειάζεται διανυκτέρευση και είναι εφικτή, ζητήστε κατάλυμα και μεταφορά. Για διαμονή στη στεριά μπορεί να ισχύσει όριο 80 ευρώ τη νύχτα για 3 νύχτες. Τα μεταφορικά είναι χωριστά. Ελέγξτε και τις εξαιρέσεις."
+    ],
+    "en": [
+      "My ferry was cancelled and I may be stuck overnight. What help can I ask for?",
+      "Ask for accommodation and transfers if an overnight stay is necessary and feasible. On land, the carrier may cap accommodation at 80 euros a night for 3 nights. Transfers are separate. Check the exceptions too."
+    ]
+  },
+  {
+    "source": "src_eu_ferry",
+    "article": "18",
+    "page": 9,
+    "el": [
+      "Ακύρωσαν το πλοίο και μου δίνουν μόνο κουπόνι. Είμαι υποχρεωμένος να το δεχτώ;",
+      "Όχι. Κουπόνι παίρνετε μόνο αν συμφωνείτε. Ζητήστε άλλη διαδρομή το συντομότερο χωρίς επιπλέον χρέωση ή επιστροφή χρημάτων μέσα σε 7 ημέρες."
+    ],
+    "en": [
+      "The ferry was cancelled and all they offered was a voucher. Do I have to take it?",
+      "No. A voucher needs your agreement. Ask for the earliest comparable alternative at no extra charge or a refund within 7 days."
+    ]
+  },
+  {
+    "source": "src_eu_ferry",
+    "article": "19",
+    "page": 9,
+    "el": [
+      "Το δρομολόγιο στο εισιτήριο διαρκεί 4 ώρες. Φτάσαμε ακριβώς 2 ώρες αργότερα. Πάμε για 50%;",
+      "Όχι. Για ταξίδι 4 ωρών, το 50% απαιτεί καθυστέρηση πάνω από 2 ώρες. Στις 2 ώρες εξετάζεται το 25%, αν δεν ισχύει εξαίρεση."
+    ],
+    "en": [
+      "The crossing was meant to take 4 hours. We arrived exactly 2 hours late. Is that enough for 50%?",
+      "No. On a scheduled 4-hour crossing, 50% requires a delay of more than 2 hours. At exactly 2 hours the starting rate is 25%, subject to exceptions."
+    ]
+  },
+  {
+    "source": "src_eu_ferry",
+    "article": "20",
+    "page": 10,
+    "el": [
+      "Μου απάντησαν μόνο «κακοκαιρία». Αρκεί αυτό για να μη δώσουν αποζημίωση;",
+      "Ζητήστε να εξηγήσουν πώς επηρεάστηκε το δρομολόγιο. Η εταιρεία πρέπει να αποδείξει ότι ο καιρός έθετε σε κίνδυνο τον ασφαλή πλου. Οι επιλογές του άρθρου 18 εξετάζονται χωριστά."
+    ],
+    "en": [
+      "Their reply just says bad weather. Is that enough to refuse compensation?",
+      "Ask how it affected the sailing. The carrier needs to show that the weather put the safety of this sailing at risk. Check your Article 18 options separately."
+    ]
+  },
+  {
+    "source": "src_eu_ferry",
+    "article": "24",
+    "page": 11,
+    "el": [
+      "Άφησα να περάσει το δίμηνο για το παράπονο. Έχασα και την αποζημίωση για την καθυστερημένη άφιξη;",
+      "Όχι απαραίτητα. Το δίμηνο του άρθρου 24 αφορά το παράπονο. Για τη χωριστή αξίωση του άρθρου 19 δείτε την απόφαση C-570/19 και ελέγξτε αμέσως τις άλλες προθεσμίες."
+    ],
+    "en": [
+      "I missed the two months for a complaint. Is my late arrival claim automatically out of time?",
+      "No. Article 24 deals with complaints. A separate Article 19 claim has to be considered on its own. See C-570/19 and check other time limits promptly."
+    ]
+  },
+  {
+    "source": "src_ferry_greece",
+    "article": "27",
+    "page": 15,
+    "el": [
+      "Το ταξίδι μου είναι από την Ελλάδα στην Ιταλία. Είναι γραμμή εσωτερικού επειδή ξεκινά εδώ;",
+      "Όχι. Η γραμμή εσωτερικού συνδέει ελληνικά λιμάνια. Για τη δική σας διαδρομή δείτε τα άρθρα 2 και 3 του κανονισμού 1177/2010."
+    ],
+    "en": [
+      "I’m sailing from Greece to Italy. Is it a domestic route because I board in Greece?",
+      "No. A Greek domestic service connects Greek ports. For this journey, check Articles 2 and 3 of Regulation 1177/2010."
+    ]
+  },
+  {
+    "source": "src_ferry_greece",
+    "article": "30",
+    "page": 15,
+    "el": [
+      "Έχω ακέραιο εισιτήριο και το επιστρέφω ακριβώς 7 ημέρες πριν. Πόσο να ζητήσω;",
+      "Αν δεν ισχύει εξαίρεση λόγω προηγούμενης αλλαγής, ζητήστε τουλάχιστον 75% του ναύλου, συν τον ΦΠΑ και τις κρατήσεις υπέρ τρίτων."
+    ],
+    "en": [
+      "I can hand back my intact ticket exactly 7 days before sailing. How much should I ask for?",
+      "Unless an earlier ticket change rules it out, ask for at least 75% of the fare plus VAT and third-party charges."
+    ]
+  },
+  {
+    "source": "src_ferry_greece",
+    "article": "35",
+    "page": 17,
+    "el": [
+      "Χάλασε το πλοίο της γραμμής και περιμένουμε πάνω από 90 λεπτά. Αν φύγω από το λιμάνι τι γίνεται με το εισιτήριο του αυτοκινήτου;",
+      "Αν είναι δρομολόγιο μεταξύ ελληνικών λιμανιών και η βλάβη καθυστερεί την αναχώρηση πάνω από 90 λεπτά, ενημερώστε ότι δεν θα ταξιδέψετε και ζητήστε επιστροφή και για το όχημα."
+    ],
+    "en": [
+      "The domestic ferry has broken down and departure is over 90 minutes late. What happens to my car fare if I give up the trip?",
+      "If the breakdown is delaying departure by more than 90 minutes on this domestic route, tell the operator you won’t travel and ask for both passenger and vehicle fares back."
+    ]
+  },
+  {
+    "source": "src_ferry_greece",
+    "article": "36",
+    "page": 17,
+    "el": [
+      "Το πλοίο έπαθε βλάβη στη διαδρομή. Αν κατέβω στο ενδιάμεσο λιμάνι ζητάω πίσω όλο το εισιτήριο;",
+      "Δηλώστε την επιλογή σας στο ειδικό έντυπο και υπογράψτε το. Αν διακόψετε το ταξίδι, ζητήστε το ποσό που αναλογεί στο υπόλοιπο της διαδρομής για εσάς και το όχημα."
+    ],
+    "en": [
+      "Our ferry broke down during the crossing. Can I get the entire fare back if I leave halfway?",
+      "Record your choice on the form and sign it. If you stop the trip, ask for the part of the passenger and vehicle fares covering the remaining journey."
+    ]
+  },
+  {
+    "source": "src_ferry_greece",
+    "article": "37",
+    "page": 18,
+    "el": [
+      "Είχα εισιτήριο για άλλο πλοίο στο επόμενο λιμάνι. Το έχασα επειδή το πρώτο έπαθε βλάβη. Ποιος πληρώνει τη συνέχεια;",
+      "Αν πρόκειται για γραμμή εσωτερικού και χάσατε την ανταπόκριση εξαιτίας της βλάβης, δείξτε το επόμενο εισιτήριο και ζητήστε από την εταιρεία να σας μεταφέρει με δικά της έξοδα."
+    ],
+    "en": [
+      "I missed my next ferry because the first one broke down. I already had the onward ticket. Who pays now?",
+      "For a domestic service, show the onward ticket and ask the first carrier to take you to your final destination at its expense if the breakdown caused the missed connection."
+    ]
+  },
+  {
+    "source": "src_ferry_greece",
+    "article": "38",
+    "page": 18,
+    "el": [
+      "Έχει απαγορευτικό, αλλά θέλω να ταξιδέψω μόλις ανοίξει το λιμάνι. Μπορώ να περιμένω μέσα στο πλοίο;",
+      "Σε γραμμή εσωτερικού μπορείτε να μείνετε στο πλοίο όσο ισχύει το απαγορευτικό λόγω καιρού, αν το επιτρέψει ο πλοίαρχος."
+    ],
+    "en": [
+      "There’s a weather ban and I still want to sail. Can I wait on board?",
+      "On a Greek domestic route, you can stay aboard during the weather ban if the captain allows it."
+    ]
+  },
+  {
+    "source": "src_ferry_greece",
+    "article": "39",
+    "page": 18,
+    "el": [
+      "Μου επέστρεψαν το αντίτιμο και με είχαν ειδοποιήσει μία εβδομάδα πριν. Τι γίνεται με τις ζημιές από την ακύρωση;",
+      "Για ακύρωση με υπαιτιότητα της εταιρείας σε γραμμή εσωτερικού, ο συνδυασμός αυτής της ειδοποίησης και επιστροφής χρημάτων είναι εξαίρεση στην παρ. 1. Κρατήστε και τα δύο αποδεικτικά."
+    ],
+    "en": [
+      "The carrier gave me a week’s notice and refunded my domestic ticket. Does that affect my claim for losses?",
+      "Yes. For a cancellation caused by the carrier, that combination of notice and refund is an exception in paragraph 1. Keep proof of both."
+    ]
+  },
+  {
+    "source": "src_ferry_greece",
+    "article": "40",
+    "page": 19,
+    "el": [
+      "Δεν χωρούσαμε όλοι και μου είπαν να μη μπω παρότι είχα έγκυρο εισιτήριο. Μπορώ να ζητήσω τον τριπλάσιο ναύλο;",
+      "Ήταν γραμμή εσωτερικού; Αν δεν βρέθηκαν αρκετοί εθελοντές για ασφαλή αναχώρηση και σας άφησαν εκτός παρά τη θέλησή σας, ζητήστε να επιλέξετε ανάμεσα στον τριπλάσιο ναύλο επιβάτη και τη μεταφορά με τους όρους της παρ. 2."
+    ],
+    "en": [
+      "The ferry was full and I was left behind with a valid ticket. Can I ask for three times the fare?",
+      "Was it a Greek domestic sailing? If too few people volunteered to allow safe sailing and you were denied boarding against your will, ask to choose between three times the passenger fare and transport under paragraph 2."
+    ]
+  },
+  {
+    "source": "src_ferry_greece",
+    "article": "41",
+    "page": 19,
+    "el": [
+      "Είμαι ακόμη στο πλοίο. Σε ποιον να πω το παράπονό μου;",
+      "Ζητήστε τον αξιωματικό που είναι υπεύθυνος για τα παράπονα των επιβατών. Για τη φόρμα του Υπουργείου προηγείται το παράπονο στον πάροχο."
+    ],
+    "en": [
+      "I’m still on board. Who handles complaints here?",
+      "Ask for the officer responsible for passenger complaints. To use the Ministry’s online form, complain to the provider first."
+    ]
+  },
+  {
+    "source": "src_ferry_greece",
+    "article": "42",
+    "page": 19,
+    "el": [
+      "Ο πράκτορας μου ζητάει να του δώσω το εισιτήριο για να μου επιστρέψει τα χρήματα. Τι να κρατήσω;",
+      "Κρατήστε αντίγραφο πριν παραδώσετε το εισιτήριο ή το απόκομμα. Ζητήστε γραπτή απόδειξη για το ποσό που πήρατε."
+    ],
+    "en": [
+      "The agent wants the ticket back for the refund. What should I keep?",
+      "Keep a copy before handing over the ticket or stub. Ask for a written receipt stating the amount paid back."
+    ]
+  },
+  {
+    "source": "src_ferry_greece",
+    "article": "45",
+    "page": 21,
+    "el": [
+      "Το λιμάνι έκλεισε με εντολή αρχής. Χάνονται έτσι όλα τα δικαιώματά μου;",
+      "Δεν αρκεί η εντολή για να βγει αυτό το συμπέρασμα. Ελέγξτε χωριστά τι μπορείτε να κάνετε με το εισιτήριο σε απαγορευτικό και ποια δικαιώματα έχετε βάσει του κανονισμού 1177/2010."
+    ],
+    "en": [
+      "The port was closed by order of the authorities. Does that wipe out all my rights?",
+      "That conclusion doesn’t follow from the order alone. Check the options for your ticket during a sailing ban and your separate rights under Regulation 1177/2010."
+    ]
+  },
+  {
+    "source": "src_ferry_greece",
+    "article": "46",
+    "page": 22,
+    "el": [
+      "Η διαφορά με τον εκδότη του εισιτηρίου παραμένει. Μπορώ να δοκιμάσω διαμεσολάβηση;",
+      "Μπορείτε να απευθυνθείτε στον Συνήγορο του Καταναλωτή. Ελέγξτε πρώτα την προθεσμία και τους όρους της αναφοράς."
+    ],
+    "en": [
+      "The ticket issuer and I still disagree. Can I try mediation?",
+      "You can approach the Consumer Ombudsman. Check the filing conditions and time limit first."
+    ]
   }
 ]

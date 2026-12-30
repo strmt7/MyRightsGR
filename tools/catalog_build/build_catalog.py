@@ -31,6 +31,9 @@ try:
 finally:
     sys.path.pop(0)
 
+# First build that knows the new ferry questions and binds step links to articles.
+# Raise this when an older app could not present a new catalogue correctly.
+MIN_APP_VERSION = 5
 DATA_DIR = ROOT / "data"
 ANDROID_ASSETS = ROOT / "apps" / "android" / "app" / "src" / "main" / "assets"
 SCHEMA_PATH = DATA_DIR / "schemas" / "catalog.schema.json"
@@ -356,12 +359,24 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
         walk = proc.get("walkthrough")
         if walk:
             entries = walk["items"]
-            links = [row["link_id"] for row in entries if "link_id" in row]
+            links = [row["link_id"] for row in entries if "link_id" in row and "link_article" not in row]
+            pages: set[tuple[str, int]] = set()
             if proc.get("reading_source_id") not in links or len(set(links)) != len(links):
                 errors.append(f"Procedure {pid} walkthrough needs the reading link and no duplicate links")
             for row in entries:
                 if not set(row["source_ids"]) <= cited or ("link_id" in row and row["link_id"] not in row["source_ids"]):
                     errors.append(f"Procedure {pid} needs a cited source for each step and its link")
+                if "link_article" in row:
+                    source = records.get(row.get("link_id"), {})
+                    notes = [n for n in source.get("provisions", []) if isinstance(n, dict)
+                             and n.get("article") == row["link_article"] and pid in n.get("guide_ids", [])]
+                    if len(notes) != 1 or not valid_provisions(source):
+                        errors.append(f"Procedure {pid} needs a matching article in the cited edition")
+                        continue
+                    target = (source["content_hash"], notes[0]["page"])
+                    if target in pages:
+                        errors.append(f"Procedure {pid} repeats the same article page")
+                    pages.add(target)
             for lang in ("el", "en"):
                 lines = [row[f"text_{lang}"] for row in entries]
                 if len(set(lines)) != len(lines) or any(
@@ -410,14 +425,14 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
         target = ch.get("official_url", "")
         if authority and ch.get("channel_type") in {"web_handoff", "manual_fallback"} and not primary_url(authority, target):
             services = authority.get("service_urls", [])
-            linked = {item.get("link_id") for item in (walk or {}).get("items", [])}
+            linked = {item.get("link_id") for item in (walk or {}).get("items", []) if "link_article" not in item}
             if target not in services or not any(
                 s["id"] in linked and s["url"] == target for s in catalog["sources"]
             ):
                 errors.append(f"Procedure {pid} needs the exact official service address and a link to it")
         if "summary_limit" in ch:
             limit = ch["summary_limit"]
-            links = {item.get("link_id") for item in (walk or {}).get("items", [])}
+            links = {item.get("link_id") for item in (walk or {}).get("items", []) if "link_article" not in item}
             if (type(limit) is not int or not 1 <= limit <= 100_000 or ch.get("channel_type") != "web_handoff"
                     or not any(s["id"] in links and s["url"] == ch.get("official_url") for s in catalog["sources"])):
                 errors.append(f"Procedure {pid} needs a valid summary limit bound to its official web form")
@@ -485,7 +500,7 @@ def make_manifest(
         if key_id == "unsigned-draft" or not re.fullmatch(r"[a-zA-Z0-9_.-]{1,80}", key_id):
             raise ValueError("Provide a distinct signing key ID")
         signing_input = (
-            f"{catalog['schema_version']}|{catalog['catalog_version']}|{digest}|{len(catalog_bytes)}|1|{key_id}"
+            f"{catalog['schema_version']}|{catalog['catalog_version']}|{digest}|{len(catalog_bytes)}|{MIN_APP_VERSION}|{key_id}"
         ).encode("utf-8")
         sig_b64 = base64.b64encode(priv.sign(signing_input)).decode("ascii")
 
@@ -494,7 +509,7 @@ def make_manifest(
         "catalog_version": catalog["catalog_version"],
         "created_at": catalog["created_at"],
         "expires_at": catalog["expires_at"],
-        "min_app_version": 1,
+        "min_app_version": MIN_APP_VERSION,
         "sha256": digest,
         "size": len(catalog_bytes),
         "signature": sig_b64,
@@ -556,6 +571,9 @@ def main() -> int:
         manifest = load_json(args.out_dir / "catalog_manifest.json")
         if any(catalog[key] != manifest[key] for key in ("catalog_version", "schema_version", "created_at", "expires_at")):
             print("Manifest and catalog metadata differ")
+            return 1
+        if manifest["min_app_version"] != MIN_APP_VERSION:
+            print("Manifest targets an incompatible application version")
             return 1
         if manifest["sha256"] != hashlib.sha256(expected).hexdigest() or manifest["size"] != len(expected):
             print("Manifest does not describe the bundled bytes")

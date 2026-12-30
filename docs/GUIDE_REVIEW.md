@@ -1,6 +1,17 @@
 # Review of the offline guides
 
-30 December 2026 · Catalogue 2026.12.30.5 · Engineering and editorial review. Independent legal and language decisions remain open.
+30 December 2026 · Catalogue 2026.12.30.6 · Engineering and editorial review. Independent legal and language decisions remain open.
+
+## Travelling by ferry
+
+Use the [regulation](https://publications.europa.eu/resource/cellar/24f6da28-e162-430d-9997-953b47ab71d3.0018.01/DOC_1#page=4) and [Greek domestic provisions](https://api.et.gr/apiLAW/1/2022/4948/pdf#page=15) together for a crossing between Greek ports. On an international route first establish the ports and, for arrivals from outside the EU, the carrier. Ask for the schedule and check the vessel and service exclusions. A cruise, an excursion and an open ticket without a time call for different answers. For a service starting in another EU country check the [enforcement contacts](https://transport.ec.europa.eu/document/download/0ae26167-3fd5-4125-8092-32e8987fb125_en) and the rules for return bookings.
+
+* A cancellation and an expected departure delay of **more than 90 minutes** can lead to the choice in [Article 18](https://publications.europa.eu/resource/cellar/24f6da28-e162-430d-9997-953b47ab71d3.0018.01/DOC_1#page=9). Try exactly 90 minutes too. Compare an early refund with a passenger who takes a replacement sailing and arrives late. Check assistance at the terminal separately from repayment and arrival compensation. Distinguish a domestic weather ban, a breakdown during the journey and a missed connecting ferry with a separate ticket.
+* For [Article 19](https://publications.europa.eu/resource/cellar/24f6da28-e162-430d-9997-953b47ab71d3.0018.01/DOC_1#page=9), fix the scheduled duration before checking actual arrival at the final destination. At 4, 8 and 24 hours use the shorter band. Test just below and exactly at each 25% threshold (1, 2, 3 or 6 hours). Test exactly twice the threshold and just beyond it. Only the latter reaches the 50% band. Then check [Article 20](https://publications.europa.eu/resource/cellar/24f6da28-e162-430d-9997-953b47ab71d3.0018.01/DOC_1#page=10) for the effect of prior notice, fault and the carrier’s proof of dangerous weather or unavoidable extraordinary events. Change the duration and check that the old delay band disappears.
+* For a voluntary domestic return, check the original travel date, previous change, time of return and evidence of force majeure. Compare [Article 30](https://api.et.gr/apiLAW/1/2022/4948/pdf#page=15) at exactly 14 days, 7 days and 12 hours with a later request. Distinguish a voluntary surrender of a seat from involuntary denial for lack of capacity and check the [written reasons for a refusal on accessibility grounds](https://publications.europa.eu/resource/cellar/24f6da28-e162-430d-9997-953b47ab71d3.0018.01/DOC_1#page=6).
+* Start with the [complaint form](https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/07/%CE%A6%CF%8C%CF%81%CE%BC%CE%B1_%CE%A5%CF%80%CE%BF%CE%B2%CE%BF%CE%BB%CE%AE%CF%82_%CE%A0%CE%B1%CF%81%CE%B1%CF%80%CF%8C%CE%BD%CF%89%CE%BD_COMPAINT_REPORT_FORT.pdf) and retain proof of receipt. Follow the [Ministry’s stages](https://passengersynanp.yna.gov.gr/parapona/) for the first recipient, its reply, a later report to the port authority or Ministry, and mediation. The first complaint period runs from the service, the reply periods from receipt. Check the [national procedure](https://api.et.gr/apiFEK/2/2013/1453/pdf#page=3) and other potentially applicable time limits separately. In [Irish Ferries, operative point 6](https://publications.europa.eu/resource/cellar/f71a63c8-0be9-11ec-adb1-01aa75ed71a1.0005.04/DOC_1#page=38), the Court distinguishes a request for Article 19 compensation from the two-month Article 24 complaint procedure. Neither a complaint nor an investigation proves that money is owed or paid.
+
+Before approval, confirm amendments, exceptions, parallel national claims, time limits, the current form and the competence of each recipient with a Greek legal reviewer. The draft must never calculate a binding date, promise a payment or send a complaint.
 
 ## Reading individual articles
 
@@ -50,7 +61,7 @@ The guide distinguishes the choice of remedy from the time limit. Compare [Law 4
 
 For consumer sales, check [Law 5317/2026, Articles 100 and 102](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=91) alongside [Article 143(3)](https://api.et.gr/apiLAW/1/2026/5317/pdf#page=122). The relevant dates for agreeing the sale, delivery, discovery and repair can differ. The guide keeps them separate. It does not certify an individual expiry date or automatically exclude an older purchase.
 
-The current archive comparison covers 110 publication references, 81 distinct PDFs and one provisional text. The 57 Gazette A statute references in the phone index scope point to 38 laws. Secondary legislation and other references stay in the source library. In the private register, a separate numbered title on the same page needs independent evidence of its position. The compact phone format still rejects two selected titles at the same location. Revisit that format if the guides ever cite such a pair.
+The current archive comparison covers 113 publication references, 84 distinct PDFs and one provisional text. The 58 Gazette A statute references in the phone index scope point to 39 laws. Secondary legislation and other references stay in the source library. In the private register, a separate numbered title on the same page needs independent evidence of its position. The compact phone format still rejects two selected titles at the same location. Revisit that format if the guides ever cite such a pair.
 
 ## Work, inspection and dispute resolution
 
@@ -63,7 +74,7 @@ The review covered the public instructions and files. No credentials were used, 
 
 ## What readers can do
 
-In the directory, open Sources. The guide view lists all 81 procedures without asking for case details. The time limit view lists 28 procedures with timing notes, including repeat guidance for later steps in the same dispute. Search accepts a subject, guide title or law number. These notes describe who must act, the relevant event and exceptions. They cannot establish an individual date. A missing note does not mean there is no deadline.
+In the directory, open Sources. The guide view lists all 86 procedures without asking for case details. The time limit view lists 33 procedures with timing notes, including repeat guidance for later steps in the same dispute. Search accepts a subject, guide title or law number. These notes describe who must act, the relevant event and exceptions. They cannot establish an individual date. A missing note does not mean there is no deadline.
 
 For each guide, compare its title, initial action, exceptions, evidence, next step or time limit, precise reading link and any template. Open the source in its own browser before acting. A source may be an explanatory document. The filing method, recipient, form, authentication and evidence must be verified separately. A guide remaining readable after expiry does not authorise a deadline or a submission. The app suppresses additional timing advice and follow-up instructions when the underlying review date passes.
 
